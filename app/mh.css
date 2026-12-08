@@ -63,16 +63,77 @@
   --mh-inv-dim: #a3acb9;
   --mh-inv-chip: #1a1e27;
 
-  /* The accent is a gradient, not a colour: blue to green, 100deg, and it
-     is the only chromatic thing on the page. `--mh-accent` is the solid
-     fallback for a link underline or a focus ring. */
-  --mh-accent: #2f6bff;
-  --mh-accent-ink: #2456e6; /* 5.1:1 on white — legal for link text */
-  --mh-accent-2: #12c08a;
-  --mh-accent-2-deep: #0e9f6e;
-  --mh-grad: linear-gradient(100deg, #2f6bff, #0e9f6e);
-  --mh-grad-120: linear-gradient(120deg, #2f6bff, #12c08a);
-  --mh-grad-inv: linear-gradient(120deg, #5b8cff, #2bd49a);
+  /* ── The accent ────────────────────────────────────────────────
+     The brand crimson, which is `--primary` (#C8102E) in
+     app/globals.css and what the other 85 routes have always used.
+
+     The reference design runs blue to green and that is what this
+     page shipped with for two days. It is a good gradient and it was
+     the one thing on the site that belonged to a different brand:
+     every interior page, every button on /services/, every rule under
+     a heading is #C8102E, and the home page met a visitor in blue and
+     then handed them to a red site.
+
+     It stays a two-hue gradient. A flat fill is the wrong tool here
+     anyway: half the treatments on this page — the headline's outcome
+     word, the figures, the step numerals, the FAQ sign — are
+     `background-clip: text`, and a flat fill through that is just a
+     coloured word.
+
+     ── Which second hue, and how that was settled ────────────────
+
+     Three pairings were built and rendered against the real page —
+     the headline, the figure tiles, the closing band and the footer
+     wordmark — rather than argued about:
+
+       crimson to emerald   the reference's own second hue. Red and
+                            green are opposite on the wheel, so an
+                            sRGB interpolation between them passes
+                            through #6B5850, and a 184px headline
+                            spends its middle third in dead olive. An
+                            amber waypoint rescues the gradient and
+                            turns the word into a rainbow. Rejected on
+                            the render.
+       crimson to violet    no mud — both sit on the magenta side —
+                            and genuinely striking on the ink bands.
+                            Rejected for two softer reasons: it fights
+                            the warm #FAFAF7 paper the rest of the
+                            site is set on, and red-to-purple is the
+                            gradient every AI-generated page reaches
+                            for this year.
+       crimson to amber     ANALOGOUS. Every pixel between the stops
+                            is a saturated colour, so no waypoint is
+                            needed and the gradient is two stops. It
+                            reads as one colour heating up rather than
+                            as two colours meeting, it sits with the
+                            warm paper, and the 226px footer wordmark
+                            is the most legible of the three.
+
+     There is an accessibility argument underneath the aesthetic one,
+     and it points the same way: red and green are the single worst
+     pair for deuteranopia, which is roughly one man in twelve. Where
+     this page uses the gradient to mean something — the ticks in the
+     before/after card — a red-green pairing would have carried the
+     meaning in the one channel those readers do not have. Amber does
+     not.
+
+       --mh-accent      #C8102E  5.63:1 on paper. Links, focus, rules.
+       --mh-accent-2    #E8A33D  the amber end
+       --mh-accent-deep #B8791C  the dark amber a gradient closes on
+
+     `--mh-live` is held outside all of it. The availability dot is a
+     status, not an accent, and it stays green whatever the accent
+     does: a red or amber dot next to "Available for project work"
+     says the opposite of the sentence beside it. It is the one green
+     left on the page, and it is green because it means something. */
+  --mh-accent: #c8102e;
+  --mh-accent-ink: #c8102e; /* 5.63:1 on white — legal for link text */
+  --mh-accent-2: #e8a33d;
+  --mh-accent-2-deep: #b8791c;
+  --mh-live: #12c08a;
+  --mh-grad: linear-gradient(100deg, #c8102e, #e8a33d);
+  --mh-grad-120: linear-gradient(120deg, #c8102e, #e8a33d);
+  --mh-grad-inv: linear-gradient(120deg, #f0485a, #f7c56b);
   --mh-star: #b8761a; /* the review stars, darkened to clear 4.5:1 on white */
 
   /* Geometry. One gutter, one shell, one card radius, one pill. */
@@ -115,11 +176,16 @@
   --mh-inv-fg: #0b0d12;
   --mh-inv-dim: #4a5260;
   --mh-inv-chip: #e4e8ee;
-  --mh-accent: #7fa6ff;
-  --mh-accent-ink: #7fa6ff;
-  --mh-grad: linear-gradient(100deg, #7fa6ff, #3fe0a8);
-  --mh-grad-120: linear-gradient(120deg, #7fa6ff, #3fe0a8);
-  --mh-grad-inv: linear-gradient(120deg, #2f6bff, #0e9f6e);
+  /* #F0485A is the one red the guideline passes for small text on the
+     ink ground: 5.31:1, against #C8102E's 3.28:1, which is legal for a
+     fill and illegal for a label. The three gradient stops all open up
+     on the dark ground for the same reason. */
+  --mh-accent: #f0485a;
+  --mh-accent-ink: #f0485a;
+  --mh-accent-2: #f7c56b;
+  --mh-grad: linear-gradient(100deg, #ff6b7d, #f7c56b);
+  --mh-grad-120: linear-gradient(120deg, #ff6b7d, #f7c56b);
+  --mh-grad-inv: linear-gradient(120deg, #c8102e, #e8a33d);
   --mh-star: #f5a524;
   --mh-shadow: 0 10px 30px -18px rgb(0 0 0 / 70%);
   --mh-shadow-lift: 0 30px 70px -44px rgb(0 0 0 / 80%);
@@ -139,11 +205,12 @@
     --mh-inv-fg: #0b0d12;
     --mh-inv-dim: #4a5260;
     --mh-inv-chip: #e4e8ee;
-    --mh-accent: #7fa6ff;
-    --mh-accent-ink: #7fa6ff;
-    --mh-grad: linear-gradient(100deg, #7fa6ff, #3fe0a8);
-    --mh-grad-120: linear-gradient(120deg, #7fa6ff, #3fe0a8);
-    --mh-grad-inv: linear-gradient(120deg, #2f6bff, #0e9f6e);
+    --mh-accent: #f0485a;
+    --mh-accent-ink: #f0485a;
+    --mh-accent-2: #f7c56b;
+    --mh-grad: linear-gradient(100deg, #ff6b7d, #f7c56b);
+    --mh-grad-120: linear-gradient(120deg, #ff6b7d, #f7c56b);
+    --mh-grad-inv: linear-gradient(120deg, #c8102e, #e8a33d);
     --mh-star: #f5a524;
     --mh-shadow: 0 10px 30px -18px rgb(0 0 0 / 70%);
     --mh-shadow-lift: 0 30px 70px -44px rgb(0 0 0 / 80%);
@@ -471,7 +538,7 @@
     color-mix(in srgb, var(--mh-card) 75%, transparent)
   );
   box-shadow:
-    0 12px 30px -14px rgb(30 60 120 / 35%),
+    0 12px 30px -14px rgb(120 20 35 / 30%),
     inset 0 1px 0 color-mix(in srgb, var(--mh-card) 100%, transparent);
   font-size: 14.5px;
   font-weight: 500;
@@ -490,10 +557,10 @@
   border-radius: 999px;
   background:
     linear-gradient(var(--mh-card), var(--mh-chip)) padding-box,
-    conic-gradient(from 210deg, #7fa6ff, #c084fc, #f0abfc, #fde68a, #3fe0a8, #7fa6ff) border-box;
+    conic-gradient(from 210deg, #f0485a, #ff8a5c, #fde68a, #ffc46b, #ff7a95, #f0485a) border-box;
   box-shadow:
-    0 0 14px -2px rgb(127 166 255 / 55%),
-    0 0 22px -6px rgb(192 132 252 / 45%);
+    0 0 14px -2px rgb(240 72 90 / 50%),
+    0 0 22px -6px rgb(232 163 61 / 40%);
   pointer-events: none;
   transition:
     transform 0.55s cubic-bezier(0.34, 1.3, 0.4, 1),
@@ -815,8 +882,8 @@
   padding: clamp(110px, 15vh, 150px) var(--mh-gutter) 108px;
   overflow: hidden;
   background:
-    radial-gradient(50% 55% at 72% 42%, rgb(47 107 255 / 10%), transparent 70%),
-    radial-gradient(35% 40% at 92% 85%, rgb(18 192 138 / 10%), transparent 70%), var(--mh-bg);
+    radial-gradient(50% 55% at 72% 42%, rgb(200 16 46 / 11%), transparent 70%),
+    radial-gradient(35% 40% at 92% 85%, rgb(232 163 61 / 14%), transparent 70%), var(--mh-bg);
 }
 
 .mh-hero-row {
@@ -851,7 +918,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--mh-accent-2);
+  background: var(--mh-live);
   animation: mh-pulse 2.2s ease-out infinite;
 }
 
@@ -952,7 +1019,7 @@
   left: 18%;
   width: 46%;
   aspect-ratio: 1;
-  background: radial-gradient(circle at 30% 30%, rgb(47 107 255 / 14%), transparent 70%);
+  background: radial-gradient(circle at 30% 30%, rgb(200 16 46 / 15%), transparent 70%);
 }
 
 .mh-shapes i:nth-child(2) {
@@ -960,7 +1027,7 @@
   left: 48%;
   width: 30%;
   aspect-ratio: 1;
-  background: radial-gradient(circle at 70% 30%, rgb(18 192 138 / 16%), transparent 70%);
+  background: radial-gradient(circle at 70% 30%, rgb(232 163 61 / 18%), transparent 70%);
   animation-delay: -6s;
 }
 
@@ -1165,8 +1232,8 @@
 
   padding: clamp(72px, 9vw, 130px) var(--mh-gutter);
   background:
-    radial-gradient(45% 45% at 100% 0, rgb(47 107 255 / 18%), transparent 70%),
-    radial-gradient(40% 40% at 0 100%, rgb(18 192 138 / 14%), transparent 70%), #0b0d12;
+    radial-gradient(45% 45% at 100% 0, rgb(200 16 46 / 26%), transparent 70%),
+    radial-gradient(40% 40% at 0 100%, rgb(232 163 61 / 15%), transparent 70%), #0b0d12;
   color: #fafbfc;
 }
 
@@ -1187,12 +1254,12 @@
 }
 
 .mh-pb .mh-em {
-  color: #7fa6ff;
+  color: #ff6b7d;
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .mh-pb .mh-em {
-    background-image: linear-gradient(100deg, #7fa6ff, #3fe0a8);
+    background-image: linear-gradient(100deg, #ff6b7d, #f7c56b);
   }
 }
 
@@ -1233,7 +1300,7 @@
 }
 
 .mh-pb-after h3 {
-  color: #2f5bd8;
+  color: #a30d24;
 }
 
 .mh-pb-col ul {
@@ -1273,9 +1340,17 @@
   font-weight: 700;
 }
 
+/* Slate, not red.
+
+   The cross was #FF8A8A on a red wash and the tick opposite it was the
+   blue-to-green accent, so hue carried the meaning. With the accent
+   now crimson, a red cross and a red tick are the same mark twice and
+   the card says nothing. The negative column goes neutral and the
+   positive one keeps the brand: the distinction is chroma against no
+   chroma, which survives at a glance and in greyscale. */
 .mh-pb-now .mh-pb-i {
-  background: rgb(255 99 99 / 14%);
-  color: #ff8a8a;
+  background: rgb(244 246 248 / 10%);
+  color: #98a3b2;
 }
 
 .mh-pb-after .mh-pb-i {
@@ -1340,8 +1415,8 @@
    is the no-JavaScript state and a perfectly good one. */
 .mh-sv {
   background:
-    radial-gradient(45% 40% at 100% 0, rgb(47 107 255 / 10%), transparent 70%),
-    radial-gradient(40% 40% at 0 100%, rgb(18 192 138 / 10%), transparent 70%);
+    radial-gradient(45% 40% at 100% 0, rgb(200 16 46 / 11%), transparent 70%),
+    radial-gradient(40% 40% at 0 100%, rgb(232 163 61 / 12%), transparent 70%);
 }
 
 .mh-sg {
@@ -1413,7 +1488,7 @@
 
 .mh-sg-story li[data-on='true']::before {
   background: var(--mh-accent);
-  box-shadow: 0 0 0 6px rgb(47 107 255 / 16%);
+  box-shadow: 0 0 0 6px rgb(200 16 46 / 16%);
 }
 
 .mh-sg-story li > * {
@@ -1623,7 +1698,7 @@
   border: 1px solid var(--mh-line);
   border-radius: var(--mh-r-tile);
   background:
-    radial-gradient(70% 70% at 50% 0, rgb(47 107 255 / 14%), transparent 70%), var(--mh-card);
+    radial-gradient(70% 70% at 50% 0, rgb(200 16 46 / 13%), transparent 70%), var(--mh-card);
 }
 
 .mh-ab-plate img {
@@ -1762,7 +1837,7 @@
   }
 
   .mh-step:nth-child(even) .mh-step-no {
-    background-image: linear-gradient(120deg, #5b8cff, #2bd49a);
+    background-image: linear-gradient(120deg, #ff6b7d, #f7c56b);
   }
 }
 
@@ -2160,8 +2235,8 @@
   padding: clamp(32px, 5vw, 72px);
   border-radius: var(--mh-r-tile);
   background:
-    radial-gradient(70% 90% at 90% 0, rgb(47 107 255 / 50%), transparent 60%),
-    radial-gradient(60% 80% at 100% 100%, rgb(18 192 138 / 35%), transparent 60%), #0b0d12;
+    radial-gradient(70% 90% at 90% 0, rgb(200 16 46 / 58%), transparent 60%),
+    radial-gradient(60% 80% at 100% 100%, rgb(232 163 61 / 30%), transparent 60%), #0b0d12;
   color: #fff;
 }
 
@@ -2346,14 +2421,17 @@
   --mh-ft-ink: #fafbfc;
   --mh-ft-ink-rgb: 250 251 252;
   --mh-ft-muted: #a3acb9;
-  --mh-ft-acc: 47 107 255;
-  --mh-ft-acc-l: 127 166 255;
-  --mh-ft-acc2: 18 192 138;
-  --mh-ft-lit: 63 224 168;
-  /* The wordmark's vertical gradient: blue at the cap line, deep
-     green at the baseline. */
-  --mh-ft-wt: #2456e6;
-  --mh-ft-wf: #0b3b32;
+  --mh-ft-acc: 200 16 46;
+  --mh-ft-acc-l: 240 72 90;
+  --mh-ft-acc2: 232 163 61;
+  --mh-ft-lit: 255 200 120;
+  /* The wordmark's vertical gradient: crimson at the cap line,
+     burnt amber at the baseline, so the name carries the page's two
+     hues head to foot and sinks into the card rather than sitting on
+     it. Two stops, like every other gradient here, because the hues
+     are neighbours and the whole run between them is a colour. */
+  --mh-ft-wt: #e0233f;
+  --mh-ft-wf: #6b3a05;
   --mh-ft-ang: 118deg;
   --mh-ft-b: 58%;
   /* Written by the client wrapper on pointermove. `--mh-ft-g` is the
@@ -2420,9 +2498,9 @@
 
 .mh-ft-wash {
   background:
-    radial-gradient(55% 70% at 88% 18%, rgb(47 107 255 / 45%), transparent 65%),
-    radial-gradient(50% 60% at 60% 100%, rgb(18 192 138 / 34%), transparent 65%),
-    radial-gradient(35% 45% at 10% 0%, rgb(110 90 255 / 20%), transparent 70%);
+    radial-gradient(55% 70% at 88% 18%, rgb(200 16 46 / 50%), transparent 65%),
+    radial-gradient(50% 60% at 60% 100%, rgb(232 163 61 / 32%), transparent 65%),
+    radial-gradient(35% 45% at 10% 0%, rgb(142 11 32 / 36%), transparent 70%);
 }
 
 .mh-ft-grid {
