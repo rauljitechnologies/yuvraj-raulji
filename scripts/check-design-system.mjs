@@ -53,6 +53,8 @@ const SCOPE = [
   'components/ui/index.tsx',
   'components/relocated.tsx',
   'components/chrome/nav.tsx',
+  'components/chrome/footer.tsx',
+  'components/chrome/footer-lit.tsx',
   'components/chrome/whatsapp-float.tsx',
   'components/homepage-sections/hero.tsx',
   'components/homepage-sections/sections.tsx',

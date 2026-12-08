@@ -70,7 +70,9 @@ export function Page({
         <main id="main" className={scope}>
           {children}
         </main>
-        <SiteFooter />
+        {/* The footer's closing ask, except on /contact/, where the next
+            step is the form the reader is already looking at. */}
+        <SiteFooter cta={active !== 'Contact'} />
         <WhatsAppFloat />
       </div>
       <ContactModalLazy />

@@ -211,7 +211,10 @@ export default function Home() {
           <FinalCta />
         </main>
 
-        <SiteFooter />
+        {/* No ask in the footer here: `FinalCta` above it is the ask, and
+            two dark panels 500px apart both saying "start a project" is
+            what the old footer band did wrong. */}
+        <SiteFooter cta={false} />
         <WhatsAppFloat />
       </div>
     </>
