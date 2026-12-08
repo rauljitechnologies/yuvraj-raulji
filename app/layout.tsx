@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import {
+  Geist,
+  Geist_Mono,
+  Instrument_Serif,
+  Inter,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from 'next/font/google';
 import Script from 'next/script';
 import { UIProvider } from '../components/ui-context';
 import { GA_MEASUREMENT_ID, SITE_URL } from '../lib/site';
@@ -8,6 +15,10 @@ import './globals.css';
    the footer are built out of it and they render on every route, including the
    ones that do not wrap their body in `.yr-page`. */
 import './home.css';
+/* The home system: the floating header and every homepage section.
+   Imported here rather than in app/page.tsx because the header it styles
+   renders on every route. */
+import './mh.css';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -76,6 +87,65 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
+/* ══════════════════════════════════════════════════════════════════════════
+ * THE HOME SYSTEM'S THREE FACES — Geist, Geist Mono, Instrument Serif
+ * ══════════════════════════════════════════════════════════════════════════
+ *
+ * These are loaded ALONGSIDE the three above, not instead of them, and only
+ * app/mh.css resolves them: the floating header and the homepage.
+ *
+ * ── Why both sets, when the note above argues for one ────────────────────
+ *
+ * The homepage was rebuilt to a reference design that is Geist throughout,
+ * with Instrument Serif italic for the one emphasised run in each heading.
+ * Those proportions are the design — Geist's narrow apertures and tight
+ * default tracking are what let a 184px headline sit on three lines at 0.86
+ * line height without the counters closing up, and Plus Jakarta Sans at that
+ * size needs a different clamp, a different tracking and a different line
+ * height to not look broken.
+ *
+ * Swapping the SITE onto Geist was the other option and it was rejected:
+ * BRAND-DESIGN-GUIDELINE.md fixes the three faces, 85 other routes are typed
+ * against them, and scripts/check-contrast.mjs and check-type-scale.mjs both
+ * measure the scale those faces are set on. One page's reference design is
+ * not a reason to re-type the other eighty-five.
+ *
+ * ── What the extra bytes are ─────────────────────────────────────────────
+ *
+ * Three variable subsets, `display: 'swap'`, latin only. next/font serialises
+ * them into a preloaded, self-hosted @font-face with a size-adjusted fallback
+ * computed from the real metrics, so the cost is parallel requests on the
+ * homepage rather than blocking ones, and CLS stays at 0. Interior routes
+ * never ask for a glyph from these families, so the browser never downloads
+ * them there.
+ */
+const geist = Geist({
+  subsets: ['latin'],
+  display: 'swap',
+  /* Variable 100-900. The design uses 500 for links and labels and 600 for
+     every heading and button. */
+  variable: '--font-geist',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  /* One cut. Mono is eyebrows and meta lines at 500, nothing else. */
+  weight: ['500'],
+  variable: '--font-geist-mono',
+});
+
+const instrument = Instrument_Serif({
+  subsets: ['latin'],
+  display: 'swap',
+  /* Italic only, 400. It sets exactly one run per heading and the pull
+     quote in the about section; the roman is never used, so it is not
+     requested. */
+  weight: ['400'],
+  style: ['italic'],
+  variable: '--font-serif-display',
+});
+
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
@@ -106,7 +176,10 @@ const isProd = process.env.NODE_ENV === 'production';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} ${geist.variable} ${geistMono.variable} ${instrument.variable}`}
+    >
       <body className="bg-ground text-ink font-body overflow-x-hidden">
         {/* The GTM noscript iframe stood here. It went with the container.
             See the note above the tag scripts at the bottom of this file. */}

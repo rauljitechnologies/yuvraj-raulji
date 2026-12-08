@@ -3,18 +3,19 @@ import { SiteFooter } from '../components/chrome/footer';
 import { WhatsAppFloat } from '../components/chrome/whatsapp-float';
 import { SiteNav } from '../components/chrome/nav';
 import { Hero } from '../components/homepage-sections/hero';
-import { NO_SCRIPT_REVEAL_CSS } from '../components/homepage-sections/rv';
 import {
-  AboutExperience,
-  FaqContact,
-  Insights,
+  About,
+  Clients,
+  Faq,
+  Figures,
+  Notes,
   Problems,
   Process,
-  ProofStrip,
+  Reviews,
   SelectedWork,
   Services,
 } from '../components/homepage-sections/sections';
-import { FinalCta, Testimonials } from '../components/homepage-sections/closing';
+import { FinalCta } from '../components/homepage-sections/closing';
 import { JsonLd } from '../components/json-ld';
 import { brandHomeSchema, HOME_DESCRIPTION } from '../lib/schema-brand';
 import { OG_IMAGE, SITE_URL } from '../lib/site';
@@ -85,129 +86,79 @@ export const metadata: Metadata = {
 };
 
 /**
- * Home.
- *
- * The section order is section 4 of the brief, and the list below carries a
- * line per section saying what it does. The sections themselves, and the
- * ground each one sits on, are in components/homepage-sections/sections.tsx.
- * In short: the page answers who, what can be bought, whether it has been
- * built before, and what to do next, in that order, because that is the order
- * a buyer asks.
- *
- * Rendering. Every section is a server component reading module-scope data, so
- * this page prerenders to static HTML at build time (next.config.mjs sets
- * `output: 'export'`, which is prerender-at-build rather than
- * render-per-request; there is no Node server in front of it). The only
- * JavaScript the page ships is the Motion scroll-reveal wrappers and the
- * contact form.
- */
-/**
  * ══════════════════════════════════════════════════════════════════════════
- * HOME — nine sections
+ * HOME — twelve sections
  * ══════════════════════════════════════════════════════════════════════════
+ *
+ * This page was rebuilt to a reference design: a floating pill header over a
+ * full-height type-led hero, a masked marquee, four figure tiles, an ink
+ * before/after card, services as six chapters threaded on a scroll-filled
+ * rail, a work carousel, an about plate, a snap rail of process cards, the
+ * reviews wall, a `<details>` FAQ, three article cards and a closing band.
+ *
+ * Everything it paints with is in app/mh.css, and the note at the top of that
+ * file says why the design is a stylesheet of named classes rather than
+ * Tailwind utilities.
  *
  * ── THE ORDER, AND WHAT IT ANSWERS ───────────────────────────────────────
  *
  * A buyer arrives with four questions and about eight seconds: who is this,
- * what can I buy, has he built it before, and what do I do next. Nine
+ * what can I buy, has he built it before, and what do I do next. Twelve
  * sections, each answering one of those or removing one objection to it:
  *
- *   1  Hero              who, what the work produces, and one next step
- *   2  Proof strip       the hero's claim, in five checkable figures
- *   3  Selected work     has he built it before
- *   4  Services          what can actually be bought
- *   5  Problems I solve  the symptom the reader arrived with
- *   6  About + record    who is behind it, and the employment history
- *   7  Process           how an engagement runs, so the risk is legible
- *   8  Insights          evidence of thinking, for a reader not ready to buy
- *   9  Testimonials      reassurance, once the information is in
- *  10  FAQ               the last objections
- *  11  Closing CTA       the ask
+ *    1  Hero          who, what the work produces, and one next step
+ *    2  Marquee       the sectors and the stack, moving, as a trust row
+ *    3  Figures       the hero's claim in four checkable numbers
+ *    4  Problems      the symptom the reader arrived with, and its answer
+ *    5  Services      what can actually be bought, as six chapters
+ *    6  Work          has he built it before
+ *    7  About         who is behind it
+ *    8  Process       how an engagement runs, so the risk is legible
+ *    9  Reviews       social proof — and see the note in sections.tsx
+ *   10  FAQ           the last objections
+ *   11  Notes         evidence of thinking, for a reader not ready to buy
+ *   12  Closing band  the ask
  *
- * Eleven, not nine. The redesign brief adds the testimonials section and the
- * closing CTA band; nothing was removed to make room, because the nine that
- * were here each answer something and the two new ones answer the two
- * questions left at the bottom of the page: "has anyone else trusted this
- * person" and "what exactly do I do now".
- *
- * ── THE GROUND ────────────────────────────────────────────────────────────
- *
- * One theme, two ink bands: section 1 and section 11. Everything between is
- * warm paper. The nine-band alternation this replaced is written up on
- * `Section` in components/ui/index.tsx, along with why it went.
- *
- * Services is fourth, not twelfth. That is the one ordering change worth
- * calling out: on the previous page a buyer passed the problems, the figures,
- * a four-area capability matrix, a 32-item technology grid, an AI position,
- * six case studies, a solid-red belief band and nine reasons before reaching
+ * Services is fifth, not twelfth. That is the one ordering decision worth
+ * calling out: on the page this replaced a buyer passed the problems, the
+ * figures, a four-area capability matrix, a 32-item technology grid, an AI
+ * position, six case studies, a belief band and nine reasons before reaching
  * the first list of things that could be bought. Eleven sections ahead of the
  * offer is the most expensive thing on a page whose objective is enquiries.
  *
- * ── THE BACKGROUND RULE ──────────────────────────────────────────────────
+ * ── THE GROUND ───────────────────────────────────────────────────────────
  *
- *   1 Hero              DARK
- *   2 Proof strip       DARK
- *   3 Selected work     LIGHT
- *   4 Services          DARK
- *   5 Problems          LIGHT
- *   6 About + record    DARK
- *   7 Process           LIGHT
- *   8 Insights          DARK
- *   9 FAQ + close       LIGHT
+ * Two ink bands — section 4 and section 12 — and paper everywhere else, with
+ * individual tiles inverted inside the figure block and the process rail so
+ * the rhythm is carried by the cards rather than by the sections. The strict
+ * light/dark alternation this replaced is written up on `Section` in
+ * components/ui/index.tsx, which the other 85 routes still use.
  *
- * Sections 1 and 2 are both dark because they are one opening unit: the hero
- * makes the claim and the strip evidences it, and a band boundary between
- * them would split one argument in half. From section 3 the ground strictly
- * alternates, starting light: for n >= 3, LIGHT when n is odd.
+ * `Section`, `Container` and the Motion reveal wrappers are deliberately NOT
+ * used here. They own a ground, a 1200px shell and a 65ch measure, and this
+ * design has a 1376px shell, a clamped gutter and full-bleed marquees; asking
+ * them to express that meant overriding every prop they have.
  *
- * The rule is enforced by the `tone` prop on `Section`
- * (components/ui/index.tsx), which is the only thing on the site that sets a
- * ground. The full reasoning is in that component's note; the short version
- * is that the previous page ran dark, dark, light, light, dark, light, light,
- * light, dark, RED, dark, dark, light, dark, dark, dark, light, dark, which
- * is not a rhythm, and the solid-red band in the middle of it read as a
- * different website.
+ * ── WHERE THE SECTIONS THAT WENT STILL LIVE ──────────────────────────────
  *
- * ── WHERE THE OTHER ELEVEN SECTIONS WENT ─────────────────────────────────
- *
- * Nothing was deleted. The content lives in lib/ and never moved; what moved
- * is which page reads it:
- *
- *   Capabilities (4 areas)        -> /expertise/
- *   Ecosystem (32 technologies)   -> /expertise/
- *   AI & automation (8 tracks)    -> /ai/            (new route)
- *   Why (the red belief band)     -> /about/
- *   Why work with me (9 reasons)  -> /about/
- *   Certification                 -> /about/
- *   Remote collaboration          -> /how-we-work/   (new route)
- *   Engagement models (7)         -> /how-we-work/   (new route)
- *   Technology partner argument   -> /how-we-work/
- *   FAQs 7 to 14                  -> /faq/           (new route)
- *   Contact form                  -> /contact/, which already carried it
- *
- * The three sections that were already on the page in a longer form, and are
- * now sliced, keep their full version at the destination: /work/ renders all
- * six case studies against this page's three, /services/ all seventeen
- * against six, /insights/ every article against three, and /faq/ the other
- * eight questions. Every slice is taken against a named constant or the
- * array's own order, never a magic number, so the two halves cannot overlap
- * or leave a gap.
- *
- * The marquee is gone outright: an infinite horizontally scrolling ticker of
- * eight `SPECIALTIES`, `aria-hidden`, rendered twice inside a `w-max` track
- * at the foot of the hero. The eight terms are real text on /expertise/.
+ * Nothing was deleted. The content is in lib/ and never moved; what moved is
+ * which page reads it. Capabilities and the ecosystem are on /expertise/, the
+ * AI tracks on /ai/, the nine reasons and the certification on /about/,
+ * engagement models on /how-we-work/, FAQs 7 to 14 on /faq/, and the contact
+ * form on /contact/. Each slice is taken against a named constant or the
+ * array's own order — `HOME_FAQ_COUNT`, `WRITING`, `PROJECTS` — never a magic
+ * number, so the two halves cannot overlap or leave a gap.
  *
  * ── RENDERING ────────────────────────────────────────────────────────────
  *
- * Every section is a server component reading module-scope data, so this page
- * prerenders to static HTML at build time: next.config.mjs sets
- * `output: \'export\'`, which is prerender-at-build rather than
- * render-per-request, and there is no Node server in front of it.
+ * Every section is a server component reading module-scope data, so the page
+ * prerenders to static HTML: next.config.mjs sets `output: 'export'`, which
+ * is prerender-at-build rather than render-per-request, and there is no Node
+ * server in front of it.
  *
- * The JavaScript the page ships is the header (scroll state and the
- * hamburger), the Motion scroll-reveal wrappers below the fold, and the
- * floating WhatsApp button. The hero animates from a CSS keyframe and the FAQ
- * is a native `<details>`, so neither waits on the bundle.
+ * The JavaScript it ships is the header (one scroll listener, the lens and
+ * the sheet), the work carousel, the services rail and the floating WhatsApp
+ * button. Nothing above the fold waits on any of it.
  */
 export default function Home() {
   return (
@@ -215,47 +166,48 @@ export default function Home() {
       <JsonLd data={brandHomeSchema()} />
 
       {/*
-        Motion writes its `initial` state into the server-rendered markup, so
-        every reveal ships as `opacity:0`. Crawlers read the DOM and are
-        unaffected, but a reader with JavaScript off would get a blank page.
-        This switches all of it back on, and never loads when scripting works.
+        No reveal failsafe here any more.
+
+        This page had a <noscript> block switching `.yr-rv` back on, because
+        the Motion wrappers serialise `opacity: 0` into the exported HTML and
+        clear it after hydration and an IntersectionObserver — so a reader
+        with a failed chunk got a painted but empty page.
+
+        Nothing on this page reveals from Motion now. Every section is
+        painted on the first frame; the only two client components are the
+        work carousel and the services rail, and both render readable
+        content before their JavaScript arrives (the carousel shows slide
+        one, the rail shows all six chapters at full opacity). There is
+        nothing left to fail open.
       */}
-      <noscript>
-        <style dangerouslySetInnerHTML={{ __html: NO_SCRIPT_REVEAL_CSS }} />
-      </noscript>
 
       {/*
-        `overflow-x-clip` and not `overflow-x-hidden`.
+        `overflow-x: clip` and not `hidden`.
 
         Both suppress a horizontal scrollbar and neither prevents the
-        overflow, which is the state the audit found this page in: `clip` here
-        and `hidden` on <body> meant `document.scrollWidth` could exceed
-        `clientWidth` with nothing visible to show it. It is kept as the last
-        line of defence rather than the first: every section is now inside one
-        1200px `Container`, the case-study carousel that leaked 1250px of
-        scroll is a grid, and scripts/check-overflow.mjs measures the exported
-        HTML with both classes stripped so a regression is a build failure
-        rather than something a reader finds.
+        overflow, which is the state the audit found this page in. It is the
+        last line of defence rather than the first: the carousel that leaked
+        1,250px of horizontal scroll is six slides stacked in one grid cell
+        now (see the note in components/homepage-sections/interactive.tsx),
+        the marquees are masked tracks inside `overflow: hidden` rows, and
+        scripts/check-overflow.mjs measures the exported HTML with both
+        classes stripped so a regression fails the build.
       */}
-      <div className="bg-ground font-body text-ink [overflow-x:clip]">
+      <div className="mh-main [overflow-x:clip]">
         <SiteNav />
 
         <main id="main">
           <Hero />
-          <ProofStrip />
-          <SelectedWork />
-          <Services />
+          <Clients />
+          <Figures />
           <Problems />
-          <AboutExperience />
+          <Services />
+          <SelectedWork />
+          <About />
           <Process />
-          <Insights />
-          {/* Social proof immediately before the close: a reader who has
-              reached this far has the information and needs the reassurance,
-              which is the one job a testimonial does. */}
-          <Testimonials />
-          <FaqContact />
-          {/* The second and last ink band. See the alternation note on
-              `Section` in components/ui/index.tsx. */}
+          <Reviews />
+          <Faq />
+          <Notes />
           <FinalCta />
         </main>
 

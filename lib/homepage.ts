@@ -850,3 +850,217 @@ export const RESULT_CHIPS: Record<string, string> = {
   'plant-store': 'LCP 1.2s',
   'sports-nutrition': '+24% AOV',
 };
+
+/* ═══════════════════════════════════════════════════════════════
+   THE HOME SYSTEM
+   ═══════════════════════════════════════════════════════════════
+
+   The constants below were added when the homepage was rebuilt to the
+   reference design in app/mh.css. They are here, in lib/, for the same
+   reason everything else on this page is: a sentence a visitor reads is
+   content, and content that lives in a component cannot be checked
+   against the record in lib/career.ts or reused by /services/.
+
+   Nothing here carries a figure. Every number on the page still comes
+   from `STATS`, which derives from `CAREER_STATS`. */
+
+export type BeforeAfter = {
+  /** The symptom, as the person with the problem would say it. */
+  now: { title: string; note: string };
+  /** What replaces it. One sentence, and no figure. */
+  after: string;
+};
+
+/**
+ * Four rows, read across.
+ *
+ * The left column is the state the reader arrived in and the right column
+ * is what the work puts there instead, and the two are paired on purpose:
+ * a problems list with no answer beside it is a page telling a visitor
+ * their site is bad.
+ *
+ * Four, not nine. `PROBLEMS` above has nine and they are all real, but the
+ * card sets `grid-auto-rows: 1fr` on both columns so row n on the left
+ * aligns with row n on the right, and nine rows of that is a 1,100px wall
+ * before the reader reaches a single service. These four are the ones that
+ * come up first in an actual audit conversation.
+ */
+export const BEFORE_AFTER: readonly BeforeAfter[] = [
+  {
+    now: {
+      title: 'It passes the lab score and still feels slow',
+      note: 'A green Lighthouse run on a desktop says nothing about a real phone on a real network.',
+    },
+    after: 'Performance measured on real devices, against the journey that earns the order.',
+  },
+  {
+    now: {
+      title: 'Traffic arrives and does not buy',
+      note: 'The analytics say where people stop. They do not say why, so nothing gets fixed.',
+    },
+    after: 'Checkout and search instrumented, so the drop-off has a cause you can act on.',
+  },
+  {
+    now: {
+      title: 'Search spends its budget on the wrong pages',
+      note: 'Facets, filters and duplicates indexed; the pages you sell from, crawled last.',
+    },
+    after: 'A crawl and an index that match the catalogue you actually want found.',
+  },
+  {
+    now: {
+      title: 'Stock, price and orders sync by script',
+      note: 'Integrations written one at a time, so every schema change on either side is an outage.',
+    },
+    after: 'ERP and CRM integration built as a contract, with retries and a place to look when it fails.',
+  },
+];
+
+export type Chapter = {
+  /** "Chapter 1 · Build" — the number is positional, so it is derived. */
+  name: string;
+  /** The sentence the chapter turns on, set at display size. */
+  title: string;
+  /** The body, with the service links inside it rather than beside it. */
+  body: readonly (string | { text: string; href: string })[];
+};
+
+/**
+ * Six chapters, one connected story.
+ *
+ * ── Why this shape rather than a services grid ───────────────────────────
+ *
+ * A grid of service cards asks the reader to work out which one they need.
+ * This asks one question per chapter in the order a business hits them —
+ * build it, get it found, get it to convert, connect it to the back office,
+ * measure it, scale it — and the service links sit inside the prose, so the
+ * anchor text is the service's own name in a sentence about the problem it
+ * solves. That is also the only link shape worth anything to a search
+ * engine, which is why the hubs are linked from here at all.
+ *
+ * Every `href` is a route that exists. scripts/check-links.mjs fails the
+ * build on one that does not, which is the check that stops this list
+ * drifting as the service pages are renamed.
+ */
+export const CHAPTERS: readonly Chapter[] = [
+  {
+    name: 'Build',
+    title: 'It starts with a platform you are not fighting.',
+    body: [
+      'The platform decision comes before the build. ',
+      { text: 'Magento 2 and Adobe Commerce', href: '/magento/' },
+      ' for a complex catalogue, B2B pricing or multi-store; ',
+      { text: 'Shopify and Shopify Plus', href: '/shopify/' },
+      ' where speed of launch matters more than control; ',
+      { text: 'WooCommerce', href: '/woocommerce/' },
+      ' where the content is the storefront.',
+    ],
+  },
+  {
+    name: 'Get found',
+    title: 'Then people have to be able to find it.',
+    body: [
+      'Technical SEO on a commerce site is an architecture job: crawl budget, index control, templates and Core Web Vitals on real devices. An ',
+      { text: 'eCommerce audit', href: '/ecommerce-audit/' },
+      ' is where that usually starts, because the list of what is costing the most is shorter than the list of what could be improved.',
+    ],
+  },
+  {
+    name: 'Convert',
+    title: 'A visitor arrives. What happens next?',
+    body: [
+      'Search that reads intent instead of matching strings, product pages that answer the question before it is asked, and a checkout that does not lose the customer the first forty steps earned. ',
+      { text: 'AI search', href: '/ai-search/' },
+      ' and ',
+      { text: 'AI commerce', href: '/ai-commerce/' },
+      ' are where most of that work now is.',
+    ],
+  },
+  {
+    name: 'Integrate',
+    title: 'The storefront is the smallest part of the system.',
+    body: [
+      'Stock, price, orders, returns and customers live in an ERP, a CRM and a warehouse, and the commerce platform has to agree with all of them. ',
+      { text: 'Headless commerce', href: '/headless-commerce/' },
+      ' and a ',
+      { text: 'Next.js', href: '/nextjs/' },
+      ' storefront are a means to that, not the point of it.',
+    ],
+  },
+  {
+    name: 'Measure',
+    title: 'After that you can stop guessing.',
+    body: [
+      'Event tracking you can defend, funnels that match the real journey, and ',
+      { text: 'product analytics', href: '/mixpanel/' },
+      ' that answer a question someone actually asked. Numbers nobody trusts are worse than none: they move decisions anyway.',
+    ],
+  },
+  {
+    name: 'Scale',
+    title: 'And then the next stage does not start again.',
+    body: [
+      'Automation of the work that absorbs people who should be doing something else, with ',
+      { text: 'AI automation', href: '/ai-automation/' },
+      ' kept to processes that are documented and reviewable, and ',
+      { text: 'digital transformation', href: '/digital-transformation/' },
+      ' sequenced so each step pays for the next.',
+    ],
+  },
+];
+
+/**
+ * What the reader is handed at the end of each step of `APPROACH`.
+ *
+ * Keyed by the step's `no` rather than its name, because the names are
+ * copy and the numbers are the record. Kept separate from `APPROACH`
+ * itself so /how-we-work/, which renders the same five steps as prose,
+ * does not have to render a deliverable chip it has no room for.
+ */
+export const APPROACH_DELIVERABLE: Record<string, string> = {
+  '01': 'a written picture of the system as it is',
+  '02': 'the issues ranked by what they cost',
+  '03': 'a sequence, and what each step unblocks',
+  '04': 'changes shipped, and the measurement around them',
+  '05': 'architecture that carries the next stage',
+};
+
+/**
+ * The two marquee rows under the hero.
+ *
+ * ── Why these are words and not logos ────────────────────────────────────
+ *
+ * The reference design runs eighteen client logos here. Nine years of this
+ * work was done as an employee of four companies, so the brands belong to
+ * those employers and their clients: putting their marks on a personal site
+ * under a heading like "our clients" states a commercial relationship that
+ * does not exist. CONTENT-PRINCIPLES.md §1 rules it out and it would be
+ * wrong without the rule.
+ *
+ * What is true is the sectors the platforms served and the stack they were
+ * built on, both already on /work/ and /expertise/. So the row says that,
+ * and the heading says what it is.
+ */
+export const MARQUEE_SECTORS = [
+  'Fashion · D2C',
+  'Sports nutrition',
+  'Horticulture',
+  'B2B procurement',
+  'Multi-category marketplace',
+  'Engineering manufacture',
+  'Health & fitness',
+  'Food & beverage',
+  'Industrial supply',
+] as const;
+
+export const MARQUEE_STACK = [
+  'Magento 2',
+  'Adobe Commerce',
+  'Shopify Plus',
+  'WooCommerce',
+  'Next.js',
+  'React',
+  'GraphQL',
+  'Varnish',
+  'Generative AI',
+] as const;
