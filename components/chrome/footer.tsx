@@ -166,8 +166,13 @@ type Item = { href: string; label: string };
  * A labelled column of links.
  *
  * `--mh-ft-d` staggers the reveal: the label strikes, then its rows fade up
- * 70ms apart. `base` is where the column starts in that sequence, so the
+ * 25ms apart. `base` is where the column starts in that sequence, so the
  * four columns cascade left to right instead of arriving together.
+ *
+ * 25ms and not 70. At 70 the last row of the last column was 1,470ms behind
+ * the first, and on a phone — where the columns stack rather than sit side
+ * by side — a reader was looking straight at an invisible "Contact". See the
+ * note on `.mh-ft-fade` in app/mh.css.
  *
  * The label is a `p` and not an `h2`. It used to be a heading, and a footer
  * on 91 pages that puts four more headings into every document outline
@@ -186,7 +191,7 @@ function Column({ id, heading, items, base }: { id: string; heading: string; ite
           <li
             key={item.href}
             className="mh-ft-fade"
-            style={{ '--mh-ft-d': `${base + 70 * (k + 1)}ms` } as React.CSSProperties}
+            style={{ '--mh-ft-d': `${base + 25 * (k + 1)}ms` } as React.CSSProperties}
           >
             <Link href={item.href} className="mh-ft-link">
               <span className="mh-ft-link-t">{item.label}</span>
@@ -242,11 +247,11 @@ export function SiteFooter({ cta = true }: { cta?: boolean } = {}) {
 
       <div className="mh-ft-inner" style={{ '--mh-ft-cols': 4 } as React.CSSProperties}>
         <div className="mh-ft-col">
-          <p className="mh-ft-label" style={{ '--mh-ft-d': '70ms' } as React.CSSProperties}>
+          <p className="mh-ft-label" style={{ '--mh-ft-d': '40ms' } as React.CSSProperties}>
             © {year} {NAME}
           </p>
 
-          <p className="mh-ft-lead mh-ft-fade" style={{ '--mh-ft-d': '140ms' } as React.CSSProperties}>
+          <p className="mh-ft-lead mh-ft-fade" style={{ '--mh-ft-d': '80ms' } as React.CSSProperties}>
             Commerce platforms that <span>hold up under the catalogue, the traffic and the back office behind them.</span>
           </p>
 
@@ -255,7 +260,7 @@ export function SiteFooter({ cta = true }: { cta?: boolean } = {}) {
               <li
                 key={social.label}
                 className="mh-ft-fade"
-                style={{ '--mh-ft-d': `${210 + 70 * k}ms` } as React.CSSProperties}
+                style={{ '--mh-ft-d': `${120 + 25 * k}ms` } as React.CSSProperties}
               >
                 <a
                   className="mh-ft-soc"
@@ -287,26 +292,26 @@ export function SiteFooter({ cta = true }: { cta?: boolean } = {}) {
           </ul>
 
           <div className="mh-ft-credits">
-            <p className="mh-ft-fade" style={{ '--mh-ft-d': '560ms' } as React.CSSProperties}>
+            <p className="mh-ft-fade" style={{ '--mh-ft-d': '250ms' } as React.CSSProperties}>
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>
             </p>
-            <p className="mh-ft-fade" style={{ '--mh-ft-d': '630ms' } as React.CSSProperties}>
+            <p className="mh-ft-fade" style={{ '--mh-ft-d': '285ms' } as React.CSSProperties}>
               <b>{CONTACT.location}</b> · IST, GMT+5:30
             </p>
-            <p className="mh-ft-fade" style={{ '--mh-ft-d': '700ms' } as React.CSSProperties}>
+            <p className="mh-ft-fade" style={{ '--mh-ft-d': '320ms' } as React.CSSProperties}>
               {FOOTER_TAGLINE} · <Link href="/privacy-policy/">Privacy policy</Link>
             </p>
           </div>
         </div>
 
-        <Column id="ft-explore" heading="Explore" items={EXPLORE} base={770} />
-        <Column id="ft-engage" heading="Engage" items={ENGAGE} base={840} />
-        <Column id="ft-platforms" heading="Platforms" items={PLATFORM_LINKS} base={910} />
+        <Column id="ft-explore" heading="Explore" items={EXPLORE} base={140} />
+        <Column id="ft-engage" heading="Engage" items={ENGAGE} base={200} />
+        <Column id="ft-platforms" heading="Platforms" items={PLATFORM_LINKS} base={260} />
         <Column
           id="ft-practice"
           heading="Practice"
           items={[...AI_LINKS, ...PILLAR_LINKS]}
-          base={980}
+          base={320}
         />
       </div>
 
@@ -330,7 +335,7 @@ export function SiteFooter({ cta = true }: { cta?: boolean } = {}) {
               <span
                 key={`${ch}-${k}`}
                 className="mh-ft-lw"
-                style={{ '--mh-ft-d': `${260 + 75 * k}ms` } as React.CSSProperties}
+                style={{ '--mh-ft-d': `${200 + 35 * k}ms` } as React.CSSProperties}
               >
                 <span className="mh-ft-l">{ch === ' ' ? ' ' : ch}</span>
               </span>

@@ -18,22 +18,34 @@ import { useEffect, useRef, useState } from 'react';
  * in footer.tsx becomes client code by being passed through here: children
  * are rendered on the server and arrive as already-built nodes.
  *
- * ── 1. The reveal ───────────────────────────────────────────────────────
+ * ── 1. The reveal, and why the attribute is absent on the server ────────
  *
- * `data-in="false"` on the server, so the exported HTML has the labels'
- * rules at `scaleX(0)`, the rows at `opacity: 0` and the wordmark's letters
- * pushed 85% below their line. One IntersectionObserver at a 15% threshold
- * flips it to `true` the first time the card comes into view, and then
- * disconnects: this is a one-shot entrance, not a state that tracks scroll.
+ * The obvious build renders `data-in="false"` and has an
+ * IntersectionObserver flip it to `true`. That was the first version and it
+ * has one failure mode, and it is the same one the homepage's old Motion
+ * wrappers had and were removed for: if the bundle never arrives — a failed
+ * chunk, a blocked script, a tab the browser threw away the observer in —
+ * `data-in` stays `false` and the entire footer is permanently invisible.
+ * Every link on the site, gone, on a page that otherwise rendered.
  *
- * The failure mode worth naming is the one the homepage's old Motion
- * wrappers had — if the bundle never arrives, `data-in` stays `false` and
- * the footer is permanently invisible. Two things prevent it. The observer
- * fires on mount with the element already on screen, so a footer in view
- * when the script loads reveals immediately. And `prefers-reduced-motion`
- * is handled in CSS, not here: that block sets the revealed values under
- * `[data-in='false']` directly, so a reduced-motion reader sees the finished
- * footer whether or not anything runs.
+ * So the attribute is ABSENT in the exported HTML, and app/mh.css only
+ * hides anything under `[data-in='false']`. No script, no attribute,
+ * finished footer. The hidden state is something the client opts INTO:
+ *
+ *   mount, footer already on screen   leave it alone, nothing to animate,
+ *                                     and nothing can flash because it is
+ *                                     already in its final state
+ *   mount, footer below the fold      set `data-in="false"`, observe, flip
+ *                                     to `true` when it arrives
+ *
+ * The one frame between those two renders is the reason the check is "is it
+ * below the fold": in the only case where the attribute is added, the
+ * element the browser repaints is off screen, so the arming is invisible.
+ *
+ * `prefers-reduced-motion` is handled in CSS rather than here for the same
+ * reason — that block resets the revealed values under `[data-in='false']`
+ * directly, so a reduced-motion reader sees the finished footer whichever
+ * branch runs.
  *
  * ── 2. The glow ─────────────────────────────────────────────────────────
  *
@@ -50,18 +62,33 @@ import { useEffect, useRef, useState } from 'react';
  * The listener is attached to the element through React rather than to the
  * window, so it only runs while the pointer is actually over the footer.
  */
+/**
+ * `open`  no attribute, finished footer. The server state, and the state a
+ *         reader without the bundle keeps.
+ * `armed` `data-in="false"`, everything hidden, waiting for the observer.
+ * `in`    `data-in="true"`, the cascade runs.
+ */
+type Mode = 'open' | 'armed' | 'in';
+
 export function FooterLit({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLElement | null>(null);
-  const [shown, setShown] = useState(false);
+  const [mode, setMode] = useState<Mode>('open');
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
+    /* Already on screen: there is nothing to reveal, and arming it now
+       would hide a footer the reader is looking at and then fade it back
+       in. Leave it finished. */
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    setMode('armed');
+
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setShown(true);
+          setMode('in');
           io.disconnect();
         }
       },
@@ -84,7 +111,7 @@ export function FooterLit({ children }: { children: React.ReactNode }) {
     <footer
       ref={ref}
       className="mh-ft"
-      data-in={shown}
+      data-in={mode === 'open' ? undefined : mode === 'in'}
       onPointerMove={move}
       onPointerLeave={(e) => e.currentTarget.style.setProperty('--mh-ft-g', '0')}
     >

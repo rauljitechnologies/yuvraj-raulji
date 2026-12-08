@@ -2607,17 +2607,29 @@
   background: linear-gradient(90deg, rgb(var(--mh-ft-acc) / 55%), rgb(var(--mh-ft-acc) / 20%));
   transform: scaleX(var(--mh-ft-line, 1));
   transform-origin: 0 50%;
-  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) var(--mh-ft-d, 0ms);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) var(--mh-ft-d, 0ms);
 }
 
 .mh-ft[data-in='false'] .mh-ft-label::after {
   --mh-ft-line: 0;
 }
 
+/* The cascade, and why it is short.
+
+   This ran at 0.9s with delays up to 1,470ms, which on a desktop reads
+   as one sweep across four columns side by side and on a phone is a
+   bug: the columns are stacked there, so a reader is looking straight
+   at "FAQ" and "Contact" while they are still at `opacity: 0`, and
+   the last row of the last column does not finish until 2.4s after
+   the footer scrolls into view.
+
+   0.55s with a 25ms step puts the whole cascade inside a second. The
+   effect at desktop width is the same sweep; the difference is only
+   that it is over before anyone has to wait for it. */
 .mh-ft-fade {
   transition:
-    opacity 0.9s ease var(--mh-ft-d, 0ms),
-    translate 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) var(--mh-ft-d, 0ms);
+    opacity 0.55s ease var(--mh-ft-d, 0ms),
+    translate 0.55s cubic-bezier(0.2, 0.7, 0.1, 1) var(--mh-ft-d, 0ms);
 }
 
 .mh-ft[data-in='false'] .mh-ft-fade {
@@ -2905,7 +2917,7 @@
 .mh-ft-lw {
   display: inline-block;
   translate: 0 0;
-  transition: translate 1.25s cubic-bezier(0.16, 0.84, 0.2, 1) var(--mh-ft-d, 0ms);
+  transition: translate 0.95s cubic-bezier(0.16, 0.84, 0.2, 1) var(--mh-ft-d, 0ms);
 }
 
 .mh-ft[data-in='false'] .mh-ft-lw {
