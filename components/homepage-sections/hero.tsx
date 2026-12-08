@@ -86,7 +86,8 @@ export function Hero() {
         <div className="mh-hero-foot">
           <p className="mh-lead">
             I plan, architect and build fast, search-ready commerce on Magento 2, Adobe Commerce,
-            Shopify Plus, WooCommerce, Next.js and headless.
+            Shopify Plus, WooCommerce, Next.js, React and headless, with generative AI and
+            automation on top of it.
           </p>
 
           <div className="mh-ctas">
