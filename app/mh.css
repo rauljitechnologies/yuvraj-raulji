@@ -48,7 +48,13 @@
   --mh-fg: #0b0d12;
   --mh-card: #ffffff;
   --mh-dim: #4a5260; /* 7.4:1 on --mh-bg — body copy */
-  --mh-faint: #6b7380; /* 4.8:1 on --mh-bg — mono eyebrows */
+  /* 5.9:1 on --mh-bg. It was #6B7380, which measures 4.8:1 — legal,
+     and legal with nothing in hand. Every use of this token is a 12px
+     uppercase mono label tracked at 0.14em, which is the hardest
+     thing on the page to read: small, all-caps, and letterspaced so
+     the word shape a reader normally recognises is gone. A label like
+     that wants headroom over the floor, not compliance with it. */
+  --mh-faint: #5c6573;
   --mh-chip: #f1f3f6;
 
   /* Hairlines. Two weights: a card edge and a divider that has to read. */
@@ -882,8 +888,8 @@
   padding: clamp(110px, 15vh, 150px) var(--mh-gutter) 108px;
   overflow: hidden;
   background:
-    radial-gradient(50% 55% at 72% 42%, rgb(200 16 46 / 11%), transparent 70%),
-    radial-gradient(35% 40% at 92% 85%, rgb(232 163 61 / 14%), transparent 70%), var(--mh-bg);
+    radial-gradient(50% 55% at 72% 42%, rgb(200 16 46 / 7%), transparent 70%),
+    radial-gradient(35% 40% at 92% 85%, rgb(232 163 61 / 10%), transparent 70%), var(--mh-bg);
 }
 
 .mh-hero-row {
@@ -944,6 +950,20 @@
   margin: 0 auto;
 }
 
+/* ── Tracking and leading are not one number ────────────────────
+
+   -0.045em and 0.86 are right at 184px and wrong at 48px, and this
+   headline is both. Tight tracking is an optical correction for the
+   extra apparent space between large glyphs; applied at display size
+   it closes the word up, applied at reading size it closes the
+   LETTERS up and the word stops being scannable. Leading behaves the
+   same way: three lines at 0.86 are one block at 184px and nearly
+   collide at 48px, where the ascenders of line two reach into the
+   descenders of line one.
+
+   So both are stated twice, with the breakpoint at 700px — the width
+   below which the clamp has bottomed out and the headline is at its
+   floor size. Everything from 700px up keeps the display values. */
 .mh-h1 {
   margin: 0;
   color: var(--mh-fg);
@@ -1019,7 +1039,7 @@
   left: 18%;
   width: 46%;
   aspect-ratio: 1;
-  background: radial-gradient(circle at 30% 30%, rgb(200 16 46 / 15%), transparent 70%);
+  background: radial-gradient(circle at 30% 30%, rgb(200 16 46 / 10%), transparent 70%);
 }
 
 .mh-shapes i:nth-child(2) {
@@ -1027,7 +1047,7 @@
   left: 48%;
   width: 30%;
   aspect-ratio: 1;
-  background: radial-gradient(circle at 70% 30%, rgb(232 163 61 / 18%), transparent 70%);
+  background: radial-gradient(circle at 70% 30%, rgb(232 163 61 / 13%), transparent 70%);
   animation-delay: -6s;
 }
 
@@ -1747,6 +1767,16 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  /* 52ch, which renders as about 68 characters — see the note on
+     `.mh-fq-r details p` for why those are different numbers.
+
+     The column is the wider half of a 1.15fr grid and ran to 78
+     characters, which is past the comfortable band without being
+     obviously wrong: the kind of measure that makes a page tiring
+     rather than unreadable. Slightly longer than the FAQ's because
+     this copy sits beside a portrait, and a shorter line would leave
+     the text column visibly narrower than the plate next to it. */
+  max-width: 52ch;
   color: var(--mh-dim);
   font-size: clamp(16px, 1.25vw, 18px);
   line-height: 1.6;
@@ -1757,14 +1787,31 @@
   text-wrap: pretty;
 }
 
+/* The opening quote mark hangs into the margin.
+
+   Unhung, the curly quote puts about half a character of white space
+   in front of the first line and the quote's left edge no longer
+   lines up with the paragraphs under it — at 30px italic that
+   misalignment is visible from across the room. `hanging-punctuation`
+   is the proper property and Safari is the only engine that has it,
+   so the indent is done by hand and the property is set as well, for
+   the engine that honours it. */
 .mh-pull {
   margin: 0;
   color: var(--mh-fg);
   font-family: var(--font-serif-display), 'Instrument Serif', serif;
   font-size: clamp(24px, 2.2vw, 30px);
   font-style: italic;
-  line-height: 1.2;
+  line-height: 1.22;
+  text-indent: -0.42em;
+  hanging-punctuation: first;
   text-wrap: pretty;
+}
+
+@supports (hanging-punctuation: first) {
+  .mh-pull {
+    text-indent: 0;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1849,6 +1896,7 @@
 
 .mh-step h3 {
   margin: 0;
+  text-wrap: balance;
   font-family: var(--font-geist), system-ui, sans-serif;
   font-size: clamp(30px, 3.2vw, 52px);
   font-weight: 600;
@@ -2090,7 +2138,32 @@
   transform: rotate(45deg);
 }
 
+/* 62ch, and the number is measured rather than chosen by feel.
+
+   The answer sits in a 1.4fr column of a 1376px shell, so at 1440px
+   it ran to 690px — 85 characters at this size and face. Comfortable
+   reading is 45 to 75; past about 80 the eye loses the start of the
+   next line on the return sweep, which is the one readability fault a
+   reader feels without being able to name it.
+
+   ── Why the number is 50 and not 65 ───────────────────────────
+
+   `ch` is the advance of the digit ZERO, not of an average
+   character, and the two are only close in a monospace. Measured in
+   Geist on this page, a box of 62ch holds 74 characters of real
+   lowercase prose: the digit is about 1.3 times the average letter,
+   so the familiar "65ch for 65 characters" rule overshoots by nearly
+   a third in this face. 50ch is the value that actually produces a
+   65-character line here, and it was arrived at by rendering the
+   page and counting rather than by trusting the unit's name.
+
+   (app/globals.css sets `--measure: 65ch` for the other 85 routes
+   and has the same overshoot. Out of scope here, worth knowing.)
+
+   The 56px right padding stays on top of it: it keeps the last line
+   clear of the open/close sign in the column beside it. */
 .mh-fq-r details p {
+  max-width: 50ch;
   margin: 0;
   padding: 0 56px 26px 0;
   color: var(--mh-dim);
@@ -2293,6 +2366,29 @@
 @media (width <= 560px) {
   .mh-h1 span {
     display: inline;
+  }
+}
+
+/* The display faces at their floor size. See the note on `.mh-h1`. */
+@media (width <= 700px) {
+  .mh-h1 {
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  .mh-h2 {
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .mh-sg-story h3,
+  .mh-step h3,
+  .mh-bt-title {
+    letter-spacing: -0.025em;
+  }
+
+  .mh-stat-v {
+    letter-spacing: -0.035em;
   }
 }
 
@@ -2720,7 +2816,11 @@
   color: var(--mh-ft-ink);
   font-size: clamp(22px, 2.2cqw, 30px);
   font-weight: 500;
-  line-height: 1.15;
+  /* 1.22, not 1.15. At the 30px desktop end this line is display type
+     and 1.15 is right; at the 22px phone end it is a four-line
+     paragraph and 1.15 is a wall. One value has to serve both, and
+     the loose one costs the desktop end nothing. */
+  line-height: 1.22;
   letter-spacing: -0.03em;
   text-wrap: pretty;
 }

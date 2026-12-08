@@ -370,16 +370,22 @@ export function About() {
               “The platform decision is the one a business cannot easily reverse. That is the part
               worth getting right.”
             </p>
+            {/* Three short paragraphs rather than two 40-word ones. The
+                measure here is 68 characters and a 40-word sentence sets
+                to four lines of it, which on a page whose other prose runs
+                to two is where a reader starts skimming. Each paragraph
+                answers one thing now: what, how, and whether I am free. */}
             <p>
-              I am a senior software developer and technology consultant in {LOCATION}, working
+              Senior software developer and technology consultant, based in {LOCATION}. I work
               across Magento 2 and Adobe Commerce, Shopify and Shopify Plus, WooCommerce, headless
-              storefronts and the Generative AI layer now sitting on top of all of them.
+              storefronts, and the generative AI layer now sitting on top of all of them.
             </p>
             <p>
-              Architecture, delivery and the measurement afterwards are the same job here, so
-              nothing is lost in the handover between a consultant who scoped it and a team that
-              built it. Available for project work, remote development and long-term contracts,
-              worldwide.
+              Architecture, delivery and the measurement afterwards are one job here, so nothing is
+              lost in the handover between the consultant who scoped it and the team that built it.
+            </p>
+            <p>
+              Available for project work, remote development and long-term contracts, worldwide.
             </p>
           </div>
 

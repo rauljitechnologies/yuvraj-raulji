@@ -84,10 +84,19 @@ export function Hero() {
         </h1>
 
         <div className="mh-hero-foot">
+          {/* Two sentences, not one.
+
+              The single-sentence version ran to 193 characters and ended
+              "…with generative AI and automation on top of it", where the
+              last five words carry no information and the reader has been
+              holding a nine-item list open since the verb. Split at the
+              list's end, the first sentence is what is built and on what,
+              and the second is what it has to be. It also comes back to
+              three lines at 1440 from four. */}
           <p className="mh-lead">
-            I plan, architect and build fast, search-ready commerce on Magento 2, Adobe Commerce,
-            Shopify Plus, WooCommerce, Next.js, React and headless, with generative AI and
-            automation on top of it.
+            I plan, architect and build commerce on Magento 2, Adobe Commerce, Shopify Plus,
+            WooCommerce, Next.js, React and headless. Fast, search-ready, and with the generative
+            AI and automation layer on top.
           </p>
 
           <div className="mh-ctas">
