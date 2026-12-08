@@ -56,6 +56,8 @@ const SCOPE = [
   'components/chrome/whatsapp-float.tsx',
   'components/homepage-sections/hero.tsx',
   'components/homepage-sections/sections.tsx',
+  'components/homepage-sections/closing.tsx',
+  'components/homepage-sections/interactive.tsx',
 ];
 
 function walk(dir, out = []) {

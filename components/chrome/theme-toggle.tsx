@@ -41,7 +41,7 @@
 
 const KEY = 'yr-theme';
 
-export function ThemeToggle() {
+export function ThemeToggle({ className }: { className?: string } = {}) {
   function cycle() {
     const root = document.documentElement;
     const current = root.getAttribute('data-theme');
@@ -69,7 +69,15 @@ export function ThemeToggle() {
          state is already conveyed by the page itself. */
       aria-label="Switch colour theme: system, light, dark"
       title="Switch colour theme"
-      className="grid h-10 w-10 shrink-0 place-items-center rounded border border-line text-ink-muted transition-colors duration-200 hover:border-accent hover:text-accent-bright"
+      /* The default is the interior-page square. The floating home header
+         passes `mh-theme`, which is the round glass button in app/mh.css:
+         the behaviour is identical and only the shell differs, so there is
+         one toggle on the site rather than two that can disagree about what
+         the three states are. */
+      className={
+        className ??
+        'grid h-10 w-10 shrink-0 place-items-center rounded border border-line text-ink-muted transition-colors duration-200 hover:border-accent hover:text-accent-bright'
+      }
     >
       <svg
         width="16"
