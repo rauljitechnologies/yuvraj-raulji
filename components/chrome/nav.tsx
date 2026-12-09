@@ -73,11 +73,16 @@ import { ThemeToggle } from './theme-toggle';
  * objection is gone with it and the header is the only place on the home
  * page a visitor sees who they are reading.
  *
- * The crop is its own asset rather than an `object-position` on the hero
- * file. public/assets/home/yr-mark-72.webp is a square taken around the head
- * of the face-forward frame and composited onto #24262B, the chip colour, so
- * it sits in the translucent pill as a dark disc rather than as the white
- * studio sweep punched through it. 1.5 KB, and the 2x cut is 3.5 KB.
+ * The crop is its own asset rather than an `object-position` on a full
+ * frame. public/assets/home/yr-mark-v2-72.webp is a square taken around the
+ * head of the owner's 2048px studio headshot and composited onto #24262B,
+ * the chip colour, so it sits in the translucent pill as a dark disc rather
+ * than as the white studio sweep punched through it. 1.6 KB, 3.9 KB at 2x.
+ *
+ * `-v2-` in the filename is not decoration. Vercel serves public/ as
+ * `immutable` for a year, so replacing an asset under its old name ships a
+ * deploy nobody sees — which is exactly what happened to the client logos.
+ * A changed image gets a changed URL.
  *
  * The small diamond that stood here in between is gone: a mark and a face in
  * front of the same name is two logos.
@@ -215,8 +220,8 @@ export function SiteNav({ active }: { active?: string }) {
                 for the same link is noise. */}
             <img
               className="mh-logo-cut"
-              src="/assets/home/yr-mark-72.webp"
-              srcSet="/assets/home/yr-mark-72.webp 1x, /assets/home/yr-mark-144.webp 2x"
+              src="/assets/home/yr-mark-v2-72.webp"
+              srcSet="/assets/home/yr-mark-v2-72.webp 1x, /assets/home/yr-mark-v2-144.webp 2x"
               alt=""
               aria-hidden="true"
               width={36}

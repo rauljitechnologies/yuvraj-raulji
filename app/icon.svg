@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Redesign v2 palette. A static SVG cannot read a custom property, so the
-       three values are literal; they are #0A0A0A (--near-black), #C8102E
-       (--primary) and #F0485A (--primary-bright) and must be kept in step with
-       app/globals.css by hand. -->
-  <rect width="64" height="64" rx="8" fill="#0A0A0A"/>
-  <circle cx="32" cy="32" r="25" fill="none" stroke="#C8102E" stroke-width="2.5" opacity=".85"/>
-  <text x="32" y="40.5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="900" fill="#F0485A" text-anchor="middle" letter-spacing="1">YR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Yuvraj Raulji">
+  <!-- Written by scripts/icons.mjs. Do not hand-edit: the raster icons
+       beside it are rendered from the same values and will drift.
+       #d92d3a is --primary in app/globals.css. An SVG cannot read a
+       custom property, so it is literal here and has to be kept in step. -->
+  <rect width="64" height="64" rx="11.5" fill="#d92d3a"/>
+  <text x="32" y="43.5" text-anchor="middle"
+        font-family="Manrope, 'Helvetica Neue', Arial, sans-serif"
+        font-size="29.5" font-weight="800" letter-spacing="-1.3"
+        fill="#ffffff">YR</text>
 </svg>
