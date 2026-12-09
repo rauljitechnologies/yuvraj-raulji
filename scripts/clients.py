@@ -58,7 +58,11 @@ from PIL import Image
 # the repository: they are forty-nine third-party brand files in five
 # formats, and what the site ships is the processed output.
 SRC = os.environ.get('CLIENTS_RAW', 'raw')
-OUT = 'public/assets/clients'
+# Versioned, and it has to stay in step with CLIENTS_VERSION in
+# lib/clients.ts. Vercel serves public/ as `immutable` for a year, so a
+# changed file under an unchanged URL is a deploy that does nothing — see
+# the note on CLIENTS_VERSION for the hour this cost.
+OUT = 'public/assets/clients/v2'
 os.makedirs(OUT, exist_ok=True)
 
 # The cell renders at up to 150x52 CSS pixels, so the target is 2x that with

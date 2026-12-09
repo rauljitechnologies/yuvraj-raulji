@@ -131,8 +131,38 @@ export const CLIENTS: readonly Client[] = [
   { slug: 'yesssworks', name: 'YesssWorks' },
 ] as const;
 
-/** Where the list cuts into the two counter-running tracks. */
-export const CLIENTS_SPLIT = Math.ceil(CLIENTS.length / 2);
+/**
+ * The directory the marks are served from, and why it has a number in it.
+ *
+ * ── The bug this exists to prevent ───────────────────────────────────────
+ *
+ * The logos shipped once as white monochrome and once in colour, under the
+ * same filenames. Vercel serves everything in public/ with
+ * `cache-control: public, max-age=31536000, immutable`, so the second
+ * deploy changed nothing a visitor could see: the CDN kept handing out the
+ * white files for a year, and because the new design puts them on WHITE
+ * tiles, forty-four of the forty-eight cells rendered as empty rectangles
+ * on the live site. The build was green, the local render was correct, and
+ * the page was blank. `immutable` means it.
+ *
+ * A static export has no content hashing for files in public/, so the only
+ * thing that can bust that cache is a different URL. The version lives in
+ * the path rather than as a `?v=` query because some CDNs and some proxies
+ * strip or ignore query strings on static assets, and a path segment
+ * cannot be ignored by anything.
+ *
+ * ── The rule ─────────────────────────────────────────────────────────────
+ *
+ * If you re-run scripts/clients.py and the OUTPUT changes in any way — new
+ * marks, different colours, different sizing — bump this and move the files
+ * to match. Not bumping it ships a deploy that does nothing.
+ */
+export const CLIENTS_VERSION = 'v2';
+
+/** The src for a mark, versioned. Never build this path by hand. */
+export function clientLogo(slug: string): string {
+  return `/assets/clients/${CLIENTS_VERSION}/${slug}.webp`;
+}
 
 /** The heading. See the note at the top of this file. */
 export const CLIENTS_LABEL = 'Brands delivered for';

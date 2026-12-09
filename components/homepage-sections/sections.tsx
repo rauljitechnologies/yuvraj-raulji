@@ -12,7 +12,7 @@ import {
   PROJECTS,
   STATS,
 } from '../../lib/homepage';
-import { CLIENTS, CLIENTS_LABEL, CLIENTS_NOTE, type Client } from '../../lib/clients';
+import { CLIENTS, CLIENTS_LABEL, CLIENTS_NOTE, clientLogo, type Client } from '../../lib/clients';
 import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
@@ -77,12 +77,7 @@ function ClientGrid({ items }: { items: readonly Client[] }) {
           {/* A plain <img>, not next/image: `output: 'export'` turns the
               optimiser off, so next/image would ship a wrapper and a srcset
               for a file that is already the exact size it renders at. */}
-          <img
-            src={`/assets/clients/${c.slug}.webp`}
-            alt={c.name}
-            loading="lazy"
-            decoding="async"
-          />
+          <img src={clientLogo(c.slug)} alt={c.name} loading="lazy" decoding="async" />
         </li>
       ))}
     </ul>
