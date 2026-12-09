@@ -141,7 +141,9 @@ const SOCIAL = [
   {
     label: 'Facebook',
     href: CONTACT.facebook,
-    path: <path d="M14.5 21v-8h2.6l.4-3h-3V8.2c0-.9.3-1.5 1.5-1.5H17.6V4.1A20 20 0 0 0 15.3 4c-2.3 0-3.8 1.4-3.8 3.9V10H9v3h2.5v8" />,
+    path: (
+      <path d="M14.5 21v-8h2.6l.4-3h-3V8.2c0-.9.3-1.5 1.5-1.5H17.6V4.1A20 20 0 0 0 15.3 4c-2.3 0-3.8 1.4-3.8 3.9V10H9v3h2.5v8" />
+    ),
   },
 ] as const;
 
@@ -180,10 +182,24 @@ type Item = { href: string; label: string };
  * `nav` plus `aria-labelledby` gives a screen-reader user the same grouping
  * without the outline.
  */
-function Column({ id, heading, items, base }: { id: string; heading: string; items: readonly Item[]; base: number }) {
+function Column({
+  id,
+  heading,
+  items,
+  base,
+}: {
+  id: string;
+  heading: string;
+  items: readonly Item[];
+  base: number;
+}) {
   return (
     <nav className="mh-ft-col" aria-labelledby={id}>
-      <p id={id} className="mh-ft-label" style={{ '--mh-ft-d': `${base}ms` } as React.CSSProperties}>
+      <p
+        id={id}
+        className="mh-ft-label"
+        style={{ '--mh-ft-d': `${base}ms` } as React.CSSProperties}
+      >
         {heading}
       </p>
       <ul className="mh-ft-links">
@@ -234,7 +250,6 @@ export function SiteFooter({ cta = true }: { cta?: boolean } = {}) {
             Have a platform that has outgrown <span>the decision behind it?</span>
           </p>
           <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
-            <span aria-hidden="true" className="mh-dot" />
             <span className="mh-roll">
               <span>
                 <span>Start a project</span>
@@ -251,8 +266,12 @@ export function SiteFooter({ cta = true }: { cta?: boolean } = {}) {
             © {year} {NAME}
           </p>
 
-          <p className="mh-ft-lead mh-ft-fade" style={{ '--mh-ft-d': '80ms' } as React.CSSProperties}>
-            Commerce platforms that <span>hold up under the catalogue, the traffic and the back office behind them.</span>
+          <p
+            className="mh-ft-lead mh-ft-fade"
+            style={{ '--mh-ft-d': '80ms' } as React.CSSProperties}
+          >
+            Commerce platforms that{' '}
+            <span>hold up under the catalogue, the traffic and the back office behind them.</span>
           </p>
 
           <ul className="mh-ft-socials">
@@ -293,7 +312,8 @@ export function SiteFooter({ cta = true }: { cta?: boolean } = {}) {
 
           <div className="mh-ft-credits">
             <p className="mh-ft-fade" style={{ '--mh-ft-d': '250ms' } as React.CSSProperties}>
-              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> ·{' '}
+              <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>
             </p>
             <p className="mh-ft-fade" style={{ '--mh-ft-d': '285ms' } as React.CSSProperties}>
               <b>{CONTACT.location}</b> · IST, GMT+5:30

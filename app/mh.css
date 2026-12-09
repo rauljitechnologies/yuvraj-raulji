@@ -405,12 +405,12 @@
 
 /* The gradient dot. The only decoration the primary button carries, and
    the one mark that repeats from the header to the closing band. */
+/* The dot that used to sit inside every filled button is gone at the
+   markup level — see the components. The class is kept as a no-op for
+   one release in case a template still names it; it paints nothing, so
+   a stray instance is invisible rather than a stray circle. */
 .mh-dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--mh-grad-120);
+  display: none;
 }
 
 .mh-roll {
@@ -521,22 +521,20 @@
   object-fit: cover;
 }
 
-/* Two weights, same face, same lockup as the hero: the given name at
-   300 and the family name at 700. The hero makes the same distinction
-   with a serif, which it can afford at 150px; at 21px a serif italic
-   would be mush, so the header states the relationship in weight. */
+/* Both halves bold, both in the crimson, with the portrait between
+   them. The weight is not a style choice: #D92D3A measures 3.95:1 on
+   this ground, which is under the 4.5:1 that small text needs and over
+   the 3:1 that LARGE text needs — and 20px at 700 is large text by
+   WCAG's definition (14pt bold). At 400 the same colour would be a
+   quiet accessibility failure in the most-seen element on the site. */
 .mh-logo-text {
-  color: var(--mh-fg);
+  color: var(--mh-accent);
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 20px;
-  font-weight: 300;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
-}
-
-.mh-logo-text b {
-  font-weight: 700;
 }
 
 /* ── The nav pill, and the lens ──────────────────────────────────
@@ -1022,34 +1020,6 @@
   }
 }
 
-/* ── The platform row ────────────────────────────────────────────
-
-   Nine names that used to be a comma list inside the lede. Set as
-   mono at the label size with a hairline before each one, so the row
-   scans as a spec strip rather than as a sentence the reader has to
-   hold open. */
-.mh-hero-stack {
-  display: flex;
-  flex-wrap: wrap;
-  /* Gaps, not separators. The first version put a `border-left` on every
-     item but the first, which is correct on one line and wrong the moment
-     the row wraps: the item that starts line two keeps its rule, so the
-     second line opens with a vertical bar pointing at nothing. There is no
-     selector for "first on its line", so the separator goes and the
-     spacing does the work — at 26px between items, mono uppercase tracked
-     at 0.1em reads as a list without needing to be ruled into one. */
-  gap: 8px 26px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--mh-faint);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 /* ── The lede ────────────────────────────────────────────────── */
 
 .mh-hero-lead {
@@ -1066,41 +1036,20 @@
   gap: 10px;
 }
 
-/* ── The signature ───────────────────────────────────────────────
+/* ── Square in the hero, pill everywhere else ───────────────────
+   Owner's call, and it earns itself: the first screen is now a hard
+   grid — a hairline column of figures on the right, a headline on a
+   tight measure on the left — and two pills in the middle of that
+   were the only soft shape on the screen. A square button sits with
+   the rules.
 
-   The name, the positioning and the location, as one mono line under
-   the ask. It is the page's primary keyword — see the note in
-   hero.tsx — and it is also what stops this screen being a value
-   proposition with nobody behind it.
-
-   The name takes the page's ink and the rest the muted step, so the
-   eye finds the name without it needing a size or a colour. */
-.mh-hero-sig {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 0;
-  margin: 0;
-  color: var(--mh-faint);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.mh-hero-sig-name {
-  color: var(--mh-fg);
-}
-
-/* A drawn rule, not a punctuation glyph: a middle dot between two
-   uppercase mono runs at 0.12em tracking reads as a stray pixel, and
-   a pipe is a character a screen reader may or may not announce. */
-.mh-hero-sig-sep {
-  width: 14px;
-  height: 1px;
-  margin: 0 13px;
-  background: var(--mh-line-2);
+   Scoped to `.mh-ctas`, which is the hero's own wrapper, so the
+   header's "Let's talk" and the buttons on the other 85 routes keep
+   the pill they share. That is a deliberate split, not an oversight:
+   the hero is the one place with a grid to agree with. */
+.mh-ctas .mh-btn,
+.mh-ctas .mh-btn-2 {
+  border-radius: var(--mh-r-card);
 }
 
 /* ── The figures ─────────────────────────────────────────────────
@@ -1200,14 +1149,6 @@
     flex: 1 1 auto;
     justify-content: center;
   }
-
-  .mh-hero-stack {
-    gap: 7px 18px;
-  }
-
-  .mh-hero-sig-sep {
-    margin: 0 10px;
-  }
 }
 
 @media (max-width: 560px) {
@@ -1245,7 +1186,10 @@
 .mh-cl {
   display: flex;
   flex-direction: column;
-  padding: clamp(56px, 7vw, 96px) var(--mh-gutter) 0;
+  /* Bottom padding, which this section never had: it ran straight into
+     the band below it, so the stack row sat against the next section's
+     edge with nothing between them. */
+  padding: clamp(64px, 8vw, 112px) var(--mh-gutter) clamp(56px, 7vw, 96px);
   overflow: hidden;
 }
 
@@ -1393,49 +1337,102 @@
   text-wrap: pretty;
 }
 
-/* The stack, as a centred wrap rather than a third row of motion. */
-.mh-cl-stack {
+/* ── The technology expertise block ─────────────────────────────
+
+   Seven groups, forty-eight items, about a third of them with no
+   logo because they are practices rather than products. The chip is
+   the unit and the mark is optional inside it — see the note over
+   `TechExpertise` in components/homepage-sections/sections.tsx.
+
+   It is separated from the client wall above by a heading of its
+   own, because the two are different claims: the wall is who the
+   work was for, this is what it was built with, and running them
+   together as one undifferentiated field of marks would blur both. */
+.mh-tech {
+  width: 100%;
+  max-width: var(--mh-shell);
+  margin: clamp(56px, 7vw, 96px) auto 0;
+}
+
+.mh-tech-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 0 clamp(32px, 4vw, 52px);
+}
+
+/* `auto-fit` with a floor rather than a fixed count: the groups hold
+   between five and nine items each, so a fixed grid leaves the short
+   ones half empty and forces the long ones to wrap awkwardly.
+
+   258px, not 300. At 300 the shell fitted three columns, and seven
+   groups across three columns leaves the seventh alone on its own row
+   with two empty cells beside it. At 258 it fits four — 4 + 3 — and
+   the block closes. Below that it steps to 3, 2 and 1 on its own.
+
+   `masonry` is not available, so rows align on their tallest group;
+   the hairline above each group is what keeps that reading as a grid
+   rather than as uneven gaps. */
+.mh-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(258px, 100%), 1fr));
+  gap: clamp(28px, 3.2vw, 40px) clamp(24px, 2.6vw, 40px);
+}
+
+.mh-tech-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--mh-line-2);
+}
+
+.mh-tech-name {
+  margin: 0;
+  color: var(--mh-fg);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.mh-tech-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  max-width: var(--mh-shell);
-  margin: clamp(26px, 3vw, 38px) auto 0;
+  gap: 8px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* A stack name, as a chip.
-
-   It was a 200x108 rounded box holding two words, which is a card, and
-   a row of cards holding one word each is the "cheap icon grid" the
-   brief rules out by name. It also shares a section with forty-eight
-   client marks that carry no box at all, and at that size the chips
-   read as the important row and the real proof above them as
-   decoration.
-
-   Sized to its own text instead: auto width, 44px tall, the card
-   ground and the 12px card radius the rest of the site uses. */
-.mh-tile {
-  display: flex;
-  flex: none;
+/* The chip. Identical whether or not it holds a glyph, which is the
+   whole point: a practice and a product are both things he works
+   with, and only one of them happens to have a logo. */
+.mh-tech-item {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  height: 44px;
-  padding: 0 20px;
+  gap: 8px;
+  padding: 7px 12px;
   border: 1px solid var(--mh-line);
   border-radius: var(--mh-r-card);
   background: var(--mh-card);
   color: var(--mh-dim);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  /* 14px, the floor. It was 13 for one build and
-     scripts/qa-screenshots.mjs caught it on all 48 chips: the brief
-     sets 14px as the minimum for everything except the 12px mono
-     eyebrow, and 13 is neither. */
   font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+  line-height: 1.2;
+  transition:
+    border-color 0.22s var(--mh-ease),
+    color 0.22s var(--mh-ease);
+}
+
+.mh-tech-item:hover {
+  border-color: var(--mh-line-2);
+  color: var(--mh-fg);
+}
+
+.mh-tech-item svg {
+  display: block;
+  flex: none;
 }
 
 /* ═══════════════════════════════════════════════════════════════

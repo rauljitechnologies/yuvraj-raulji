@@ -6,13 +6,13 @@ import {
   CHAPTERS,
   FAQS,
   HOME_FAQ_COUNT,
-  MARQUEE_STACK,
   CONTACT,
   PORTRAITS,
   PROJECTS,
   STATS,
 } from '../../lib/homepage';
 import { CLIENTS, CLIENTS_LABEL, CLIENTS_NOTE, clientLogo, type Client } from '../../lib/clients';
+import { STACK_GROUPS } from '../../lib/stack';
 import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
@@ -85,20 +85,65 @@ function ClientGrid({ items }: { items: readonly Client[] }) {
 }
 
 /**
- * The stack row. Static too, and for the smaller version of the same
- * reason: ten names that wrap onto two centred lines are ten names a reader
- * can take in at once, where a track sliding them past four at a time is
- * ten names they have to wait for.
+ * The technology expertise block.
+ *
+ * ── What it replaced ─────────────────────────────────────────────────────
+ *
+ * Ten text chips in a row — "Magento 2", "Adobe Commerce" and so on, each
+ * in its own bordered box. Directly under forty-eight real client logos
+ * that is a row of labels pretending to be a row of logos, and it listed
+ * ten things out of a stack that is actually forty-eight.
+ *
+ * ── The one design problem, and how it is answered ──────────────────────
+ *
+ * Roughly a third of these items have no logo and never will: "Headless
+ * Commerce", "Technical SEO" and "Retrieval-Augmented Generation" are
+ * practices, not products. A row where some items carry a mark and others
+ * carry nothing reads as a row with broken images.
+ *
+ * So the CHIP is the unit and the mark is optional inside it. Every item
+ * is the same object whether or not a glyph exists for it, which means
+ * nothing had to be dropped for lacking a logo and no logo had to be
+ * invented to fill a gap. The full reasoning, and the colour rule, are at
+ * the top of scripts/stack-icons.mjs.
  */
-function StackRow({ items }: { items: readonly string[] }) {
+function TechExpertise() {
   return (
-    <ul className="mh-cl-stack">
-      {items.map((item) => (
-        <li key={item} className="mh-tile">
-          {item}
-        </li>
-      ))}
-    </ul>
+    <div className="mh-tech">
+      <div className="mh-tech-head">
+        <span aria-hidden="true" className="mh-rule" />
+        <h3 className="mh-kick">Technology expertise</h3>
+        <span aria-hidden="true" className="mh-rule" />
+      </div>
+
+      <div className="mh-tech-grid">
+        {STACK_GROUPS.map((g) => (
+          <section key={g.group} className="mh-tech-group" aria-labelledby={`tg-${g.group}`}>
+            <h4 id={`tg-${g.group}`} className="mh-tech-name">
+              {g.group}
+            </h4>
+            <ul className="mh-tech-items">
+              {g.items.map((t) => (
+                <li key={t.label} className="mh-tech-item">
+                  {t.body ? (
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="15"
+                      height="15"
+                      fill={t.colour}
+                      aria-hidden="true"
+                      focusable="false"
+                      dangerouslySetInnerHTML={{ __html: t.body }}
+                    />
+                  ) : null}
+                  <span>{t.label}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -119,7 +164,7 @@ export function Clients() {
           under it — see the warning at the top of lib/clients.ts. */}
       <p className="mh-cl-note">{CLIENTS_NOTE}</p>
 
-      <StackRow items={MARQUEE_STACK} />
+      <TechExpertise />
     </section>
   );
 }
@@ -209,7 +254,6 @@ export function Problems() {
 
         <p className="mh-pb-cta">
           <Link href="/ecommerce-audit/" className="mh-btn">
-            <span aria-hidden="true" className="mh-dot" />
             <span className="mh-roll">
               <span>
                 <span>Get an eCommerce audit →</span>
@@ -386,7 +430,6 @@ export function About() {
 
           <div className="mh-ctas">
             <Link href="/contact/" data-event="contact_cta_click" className="mh-btn">
-              <span aria-hidden="true" className="mh-dot" />
               <span className="mh-roll">
                 <span>
                   <span>Say hello</span>

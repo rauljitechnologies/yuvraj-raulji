@@ -63,8 +63,10 @@ import { ThemeToggle } from './theme-toggle';
  *
  * ── The wordmark ─────────────────────────────────────────────────────────
  *
- * A round portrait and the name, which is what the reference design does
- * and what the owner asked for back.
+ * The name with the portrait set BETWEEN its two halves — Yuvraj, the
+ * face, Raulji — which is the owner's own arrangement and a better one
+ * than the portrait-then-name it replaced. A disc in front of a name is a
+ * profile picture; a disc inside one is a mark.
  *
  * It has been both. The portrait was removed when the hero was rebuilt
  * around the same photograph at 470px, because the first screen then showed
@@ -72,6 +74,11 @@ import { ThemeToggle } from './theme-toggle';
  * thumbnail of the large one. The hero has no photograph now, so that
  * objection is gone with it and the header is the only place on the home
  * page a visitor sees who they are reading.
+ *
+ * Both halves are set in the brand crimson at 700. At 20px bold that is
+ * WCAG "large text", so #D92D3A's 3.95:1 on this ground clears the 3:1
+ * floor it has to; at a regular weight the same colour would not, which is
+ * why the weight here is structural and not decorative.
  *
  * The crop is its own asset rather than an `object-position` on a full
  * frame. public/assets/home/yr-mark-v2-72.webp is a square taken around the
@@ -218,6 +225,7 @@ export function SiteNav({ active }: { active?: string }) {
                 `aria-hidden` with empty alt: the anchor around it is already
                 labelled "Yuvraj Raulji, home", and a second accessible name
                 for the same link is noise. */}
+            <span className="mh-logo-text">Yuvraj</span>
             <img
               className="mh-logo-cut"
               src="/assets/home/yr-mark-v2-72.webp"
@@ -228,9 +236,7 @@ export function SiteNav({ active }: { active?: string }) {
               height={36}
               decoding="async"
             />
-            <span className="mh-logo-text">
-              Yuvraj <b>Raulji</b>
-            </span>
+            <span className="mh-logo-text">Raulji</span>
           </Link>
 
           <nav ref={navRef} aria-label="Primary" className="mh-nav">
@@ -312,7 +318,6 @@ export function SiteNav({ active }: { active?: string }) {
           {/* The one filled thing in the bar, and the gradient dot is the
               mark that repeats from here to the closing band. */}
           <Link href="/contact/" data-event="contact_cta_click" className="mh-btn">
-            <span aria-hidden="true" className="mh-dot" />
             <span className="mh-roll">
               <span>
                 <span>Let&rsquo;s talk</span>
@@ -376,7 +381,6 @@ export function SiteNav({ active }: { active?: string }) {
             data-event="contact_cta_click"
             className="mh-btn"
           >
-            <span aria-hidden="true" className="mh-dot" />
             Let&rsquo;s talk
           </Link>
         </nav>

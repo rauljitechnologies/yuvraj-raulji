@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { LOCATION, NAME, ROLE_PARTNER, ROLE_TITLE, SPECIALTIES } from '../../lib/identity';
 import { STATS } from '../../lib/homepage';
 
 /**
@@ -45,21 +44,38 @@ import { STATS } from '../../lib/homepage';
  * comma list, which is a keyword dump wearing a sentence, and the reader
  * has to hold the whole list open before the verb pays off.
  *
- * So the two swap jobs. The headline takes the search term and the
- * outcome. The platform names come out of the prose and become a scannable
- * mono row, which is the format they were always trying to be and which
- * puts every one of them in visible text where
- * scripts/check-keywords.mjs and an entity resolver both read it. The lede
- * is then free to be a sentence about the work.
+ * So the headline takes the search term and the outcome, and the platform
+ * names come out of the prose entirely. They were a mono row under the
+ * headline for one release; the owner removed it, and the first screen is
+ * better for it — the headline, one sentence, two buttons and the figures
+ * is already four things competing, and a ninth line of uppercase mono was
+ * the fifth.
+ *
+ * The names did not leave the PAGE, which is what matters for search: the
+ * stack row under the client wall carries all ten of them in visible text,
+ * which is what scripts/check-keywords.mjs reads, and the <title>, the
+ * meta keywords and eleven sections of prose carry them again. Nothing was
+ * lost but the repetition.
  *
  * ── Where the page's own primary keyword lives ───────────────────────────
  *
  * lib/content-map.ts gives this page `yuvraj raulji`, and a
- * value-proposition h1 does not contain it. The signature line under the
- * calls to action carries the name, both halves of the positioning and the
- * location, in the first viewport in visible prose. It is not an h1 and
- * that is a real difference; it is also the difference between the keyword
- * being on the first screen and not being there at all.
+ * value-proposition h1 does not contain it.
+ *
+ * A signature line under the calls to action used to carry the name, both
+ * halves of the positioning and the location. The owner removed it, and
+ * the column is tighter for it — it was a fifth block under four.
+ *
+ * The name is still in the first viewport: the header wordmark sets
+ * "Yuvraj" and "Raulji" either side of the portrait in the brand crimson,
+ * and its link carries `aria-label="Yuvraj Raulji, home"`. The <title>,
+ * the Person node, the footer and /about/ carry it in full besides, and
+ * scripts/check-keywords.mjs matches word by word against the whole page,
+ * so the gate holds.
+ *
+ * It is worth knowing that this is the weakest the homepage's own name
+ * signal has been, and that the header is now carrying it alone above the
+ * fold, before anything else comes out of this column.
  */
 export function Hero() {
   /* Four, not five. `CAREER_STATS` has a fifth — "40+ Brands Served" —
@@ -86,36 +102,20 @@ export function Hero() {
                 whitespace that spans a newline, so with the spans set to
                 `display: inline` under 560px (see app/mh.css) the lines
                 rendered as one run-together word. */}
-            <span>eCommerce </span>
-            <span>platforms that </span>
+            <span>Building Digital </span>
+            <span>Commerce That </span>
             <span>
-              drive <b>growth.</b>
+              Drives <b>Growth.</b>
             </span>
           </h1>
 
-          {/* The platform row.
-
-              These nine names were a comma list inside the lede. As a row
-              they are scannable, they are still visible text, and they stop
-              the sentence below having to carry them. `SPECIALTIES` is in
-              lib/identity.ts and its comment says it was sized for exactly
-              this — "eight, because that is what fits on two lines at the
-              narrowest breakpoint" — and then it was never used here. */}
-          <ul className="mh-hero-stack" aria-label="Platforms and stack">
-            {SPECIALTIES.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-
           <p className="mh-hero-lead">
-            I plan, architect and build the platform, the integrations and the search behind it,
-            then keep it fast as the catalogue grows. Generative AI and automation sit on top, doing
-            work that is documented and reviewable rather than magic.
+            I am a Software Developer and Technology Strategist specializing in eCommerce
+            development, web application architecture and digital technology solutions.
           </p>
 
           <div className="mh-ctas">
             <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
-              <span aria-hidden="true" className="mh-dot" />
               <span className="mh-roll">
                 <span>
                   <span>Start a project</span>
@@ -133,18 +133,6 @@ export function Hero() {
               </span>
             </Link>
           </div>
-
-          {/* The signature. See the note at the top of this file: this is
-              where the page's own primary keyword lives. */}
-          <p className="mh-hero-sig">
-            <span className="mh-hero-sig-name">{NAME}</span>
-            <span aria-hidden="true" className="mh-hero-sig-sep" />
-            <span>{ROLE_PARTNER}</span>
-            <span aria-hidden="true" className="mh-hero-sig-sep" />
-            <span>{ROLE_TITLE}</span>
-            <span aria-hidden="true" className="mh-hero-sig-sep" />
-            <span>{LOCATION}</span>
-          </p>
         </div>
 
         {/* Every figure links to the page that evidences it, which is what

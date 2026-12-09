@@ -38,15 +38,13 @@ export function FinalCta() {
             Your store deserves a platform that keeps up.
           </h2>
           <p>
-            Tell me what you are hitting. You get the platform read and a straight answer on what
-            it would take before anything is agreed, and a reply inside a day on IST business
-            days.
+            Tell me what you are hitting. You get the platform read and a straight answer on what it
+            would take before anything is agreed, and a reply inside a day on IST business days.
           </p>
         </div>
 
         <div className="mh-ctas">
           <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
-            <span aria-hidden="true" className="mh-dot" />
             <span className="mh-roll">
               <span>
                 <span>Start a project</span>
@@ -54,7 +52,12 @@ export function FinalCta() {
               </span>
             </span>
           </Link>
-          <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="mh-btn-2 mh-btn-2--lg">
+          <a
+            href={CONTACT.whatsapp}
+            target="_blank"
+            rel="noopener"
+            className="mh-btn-2 mh-btn-2--lg"
+          >
             <span className="mh-roll">
               <span>
                 <span>WhatsApp ↗</span>
