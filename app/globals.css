@@ -31,146 +31,177 @@
      type size or a section padding of its own.
 
      Scopes. This block is the DARK scope and it is the default, because
-     the site's ground is near-black. `.theme-light` further down
-     re-declares exactly the tokens whose *role* changes on the off-white
-     ground (text, hairlines, and which red is safe for small text) and
-     nothing else. `.yr-paper` in app/home.css aliases `.theme-light` so
-     the interior pages that already carry that class keep working.
+     the brand's ground is charcoal and the one piece of real photography
+     the site owns is a cutout on black. `.theme-band` lifts a section one
+     step off that ground, `.theme-paper` inverts a section to ivory, and
+     `[data-theme='light']` puts the whole page on ivory from the header
+     toggle. Each re-declares only the tokens whose ROLE changes. See THE
+     THREE SCOPES further down.
      ═══════════════════════════════════════════════════════════════ */
   :root {
     /* ── 1. TYPE FACES ────────────────────────────────────────────
        Three faces, three jobs, no overlap:
 
-         --font-heading  Plus Jakarta Sans 700/800. h1, h2, h3, nothing else.
-         --font-body     Inter 400/500. Every sentence, label and button.
+         --font-heading  Manrope 200/700/800. Every h1, h2 and h3, every
+                         numeral set as a graphic, every button label.
+         --font-body     Inter 400/500. Every sentence and every field.
          --font-mono     JetBrains Mono 500. Eyebrows, labels and tags only.
 
 
-       next/font defines the three `--font-*-src` variables on <html>
+       next/font defines the four `--font-*-src` variables on <html>
        (app/layout.tsx). The aliases underneath exist because 400+ call
        sites across 89 routes already name `font-manrope`, `font-display`,
        `font-body` and `font-serif`. Repointing the variables is what made
        removing Manrope and Newsreader a change to this file instead of a
        change to every template, and it is one line to reverse.
 
-       Manrope and Newsreader are no longer loaded by app/layout.tsx. The
-       aliases below are the reason nothing broke when they went. */
-    --font-heading: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-body: var(--font-inter), Inter, system-ui, -apple-system, sans-serif;
-    --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, monospace;
+       Six families went to four when the homepage stopped carrying a
+       second type system of its own. The aliases below are the reason
+       nothing broke when Plus Jakarta Sans, Geist and Geist Mono went,
+       and the reason `font-manrope` on 356 call sites is telling the
+       truth again rather than resolving to something else. */
+    --font-heading: var(--font-display-src), Manrope, system-ui, sans-serif;
+    --font-body: var(--font-body-src), Inter, system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-mono-src), 'JetBrains Mono', ui-monospace, monospace;
 
     /* Legacy aliases. Do not use in new code. */
-    --font-sans: var(--font-inter);
+    --font-sans: var(--font-body-src);
     --font-sans-stack: var(--font-body);
     --font-display: var(--font-heading);
-    --font-manrope: var(--font-body);
+    /* `font-manrope` was an alias for the body face while Manrope was not
+       loaded. Manrope is the display face now, so this points where its
+       name says: the 356 call sites carrying it are headings. */
+    --font-manrope: var(--font-heading);
     /* `font-serif` and `.yr-display` both asked for Newsreader. The serif
-       is gone; both now resolve to the heading face, so the 92 headings
-       that went through it follow the new system without being touched. */
+       is gone; both resolve to the heading face, so the 92 headings that
+       went through it follow the new system without being touched. The
+       italic editorial cut is `--font-serif-display`, which is a different
+       token and is used only for an emphasised run inside a heading. */
     --font-serif: var(--font-heading);
 
     /* ── 2. COLOUR ────────────────────────────────────────────────
-       Six values. Three brand, three neutral grey. Nothing else is a
-       colour on this site.
+       Six values. Three brand, three neutral. Nothing else is a colour on
+       this site.
 
-         --primary      #C8102E   the red
-         --near-black   #0A0A0A   the ground
-         --off-white    #F5F3EF   the ink on that ground
-         --grey-900     #1C1C1C   surfaces and cards on the near-black
-         --grey-500     #686868   hairlines; and muted text on off-white
-         --grey-300     #A3A3A3   muted text on the near-black
+         --primary      #D92D3A   the crimson
+         --ink          #101113   the ground
+         --off-white    #F3F0EB   warm ivory, the ink on that ground
+         --ink-surface  #17191D   a band lifted off the ground
+         --ink-elevated #24262B   a card lifted off a band
+         --ink-muted    #A6A6AA   secondary text on the dark side
 
        MEASURED CONTRAST, printed and enforced by
        scripts/check-contrast.mjs, which reads these hex values out of this
        file rather than carrying a copy of them. It checks every pair the
        site renders, including each text token against the CARD ground as
-       well as the page ground — which is the check that caught two of the
-       values below being chosen against the page ground alone:
+       well as the page ground — the check that catches a value chosen
+       against the page ground alone:
 
-         off-white  on near-black  17.86:1
-         grey-300   on near-black   7.85:1   AA at any size
-         grey-300   on a dark card  6.76:1   AA at any size
-         grey-500   on off-white    5.03:1   AA at any size
-         grey-500   on a light card  4.72:1   AA at any size
-         near-black on off-white   17.86:1
-         primary    on off-white    5.31:1   AA at any size
-         white      on primary      5.88:1   so filled buttons pass
-         primary-bright on near-black 5.45:1  AA at any size
-         primary-bright on a dark card 4.69:1 AA at any size
-         primary    on near-black    3.37:1  <- FAILS AA for small text
+         off-white      on ink            16.62:1
+         off-white      on ink-elevated   13.32:1
+         ink-muted      on ink             7.79:1   AA at any size
+         ink-muted      on ink-elevated    6.24:1   AA at any size
+         primary-bright on ink             5.78:1   AA at any size
+         primary-bright on ink-elevated    4.63:1   AA at any size
+         white          on primary         4.79:1   filled buttons pass
+         primary        on ink             3.95:1   <- FAILS AA for small text
 
-       That last line is the one thing the brief's palette cannot do on
-       its own, and it is why --primary-bright exists. #C8102E on the
-       near-black ground is legal for fills, borders, rules, icons and
-       display text at 24px+ (or 18.66px+ bold), and illegal for a label.
-       --primary-bright (#F0485A) is the same hue opened up until it clears
-       4.5:1 against BOTH dark grounds, and it is the ONLY red used for small
-       text on the dark side. On the off-white ground the plain primary
-       already passes, so .theme-light points --primary-bright back at it.
+       Two consequences, and both are load-bearing.
 
-       It was #EA3347 for one commit, which measures 4.77:1 on --bg and
-       4.11:1 on --surface. That second number is the one that matters:
-       every card on the page sets its category eyebrow in this token on
-       --surface, so the value had to be chosen against the card ground
-       rather than the page ground. scripts/check-contrast.mjs is what
-       caught it, and it checks both pairs for exactly that reason. */
-    --primary: #c8102e; /* Deep Crimson. CTA, one highlight word, active state */
-    --primary-bright: #f0485a; /* the only red legal for small text on ink */
-    --primary-deep: #8e0b20; /* hover on a filled button */
-    --ink: #0e0e10; /* the dark ground, and body text on paper */
-    --off-white: #fafaf7; /* warm paper, the page ground */
+       FIRST, the last line is why --primary-bright exists. #D92D3A on the
+       charcoal ground is legal for fills, borders, rules, icons and display
+       text at 24px+ (or 18.66px+ bold), and illegal for a 12px label.
+       --primary-bright (#F85460) is the same hue opened up until it clears
+       4.5:1 against BOTH dark grounds — the page AND an elevated card,
+       because every card on the site sets its eyebrow in this token — and
+       it is the ONLY red used for small text on the dark side.
+
+       SECOND, a filled crimson button does not inherit the page's ink.
+       White on #D92D3A is 4.79:1 and passes; the ivory --off-white on the
+       same fill is 4.21:1 and fails. --on-accent holds the white, and the
+       button reads it rather than --text.
+
+       On the ivory scope the arithmetic runs the other way: #D92D3A is
+       4.21:1 there and also short, so --accent-bright points at
+       --primary-deep (#B91F2D, 5.60:1). One rule, two directions. */
+    --primary: #d92d3a; /* Crimson. CTA fill, one highlight word, active state, rules */
+    --primary-bright: #f85460; /* the only red legal for small text on ink */
+    --primary-deep: #b91f2d; /* hover on a filled button; small accent text on paper */
+    --ink: #101113; /* THE GROUND. The site's default scope is this. */
+    --off-white: #f3f0eb; /* warm ivory, the ink on that ground */
     --muted: #5b5b66; /* secondary text on paper */
-    --line: #e7e5e0; /* hairline on paper */
-    /* Dark-side greys. The brief names four values, all chosen against the
-       paper ground; a dark band and dark mode need their own surface and
-       their own muted, or the band is a flat black rectangle with text on
-       it. These are derived from --ink rather than invented: the surface is
-       --ink lifted, the muted is --off-white dropped. */
-    --ink-surface: #17171a;
-    --ink-line: #2a2a30;
-    --ink-muted: #9a9aa6;
+    --line: #e3e0d9; /* hairline on paper */
+    /* The three steps of the dark scope. The ground is --ink; a band lifts
+       to --ink-surface and a card inside that band lifts again to
+       --ink-elevated, so a card never has to be outlined to read as one.
+       Three steps is the minimum that lets a band and a card both exist
+       without either borrowing the other's value. */
+    --ink-surface: #17191d;
+    --ink-elevated: #24262b;
+    --ink-line: #2a2c33;
+    --ink-muted: #a6a6aa;
 
     /* Channel-only duplicates of every colour an alpha modifier is taken
        against. Tailwind v3 cannot apply `/30` to a custom property whose
        value is a bare var(), so tailwind.config.ts routes these through
        rgb(... / <alpha-value>). Keep each in sync with the hex above. */
-    --primary-rgb: 200 16 46;
-    --primary-bright-rgb: 240 72 90;
-    --ink-rgb: 14 14 16;
-    --off-white-rgb: 250 250 247;
+    --primary-rgb: 217 45 58;
+    --primary-bright-rgb: 248 84 96;
+    --ink-rgb: 16 17 19;
+    --off-white-rgb: 243 240 235;
     --muted-rgb: 91 91 102;
-    --line-rgb: 231 229 224;
-    --ink-surface-rgb: 23 23 26;
-    --ink-muted-rgb: 154 154 166;
+    --line-rgb: 227 224 217;
+    --ink-surface-rgb: 23 25 29;
+    --ink-elevated-rgb: 36 38 43;
+    --ink-muted-rgb: 166 166 170;
 
     /* ── 2b. SEMANTIC COLOUR ──────────────────────────────────────
        What the six above are FOR. Components read these, never the
        palette, so the light scope can change a role without changing a
        value. */
-    /* PAPER IS THE DEFAULT NOW. The site used to be near-black at the root
-       with `.theme-light` bands cut into it; the brief asks for one light
-       theme with at most two ink bands, so the root is the paper and
-       `.theme-ink` is the exception. Inverting it here rather than at the
-       component layer is what keeps `bg-ground`/`text-ink` meaning "this
-       band's ground" and "this band's ink" everywhere they already appear. */
-    --bg: var(--off-white);
-    /* Cards lift off the warm paper with white, not a darkened tint: on a
-       warm ground a grey card reads as dirty, white reads as raised. */
-    --surface: #ffffff;
-    --surface-elevated: #ffffff;
-    --border: var(--line);
-    --border-strong: rgb(var(--muted-rgb) / 0.45);
+    /* ── THE GROUND IS DARK, AND IT IS NOT A MODE ──────────────────
+       This block has been inverted twice. It was near-black with light
+       bands, then paper with two ink bands, and it is now the charcoal
+       the brand actually owns, with paper available as a reader's
+       explicit choice and as a band (`.theme-paper`).
 
-    --text: var(--ink);
-    --text-secondary: #3a3a42; /*  9.6:1 on paper */
-    --text-muted: var(--muted); /*  6.3:1 on paper */
-    --text-faint: rgb(var(--ink-rgb) / 0.6); /*  5.6:1 on paper */
+       The argument is not taste. The one piece of real photography this
+       site has — the studio portrait in public/assets/home/ — is a
+       cutout on a black field. On the dark ground it composites with no
+       plate, no crop and no feathered mask; on paper it needs a
+       container drawn around it to stop the black field reading as a
+       rectangle someone forgot to remove. A brand with one hero asset
+       should be built on the ground that asset already lives on.
 
+       `prefers-color-scheme` deliberately does NOT switch this. A light
+       operating system is a reader's preference about their windows, not
+       a licence to repaint a brand; the toggle in the header is where a
+       reader who wants paper says so, and that choice persists. */
+    --bg: var(--ink);
+    /* Three steps, and a card is never outlined to be seen. A band lifts
+       off the ground and a card lifts off the band. */
+    --surface: var(--ink-surface);
+    --surface-elevated: var(--ink-elevated);
+    --border: var(--ink-line);
+    --border-strong: rgb(var(--ink-muted-rgb) / 0.5);
+
+    --text: var(--off-white);
+    --text-secondary: #c9c9d1; /* 11.5:1 on the ground */
+    --text-muted: var(--ink-muted); /*  7.8:1 on the ground */
+    --text-faint: rgb(var(--off-white-rgb) / 0.58); /*  6.1:1 on the ground */
+
+    /* #D92D3A measures 3.95:1 on the ground. That is legal for a fill, a
+       rule, an icon and display text at 24px+ (18.66px+ bold), and illegal
+       for a label — so every small accent string on the dark side takes
+       --accent-bright (#F85460, 5.78:1 on the ground and 4.63:1 on an
+       elevated card), and nothing else does. */
     --accent: var(--primary);
-    /* On paper the plain crimson already measures 5.3:1, so the bright cut
-       is pointed back at it and `text-accent-bright` is safe on both sides. */
-    --accent-bright: var(--primary);
+    --accent-bright: var(--primary-bright);
     --accent-deep: var(--primary-deep);
+    /* The only ink that is legal on a filled crimson button. White is
+       4.79:1 on #D92D3A; the ivory --off-white is 4.21:1 and fails. A
+       filled button therefore does not inherit the page's text colour. */
+    --on-accent: #ffffff;
     --accent-soft: rgb(var(--primary-rgb) / 0.1);
     --error: var(--primary-bright);
     --focus: var(--primary-bright);
@@ -178,10 +209,10 @@
     /* The three alpha-channel aliases the pre-existing utilities compile
        against: `text-ink/45`, `border-accent/30`, `text-ground/60` and the
        18 others like them. Each mirrors the semantic colour above it. */
-    --text-rgb: var(--ink-rgb);
-    --bg-rgb: var(--off-white-rgb);
+    --text-rgb: var(--off-white-rgb);
+    --bg-rgb: var(--ink-rgb);
     --accent-rgb: var(--primary-rgb);
-    --accent-bright-rgb: var(--primary-rgb);
+    --accent-bright-rgb: var(--primary-bright-rgb);
 
     /* ── 3. TYPE SCALE ────────────────────────────────────────────
        Six sizes. The brief's desktop and mobile ends, reached exactly:
@@ -340,108 +371,110 @@
     }
   }
 
-  /* ── THE LIGHT SCOPE ──────────────────────────────────────────
-     Only the tokens whose role changes. The palette itself does not
-     move: the same six colours, with the ground and the ink swapped and
-     the small-text red stepped back to the plain primary, which measures
-     5.31:1 on off-white and therefore needs no bright variant here.
-
-     `.yr-paper` is the name 30-odd interior templates already carry, so
-     it is aliased rather than renamed. */
   /* ══════════════════════════════════════════════════════════════════════
-     THE INK BAND, AND DARK MODE
+     THE THREE SCOPES
      ══════════════════════════════════════════════════════════════════════
 
-     Two separate things that happen to share a palette, so they are
-     written once and applied by two different selectors.
+     The root above is the dark ground and it is the brand. Two scopes cut
+     into it, and one of them is also a reader preference:
 
-     `.theme-ink` is a BAND on an otherwise light page. The brief allows
-     exactly two: the hero and the closing call to action. It re-points the
-     role tokens, so a card, a hairline and a muted label inside it keep
-     working without any component knowing which band it is in.
+       .theme-band    a section that LIFTS off the ground. Same family, one
+                      step lighter, so a band reads as a band without a
+                      border and without a second palette. `.theme-ink` is
+                      the name ~30 templates already carry for this and is
+                      kept as its alias.
 
-     `:root[data-theme='dark']` is the whole page, from the toggle. Same
-     values, applied at the root.
+       .theme-paper   a section that INVERTS to warm ivory. The one high-
+                      contrast move the system allows, for a long reading
+                      run or a single editorial plate. Used sparingly: a
+                      dark site with six paper bands is a light site.
 
-     `.yr-paper` is the class ~30 interior templates already carry to mean
-     "this is a light page". The root is light now, so it no longer needs to
-     do anything — it is kept as a no-op alias rather than removed from 30
-     files, and it is explicitly NOT mapped to the ink band, which would
-     invert every interior page.
+       [data-theme='light']  the whole page in paper, from the header
+                      toggle. Same tokens as .theme-paper at the root.
 
-     Why --accent-bright exists: #C8102E on #0E0E10 measures 3.4:1, which
-     fails AA for small text. The brief's "accent only for CTA, highlight
-     word and active states" keeps it mostly on fills and large text where
-     3.4:1 is legal, but the card eyebrows inside an ink band are 12px, so
-     they need the opened-up cut. On paper the plain crimson passes and the
-     token points back at it. scripts/check-contrast.mjs measures both. */
-  .theme-ink,
-  :root[data-theme='dark'] {
+     The small-text red differs per scope and that is the only token whose
+     ROLE changes rather than its value. On the dark ground #D92D3A is
+     3.95:1 and --accent-bright (#F85460) carries small text. On ivory the
+     opposite is true: #F85460 is far too light, #D92D3A is 4.21:1 and
+     still short, so --accent-bright points at --primary-deep (#B91F2D,
+     5.60:1 on ivory, 6.37:1 on a white card). scripts/check-contrast.mjs
+     measures every one of those pairs and fails the build on any of them.
+     ══════════════════════════════════════════════════════════════════════ */
+
+  /* ── A band. One step up from the ground, cards one step above that. ── */
+  .theme-band,
+  .theme-ink {
+    --bg: var(--ink-surface);
+    --surface: var(--ink-elevated);
+    --surface-elevated: #2c2f35;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* ── Paper: a band, and the whole page under the toggle. ── */
+  .theme-paper,
+  :root[data-theme='light'] {
+    --bg: var(--off-white);
+    /* On a warm ground a grey card reads as dirty and white reads as
+       raised, so a card lifts with white rather than with a tint. */
+    --surface: #ffffff;
+    --surface-elevated: #ffffff;
+    --border: var(--line);
+    --border-strong: rgb(var(--muted-rgb) / 0.45);
+
+    --text: var(--ink);
+    --text-secondary: #3a3a42; /*  9.9:1 on ivory */
+    --text-muted: var(--muted); /*  5.9:1 on ivory */
+    --text-faint: rgb(var(--ink-rgb) / 0.6); /*  4.8:1 on ivory */
+
+    /* See the note above: the bright cut is a DEEPER red on this ground,
+       not a lighter one. */
+    --accent-bright: var(--primary-deep);
+    --error: var(--primary-deep);
+    --focus: var(--primary-deep);
+
+    --text-rgb: var(--ink-rgb);
+    --bg-rgb: var(--off-white-rgb);
+    --accent-bright-rgb: 185 31 45;
+  }
+
+  .theme-paper {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* A band inside the light page inverts back to the dark ground, so the
+     rhythm survives the toggle rather than flattening to one colour. */
+  :root[data-theme='light'] .theme-band,
+  :root[data-theme='light'] .theme-ink {
     --bg: var(--ink);
     --surface: var(--ink-surface);
-    --surface-elevated: #1f1f24;
+    --surface-elevated: var(--ink-elevated);
     --border: var(--ink-line);
     --border-strong: rgb(var(--ink-muted-rgb) / 0.5);
-
     --text: var(--off-white);
-    --text-secondary: #c9c9d1; /* 11.4:1 on ink */
-    --text-muted: var(--ink-muted); /*  7.4:1 on ink */
-    --text-faint: rgb(var(--off-white-rgb) / 0.58); /*  5.9:1 on ink */
-
-    --accent-bright: var(--primary-bright); /*  5.5:1 on ink */
-    --error: var(--primary-bright);
+    --text-secondary: #c9c9d1;
+    --text-muted: var(--ink-muted);
+    --text-faint: rgb(var(--off-white-rgb) / 0.58);
+    --accent-bright: var(--primary-bright);
     --focus: var(--primary-bright);
-
     --text-rgb: var(--off-white-rgb);
     --bg-rgb: var(--ink-rgb);
     --accent-bright-rgb: var(--primary-bright-rgb);
   }
 
-  /* The band paints itself. Dark mode does not: the root already carries
-     the page background, and painting it twice would make the ink bands
-     invisible against it. In dark mode an ink band instead lifts to the
-     surface value, so "hero" and "closing CTA" stay legible as bands. */
-  .theme-ink {
-    background: var(--bg);
-    color: var(--text);
-  }
-  :root[data-theme='dark'] .theme-ink {
-    --bg: var(--ink-surface);
-    --surface: #1f1f24;
-    background: var(--bg);
+  /* `:root[data-theme='dark']` is now what the root already is. The
+     selector is kept so the toggle's third state resolves to something
+     rather than to nothing, and so no template that names it breaks. */
+  :root[data-theme='dark'] {
+    color-scheme: dark;
   }
 
-  /* System preference, when the reader has expressed no choice. Guarded on
-     :not([data-theme='light']) so an explicit light choice still wins. */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-      --bg: var(--ink);
-      --surface: var(--ink-surface);
-      --surface-elevated: #1f1f24;
-      --border: var(--ink-line);
-      --border-strong: rgb(var(--ink-muted-rgb) / 0.5);
-
-      --text: var(--off-white);
-      --text-secondary: #c9c9d1;
-      --text-muted: var(--ink-muted);
-      --text-faint: rgb(var(--off-white-rgb) / 0.58);
-
-      --accent-bright: var(--primary-bright);
-      --error: var(--primary-bright);
-      --focus: var(--primary-bright);
-
-      --text-rgb: var(--off-white-rgb);
-      --bg-rgb: var(--ink-rgb);
-      --accent-bright-rgb: var(--primary-bright-rgb);
-    }
-    :root:not([data-theme='light']) .theme-ink {
-      --bg: var(--ink-surface);
-      --surface: #1f1f24;
-    }
-  }
-
-  /* No-op. Retained so the ~30 interior templates carrying it still
-     compile; the root is paper, which is what the class used to mean. */
+  /* No-op. ~30 interior templates carry `.yr-paper` to mean "this page has
+     a ground of its own". The root now paints that ground, so the class
+     resolves to the page's own tokens and inverts nothing. It is kept
+     rather than deleted from 30 files, and it must NOT be aliased to
+     `.theme-paper`: that would turn every interior route back to ivory. */
   .yr-paper {
     background: var(--bg);
     color: var(--text);
@@ -646,19 +679,45 @@
   .yr-rv-group > .yr-rv {
     --rv-delay: calc(var(--rv-dc, 0s) + var(--rv-i, 0) * var(--rv-each, 0.06s));
   }
-  .yr-rv-group > *:nth-child(1) { --rv-i: 0; }
-  .yr-rv-group > *:nth-child(2) { --rv-i: 1; }
-  .yr-rv-group > *:nth-child(3) { --rv-i: 2; }
-  .yr-rv-group > *:nth-child(4) { --rv-i: 3; }
-  .yr-rv-group > *:nth-child(5) { --rv-i: 4; }
-  .yr-rv-group > *:nth-child(6) { --rv-i: 5; }
-  .yr-rv-group > *:nth-child(7) { --rv-i: 6; }
-  .yr-rv-group > *:nth-child(8) { --rv-i: 7; }
-  .yr-rv-group > *:nth-child(9) { --rv-i: 8; }
-  .yr-rv-group > *:nth-child(10) { --rv-i: 9; }
-  .yr-rv-group > *:nth-child(11) { --rv-i: 10; }
-  .yr-rv-group > *:nth-child(12) { --rv-i: 11; }
-  .yr-rv-group > *:nth-child(n + 13) { --rv-i: 12; }
+  .yr-rv-group > *:nth-child(1) {
+    --rv-i: 0;
+  }
+  .yr-rv-group > *:nth-child(2) {
+    --rv-i: 1;
+  }
+  .yr-rv-group > *:nth-child(3) {
+    --rv-i: 2;
+  }
+  .yr-rv-group > *:nth-child(4) {
+    --rv-i: 3;
+  }
+  .yr-rv-group > *:nth-child(5) {
+    --rv-i: 4;
+  }
+  .yr-rv-group > *:nth-child(6) {
+    --rv-i: 5;
+  }
+  .yr-rv-group > *:nth-child(7) {
+    --rv-i: 6;
+  }
+  .yr-rv-group > *:nth-child(8) {
+    --rv-i: 7;
+  }
+  .yr-rv-group > *:nth-child(9) {
+    --rv-i: 8;
+  }
+  .yr-rv-group > *:nth-child(10) {
+    --rv-i: 9;
+  }
+  .yr-rv-group > *:nth-child(11) {
+    --rv-i: 10;
+  }
+  .yr-rv-group > *:nth-child(12) {
+    --rv-i: 11;
+  }
+  .yr-rv-group > *:nth-child(n + 13) {
+    --rv-i: 12;
+  }
 
   /* Reduced motion: disarm entirely. The hidden state is never applied, so
      there is nothing to reveal and no transition to shorten. */
@@ -757,7 +816,9 @@
 
   @keyframes rp {
     to {
-      box-shadow: 0 0 80px rgb(var(--accent-rgb) / 0.28), inset 0 0 50px rgb(var(--accent-rgb) / 0.12);
+      box-shadow:
+        0 0 80px rgb(var(--accent-rgb) / 0.28),
+        inset 0 0 50px rgb(var(--accent-rgb) / 0.12);
     }
   }
   @keyframes sp {
@@ -939,7 +1000,9 @@
     height: 1.5px;
     border-radius: 2px;
     background: var(--text);
-    transition: transform 0.32s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.22s;
+    transition:
+      transform 0.32s cubic-bezier(0.19, 1, 0.22, 1),
+      opacity 0.22s;
   }
 
   /* ── Hero ── */
@@ -948,7 +1011,8 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(
+    background:
+      linear-gradient(
         90deg,
         rgb(var(--bg-rgb)) 0%,
         rgb(var(--bg-rgb) / 0.8) 14%,
@@ -956,7 +1020,13 @@
         rgb(var(--bg-rgb) / 0.1) 56%,
         transparent 72%
       ),
-      linear-gradient(180deg, rgb(var(--bg-rgb) / 0.55) 0%, transparent 18%, transparent 72%, rgb(var(--bg-rgb) / 0.8) 100%);
+      linear-gradient(
+        180deg,
+        rgb(var(--bg-rgb) / 0.55) 0%,
+        transparent 18%,
+        transparent 72%,
+        rgb(var(--bg-rgb) / 0.8) 100%
+      );
   }
   .hero-grid {
     mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000, transparent);
@@ -1007,7 +1077,11 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at var(--cx, 50%) var(--cy, 30%), rgb(var(--accent-rgb) / 0.2) 0%, transparent 55%);
+    background: radial-gradient(
+      circle at var(--cx, 50%) var(--cy, 30%),
+      rgb(var(--accent-rgb) / 0.2) 0%,
+      transparent 55%
+    );
     opacity: 0;
     transition: opacity 0.36s;
   }
@@ -1019,7 +1093,12 @@
     position: absolute;
     inset: 0;
     opacity: 0.1;
-    background: linear-gradient(110deg, transparent 20%, rgb(var(--accent-rgb) / 0.3) 50%, transparent 80%);
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgb(var(--accent-rgb) / 0.3) 50%,
+      transparent 80%
+    );
     transform: translateX(-120%);
     animation: sc 5s ease-in-out infinite;
   }
@@ -1061,7 +1140,8 @@
     --reveal-dur: 0.8s;
     opacity: 0;
     transform: translateY(var(--reveal-y));
-    transition: opacity var(--reveal-dur) cubic-bezier(0.19, 1, 0.22, 1),
+    transition:
+      opacity var(--reveal-dur) cubic-bezier(0.19, 1, 0.22, 1),
       transform var(--reveal-dur) cubic-bezier(0.19, 1, 0.22, 1);
   }
   .reveal.in {
@@ -1106,8 +1186,10 @@
 
   /* ── Contact ── */
   .contact-sec {
-    background: linear-gradient(rgb(var(--bg-rgb) / 0.78), rgb(var(--bg-rgb) / 0.95)),
-      url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=2000&q=80') center / cover fixed;
+    background:
+      linear-gradient(rgb(var(--bg-rgb) / 0.78), rgb(var(--bg-rgb) / 0.95)),
+      url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=2000&q=80')
+        center / cover fixed;
   }
   .cf-inp {
     width: 100%;
@@ -1118,7 +1200,9 @@
     padding: 13px 15px;
     font-size: 0.88rem;
     font-family: inherit;
-    transition: border-color 0.22s, background 0.22s;
+    transition:
+      border-color 0.22s,
+      background 0.22s;
     outline: none;
     -webkit-appearance: none;
     appearance: none;
@@ -1149,7 +1233,11 @@
     font-family: var(--font-display), 'Plus Jakarta Sans', system-ui, sans-serif;
     line-height: 0.84;
     letter-spacing: -0.01em;
-    background: linear-gradient(180deg, rgb(var(--accent-bright-rgb) / 0.3), rgb(var(--accent-bright-rgb) / 0.03));
+    background: linear-gradient(
+      180deg,
+      rgb(var(--accent-bright-rgb) / 0.3),
+      rgb(var(--accent-bright-rgb) / 0.03)
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -1220,7 +1308,9 @@
     cursor: pointer;
     text-align: left;
     font-family: inherit;
-    transition: padding-left 0.4s cubic-bezier(0.19, 1, 0.22, 1), background 0.3s;
+    transition:
+      padding-left 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+      background 0.3s;
   }
   .ind-it:first-child {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -1348,7 +1438,11 @@
     height: 54px;
     border-radius: 50%;
     border: 1px solid rgb(var(--accent-rgb) / 0.45);
-    background: linear-gradient(160deg, rgb(var(--accent-rgb) / 0.22), rgb(var(--accent-rgb) / 0.05));
+    background: linear-gradient(
+      160deg,
+      rgb(var(--accent-rgb) / 0.22),
+      rgb(var(--accent-rgb) / 0.05)
+    );
     display: grid;
     place-items: center;
     font-family: var(--font-display), 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -1463,7 +1557,11 @@
     place-items: center;
     flex-shrink: 0;
     color: rgb(var(--accent-rgb) / 0.55);
-    transition: transform 0.38s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.22s, background 0.22s, color 0.22s;
+    transition:
+      transform 0.38s cubic-bezier(0.19, 1, 0.22, 1),
+      border-color 0.22s,
+      background 0.22s,
+      color 0.22s;
   }
   .faq-item.faq-open .faq-icon {
     transform: rotate(180deg);
@@ -1517,7 +1615,10 @@
     display: grid;
     place-items: center;
     color: rgba(245, 243, 238, 0.5);
-    transition: border-color 0.22s, color 0.22s, background 0.22s;
+    transition:
+      border-color 0.22s,
+      color 0.22s,
+      background 0.22s;
     text-decoration: none;
     flex-shrink: 0;
   }
@@ -1534,11 +1635,15 @@
     border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.07);
     background: var(--surface);
-    transition: border-color 0.4s, box-shadow 0.4s;
+    transition:
+      border-color 0.4s,
+      box-shadow 0.4s;
   }
   .feat-card:hover {
     border-color: rgb(var(--accent-rgb) / 0.3);
-    box-shadow: 0 60px 120px rgba(0, 0, 0, 0.7), 0 0 0 1px rgb(var(--accent-rgb) / 0.1);
+    box-shadow:
+      0 60px 120px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgb(var(--accent-rgb) / 0.1);
   }
   .feat-card .ci {
     transition: transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
@@ -1554,11 +1659,16 @@
     background: var(--surface);
     display: flex;
     flex-direction: column;
-    transition: border-color 0.45s, box-shadow 0.45s, transform 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+    transition:
+      border-color 0.45s,
+      box-shadow 0.45s,
+      transform 0.55s cubic-bezier(0.19, 1, 0.22, 1);
   }
   .bc:hover {
     border-color: rgb(var(--accent-rgb) / 0.28);
-    box-shadow: 0 60px 120px rgba(0, 0, 0, 0.8), 0 0 0 1px rgb(var(--accent-rgb) / 0.1);
+    box-shadow:
+      0 60px 120px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgb(var(--accent-rgb) / 0.1);
     transform: translateY(-12px);
   }
   .bc .ci {
@@ -1574,7 +1684,12 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, var(--accent-bright) 0%, rgb(var(--accent-rgb) / 0.45) 55%, transparent 100%);
+    background: linear-gradient(
+      90deg,
+      var(--accent-bright) 0%,
+      rgb(var(--accent-rgb) / 0.45) 55%,
+      transparent 100%
+    );
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1);
@@ -1590,7 +1705,13 @@
     top: 20px;
     bottom: 20px;
     width: 2px;
-    background: linear-gradient(180deg, transparent, var(--accent-bright) 40%, var(--accent-bright) 60%, transparent);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      var(--accent-bright) 40%,
+      var(--accent-bright) 60%,
+      transparent
+    );
     opacity: 0;
     transition: opacity 0.45s;
     z-index: 5;
@@ -1616,15 +1737,28 @@
   .img-ov {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0.08) 0%, rgb(var(--bg-rgb) / 0.55) 100%);
+    background: linear-gradient(
+      180deg,
+      rgb(var(--bg-rgb) / 0.08) 0%,
+      rgb(var(--bg-rgb) / 0.55) 100%
+    );
     pointer-events: none;
   }
   .feat-card .img-ov {
-    background: linear-gradient(90deg, rgb(var(--bg-rgb) / 0.85) 0%, rgb(var(--bg-rgb) / 0.42) 50%, rgb(var(--bg-rgb) / 0.08) 100%);
+    background: linear-gradient(
+      90deg,
+      rgb(var(--bg-rgb) / 0.85) 0%,
+      rgb(var(--bg-rgb) / 0.42) 50%,
+      rgb(var(--bg-rgb) / 0.08) 100%
+    );
   }
   @media (max-width: 768px) {
     .feat-card .img-ov {
-      background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0.12) 0%, rgb(var(--bg-rgb) / 0.92) 100%);
+      background: linear-gradient(
+        180deg,
+        rgb(var(--bg-rgb) / 0.12) 0%,
+        rgb(var(--bg-rgb) / 0.92) 100%
+      );
     }
   }
   .pnum {
@@ -1794,7 +1928,9 @@
     text-decoration: underline;
     text-underline-offset: 4px;
     text-decoration-color: rgb(var(--accent-bright-rgb) / 0.4);
-    transition: color 0.2s, text-decoration-color 0.2s;
+    transition:
+      color 0.2s,
+      text-decoration-color 0.2s;
   }
   .prose a:hover {
     color: var(--text);
@@ -1805,7 +1941,11 @@
     border-left: 2px solid var(--accent-bright);
     padding: 1.2em 1.6em;
     margin: 2.2em 0;
-    background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0.08), rgb(var(--accent-rgb) / 0.02));
+    background: linear-gradient(
+      90deg,
+      rgb(var(--accent-rgb) / 0.08),
+      rgb(var(--accent-rgb) / 0.02)
+    );
     border-radius: 0 10px 10px 0;
   }
   .prose blockquote p {
@@ -1847,7 +1987,12 @@
   .prose hr {
     border: none;
     height: 1px;
-    background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0.35), rgba(255, 255, 255, 0.07), transparent);
+    background: linear-gradient(
+      90deg,
+      rgb(var(--accent-rgb) / 0.35),
+      rgba(255, 255, 255, 0.07),
+      transparent
+    );
     margin: 3em 0;
   }
 }

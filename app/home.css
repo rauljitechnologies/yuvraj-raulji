@@ -363,8 +363,11 @@
      and pushes the whole page sideways on a phone. */
   max-width: 100%;
   cursor: pointer;
-  transition: background-color 0.22s var(--ease-out), border-color 0.22s var(--ease-out),
-    color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+  transition:
+    background-color 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out),
+    color 0.22s var(--ease-out),
+    transform 0.22s var(--ease-out);
 }
 
 /* The homepage buttons lift on hover; these did not, so the same action felt
@@ -428,16 +431,25 @@
   transform: translateX(4px);
 }
 
+/* White, not --text. White on the #D92D3A fill is 4.79:1 and passes; the
+   page's ivory ink on the same fill is 4.21:1 and fails, so a filled
+   button does not inherit the page's text colour. --on-accent holds it. */
 .yr-btn--primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
+/* Hover goes DEEPER, not brighter.
+   This resolved to --accent-bright, which is the opened-up red that exists
+   so a 12px LABEL can clear 4.5:1 against the dark ground. As a button FILL
+   it does the opposite job: white on #F85460 measures 3.27:1, so hovering
+   the primary call to action used to drop its own text below AA. The deep
+   cut is 6.37:1 and reads as a press rather than as a flare. */
 .yr-btn--primary:hover,
 .yr-btn--primary:focus-visible {
-  background: var(--accent-bright);
-  border-color: var(--accent-bright);
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
 }
 
 .yr-btn--ghost {
@@ -483,7 +495,9 @@
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 1px;
-  transition: background-size 0.36s var(--ease-out), color 0.22s var(--ease-out);
+  transition:
+    background-size 0.36s var(--ease-out),
+    color 0.22s var(--ease-out);
 }
 
 .yr-link:hover,
@@ -513,7 +527,9 @@
   text-decoration-color: rgb(var(--accent-rgb) / 0.55);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
-  transition: color 0.22s var(--ease-out), text-decoration-color 0.22s var(--ease-out);
+  transition:
+    color 0.22s var(--ease-out),
+    text-decoration-color 0.22s var(--ease-out);
 }
 
 .yr-inline:hover,
@@ -571,7 +587,9 @@
   padding: var(--sp-card);
   background: transparent;
   border: 1px solid var(--rule);
-  transition: background-color 0.32s var(--ease-out), border-color 0.32s var(--ease-out);
+  transition:
+    background-color 0.32s var(--ease-out),
+    border-color 0.32s var(--ease-out);
 }
 
 .yr-card::before {
@@ -693,7 +711,9 @@
   height: 100%;
   object-fit: cover;
   filter: grayscale(1) contrast(1.04);
-  transition: filter 0.6s var(--ease-out), transform 0.9s var(--ease-out);
+  transition:
+    filter 0.6s var(--ease-out),
+    transform 0.9s var(--ease-out);
 }
 
 /* The hero portrait keeps its colour and a lighter grade. It is a face,
@@ -860,7 +880,6 @@ a:focus-visible .yr-frame::after {
   }
 }
 
-
 /* ═══════════════════════════════════════════════════════════════
    PHASE 1 — PERSONAL BRAND SYSTEM
 
@@ -896,14 +915,14 @@ a:focus-visible .yr-frame::after {
    .yr-paper` block in app/globals.css, next to the dark scope they invert,
    so both halves of the site turn on exactly the same six colours.
 
-   The red is the part worth repeating here. --accent stays #C8102E in both
+   The red is the part worth repeating here. --accent stays #D92D3A in both
    scopes: it is the brand and it must not shift between grounds. What
    changes is --accent-bright, the token every small red label reads.
-   #EA3347 is drawn to lift off the near-black and measures 3.0:1 on the
-   off-white, which fails AA. On the light scope --accent-bright resolves
-   back to #C8102E, which measures 5.31:1 there. So "bright" means further
-   from the ground rather than literally lighter, and the accent reads as
-   one colour family across the whole page.
+   #F85460 is drawn to lift off the charcoal, where it measures 5.78:1, and
+   it is 2.5:1 on ivory, which fails badly. On the light scope
+   --accent-bright resolves to --primary-deep (#B91F2D, 5.60:1) instead. So
+   "bright" means further from the ground rather than literally lighter, and
+   the accent reads as one colour family across both.
 
    The top hairline is dropped: the change of ground is already the
    separation, and a rule drawn on top of it reads as an accident. */
@@ -1054,7 +1073,12 @@ a:focus-visible .yr-frame::after {
   pointer-events: none;
   background:
     linear-gradient(205deg, rgb(var(--accent-rgb) / 0.14) 0%, rgb(var(--accent-rgb) / 0) 46%),
-    linear-gradient(180deg, rgb(var(--bg-rgb) / 0.28) 0%, rgb(var(--bg-rgb) / 0.02) 40%, rgb(var(--bg-rgb) / 0.7) 100%);
+    linear-gradient(
+      180deg,
+      rgb(var(--bg-rgb) / 0.28) 0%,
+      rgb(var(--bg-rgb) / 0.02) 40%,
+      rgb(var(--bg-rgb) / 0.7) 100%
+    );
 }
 
 /* ── Filter control ──────────────────────────────────────────────
@@ -1081,7 +1105,9 @@ a:focus-visible .yr-frame::after {
   text-transform: uppercase;
   color: rgb(var(--text-rgb) / 0.6);
   cursor: pointer;
-  transition: color 0.22s var(--ease-out), border-color 0.22s var(--ease-out),
+  transition:
+    color 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out),
     background-color 0.22s var(--ease-out);
 }
 
@@ -1147,4 +1173,3 @@ a:focus-visible .yr-frame::after {
    divs in that file, which is where the geometry they assume is visible next
    to them.
    ═══════════════════════════════════════════════════════════════ */
-

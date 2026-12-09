@@ -1,12 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import {
-  Geist,
-  Geist_Mono,
-  Instrument_Serif,
-  Inter,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from 'next/font/google';
+import { Instrument_Serif, Inter, JetBrains_Mono, Manrope } from 'next/font/google';
 import Script from 'next/script';
 import { UIProvider } from '../components/ui-context';
 import { GA_MEASUREMENT_ID, SITE_URL } from '../lib/site';
@@ -22,128 +15,94 @@ import './mh.css';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
- * THE TYPE SYSTEM — three faces, three jobs, per brand guideline v2.1
+ * THE TYPE SYSTEM — three faces doing three jobs, and one doing a fourth
  * ══════════════════════════════════════════════════════════════════════════
  *
  * This file is the only place a face is loaded. app/globals.css fixes what
  * each one is FOR, and tailwind.config.ts is the only place a size exists.
  *
- *   Plus Jakarta Sans  headings. 700/800, tracking -0.02em. h1/h2/h3 and
- *                      nothing else.
- *   Inter              body. 400/500, 17-18px, line-height 1.65, measure
- *                      capped at 65ch. Every sentence, button and field.
- *   JetBrains Mono     labels, eyebrows and tags ONLY. 500, uppercase,
- *                      12px, letter-spacing 0.12em. Never a sentence.
+ *   Manrope          display. 200-800 variable. Every h1/h2/h3, every
+ *                    numeral set as a graphic, every button label and the
+ *                    wordmark. Nothing else.
+ *   Inter            body. 400/500, 17-18px, line-height 1.65, measure
+ *                    capped at 65ch. Every sentence and every field.
+ *   JetBrains Mono   labels, eyebrows and tags ONLY. 500, uppercase, 12px,
+ *                    letter-spacing 0.12em. Never a sentence.
+ *   Instrument Serif italic 400, and nothing else. One emphasised run per
+ *                    display heading. See below for why a fourth face earns
+ *                    its request.
  *
- * ── Why this is back from Geist ───────────────────────────────────────────
+ * ── Six families went to four ────────────────────────────────────────────
  *
- * The site ran on Geist and Geist Mono for one release. Geist is a good
- * face and a single-family system is defensible, but the brand guideline
- * specifies this pairing, and a guideline outranks a face chosen in a
- * conversation. The argument for the pairing is the one the guideline
- * makes: Plus Jakarta's geometric display weights give a heading its own
- * shape, and Inter is the most legible interface face at the 17-18px where
- * this site does most of its reading. A single family has to carry both
- * jobs with weight alone.
+ * This file loaded SIX: Plus Jakarta Sans, Inter and JetBrains Mono for the
+ * site, and Geist, Geist Mono and Instrument Serif again for the homepage,
+ * which had been rebuilt to a reference design that was Geist throughout.
+ * The note that stood here defended that split on the grounds that one
+ * page's reference design is not a reason to re-type the other eighty-five.
  *
- * ── Why the CSS variables are named for the file, not the role ────────────
+ * That was the right conclusion from the wrong premise. The premise was
+ * that the homepage should keep the reference's typography; the brief now
+ * says the reference is inspiration and the identity has to be Yuvraj's
+ * own. With that gone there is nothing left to defend, and what remained
+ * was a reader crossing from / to /about/ and changing typeface mid-visit
+ * while the browser fetched two sans families to render one site.
  *
- * `--font-jakarta`, `--font-inter` and `--font-jetbrains` name the FACE.
- * app/globals.css maps them onto the roles (`--font-heading`, `--font-body`,
- * `--font-mono`) and then onto every legacy alias the templates still ask
- * for (`--font-display`, `--font-manrope`, `--font-serif`, `--font-sans`).
+ * Manrope replaces both display faces. It is the brief's own first choice
+ * and it is the better one for this page: its 200 weight is a genuine
+ * hairline at 184px, which is the weight a luxury-editorial headline is
+ * actually set in, and Plus Jakarta Sans has no cut that light. One
+ * variable file covers 200 through 800, so the hairline display line and
+ * the 700 emphasis half of a heading are the same request.
  *
- * That indirection is the reason this swap is two files and not a
- * find-and-replace: 400+ `font-manrope` and `font-serif` class names across
- * 89 routes still compile and resolve to the right role. It is what let
- * Manrope and Newsreader go, what let Geist in, and what lets it back out.
+ * ── Why Instrument Serif survived the cut ────────────────────────────────
+ *
+ * Because a fourth face that is italic-only, 400-only and latin-only is
+ * about 15 KB, and it is the one thing on the page a sans cannot do: the
+ * emphasised run inside a display heading needs to change VOICE, not just
+ * weight, or it reads as a bolder version of the same sentence. Dropping
+ * to three faces and setting that run in Manrope 200 was tried and the
+ * heading lost its hinge. It is loaded for one treatment and used for one
+ * treatment.
+ *
+ * ── Why the CSS variables are named for the ROLE now ─────────────────────
+ *
+ * They were named for the file — `--font-jakarta`, `--font-geist` — and
+ * app/globals.css mapped them onto roles. With one face per role the
+ * indirection has nothing left to absorb, so the variables below are
+ * `--font-display-src`, `--font-body-src`, `--font-mono-src` and
+ * `--font-serif-display`, and globals.css maps those onto `--font-heading`,
+ * `--font-body` and `--font-mono` plus every legacy alias the templates
+ * still ask for (`--font-manrope`, `--font-sans`, `--font-serif`).
+ *
+ * That indirection is why this swap is two files and not a find-and-replace
+ * across 400+ `font-manrope` and `font-serif` class names on 89 routes.
  *
  * ── Loading cost ─────────────────────────────────────────────────────────
  *
- * Three files, two of them variable (one request each for their whole
- * range, no synthesised weights) and the mono pinned to its single weight.
- * `display: 'swap'` on all three, and next/font emits a
- * `<link rel="preload">` for each because all three render above the fold:
- * heading, body and the hero eyebrow.
+ * Four files, two variable (one request each for their whole range, no
+ * synthesised weights) and two pinned to a single cut. `display: 'swap'` on
+ * all four, and next/font emits a `<link rel="preload">` for each because
+ * all four can render above the fold.
  *
  * `adjustFontFallback` is left at its default (on). next/font computes a
  * size-adjusted local fallback per face, which is what keeps the swap from
  * costing layout shift. CLS measured 0 before this change and has to stay
  * there.
  */
-const jakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ['latin'],
   display: 'swap',
-  /* Variable 200-800. Headings are set at 700 and 800, per the brand
-     guideline; the variable file covers both in one request, so the range is
-     not narrowed to two static cuts. */
-  variable: '--font-jakarta',
+  /* Variable 200-800 in one file. The display line is set at 200, a section
+     heading at 700, and the emphasis half of a heading at 800; narrowing
+     this to static cuts would be three requests instead of one. */
+  variable: '--font-display-src',
 });
 
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   /* Variable 100-900. Body is 400, emphasis and buttons 500. */
-  variable: '--font-inter',
-});
-
-/* ══════════════════════════════════════════════════════════════════════════
- * THE HOME SYSTEM'S THREE FACES — Geist, Geist Mono, Instrument Serif
- * ══════════════════════════════════════════════════════════════════════════
- *
- * These are loaded ALONGSIDE the three above, not instead of them, and only
- * app/mh.css resolves them: the floating header and the homepage.
- *
- * ── Why both sets, when the note above argues for one ────────────────────
- *
- * The homepage was rebuilt to a reference design that is Geist throughout,
- * with Instrument Serif italic for the one emphasised run in each heading.
- * Those proportions are the design — Geist's narrow apertures and tight
- * default tracking are what let a 184px headline sit on three lines at 0.86
- * line height without the counters closing up, and Plus Jakarta Sans at that
- * size needs a different clamp, a different tracking and a different line
- * height to not look broken.
- *
- * Swapping the SITE onto Geist was the other option and it was rejected:
- * BRAND-DESIGN-GUIDELINE.md fixes the three faces, 85 other routes are typed
- * against them, and scripts/check-contrast.mjs and check-type-scale.mjs both
- * measure the scale those faces are set on. One page's reference design is
- * not a reason to re-type the other eighty-five.
- *
- * ── What the extra bytes are ─────────────────────────────────────────────
- *
- * Three variable subsets, `display: 'swap'`, latin only. next/font serialises
- * them into a preloaded, self-hosted @font-face with a size-adjusted fallback
- * computed from the real metrics, so the cost is parallel requests on the
- * homepage rather than blocking ones, and CLS stays at 0. Interior routes
- * never ask for a glyph from these families, so the browser never downloads
- * them there.
- */
-const geist = Geist({
-  subsets: ['latin'],
-  display: 'swap',
-  /* Variable 100-900. The design uses 500 for links and labels and 600 for
-     every heading and button. */
-  variable: '--font-geist',
-});
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-  /* One cut. Mono is eyebrows and meta lines at 500, nothing else. */
-  weight: ['500'],
-  variable: '--font-geist-mono',
-});
-
-const instrument = Instrument_Serif({
-  subsets: ['latin'],
-  display: 'swap',
-  /* Italic only, 400. It sets exactly one run per heading and the pull
-     quote in the about section; the roman is never used, so it is not
-     requested. */
-  weight: ['400'],
-  style: ['italic'],
-  variable: '--font-serif-display',
+  variable: '--font-body-src',
 });
 
 const jetbrains = JetBrains_Mono({
@@ -153,14 +112,25 @@ const jetbrains = JetBrains_Mono({
      nothing else uses this face, so the other eight weights would be bytes
      on the critical path for nothing. */
   weight: ['500'],
-  variable: '--font-jetbrains',
+  variable: '--font-mono-src',
 });
 
-/* The near-black ground, so the browser chrome matches the page.
-   Literal rather than var(--near-black): this is serialised into a <meta>
-   tag at build time, where a custom property has nothing to resolve
-   against. Keep in sync with --near-black in app/globals.css. */
-export const viewport: Viewport = { themeColor: '#0A0A0A' };
+const instrument = Instrument_Serif({
+  subsets: ['latin'],
+  display: 'swap',
+  /* Italic only, 400. It sets exactly one run per display heading and the
+     pull quote in the about section; the roman is never used, so it is not
+     requested. */
+  weight: ['400'],
+  style: ['italic'],
+  variable: '--font-serif-display',
+});
+
+/* The charcoal ground, so the browser chrome matches the page.
+   Literal rather than var(--ink): this is serialised into a <meta> tag at
+   build time, where a custom property has nothing to resolve against. Keep
+   in sync with --ink in app/globals.css. */
+export const viewport: Viewport = { themeColor: '#101113' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -168,7 +138,12 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
@@ -178,7 +153,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} ${geist.variable} ${geistMono.variable} ${instrument.variable}`}
+      className={`${manrope.variable} ${inter.variable} ${jetbrains.variable} ${instrument.variable}`}
     >
       <body className="bg-ground text-ink font-body overflow-x-hidden">
         {/* The GTM noscript iframe stood here. It went with the container.

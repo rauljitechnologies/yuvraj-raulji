@@ -27,3 +27,7 @@ __pycache__/
 # which does not belong in git history. Regenerate with `npm run qa` and
 # `npm run qa:lighthouse` after a build; both are deterministic.
 qa-screenshots/
+
+# Local render helpers, written by the redesign pass. Not part of the site.
+/.shot.mjs
+/.gen-portrait.mjs

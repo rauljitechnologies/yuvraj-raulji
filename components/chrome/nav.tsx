@@ -1,10 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MORE_NAV, PRIMARY_NAV } from '../../lib/brand';
-import { PORTRAITS } from '../../lib/homepage';
 import { ThemeToggle } from './theme-toggle';
 
 /**
@@ -65,14 +63,20 @@ import { ThemeToggle } from './theme-toggle';
  *
  * ── The wordmark ─────────────────────────────────────────────────────────
  *
- * A round portrait and the name. `PORTRAITS.heroSmall` is the cut already in
- * the repo, so this adds no asset, and the note on `.mh-logo` in app/mh.css
- * says why it is a circle rather than the reference design's cutout
- * overlapping the letters: that asset is opaque, and an opaque portrait over
- * a translucent pill paints a dark rectangle.
+ * Typographic, with a small crimson mark in front of it.
  *
- * The image is `aria-hidden` with empty alt text: the anchor is already
- * labelled, and a second accessible name for the same link is noise.
+ * It was a round 36px crop of the studio portrait and the name. That was the
+ * right call when the portrait appeared nowhere else; it is the wrong one
+ * now that the hero is built around the same photograph at 470px, because
+ * the first screen then shows the same face twice at a 13x size difference
+ * and the smaller one reads as a thumbnail of the larger. It also carried a
+ * standing compromise — the asset is opaque, so a circle was needed to stop
+ * it painting a dark rectangle over the translucent pill.
+ *
+ * A name set in the display face is the stronger mark for a personal brand
+ * anyway: it is legible at 21px where a 36px face is not, it costs no
+ * request, and it is the same two-weight lockup the hero uses, so the
+ * header and the first screen are recognisably one identity.
  */
 
 /** Where the lens sits when nothing is hovered. */
@@ -197,16 +201,10 @@ export function SiteNav({ active }: { active?: string }) {
       <header className="mh-header" data-hidden={hidden && !open}>
         <div className="mh-bar">
           <Link href="/" aria-label="Yuvraj Raulji, home" className="mh-logo">
-            <Image
-              src={PORTRAITS.heroSmall}
-              alt=""
-              aria-hidden="true"
-              width={72}
-              height={72}
-              priority
-              className="mh-logo-cut"
-            />
-            <span className="mh-logo-text">Yuvraj Raulji</span>
+            <span aria-hidden="true" className="mh-logo-mark" />
+            <span className="mh-logo-text">
+              Yuvraj <b>Raulji</b>
+            </span>
           </Link>
 
           <nav ref={navRef} aria-label="Primary" className="mh-nav">
@@ -291,8 +289,8 @@ export function SiteNav({ active }: { active?: string }) {
             <span aria-hidden="true" className="mh-dot" />
             <span className="mh-roll">
               <span>
-                <span>Start a project</span>
-                <span aria-hidden="true">Start a project</span>
+                <span>Let&rsquo;s talk</span>
+                <span aria-hidden="true">Let&rsquo;s talk</span>
               </span>
             </span>
           </Link>
@@ -353,7 +351,7 @@ export function SiteNav({ active }: { active?: string }) {
             className="mh-btn"
           >
             <span aria-hidden="true" className="mh-dot" />
-            Start a project
+            Let&rsquo;s talk
           </Link>
         </nav>
       </div>

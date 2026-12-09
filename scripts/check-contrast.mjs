@@ -88,6 +88,7 @@ function over(hex, groundHex, alpha) {
 
 const PRIMARY = token('primary');
 const BRIGHT = token('primary-bright');
+const DEEP = token('primary-deep');
 const INK = token('ink');
 const PAPER = token('off-white');
 const MUTED = token('muted');
@@ -98,7 +99,7 @@ const INK_MUTED = token('ink-muted');
 const PAPER_CARD = '#ffffff';
 const SECONDARY_PAPER = '#3a3a42';
 const SECONDARY_INK = '#c9c9d1';
-const INK_ELEVATED = '#1f1f24';
+const INK_ELEVATED = token('ink-elevated');
 const WHITE = '#ffffff';
 
 /* Every pair the site renders. `min` is the floor that pair has to clear.
@@ -108,42 +109,149 @@ const WHITE = '#ffffff';
 const PAIRS = [
   /* ── Paper: the page ── */
   { fg: INK, bg: PAPER, min: 4.5, name: '--text on --bg (paper)' },
-  { fg: SECONDARY_PAPER, bg: PAPER, min: 4.5, name: '--text-secondary on --bg (paper)' },
+  {
+    fg: SECONDARY_PAPER,
+    bg: PAPER,
+    min: 4.5,
+    name: '--text-secondary on --bg (paper)',
+  },
   { fg: MUTED, bg: PAPER, min: 4.5, name: '--text-muted on --bg (paper)' },
-  { fg: over(INK, PAPER, 0.6), bg: PAPER, min: 4.5, name: '--text-faint on --bg (paper)' },
-  { fg: PRIMARY, bg: PAPER, min: 4.5, name: '--accent on --bg (paper), small text' },
+  {
+    fg: over(INK, PAPER, 0.6),
+    bg: PAPER,
+    min: 4.5,
+    name: '--text-faint on --bg (paper)',
+  },
+  /* Small accent text on ivory takes --primary-deep, not --primary. The
+     palette's #D92D3A measures 4.21:1 on this ground, which is short of the
+     floor; the plain primary is therefore checked at 3.0 here exactly as it
+     is on the dark ground, and the deep cut carries the labels. Same rule in
+     both scopes, opposite direction. */
+  {
+    fg: DEEP,
+    bg: PAPER,
+    min: 4.5,
+    name: '--accent-bright (deep) on --bg (paper), small text',
+  },
+  {
+    fg: PRIMARY,
+    bg: PAPER,
+    min: 3.0,
+    name: '--accent on --bg (paper), large text and non-text only',
+  },
 
   /* ── Paper: a card on it. White, so a card is lighter than its ground. ── */
-  { fg: INK, bg: PAPER_CARD, min: 4.5, name: '--text on --surface (paper card)' },
-  { fg: SECONDARY_PAPER, bg: PAPER_CARD, min: 4.5, name: '--text-secondary on --surface (paper card)' },
-  { fg: MUTED, bg: PAPER_CARD, min: 4.5, name: '--text-muted on --surface (paper card)' },
-  { fg: PRIMARY, bg: PAPER_CARD, min: 4.5, name: '--accent on --surface (paper card), small text' },
+  {
+    fg: INK,
+    bg: PAPER_CARD,
+    min: 4.5,
+    name: '--text on --surface (paper card)',
+  },
+  {
+    fg: SECONDARY_PAPER,
+    bg: PAPER_CARD,
+    min: 4.5,
+    name: '--text-secondary on --surface (paper card)',
+  },
+  {
+    fg: MUTED,
+    bg: PAPER_CARD,
+    min: 4.5,
+    name: '--text-muted on --surface (paper card)',
+  },
+  {
+    fg: DEEP,
+    bg: PAPER_CARD,
+    min: 4.5,
+    name: '--accent-bright (deep) on --surface (paper card)',
+  },
+  {
+    fg: PRIMARY,
+    bg: PAPER_CARD,
+    min: 4.5,
+    name: '--accent on --surface (paper card), small text',
+  },
 
   /* ── Ink: the hero band, the closing band, and dark mode ── */
   { fg: PAPER, bg: INK, min: 4.5, name: '--text on --bg (ink)' },
-  { fg: SECONDARY_INK, bg: INK, min: 4.5, name: '--text-secondary on --bg (ink)' },
+  {
+    fg: SECONDARY_INK,
+    bg: INK,
+    min: 4.5,
+    name: '--text-secondary on --bg (ink)',
+  },
   { fg: INK_MUTED, bg: INK, min: 4.5, name: '--text-muted on --bg (ink)' },
-  { fg: over(PAPER, INK, 0.58), bg: INK, min: 4.5, name: '--text-faint on --bg (ink)' },
-  { fg: BRIGHT, bg: INK, min: 4.5, name: '--accent-bright on --bg (ink), small text' },
+  {
+    fg: over(PAPER, INK, 0.58),
+    bg: INK,
+    min: 4.5,
+    name: '--text-faint on --bg (ink)',
+  },
+  {
+    fg: BRIGHT,
+    bg: INK,
+    min: 4.5,
+    name: '--accent-bright on --bg (ink), small text',
+  },
   /* The one pair allowed under 4.5. See the note at the top of this file:
      #C8102E on ink is 3.4:1, which is legal for a fill, a rule, an icon and
      24px+ display text, and illegal for a label. The brief restricts the
      accent to exactly those uses on the dark side. */
-  { fg: PRIMARY, bg: INK, min: 3.0, name: '--accent on --bg (ink), large text and non-text only' },
+  {
+    fg: PRIMARY,
+    bg: INK,
+    min: 3.0,
+    name: '--accent on --bg (ink), large text and non-text only',
+  },
 
   /* ── Ink: a card on it ── */
-  { fg: PAPER, bg: INK_SURFACE, min: 4.5, name: '--text on --surface (ink card)' },
-  { fg: INK_MUTED, bg: INK_SURFACE, min: 4.5, name: '--text-muted on --surface (ink card)' },
-  { fg: BRIGHT, bg: INK_SURFACE, min: 4.5, name: '--accent-bright on --surface (ink card)' },
+  {
+    fg: PAPER,
+    bg: INK_SURFACE,
+    min: 4.5,
+    name: '--text on --surface (ink card)',
+  },
+  {
+    fg: INK_MUTED,
+    bg: INK_SURFACE,
+    min: 4.5,
+    name: '--text-muted on --surface (ink card)',
+  },
+  {
+    fg: BRIGHT,
+    bg: INK_SURFACE,
+    min: 4.5,
+    name: '--accent-bright on --surface (ink card)',
+  },
 
   /* ── Dark mode: an ink BAND lifts to --ink-surface, and its cards to
        --surface-elevated, so both pairs have to hold one step lighter. ── */
-  { fg: PAPER, bg: INK_ELEVATED, min: 4.5, name: '--text on a band card (dark mode)' },
-  { fg: INK_MUTED, bg: INK_ELEVATED, min: 4.5, name: '--text-muted on a band card (dark mode)' },
-  { fg: BRIGHT, bg: INK_ELEVATED, min: 4.5, name: '--accent-bright on a band card (dark mode)' },
+  {
+    fg: PAPER,
+    bg: INK_ELEVATED,
+    min: 4.5,
+    name: '--text on a band card (dark mode)',
+  },
+  {
+    fg: INK_MUTED,
+    bg: INK_ELEVATED,
+    min: 4.5,
+    name: '--text-muted on a band card (dark mode)',
+  },
+  {
+    fg: BRIGHT,
+    bg: INK_ELEVATED,
+    min: 4.5,
+    name: '--accent-bright on a band card (dark mode)',
+  },
 
   /* ── Fills ── */
-  { fg: PAPER_CARD, bg: PRIMARY, min: 4.5, name: 'white on an --accent fill (primary button)' },
+  {
+    fg: PAPER_CARD,
+    bg: PRIMARY,
+    min: 4.5,
+    name: 'white on an --accent fill (primary button)',
+  },
 
   /* ── Non-text: the hairline against each ground. WCAG 1.4.11 does not
        require 3:1 of a decorative divider, so these are the weaker floors

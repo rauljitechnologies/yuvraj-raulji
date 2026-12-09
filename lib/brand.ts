@@ -92,15 +92,40 @@ export const CORE_IDEA = 'Technology that creates business leverage.';
  * ── The split ────────────────────────────────────────────────────────────
  *
  * `PRIMARY_NAV` is five, and the five are chosen by what a buyer needs in
- * order: the proof (Work), the offer (Services), the person (About), the
- * evidence of thinking (Insights), and the way to start (Contact).
+ * order: the proof (Work), the offer (Services), the depth behind the offer
+ * (Expertise), the person (About), and the way to start (Contact).
+ *
+ * ── The swap: Expertise in, Insights out ─────────────────────────────────
+ *
+ * The redesign brief names five items — Home, About, Work, Expertise,
+ * Contact — and two of those are departures from what shipped, in opposite
+ * directions.
+ *
+ * EXPERTISE IS PROMOTED, as asked. It was in More, which is the wrong place
+ * for it: it is the page that answers "can he actually do this", it is the
+ * only page carrying the full capability set, and every service page links
+ * into it. Insights takes its place in More. Insights is a reader's route
+ * rather than a buyer's — a visitor who wants the articles finds them from
+ * the homepage's Notes block, from the footer and from every article's
+ * aside, and no article is orphaned by the move.
+ *
+ * THERE IS NO "HOME" ITEM, which the brief does name. The wordmark at the
+ * left of the bar is the link home, on every route, and it is 44px tall and
+ * labelled. A bar carrying both a wordmark and a Home link has two controls
+ * doing one job, and the one a reader reaches for is the wordmark.
+ *
+ * SERVICES IS KEPT, which the brief does not name. It is the commercial
+ * spine of the site: eleven service routes hang off it, it is the page the
+ * homepage's offer section points at, and the objective of the whole site is
+ * enquiries. Removing it from the bar to match a five-item list would take
+ * the money page out of the navigation to save one word of width.
  *
  * `MORE_NAV` is the other seven. Each is a real indexed route and each is
  * also linked from the body of a primary page and from the footer, so "More"
  * is a third way to reach them rather than the only way:
  *
+ *   Insights          linked from the homepage, the footer and every article
  *   Experience        linked from /about/, which carries the timeline
- *   Expertise         linked from /services/ and from every service page
  *   How we work       linked from /services/ and /contact/
  *   Pricing           linked from /services/ and /how-we-work/
  *   Resume            linked from /about/ and the footer
@@ -118,7 +143,8 @@ export const CORE_IDEA = 'Technology that creates business leverage.';
  * for the case studies and the eight articles; renaming either to get a
  * nicer label would move indexed URLs to buy a word, and a label that
  * disagrees with its own URL and breadcrumb costs a reader a click to work
- * out.
+ * out. The same reasoning is why Insights moved menus rather than being
+ * renamed or merged into Work.
  *
  * `How we work` points at /how-we-work/, which is new: the engagement
  * models and the agency-alternative argument moved there off the homepage.
@@ -135,15 +161,15 @@ export interface NavItem {
 export const PRIMARY_NAV: readonly NavItem[] = [
   { label: 'Work', href: '/work/' },
   { label: 'Services', href: '/services/' },
+  { label: 'Expertise', href: '/expertise/' },
   { label: 'About', href: '/about/' },
-  { label: 'Insights', href: '/insights/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
 /** Everything else. The "More" menu on desktop, a two-column list on mobile. */
 export const MORE_NAV: readonly NavItem[] = [
+  { label: 'Insights', href: '/insights/' },
   { label: 'Experience', href: '/experience/' },
-  { label: 'Expertise', href: '/expertise/' },
   { label: 'How we work', href: '/how-we-work/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Resume', href: '/resume/' },

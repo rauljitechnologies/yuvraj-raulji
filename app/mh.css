@@ -26,127 +26,110 @@
    unambiguously a class here. `yr-` in app/home.css is the same
    decision for the editorial page system.
 
-   ── Dark mode ───────────────────────────────────────────────────
+   ── The ground, and the one scope that is not it ────────────────
 
-   Three states, and the attribute contract is the one in
-   app/globals.css that components/chrome/theme-toggle.tsx writes:
+   The charcoal is the brand, not a mode, so the tokens below are
+   declared once on bare `:root` and once more under
+   `[data-theme='light']` for the reader who asks for paper from the
+   header toggle. There is no `prefers-color-scheme` branch: it used to
+   repaint the brand because of how someone had their laptop set.
 
-     system   no attribute        -> `prefers-color-scheme` decides
-     light    data-theme="light"  -> wins over a dark OS
-     dark     data-theme="dark"   -> wins over a light OS
+     default  no attribute        -> charcoal. Always.
+     light    data-theme="light"  -> ivory, by explicit choice
+     dark     data-theme="dark"   -> the same charcoal, stated
 
-   So every token is declared three times: once on bare `:root`, once
-   under `[data-theme='dark']`, and once under the media query guarded
-   by `:not([data-theme='light'])` so an explicit light choice wins.
-   A colour whose only declaration is inside the media query has no
-   value for a reader who has chosen light on a dark machine.
+   A colour declared only inside a media query has no value for a reader
+   who has chosen the other way on the opposite machine, which is the
+   bug the old three-way declaration existed to avoid and the reason the
+   light scope below restates every token it changes.
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Ground, ink, and the two steps of secondary ink. */
-  --mh-bg: #fafbfc;
-  --mh-fg: #0b0d12;
-  --mh-card: #ffffff;
-  --mh-dim: #4a5260; /* 7.4:1 on --mh-bg — body copy */
-  /* 5.9:1 on --mh-bg. It was #6B7380, which measures 4.8:1 — legal,
-     and legal with nothing in hand. Every use of this token is a 12px
-     uppercase mono label tracked at 0.14em, which is the hardest
-     thing on the page to read: small, all-caps, and letterspaced so
-     the word shape a reader normally recognises is gone. A label like
-     that wants headroom over the floor, not compliance with it. */
-  --mh-faint: #5c6573;
-  --mh-chip: #f1f3f6;
+  /* ── THE GROUND ────────────────────────────────────────────────
+     Charcoal, not black. #000 on an OLED panel is a hole with text
+     floating in it and it crushes every shadow the page draws; a
+     near-black with a trace of blue in it keeps the surfaces readable
+     as surfaces. These are app/globals.css's --ink / --off-white /
+     --ink-surface, restated here because this stylesheet is loaded on
+     every route and must not depend on the order the two files land. */
+  --mh-bg: #101113;
+  --mh-fg: #f3f0eb;
+  --mh-card: #17191d;
+  --mh-dim: #c9c9d1; /* 11.5:1 on --mh-bg — body copy */
+  /* 7.8:1 on --mh-bg. Every use of this token is a 12px uppercase mono
+     label tracked at 0.14em, which is the hardest thing on the page to
+     read: small, all-caps, and letterspaced so the word shape a reader
+     normally recognises is gone. A label like that wants headroom over
+     the floor, not compliance with it. */
+  --mh-faint: #a6a6aa;
+  --mh-chip: #24262b;
 
   /* Hairlines. Two weights: a card edge and a divider that has to read. */
-  --mh-line: rgb(11 13 18 / 8%);
-  --mh-line-2: rgb(11 13 18 / 14%);
+  --mh-line: rgb(243 240 235 / 10%);
+  --mh-line-2: rgb(243 240 235 / 18%);
 
-  /* The inverted tile. Half the cards on this page are ink-on-paper and
-     half are paper-on-ink, and they alternate, so the inverse is a token
-     rather than a second set of classes. */
-  --mh-inv-bg: #0b0d12;
-  --mh-inv-fg: #fafbfc;
-  --mh-inv-dim: #a3acb9;
-  --mh-inv-chip: #1a1e27;
+  /* The inverted tile. Cards on this page alternate ink-on-paper and
+     paper-on-ink, so the inverse is a token rather than a second set of
+     classes. On a dark page the inverse is the ivory. */
+  --mh-inv-bg: #f3f0eb;
+  --mh-inv-fg: #101113;
+  --mh-inv-dim: #43454d;
+  --mh-inv-chip: #e6e2da;
 
-  /* ── The accent ────────────────────────────────────────────────
-     The brand crimson, which is `--primary` (#C8102E) in
-     app/globals.css and what the other 85 routes have always used.
+  /* ── The accent, and why it is one hue now ─────────────────────
+     This shipped as a crimson-to-amber gradient. The reasoning for it
+     is worth keeping even though the conclusion has gone: the page
+     sets half its display treatments through `background-clip: text`
+     — the headline's outcome word, the figures, the step numerals,
+     the FAQ sign — and a FLAT fill through background-clip is just a
+     coloured word, so a ramp was chosen over a fill.
 
-     The reference design runs blue to green and that is what this
-     page shipped with for two days. It is a good gradient and it was
-     the one thing on the site that belonged to a different brand:
-     every interior page, every button on /services/, every rule under
-     a heading is #C8102E, and the home page met a visitor in blue and
-     then handed them to a red site.
+     What changed is the second stop. Crimson to amber is two hues, and
+     at 184px the word spends its last third in orange: on a dark
+     ground that reads as a sunset, which is the single most common
+     gradient on the internet this year and belongs to no brand. The
+     ramp is now crimson to crimson — #F85460 opening down to #D92D3A
+     — so it still has depth through a 184px glyph and still is not a
+     flat fill, and it reads as ONE colour with light falling across it
+     rather than as two colours meeting.
 
-     It stays a two-hue gradient. A flat fill is the wrong tool here
-     anyway: half the treatments on this page — the headline's outcome
-     word, the figures, the step numerals, the FAQ sign — are
-     `background-clip: text`, and a flat fill through that is just a
-     coloured word.
-
-     ── Which second hue, and how that was settled ────────────────
-
-     Three pairings were built and rendered against the real page —
-     the headline, the figure tiles, the closing band and the footer
-     wordmark — rather than argued about:
-
-       crimson to emerald   the reference's own second hue. Red and
-                            green are opposite on the wheel, so an
-                            sRGB interpolation between them passes
-                            through #6B5850, and a 184px headline
-                            spends its middle third in dead olive. An
-                            amber waypoint rescues the gradient and
-                            turns the word into a rainbow. Rejected on
-                            the render.
-       crimson to violet    no mud — both sit on the magenta side —
-                            and genuinely striking on the ink bands.
-                            Rejected for two softer reasons: it fights
-                            the warm #FAFAF7 paper the rest of the
-                            site is set on, and red-to-purple is the
-                            gradient every AI-generated page reaches
-                            for this year.
-       crimson to amber     ANALOGOUS. Every pixel between the stops
-                            is a saturated colour, so no waypoint is
-                            needed and the gradient is two stops. It
-                            reads as one colour heating up rather than
-                            as two colours meeting, it sits with the
-                            warm paper, and the 226px footer wordmark
-                            is the most legible of the three.
-
-     There is an accessibility argument underneath the aesthetic one,
-     and it points the same way: red and green are the single worst
-     pair for deuteranopia, which is roughly one man in twelve. Where
-     this page uses the gradient to mean something — the ticks in the
-     before/after card — a red-green pairing would have carried the
-     meaning in the one channel those readers do not have. Amber does
-     not.
-
-       --mh-accent      #C8102E  5.63:1 on paper. Links, focus, rules.
-       --mh-accent-2    #E8A33D  the amber end
-       --mh-accent-deep #B8791C  the dark amber a gradient closes on
+       --mh-accent      #F85460  5.78:1 on the ground. Links, focus, rules,
+                                 and every small accent string.
+       --mh-accent-2    #D92D3A  the deep end of the same hue.
+       --mh-accent-deep #B91F2D  what a filled button hovers to.
 
      `--mh-live` is held outside all of it. The availability dot is a
      status, not an accent, and it stays green whatever the accent
-     does: a red or amber dot next to "Available for project work"
-     says the opposite of the sentence beside it. It is the one green
-     left on the page, and it is green because it means something. */
-  --mh-accent: #c8102e;
-  --mh-accent-ink: #c8102e; /* 5.63:1 on white — legal for link text */
-  --mh-accent-2: #e8a33d;
-  --mh-accent-2-deep: #b8791c;
+     does: a red dot next to "Available for project work" says the
+     opposite of the sentence beside it. `--mh-star` is the same
+     argument — a review star is gold everywhere a reader has ever
+     seen one, and recolouring it crimson makes it a shape rather
+     than a rating. They are the two non-brand colours on the page and
+     both of them mean something. */
+  --mh-accent: #f85460;
+  --mh-accent-ink: #f85460;
+  --mh-accent-2: #d92d3a;
+  --mh-accent-2-deep: #b91f2d;
   --mh-live: #12c08a;
-  --mh-grad: linear-gradient(100deg, #c8102e, #e8a33d);
-  --mh-grad-120: linear-gradient(120deg, #c8102e, #e8a33d);
-  --mh-grad-inv: linear-gradient(120deg, #f0485a, #f7c56b);
-  --mh-star: #b8761a; /* the review stars, darkened to clear 4.5:1 on white */
+  --mh-grad: linear-gradient(100deg, #f85460, #d92d3a);
+  --mh-grad-120: linear-gradient(120deg, #f85460, #d92d3a);
+  --mh-grad-inv: linear-gradient(120deg, #d92d3a, #b91f2d);
+  --mh-star: #f5a524;
 
-  /* Geometry. One gutter, one shell, one card radius, one pill. */
+  /* Geometry. One gutter, one shell, one card radius, one pill.
+
+     The radii were clamp(20px, 2.6vw, 28px) for a card and up to 32px
+     for a tile. That is the rounding of a consumer app, and at 28px a
+     card's corner is a visible arc rather than a softened edge — six
+     of them in a row is what makes a page read as a template. An
+     editorial page wants the corner to stop the eye catching, and
+     nothing more, so a card is 12px and a tile 16px. The pill stays a
+     pill: a button and a chip are the two things on the page that
+     SHOULD read as objects you can press. */
   --mh-gutter: clamp(20px, 4.5vw, 64px);
   --mh-shell: 1376px;
-  --mh-r-card: clamp(20px, 2.6vw, 28px);
-  --mh-r-tile: clamp(24px, 3vw, 32px);
+  --mh-r-card: clamp(10px, 1vw, 12px);
+  --mh-r-tile: clamp(12px, 1.3vw, 16px);
   --mh-section: clamp(80px, 10vw, 150px);
 
   /* The display scale. Four steps, all clamped, all tracked tight: this
@@ -155,72 +138,54 @@
   --mh-d2: clamp(40px, 6vw, 92px); /* every section h2 */
   --mh-d3: clamp(28px, 3.2vw, 48px); /* a chapter or a step */
   --mh-d4: clamp(19px, 1.7vw, 24px); /* a card title, an FAQ question */
-  /* A figure set as a graphic. The reference runs this to 112px, which its
-     own four values ("20+", "5.0", "10", "3") all clear comfortably. The
-     longest value here is "500K+" — five glyphs at roughly 0.56em each
-     after the -0.045em tracking, so about 2.8em wide — and the tile it sits
-     in is 343px at 1440 minus 80px of padding. 88px is the largest size
-     that fits that string in 263px with room to spare; 112px overflowed the
-     tile and clipped the plus sign. */
+  /* A figure set as a graphic. The longest value is "500K+" — five
+     glyphs at roughly 0.56em each after the -0.045em tracking, so about
+     2.8em wide — and the tile it sits in is 343px at 1440 minus 80px of
+     padding. 88px is the largest size that fits that string in 263px
+     with room to spare; 112px overflowed the tile and clipped the plus. */
   --mh-num: clamp(54px, 5.6vw, 88px);
 
-  --mh-shadow: 0 10px 30px -18px rgb(11 13 18 / 25%);
-  --mh-shadow-lift: 0 30px 70px -44px rgb(11 13 18 / 45%);
+  /* Shadows on a dark ground do almost nothing — there is no lighter
+     surface for them to fall on — so depth here is carried by the three
+     grounds, and these stay only for the two floating objects (the
+     header pill and the WhatsApp button) that genuinely sit above the
+     page rather than in it. */
+  --mh-shadow: 0 10px 30px -18px rgb(0 0 0 / 70%);
+  --mh-shadow-lift: 0 30px 70px -44px rgb(0 0 0 / 85%);
   --mh-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-:root[data-theme='dark'] {
-  --mh-bg: #0b0d12;
-  --mh-fg: #f4f6f8;
-  --mh-card: #12161d;
-  --mh-dim: #b9c2d0;
-  --mh-faint: #a3acb9;
-  --mh-chip: rgb(255 255 255 / 8%);
-  --mh-line: rgb(244 246 248 / 10%);
-  --mh-line-2: rgb(255 255 255 / 16%);
-  --mh-inv-bg: #f1f3f6;
-  --mh-inv-fg: #0b0d12;
-  --mh-inv-dim: #4a5260;
-  --mh-inv-chip: #e4e8ee;
-  /* #F0485A is the one red the guideline passes for small text on the
-     ink ground: 5.31:1, against #C8102E's 3.28:1, which is legal for a
-     fill and illegal for a label. The three gradient stops all open up
-     on the dark ground for the same reason. */
-  --mh-accent: #f0485a;
-  --mh-accent-ink: #f0485a;
-  --mh-accent-2: #f7c56b;
-  --mh-grad: linear-gradient(100deg, #ff6b7d, #f7c56b);
-  --mh-grad-120: linear-gradient(120deg, #ff6b7d, #f7c56b);
-  --mh-grad-inv: linear-gradient(120deg, #c8102e, #e8a33d);
-  --mh-star: #f5a524;
-  --mh-shadow: 0 10px 30px -18px rgb(0 0 0 / 70%);
-  --mh-shadow-lift: 0 30px 70px -44px rgb(0 0 0 / 80%);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --mh-bg: #0b0d12;
-    --mh-fg: #f4f6f8;
-    --mh-card: #12161d;
-    --mh-dim: #b9c2d0;
-    --mh-faint: #a3acb9;
-    --mh-chip: rgb(255 255 255 / 8%);
-    --mh-line: rgb(244 246 248 / 10%);
-    --mh-line-2: rgb(255 255 255 / 16%);
-    --mh-inv-bg: #f1f3f6;
-    --mh-inv-fg: #0b0d12;
-    --mh-inv-dim: #4a5260;
-    --mh-inv-chip: #e4e8ee;
-    --mh-accent: #f0485a;
-    --mh-accent-ink: #f0485a;
-    --mh-accent-2: #f7c56b;
-    --mh-grad: linear-gradient(100deg, #ff6b7d, #f7c56b);
-    --mh-grad-120: linear-gradient(120deg, #ff6b7d, #f7c56b);
-    --mh-grad-inv: linear-gradient(120deg, #c8102e, #e8a33d);
-    --mh-star: #f5a524;
-    --mh-shadow: 0 10px 30px -18px rgb(0 0 0 / 70%);
-    --mh-shadow-lift: 0 30px 70px -44px rgb(0 0 0 / 80%);
-  }
+/* ── The reader's explicit light choice, from the header toggle ──────
+   `prefers-color-scheme` is deliberately NOT wired here. The dark ground
+   is the brand rather than a mode, and a light operating system is a
+   preference about a reader's windows, not a licence to repaint a brand.
+   A reader who wants paper says so with the toggle, and that choice
+   persists in localStorage. See the matching note in app/globals.css. */
+:root[data-theme='light'] {
+  --mh-bg: #fafbfc;
+  --mh-fg: #0b0d12;
+  --mh-card: #ffffff;
+  --mh-dim: #4a5260;
+  --mh-faint: #5c6573;
+  --mh-chip: #f1f3f6;
+  --mh-line: rgb(11 13 18 / 8%);
+  --mh-line-2: rgb(11 13 18 / 14%);
+  --mh-inv-bg: #101113;
+  --mh-inv-fg: #f3f0eb;
+  --mh-inv-dim: #a6a6aa;
+  --mh-inv-chip: #24262b;
+  /* On paper the ramp runs the other way and closes on the deep cut:
+     #F85460 is 2.5:1 on white and illegal for anything. */
+  --mh-accent: #b91f2d;
+  --mh-accent-ink: #b91f2d;
+  --mh-accent-2: #d92d3a;
+  --mh-accent-2-deep: #8e0b20;
+  --mh-grad: linear-gradient(100deg, #b91f2d, #d92d3a);
+  --mh-grad-120: linear-gradient(120deg, #b91f2d, #d92d3a);
+  --mh-grad-inv: linear-gradient(120deg, #f85460, #d92d3a);
+  --mh-star: #b8761a;
+  --mh-shadow: 0 10px 30px -18px rgb(11 13 18 / 25%);
+  --mh-shadow-lift: 0 30px 70px -44px rgb(11 13 18 / 45%);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -231,11 +196,19 @@
 .mh-main,
 .mh-header,
 .mh-sheet {
-  /* Geist for everything inside the clone, headings and sentences alike.
-     The rest of the site stays on the three-face brand system in
-     app/globals.css; see the note in app/layout.tsx about why this page
-     loads its own faces rather than swapping the site's. */
-  font-family: var(--font-geist), system-ui, -apple-system, sans-serif;
+  /* The site's body face, not a face of this page's own.
+     This page used to load Geist and Geist Mono for itself while the
+     other 85 routes ran on Plus Jakarta Sans and Inter, so a reader
+     crossing from the homepage to /about/ changed typeface mid-visit
+     and paid for six families to do it. Sentences are Inter here as
+     they are everywhere; every display string below takes
+     --font-display (Manrope), and the two agree because they are now
+     the same two faces the whole site is set in. */
+  font-family:
+    var(--font-body),
+    system-ui,
+    -apple-system,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -268,7 +241,7 @@
   display: block;
   margin: 0;
   color: var(--mh-faint);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
@@ -279,7 +252,7 @@
 /* Every section heading on the page. One class, one clamp. */
 .mh-h2 {
   margin: 0;
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: var(--mh-d2);
   font-weight: 600;
   line-height: 0.92;
@@ -355,7 +328,7 @@
   padding: 0 26px;
   border: 0;
   border-radius: 999px;
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
@@ -367,15 +340,44 @@
     transform 0.35s var(--mh-ease);
 }
 
+/* ── The two buttons ──────────────────────────────────────────────
+   The primary was the inverted plate: ivory fill, charcoal text. That
+   is a handsome button and it was the wrong one to lead with, because
+   it makes the single most important object on the page the same
+   colour as the body text and leaves the brand colour doing nothing
+   but underlining things. The brief puts red on primary calls to
+   action and nowhere near a background, which is exactly one crimson
+   object per screen.
+
+   `color` is white and not --mh-fg. White on #D92D3A measures 4.79:1
+   and passes AA; the page's ivory ink on the same fill is 4.21:1 and
+   fails. A filled button does not inherit the page's ink.
+
+   Hover goes deeper rather than brighter, for the reason written out
+   over .yr-btn--primary in app/home.css: the opened-up red exists so a
+   12px label can clear the floor on the dark ground, and used as a
+   fill it drops its own white text to 3.27:1. */
 .mh-btn {
-  background: var(--mh-inv-bg);
-  color: var(--mh-inv-fg);
+  background: var(--mh-accent-2);
+  color: #fff;
 }
 
+.mh-btn:hover,
+.mh-btn:focus-visible {
+  background: var(--mh-accent-2-deep);
+}
+
+/* Secondary: a hairline and the page's own ground, so it reads as the
+   quieter of the two without needing a second fill colour. */
 .mh-btn-2 {
-  background: var(--mh-card);
+  background: transparent;
   border: 1px solid var(--mh-line-2);
   color: var(--mh-fg);
+}
+
+.mh-btn-2:hover,
+.mh-btn-2:focus-visible {
+  border-color: var(--mh-fg);
 }
 
 .mh-btn:hover,
@@ -491,33 +493,41 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   height: 46px;
   text-decoration: none;
 }
 
-.mh-logo-cut {
+/* The mark. A 9px crimson square rotated 45 degrees, which is the only
+   piece of pure graphic identity on the site and is deliberately not a
+   logo: it is a bullet that happens to be the brand colour, so it reads
+   as punctuation before the name rather than as a mark competing with
+   it. Drawn rather than drawn-up, so it costs no request and no
+   decode. */
+.mh-logo-mark {
   flex: none;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--mh-line-2);
-  border-radius: 50%;
-  background: var(--mh-chip);
-  object-fit: cover;
-  /* 50% 6%: the source is a 1200x1680 half-body frame, so the head sits
-     in the top twelfth of it. Centre-cropping a 1:1 box out of that
-     returns a chest. */
-  object-position: 50% 6%;
+  width: 9px;
+  height: 9px;
+  background: var(--mh-accent-2);
+  transform: rotate(45deg);
 }
 
+/* Two weights, same face, same lockup as the hero: the given name at
+   300 and the family name at 700. The hero makes the same distinction
+   with a serif, which it can afford at 150px; at 21px a serif italic
+   would be mush, so the header states the relationship in weight. */
 .mh-logo-text {
   color: var(--mh-fg);
-  font-family: var(--font-geist), system-ui, sans-serif;
-  font-size: 21px;
-  font-weight: 600;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 300;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
+}
+
+.mh-logo-text b {
+  font-weight: 700;
 }
 
 /* ── The nav pill, and the lens ──────────────────────────────────
@@ -563,10 +573,16 @@
   border-radius: 999px;
   background:
     linear-gradient(var(--mh-card), var(--mh-chip)) padding-box,
-    conic-gradient(from 210deg, #f0485a, #ff8a5c, #fde68a, #ffc46b, #ff7a95, #f0485a) border-box;
-  box-shadow:
-    0 0 14px -2px rgb(240 72 90 / 50%),
-    0 0 22px -6px rgb(232 163 61 / 40%);
+    conic-gradient(
+        from 210deg,
+        var(--mh-accent-2),
+        var(--mh-accent),
+        var(--mh-accent-2-deep),
+        var(--mh-accent),
+        var(--mh-accent-2)
+      )
+      border-box;
+  box-shadow: 0 0 16px -4px rgb(217 45 58 / 45%);
   pointer-events: none;
   transition:
     transform 0.55s cubic-bezier(0.34, 1.3, 0.4, 1),
@@ -798,7 +814,7 @@
   padding: 14px 0;
   border-bottom: 1px solid var(--mh-line);
   color: var(--mh-fg);
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -861,68 +877,127 @@
    1 — THE HERO
    ═══════════════════════════════════════════════════════════════
 
-   Full viewport height, with the availability chip pinned to the top of
-   the content box and the headline, the lede and the two calls to
-   action pushed to the bottom by `justify-content: space-between`. The
-   headline is the largest thing on the site at 184px and it is set at
-   0.86 line height, so three lines fill the screen without a gap
-   between them.
+   ── What this replaced, and why ─────────────────────────────────
 
-   The top padding clears the floating bar: the bar is `fixed`, so it is
-   out of flow and the hero has to reserve the space itself. */
+   A centred three-line value proposition ("Commerce platforms that
+   drive growth.") at 184px, with the lede bottom-left, the two calls
+   to action bottom-RIGHT with 400px of nothing between them, and a
+   cluster of drifting rings filling the empty half of the screen.
+
+   Three things were wrong with it and only the third is a matter of
+   taste. First, it is the reference site's hero, in a different red:
+   same centred type block, same empty field, same ring cluster. The
+   brief that commissioned this pass says the reference is inspiration
+   and the identity has to be Yuvraj's own. Second, the page's primary
+   keyword is `yuvraj raulji` (lib/content-map.ts) and the one thing
+   the first screen did not say was his name. Third, the site owns one
+   piece of real photography — a studio portrait, cut out on a field
+   that measures #101213 against this ground's #101113 — and it was
+   being kept off the screen it was taken for.
+
+   ── The composition ─────────────────────────────────────────────
+
+   An asymmetric two-column editorial grid, not a centred block:
+
+     col 1   the type. Availability, then the NAME as the display
+             element, then the role, the lede and the two actions.
+     col 2   the portrait, bled off the bottom edge of the section.
+     rule    a hairline between them, running the full height, which
+             is the only piece of decoration in the hero and is
+             structure rather than ornament.
+     foot    a mono rail under both columns: where he is, what time
+             it is there, how long he has been doing this.
+
+   The empty field is gone because the portrait is in it. The rings
+   are gone with it; what is behind the portrait now is one very wide,
+   very faint crimson radial, which is light rather than an object.
+
+   ── The name, and the hinge ─────────────────────────────────────
+
+   `Yuvraj` is Manrope 200 — a genuine hairline at display size, which
+   is the weight editorial display type is actually set in and the
+   reason the face was chosen. `Raulji` is Instrument Serif italic.
+
+   The surname changing VOICE rather than weight is the whole device.
+   A bolder cut of the same face reads as emphasis inside one word;
+   a different voice reads as a signature, which is what a name on a
+   personal site is. It is also the only italic on the page, so it
+   cannot become a pattern.
+
+   ── LCP ─────────────────────────────────────────────────────────
+
+   The hero that stood before the reference rebuild had a portrait
+   too, and it was removed because it was the LCP element at 118 KB
+   and measured 3.35s on Slow 4G against a 2.5s budget. The portrait
+   is back and the measurement is not, because the 118 KB file was a
+   1200x1680 WebP being painted into a 480px box. public/assets/home/
+   now carries AVIF and WebP at 480/720/1040, the widths the box is
+   actually rendered at; the 1040 AVIF that a 2x desktop takes is
+   33 KB, and the 480 that a phone takes is 10 KB.
+
+   The type is still what paints first: the grid gives column one its
+   width from the clamp rather than from the image, so the headline
+   does not wait on a decode, and the image carries explicit
+   dimensions so it cannot shift anything when it lands. */
 .mh-hero {
   position: relative;
-  display: flex;
   box-sizing: border-box;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
   min-height: 100svh;
-  /* The bottom is 108px and not the reference's 36px, and the reason is the
-     one element the reference does not have: the floating WhatsApp button
-     (components/chrome/whatsapp-float.tsx) is `fixed right-6` at 56px plus a
-     safe-area-aware bottom inset, so it occupies roughly 24-104px up the
-     right edge of every viewport. At 36px the hero's second call to action
-     sat underneath it at scroll-top. The section is `space-between`, so the
-     extra padding lifts the whole block rather than opening a gap. */
-  padding: clamp(110px, 15vh, 150px) var(--mh-gutter) 108px;
+  padding: clamp(104px, 14vh, 148px) var(--mh-gutter) 0;
   overflow: hidden;
+  /* One light source, placed behind the portrait rather than in the
+     empty half. 7% crimson over 55% of the screen is below the
+     threshold at which a reader registers it as a colour; what it does
+     is stop the right half reading as the same flat rectangle as the
+     left. */
   background:
-    radial-gradient(50% 55% at 72% 42%, rgb(200 16 46 / 7%), transparent 70%),
-    radial-gradient(35% 40% at 92% 85%, rgb(232 163 61 / 10%), transparent 70%), var(--mh-bg);
+    radial-gradient(58% 60% at 74% 38%, rgb(217 45 58 / 8%), transparent 72%), var(--mh-bg);
 }
 
-.mh-hero-row {
+.mh-hero-inner {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 4vw, 56px);
   width: 100%;
   max-width: var(--mh-shell);
+  min-height: calc(100svh - clamp(104px, 14vh, 148px));
   margin: 0 auto;
+}
+
+/* ── Column one: the type ────────────────────────────────────── */
+
+.mh-hero-type {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(20px, 2.6vh, 32px);
+  padding-bottom: clamp(32px, 6vh, 72px);
 }
 
 .mh-chip {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 9px 16px 9px 12px;
-  border: 1px solid var(--mh-line);
-  border-radius: 999px;
-  background: var(--mh-card);
-  box-shadow: 0 8px 24px -16px rgb(11 13 18 / 30%);
-  color: var(--mh-dim);
-  font-size: 14px;
+  gap: 10px;
+  color: var(--mh-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
   font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
+/* The chip was a bordered pill on a card ground, which is four pieces
+   of chrome around six words. On this ground the dot and the mono
+   tracking are enough to mark it as status rather than sentence, and
+   the hero gains back the one object it did not need. */
 .mh-pulse {
   flex: none;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--mh-live);
   animation: mh-pulse 2.2s ease-out infinite;
@@ -935,77 +1010,82 @@
 
   70%,
   100% {
-    box-shadow: 0 0 0 10px rgb(18 192 138 / 0%);
+    box-shadow: 0 0 0 9px rgb(18 192 138 / 0%);
   }
 }
 
-.mh-hero-body {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(28px, 4vh, 48px);
-  width: 100%;
-  max-width: var(--mh-shell);
-  margin: 0 auto;
-}
+/* ── The name ─────────────────────────────────────────────────
 
-/* ── Tracking and leading are not one number ────────────────────
-
-   -0.045em and 0.86 are right at 184px and wrong at 48px, and this
-   headline is both. Tight tracking is an optical correction for the
-   extra apparent space between large glyphs; applied at display size
-   it closes the word up, applied at reading size it closes the
-   LETTERS up and the word stops being scannable. Leading behaves the
-   same way: three lines at 0.86 are one block at 184px and nearly
-   collide at 48px, where the ascenders of line two reach into the
-   descenders of line one.
-
-   So both are stated twice, with the breakpoint at 700px — the width
-   below which the clamp has bottomed out and the headline is at its
-   floor size. Everything from 700px up keeps the display values. */
+   Tracking and leading are not one number. -0.04em and 0.84 are right
+   at 150px and wrong at 54px, and this heading is both: tight tracking
+   is an optical correction for the extra apparent space between large
+   glyphs, and applied at reading size it closes the LETTERS up and the
+   word stops being scannable. Both are restated at the 700px
+   breakpoint, below which the clamp has bottomed out. */
 .mh-h1 {
   margin: 0;
   color: var(--mh-fg);
-  font-family: var(--font-geist), system-ui, sans-serif;
-  font-size: var(--mh-d1);
-  font-weight: 600;
-  line-height: 0.86;
-  letter-spacing: -0.045em;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(54px, 9.4vw, 150px);
+  font-weight: 200;
+  line-height: 0.84;
+  letter-spacing: -0.04em;
 }
 
 .mh-h1 span {
   display: block;
 }
 
-/* The one gradient word on the page. Same treatment as `.mh-em` without
-   the serif: the outcome word, and nothing else, takes the accent. */
-.mh-h1 b {
-  color: var(--mh-accent);
-  font-weight: inherit;
+/* The surname. A different voice, not a heavier weight — see the note
+   at the top of this section. The optical sizes do not match between a
+   200-weight grotesque and a 400-weight serif at the same em, so the
+   serif is set slightly larger and nudged off the baseline to sit with
+   the line above it rather than under it. */
+.mh-h1 i {
+  display: block;
+  margin-left: -0.02em;
+  color: var(--mh-fg);
+  font-family: var(--font-serif-display), 'Instrument Serif', serif;
+  font-size: 1.1em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .mh-h1 b {
-    background: var(--mh-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
+/* ── The role, under a rule ─────────────────────────────────── */
 
-.mh-hero-foot {
+.mh-hero-role {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 28px;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin: 0;
+  padding-top: clamp(14px, 1.8vh, 22px);
+  border-top: 1px solid var(--mh-line-2);
+  color: var(--mh-fg);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
-.mh-hero-foot .mh-lead {
-  max-width: 500px;
-  font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.5;
+/* The separator between the two halves of the role. A crimson rule and
+   not a pipe character: a pipe is a glyph a screen reader may or may
+   not announce, and this one is `aria-hidden` and purely optical. */
+.mh-hero-role em {
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  background: var(--mh-accent-2);
+  transform: translateY(-0.3em);
+}
+
+.mh-hero-lead {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--mh-dim);
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.6;
 }
 
 .mh-ctas {
@@ -1014,60 +1094,187 @@
   gap: 10px;
 }
 
-/* The decorative cluster, top right, behind the headline. Three rings and
-   a square on a slow drift — CSS only, `aria-hidden`, and the whole thing
-   is suppressed under reduced motion at the bottom of this file. */
-.mh-shapes {
-  position: absolute;
-  top: 0;
-  right: -4vw;
-  left: max(48vw, calc(100% - 1000px));
-  z-index: 0;
-  height: 72%;
-  pointer-events: none;
+/* ── Column two: the portrait ────────────────────────────────── */
+
+.mh-hero-figure {
+  position: relative;
+  display: none;
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  max-width: 520px;
+  /* The portrait runs PAST the foot rail and is cut by the section's
+     own `overflow: hidden`, so the fade finishes below the rule rather
+     than above it. Stopping it short left a band of dead ground
+     between the bottom of the photograph and the rail, which read as
+     a layout that had run out rather than as a bleed. */
+  margin-bottom: -112px;
 }
 
-.mh-shapes i {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid var(--mh-line-2);
-  animation: mh-drift 18s ease-in-out infinite;
+.mh-hero-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* ── Dissolving the frame ──────────────────────────────────────
+     The cutout's field measures #101213 at the top corners and
+     #040608 at the bottom, against a ground of #101113. Those top
+     corners are within one step of the page, which is why this works
+     at all — but "within one step" is not "the same", and the source
+     carries a soft vignette behind the head, so an unmasked file
+     reads as a faintly lighter RECTANGLE floating on the ground. The
+     eye finds a 1% luminance edge long before it can name it.
+
+     So all four edges are dissolved, on two axes composited together:
+     the vertical pass fades in over the top tenth and out over the
+     last third, and the horizontal pass softens the left edge where
+     the portrait meets the column rule. The right edge is left hard
+     because it runs off the shell's gutter and is never seen.
+
+     The result is a subject standing ON the page rather than a
+     photograph placed on it, and it is the reason this hero needs no
+     frame, no plate and no rounded container around the one piece of
+     real photography the site owns. */
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 11%, #000 62%, transparent 99%),
+    linear-gradient(to right, transparent 0%, #000 9%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
-.mh-shapes i:nth-child(1) {
-  top: 18%;
-  left: 18%;
-  width: 46%;
-  aspect-ratio: 1;
-  background: radial-gradient(circle at 30% 30%, rgb(200 16 46 / 10%), transparent 70%);
+/* ── The foot rail ───────────────────────────────────────────── */
+
+.mh-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--mh-line);
+  color: var(--mh-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  list-style: none;
+  text-transform: uppercase;
 }
 
-.mh-shapes i:nth-child(2) {
-  top: 40%;
-  left: 48%;
-  width: 30%;
-  aspect-ratio: 1;
-  background: radial-gradient(circle at 70% 30%, rgb(232 163 61 / 13%), transparent 70%);
-  animation-delay: -6s;
+.mh-hero-meta li {
+  padding: 0 clamp(14px, 1.6vw, 24px);
+  border-left: 1px solid var(--mh-line);
 }
 
-.mh-shapes i:nth-child(3) {
-  top: 10%;
-  left: 56%;
-  width: 18%;
-  aspect-ratio: 1;
-  border-radius: 28%;
-  animation-delay: -11s;
+.mh-hero-meta li:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 
-@keyframes mh-drift {
+/* The scroll cue sits at the right end of the same rail rather than
+   centred under the hero, where it would be a fifth thing competing
+   for the middle of the screen. */
+/* The cue sits at the right end of the rail, and the rail's right end
+   is where components/chrome/whatsapp-float.tsx is pinned: 56px of
+   fixed button plus a 24px inset, which landed exactly on top of the
+   word "Scroll". The reserved space is the button's width plus its
+   gutter, so the cue stops short of it rather than under it. */
+.mh-hero-meta li.mh-cue {
+  margin-left: auto;
+  padding-right: 0;
+  border-left: 0;
+}
+
+@media (min-width: 900px) {
+  .mh-hero-meta li.mh-cue {
+    padding-right: 92px;
+  }
+}
+
+.mh-cue a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mh-faint);
+  text-decoration: none;
+  transition: color 0.2s var(--mh-ease);
+}
+
+.mh-cue a:hover,
+.mh-cue a:focus-visible {
+  color: var(--mh-fg);
+}
+
+.mh-cue svg {
+  animation: mh-cue 2.4s var(--mh-ease) infinite;
+}
+
+@keyframes mh-cue {
   0%,
   100% {
-    transform: translate3d(0, 0, 0);
+    transform: translateY(0);
   }
 
   50% {
-    transform: translate3d(-14px, 22px, 0);
+    transform: translateY(5px);
+  }
+}
+
+/* ── The two-column composition ──────────────────────────────── */
+
+@media (min-width: 900px) {
+  .mh-hero-inner {
+    /* The portrait column is clamped rather than fractional so the type
+       column cannot be squeezed by it at any width between 900 and
+       1376, and so the image's box is known before the image is. */
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 33vw, 470px);
+    align-items: stretch;
+  }
+
+  .mh-hero-figure {
+    display: block;
+    max-width: none;
+  }
+
+  /* The hairline between the columns. Drawn on the figure rather than
+     as a grid gap so it runs the full height of the section, past the
+     bottom of the type block and off the edge with the portrait. */
+  .mh-hero-figure::before {
+    content: '';
+    position: absolute;
+    top: -20vh;
+    bottom: 0;
+    left: calc(-1 * clamp(16px, 2vw, 28px));
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--mh-line-2) 22%, var(--mh-line-2));
+  }
+
+  .mh-hero-meta {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) {
+  .mh-hero-type {
+    padding-bottom: clamp(40px, 7vh, 88px);
+  }
+}
+
+/* Below 700 the clamps have bottomed out and the display values stop
+   being corrections and start being damage. See the note on .mh-h1. */
+@media (max-width: 700px) {
+  .mh-h1 {
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+  }
+
+  .mh-hero-meta li {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .mh-hero-meta li + li::before {
+    content: '·';
+    padding: 0 10px;
   }
 }
 
@@ -1148,7 +1355,7 @@
   border-radius: 18px;
   background: var(--mh-card);
   color: var(--mh-dim);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -1207,7 +1414,7 @@
 
 .mh-stat-v {
   display: block;
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: var(--mh-num);
   font-weight: 600;
   line-height: 0.85;
@@ -1247,14 +1454,20 @@
    rounded card: "now" on near-black, "after" on white, and the rows are
    `grid-auto-rows: 1fr` in both so row three on the left lines up with
    row three on the right at every width. */
-.mh-pb {
-  --mh-dim: #a3acb9;
+/* The band lifts rather than darkens.
 
+   On the paper page this was the one INK section: near-black cut into
+   off-white, with a 26% crimson wash top-right and a 15% amber wash
+   bottom-left. On a charcoal page a darker band is a hole, the amber
+   belongs to a palette this site no longer has, and 26% of anything is
+   not a wash. The band is --mh-card, which is one step UP from the
+   ground, with a single 10% crimson at the corner the heading starts
+   from. */
+.mh-pb {
   padding: clamp(72px, 9vw, 130px) var(--mh-gutter);
   background:
-    radial-gradient(45% 45% at 100% 0, rgb(200 16 46 / 26%), transparent 70%),
-    radial-gradient(40% 40% at 0 100%, rgb(232 163 61 / 15%), transparent 70%), #0b0d12;
-  color: #fafbfc;
+    radial-gradient(48% 48% at 100% 0, rgb(217 45 58 / 10%), transparent 72%), var(--mh-card);
+  color: var(--mh-fg);
 }
 
 .mh-pb-head {
@@ -1265,22 +1478,12 @@
 
 .mh-pb-head .mh-h2 {
   margin: 18px auto;
-  color: #fafbfc;
+  color: var(--mh-fg);
 }
 
 .mh-pb-head .mh-lead {
   margin: 0 auto;
-  color: #a3acb9;
-}
-
-.mh-pb .mh-em {
-  color: #ff6b7d;
-}
-
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .mh-pb .mh-em {
-    background-image: linear-gradient(100deg, #ff6b7d, #f7c56b);
-  }
+  color: var(--mh-dim);
 }
 
 .mh-pb-card {
@@ -1289,26 +1492,34 @@
   max-width: 1100px;
   margin: 0 auto;
   overflow: hidden;
-  border: 1px solid rgb(244 246 248 / 12%);
-  border-radius: 28px;
+  border: 1px solid var(--mh-line-2);
+  border-radius: var(--mh-r-tile);
 }
 
 .mh-pb-col {
   padding: clamp(24px, 3.4vw, 48px);
 }
 
+/* Before and after, as two grounds rather than two tints.
+
+   "Now" stays on the band's own ground, one step down, so it reads as
+   the state the reader is already in. "After" inverts to the ivory,
+   which is the only place on the page a reader is shown the other
+   side. It was `#fff` — pure white, which on a charcoal page is a
+   light bulb rather than a surface, and 1.5 stops brighter than the
+   ivory every other inverted tile on this page uses. */
 .mh-pb-now {
-  background: #141925;
+  background: var(--mh-bg);
 }
 
 .mh-pb-after {
-  background: #fff;
-  color: #0b0d12;
+  background: var(--mh-inv-bg);
+  color: var(--mh-inv-fg);
 }
 
 .mh-pb-col h3 {
   margin: 0 0 clamp(12px, 1.6vw, 20px);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -1316,11 +1527,14 @@
 }
 
 .mh-pb-now h3 {
-  color: #a3acb9;
+  color: var(--mh-faint);
 }
 
+/* The deep cut, because this label sits on the ivory. --mh-accent is
+   the opened-up red that exists for small text on the DARK ground and
+   measures 2.5:1 here, which is unreadable. */
 .mh-pb-after h3 {
-  color: #a30d24;
+  color: var(--mh-accent-2-deep);
 }
 
 .mh-pb-col ul {
@@ -1342,11 +1556,11 @@
 }
 
 .mh-pb-now li {
-  border-color: rgb(244 246 248 / 10%);
+  border-color: var(--mh-line);
 }
 
 .mh-pb-after li {
-  border-color: rgb(11 13 18 / 9%);
+  border-color: rgb(16 17 19 / 11%);
 }
 
 .mh-pb-i {
@@ -1369,12 +1583,12 @@
    positive one keeps the brand: the distinction is chroma against no
    chroma, which survives at a glance and in greyscale. */
 .mh-pb-now .mh-pb-i {
-  background: rgb(244 246 248 / 10%);
-  color: #98a3b2;
+  background: var(--mh-chip);
+  color: var(--mh-faint);
 }
 
 .mh-pb-after .mh-pb-i {
-  background: var(--mh-grad-120);
+  background: var(--mh-accent-2);
   color: #fff;
 }
 
@@ -1394,29 +1608,24 @@
 }
 
 .mh-pb-now li strong {
-  color: #f4f6f8;
+  color: var(--mh-fg);
 }
 
 .mh-pb-now li p {
-  color: #a3acb9;
+  color: var(--mh-dim);
 }
 
 .mh-pb-after li strong {
-  color: #0b0d12;
+  color: var(--mh-inv-fg);
 }
 
 .mh-pb-after li p {
-  color: #4a5260;
+  color: var(--mh-inv-dim);
 }
 
 .mh-pb-cta {
   margin: clamp(28px, 3.5vw, 44px) 0 0;
   text-align: center;
-}
-
-.mh-pb-cta .mh-btn {
-  background: #fafbfc;
-  color: #0b0d12;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1433,10 +1642,11 @@
    section reads as one story with one paragraph in focus rather than
    six paragraphs competing. Without script every chapter is `on`, which
    is the no-JavaScript state and a perfectly good one. */
+/* One light, not two. The second radial was amber, so the services rail
+   was lit crimson at the top and orange at the bottom and the reader
+   scrolled through a colour change nothing on the page explained. */
 .mh-sv {
-  background:
-    radial-gradient(45% 40% at 100% 0, rgb(200 16 46 / 11%), transparent 70%),
-    radial-gradient(40% 40% at 0 100%, rgb(232 163 61 / 12%), transparent 70%);
+  background: radial-gradient(45% 40% at 100% 0, rgb(217 45 58 / 10%), transparent 70%);
 }
 
 .mh-sg {
@@ -1523,7 +1733,7 @@
 
 .mh-sg-story h3 {
   margin: 0 0 20px;
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: var(--mh-d3);
   font-weight: 600;
   line-height: 1.08;
@@ -1556,7 +1766,7 @@
   display: block;
   margin-bottom: 18px;
   color: var(--mh-dim);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -1608,8 +1818,8 @@
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 24px;
-  background: #0b0d12;
+  border-radius: var(--mh-r-tile);
+  background: var(--mh-chip);
 }
 
 .mh-wk-shot img {
@@ -1629,7 +1839,7 @@
 }
 
 .mh-wk-cap b {
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: clamp(20px, 2vw, 30px);
   font-weight: 600;
   line-height: 1.15;
@@ -1743,7 +1953,7 @@
 }
 
 .mh-ab-badge b {
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: 28px;
   font-weight: 600;
   line-height: 1;
@@ -1868,7 +2078,7 @@
 
 .mh-step-no {
   color: var(--mh-accent);
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: clamp(76px, 9vw, 150px);
   font-weight: 600;
   line-height: 0.75;
@@ -1883,8 +2093,12 @@
     color: transparent;
   }
 
+  /* The alternation was crimson-to-amber against crimson-to-amber
+     reversed, which on neighbouring steps read as two different
+     brands. One hue now, and the alternation is the DIRECTION of the
+     ramp rather than its colour. */
   .mh-step:nth-child(even) .mh-step-no {
-    background-image: linear-gradient(120deg, #ff6b7d, #f7c56b);
+    background-image: linear-gradient(300deg, var(--mh-accent), var(--mh-accent-2));
   }
 }
 
@@ -1897,7 +2111,7 @@
 .mh-step h3 {
   margin: 0;
   text-wrap: balance;
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: clamp(30px, 3.2vw, 52px);
   font-weight: 600;
   line-height: 0.95;
@@ -1952,7 +2166,7 @@
 }
 
 .mh-rv-score b {
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: 44px;
   font-weight: 600;
   line-height: 1;
@@ -2097,7 +2311,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 24px 0;
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: var(--mh-d4);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -2122,8 +2336,8 @@
   height: 36px;
   border: 1px solid var(--mh-line-2);
   border-radius: 50%;
-  background: var(--mh-grad-120);
-  color: #0b0d12;
+  background: var(--mh-accent-2);
+  color: #fff;
   font-size: 20px;
   font-weight: 500;
   line-height: 1;
@@ -2248,7 +2462,7 @@
   align-items: center;
   gap: 10px;
   color: var(--mh-faint);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2257,7 +2471,7 @@
 .mh-bt-title {
   display: block;
   margin: 0;
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: clamp(24px, 3vw, 42px);
   font-weight: 600;
   line-height: 1.05;
@@ -2306,30 +2520,39 @@
   max-width: var(--mh-shell);
   margin: 0 auto;
   padding: clamp(32px, 5vw, 72px);
+  /* ── Not a red rectangle ──────────────────────────────────────
+     This was a 58% crimson radial over a 30% amber one on near-black,
+     which is a RED BACKGROUND however the stops are described: the
+     band arrived as a slab of colour, the white button on it was the
+     only thing that could be read at a glance, and the closing ask on
+     a page whose accent is used nowhere else at that strength read as
+     a different site's banner.
+
+     The brief rules out red backgrounds explicitly and it is right to.
+     The band is the card ground with a hairline, a single 14% crimson
+     at the corner the heading starts from, and the crimson is spent
+     where it converts: on the button. One red object, at the moment of
+     the ask, on a surface quiet enough for it to be the loudest thing
+     on the screen. */
+  border: 1px solid var(--mh-line-2);
   border-radius: var(--mh-r-tile);
   background:
-    radial-gradient(70% 90% at 90% 0, rgb(200 16 46 / 58%), transparent 60%),
-    radial-gradient(60% 80% at 100% 100%, rgb(232 163 61 / 30%), transparent 60%), #0b0d12;
-  color: #fff;
+    radial-gradient(75% 95% at 92% 0, rgb(217 45 58 / 14%), transparent 62%), var(--mh-card);
+  color: var(--mh-fg);
 }
 
 .mh-cta-in .mh-h2 {
   max-width: 20ch;
-  color: #fff;
+  color: var(--mh-fg);
 }
 
 .mh-cta-in p {
   max-width: 46ch;
   margin: 14px 0 0;
-  color: #c9d1dd;
+  color: var(--mh-dim);
   font-size: 17px;
   line-height: 1.55;
   text-wrap: pretty;
-}
-
-.mh-cta-in .mh-btn {
-  background: #fafbfc;
-  color: #0b0d12;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -2406,10 +2629,6 @@
     flex-direction: column;
   }
 
-  .mh-hero-foot {
-    gap: 20px;
-  }
-
   .mh-ctas .mh-btn,
   .mh-ctas .mh-btn-2 {
     flex: 1 1 auto;
@@ -2425,9 +2644,10 @@
    REDUCED MOTION
    ═══════════════════════════════════════════════════════════════
 
-   The two marquees and the hero's drifting shapes are the only things
-   here that move without being asked to, so they are the two things
-   that stop. The transitions that respond to a hover or a click are
+   The two marquees, the availability pulse and the hero's scroll cue
+   are the only things here that move without being asked to, so they
+   are the things that stop. The hero's drifting ring cluster was a
+   fourth and is gone with the hero that carried it. The transitions that respond to a hover or a click are
    left alone: a reader who has asked for less motion has not asked for
    a page with no feedback. */
 @media (prefers-reduced-motion: reduce) {
@@ -2452,8 +2672,8 @@
     display: none;
   }
 
-  .mh-shapes i,
-  .mh-pulse {
+  .mh-pulse,
+  .mh-cue svg {
     animation: none;
   }
 
@@ -2508,26 +2728,39 @@
 
 .mh-ft {
   /* The footer runs its own palette rather than the page's. It is the
-     same dark card on the paper routes and the ink ones, so it cannot
-     resolve against `--mh-bg` — and it is the one element on the site
-     that looks identical in both themes on purpose, because it is the
-     site's signature rather than part of any one page. */
-  --mh-ft-bg: #070a12;
-  --mh-ft-bg-rgb: 7 10 18;
-  --mh-ft-ink: #fafbfc;
-  --mh-ft-ink-rgb: 250 251 252;
-  --mh-ft-muted: #a3acb9;
-  --mh-ft-acc: 200 16 46;
-  --mh-ft-acc-l: 240 72 90;
-  --mh-ft-acc2: 232 163 61;
-  --mh-ft-lit: 255 200 120;
-  /* The wordmark's vertical gradient: crimson at the cap line,
-     burnt amber at the baseline, so the name carries the page's two
-     hues head to foot and sinks into the card rather than sitting on
-     it. Two stops, like every other gradient here, because the hues
-     are neighbours and the whole run between them is a colour. */
-  --mh-ft-wt: #e0233f;
-  --mh-ft-wf: #6b3a05;
+     same dark card on the ivory routes and the charcoal ones, so it
+     cannot resolve against `--mh-bg`. It is the one element on the
+     site that looks identical in both themes on purpose, because it
+     is the site's signature rather than part of any one page. The
+     ground is a half-step below the page's own so the card still
+     reads as a card now that the page is dark too. */
+  /* The card LIFTS off the page, it does not sink into it.
+     This was #070A12, chosen when the page around it was off-white: a
+     near-black card cut into paper is unmistakably a card. On a
+     charcoal page a darker rectangle is a hole, and the footer stopped
+     reading as an object. It is now one step above the ground, the
+     same step every other card on the site takes. */
+  --mh-ft-bg: #191b1f;
+  --mh-ft-bg-rgb: 25 27 31;
+  --mh-ft-ink: #f3f0eb;
+  --mh-ft-ink-rgb: 243 240 235;
+  --mh-ft-muted: #a6a6aa;
+  --mh-ft-acc: 217 45 58;
+  --mh-ft-acc-l: 248 84 96;
+  /* The second accent and the "lit" highlight were amber (232 163 61
+     and 255 200 120), which put a sunset in the one element that is
+     identical on every route. Both are now the crimson, one opened up
+     and one deep, so the footer's aurora is a single colour moving
+     through its own range. */
+  --mh-ft-acc2: 185 31 45;
+  --mh-ft-lit: 248 140 150;
+  /* The wordmark's vertical gradient: the opened-up crimson at the cap
+     line falling to the deep cut at the baseline, so the name sinks
+     into the card rather than sitting on it. Two stops of ONE hue; it
+     ran crimson to burnt amber, which made a 226px wordmark the
+     largest piece of a palette this site no longer has. */
+  --mh-ft-wt: #e4414f;
+  --mh-ft-wf: #3a0a11;
   --mh-ft-ang: 118deg;
   --mh-ft-b: 58%;
   /* Written by the client wrapper on pointermove. `--mh-ft-g` is the
@@ -2545,7 +2778,11 @@
   border-radius: clamp(28px, 4vw, 56px);
   background: var(--mh-ft-bg);
   color: var(--mh-ft-ink);
-  font-family: var(--font-geist), system-ui, -apple-system, sans-serif;
+  font-family:
+    var(--font-body),
+    system-ui,
+    -apple-system,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   touch-action: pan-y;
 }
@@ -2592,11 +2829,27 @@
   inset: 0;
 }
 
+/* The aurora, in one hue across three lights: the opened-up crimson
+   top right, the plain crimson rising from the baseline, and the deep
+   cut top left. The middle light was amber at 32%, which is what made
+   the footer read as a sunset rather than as the site's own colour at
+   three depths. */
+/* ── How much crimson a dark footer can carry ──────────────────
+   The three lights were 50%, 32% and 36%, which on the off-white page
+   this footer was drawn for is a saturated card at the end of a light
+   document: a deliberate full stop. On a charcoal page the same values
+   have nothing to be a full stop against, and the footer arrives as a
+   RED RECTANGLE — the one thing the brief rules out by name, at the
+   largest size on the site.
+
+   A third of the strength is the answer. The aurora is still there, it
+   still moves under the pointer, and it now reads as light falling
+   across a dark card rather than as the card's own colour. */
 .mh-ft-wash {
   background:
-    radial-gradient(55% 70% at 88% 18%, rgb(200 16 46 / 50%), transparent 65%),
-    radial-gradient(50% 60% at 60% 100%, rgb(232 163 61 / 32%), transparent 65%),
-    radial-gradient(35% 45% at 10% 0%, rgb(142 11 32 / 36%), transparent 70%);
+    radial-gradient(55% 70% at 88% 18%, rgb(217 45 58 / 17%), transparent 66%),
+    radial-gradient(50% 60% at 60% 100%, rgb(248 84 96 / 9%), transparent 65%),
+    radial-gradient(35% 45% at 10% 0%, rgb(142 11 32 / 16%), transparent 70%);
 }
 
 .mh-ft-grid {
@@ -2716,11 +2969,6 @@
   color: var(--mh-ft-muted);
 }
 
-.mh-ft-ask .mh-btn {
-  background: var(--mh-ft-ink);
-  color: #0b0d12;
-}
-
 /* With the ask above it the columns do not need their own top
    padding; without it they carry the card's. */
 .mh-ft-ask + .mh-ft-inner {
@@ -2764,7 +3012,7 @@
   display: block;
   padding-bottom: 13px;
   color: rgb(var(--mh-ft-acc-l));
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.14em;

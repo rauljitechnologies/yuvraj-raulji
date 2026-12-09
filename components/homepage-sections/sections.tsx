@@ -80,7 +80,7 @@ function Row({ items, reverse }: { items: readonly string[]; reverse?: boolean }
 
 export function Clients() {
   return (
-    <section className="mh-cl" aria-labelledby="cl-h">
+    <section id="clients" className="mh-cl" aria-labelledby="cl-h">
       <div className="mh-cl-head">
         <span aria-hidden="true" className="mh-rule" />
         <h2 id="cl-h" className="mh-kick">
