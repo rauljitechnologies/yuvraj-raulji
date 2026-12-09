@@ -199,6 +199,36 @@ const config: Config = {
         gutter: 'var(--container-px)',
         header: 'var(--header-h)',
         'header-sm': 'var(--header-h-scrolled)',
+
+        /* ── The eight semantic steps, which were missing ───────────────
+           `--sp-hair` through `--sp-card` are declared in app/globals.css
+           under "7. COMPATIBILITY" and every one of them resolves to a key
+           on the eight-step scale. What was never here is the mapping that
+           turns them into utilities, so `mt-block`, `p-card`, `mb-grid` and
+           the twenty-one others like them did not compile.
+
+           They did not compile QUIETLY, which is the whole problem: an
+           unknown Tailwind class is not an error, it is simply absent, so
+           292 spacing declarations across 89 routes rendered as zero. The
+           symptom was never read as a missing utility because it looks like
+           a design decision — /expertise/ had its heading sitting on top of
+           the grid below it and every card in that grid running text to its
+           own border, and that is exactly what `mb-grid` and `p-card`
+           resolving to nothing looks like.
+
+           This is not a loosening of the eight-step rule. Every value below
+           IS one of the eight steps, reached through the name the templates
+           already use; scripts/check-design-system.mjs still fails the build
+           on any spacing utility outside them in homepage files. The names
+           exist so a template can say what the gap is FOR. */
+        hair: 'var(--sp-hair)' /*  4px */,
+        tight: 'var(--sp-tight)' /* 12px */,
+        item: 'var(--sp-item)' /* 16px */,
+        card: 'var(--sp-card)' /* 24px */,
+        block: 'var(--sp-block)' /* 32px */,
+        head: 'var(--sp-head)' /* 48px */,
+        grid: 'var(--sp-grid)' /* 48px */,
+        tail: 'var(--sp-tail)' /* 48px */,
       },
       boxShadow: {
         'header-rule': 'var(--shadow-header-rule)',

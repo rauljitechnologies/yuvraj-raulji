@@ -209,19 +209,26 @@ export function PageHero({
             is where every one of these headlines lands. */}
         <Lines as="h1" id="page-title" size="1" lines={lines} instant delay={0.08} />
 
-        {/* 48px, not 32. The display line above this is 80px at its ceiling
-            with a 1.1 line height, so its descenders reach about 8px into
-            whatever follows: at `mt-block` the lede appeared to be touching
-            the headline on every one of the 86 pages that use this hero. The
-            measured gap was correct and the optical one was not, which is
-            what a type scale this large costs if the rhythm is read off the
-            box rather than off the glyphs. */}
-        <Eager delay={0.28} className="mt-12">
+        {/* `mt-head`, the 48px step, and not `mt-block`'s 32.
+
+            The lede was touching the headline on all 86 pages using this
+            hero, and the first diagnosis — that an 80px display line with a
+            1.1 leading overhangs its box — was only half of it. The other
+            half was that `mt-block` did not compile at all: the eight
+            semantic spacing names were declared as tokens in globals.css and
+            never mapped into `theme.spacing`, so 292 spacing declarations
+            across the site resolved to zero. tailwind.config.ts carries the
+            mapping now.
+
+            With it restored, 32px is the measured gap and still reads tight
+            under a line that large, so this takes the step above. `head` is
+            also the right NAME for it: it is the gap below a heading. */}
+        <Eager delay={0.28} className="mt-head">
           <p className="yr-lede max-w-[58ch]">{lede}</p>
         </Eager>
 
         {children ? (
-          <Eager delay={0.4} className="mt-12 flex flex-wrap gap-3 sm:gap-4">
+          <Eager delay={0.4} className="mt-head flex flex-wrap gap-3 sm:gap-4">
             {children}
           </Eager>
         ) : null}
