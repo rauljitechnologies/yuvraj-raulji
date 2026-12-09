@@ -80,14 +80,20 @@ import './mh.css';
  * ── Loading cost ─────────────────────────────────────────────────────────
  *
  * Four files, two variable (one request each for their whole range, no
- * synthesised weights) and two pinned to a single cut. `display: 'swap'` on
- * all four, and next/font emits a `<link rel="preload">` for each because
- * all four can render above the fold.
+ * synthesised weights) and two pinned to a single cut, `display: 'swap'` on
+ * all four.
  *
- * `adjustFontFallback` is left at its default (on). next/font computes a
- * size-adjusted local fallback per face, which is what keeps the swap from
- * costing layout shift. CLS measured 0 before this change and has to stay
- * there.
+ * All four are preloaded, and that was tested rather than assumed: taking
+ * the two single-cut faces off the preload list to clear 37 KB from the
+ * critical path left Largest Contentful Paint exactly where it was (3.3s)
+ * and moved First Contentful Paint the wrong way, 1.1s to 1.5s, because
+ * the browser then discovered them from the stylesheet instead of from
+ * the document. Measured, reverted, written down so it is not tried twice.
+ *
+ * `adjustFontFallback` is left at its default (on). next/font
+ * computes a size-adjusted local fallback per face, which is what keeps the
+ * swap from costing layout shift. CLS measured 0 before this change and has
+ * to stay there.
  */
 const manrope = Manrope({
   subsets: ['latin'],

@@ -31,6 +31,7 @@ import {
   type Crumb,
 } from './schema';
 import { SITE_URL } from './site';
+import { NAME, ROLE } from './identity';
 
 const graph = (nodes: unknown[]) => ({ '@context': 'https://schema.org', '@graph': nodes });
 
@@ -77,16 +78,24 @@ export const WORK_DESCRIPTION =
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * The page name in the markup, and the same string the <title> carries.
+ * The page name in the markup.
  *
- * It was `Yuvraj Raulji, ${POSITIONING_PLAIN}`, which resolved to "Yuvraj
- * Raulji, AI, business and eCommerce": a description of interests, and the
- * fourth different account of this person after the title, the H1 and the
- * Person node, which all say "eCommerce, AI & Technology Consultant". The
- * whole argument in the comment above is that those must agree, so this one
- * agrees too.
+ * It has been wrong twice, both times in the same way: a string written out
+ * by hand that agreed with the rest of the site on the day it was typed and
+ * then stopped agreeing.
+ *
+ * First it was `Yuvraj Raulji, ${POSITIONING_PLAIN}` — "AI, business and
+ * eCommerce", a description of interests. That was replaced with the literal
+ * "Yuvraj Raulji, eCommerce, AI & Technology Consultant", which matched the
+ * title, the H1 and the Person node at the time. All three of those now say
+ * Senior Software Developer, and this was the only string left making the
+ * old claim: the fourth account of one person, which is the exact failure
+ * the comment above this one was written to prevent.
+ *
+ * It is composed from lib/identity.ts now, so it cannot be the odd one out
+ * again without the positioning itself changing.
  */
-export const HOME_NAME = 'Yuvraj Raulji, eCommerce, AI & Technology Consultant';
+export const HOME_NAME = `${NAME}, ${ROLE}`;
 
 export function brandHomeSchema() {
   return graph([

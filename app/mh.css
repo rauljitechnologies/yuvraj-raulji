@@ -1284,6 +1284,29 @@
 /* ── Under 900: one column, and three things that stop ───────── */
 
 @media (max-width: 899px) {
+  /* ── The type owns the first screen, the portrait starts after it ──
+     `.mh-hero-inner` carries the 100svh so the DESKTOP grid fills the
+     viewport. Under 900 that grid is one column, so the same rule made
+     the viewport the height of the type AND the photograph together,
+     and the top of his head pushed about 100px into the fold.
+
+     That is wrong twice. It is wrong as design, because the first
+     screen on a phone should be the name, the role, the lede and the
+     two actions, with the face arriving on the first flick. And it was
+     wrong as performance: a photograph intruding into the viewport is
+     the Largest Contentful Paint element, so LCP was the image landing
+     at 2.9s rather than the headline painting at 1.1s.
+
+     So the minimum height moves off the grid and onto the type block.
+     Same intent, applied to the thing that should fill the screen. */
+  .mh-hero-inner {
+    min-height: 0;
+  }
+
+  .mh-hero-type {
+    min-height: calc(100svh - clamp(104px, 14vh, 148px) - 64px);
+  }
+
   /* Cropped to the head and shoulders. The full frame is 1:1.4, which
      at full width on a phone is 546px of photograph under a hero that
      has already used the viewport; `object-fit` with a top position

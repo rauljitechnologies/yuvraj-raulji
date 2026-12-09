@@ -1,5 +1,11 @@
 import Link from 'next/link';
-import { AVAILABILITY_SHORT, LOCATION, TIMEZONE } from '../../lib/identity';
+import {
+  AVAILABILITY_SHORT,
+  LOCATION,
+  ROLE_PARTNER,
+  ROLE_TITLE,
+  TIMEZONE,
+} from '../../lib/identity';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -72,9 +78,9 @@ export function Hero() {
           </h1>
 
           <p className="mh-hero-role">
-            <span>Technology Partner</span>
+            <span>{ROLE_PARTNER}</span>
             <em aria-hidden="true" />
-            <span>Senior Software Developer</span>
+            <span>{ROLE_TITLE}</span>
           </p>
 
           <p className="mh-hero-lead">
@@ -92,11 +98,7 @@ export function Hero() {
                 </span>
               </span>
             </Link>
-            <Link
-              href="/contact/"
-              data-event="contact_cta_click"
-              className="mh-btn-2 mh-btn--lg"
-            >
+            <Link href="/contact/" data-event="contact_cta_click" className="mh-btn-2 mh-btn--lg">
               <span className="mh-roll">
                 <span>
                   <span>Let&rsquo;s connect</span>

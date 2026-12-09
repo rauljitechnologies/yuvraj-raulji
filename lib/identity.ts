@@ -72,6 +72,29 @@ export const ROLE = 'Senior Software Developer & Technology Consultant';
 export const ROLE_TITLE = 'Senior Software Developer';
 
 /**
+ * The relationship half of the positioning, as the brief states it.
+ *
+ * "Technology Partner | Senior Software Developer" is the lockup under the
+ * name on the homepage: what he IS to a client, then what he DOES. The two
+ * halves answer different questions and neither one is the other's synonym,
+ * which is why the hero sets them either side of a rule rather than joining
+ * them with "and".
+ *
+ * It is a positioning word and deliberately NOT an occupation, so it never
+ * goes in `jobTitle`: schema.org takes one occupation there and
+ * `ROLE_TITLE` is it. The brief also rules out Founder, CTO and Business
+ * Owner (see `PROHIBITED_TITLES` below) — "Partner" here means the shape of
+ * the engagement, not a stake in a firm, and it is paired with the
+ * engineering title on every surface it appears on so it cannot be read as
+ * the other thing.
+ *
+ * It lives here rather than in the hero's markup for the reason this whole
+ * file exists: a positioning string written into one component is a fifth
+ * account of the same person waiting to happen.
+ */
+export const ROLE_PARTNER = 'Technology Partner';
+
+/**
  * The same string, under the name the schema and the article byline use.
  *
  * It was defined in lib/schema.ts, which is 1,190 lines that import the
@@ -166,8 +189,7 @@ export const HEADLINE = [
 ] as const;
 
 /** The same headline as one string, for a <title>, an OG card or a meta tag. */
-export const HEADLINE_FLAT =
-  'Building Scalable eCommerce Experiences That Drive Business Growth.';
+export const HEADLINE_FLAT = 'Building Scalable eCommerce Experiences That Drive Business Growth.';
 
 /**
  * The professional introduction, in the first person.
