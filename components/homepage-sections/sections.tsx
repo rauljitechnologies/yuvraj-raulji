@@ -6,13 +6,19 @@ import {
   CHAPTERS,
   FAQS,
   HOME_FAQ_COUNT,
-  MARQUEE_SECTORS,
   MARQUEE_STACK,
   CONTACT,
   PORTRAITS,
   PROJECTS,
   STATS,
 } from '../../lib/homepage';
+import {
+  CLIENTS,
+  CLIENTS_LABEL,
+  CLIENTS_NOTE,
+  CLIENTS_SPLIT,
+  type Client,
+} from '../../lib/clients';
 import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
@@ -41,16 +47,36 @@ import { StoryRail, WorkCarousel, type WorkItem } from './interactive';
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * Two rows, opposite directions: the sectors the platforms served, and the
- * stack they were built on.
+ * Two rows, opposite directions: forty-nine client marks, then the stack
+ * those platforms were built on.
  *
- * ── Why this is not a logo wall ──────────────────────────────────────────
+ * ── Why this IS a logo wall now, when the note here said it must not be ──
  *
- * The note on `MARQUEE_SECTORS` in lib/homepage.ts has the argument. In
- * short: nine years of the work was done as an employee, so the brands
- * belong to four employers and their clients, and a row of their marks under
- * a heading like "our clients" states a commercial relationship that does
- * not exist.
+ * The note that stood here argued the row could never carry logos: nine
+ * years of the work was done as an employee of four companies, so the
+ * brands belonged to those employers, and a row of their marks under "our
+ * clients" states a commercial relationship that does not exist.
+ *
+ * That argument was right and it is not what this row is. These marks are
+ * the client list published by Raulji Technologies, the owner's own company
+ * and the GitHub organisation this repository belongs to. The record is his
+ * and it is real.
+ *
+ * What survives of the old note is the discipline about WORDS. The heading
+ * is "Brands delivered for" rather than "my clients", and a line under the
+ * row names the company the work was delivered through. The full reasoning,
+ * and the strings themselves, are in lib/clients.ts — change them there,
+ * and read the warning at the top of that file first.
+ *
+ * ── The images ──────────────────────────────────────────────────────────
+ *
+ * White ink on alpha, trimmed, at one optical height, because the source
+ * set spans four years of a WordPress media library and every format and
+ * treatment in it. scripts/clients.py is the processor.
+ *
+ * `loading="lazy"` on every one: the row sits below the fold, there are 49
+ * unique files, and the duplicate track re-uses the same URLs so the
+ * browser fetches each once.
  *
  * ── The duplicate list ──────────────────────────────────────────────────
  *
@@ -60,6 +86,35 @@ import { StoryRail, WorkCarousel, type WorkItem } from './interactive';
  * once, and under `prefers-reduced-motion` app/mh.css hides it, stops the
  * animation and wraps the first copy into a centred block instead.
  */
+function LogoRow({ items, reverse }: { items: readonly Client[]; reverse?: boolean }) {
+  return (
+    <div className="mh-cl-row">
+      <div className="mh-cl-track" data-reverse={reverse ? 'true' : undefined}>
+        {[false, true].map((dupe) => (
+          <ul key={String(dupe)} className="mh-cl-group" aria-hidden={dupe ? 'true' : undefined}>
+            {items.map((c) => (
+              <li key={c.slug} className="mh-cl-logo">
+                {/* A plain <img>, not next/image: `output: 'export'` turns
+                    off the optimiser, so next/image would ship a wrapper and
+                    a srcset for a file that is already the exact size it
+                    renders at. */}
+                <img
+                  src={`/assets/clients/${c.slug}.webp`}
+                  alt={dupe ? '' : c.name}
+                  loading="lazy"
+                  decoding="async"
+                  height={44}
+                />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The text row. Still words, because a stack is a list of names. */
 function Row({ items, reverse }: { items: readonly string[]; reverse?: boolean }) {
   return (
     <div className="mh-cl-row">
@@ -84,12 +139,18 @@ export function Clients() {
       <div className="mh-cl-head">
         <span aria-hidden="true" className="mh-rule" />
         <h2 id="cl-h" className="mh-kick">
-          Sectors and stack
+          {CLIENTS_LABEL}
         </h2>
         <span aria-hidden="true" className="mh-rule" />
       </div>
 
-      <Row items={MARQUEE_SECTORS} />
+      <LogoRow items={CLIENTS.slice(0, CLIENTS_SPLIT)} />
+      <LogoRow items={CLIENTS.slice(CLIENTS_SPLIT)} reverse />
+
+      {/* The qualifier. The row above is a true claim only with this line
+          under it — see the warning at the top of lib/clients.ts. */}
+      <p className="mh-cl-note">{CLIENTS_NOTE}</p>
+
       <Row items={MARQUEE_STACK} reverse />
     </section>
   );
@@ -547,7 +608,11 @@ export function Reviews() {
 
         <div className="mh-rv-grid">
           {TESTIMONIALS.map((t) => (
-            <figure key={t.id} className="mh-rv-card" data-empty={t.placeholder ? 'true' : undefined}>
+            <figure
+              key={t.id}
+              className="mh-rv-card"
+              data-empty={t.placeholder ? 'true' : undefined}
+            >
               {t.placeholder ? (
                 <div className="mh-rv-slot" aria-hidden="true">
                   <i />
@@ -617,8 +682,8 @@ export function Faq() {
             <span className="mh-em">enquire.</span>
           </h2>
           <p className="mh-lead">
-            Message me before you commit to anything. The platform recommendation and the first
-            read on what it will take are free.
+            Message me before you commit to anything. The platform recommendation and the first read
+            on what it will take are free.
           </p>
           <p>
             <Link href="/faq/" className="mh-btn-2">

@@ -361,14 +361,42 @@ export const PROJECTS: readonly Project[] = [
 export type AiTrack = { no: string; name: string; note: string };
 
 export const AI_TRACKS: readonly AiTrack[] = [
-  { no: '01', name: 'AI agents', note: 'Bounded work against real systems, with the tool boundary drawn on purpose.' },
-  { no: '02', name: 'LLM apps', note: 'Past the benchmark table: context, instruction following, cost at volume.' },
-  { no: '03', name: 'RAG', note: 'Retrieval that returns the right passage, and grounding you can audit.' },
-  { no: '04', name: 'Automation', note: 'The parts of an operation that absorb people who should be doing something else.' },
-  { no: '05', name: 'AI search', note: 'Discovery when the query is a sentence and the answer is a recommendation.' },
-  { no: '06', name: 'GEO', note: 'Being the answer a model recommends, not only the result that ranks.' },
+  {
+    no: '01',
+    name: 'AI agents',
+    note: 'Bounded work against real systems, with the tool boundary drawn on purpose.',
+  },
+  {
+    no: '02',
+    name: 'LLM apps',
+    note: 'Past the benchmark table: context, instruction following, cost at volume.',
+  },
+  {
+    no: '03',
+    name: 'RAG',
+    note: 'Retrieval that returns the right passage, and grounding you can audit.',
+  },
+  {
+    no: '04',
+    name: 'Automation',
+    note: 'The parts of an operation that absorb people who should be doing something else.',
+  },
+  {
+    no: '05',
+    name: 'AI search',
+    note: 'Discovery when the query is a sentence and the answer is a recommendation.',
+  },
+  {
+    no: '06',
+    name: 'GEO',
+    note: 'Being the answer a model recommends, not only the result that ranks.',
+  },
   { no: '07', name: 'Content systems', note: 'Catalogue enrichment that survives human review.' },
-  { no: '08', name: 'Business intelligence', note: 'Decisions carried by data instead of by the loudest opinion in the room.' },
+  {
+    no: '08',
+    name: 'Business intelligence',
+    note: 'Decisions carried by data instead of by the loudest opinion in the room.',
+  },
 ];
 
 export type QaBlock = { no: string; q: string; a: string };
@@ -912,7 +940,8 @@ export const BEFORE_AFTER: readonly BeforeAfter[] = [
       title: 'Stock, price and orders sync by script',
       note: 'Integrations written one at a time, so every schema change on either side is an outage.',
     },
-    after: 'ERP and CRM integration built as a contract, with retries and a place to look when it fails.',
+    after:
+      'ERP and CRM integration built as a contract, with retries and a place to look when it fails.',
   },
 ];
 
@@ -1059,7 +1088,13 @@ export const MARQUEE_STACK = [
   'Shopify Plus',
   'WooCommerce',
   'Next.js',
-  'React',
+  /* `React.js` and not `React`, and Node.js alongside it. Both are
+     owner-specified, and both are what a client actually types: the
+     query is "react js developer" far more often than "react
+     developer", and the two runtimes are named as a pair everywhere
+     else on this site (lib/identity.ts, lib/expertise.ts). */
+  'React.js',
+  'Node.js',
   'GraphQL',
   'Varnish',
   'Generative AI',

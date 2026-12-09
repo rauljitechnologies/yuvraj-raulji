@@ -88,8 +88,8 @@ export function Hero() {
             what it has to be. */}
         <p className="mh-hero-lead">
           I plan, architect and build commerce on Magento&nbsp;2, Adobe Commerce, Shopify Plus,
-          WooCommerce, Next.js, React and headless. Fast, search-ready, and with the generative AI
-          and automation layer on top.
+          WooCommerce, Next.js, React.js, Node.js and headless. Fast, search-ready, and with the
+          generative AI and automation layer on top.
         </p>
 
         {/* Directly under the lede, which is the one change from the shape

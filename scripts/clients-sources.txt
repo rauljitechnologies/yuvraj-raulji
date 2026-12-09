@@ -1,0 +1,69 @@
+# Source list for scripts/clients.py — slug|url, one per line.
+#
+# The forty-nine client marks published at rauljitechnologies.com/clients/.
+# This file is the record of WHERE each mark came from, so the row can be
+# rebuilt or extended without going back to the page and reading it again.
+#
+# To refresh:
+#   mkdir -p raw
+#   while IFS='|' read -r slug url; do
+#     [ "${slug#\#}" = "$slug" ] || continue
+#     curl -sfL -o "raw/$slug.${url##*.}" "$url"
+#   done < scripts/clients-sources.txt
+#   python3 scripts/clients.py
+#   # then encode to webp and drop the pngs — see the note in the script
+#
+# One brand on the published page is deliberately absent from lib/clients.ts:
+# it is on the blocked-brands list in scripts/check-prohibited-titles.sh,
+# which is checked against the exported HTML and catches it in an alt
+# attribute. See the note in lib/clients.ts.
+#
+tescon-green|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/logo-1-300x108.png
+africa-fashion-house|https://cdn.rauljitechnologies.com/wp-content/uploads/2025/06/africa-fashon-house-logo.webp
+al-maha-optical|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/Al-Maha-Optical.png
+aljazira-supermarket|https://cdn.rauljitechnologies.com/wp-content/uploads/2024/10/aljazirasupermarkets.png
+arkarise|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/ARKARISE-1.png
+aura-realtors|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/Aura_resltor-Logo-300x216.png
+auriga|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/www.auriga.ind_.in-1.png
+bangpromo|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/bangpromo.com-3.png
+bratz|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/03/bratz.webp
+buykriya|https://cdn.rauljitechnologies.com/wp-content/uploads/2023/04/buyKriya.png
+car-decor|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/car-decor.png
+cybermart|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/04/cybermart.png
+esr|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/Screenshot-2026-09-21-at-11.06.21-PM.png
+faye|https://cdn.rauljitechnologies.com/wp-content/uploads/2024/10/faye.png
+future-roots|https://cdn.rauljitechnologies.com/wp-content/uploads/2025/09/logo.jpg
+goodees|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/06/logo02Website-R-300x101.png
+indian-beautiful-art|https://cdn.rauljitechnologies.com/wp-content/uploads/2024/10/indian-beatifual-art.png
+kajol-raswwan|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/just-black-krp-horizontal-lockup-300x169.png
+knectt|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/knectt.com-1.png
+modern-fabrics|https://cdn.rauljitechnologies.com/wp-content/uploads/2025/05/Modern-Fabrics-Client-_-Ariya-InfoTech-300x162.png
+myesuq|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/myesuq.com_.png
+nateeva|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/Nateeva.png
+neysa|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/logo-2.png
+nobaj|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/NOBAJ.com_.png
+nxtby|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/NXTBY.COM_.png
+office-khojo|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/office-khojo-logo-300x144.png
+only-for-organic|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/only-for-organic-madmupur.png
+orgo-manya|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/orgo-manya.png
+ozen-infiniacity|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/logo.png
+ozen-realtors|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/logo-1-1.png
+power|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/04/power.png
+promomilia|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/promomilia.com_.png
+prozo|https://cdn.rauljitechnologies.com/wp-content/uploads/2023/04/prozo-mo.png
+regal|https://cdn.rauljitechnologies.com/wp-content/uploads/2024/10/regal.png
+s3-buy|https://cdn.rauljitechnologies.com/wp-content/uploads/2025/04/s3-logos.jpg
+sbl-mobile-tyres|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/sblmobiletyres.co_.uk_.png
+shelf-additions|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/shelfadditions.com-3.png
+shreeji-ventures|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/shreeji-ventures-logo.png
+smp-global-stone|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/smp-global-3.png
+sure-safety|https://cdn.rauljitechnologies.com/wp-content/uploads/2023/04/SSIPL-new.png
+synergy|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/03/logo.png
+the-dj-shop|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/the-dj-shop.png
+the-delta-group|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/logo-2-1.png
+unicore|https://cdn.rauljitechnologies.com/wp-content/uploads/2025/04/unicore-ariya-infotech.png
+washrooms-and-beyond|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/cropped-logo-1-170x104-1.jpg
+wayuvega|https://cdn.rauljitechnologies.com/wp-content/uploads/2025/04/wayuvega-ariyainfotech.png
+wear91|https://cdn.rauljitechnologies.com/wp-content/uploads/2022/12/wear91.png
+woodminimum|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/03/woodminiumplogo.webp
+yesssworks|https://cdn.rauljitechnologies.com/wp-content/uploads/2026/09/logo-300x97.webp

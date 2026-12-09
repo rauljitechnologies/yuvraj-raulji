@@ -63,20 +63,24 @@ import { ThemeToggle } from './theme-toggle';
  *
  * ── The wordmark ─────────────────────────────────────────────────────────
  *
- * Typographic, with a small crimson mark in front of it.
+ * A round portrait and the name, which is what the reference design does
+ * and what the owner asked for back.
  *
- * It was a round 36px crop of the studio portrait and the name. That was the
- * right call when the portrait appeared nowhere else; it is the wrong one
- * now that the hero is built around the same photograph at 470px, because
- * the first screen then shows the same face twice at a 13x size difference
- * and the smaller one reads as a thumbnail of the larger. It also carried a
- * standing compromise — the asset is opaque, so a circle was needed to stop
- * it painting a dark rectangle over the translucent pill.
+ * It has been both. The portrait was removed when the hero was rebuilt
+ * around the same photograph at 470px, because the first screen then showed
+ * one face twice at a 13x size difference and the small one read as a
+ * thumbnail of the large one. The hero has no photograph now, so that
+ * objection is gone with it and the header is the only place on the home
+ * page a visitor sees who they are reading.
  *
- * A name set in the display face is the stronger mark for a personal brand
- * anyway: it is legible at 21px where a 36px face is not, it costs no
- * request, and it is the same two-weight lockup the hero uses, so the
- * header and the first screen are recognisably one identity.
+ * The crop is its own asset rather than an `object-position` on the hero
+ * file. public/assets/home/yr-mark-72.webp is a square taken around the head
+ * of the face-forward frame and composited onto #24262B, the chip colour, so
+ * it sits in the translucent pill as a dark disc rather than as the white
+ * studio sweep punched through it. 1.5 KB, and the 2x cut is 3.5 KB.
+ *
+ * The small diamond that stood here in between is gone: a mark and a face in
+ * front of the same name is two logos.
  */
 
 /** Where the lens sits when nothing is hovered. */
@@ -201,7 +205,24 @@ export function SiteNav({ active }: { active?: string }) {
       <header className="mh-header" data-hidden={hidden && !open}>
         <div className="mh-bar">
           <Link href="/" aria-label="Yuvraj Raulji, home" className="mh-logo">
-            <span aria-hidden="true" className="mh-logo-mark" />
+            {/* A plain <img>, not next/image: `output: 'export'` turns the
+                optimiser off, so next/image would ship a wrapper and a
+                srcset for a 1.5 KB file that renders at exactly one size.
+                Both cuts are listed anyway, for a 2x panel.
+
+                `aria-hidden` with empty alt: the anchor around it is already
+                labelled "Yuvraj Raulji, home", and a second accessible name
+                for the same link is noise. */}
+            <img
+              className="mh-logo-cut"
+              src="/assets/home/yr-mark-72.webp"
+              srcSet="/assets/home/yr-mark-72.webp 1x, /assets/home/yr-mark-144.webp 2x"
+              alt=""
+              aria-hidden="true"
+              width={36}
+              height={36}
+              decoding="async"
+            />
             <span className="mh-logo-text">
               Yuvraj <b>Raulji</b>
             </span>

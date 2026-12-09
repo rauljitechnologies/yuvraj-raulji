@@ -498,23 +498,27 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   height: 46px;
   text-decoration: none;
 }
 
-/* The mark. A 9px crimson square rotated 45 degrees, which is the only
-   piece of pure graphic identity on the site and is deliberately not a
-   logo: it is a bullet that happens to be the brand colour, so it reads
-   as punctuation before the name rather than as a mark competing with
-   it. Drawn rather than drawn-up, so it costs no request and no
-   decode. */
-.mh-logo-mark {
+/* The portrait. A 36px disc with a hairline, holding a head crop that
+   has already been composited onto the chip colour — see the note in
+   components/chrome/nav.tsx — so it reads as part of the pill rather
+   than as a photograph pasted on it.
+
+   `object-position` is not needed: the asset is cropped to the head at
+   build time rather than at render time, which is what makes it 1.5 KB
+   instead of a 118 KB half-body frame being centre-cropped by the
+   browser into a picture of a chest. */
+.mh-logo-cut {
   flex: none;
-  width: 9px;
-  height: 9px;
-  background: var(--mh-accent-2);
-  transform: rotate(45deg);
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--mh-line-2);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 /* Two weights, same face, same lockup as the hero: the given name at
@@ -1131,6 +1135,66 @@
   overflow: hidden;
 }
 
+/* ── A client mark ──────────────────────────────────────────────
+   `mh-cl-logo`, not `mh-logo`: the header wordmark in
+   components/chrome/nav.tsx already owns `.mh-logo`, and giving the
+   client marks the same name sized the wordmark link to 210x52 and
+   dropped it to 72% opacity on every route.
+   Every file is already white ink on its own alpha, trimmed and scaled
+   to a constant optical AREA (see scripts/clients.py), so the only job
+   left here is the box it sits in, the opacity and the hover.
+
+   0.72 at rest, not 1. Forty-nine marks at full strength compete with
+   the headline above them and with each other; at under three quarters
+   they read as a texture of brands, which is what a client row is for,
+   and the one a reader stops on comes up to full. */
+/* A fixed box, so the row has one baseline and one rhythm whatever
+   shape each mark is. The image is centred inside it and never
+   stretched: `object-fit: contain` plus a max on both axes. */
+.mh-cl-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: clamp(150px, 15vw, 210px);
+  height: 52px;
+  padding: 0 clamp(10px, 1.2vw, 20px);
+}
+
+.mh-cl-logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  opacity: 0.72;
+  transition: opacity 0.3s var(--mh-ease);
+}
+
+.mh-cl-logo img:hover {
+  opacity: 1;
+}
+
+/* The qualifier under the two logo rows. Centred with the heading, and
+   at the muted step: it is a condition on the claim above it rather
+   than a claim of its own. */
+.mh-cl-note {
+  max-width: 62ch;
+  margin: clamp(26px, 3vw, 38px) auto 0;
+  padding: 0 var(--mh-gutter);
+  color: var(--mh-faint);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* The stack row keeps its own rhythm under the note. */
+.mh-cl-note + .mh-cl-row {
+  margin-top: clamp(26px, 3vw, 38px);
+}
+
 .mh-cl-head {
   display: flex;
   align-items: center;
@@ -1152,6 +1216,14 @@
 .mh-cl-row {
   display: flex;
   padding: calc(var(--mh-cl-gap) / 2) 0;
+  /* The two logo tracks need more air between them than two rows of
+     text chips do: a chip has a visible border that separates it from
+     the row above, and a bare mark on a bare ground has nothing, so at
+     the chip spacing the two rows read as one crowded band. */
+}
+
+.mh-cl-row:has(.mh-cl-logo) {
+  padding: clamp(10px, 1.4vw, 18px) 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent);
@@ -1179,24 +1251,35 @@
   list-style: none;
 }
 
+/* A stack name, as a chip.
+
+   It was a 200x108 rounded box holding two words, which is a card, and a
+   row of cards holding one word each is the "cheap icon grid" the brief
+   rules out by name. It is also now sharing a section with 48 client
+   marks that carry no box at all, and at that size the chips read as the
+   important row and the real proof above them as decoration.
+
+   Sized to its own text instead: auto width, 44px tall, the card ground
+   and the 12px card radius the rest of the site uses. */
 .mh-tile {
   display: flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: clamp(144px, 14.5vw, 200px);
-  height: clamp(84px, 8vw, 108px);
-  padding: 0 16px;
+  height: 44px;
+  padding: 0 20px;
   border: 1px solid var(--mh-line);
-  border-radius: 18px;
+  border-radius: var(--mh-r-card);
   background: var(--mh-card);
   color: var(--mh-dim);
   font-family: var(--font-mono), ui-monospace, monospace;
+  /* 14px, the floor. It was 13 for one build and scripts/qa-screenshots.mjs
+     caught it on all 48 chips: the brief sets 14px as the minimum for
+     everything except the 12px mono eyebrow, and 13 is neither. */
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: -0.01em;
-  text-align: center;
-  text-wrap: balance;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 @keyframes mh-move {
@@ -2469,10 +2552,6 @@
   .mh-ctas .mh-btn-2 {
     flex: 1 1 auto;
     justify-content: center;
-  }
-
-  .mh-tile {
-    border-radius: 14px;
   }
 }
 
