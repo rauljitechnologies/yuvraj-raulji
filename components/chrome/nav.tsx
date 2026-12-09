@@ -79,10 +79,10 @@ import { ThemeToggle } from './theme-toggle';
  * objection is gone with it and the header is the only place on the home
  * page a visitor sees who they are reading.
  *
- * Both halves are set in the brand crimson at 700. At 20px bold that is
- * WCAG "large text", so #D92D3A's 3.95:1 on this ground clears the 3:1
- * floor it has to; at a regular weight the same colour would not, which is
- * why the weight here is structural and not decorative.
+ * Set in the crimson at 700. The token is `--mh-accent`, which on the dark
+ * scope resolves to #F85460 rather than the plain #D92D3A — the opened-up
+ * cut, 5.78:1 on this ground, so it passes AA at any size. The weight is
+ * the owner's choice and does not need to be load-bearing.
  *
  * The crop is its own asset rather than an `object-position` on a full
  * frame. public/assets/home/yr-mark-v2-72.webp is a square taken around the
