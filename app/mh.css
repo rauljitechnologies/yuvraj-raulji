@@ -1157,6 +1157,55 @@
   mask-composite: intersect;
 }
 
+/* ── The portrait on the ivory scope ──────────────────────────
+   The whole argument for the charcoal ground is that this cutout's
+   field measures #101213 and therefore needs no container on it. The
+   corollary is that on the ivory it needs one: unplated, the masked
+   black field reads as a grey rectangle with feathered edges, which
+   looks like an image someone forgot to cut out rather than a
+   decision.
+
+   So on the light scope the column becomes a deliberate plate. A
+   charcoal panel runs the full height of the hero and bleeds off the
+   right edge, the portrait sits on it, and the dissolve is reduced to
+   the bottom alone because there is now a ground for the top and
+   sides to meet. Same photograph, same file, one extra rule — and the
+   reader who chose paper gets a composition rather than an artefact. */
+/* A panel around the figure, not a full-bleed column.
+
+   The column was tried first and it is the better-looking idea by a
+   wide margin: a charcoal field running the whole right edge of the
+   hero. It was abandoned on the render, for two reasons that are both
+   about things ALREADY on that edge. The header is a translucent
+   floating pill, so a plate running up behind it turned its right half
+   grey and took the More trigger and the theme toggle down with it.
+   And the foot rail runs the full width under both columns, so the
+   plate put the scroll cue in dark ivory on charcoal.
+
+   A panel stops above the rail and below the header and has neither
+   problem. It also wants the bleed off: `margin-bottom: -112px` exists
+   so the dissolve finishes past the rule, and with a plate there is
+   nothing left to dissolve into. */
+:root[data-theme='light'] .mh-hero-figure {
+  margin-bottom: 0;
+}
+
+:root[data-theme='light'] .mh-hero-figure::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -7% -6% 0 -9%;
+  border-radius: var(--mh-r-tile) var(--mh-r-tile) 0 0;
+  background: var(--mh-inv-bg);
+}
+
+/* The hairline between the columns is drawn against the page on the
+   dark scope. Against a charcoal plate it is invisible and unneeded:
+   the change of ground IS the division. */
+:root[data-theme='light'] .mh-hero-figure::before {
+  display: none;
+}
+
 /* ── The foot rail ───────────────────────────────────────────── */
 
 .mh-hero-meta {

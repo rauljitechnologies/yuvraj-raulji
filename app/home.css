@@ -1267,3 +1267,32 @@ a:focus-visible .yr-frame::after {
     margin-top: clamp(-96px, -6vw, -32px);
   }
 }
+
+/* ── The About portrait on the ivory scope ────────────────────────
+   Same problem and same answer as the homepage hero (see the note on
+   `:root[data-theme='light'] .mh-hero-figure::after` in app/mh.css):
+   the cutout's field is the charcoal ground, so on the ivory it needs
+   a plate or it reads as a grey rectangle. Here the plate is a panel
+   around the figure rather than a bleed, because this one sits inside
+   a column of text rather than at the edge of a full-height hero. */
+:root[data-theme='light'] .yr-about-open-fig {
+  position: relative;
+  isolation: isolate;
+}
+
+:root[data-theme='light'] .yr-about-open-fig::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -5% -7% -3%;
+  border-radius: var(--r-2xl);
+  background: var(--ink);
+}
+
+/* The mask is NOT overridden on this scope, and that is the point.
+   Swapping it for a bottom-only fade was tried and it put a visible
+   rectangle inside the panel: the plate is #101113 and the cutout's
+   field runs #101213 to #040608, so an unfaded edge between them
+   reads as a second border a few pixels inside the first. Keeping the
+   two-axis dissolve lets the photograph melt into the plate, and the
+   plate supplies the shape the ivory ground cannot. */
