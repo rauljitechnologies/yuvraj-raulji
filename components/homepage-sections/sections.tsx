@@ -58,12 +58,13 @@ import { StoryRail, WorkCarousel, type WorkItem } from './interactive';
  * So: one static grid, every mark visible, hairline-ruled. It is also
  * cheaper — 48 images instead of the 96 the duplicated tracks needed.
  *
- * ── The images ──────────────────────────────────────────────────────────
+ * ── The tiles ───────────────────────────────────────────────────────────
  *
- * White ink on alpha, trimmed, scaled to a constant optical AREA, because
- * the source set spans four years of a WordPress media library and every
- * format and treatment in it. scripts/clients.py is the processor and
- * carries the method; lib/clients.ts carries the wording rules.
+ * Each mark keeps its own colours and sits on a white tile, because a
+ * monochrome wall was not readable — the full reasoning is in
+ * lib/clients.ts. Four of the forty-eight were drawn in pale metallic or
+ * white ink and disappear on white, so those cells invert instead; the
+ * `dark` flag on the data is what switches them.
  *
  * `loading="lazy"` on every one: the grid sits below the fold and the
  * browser should not fetch forty-eight files to paint the hero.
@@ -72,7 +73,7 @@ function ClientGrid({ items }: { items: readonly Client[] }) {
   return (
     <ul className="mh-cl-grid">
       {items.map((c) => (
-        <li key={c.slug} className="mh-cl-cell">
+        <li key={c.slug} className="mh-cl-cell" data-dark={c.dark ? 'true' : undefined}>
           {/* A plain <img>, not next/image: `output: 'export'` turns the
               optimiser off, so next/image would ship a wrapper and a srcset
               for a file that is already the exact size it renders at. */}

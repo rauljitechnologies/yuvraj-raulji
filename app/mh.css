@@ -1172,34 +1172,29 @@
 
    `repeat(auto-fill, minmax(132px, 1fr))` was the first version and it
    is the obvious one. At 1440 it resolved to NINE columns, 48 does not
-   divide by 9, and the last row came up three cells short — which with
-   a line-coloured ground behind a 1px gap is not a tidy gap, it is a
-   grey slab six cells wide sitting under the wall.
+   divide by 9, and the last row came up three cells short — a ragged
+   row with nothing in it.
 
    So the counts are stated, and every one of them divides 48 exactly:
-   8, 6, 4, 3, 2. The last row is always full, at every width, and the
-   rule network closes.
+   8, 6, 4, 3, 2. The last row is always full, at every width.
 
-   If the list ever stops being 48, these numbers have to be revisited
-   or the grid needs real cell borders instead of a gap. The gap is
-   cheaper and it is correct while the arithmetic holds. */
+   If the list ever stops being 48, these numbers have to be revisited. */
 .mh-cl-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
+  gap: 10px;
   width: 100%;
   max-width: var(--mh-shell);
   margin: 0 auto;
   padding: 0;
-  background: var(--mh-line);
   list-style: none;
 }
 
 /* 360, not 420. At two columns a 48-logo wall is twenty-four rows and
    about 1,900px of scrolling on a phone, which is the opposite of
-   showing it. Three columns halves that to sixteen rows, and 48 still
-   divides exactly. Two columns is kept only for the narrowest devices,
-   where three would put each mark in 96px. */
+   showing it. Three columns halves that, and 48 still divides exactly.
+   Two is kept only for the narrowest devices, where three would put
+   each mark in 96px. */
 @media (min-width: 360px) {
   .mh-cl-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1224,14 +1219,39 @@
   }
 }
 
+/* ── A white tile, and why the page's darkest section is white ──
+
+   The marks were monochrome white on the page's own ground for one
+   release, which is the standard treatment for a dark site and was not
+   readable across forty-eight real brands. They keep their colours
+   now, and a logo in its own colours needs the ground it was drawn
+   for.
+
+   So each cell is a white card. Forty-eight of them is a bright block
+   on a charcoal page and that is the trade: this section is the
+   page's proof, and proof you cannot read is decoration. The 10px gap
+   is doing real work — at 1px the tiles merge into one white slab, and
+   at 10px they read as forty-eight separate marks. */
 .mh-cl-cell {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: clamp(66px, 8vw, 104px);
-  padding: 14px clamp(10px, 1.6vw, 22px);
-  /* Opaque, so the 1px gaps read as rules rather than as a wash. */
-  background: var(--mh-bg);
+  min-height: clamp(74px, 7.6vw, 104px);
+  padding: 14px clamp(12px, 1.6vw, 22px);
+  border-radius: var(--mh-r-card);
+  background: #fff;
+  transition:
+    transform 0.26s var(--mh-ease),
+    box-shadow 0.26s var(--mh-ease);
+}
+
+/* The four that invert. See `dark` in lib/clients.ts: they are drawn in
+   pale metallic or white ink, and one of them is pure white and renders
+   as an empty cell on a white tile. The hairline keeps the cell a cell
+   rather than a hole in the grid. */
+.mh-cl-cell[data-dark='true'] {
+  border: 1px solid var(--mh-line-2);
+  background: var(--mh-card);
 }
 
 .mh-cl-cell img {
@@ -1239,25 +1259,20 @@
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: clamp(34px, 3.4vw, 46px);
+  max-height: clamp(34px, 3.4vw, 48px);
   object-fit: contain;
-  /* 0.68 at rest. Forty-eight marks at full strength compete with the
-     heading above them and with each other; under seven tenths they
-     read as a texture of brands, which is what a client wall is for,
-     and the one a reader stops on comes up to full. */
-  opacity: 0.68;
-  transition:
-    opacity 0.28s var(--mh-ease),
-    transform 0.28s var(--mh-ease);
 }
 
-.mh-cl-cell:hover img {
-  opacity: 1;
-  transform: scale(1.04);
+/* Lift, not brighten. The marks are already at full strength — there is
+   no opacity left to give on hover, which is what a monochrome row uses
+   — so the feedback is the card rising. */
+.mh-cl-cell:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px -14px rgb(0 0 0 / 65%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mh-cl-cell:hover img {
+  .mh-cl-cell:hover {
     transform: none;
   }
 }

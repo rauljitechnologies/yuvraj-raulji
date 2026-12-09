@@ -29,17 +29,23 @@
  * either string to something that claims a direct personal retainer with
  * forty-eight brands.
  *
- * ── The images ───────────────────────────────────────────────────────────
+ * ── The images, and why they are in colour ───────────────────────────────
  *
- * Every mark is white ink on its own alpha, trimmed, at a common optical
- * height, because the source set is a four-year-old WordPress media library:
- * PNG with alpha, PNG with a baked white box, JPEG, WebP, a screenshot,
- * dark wordmarks, white-on-black wordmarks and filled colour badges. Dropped
- * raw onto #101113 that is white rectangles beside invisible marks beside
- * full colour.
+ * They were monochrome white for one release — the standard agency answer
+ * for a dark ground — and the owner rejected it on the only test that
+ * matters: the logos were not readable. He is right. Monochrome works for
+ * simple wordmarks; across forty-eight brands it flattened illustrated
+ * marks, filled badges and two-tone lockups into grey silhouettes.
  *
- * `scripts/clients.py` is the processor and carries the method. Re-run it if
- * the source list changes; do not hand-edit the output.
+ * So the marks keep their own colours and the GROUND changes instead: each
+ * sits on a white tile, with four exceptions that take a dark one (see
+ * `dark` on the interface above). That is the only treatment that is
+ * correct for every logo in the set regardless of how its designer drew it.
+ *
+ * `scripts/clients.py` is the processor and carries the method — a
+ * conditional background key, a trim, and sizing by constant AREA rather
+ * than height. Re-run it if the source list changes; do not hand-edit the
+ * output.
  *
  * ── Order ────────────────────────────────────────────────────────────────
  *
@@ -54,6 +60,24 @@ export interface Client {
   slug: string;
   /** The brand, as it writes its own name. Used for `alt`. */
   name: string;
+  /**
+   * This mark needs a DARK tile instead of the white one.
+   *
+   * Four of the forty-eight were drawn as pale metallic or white ink for a
+   * dark ground — `ozen-realtors` is pure white and renders as an empty
+   * cell on a white tile. Keying their plate out would be worse, not
+   * better: it is the plate that makes them legible.
+   *
+   * So the cell inverts rather than the logo. Four dark cells scattered
+   * through a white grid read as the brands they are, which is what a
+   * client wall is for; it is also closer to how each of those four
+   * actually appears on its owner's own site.
+   *
+   * Set from measurement, not taste: a mark whose ink averages above about
+   * 0.8 luminance with more than half of it above 0.82 disappears on white.
+   * The four below were each rendered on both grounds and looked at.
+   */
+  dark?: true;
 }
 
 export const CLIENTS: readonly Client[] = [
@@ -61,7 +85,7 @@ export const CLIENTS: readonly Client[] = [
   { slug: 'al-maha-optical', name: 'Al Maha Optical' },
   { slug: 'aljazira-supermarket', name: 'Al Jazira Supermarket' },
   { slug: 'arkarise', name: 'Arkarise' },
-  { slug: 'aura-realtors', name: 'Aura Realtors' },
+  { slug: 'aura-realtors', name: 'Aura Realtors', dark: true },
   { slug: 'auriga', name: 'Auriga' },
   { slug: 'bangpromo', name: 'Bangpromo' },
   { slug: 'bratz', name: 'Bratz' },
@@ -83,8 +107,8 @@ export const CLIENTS: readonly Client[] = [
   { slug: 'office-khojo', name: 'Office Khojo' },
   { slug: 'only-for-organic', name: 'Only For Organic Madhupur' },
   { slug: 'orgo-manya', name: 'Orgo Manya' },
-  { slug: 'ozen-infiniacity', name: 'Ozen Infinia City' },
-  { slug: 'ozen-realtors', name: 'Ozen Realtors' },
+  { slug: 'ozen-infiniacity', name: 'Ozen Infinia City', dark: true },
+  { slug: 'ozen-realtors', name: 'Ozen Realtors', dark: true },
   { slug: 'power', name: 'Powerlook' },
   { slug: 'promomilia', name: 'Promomilia' },
   { slug: 'prozo', name: 'Prozo' },
@@ -97,7 +121,7 @@ export const CLIENTS: readonly Client[] = [
   { slug: 'sure-safety', name: 'Sure Safety' },
   { slug: 'synergy', name: 'Synergy' },
   { slug: 'tescon-green', name: 'Tescon Green' },
-  { slug: 'the-delta-group', name: 'The Delta Group' },
+  { slug: 'the-delta-group', name: 'The Delta Group', dark: true },
   { slug: 'the-dj-shop', name: 'The DJ Shop' },
   { slug: 'unicore', name: 'Unicore Apparel' },
   { slug: 'washrooms-and-beyond', name: 'Washrooms and Beyond' },
