@@ -521,7 +521,7 @@
   object-fit: cover;
 }
 
-/* The name in the crimson at 700, after the portrait.
+/* The name in the crimson at 800, after the portrait.
 
    `--mh-accent` on the dark scope is #F85460, not the brand's plain
    #D92D3A — it is the opened-up cut that exists so SMALL text can
@@ -532,13 +532,16 @@
    claimed 700 was structural, on the grounds that #D92D3A only passes
    as "large text" (14pt bold) and would fail at 400. It reads well
    and it was wrong about the colour: at 5.78:1 this passes AA at any
-   size and any weight. The 700 is a design choice, which is what the
-   owner asked for, and nothing is propping it up. */
+   size and any weight. The weight is a design choice, which is what
+   the owner asked for, and nothing is propping it up. */
 .mh-logo-text {
   color: var(--mh-accent);
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 20px;
-  font-weight: 700;
+  /* 800, Manrope's heaviest cut and the one type calls Black. The
+     variable file already covers 200-800 in the single request this
+     page makes for it, so going up from 700 costs nothing. */
+  font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -1437,9 +1440,11 @@
   color: var(--mh-fg);
 }
 
-.mh-tech-item svg {
+.mh-tech-item img {
   display: block;
   flex: none;
+  width: 15px;
+  height: 15px;
 }
 
 /* ═══════════════════════════════════════════════════════════════

@@ -38,11 +38,18 @@
  *
  * Usage: node scripts/stack-icons.mjs   (needs a network connection)
  */
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
+
+/* Versioned, like the client logos and for the same reason: Vercel serves
+   public/ as `immutable` for a year, so a changed file under an unchanged
+   URL ships a deploy nobody sees. Keep in step with STACK_VERSION in
+   lib/stack.ts. */
+const VERSION = 'v1';
+const OUT = join(ROOT, 'public/assets/stack', VERSION);
 
 /* The site's ground and ink, from app/globals.css. Hand-copied because this
    runs outside the browser and cannot read a custom property. */
@@ -161,6 +168,7 @@ const byTitle = new Map((data.icons ?? data).map((i) => [i.title, i]));
    a mark and must not be fetched twice. */
 const slugs = [...new Set(GROUPS.flatMap(([, items]) => items.map(([, s]) => s).filter(Boolean)))];
 const marks = new Map();
+await mkdir(OUT, { recursive: true });
 
 for (const slug of slugs) {
   const res = await fetch(`https://cdn.jsdelivr.net/npm/simple-icons@13/icons/${slug}.svg`);
@@ -183,6 +191,15 @@ for (const slug of slugs) {
   const contrast = ratio(brand, GROUND);
   const colour = contrast >= FLOOR ? brand : IVORY;
   marks.set(slug, { body, brand, colour, contrast });
+  /* A FILE, not an inline string.
+     These were inlined in the markup for one release, and 31 of them cost
+     91 KB of document: 47 KB of SVG in the rendered HTML and the same
+     strings again in the RSC flight payload, which serialises every prop.
+     As files they leave the document entirely, cache, and can be lazy. */
+  await writeFile(
+    join(OUT, `${slug}.svg`),
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${colour}">${body}</svg>\n`,
+  );
   console.log(
     `  ${slug.padEnd(20)} ${brand}  ${contrast.toFixed(2)}:1  ${
       colour === brand ? '' : `-> ivory (under ${FLOOR}:1)`
@@ -197,7 +214,7 @@ const body = GROUPS.map(([group, items]) => {
     .map(([label, slug]) => {
       const m = slug ? marks.get(slug) : null;
       return m
-        ? `      {\n        label: '${esc(label)}',\n        colour: '${m.colour}',\n        body: '${esc(m.body)}',\n      },`
+        ? `      { label: '${esc(label)}', icon: '${slug}' },`
         : `      { label: '${esc(label)}' },`;
     })
     .join('\n');
@@ -218,21 +235,29 @@ const file = `/**
  *
  * ${total} items in ${GROUPS.length} groups, ${withMark} of them with a brand mark.
  *
- * Each \`body\` is the inner markup of a Simple Icons glyph on a 24x24
- * viewBox with its <title> stripped — the accessible name comes from the
- * visible label beside it, so the glyph is aria-hidden.
+ * \`icon\` is a file stem under public/assets/stack/\${VERSION}/. The marks
+ * are FILES and not inline SVG: inlined, 31 of them cost 91 KB of document
+ * — 47 KB in the rendered HTML and the same strings again in the RSC
+ * flight payload, which serialises every prop.
  *
- * \`colour\` is the brand's own hex, EXCEPT where that measures under 3:1
- * on the #101113 ground and would be an invisible graphic.
+ * Each file has its colour baked in: the brand's own hex, EXCEPT where
+ * that measures under 3:1 on the #101113 ground and would be an invisible
+ * graphic.
  */
 
 export interface StackItem {
   /** The visible label, and the accessible name. */
   label: string;
-  /** Inner SVG markup on a 24x24 viewBox. Absent for a practice. */
-  body?: string;
-  /** What the mark is painted, after the contrast check. */
-  colour?: string;
+  /** File stem under public/assets/stack/. Absent for a practice. */
+  icon?: string;
+}
+
+/** Bump with the files. See the note above. */
+export const STACK_VERSION = '${VERSION}';
+
+/** The src for a mark. Never build this path by hand. */
+export function stackIcon(slug: string): string {
+  return \`/assets/stack/\${STACK_VERSION}/\${slug}.svg\`;
 }
 
 export interface StackGroup {
@@ -247,5 +272,5 @@ ${body}
 
 await writeFile(join(ROOT, 'lib/stack.ts'), file);
 console.log(
-  `stack-icons: ${total} items in ${GROUPS.length} groups (${withMark} with marks) -> lib/stack.ts`,
+  `stack-icons: ${total} items in ${GROUPS.length} groups, ${slugs.length} svg files -> ${OUT}`,
 );

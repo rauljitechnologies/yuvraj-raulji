@@ -31,7 +31,7 @@ import { CONTACT } from '../../lib/homepage';
  */
 export function FinalCta() {
   return (
-    <section id="contact" className="mh-cta" aria-labelledby="cta-h">
+    <section id="contact" className="mh-cta yr-rv" aria-labelledby="cta-h">
       <div className="mh-cta-in">
         <div>
           <h2 id="cta-h" className="mh-h2">

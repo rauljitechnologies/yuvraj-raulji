@@ -12,7 +12,7 @@ import {
   STATS,
 } from '../../lib/homepage';
 import { CLIENTS, CLIENTS_LABEL, CLIENTS_NOTE, clientLogo, type Client } from '../../lib/clients';
-import { STACK_GROUPS } from '../../lib/stack';
+import { STACK_GROUPS, stackIcon } from '../../lib/stack';
 import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
@@ -116,24 +116,28 @@ function TechExpertise() {
         <span aria-hidden="true" className="mh-rule" />
       </div>
 
-      <div className="mh-tech-grid">
+      <div className="mh-tech-grid yr-rv-group">
         {STACK_GROUPS.map((g) => (
-          <section key={g.group} className="mh-tech-group" aria-labelledby={`tg-${g.group}`}>
+          <section key={g.group} className="mh-tech-group yr-rv" aria-labelledby={`tg-${g.group}`}>
             <h4 id={`tg-${g.group}`} className="mh-tech-name">
               {g.group}
             </h4>
             <ul className="mh-tech-items">
               {g.items.map((t) => (
                 <li key={t.label} className="mh-tech-item">
-                  {t.body ? (
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      fill={t.colour}
+                  {t.icon ? (
+                    /* A file, not inline SVG. Inlined, 31 marks cost 91 KB
+                       of document — the markup once and the same strings
+                       again in the RSC flight payload. `aria-hidden` with
+                       empty alt: the label beside it is the name. */
+                    <img
+                      src={stackIcon(t.icon)}
+                      alt=""
                       aria-hidden="true"
-                      focusable="false"
-                      dangerouslySetInnerHTML={{ __html: t.body }}
+                      width={15}
+                      height={15}
+                      loading="lazy"
+                      decoding="async"
                     />
                   ) : null}
                   <span>{t.label}</span>
@@ -149,7 +153,7 @@ function TechExpertise() {
 
 export function Clients() {
   return (
-    <section id="clients" className="mh-cl" aria-labelledby="cl-h">
+    <section id="clients" className="mh-cl yr-rv" aria-labelledby="cl-h">
       <div className="mh-cl-head">
         <span aria-hidden="true" className="mh-rule" />
         <h2 id="cl-h" className="mh-kick">
@@ -207,7 +211,7 @@ export function Clients() {
  */
 export function Problems() {
   return (
-    <section className="mh-sec mh-pb" aria-labelledby="problem-h">
+    <section className="mh-sec mh-pb yr-rv" aria-labelledby="problem-h">
       <div className="mh-in">
         <div className="mh-pb-head">
           <span className="mh-kick">The problem</span>
@@ -286,7 +290,7 @@ export function Problems() {
  */
 export function Services() {
   return (
-    <section id="services" className="mh-sec mh-sv" aria-labelledby="sv-h">
+    <section id="services" className="mh-sec mh-sv yr-rv" aria-labelledby="sv-h">
       <div className="mh-in mh-sg">
         <div className="mh-sg-intro">
           <span className="mh-kick">Services</span>
@@ -338,7 +342,7 @@ export function SelectedWork() {
   }));
 
   return (
-    <section id="work" className="mh-sec mh-sec--tight" aria-labelledby="wk-h">
+    <section id="work" className="mh-sec mh-sec--tight yr-rv" aria-labelledby="wk-h">
       <div className="mh-in">
         <div className="mh-head">
           <h2 id="wk-h" className="mh-h2">
@@ -377,7 +381,7 @@ export function About() {
   const years = STATS[0];
 
   return (
-    <section id="about" className="mh-sec" aria-labelledby="ab-h">
+    <section id="about" className="mh-sec yr-rv" aria-labelledby="ab-h">
       <div className="mh-in mh-ab">
         <div className="mh-ab-plate">
           <Image
@@ -483,7 +487,7 @@ export function About() {
  */
 export function Process() {
   return (
-    <section id="process" className="mh-sec mh-pc" aria-labelledby="pc-h">
+    <section id="process" className="mh-sec mh-pc yr-rv" aria-labelledby="pc-h">
       <div className="mh-in">
         <div className="mh-head">
           <div className="mh-head-stack">
@@ -551,7 +555,7 @@ export function Reviews() {
   const anyReal = real.length > 0;
 
   return (
-    <section id="reviews" className="mh-sec mh-rv" aria-labelledby="rv-h">
+    <section id="reviews" className="mh-sec mh-rv yr-rv" aria-labelledby="rv-h">
       <div className="mh-in">
         <div className="mh-head">
           <div className="mh-head-stack">
@@ -654,7 +658,7 @@ export function Reviews() {
  */
 export function Faq() {
   return (
-    <section id="faq" className="mh-sec mh-fq" aria-labelledby="fq-h">
+    <section id="faq" className="mh-sec mh-fq yr-rv" aria-labelledby="fq-h">
       <div className="mh-fq-in">
         <div className="mh-fq-l">
           <span className="mh-kick">FAQ</span>
@@ -713,7 +717,7 @@ export function Notes() {
   const posts = WRITING.slice(0, 3);
 
   return (
-    <section id="insights" className="mh-sec mh-bt" aria-labelledby="bt-h">
+    <section id="insights" className="mh-sec mh-bt yr-rv" aria-labelledby="bt-h">
       <div className="mh-in">
         <div className="mh-head">
           <div className="mh-head-stack">

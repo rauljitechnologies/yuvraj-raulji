@@ -79,7 +79,8 @@ import { ThemeToggle } from './theme-toggle';
  * objection is gone with it and the header is the only place on the home
  * page a visitor sees who they are reading.
  *
- * Set in the crimson at 700. The token is `--mh-accent`, which on the dark
+ * Set in the crimson at 800 — Manrope's heaviest cut, the one type calls
+ * Black. The token is `--mh-accent`, which on the dark
  * scope resolves to #F85460 rather than the plain #D92D3A — the opened-up
  * cut, 5.78:1 on this ground, so it passes AA at any size. The weight is
  * the owner's choice and does not need to be load-bearing.
