@@ -886,29 +886,23 @@
    1 — THE HERO
    ═══════════════════════════════════════════════════════════════
 
-   One column, left-aligned, vertically centred in a full-height
-   section: the availability line, the headline, the lede, the two
-   calls to action and a signature. This is the reference design's
-   hero shape, at the owner's explicit request, in the brand's own
-   colour and with the brand's own content. The reasoning, and the one
-   cost it carries, are in components/homepage-sections/hero.tsx.
+   Two columns from 1024: the type on the left, the four figures on
+   the right. Below that, one column with the figures as a 2x2 grid
+   under the calls to action.
 
-   ── What is deliberately NOT carried over from the shape before ──
+   ── What the right column is for ────────────────────────────────
 
-   Two things, and both were faults rather than features.
+   It was empty. The reference design this shape comes from gets away
+   with an empty right half because its headline runs the full width;
+   this headline does not, so at 1440 roughly 40% of the first screen
+   was ground.
 
-   The calls to action sat bottom-RIGHT while the lede sat
-   bottom-left, pushed apart by `justify-content: space-between` on a
-   full-height flex column, with about 400px of empty ground between
-   them at 1440. A reader finished the sentence and then had to go
-   looking for the next step. They sit under the lede now.
-
-   The decorative ring cluster filled the right half of the screen
-   because the right half of the screen was empty. With the type block
-   no longer pinned to the bottom edge there is no 600px void to fill,
-   so there is nothing for it to do. One very wide, very faint crimson
-   radial is the whole of the decoration now, and it is light rather
-   than an object.
+   The figures went there because they are the only content that could
+   go there honestly: measured, sourced from lib/career.ts, and until
+   now sitting in a band one scroll BELOW the claim they support. A
+   reader who bounces off the hero never reached them. The standalone
+   band is gone — the same four numbers twice on one page is worse
+   than an empty column.
 
    The top padding clears the floating bar: the bar is `fixed`, so it
    is out of flow and the hero has to reserve the space itself. */
@@ -918,23 +912,31 @@
   box-sizing: border-box;
   align-items: center;
   min-height: 100svh;
-  padding: clamp(116px, 15vh, 156px) var(--mh-gutter) clamp(56px, 8vh, 96px);
+  padding: clamp(112px, 14vh, 150px) var(--mh-gutter) clamp(48px, 7vh, 88px);
   overflow: hidden;
   background:
-    radial-gradient(60% 62% at 76% 34%, rgb(217 45 58 / 9%), transparent 72%), var(--mh-bg);
+    radial-gradient(58% 60% at 78% 36%, rgb(217 45 58 / 9%), transparent 72%), var(--mh-bg);
 }
 
 .mh-hero-inner {
   position: relative;
   z-index: 2;
-  display: flex;
+  display: grid;
   box-sizing: border-box;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(22px, 3vh, 36px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 5vh, 56px);
+  align-items: center;
   width: 100%;
   max-width: var(--mh-shell);
   margin: 0 auto;
+}
+
+.mh-hero-say {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 2.4vh, 28px);
+  min-width: 0;
 }
 
 /* ── The availability line ───────────────────────────────────── */
@@ -955,15 +957,11 @@
   text-transform: uppercase;
 }
 
-/* It was a bordered pill on a card ground, which is four pieces of
-   chrome around seven words. On this ground the dot and the mono
-   tracking are enough to mark it as a status rather than a sentence,
-   and the screen gains back one object it did not need. */
 .mh-pulse {
   flex: none;
-  margin-top: 0.33em;
   width: 7px;
   height: 7px;
+  margin-top: 0.33em;
   border-radius: 50%;
   background: var(--mh-live);
   animation: mh-pulse 2.2s ease-out infinite;
@@ -982,32 +980,24 @@
 
 /* ── The headline ────────────────────────────────────────────────
 
-   Tracking and leading are not one number. -0.045em and 0.86 are
-   right at 148px and wrong at 48px, and this headline is both. Tight
+   Tracking and leading are not one number. -0.042em and 0.88 are
+   right at 128px and wrong at 44px, and this headline is both. Tight
    tracking is an optical correction for the extra apparent space
-   between large glyphs; applied at display size it closes the word
-   up, applied at reading size it closes the LETTERS up and the word
-   stops being scannable. Leading behaves the same way: three lines at
-   0.86 are one block at 148px and nearly collide at 48px, where the
-   ascenders of line two reach into the descenders of line one.
+   between large glyphs; at reading size it closes the LETTERS up and
+   the word stops being scannable. Both are restated at 700px, where
+   the clamp has bottomed out.
 
-   Both are therefore stated twice, with the breakpoint at 700px — the
-   width below which the clamp has bottomed out.
-
-   The ceiling is 148px rather than the 184px this carried before.
-   184px was chosen when the headline was the only thing in the upper
-   two thirds of the screen; with the lede, the buttons and the
-   signature now stacked under it rather than pinned to the bottom
-   edge, 184px pushed the second call to action under the fold at
-   900px of viewport height. */
+   The ceiling came down 148px to 128px when the right column arrived:
+   the type column is 56% of the shell now rather than all of it, and
+   "eCommerce" at 148px in that width broke to two lines. */
 .mh-h1 {
-  max-width: 15ch;
+  max-width: 14ch;
   margin: 0;
   color: var(--mh-fg);
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(44px, 8.4vw, 148px);
+  font-size: clamp(42px, 7vw, 128px);
   font-weight: 600;
-  line-height: 0.88;
+  line-height: 0.9;
   letter-spacing: -0.042em;
 }
 
@@ -1017,8 +1007,7 @@
 
 /* The one accent word on the screen: the outcome, and nothing else. A
    coloured LINE reads as decoration; a coloured WORD reads as
-   emphasis. The ramp is crimson to crimson — see the accent note at
-   the top of this file for why it is no longer crimson to amber. */
+   emphasis. */
 .mh-h1 b {
   color: var(--mh-accent);
   font-weight: inherit;
@@ -1033,14 +1022,42 @@
   }
 }
 
+/* ── The platform row ────────────────────────────────────────────
+
+   Nine names that used to be a comma list inside the lede. Set as
+   mono at the label size with a hairline before each one, so the row
+   scans as a spec strip rather than as a sentence the reader has to
+   hold open. */
+.mh-hero-stack {
+  display: flex;
+  flex-wrap: wrap;
+  /* Gaps, not separators. The first version put a `border-left` on every
+     item but the first, which is correct on one line and wrong the moment
+     the row wraps: the item that starts line two keeps its rule, so the
+     second line opens with a vertical bar pointing at nothing. There is no
+     selector for "first on its line", so the separator goes and the
+     spacing does the work — at 26px between items, mono uppercase tracked
+     at 0.1em reads as a list without needing to be ruled into one. */
+  gap: 8px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--mh-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 /* ── The lede ────────────────────────────────────────────────── */
 
 .mh-hero-lead {
-  max-width: 54ch;
+  max-width: 50ch;
   margin: 0;
   color: var(--mh-dim);
-  font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.55;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
 }
 
 .mh-ctas {
@@ -1051,25 +1068,24 @@
 
 /* ── The signature ───────────────────────────────────────────────
 
-   The name, the positioning and the location, set as one mono line
-   under the ask. It is the page's primary keyword — see the note in
-   hero.tsx — and it is also the thing that stops this screen being a
-   value proposition with nobody behind it.
+   The name, the positioning and the location, as one mono line under
+   the ask. It is the page's primary keyword — see the note in
+   hero.tsx — and it is also what stops this screen being a value
+   proposition with nobody behind it.
 
-   The name takes the page's ink and the rest takes the muted step, so
-   the eye picks the name out of the line without it needing a size,
-   a weight or a colour of its own. */
+   The name takes the page's ink and the rest the muted step, so the
+   eye finds the name without it needing a size or a colour. */
 .mh-hero-sig {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 0;
-  margin: clamp(4px, 1.4vh, 16px) 0 0;
+  margin: 0;
   color: var(--mh-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -1078,13 +1094,96 @@
 }
 
 /* A drawn rule, not a punctuation glyph: a middle dot between two
-   uppercase mono runs at 0.14em tracking reads as a stray pixel, and
+   uppercase mono runs at 0.12em tracking reads as a stray pixel, and
    a pipe is a character a screen reader may or may not announce. */
 .mh-hero-sig-sep {
   width: 14px;
   height: 1px;
-  margin: 0 14px;
+  margin: 0 13px;
   background: var(--mh-line-2);
+}
+
+/* ── The figures ─────────────────────────────────────────────────
+
+   A 2x2 grid under the type on a phone, a single column beside it
+   from 1024. Hairline-ruled rather than carded: four boxes next to a
+   headline this size would read as the subject of the screen. */
+.mh-hero-figs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  background: var(--mh-line);
+  list-style: none;
+}
+
+.mh-hero-figs li {
+  background: var(--mh-bg);
+}
+
+.mh-hero-figs a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: 100%;
+  padding: clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 22px);
+  text-decoration: none;
+  transition: background 0.24s var(--mh-ease);
+}
+
+.mh-hero-figs a:hover {
+  background: var(--mh-card);
+}
+
+.mh-hero-fig-v {
+  color: var(--mh-fg);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.mh-hero-fig-l {
+  color: var(--mh-accent);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* The sentence that makes the number checkable. Hidden under 1024,
+   where the 2x2 grid has no room for three lines of context per cell
+   and the number plus its label already says enough. */
+.mh-hero-fig-n {
+  display: none;
+  max-width: 34ch;
+  margin-top: 4px;
+  color: var(--mh-faint);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── The two-column composition ──────────────────────────────── */
+
+@media (min-width: 1024px) {
+  .mh-hero-inner {
+    /* The figures column is clamped rather than fractional so the type
+       column cannot be squeezed by it at any width between 1024 and
+       1376. */
+    grid-template-columns: minmax(0, 1fr) clamp(290px, 31vw, 430px);
+    gap: clamp(40px, 5vw, 80px);
+  }
+
+  .mh-hero-figs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mh-hero-fig-n {
+    display: block;
+  }
 }
 
 /* ── Narrow ──────────────────────────────────────────────────── */
@@ -1092,29 +1191,33 @@
 @media (max-width: 700px) {
   .mh-h1 {
     max-width: none;
-    line-height: 0.96;
+    line-height: 0.98;
     letter-spacing: -0.028em;
   }
 
-  /* The authored line breaks are a decision at 148px and damage at
-     44px: "Commerce / platforms that / drive growth." on a 360px
-     screen leaves line one two thirds empty. Below 560px the spans go
-     inline and the headline sets to its own measure, which is what
-     the trailing spaces in hero.tsx exist for. */
   .mh-ctas .mh-btn,
   .mh-ctas .mh-btn-2 {
     flex: 1 1 auto;
     justify-content: center;
   }
-}
 
-@media (max-width: 560px) {
-  .mh-h1 span {
-    display: inline;
+  .mh-hero-stack {
+    gap: 7px 18px;
   }
 
   .mh-hero-sig-sep {
     margin: 0 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* The authored line breaks are a decision at 128px and damage at
+     42px: "eCommerce / platforms that / drive growth." on a 360px
+     screen leaves line one two thirds empty. The spans go inline and
+     the headline sets to its own measure, which is what the trailing
+     spaces in hero.tsx exist for. */
+  .mh-h1 span {
+    display: inline;
   }
 }
 

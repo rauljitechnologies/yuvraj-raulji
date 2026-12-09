@@ -7,7 +7,6 @@ import {
   About,
   Clients,
   Faq,
-  Figures,
   Notes,
   Problems,
   Process,
@@ -87,14 +86,14 @@ export const metadata: Metadata = {
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
- * HOME — twelve sections
+ * HOME — eleven sections
  * ══════════════════════════════════════════════════════════════════════════
  *
- * This page was rebuilt to a reference design: a floating pill header over a
- * full-height type-led hero, a masked marquee, four figure tiles, an ink
- * before/after card, services as six chapters threaded on a scroll-filled
- * rail, a work carousel, an about plate, a snap rail of process cards, the
- * reviews wall, a `<details>` FAQ, three article cards and a closing band.
+ * A floating pill header over a full-height hero, a wall of forty-eight
+ * client marks, a before/after card, services as six chapters threaded on a
+ * scroll-filled rail, a work carousel, an about plate, a snap rail of
+ * process cards, the reviews wall, a `<details>` FAQ, three article cards
+ * and a closing band.
  *
  * Everything it paints with is in app/mh.css, and the note at the top of that
  * file says why the design is a stylesheet of named classes rather than
@@ -103,24 +102,28 @@ export const metadata: Metadata = {
  * ── THE ORDER, AND WHAT IT ANSWERS ───────────────────────────────────────
  *
  * A buyer arrives with four questions and about eight seconds: who is this,
- * what can I buy, has he built it before, and what do I do next. Twelve
+ * what can I buy, has he built it before, and what do I do next. Eleven
  * sections, each answering one of those or removing one objection to it:
  *
- *    1  Hero          who, what the work produces, and one next step
- *    2  Marquee       the sectors and the stack, moving, as a trust row
- *    3  Figures       the hero's claim in four checkable numbers
- *    4  Problems      the symptom the reader arrived with, and its answer
- *    5  Services      what can actually be bought, as six chapters
- *    6  Work          has he built it before
- *    7  About         who is behind it
- *    8  Process       how an engagement runs, so the risk is legible
- *    9  Reviews       social proof — and see the note in sections.tsx
- *   10  FAQ           the last objections
- *   11  Notes         evidence of thinking, for a reader not ready to buy
- *   12  Closing band  the ask
+ *    1  Hero          who, what the work produces, the four checkable
+ *                     numbers behind it, and one next step
+ *    2  Clients       forty-eight brands delivered for, and the stack
+ *    3  Problems      the symptom the reader arrived with, and its answer
+ *    4  Services      what can actually be bought, as six chapters
+ *    5  Work          has he built it before
+ *    6  About         who is behind it
+ *    7  Process       how an engagement runs, so the risk is legible
+ *    8  Reviews       social proof — and see the note in sections.tsx
+ *    9  FAQ           the last objections
+ *   10  Notes         evidence of thinking, for a reader not ready to buy
+ *   11  Closing band  the ask
  *
- * Services is fifth, not twelfth. That is the one ordering decision worth
- * calling out: on the page this replaced a buyer passed the problems, the
+ * It was twelve. The figures were a band of four tiles at position three and
+ * they are in the hero's right column now, which puts the claim and its
+ * proof in one viewport instead of a scroll apart.
+ *
+ * Services is fourth, not twelfth. That is the one ordering decision worth
+ * calling out: on the page this replaced, a buyer passed the problems, the
  * figures, a four-area capability matrix, a 32-item technology grid, an AI
  * position, six case studies, a belief band and nine reasons before reaching
  * the first list of things that could be bought. Eleven sections ahead of the
@@ -128,11 +131,13 @@ export const metadata: Metadata = {
  *
  * ── THE GROUND ───────────────────────────────────────────────────────────
  *
- * Two ink bands — section 4 and section 12 — and paper everywhere else, with
- * individual tiles inverted inside the figure block and the process rail so
- * the rhythm is carried by the cards rather than by the sections. The strict
- * light/dark alternation this replaced is written up on `Section` in
- * components/ui/index.tsx, which the other 85 routes still use.
+ * Charcoal throughout, with the rhythm carried by how far each surface sits
+ * off it: the problem band and the closing card lift to --mh-card, the
+ * client wall is forty-eight white tiles, and individual tiles invert inside
+ * the process rail. The paper-with-two-ink-bands arrangement this replaced,
+ * and the strict light/dark alternation before that, are written up on
+ * `Section` in components/ui/index.tsx, which the other 85 routes still
+ * use.
  *
  * `Section`, `Container` and the Motion reveal wrappers are deliberately NOT
  * used here. They own a ground, a 1200px shell and a 65ch measure, and this
@@ -199,7 +204,6 @@ export default function Home() {
         <main id="main">
           <Hero />
           <Clients />
-          <Figures />
           <Problems />
           <Services />
           <SelectedWork />

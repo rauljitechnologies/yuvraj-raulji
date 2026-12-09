@@ -125,55 +125,21 @@ export function Clients() {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   3 — THE FIGURES
-   ═══════════════════════════════════════════════════════════════ */
+   3 — THE FIGURES — moved into the hero
+   ═══════════════════════════════════════════════════════════════
 
-/**
- * Four tiles in one bordered block.
- *
- * ── Where the numbers come from ──────────────────────────────────────────
- *
- * `STATS`, which derives from `CAREER_STATS` in lib/career.ts — the one
- * place on the site where a figure and the context that justifies it are
- * written down together. Nothing here is authored: a figure typed into a
- * component is a figure nothing can check, and CONTENT-PRINCIPLES.md §1
- * treats an unsupported number as an invented one.
- *
- * Four of the five. The fifth, brands served, is the one that needs its
- * `context` sentence to not be misread, and a 112px numeral with a
- * one-line label underneath has no room for it. It is on /experience/ with
- * the full note attached.
- *
- * Tile two is inverted and tile three takes the gradient. That alternation
- * is `data-inv` and `data-grad` rather than `:nth-child`, because the block
- * is `auto-fit` and reflows to two columns and then one: at two columns the
- * nth-child rhythm puts two ink tiles side by side.
- */
-export function Figures() {
-  const tiles = STATS.slice(0, 4);
+   `Figures` rendered the same four numbers this page's hero now
+   carries in its right column. Four tiles directly below the first
+   screen meant the strongest evidence on the page sat one scroll
+   BELOW the claim it supports, where a reader who bounces off the
+   hero never reaches it.
 
-  return (
-    <section className="mh-sec" aria-label="At a glance">
-      <div className="mh-in mh-stats">
-        {tiles.map((stat, k) => (
-          <Link
-            key={stat.label}
-            href={stat.href ?? '/experience/'}
-            className="mh-stat"
-            data-inv={k === 1 ? 'true' : undefined}
-            data-grad={k === 2 ? 'true' : undefined}
-          >
-            <span className="mh-kick">{stat.label}</span>
-            <span className="mh-stat-b">
-              <span className="mh-stat-v">{stat.value}</span>
-              <span className="mh-stat-l">{stat.note}</span>
-            </span>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
+   The data did not move: `STATS` is still lib/homepage.ts reading
+   lib/career.ts, and components/homepage-sections/hero.tsx takes the
+   same `.slice(0, 4)`. What moved is which component renders it.
+
+   `STATS` is still imported in this file: the About plate's badge
+   reads `STATS[0]` for the years figure rather than restating it. */
 
 /* ═══════════════════════════════════════════════════════════════
    4 — THE PROBLEM
