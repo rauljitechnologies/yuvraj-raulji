@@ -1119,80 +1119,31 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   2 — THE CLIENT ROW
+   2 — THE CLIENT WALL
    ═══════════════════════════════════════════════════════════════
 
-   Two tracks, opposite directions, each holding its list twice so the
-   -50% translate is seamless. The duplicate is `aria-hidden`, and under
-   reduced motion the animation stops, the duplicate is hidden and the
-   row becomes a centred wrap. */
-.mh-cl {
-  --mh-cl-gap: clamp(12px, 1.2vw, 18px);
+   A static hairline grid holding every one of the forty-eight marks.
+   The two sliding tracks it replaces, and why they went, are written
+   up over `ClientGrid` in components/homepage-sections/sections.tsx:
+   the short version is that they showed twelve logos at 1440 and five
+   at 390, and a client list you have to wait forty-two seconds to
+   read is not being shown.
 
+   ── The rules are the gap ───────────────────────────────────────
+
+   `gap: 1px` over a `--mh-line` ground, with each cell painting the
+   page colour back on top. That draws a continuous 1px rule network
+   between the cells and no border around the outside, which is the
+   editorial version of this and is one declaration rather than a
+   per-cell border with `:nth-child` corrections.
+
+   It only works because the cells are opaque. Anything translucent
+   here and the ground shows through as a grey wash. */
+.mh-cl {
   display: flex;
   flex-direction: column;
-  padding: clamp(56px, 7vw, 96px) 0 0;
+  padding: clamp(56px, 7vw, 96px) var(--mh-gutter) 0;
   overflow: hidden;
-}
-
-/* ── A client mark ──────────────────────────────────────────────
-   `mh-cl-logo`, not `mh-logo`: the header wordmark in
-   components/chrome/nav.tsx already owns `.mh-logo`, and giving the
-   client marks the same name sized the wordmark link to 210x52 and
-   dropped it to 72% opacity on every route.
-   Every file is already white ink on its own alpha, trimmed and scaled
-   to a constant optical AREA (see scripts/clients.py), so the only job
-   left here is the box it sits in, the opacity and the hover.
-
-   0.72 at rest, not 1. Forty-nine marks at full strength compete with
-   the headline above them and with each other; at under three quarters
-   they read as a texture of brands, which is what a client row is for,
-   and the one a reader stops on comes up to full. */
-/* A fixed box, so the row has one baseline and one rhythm whatever
-   shape each mark is. The image is centred inside it and never
-   stretched: `object-fit: contain` plus a max on both axes. */
-.mh-cl-logo {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: clamp(150px, 15vw, 210px);
-  height: 52px;
-  padding: 0 clamp(10px, 1.2vw, 20px);
-}
-
-.mh-cl-logo img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 100%;
-  object-fit: contain;
-  opacity: 0.72;
-  transition: opacity 0.3s var(--mh-ease);
-}
-
-.mh-cl-logo img:hover {
-  opacity: 1;
-}
-
-/* The qualifier under the two logo rows. Centred with the heading, and
-   at the muted step: it is a condition on the claim above it rather
-   than a claim of its own. */
-.mh-cl-note {
-  max-width: 62ch;
-  margin: clamp(26px, 3vw, 38px) auto 0;
-  padding: 0 var(--mh-gutter);
-  color: var(--mh-faint);
-  font-size: 14px;
-  line-height: 1.6;
-  text-align: center;
-  text-wrap: pretty;
-}
-
-/* The stack row keeps its own rhythm under the note. */
-.mh-cl-note + .mh-cl-row {
-  margin-top: clamp(26px, 3vw, 38px);
 }
 
 .mh-cl-head {
@@ -1200,9 +1151,13 @@
   align-items: center;
   justify-content: center;
   gap: 20px;
-  padding: 0 var(--mh-gutter) clamp(28px, 3.5vw, 44px);
+  padding: 0 0 clamp(28px, 3.5vw, 44px);
 }
 
+/* The two hairlines flanking the kicker. They fade in from nothing and
+   out to nothing, so the heading sits in a rule rather than between two
+   dashes. Lost for one build when this section was rewritten, which is
+   how a heading ends up floating with no structure around it. */
 .mh-rule {
   width: clamp(36px, 12vw, 180px);
   height: 1px;
@@ -1213,54 +1168,136 @@
   background: linear-gradient(90deg, var(--mh-accent-2), transparent);
 }
 
-.mh-cl-row {
+/* ── The column count is pinned, and that is the whole trick ────
+
+   `repeat(auto-fill, minmax(132px, 1fr))` was the first version and it
+   is the obvious one. At 1440 it resolved to NINE columns, 48 does not
+   divide by 9, and the last row came up three cells short — which with
+   a line-coloured ground behind a 1px gap is not a tidy gap, it is a
+   grey slab six cells wide sitting under the wall.
+
+   So the counts are stated, and every one of them divides 48 exactly:
+   8, 6, 4, 3, 2. The last row is always full, at every width, and the
+   rule network closes.
+
+   If the list ever stops being 48, these numbers have to be revisited
+   or the grid needs real cell borders instead of a gap. The gap is
+   cheaper and it is correct while the arithmetic holds. */
+.mh-cl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  width: 100%;
+  max-width: var(--mh-shell);
+  margin: 0 auto;
+  padding: 0;
+  background: var(--mh-line);
+  list-style: none;
+}
+
+/* 360, not 420. At two columns a 48-logo wall is twenty-four rows and
+   about 1,900px of scrolling on a phone, which is the opposite of
+   showing it. Three columns halves that to sixteen rows, and 48 still
+   divides exactly. Two columns is kept only for the narrowest devices,
+   where three would put each mark in 96px. */
+@media (min-width: 360px) {
+  .mh-cl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .mh-cl-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh-cl-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .mh-cl-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.mh-cl-cell {
   display: flex;
-  padding: calc(var(--mh-cl-gap) / 2) 0;
-  /* The two logo tracks need more air between them than two rows of
-     text chips do: a chip has a visible border that separates it from
-     the row above, and a bare mark on a bare ground has nothing, so at
-     the chip spacing the two rows read as one crowded band. */
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(66px, 8vw, 104px);
+  padding: 14px clamp(10px, 1.6vw, 22px);
+  /* Opaque, so the 1px gaps read as rules rather than as a wash. */
+  background: var(--mh-bg);
 }
 
-.mh-cl-row:has(.mh-cl-logo) {
-  padding: clamp(10px, 1.4vw, 18px) 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent);
+.mh-cl-cell img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(34px, 3.4vw, 46px);
+  object-fit: contain;
+  /* 0.68 at rest. Forty-eight marks at full strength compete with the
+     heading above them and with each other; under seven tenths they
+     read as a texture of brands, which is what a client wall is for,
+     and the one a reader stops on comes up to full. */
+  opacity: 0.68;
+  transition:
+    opacity 0.28s var(--mh-ease),
+    transform 0.28s var(--mh-ease);
 }
 
-.mh-cl-track {
+.mh-cl-cell:hover img {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-cl-cell:hover img {
+    transform: none;
+  }
+}
+
+/* The qualifier under the wall. Centred with the heading, at the muted
+   step: it is a condition on the claim above it rather than a claim of
+   its own. */
+.mh-cl-note {
+  max-width: 62ch;
+  margin: clamp(26px, 3vw, 38px) auto 0;
+  color: var(--mh-faint);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* The stack, as a centred wrap rather than a third row of motion. */
+.mh-cl-stack {
   display: flex;
-  flex: none;
-  width: max-content;
-  animation: mh-move 42s linear infinite;
-  will-change: transform;
-}
-
-.mh-cl-track[data-reverse='true'] {
-  animation-duration: 54s;
-  animation-direction: reverse;
-}
-
-.mh-cl-group {
-  display: flex;
-  flex: none;
-  gap: var(--mh-cl-gap);
-  margin: 0;
-  padding: 0 var(--mh-cl-gap) 0 0;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: var(--mh-shell);
+  margin: clamp(26px, 3vw, 38px) auto 0;
+  padding: 0;
   list-style: none;
 }
 
 /* A stack name, as a chip.
 
-   It was a 200x108 rounded box holding two words, which is a card, and a
-   row of cards holding one word each is the "cheap icon grid" the brief
-   rules out by name. It is also now sharing a section with 48 client
-   marks that carry no box at all, and at that size the chips read as the
-   important row and the real proof above them as decoration.
+   It was a 200x108 rounded box holding two words, which is a card, and
+   a row of cards holding one word each is the "cheap icon grid" the
+   brief rules out by name. It also shares a section with forty-eight
+   client marks that carry no box at all, and at that size the chips
+   read as the important row and the real proof above them as
+   decoration.
 
-   Sized to its own text instead: auto width, 44px tall, the card ground
-   and the 12px card radius the rest of the site uses. */
+   Sized to its own text instead: auto width, 44px tall, the card
+   ground and the 12px card radius the rest of the site uses. */
 .mh-tile {
   display: flex;
   flex: none;
@@ -1273,23 +1310,14 @@
   background: var(--mh-card);
   color: var(--mh-dim);
   font-family: var(--font-mono), ui-monospace, monospace;
-  /* 14px, the floor. It was 13 for one build and scripts/qa-screenshots.mjs
-     caught it on all 48 chips: the brief sets 14px as the minimum for
-     everything except the 12px mono eyebrow, and 13 is neither. */
+  /* 14px, the floor. It was 13 for one build and
+     scripts/qa-screenshots.mjs caught it on all 48 chips: the brief
+     sets 14px as the minimum for everything except the 12px mono
+     eyebrow, and 13 is neither. */
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.02em;
   white-space: nowrap;
-}
-
-@keyframes mh-move {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -2559,34 +2587,18 @@
    REDUCED MOTION
    ═══════════════════════════════════════════════════════════════
 
-   The two marquees and the availability pulse are the only things
-   here that move without being asked to, so they are the two things
-   that stop. The hero's drifting ring cluster and its scroll cue were
-   two more and both went with the hero shapes that carried them. The transitions that respond to a hover or a click are
-   left alone: a reader who has asked for less motion has not asked for
-   a page with no feedback. */
+   The availability pulse is the last thing on this page that moves
+   without being asked to, so it is the one thing that stops. There
+   were four more and all four went with the elements that carried
+   them: the hero's drifting ring cluster, its scroll cue, and the two
+   sliding marquee tracks in the client section, which are a static
+   grid now (see section 2).
+
+   The transitions that respond to a hover or a click are left alone:
+   a reader who has asked for less motion has not asked for a page
+   with no feedback. The one exception is the client cell's hover
+   scale, which is handled next to the rule that sets it. */
 @media (prefers-reduced-motion: reduce) {
-  .mh-cl-row {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .mh-cl-track {
-    width: 100%;
-    animation: none;
-  }
-
-  .mh-cl-group {
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-    padding: 0 12px;
-  }
-
-  .mh-cl-group[aria-hidden='true'] {
-    display: none;
-  }
-
   .mh-pulse {
     animation: none;
   }

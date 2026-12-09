@@ -12,13 +12,7 @@ import {
   PROJECTS,
   STATS,
 } from '../../lib/homepage';
-import {
-  CLIENTS,
-  CLIENTS_LABEL,
-  CLIENTS_NOTE,
-  CLIENTS_SPLIT,
-  type Client,
-} from '../../lib/clients';
+import { CLIENTS, CLIENTS_LABEL, CLIENTS_NOTE, type Client } from '../../lib/clients';
 import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
@@ -47,89 +41,68 @@ import { StoryRail, WorkCarousel, type WorkItem } from './interactive';
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * Two rows, opposite directions: forty-nine client marks, then the stack
- * those platforms were built on.
+ * ── Why this is a grid and not a marquee ─────────────────────────────────
  *
- * ── Why this IS a logo wall now, when the note here said it must not be ──
+ * It was two tracks sliding in opposite directions on a 42-second loop,
+ * which is what the reference design does and what this section shipped
+ * with. Measured on the live page it showed TWELVE of the forty-eight marks
+ * at 1440 and FIVE at 390, with both ends of every row faded out by the
+ * edge mask. To see the client list you had to stand and watch it for the
+ * better part of a minute, and on a phone you never saw most of it at all.
  *
- * The note that stood here argued the row could never carry logos: nine
- * years of the work was done as an employee of four companies, so the
- * brands belonged to those employers, and a row of their marks under "our
- * clients" states a commercial relationship that does not exist.
+ * A marquee is the right device for a short list whose job is texture — the
+ * stack row below is nine words and loses nothing to motion. It is the
+ * wrong device for the single strongest piece of proof on the page. Forty
+ * -eight brands are worth more shown than animated.
  *
- * That argument was right and it is not what this row is. These marks are
- * the client list published by Raulji Technologies, the owner's own company
- * and the GitHub organisation this repository belongs to. The record is his
- * and it is real.
- *
- * What survives of the old note is the discipline about WORDS. The heading
- * is "Brands delivered for" rather than "my clients", and a line under the
- * row names the company the work was delivered through. The full reasoning,
- * and the strings themselves, are in lib/clients.ts — change them there,
- * and read the warning at the top of that file first.
+ * So: one static grid, every mark visible, hairline-ruled. It is also
+ * cheaper — 48 images instead of the 96 the duplicated tracks needed.
  *
  * ── The images ──────────────────────────────────────────────────────────
  *
- * White ink on alpha, trimmed, at one optical height, because the source
- * set spans four years of a WordPress media library and every format and
- * treatment in it. scripts/clients.py is the processor.
+ * White ink on alpha, trimmed, scaled to a constant optical AREA, because
+ * the source set spans four years of a WordPress media library and every
+ * format and treatment in it. scripts/clients.py is the processor and
+ * carries the method; lib/clients.ts carries the wording rules.
  *
- * `loading="lazy"` on every one: the row sits below the fold, there are 49
- * unique files, and the duplicate track re-uses the same URLs so the
- * browser fetches each once.
- *
- * ── The duplicate list ──────────────────────────────────────────────────
- *
- * Each track holds its items twice and translates by -50%, which is what
- * makes the loop seamless: at -50% the second copy is exactly where the
- * first started. The duplicate is `aria-hidden`, so the row is announced
- * once, and under `prefers-reduced-motion` app/mh.css hides it, stops the
- * animation and wraps the first copy into a centred block instead.
+ * `loading="lazy"` on every one: the grid sits below the fold and the
+ * browser should not fetch forty-eight files to paint the hero.
  */
-function LogoRow({ items, reverse }: { items: readonly Client[]; reverse?: boolean }) {
+function ClientGrid({ items }: { items: readonly Client[] }) {
   return (
-    <div className="mh-cl-row">
-      <div className="mh-cl-track" data-reverse={reverse ? 'true' : undefined}>
-        {[false, true].map((dupe) => (
-          <ul key={String(dupe)} className="mh-cl-group" aria-hidden={dupe ? 'true' : undefined}>
-            {items.map((c) => (
-              <li key={c.slug} className="mh-cl-logo">
-                {/* A plain <img>, not next/image: `output: 'export'` turns
-                    off the optimiser, so next/image would ship a wrapper and
-                    a srcset for a file that is already the exact size it
-                    renders at. */}
-                <img
-                  src={`/assets/clients/${c.slug}.webp`}
-                  alt={dupe ? '' : c.name}
-                  loading="lazy"
-                  decoding="async"
-                  height={44}
-                />
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
+    <ul className="mh-cl-grid">
+      {items.map((c) => (
+        <li key={c.slug} className="mh-cl-cell">
+          {/* A plain <img>, not next/image: `output: 'export'` turns the
+              optimiser off, so next/image would ship a wrapper and a srcset
+              for a file that is already the exact size it renders at. */}
+          <img
+            src={`/assets/clients/${c.slug}.webp`}
+            alt={c.name}
+            loading="lazy"
+            decoding="async"
+          />
+        </li>
+      ))}
+    </ul>
   );
 }
 
-/** The text row. Still words, because a stack is a list of names. */
-function Row({ items, reverse }: { items: readonly string[]; reverse?: boolean }) {
+/**
+ * The stack row. Static too, and for the smaller version of the same
+ * reason: ten names that wrap onto two centred lines are ten names a reader
+ * can take in at once, where a track sliding them past four at a time is
+ * ten names they have to wait for.
+ */
+function StackRow({ items }: { items: readonly string[] }) {
   return (
-    <div className="mh-cl-row">
-      <div className="mh-cl-track" data-reverse={reverse ? 'true' : undefined}>
-        {[false, true].map((dupe) => (
-          <ul key={String(dupe)} className="mh-cl-group" aria-hidden={dupe ? 'true' : undefined}>
-            {items.map((item) => (
-              <li key={item} className="mh-tile">
-                {item}
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
+    <ul className="mh-cl-stack">
+      {items.map((item) => (
+        <li key={item} className="mh-tile">
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -144,14 +117,13 @@ export function Clients() {
         <span aria-hidden="true" className="mh-rule" />
       </div>
 
-      <LogoRow items={CLIENTS.slice(0, CLIENTS_SPLIT)} />
-      <LogoRow items={CLIENTS.slice(CLIENTS_SPLIT)} reverse />
+      <ClientGrid items={CLIENTS} />
 
-      {/* The qualifier. The row above is a true claim only with this line
+      {/* The qualifier. The grid above is a true claim only with this line
           under it — see the warning at the top of lib/clients.ts. */}
       <p className="mh-cl-note">{CLIENTS_NOTE}</p>
 
-      <Row items={MARQUEE_STACK} reverse />
+      <StackRow items={MARQUEE_STACK} />
     </section>
   );
 }
