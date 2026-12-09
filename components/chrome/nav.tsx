@@ -63,10 +63,14 @@ import { ThemeToggle } from './theme-toggle';
  *
  * ── The wordmark ─────────────────────────────────────────────────────────
  *
- * The name with the portrait set BETWEEN its two halves — Yuvraj, the
- * face, Raulji — which is the owner's own arrangement and a better one
- * than the portrait-then-name it replaced. A disc in front of a name is a
- * profile picture; a disc inside one is a mark.
+ * The portrait, then the name whole.
+ *
+ * It was split for one release — Yuvraj, the face, Raulji — on the theory
+ * that a disc inside a name is a mark where a disc in front of one is a
+ * profile picture. Owner-rejected on sight, and he is right: at 20px the
+ * two halves read as two separate words rather than as one name with a
+ * device in it, and the eye has to reassemble them. The name is the thing
+ * that has to be legible in a header, not the arrangement.
  *
  * It has been both. The portrait was removed when the hero was rebuilt
  * around the same photograph at 470px, because the first screen then showed
@@ -225,7 +229,6 @@ export function SiteNav({ active }: { active?: string }) {
                 `aria-hidden` with empty alt: the anchor around it is already
                 labelled "Yuvraj Raulji, home", and a second accessible name
                 for the same link is noise. */}
-            <span className="mh-logo-text">Yuvraj</span>
             <img
               className="mh-logo-cut"
               src="/assets/home/yr-mark-v2-72.webp"
@@ -236,7 +239,7 @@ export function SiteNav({ active }: { active?: string }) {
               height={36}
               decoding="async"
             />
-            <span className="mh-logo-text">Raulji</span>
+            <span className="mh-logo-text">Yuvraj Raulji</span>
           </Link>
 
           <nav ref={navRef} aria-label="Primary" className="mh-nav">

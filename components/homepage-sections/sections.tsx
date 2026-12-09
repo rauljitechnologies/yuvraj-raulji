@@ -568,7 +568,12 @@ export function Reviews() {
               <b>{real.length}</b>
               <span className="mh-rv-by">
                 <b>published reviews</b>
-                <span>attributed, and checkable</span>
+                {/* "attributed by role" and not "attributed, and
+                    checkable": these are real client feedback given
+                    without names, so the page should say what it can
+                    stand behind rather than imply a verifiable byline
+                    it does not have. See lib/testimonials.ts. */}
+                <span>attributed by role, at the clients&rsquo; request</span>
               </span>
             </p>
           ) : (
