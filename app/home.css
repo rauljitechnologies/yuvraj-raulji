@@ -344,19 +344,37 @@
    Hover changes colour and the arrow advances; the button itself does
    not move, so the pointer never chases a target. */
 
+/* ── One button, two stylesheets ──────────────────────────────────
+   This and `.mh-btn` in app/mh.css are the same control on two
+   different routes, and they did not look like it: this one was a
+   54px SQUARE with a 12px uppercase label tracked at 0.16em, and the
+   homepage's was a 52px PILL with a 15px sentence-case label in the
+   display face. A reader going from the homepage to /work/ met two
+   different primary actions and had to re-learn which object was the
+   button.
+
+   The geometry and the type are the homepage's now, because that is
+   the one the design was drawn for: a pill is the one shape on the
+   site that is allowed to be a pill (see the radius note in mh.css),
+   and a sentence-case label at 15px is both easier to read and less
+   shouty than letterspaced caps. The two files still each own a
+   class, because 85 routes name this one and the homepage names the
+   other; what they no longer own is a different opinion. */
 .yr-btn {
   display: inline-flex;
+  box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 54px;
-  padding-inline: 30px;
+  gap: 10px;
+  min-height: 52px;
+  padding-inline: 26px;
   border: 1px solid transparent;
-  font-family: var(--font-body);
-  font-size: var(--fs-eyebrow);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   white-space: nowrap;
   /* Never wider than the column it sits in. Without this a long label such as
      "Discuss your Magento architecture" holds the button at its nowrap width
@@ -1173,3 +1191,79 @@ a:focus-visible .yr-frame::after {
    divs in that file, which is where the geometry they assume is visible next
    to them.
    ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   THE ABOUT OPENING — a sentence, a face, and the record
+   ═══════════════════════════════════════════════════════════════
+
+   Three blocks in two columns and two rows, so the photograph can be
+   full height beside both pieces of text rather than stacked under one
+   of them:
+
+     ┌────────────────────┬──────────┐
+     │  the statement     │          │
+     ├────────────────────┤ portrait │
+     │  the record        │          │
+     └────────────────────┴──────────┘
+
+   Below 1024 it is one column in reading order — statement, face,
+   record — because at that width a 34vw image column is 340px of
+   photograph beside a 28-character measure, and both lose.
+
+   This is a named class rather than a grid expressed in Tailwind
+   arbitrary values for the reason at the top of app/mh.css: a
+   `lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]` in the markup is
+   the layout hidden inside a string. */
+.yr-about-open {
+  display: grid;
+  gap: 40px;
+}
+
+.yr-about-open-fig picture {
+  display: block;
+}
+
+/* The same two-axis dissolve as the homepage hero. The vertical pass
+   is gentler here because the image is not bleeding off a section
+   edge: it has to end inside the page, so it fades to nothing rather
+   than running out of room. */
+.yr-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 70%, transparent 99%),
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+@media (min-width: 1024px) {
+  .yr-about-open {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+    gap: 40px clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .yr-about-open-say {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .yr-about-open-rec {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .yr-about-open-fig {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: 420px;
+    /* Pulled up into the hero's tail. The section above ends on a lede
+       and this column starts with a face; without the overlap the
+       photograph sits in a band of its own and the page reads as two
+       introductions instead of one. */
+    margin-top: clamp(-96px, -6vw, -32px);
+  }
+}

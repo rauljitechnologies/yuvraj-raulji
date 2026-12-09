@@ -1096,19 +1096,30 @@
 
 /* ── Column two: the portrait ────────────────────────────────── */
 
+/* ── The portrait on a phone ───────────────────────────────────
+   It was `display: none` below 900px, which meant the first screen a
+   phone saw — and most of this site's readers are on one — was the
+   only screen on the site with no face on it. A personal brand that
+   hides the person on mobile is a text document.
+
+   It is not in the first viewport, because at 390px the type block
+   already fills it and pushing the calls to action under the fold to
+   make room for a photograph trades the page's purpose for its looks.
+   It sits directly under them instead, cropped to the head and
+   shoulders and bleeding into the section below, so the face arrives
+   on the first thumb-flick rather than not at all.
+
+   The cost is 10 KB: the 480w AVIF is what a phone takes, and it is
+   `loading="lazy"`-equivalent in effect because it is below the fold
+   there while still being the priority asset on desktop, where it is
+   in the first screen. One <picture>, two behaviours, no second
+   asset. */
 .mh-hero-figure {
   position: relative;
-  display: none;
   align-self: end;
   justify-self: center;
   width: 100%;
   max-width: 520px;
-  /* The portrait runs PAST the foot rail and is cut by the section's
-     own `overflow: hidden`, so the fade finishes below the rule rather
-     than above it. Stopping it short left a band of dead ground
-     between the bottom of the photograph and the rail, which read as
-     a layout that had run out rather than as a bleed. */
-  margin-bottom: -112px;
 }
 
 .mh-hero-portrait {
@@ -1231,8 +1242,17 @@
   }
 
   .mh-hero-figure {
-    display: block;
     max-width: none;
+    /* The portrait runs PAST the foot rail and is cut by the section's
+       own `overflow: hidden`, so the fade finishes below the rule
+       rather than above it. Stopping it short left a band of dead
+       ground between the bottom of the photograph and the rail, which
+       read as a layout that had run out rather than as a bleed.
+
+       Desktop only. Under 900 the rail is BELOW the photograph in one
+       column instead of beside it, so the same -112px pulled the rail
+       up on top of his chest. */
+    margin-bottom: -112px;
   }
 
   /* The hairline between the columns. Drawn on the figure rather than
@@ -1261,10 +1281,46 @@
 
 /* Below 700 the clamps have bottomed out and the display values stop
    being corrections and start being damage. See the note on .mh-h1. */
+/* ── Under 900: one column, and three things that stop ───────── */
+
+@media (max-width: 899px) {
+  /* Cropped to the head and shoulders. The full frame is 1:1.4, which
+     at full width on a phone is 546px of photograph under a hero that
+     has already used the viewport; `object-fit` with a top position
+     takes the top 40svh of it and the mask does the rest. */
+  .mh-hero-portrait {
+    max-height: 40svh;
+    object-fit: cover;
+    object-position: 50% 4%;
+  }
+
+  /* The cue is a desktop affordance. On a touch screen the gesture is
+     already obvious, and the rail has three items and a 56px floating
+     button competing for one line. */
+  .mh-hero-meta li.mh-cue {
+    display: none;
+  }
+}
+
 @media (max-width: 700px) {
   .mh-h1 {
     line-height: 0.92;
     letter-spacing: -0.025em;
+  }
+
+  /* The role stacks rather than wrapping. As a flex row the 26px rule
+     between the two halves wrapped to the end of line one and sat
+     there as an orphaned dash pointing at nothing. */
+  .mh-hero-role {
+    display: block;
+  }
+
+  .mh-hero-role span {
+    display: block;
+  }
+
+  .mh-hero-role em {
+    display: none;
   }
 
   .mh-hero-meta li {

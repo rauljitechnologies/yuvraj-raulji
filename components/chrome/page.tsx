@@ -209,12 +209,19 @@ export function PageHero({
             is where every one of these headlines lands. */}
         <Lines as="h1" id="page-title" size="1" lines={lines} instant delay={0.08} />
 
-        <Eager delay={0.28} className="mt-block">
+        {/* 48px, not 32. The display line above this is 80px at its ceiling
+            with a 1.1 line height, so its descenders reach about 8px into
+            whatever follows: at `mt-block` the lede appeared to be touching
+            the headline on every one of the 86 pages that use this hero. The
+            measured gap was correct and the optical one was not, which is
+            what a type scale this large costs if the rhythm is read off the
+            box rather than off the glyphs. */}
+        <Eager delay={0.28} className="mt-12">
           <p className="yr-lede max-w-[58ch]">{lede}</p>
         </Eager>
 
         {children ? (
-          <Eager delay={0.4} className="mt-block flex flex-wrap gap-3 sm:gap-4">
+          <Eager delay={0.4} className="mt-12 flex flex-wrap gap-3 sm:gap-4">
             {children}
           </Eager>
         ) : null}

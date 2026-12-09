@@ -85,13 +85,58 @@ export function Opening() {
           it paints with the document. Same reasoning as the hero; the note is
           in components/chrome/page.tsx.
         */}
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-          <Eager>
+        {/*
+          ── The photograph, and why it is here rather than in the hero ─────
+
+          The brief asks this page to carry a real personal photograph, and
+          it had none: nine sections about a person, no person. The homepage
+          hero is the right place for the portrait to ARRIVE, and this is the
+          right place for it to be looked at — a reader on /about/ has
+          already chosen to find out who this is.
+
+          It sits in the second column of the opening statement rather than
+          in its own band, so the first thing read on the page is still a
+          sentence, and the face is beside it rather than in front of it.
+
+          Same asset and same masks as the hero: the cutout's field is within
+          a step of the ground, so both axes are dissolved and he stands on
+          the page. No plate, no frame, no rounded container.
+        */}
+        <div className="yr-about-open">
+          <Eager className="yr-about-open-say">
             <p className="m-0 max-w-[30ch] font-manrope text-[clamp(21px,2.2vw,30px)] font-light leading-[1.35] tracking-[-0.03em] text-ink/85">
               {ABOUT_HERO.opening}
             </p>
           </Eager>
-          <Eager delay={0.16} className="self-end">
+
+          <Eager delay={0.16} className="yr-about-open-fig">
+            <picture>
+              <source
+                type="image/avif"
+                sizes="(min-width: 1024px) min(34vw, 420px), (min-width: 640px) 50vw, 100vw"
+                srcSet="/assets/home/yr-portrait-480.avif 480w, /assets/home/yr-portrait-720.avif 720w, /assets/home/yr-portrait-1040.avif 1040w"
+              />
+              <source
+                type="image/webp"
+                sizes="(min-width: 1024px) min(34vw, 420px), (min-width: 640px) 50vw, 100vw"
+                srcSet="/assets/home/yr-portrait-480.webp 480w, /assets/home/yr-portrait-720.webp 720w, /assets/home/yr-portrait-1040.webp 1040w"
+              />
+              {/* Described rather than empty, unlike the homepage's: there
+                  the man's name is the h1 two inches away, and here the
+                  nearest text is a sentence about his work. */}
+              <img
+                className="yr-portrait"
+                src="/assets/home/yr-portrait-720.webp"
+                alt="Yuvraj Raulji, photographed in a dark suit against a black field."
+                width={720}
+                height={1008}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </Eager>
+
+          <Eager delay={0.24} className="yr-about-open-rec">
             <p className="m-0 max-w-[52ch] border-l border-accent/60 pl-6 font-manrope text-[16px] font-light leading-[1.75] text-ink/55">
               {ABOUT_HERO.record}
             </p>
