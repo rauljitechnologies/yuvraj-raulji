@@ -882,111 +882,67 @@
    1 — THE HERO
    ═══════════════════════════════════════════════════════════════
 
-   ── What this replaced, and why ─────────────────────────────────
+   One column, left-aligned, vertically centred in a full-height
+   section: the availability line, the headline, the lede, the two
+   calls to action and a signature. This is the reference design's
+   hero shape, at the owner's explicit request, in the brand's own
+   colour and with the brand's own content. The reasoning, and the one
+   cost it carries, are in components/homepage-sections/hero.tsx.
 
-   A centred three-line value proposition ("Commerce platforms that
-   drive growth.") at 184px, with the lede bottom-left, the two calls
-   to action bottom-RIGHT with 400px of nothing between them, and a
-   cluster of drifting rings filling the empty half of the screen.
+   ── What is deliberately NOT carried over from the shape before ──
 
-   Three things were wrong with it and only the third is a matter of
-   taste. First, it is the reference site's hero, in a different red:
-   same centred type block, same empty field, same ring cluster. The
-   brief that commissioned this pass says the reference is inspiration
-   and the identity has to be Yuvraj's own. Second, the page's primary
-   keyword is `yuvraj raulji` (lib/content-map.ts) and the one thing
-   the first screen did not say was his name. Third, the site owns one
-   piece of real photography — a studio portrait, cut out on a field
-   that measures #101213 against this ground's #101113 — and it was
-   being kept off the screen it was taken for.
+   Two things, and both were faults rather than features.
 
-   ── The composition ─────────────────────────────────────────────
+   The calls to action sat bottom-RIGHT while the lede sat
+   bottom-left, pushed apart by `justify-content: space-between` on a
+   full-height flex column, with about 400px of empty ground between
+   them at 1440. A reader finished the sentence and then had to go
+   looking for the next step. They sit under the lede now.
 
-   An asymmetric two-column editorial grid, not a centred block:
+   The decorative ring cluster filled the right half of the screen
+   because the right half of the screen was empty. With the type block
+   no longer pinned to the bottom edge there is no 600px void to fill,
+   so there is nothing for it to do. One very wide, very faint crimson
+   radial is the whole of the decoration now, and it is light rather
+   than an object.
 
-     col 1   the type. Availability, then the NAME as the display
-             element, then the role, the lede and the two actions.
-     col 2   the portrait, bled off the bottom edge of the section.
-     rule    a hairline between them, running the full height, which
-             is the only piece of decoration in the hero and is
-             structure rather than ornament.
-     foot    a mono rail under both columns: where he is, what time
-             it is there, how long he has been doing this.
-
-   The empty field is gone because the portrait is in it. The rings
-   are gone with it; what is behind the portrait now is one very wide,
-   very faint crimson radial, which is light rather than an object.
-
-   ── The name, and the hinge ─────────────────────────────────────
-
-   `Yuvraj` is Manrope 200 — a genuine hairline at display size, which
-   is the weight editorial display type is actually set in and the
-   reason the face was chosen. `Raulji` is Instrument Serif italic.
-
-   The surname changing VOICE rather than weight is the whole device.
-   A bolder cut of the same face reads as emphasis inside one word;
-   a different voice reads as a signature, which is what a name on a
-   personal site is. It is also the only italic on the page, so it
-   cannot become a pattern.
-
-   ── LCP ─────────────────────────────────────────────────────────
-
-   The hero that stood before the reference rebuild had a portrait
-   too, and it was removed because it was the LCP element at 118 KB
-   and measured 3.35s on Slow 4G against a 2.5s budget. The portrait
-   is back and the measurement is not, because the 118 KB file was a
-   1200x1680 WebP being painted into a 480px box. public/assets/home/
-   now carries AVIF and WebP at 480/720/1040, the widths the box is
-   actually rendered at; the 1040 AVIF that a 2x desktop takes is
-   33 KB, and the 480 that a phone takes is 10 KB.
-
-   The type is still what paints first: the grid gives column one its
-   width from the clamp rather than from the image, so the headline
-   does not wait on a decode, and the image carries explicit
-   dimensions so it cannot shift anything when it lands. */
+   The top padding clears the floating bar: the bar is `fixed`, so it
+   is out of flow and the hero has to reserve the space itself. */
 .mh-hero {
   position: relative;
+  display: flex;
   box-sizing: border-box;
+  align-items: center;
   min-height: 100svh;
-  padding: clamp(104px, 14vh, 148px) var(--mh-gutter) 0;
+  padding: clamp(116px, 15vh, 156px) var(--mh-gutter) clamp(56px, 8vh, 96px);
   overflow: hidden;
-  /* One light source, placed behind the portrait rather than in the
-     empty half. 7% crimson over 55% of the screen is below the
-     threshold at which a reader registers it as a colour; what it does
-     is stop the right half reading as the same flat rectangle as the
-     left. */
   background:
-    radial-gradient(58% 60% at 74% 38%, rgb(217 45 58 / 8%), transparent 72%), var(--mh-bg);
+    radial-gradient(60% 62% at 76% 34%, rgb(217 45 58 / 9%), transparent 72%), var(--mh-bg);
 }
 
 .mh-hero-inner {
   position: relative;
   z-index: 2;
-  display: grid;
+  display: flex;
   box-sizing: border-box;
-  grid-template-columns: 1fr;
-  gap: clamp(32px, 4vw, 56px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(22px, 3vh, 36px);
   width: 100%;
   max-width: var(--mh-shell);
-  min-height: calc(100svh - clamp(104px, 14vh, 148px));
   margin: 0 auto;
 }
 
-/* ── Column one: the type ────────────────────────────────────── */
+/* ── The availability line ───────────────────────────────────── */
 
-.mh-hero-type {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: clamp(20px, 2.6vh, 32px);
-  padding-bottom: clamp(32px, 6vh, 72px);
-}
-
+/* `flex-start`, not `center`. At 390px the label wraps to two lines
+   and a centred dot floated into the gap between them, pointing at
+   nothing. It aligns to the first line's cap height instead. */
 .mh-chip {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
+  margin: 0;
   color: var(--mh-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
@@ -995,12 +951,13 @@
   text-transform: uppercase;
 }
 
-/* The chip was a bordered pill on a card ground, which is four pieces
-   of chrome around six words. On this ground the dot and the mono
-   tracking are enough to mark it as status rather than sentence, and
-   the hero gains back the one object it did not need. */
+/* It was a bordered pill on a card ground, which is four pieces of
+   chrome around seven words. On this ground the dot and the mono
+   tracking are enough to mark it as a status rather than a sentence,
+   and the screen gains back one object it did not need. */
 .mh-pulse {
   flex: none;
+  margin-top: 0.33em;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -1019,78 +976,67 @@
   }
 }
 
-/* ── The name ─────────────────────────────────────────────────
+/* ── The headline ────────────────────────────────────────────────
 
-   Tracking and leading are not one number. -0.04em and 0.84 are right
-   at 150px and wrong at 54px, and this heading is both: tight tracking
-   is an optical correction for the extra apparent space between large
-   glyphs, and applied at reading size it closes the LETTERS up and the
-   word stops being scannable. Both are restated at the 700px
-   breakpoint, below which the clamp has bottomed out. */
+   Tracking and leading are not one number. -0.045em and 0.86 are
+   right at 148px and wrong at 48px, and this headline is both. Tight
+   tracking is an optical correction for the extra apparent space
+   between large glyphs; applied at display size it closes the word
+   up, applied at reading size it closes the LETTERS up and the word
+   stops being scannable. Leading behaves the same way: three lines at
+   0.86 are one block at 148px and nearly collide at 48px, where the
+   ascenders of line two reach into the descenders of line one.
+
+   Both are therefore stated twice, with the breakpoint at 700px — the
+   width below which the clamp has bottomed out.
+
+   The ceiling is 148px rather than the 184px this carried before.
+   184px was chosen when the headline was the only thing in the upper
+   two thirds of the screen; with the lede, the buttons and the
+   signature now stacked under it rather than pinned to the bottom
+   edge, 184px pushed the second call to action under the fold at
+   900px of viewport height. */
 .mh-h1 {
+  max-width: 15ch;
   margin: 0;
   color: var(--mh-fg);
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(54px, 9.4vw, 150px);
-  font-weight: 200;
-  line-height: 0.84;
-  letter-spacing: -0.04em;
+  font-size: clamp(44px, 8.4vw, 148px);
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.042em;
 }
 
 .mh-h1 span {
   display: block;
 }
 
-/* The surname. A different voice, not a heavier weight — see the note
-   at the top of this section. The optical sizes do not match between a
-   200-weight grotesque and a 400-weight serif at the same em, so the
-   serif is set slightly larger and nudged off the baseline to sit with
-   the line above it rather than under it. */
-.mh-h1 i {
-  display: block;
-  margin-left: -0.02em;
-  color: var(--mh-fg);
-  font-family: var(--font-serif-display), 'Instrument Serif', serif;
-  font-size: 1.1em;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+/* The one accent word on the screen: the outcome, and nothing else. A
+   coloured LINE reads as decoration; a coloured WORD reads as
+   emphasis. The ramp is crimson to crimson — see the accent note at
+   the top of this file for why it is no longer crimson to amber. */
+.mh-h1 b {
+  color: var(--mh-accent);
+  font-weight: inherit;
 }
 
-/* ── The role, under a rule ─────────────────────────────────── */
-
-.mh-hero-role {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 14px;
-  margin: 0;
-  padding-top: clamp(14px, 1.8vh, 22px);
-  border-top: 1px solid var(--mh-line-2);
-  color: var(--mh-fg);
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(17px, 1.5vw, 22px);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .mh-h1 b {
+    background: var(--mh-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
-/* The separator between the two halves of the role. A crimson rule and
-   not a pipe character: a pipe is a glyph a screen reader may or may
-   not announce, and this one is `aria-hidden` and purely optical. */
-.mh-hero-role em {
-  display: inline-block;
-  width: 26px;
-  height: 1px;
-  background: var(--mh-accent-2);
-  transform: translateY(-0.3em);
-}
+/* ── The lede ────────────────────────────────────────────────── */
 
 .mh-hero-lead {
-  max-width: 46ch;
+  max-width: 54ch;
   margin: 0;
   color: var(--mh-dim);
-  font-size: clamp(16px, 1.15vw, 18px);
-  line-height: 1.6;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.55;
 }
 
 .mh-ctas {
@@ -1099,315 +1045,72 @@
   gap: 10px;
 }
 
-/* ── Column two: the portrait ────────────────────────────────── */
+/* ── The signature ───────────────────────────────────────────────
 
-/* ── The portrait on a phone ───────────────────────────────────
-   It was `display: none` below 900px, which meant the first screen a
-   phone saw — and most of this site's readers are on one — was the
-   only screen on the site with no face on it. A personal brand that
-   hides the person on mobile is a text document.
+   The name, the positioning and the location, set as one mono line
+   under the ask. It is the page's primary keyword — see the note in
+   hero.tsx — and it is also the thing that stops this screen being a
+   value proposition with nobody behind it.
 
-   It is not in the first viewport, because at 390px the type block
-   already fills it and pushing the calls to action under the fold to
-   make room for a photograph trades the page's purpose for its looks.
-   It sits directly under them instead, cropped to the head and
-   shoulders and bleeding into the section below, so the face arrives
-   on the first thumb-flick rather than not at all.
-
-   The cost is 10 KB: the 480w AVIF is what a phone takes, and it is
-   `loading="lazy"`-equivalent in effect because it is below the fold
-   there while still being the priority asset on desktop, where it is
-   in the first screen. One <picture>, two behaviours, no second
-   asset. */
-.mh-hero-figure {
-  position: relative;
-  align-self: end;
-  justify-self: center;
-  width: 100%;
-  max-width: 520px;
-}
-
-.mh-hero-portrait {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* ── Dissolving the frame ──────────────────────────────────────
-     The cutout's field measures #101213 at the top corners and
-     #040608 at the bottom, against a ground of #101113. Those top
-     corners are within one step of the page, which is why this works
-     at all — but "within one step" is not "the same", and the source
-     carries a soft vignette behind the head, so an unmasked file
-     reads as a faintly lighter RECTANGLE floating on the ground. The
-     eye finds a 1% luminance edge long before it can name it.
-
-     So all four edges are dissolved, on two axes composited together:
-     the vertical pass fades in over the top tenth and out over the
-     last third, and the horizontal pass softens the left edge where
-     the portrait meets the column rule. The right edge is left hard
-     because it runs off the shell's gutter and is never seen.
-
-     The result is a subject standing ON the page rather than a
-     photograph placed on it, and it is the reason this hero needs no
-     frame, no plate and no rounded container around the one piece of
-     real photography the site owns. */
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 11%, #000 62%, transparent 99%),
-    linear-gradient(to right, transparent 0%, #000 9%, #000 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-/* ── The portrait on the ivory scope ──────────────────────────
-   The whole argument for the charcoal ground is that this cutout's
-   field measures #101213 and therefore needs no container on it. The
-   corollary is that on the ivory it needs one: unplated, the masked
-   black field reads as a grey rectangle with feathered edges, which
-   looks like an image someone forgot to cut out rather than a
-   decision.
-
-   So on the light scope the column becomes a deliberate plate. A
-   charcoal panel runs the full height of the hero and bleeds off the
-   right edge, the portrait sits on it, and the dissolve is reduced to
-   the bottom alone because there is now a ground for the top and
-   sides to meet. Same photograph, same file, one extra rule — and the
-   reader who chose paper gets a composition rather than an artefact. */
-/* A panel around the figure, not a full-bleed column.
-
-   The column was tried first and it is the better-looking idea by a
-   wide margin: a charcoal field running the whole right edge of the
-   hero. It was abandoned on the render, for two reasons that are both
-   about things ALREADY on that edge. The header is a translucent
-   floating pill, so a plate running up behind it turned its right half
-   grey and took the More trigger and the theme toggle down with it.
-   And the foot rail runs the full width under both columns, so the
-   plate put the scroll cue in dark ivory on charcoal.
-
-   A panel stops above the rail and below the header and has neither
-   problem. It also wants the bleed off: `margin-bottom: -112px` exists
-   so the dissolve finishes past the rule, and with a plate there is
-   nothing left to dissolve into. */
-:root[data-theme='light'] .mh-hero-figure {
-  margin-bottom: 0;
-}
-
-:root[data-theme='light'] .mh-hero-figure::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -7% -6% 0 -9%;
-  border-radius: var(--mh-r-tile) var(--mh-r-tile) 0 0;
-  background: var(--mh-inv-bg);
-}
-
-/* The hairline between the columns is drawn against the page on the
-   dark scope. Against a charcoal plate it is invisible and unneeded:
-   the change of ground IS the division. */
-:root[data-theme='light'] .mh-hero-figure::before {
-  display: none;
-}
-
-/* ── The foot rail ───────────────────────────────────────────── */
-
-.mh-hero-meta {
+   The name takes the page's ink and the rest takes the muted step, so
+   the eye picks the name out of the line without it needing a size,
+   a weight or a colour of its own. */
+.mh-hero-sig {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0;
-  margin: 0;
-  padding: 18px 0 20px;
-  border-top: 1px solid var(--mh-line);
+  gap: 6px 0;
+  margin: clamp(4px, 1.4vh, 16px) 0 0;
   color: var(--mh-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.14em;
-  list-style: none;
   text-transform: uppercase;
 }
 
-.mh-hero-meta li {
-  padding: 0 clamp(14px, 1.6vw, 24px);
-  border-left: 1px solid var(--mh-line);
-}
-
-.mh-hero-meta li:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-/* The scroll cue sits at the right end of the same rail rather than
-   centred under the hero, where it would be a fifth thing competing
-   for the middle of the screen. */
-/* The cue sits at the right end of the rail, and the rail's right end
-   is where components/chrome/whatsapp-float.tsx is pinned: 56px of
-   fixed button plus a 24px inset, which landed exactly on top of the
-   word "Scroll". The reserved space is the button's width plus its
-   gutter, so the cue stops short of it rather than under it. */
-.mh-hero-meta li.mh-cue {
-  margin-left: auto;
-  padding-right: 0;
-  border-left: 0;
-}
-
-@media (min-width: 900px) {
-  .mh-hero-meta li.mh-cue {
-    padding-right: 92px;
-  }
-}
-
-.mh-cue a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--mh-faint);
-  text-decoration: none;
-  transition: color 0.2s var(--mh-ease);
-}
-
-.mh-cue a:hover,
-.mh-cue a:focus-visible {
+.mh-hero-sig-name {
   color: var(--mh-fg);
 }
 
-.mh-cue svg {
-  animation: mh-cue 2.4s var(--mh-ease) infinite;
+/* A drawn rule, not a punctuation glyph: a middle dot between two
+   uppercase mono runs at 0.14em tracking reads as a stray pixel, and
+   a pipe is a character a screen reader may or may not announce. */
+.mh-hero-sig-sep {
+  width: 14px;
+  height: 1px;
+  margin: 0 14px;
+  background: var(--mh-line-2);
 }
 
-@keyframes mh-cue {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(5px);
-  }
-}
-
-/* ── The two-column composition ──────────────────────────────── */
-
-@media (min-width: 900px) {
-  .mh-hero-inner {
-    /* The portrait column is clamped rather than fractional so the type
-       column cannot be squeezed by it at any width between 900 and
-       1376, and so the image's box is known before the image is. */
-    grid-template-columns: minmax(0, 1fr) clamp(300px, 33vw, 470px);
-    align-items: stretch;
-  }
-
-  .mh-hero-figure {
-    max-width: none;
-    /* The portrait runs PAST the foot rail and is cut by the section's
-       own `overflow: hidden`, so the fade finishes below the rule
-       rather than above it. Stopping it short left a band of dead
-       ground between the bottom of the photograph and the rail, which
-       read as a layout that had run out rather than as a bleed.
-
-       Desktop only. Under 900 the rail is BELOW the photograph in one
-       column instead of beside it, so the same -112px pulled the rail
-       up on top of his chest. */
-    margin-bottom: -112px;
-  }
-
-  /* The hairline between the columns. Drawn on the figure rather than
-     as a grid gap so it runs the full height of the section, past the
-     bottom of the type block and off the edge with the portrait. */
-  .mh-hero-figure::before {
-    content: '';
-    position: absolute;
-    top: -20vh;
-    bottom: 0;
-    left: calc(-1 * clamp(16px, 2vw, 28px));
-    width: 1px;
-    background: linear-gradient(to bottom, transparent, var(--mh-line-2) 22%, var(--mh-line-2));
-  }
-
-  .mh-hero-meta {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 900px) {
-  .mh-hero-type {
-    padding-bottom: clamp(40px, 7vh, 88px);
-  }
-}
-
-/* Below 700 the clamps have bottomed out and the display values stop
-   being corrections and start being damage. See the note on .mh-h1. */
-/* ── Under 900: one column, and three things that stop ───────── */
-
-@media (max-width: 899px) {
-  /* ── The type owns the first screen, the portrait starts after it ──
-     `.mh-hero-inner` carries the 100svh so the DESKTOP grid fills the
-     viewport. Under 900 that grid is one column, so the same rule made
-     the viewport the height of the type AND the photograph together,
-     and the top of his head pushed about 100px into the fold.
-
-     That is wrong twice. It is wrong as design, because the first
-     screen on a phone should be the name, the role, the lede and the
-     two actions, with the face arriving on the first flick. And it was
-     wrong as performance: a photograph intruding into the viewport is
-     the Largest Contentful Paint element, so LCP was the image landing
-     at 2.9s rather than the headline painting at 1.1s.
-
-     So the minimum height moves off the grid and onto the type block.
-     Same intent, applied to the thing that should fill the screen. */
-  .mh-hero-inner {
-    min-height: 0;
-  }
-
-  .mh-hero-type {
-    min-height: calc(100svh - clamp(104px, 14vh, 148px) - 64px);
-  }
-
-  /* Cropped to the head and shoulders. The full frame is 1:1.4, which
-     at full width on a phone is 546px of photograph under a hero that
-     has already used the viewport; `object-fit` with a top position
-     takes the top 40svh of it and the mask does the rest. */
-  .mh-hero-portrait {
-    max-height: 40svh;
-    object-fit: cover;
-    object-position: 50% 4%;
-  }
-
-  /* The cue is a desktop affordance. On a touch screen the gesture is
-     already obvious, and the rail has three items and a 56px floating
-     button competing for one line. */
-  .mh-hero-meta li.mh-cue {
-    display: none;
-  }
-}
+/* ── Narrow ──────────────────────────────────────────────────── */
 
 @media (max-width: 700px) {
   .mh-h1 {
-    line-height: 0.92;
-    letter-spacing: -0.025em;
+    max-width: none;
+    line-height: 0.96;
+    letter-spacing: -0.028em;
   }
 
-  /* The role stacks rather than wrapping. As a flex row the 26px rule
-     between the two halves wrapped to the end of line one and sat
-     there as an orphaned dash pointing at nothing. */
-  .mh-hero-role {
-    display: block;
+  /* The authored line breaks are a decision at 148px and damage at
+     44px: "Commerce / platforms that / drive growth." on a 360px
+     screen leaves line one two thirds empty. Below 560px the spans go
+     inline and the headline sets to its own measure, which is what
+     the trailing spaces in hero.tsx exist for. */
+  .mh-ctas .mh-btn,
+  .mh-ctas .mh-btn-2 {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .mh-h1 span {
+    display: inline;
   }
 
-  .mh-hero-role span {
-    display: block;
-  }
-
-  .mh-hero-role em {
-    display: none;
-  }
-
-  .mh-hero-meta li {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .mh-hero-meta li + li::before {
-    content: '·';
-    padding: 0 10px;
+  .mh-hero-sig-sep {
+    margin: 0 10px;
   }
 }
 
@@ -2777,10 +2480,10 @@
    REDUCED MOTION
    ═══════════════════════════════════════════════════════════════
 
-   The two marquees, the availability pulse and the hero's scroll cue
-   are the only things here that move without being asked to, so they
-   are the things that stop. The hero's drifting ring cluster was a
-   fourth and is gone with the hero that carried it. The transitions that respond to a hover or a click are
+   The two marquees and the availability pulse are the only things
+   here that move without being asked to, so they are the two things
+   that stop. The hero's drifting ring cluster and its scroll cue were
+   two more and both went with the hero shapes that carried them. The transitions that respond to a hover or a click are
    left alone: a reader who has asked for less motion has not asked for
    a page with no feedback. */
 @media (prefers-reduced-motion: reduce) {
@@ -2805,8 +2508,7 @@
     display: none;
   }
 
-  .mh-pulse,
-  .mh-cue svg {
+  .mh-pulse {
     animation: none;
   }
 
