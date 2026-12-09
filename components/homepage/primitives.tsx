@@ -139,7 +139,18 @@ export function Btn({
     );
   }
 
-  return href.startsWith('#') ? (
+  /* A fragment and a static FILE are both plain anchors; only a route gets a
+     `Link`.
+
+     The file case is why this check exists. `/assets/yuvraj-raulji-cv.pdf`
+     was going through `Link`, and the App Router prefetches a `Link` by
+     asking for the RSC payload of the href it was given — so hovering the
+     "View PDF" button on /resume/ fired a request for
+     `/assets/yuvraj-raulji-cv.pdf/__next._tree.txt` and took a 404 in the
+     console on every visit. A static file has no route tree to fetch. */
+  const isFile = /\.[a-z0-9]{2,5}(\?|#|$)/i.test(href);
+
+  return href.startsWith('#') || isFile ? (
     <a href={href} className={cls}>
       {inner}
     </a>
@@ -188,7 +199,18 @@ export function InlineLink({
     );
   }
 
-  return href.startsWith('#') ? (
+  /* A fragment and a static FILE are both plain anchors; only a route gets a
+     `Link`.
+
+     The file case is why this check exists. `/assets/yuvraj-raulji-cv.pdf`
+     was going through `Link`, and the App Router prefetches a `Link` by
+     asking for the RSC payload of the href it was given — so hovering the
+     "View PDF" button on /resume/ fired a request for
+     `/assets/yuvraj-raulji-cv.pdf/__next._tree.txt` and took a 404 in the
+     console on every visit. A static file has no route tree to fetch. */
+  const isFile = /\.[a-z0-9]{2,5}(\?|#|$)/i.test(href);
+
+  return href.startsWith('#') || isFile ? (
     <a href={href} className={cls}>
       {inner}
     </a>
@@ -227,7 +249,18 @@ export function TextLink({
     );
   }
 
-  return href.startsWith('#') ? (
+  /* A fragment and a static FILE are both plain anchors; only a route gets a
+     `Link`.
+
+     The file case is why this check exists. `/assets/yuvraj-raulji-cv.pdf`
+     was going through `Link`, and the App Router prefetches a `Link` by
+     asking for the RSC payload of the href it was given — so hovering the
+     "View PDF" button on /resume/ fired a request for
+     `/assets/yuvraj-raulji-cv.pdf/__next._tree.txt` and took a 404 in the
+     console on every visit. A static file has no route tree to fetch. */
+  const isFile = /\.[a-z0-9]{2,5}(\?|#|$)/i.test(href);
+
+  return href.startsWith('#') || isFile ? (
     <a href={href} className={cls}>
       {inner}
     </a>

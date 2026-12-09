@@ -162,18 +162,24 @@
    A reader who wants paper says so with the toggle, and that choice
    persists in localStorage. See the matching note in app/globals.css. */
 :root[data-theme='light'] {
-  --mh-bg: #fafbfc;
-  --mh-fg: #0b0d12;
+  /* The ivory, and the same ivory app/globals.css uses.
+     This was #FAFBFC and that was #F3F0EB, so a reader who chose the
+     light theme got a cool blue-white page with warm ivory showing
+     through wherever a component resolved its ground from the other
+     file. Two light grounds is one more than a site can have. */
+  --mh-bg: #f3f0eb;
+  --mh-fg: #101113;
   --mh-card: #ffffff;
-  --mh-dim: #4a5260;
-  --mh-faint: #5c6573;
-  --mh-chip: #f1f3f6;
-  --mh-line: rgb(11 13 18 / 8%);
-  --mh-line-2: rgb(11 13 18 / 14%);
+  --mh-dim: #43454d;
+  --mh-faint: #5b5b66;
+  --mh-chip: #e9e5de;
+  --mh-line: rgb(16 17 19 / 9%);
+  --mh-line-2: rgb(16 17 19 / 16%);
   --mh-inv-bg: #101113;
   --mh-inv-fg: #f3f0eb;
   --mh-inv-dim: #a6a6aa;
   --mh-inv-chip: #24262b;
+  --mh-star: #b8761a;
   /* On paper the ramp runs the other way and closes on the deep cut:
      #F85460 is 2.5:1 on white and illegal for anything. */
   --mh-accent: #b91f2d;
@@ -183,7 +189,6 @@
   --mh-grad: linear-gradient(100deg, #b91f2d, #d92d3a);
   --mh-grad-120: linear-gradient(120deg, #b91f2d, #d92d3a);
   --mh-grad-inv: linear-gradient(120deg, #f85460, #d92d3a);
-  --mh-star: #b8761a;
   --mh-shadow: 0 10px 30px -18px rgb(11 13 18 / 25%);
   --mh-shadow-lift: 0 30px 70px -44px rgb(11 13 18 / 45%);
 }

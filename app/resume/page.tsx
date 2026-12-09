@@ -80,14 +80,27 @@ export default function Resume() {
               downloads folder as a hashed build asset. The analytics layer in
               app/layout.tsx counts this click through the delegated `yr-btn`
               handler, and `resume_download` is one of the named conversions.
+
+              The classes are the shared ones and nothing else. This carried
+              its own 160-character utility string — `h-[52px]`, `bg-accent`,
+              `uppercase`, `tracking-[.18em]`, `font-bold` — which was the
+              square-and-letterspaced button the whole site used to have, so
+              after that was unified into a pill this one link stayed behind
+              as the only button on the site still wearing the old shape.
+
+              It also carried `hover:bg-accent-bright`, which is the bug
+              fixed in app/home.css in the same pass: --accent-bright is the
+              opened-up red drawn so a 12px LABEL clears 4.5:1 on the dark
+              ground, and used as a button FILL it puts this link's own white
+              text at 3.27:1. `.yr-btn--primary` hovers to the deep cut.
             */}
             <a
               href={RESUME.href}
               download={RESUME.filename}
               data-event="resume_download"
-              className="yr-btn inline-flex h-[52px] shrink-0 items-center bg-accent px-8 font-display text-small font-bold uppercase leading-none tracking-[.18em] text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-accent-bright motion-reduce:hover:translate-y-0"
+              className="yr-btn yr-btn--primary"
             >
-              Download Resume
+              <span className="yr-btn__label">Download Resume</span>
             </a>
             <Btn href={RESUME.href} variant="ghost">
               View PDF
