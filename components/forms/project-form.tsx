@@ -7,9 +7,9 @@ import {
   BUDGET_OPTIONS,
   BUSINESS_TYPE_OPTIONS,
   ENGAGEMENT_OPTIONS,
-  PLATFORM_HINT,
+  GOAL_OPTIONS,
+  PLATFORM_OPTIONS,
   PROJECT_EMPTY,
-  SERVICE_OPTIONS,
   STAGE_OPTIONS,
   TIMELINE_OPTIONS,
   fieldErrors,
@@ -141,8 +141,8 @@ export function ProjectForm({
    */
   const STEP_FIELDS = {
     1: ['service'],
-    2: ['platform', 'engagement', 'budget', 'timeline', 'website', 'company', 'stage', 'businessType'],
-    3: ['name', 'email', 'country', 'message'],
+    2: ['platform', 'engagement', 'company', 'country', 'budget', 'timeline', 'stage', 'businessType'],
+    3: ['name', 'email', 'website', 'message'],
   } as const;
 
   const validate = (v: ProjectInput) => {
@@ -368,18 +368,60 @@ export function ProjectForm({
           beats the attribute and the hidden step renders anyway: step two's
           name and email were on screen and in the Tab order throughout step
           one. Measured, not guessed. */}
+      {/* ── Step one: the design's four goal cards ──────────────────
+          A radio group that looks nothing like one. The input is a real
+          <input type="radio"> inside its own <label>, visually hidden,
+          so the whole card is the hit target, the arrow keys move
+          between them, and a screen reader is told it is one choice of
+          four. `peer-checked:` on the card does the selected state,
+          which is a 2px accent edge and a lifted ground.
+
+          The glyph is `aria-hidden`: the title beside it says the same
+          thing, and an SVG announced as "layers" before the words
+          "Platform Build" is noise. */}
       <div hidden={step !== 1} className={step === 1 ? 'flex flex-col gap-7' : undefined}>
-        <ChoiceGroup
-          name="service"
-          legend="What do you need?"
-          tone={tone}
-          required
-          options={SERVICE_OPTIONS}
-          variant="card"
-          value={f.service}
-          onChange={set('service')}
-          error={errors.service}
-        />
+        <fieldset className="yr-goals" aria-describedby={errors.service ? 'service-error' : undefined}>
+          <legend className="sr-only">What do you need?</legend>
+          {GOAL_OPTIONS.map((g) => (
+            <label key={g.title} className="yr-goal">
+              <input
+                type="radio"
+                name="service"
+                value={g.title}
+                checked={f.service === g.title}
+                onChange={() => set('service')(g.title)}
+                className="sr-only peer"
+              />
+              <span className="yr-goal-box">
+                <span className="yr-goal-top">
+                  <b>
+                    <i aria-hidden="true">{g.no}</i> · {g.title}
+                  </b>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    {g.icon.map((d) => (
+                      <path key={d} d={d} />
+                    ))}
+                  </svg>
+                </span>
+                <span className="yr-goal-note">{g.note}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+
+        {errors.service ? (
+          <p id="service-error" role="alert" className="yr-err">
+            {errors.service}
+          </p>
+        ) : null}
       </div>
 
       {/* ── Step two: the platform and the shape of the work ─────────────
@@ -392,77 +434,88 @@ export function ProjectForm({
           the business type — stays folded. */}
       <div hidden={step !== 2} className={step === 2 ? 'flex flex-col gap-7' : undefined}>
         <div className="yr-fg yr-fg-2">
-          <TextField
+          <ChoiceGroup
             name="platform"
-            label="Current or target platform"
+            legend="Current or target stack"
             tone={tone}
-            placeholder="What you are on now"
-            hint={PLATFORM_HINT}
+            options={PLATFORM_OPTIONS}
+            variant="row"
             value={f.platform ?? ''}
             onChange={set('platform')}
             error={errors.platform}
           />
-          <TextField
-            name="website"
-            label="Store URL"
+
+          <ChoiceGroup
+            name="engagement"
+            legend="Engagement model"
             tone={tone}
-            autoComplete="url"
-            placeholder="yourstore.com"
-            hint="A store URL tells me the platform and the scale before I read a word."
-            value={f.website ?? ''}
-            onChange={set('website')}
-            error={errors.website}
+            options={ENGAGEMENT_OPTIONS}
+            variant="row"
+            value={f.engagement ?? ''}
+            onChange={set('engagement')}
+            error={errors.engagement}
           />
         </div>
 
-        <ChoiceGroup
-          name="engagement"
-          legend="How you want to work"
-          tone={tone}
-          options={ENGAGEMENT_OPTIONS}
-          value={f.engagement ?? ''}
-          onChange={set('engagement')}
-          error={errors.engagement}
-        />
+        {/* ── Everything the design does not ask ───────────────────────
+            Folded, so the step on screen is the design's two columns and
+            nothing else. It is not dropped: `scoreLead_` on the endpoint
+            weights the budget band and the country, and a form that
+            stops collecting them sends every lead through unscored.
+            That was a real bug on this site earlier and it is not worth
+            reintroducing for a step that is already one click to skip.
 
-        <ChoiceGroup
-          name="budget"
-          legend="Budget range"
-          tone={tone}
-          options={BUDGET_OPTIONS}
-          value={f.budget ?? ''}
-          onChange={set('budget')}
-          error={errors.budget}
-        />
-
-        <ChoiceGroup
-          name="timeline"
-          legend="Timeline"
-          tone={tone}
-          options={TIMELINE_OPTIONS}
-          value={f.timeline ?? ''}
-          onChange={set('timeline')}
-          error={errors.timeline}
-        />
-
-        {/* `<details>` rather than state: it opens with scripting off, it is
-            a disclosure widget to a screen reader with no ARIA at all, and
-            it costs nothing to render. The same argument as the FAQ. */}
+            `<details>` rather than state: it opens with scripting off,
+            it is a disclosure widget to a screen reader with no ARIA at
+            all, and it costs nothing to render. */}
         <details className="yr-more">
           <summary>
             Add context <span aria-hidden="true">(optional, and it speeds up my reply)</span>
           </summary>
 
           <div className="flex flex-col gap-7 pt-6">
-            <TextField
-              name="company"
-              label="Company name"
+            <div className="yr-fg yr-fg-2">
+              <TextField
+                name="company"
+                label="Company name"
+                tone={tone}
+                autoComplete="organization"
+                placeholder="Your company"
+                value={f.company ?? ''}
+                onChange={set('company')}
+                error={errors.company}
+              />
+              <TextField
+                name="country"
+                label="Country"
+                tone={tone}
+                autoComplete="country-name"
+                placeholder="Where you are"
+                hint="So I can answer inside your working day rather than mine."
+                value={f.country ?? ''}
+                onChange={set('country')}
+                error={errors.country}
+              />
+            </div>
+
+            <ChoiceGroup
+              name="budget"
+              legend="Budget range"
               tone={tone}
-              autoComplete="organization"
-              placeholder="Your company"
-              value={f.company ?? ''}
-              onChange={set('company')}
-              error={errors.company}
+              options={BUDGET_OPTIONS}
+              value={f.budget ?? ''}
+              onChange={set('budget')}
+              error={errors.budget}
+            />
+
+            <ChoiceGroup
+              name="timeline"
+              legend="Timeline"
+              tone={tone}
+              options={TIMELINE_OPTIONS}
+              value={f.timeline ?? ''}
+              onChange={set('timeline')}
+              error={errors.timeline}
             />
 
             <ChoiceGroup
@@ -514,15 +567,15 @@ export function ProjectForm({
             error={errors.email}
           />
           <TextField
-            name="country"
-            label="Country"
+            name="website"
+            label="Store URL / LinkedIn"
             tone={tone}
-            autoComplete="country-name"
-            placeholder="Where you are"
-            hint="So I can answer inside your working day rather than mine."
-            value={f.country ?? ''}
-            onChange={set('country')}
-            error={errors.country}
+            autoComplete="url"
+            placeholder="https://yourstore.com"
+            hint="A store URL tells me the platform and the scale before I read a word."
+            value={f.website ?? ''}
+            onChange={set('website')}
+            error={errors.website}
           />
         </div>
 
@@ -532,7 +585,7 @@ export function ProjectForm({
           tone={tone}
           required
           rows={4}
-          placeholder="Your platform, catalogue size, and what is in the way."
+          placeholder="Share a brief note on your platform, catalogue size, or bottlenecks."
           value={f.message}
           onChange={set('message')}
           error={errors.message}

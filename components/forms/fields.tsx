@@ -524,8 +524,13 @@ export function ChoiceGroup({
   error?: string;
   required?: boolean;
   hint?: string;
-  /** `card` is the two-column grid for the service list; `chip` is a wrap row. */
-  variant?: 'chip' | 'card';
+  /**
+   * `chip` is a wrapping row; `card` is the same chip one step larger;
+   * `row` is the design's stacked list, one full-width bordered row per
+   * option with a real radio dot, for a short closed list that is read
+   * down rather than scanned across.
+   */
+  variant?: 'chip' | 'card' | 'row';
 }) {
   const t = TONE[tone];
   const errId = `${name}-error`;
@@ -574,8 +579,43 @@ export function ChoiceGroup({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-2">
-        {options.map((o) => (
+      <div className={variant === 'row' ? 'flex flex-col gap-2.5' : 'flex flex-wrap gap-2'}>
+        {options.map((o) =>
+          variant === 'row' ? (
+            /* ── The stacked row ────────────────────────────────────────
+               The design's own: a bordered box the full width of its
+               column, a radio dot drawn in CSS at the left, and the label
+               beside it. The dot is drawn rather than native because a
+               native radio cannot be given the accent on every engine,
+               and this one has to read on both the page ground and the
+               inverted card.
+
+               Selected changes the border colour, the ground AND the
+               weight, so the state survives greyscale: WCAG 1.4.1 asks
+               that colour is never the only carrier. The border is 1px
+               throughout, so choosing never reflows the column. */
+            <label key={o} className="cursor-pointer">
+              <input
+                type="radio"
+                name={name}
+                value={o}
+                checked={value === o}
+                onChange={() => onChange(o)}
+                className="peer sr-only"
+              />
+              <span
+                className={`flex items-center gap-3 rounded-xl border px-3.5 py-3 font-manrope text-[14px] font-normal leading-[1.4] transition-[background-color,border-color] duration-200 ${
+                  error ? 'border-error' : `${t.rule} ${t.ruleHover}`
+                } ${t.surface} ${t.text} peer-checked:border-accent peer-checked:font-medium peer-focus-visible:border-accent peer-focus-visible:shadow-[0_0_0_3px_rgb(217_45_58_/_22%)] peer-checked:[&>span:first-child]:border-accent peer-checked:[&>span:first-child]:bg-accent peer-checked:[&>span:first-child]:after:opacity-100`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`grid size-4 shrink-0 place-items-center rounded-full border ${t.rule} after:block after:size-1.5 after:rounded-full after:bg-white after:opacity-0 after:transition-opacity`}
+                />
+                {o}
+              </span>
+            </label>
+          ) : (
           <label key={o} className="cursor-pointer">
             <input
               type="radio"
@@ -604,7 +644,8 @@ export function ChoiceGroup({
               {o}
             </span>
           </label>
-        ))}
+          ),
+        )}
       </div>
 
 

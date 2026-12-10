@@ -2156,6 +2156,118 @@
   }
 }
 
+/* ── Step one: the four goal cards ─────────────────────────── */
+
+/* A 2-up grid that stacks under 600. Four cards of two lines each,
+   which is the design's own step one: a coarse question answerable in
+   one click, where a fourteen-item list was a thing to read. */
+.yr-goals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@media (width <= 600px) {
+  .yr-goals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.yr-goal {
+  display: block;
+  cursor: pointer;
+}
+
+/* 2px in every state, transparent when unselected, so choosing changes
+   a colour and never a width: nothing in the grid reflows. */
+.yr-goal-box {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 2px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  transition:
+    background 0.2s var(--ease-out, ease),
+    border-color 0.2s var(--ease-out, ease);
+}
+
+.yr-goal:hover .yr-goal-box {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* The selected state is not carried by colour alone. WCAG 1.4.1 asks
+   that it never is, and "the crimson one is the chosen one" is exactly
+   that. The chosen card also lifts its ground, which is a luminance
+   change rather than a hue change, so it still reads in greyscale. */
+.yr-goal input:checked + .yr-goal-box {
+  border-color: var(--accent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.yr-goal input:focus-visible + .yr-goal-box {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(217 45 58 / 22%);
+}
+
+.yr-goal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.yr-goal-top b {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* The numeral is the structure: these four are a menu, not a sequence,
+   but the design numbers them and the numbers are how he refers to
+   them. Mono and dimmed, so they label rather than compete. */
+.yr-goal-top b i {
+  color: var(--accent);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.yr-goal-top svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+  opacity: 0.45;
+}
+
+.yr-goal input:checked + .yr-goal-box .yr-goal-top svg {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.yr-goal-note {
+  font-size: 12.5px;
+  line-height: 1.45;
+  opacity: 0.6;
+}
+
+/* The group error sits under the grid, not inside a card. */
+.yr-err {
+  margin: 0;
+  color: var(--error, #d92d3a);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
 /* ── The step heading ──────────────────────────────────────── */
 
 /* It takes focus when the step changes, so it needs a focus ring

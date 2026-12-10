@@ -222,13 +222,78 @@ export const TIMELINE_OPTIONS = [
  * partnership work the site is positioned for, and nothing else on the form
  * asks it.
  */
+/* Step 2B. Four, the design's own, replacing six of mine: "hourly" and
+   "monthly retainer" are how a fixed-scope build or a remote contract is
+   billed rather than different engagements, and "open to discussion" is
+   the state of anyone who has not picked one, which is what leaving the
+   group empty already says. */
 export const ENGAGEMENT_OPTIONS = [
-  'Fixed-price project',
-  'Hourly development',
-  'Monthly retainer',
-  'Remote contract',
-  'Long-term partnership',
-  'Open to discussion',
+  'Fixed-Scope Project Build',
+  'Remote Senior Development',
+  'Long-Term Consulting Contract',
+  'Technical and SEO Audit First',
+] as const;
+
+/**
+ * ── The four goals, as the design states them ───────────────────────────
+ *
+ * Step one of the owner's design is four cards, not a fourteen-item list:
+ * a title, a line of what it covers, and a glyph. The fourteen services
+ * are still what the site sells and still have their own pages; this is
+ * the coarser question a sender can answer in one click, and the stack
+ * they are on is asked separately on the next step. The two together say
+ * more than the single fourteen-way choice did.
+ *
+ * `title` is what is written to the `service` column, so these strings are
+ * part of the schema: see `projectSchema` below.
+ */
+export type Goal = {
+  no: string;
+  title: string;
+  note: string;
+  /** The glyph, as `<path d>` strings. */
+  icon: readonly string[];
+};
+
+export const GOAL_OPTIONS: readonly Goal[] = [
+  {
+    no: '01',
+    title: 'Platform Build and Replatforming',
+    note: 'Magento 2, Adobe Commerce, Shopify Plus, WooCommerce, or headless Next.js.',
+    icon: ['m12 2 9 5-9 5-9-5 9-5Z', 'm3 12 9 5 9-5', 'm3 17 9 5 9-5'],
+  },
+  {
+    no: '02',
+    title: 'Technical SEO, GEO and AEO Audit',
+    note: 'Crawl budget, Core Web Vitals, AI search optimisation, and conversion lift.',
+    icon: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z', 'm20 20-4.1-4.1', 'm8.4 11 1.9 1.9 3.4-3.6'],
+  },
+  {
+    no: '03',
+    title: 'ERP, CRM and Warehouse Sync',
+    note: 'Connecting stock, pricing, orders, and returns cleanly across your systems.',
+    icon: ['M6 3v12', 'M18 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z', 'M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z', 'M6 15a9 9 0 0 1 9-9h0'],
+  },
+  {
+    no: '04',
+    title: 'AI Agents, RAG and n8n Automation',
+    note: 'Documented, reviewable AI automation and custom LLM integrations.',
+    icon: ['M9 3h6v3H9z', 'M5 6h14v12H5z', 'M9 11h.01', 'M15 11h.01', 'M9.5 15h5'],
+  },
+];
+
+/**
+ * Step 2A, the design's own four. A closed list where `platform` used to be
+ * free text: the design asks it as a radio, and four options that cover the
+ * work are answerable in a glance where a text field is a thing to type.
+ * The schema still accepts anything, so a value typed on another surface
+ * does not become invalid.
+ */
+export const PLATFORM_OPTIONS = [
+  'Magento 2 / Adobe Commerce',
+  'Shopify / Shopify Plus',
+  'Headless Next.js / WooCommerce / Custom',
+  'AI Layer (RAG / AI Agents / n8n)',
 ] as const;
 
 /** What they are on now. Free text: the list of platforms is not closed. */
@@ -265,8 +330,16 @@ export const projectSchema = z.object({
   service: z
     .string()
     .trim()
-    .min(1, 'Choose the service this is about.')
-    .refine((v) => (SERVICE_OPTIONS as readonly string[]).includes(v), 'Choose one of the listed services.'),
+    .min(1, 'Choose what this is about.')
+    /* Either list. The form shows the four goals; SERVICE_OPTIONS stays
+       accepted so a value from the older fourteen-item version, or from
+       another surface, does not fail validation. */
+    .refine(
+      (v) =>
+        (SERVICE_OPTIONS as readonly string[]).includes(v) ||
+        GOAL_OPTIONS.some((g) => g.title === v),
+      'Choose one of the listed options.',
+    ),
   /** Company name, separate from the website now that the brief asks for both. */
   company: z.string().trim().max(200).optional().or(z.literal('')),
   /**
