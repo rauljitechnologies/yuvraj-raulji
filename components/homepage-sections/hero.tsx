@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { STATS } from '../../lib/homepage';
 import { stackIcon } from '../../lib/stack';
 import { LOCATION, NAME } from '../../lib/identity';
-import { CONTACT } from '../../lib/homepage';
 
 /**
  * The six marks under the buttons.
@@ -16,9 +15,9 @@ const CORE_STACK = [
   { icon: 'nextdotjs', label: 'Next.js' },
   { icon: 'react', label: 'React' },
   { icon: 'magento', label: 'Magento 2' },
-  { icon: 'shopify', label: 'Shopify' },
-  { icon: 'amazonwebservices', label: 'AWS' },
+  { icon: 'shopify', label: 'Shopify Plus' },
   { icon: 'nodedotjs', label: 'Node.js' },
+  { icon: 'amazonwebservices', label: 'AWS' },
 ] as const;
 
 /**
@@ -149,7 +148,7 @@ export function Hero() {
                 first screen can carry. */}
             <p className="mh-chip">
               <span aria-hidden="true" className="mh-pulse" />
-              Available for project work and remote contracts
+              Available for project work, remote development and long-term contracts
             </p>
 
             <h1 id="hero-title" className="mh-h1">
@@ -186,16 +185,21 @@ export function Hero() {
                 full 1312 above both. */}
             <div className="mh-hero-foot">
               <p className="mh-hero-lead">
-                I am a Software Developer and Technology Strategist specializing in eCommerce
-                development, web application architecture and digital technology solutions.
-              </p>
+              {/* The stack names take weight, which is what the design
+                  does and what a scanning reader needs: the sentence is
+                  read by someone checking whether their platform is on
+                  the list, not by someone reading prose. */}
+              Senior software developer and technology strategist specializing in{' '}
+              <b>Magento 2, Adobe Commerce, Shopify Plus, Next.js storefronts</b>, and{' '}
+              <b>applied generative AI systems</b>.
+            </p>
 
               <div className="mh-ctas">
                 <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
                   <span className="mh-roll">
                     <span>
-                      <span>Start a project</span>
-                      <span aria-hidden="true">Start a project</span>
+                      <span>Book a strategy call</span>
+                      <span aria-hidden="true">Book a strategy call</span>
                     </span>
                   </span>
                 </Link>
@@ -223,7 +227,7 @@ export function Hero() {
               the ecosystem, and the people reading this row are deciding
               whether to enquire. */}
           <p className="mh-hero-stack">
-            <span className="mh-hero-stack-l">Core expertise</span>
+            <span className="mh-hero-stack-l">Core stack</span>
             {CORE_STACK.map((t) => (
               <span key={t.label} className="mh-hero-stack-i">
                 <img src={stackIcon(t.icon)} alt="" aria-hidden="true" width={16} height={16} />
@@ -272,7 +276,7 @@ export function Hero() {
                   yuvrajraulji.com
                 </span>
                 <span aria-hidden="true" className="mh-hero-tz">
-                  {CONTACT.timezone}
+                  IST · Worldwide
                 </span>
               </div>
               {/* A plain <img> with its own srcset, not next/image, for the
@@ -308,8 +312,8 @@ export function Hero() {
                 <CardIcon d={ICON_LAYERS} />
               </span>
               <span className="mh-hero-card-t">
-                <b>{STATS[0].value} Years</b>
-                <span>eCommerce architecture</span>
+                <b>{STATS[0].value} Years Exp.</b>
+                <span>Senior architect</span>
               </span>
             </p>
             <p className="mh-hero-card mh-hero-card--b">
@@ -317,8 +321,13 @@ export function Hero() {
                 <CardIcon d={ICON_AWARD} />
               </span>
               <span className="mh-hero-card-t">
-                <b>{STATS[1].value} Projects</b>
-                <span>Delivered</span>
+                {/* The SKU figure and the certification, both of which
+                    the repo can evidence: STATS[3] is the 500K+ product
+                    count from lib/career.ts, and the certification is
+                    IBM with AcceleratorX, November 2026, recorded in
+                    lib/certifications.ts. */}
+                <b>{STATS[3].value} SKUs scaled</b>
+                <span>IBM GenAI certified</span>
               </span>
             </p>
             {/* The third badge overhangs the foot of the frame rather
