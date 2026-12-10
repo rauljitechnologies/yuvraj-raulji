@@ -41,22 +41,42 @@ import { StoryRail, WorkCarousel, type WorkItem } from './interactive';
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * ── Why this is a grid and not a marquee ─────────────────────────────────
+ * ── Three sliding rows, and what had to be answered to bring them back ──
  *
- * It was two tracks sliding in opposite directions on a 42-second loop,
- * which is what the reference design does and what this section shipped
- * with. Measured on the live page it showed TWELVE of the forty-eight marks
- * at 1440 and FIVE at 390, with both ends of every row faded out by the
- * edge mask. To see the client list you had to stand and watch it for the
- * better part of a minute, and on a phone you never saw most of it at all.
+ * This shipped as a marquee, became a static grid, and is a marquee again
+ * because the owner asked for the slider. The objection that removed it was
+ * measured and real, so it is worth stating what it was and what is
+ * different now:
  *
- * A marquee is the right device for a short list whose job is texture — the
- * stack row below is nine words and loses nothing to motion. It is the
- * wrong device for the single strongest piece of proof on the page. Forty
- * -eight brands are worth more shown than animated.
+ *   TWO tracks on a 42-second loop showed twelve of the forty-eight marks
+ *   at 1440 and five at 390, both ends of every row faded by the edge mask.
+ *   The strongest proof on the page was a thing you had to stand and watch.
  *
- * So: one static grid, every mark visible, hairline-ruled. It is also
- * cheaper — 48 images instead of the 96 the duplicated tracks needed.
+ * Three answers, in the layout rather than in a note:
+ *
+ *   THREE rows, not two. Forty-eight divides by three exactly, so each row
+ *   is sixteen marks with no short row. Measured on the export: nine tiles
+ *   of each row are inside the frame at 1440, so TWENTY-SEVEN of the
+ *   forty-eight are on screen at any instant against the old twelve, and
+ *   TWELVE at 390 against the old five.
+ *
+ *   The loop is 56 seconds and the middle row runs the other way, so a
+ *   reader who holds still for a few seconds sees new marks arrive from
+ *   both edges rather than watching one river.
+ *
+ *   It pauses on hover and on keyboard focus, which is the part that makes
+ *   it a list you can actually read: stop the row and the mark under the
+ *   cursor stays there. `prefers-reduced-motion` stops all three outright
+ *   and turns each row into a normal horizontal scroller, so nothing is
+ *   unreachable for a reader who has asked for no motion.
+ *
+ * ── Why each row is duplicated, and what it costs ───────────────────────
+ *
+ * A seamless loop needs the set twice: translate the track by exactly -50%
+ * and the second copy lands where the first began, so the join never shows.
+ * The copy is `aria-hidden`, so a screen reader reads forty-eight names
+ * once, and every file in it is already in cache from the first set — the
+ * cost is DOM nodes, not the 488 KB again.
  *
  * ── The tiles ───────────────────────────────────────────────────────────
  *
@@ -66,21 +86,60 @@ import { StoryRail, WorkCarousel, type WorkItem } from './interactive';
  * white ink and disappear on white, so those cells invert instead; the
  * `dark` flag on the data is what switches them.
  *
- * `loading="lazy"` on every one: the grid sits below the fold and the
+ * `loading="lazy"` on every one: the wall sits below the fold and the
  * browser should not fetch forty-eight files to paint the hero.
  */
-function ClientGrid({ items }: { items: readonly Client[] }) {
+function ClientCell({ c, dup }: { c: Client; dup?: boolean }) {
   return (
-    <ul className="mh-cl-grid">
-      {items.map((c) => (
-        <li key={c.slug} className="mh-cl-cell" data-dark={c.dark ? 'true' : undefined}>
-          {/* A plain <img>, not next/image: `output: 'export'` turns the
-              optimiser off, so next/image would ship a wrapper and a srcset
-              for a file that is already the exact size it renders at. */}
-          <img src={clientLogo(c.slug)} alt={c.name} loading="lazy" decoding="async" />
-        </li>
+    <li className="mh-cl-cell" data-dark={c.dark ? 'true' : undefined}>
+      {/* A plain <img>, not next/image: `output: 'export'` turns the
+          optimiser off, so next/image would ship a wrapper and a srcset
+          for a file that is already the exact size it renders at. */}
+      <img
+        src={clientLogo(c.slug)}
+        alt={dup ? '' : c.name}
+        loading="lazy"
+        decoding="async"
+      />
+    </li>
+  );
+}
+
+/** Sixteen marks, twice, in a track that slides its own width. */
+function ClientRow({ items, reverse }: { items: readonly Client[]; reverse?: boolean }) {
+  return (
+    <div className="mh-cl-row">
+      <div className="mh-cl-track" data-reverse={reverse ? 'true' : undefined}>
+        <ul className="mh-cl-set">
+          {items.map((c) => (
+            <ClientCell key={c.slug} c={c} />
+          ))}
+        </ul>
+        {/* The seam copy. `aria-hidden` and empty alts: it is the same
+            sixteen brands a second time and a screen reader must not read
+            the list twice. */}
+        <ul className="mh-cl-set" aria-hidden="true">
+          {items.map((c) => (
+            <ClientCell key={`${c.slug}-dup`} c={c} dup />
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function ClientWall({ items }: { items: readonly Client[] }) {
+  /* Three contiguous sixteens. 48 / 3 is exact, which is the same
+     constraint the grid had: a short row is a ragged row. */
+  const per = Math.ceil(items.length / 3);
+  const rows = [items.slice(0, per), items.slice(per, per * 2), items.slice(per * 2)];
+
+  return (
+    <div className="mh-cl-wall">
+      {rows.map((row, i) => (
+        <ClientRow key={i} items={row} reverse={i === 1} />
       ))}
-    </ul>
+    </div>
   );
 }
 
@@ -162,7 +221,7 @@ export function Clients() {
         <span aria-hidden="true" className="mh-rule" />
       </div>
 
-      <ClientGrid items={CLIENTS} />
+      <ClientWall items={CLIENTS} />
 
       {/* The qualifier. The grid above is a true claim only with this line
           under it — see the warning at the top of lib/clients.ts. */}

@@ -1228,54 +1228,118 @@
   background: linear-gradient(90deg, var(--mh-accent-2), transparent);
 }
 
-/* ── The column count is pinned, and that is the whole trick ────
+/* ── The wall: three tracks, full bleed ─────────────────────────
 
-   `repeat(auto-fill, minmax(132px, 1fr))` was the first version and it
-   is the obvious one. At 1440 it resolved to NINE columns, 48 does not
-   divide by 9, and the last row came up three cells short — a ragged
-   row with nothing in it.
+   This was a pinned-column grid — 8, 6, 4, 3, 2, every count a
+   divisor of 48 so the last row was never short. It is a slider
+   again because the owner asked for one; the note over `ClientWall`
+   in components/homepage-sections/sections.tsx has the measured
+   objection the grid existed to answer and the three things in this
+   layout that answer it.
 
-   So the counts are stated, and every one of them divides 48 exactly:
-   8, 6, 4, 3, 2. The last row is always full, at every width.
-
-   If the list ever stops being 48, these numbers have to be revisited. */
-.mh-cl-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+   The wall breaks the section's gutter and runs edge to edge. A
+   marquee that stops 64px short of the viewport reads as a widget
+   sitting on the page; one that runs off both sides reads as
+   something passing THROUGH it, and the mask below is what ends it
+   instead of a hard edge. `.mh-cl` already clips its overflow, so
+   the negative margin cannot put a scrollbar on the document. */
+.mh-cl-wall {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-  width: 100%;
-  max-width: var(--mh-shell);
-  margin: 0 auto;
-  padding: 0;
+  width: auto;
+  margin-inline: calc(var(--mh-gutter) * -1);
+  /* Both ends dissolve rather than cutting. 7% is enough to finish a
+     tile at 1440 and not so much that it eats one on a phone.
+     `-webkit-` first: Safari still needs the prefixed property, and
+     without it the fade is simply absent there rather than broken. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.mh-cl-row {
+  overflow: hidden;
+}
+
+/* The track holds the set twice and slides exactly its own half, so
+   the second copy arrives where the first started and the join never
+   shows. `width: max-content` is what lets it be wider than the row.
+
+   56 seconds across a set, and the duration is on the TRACK rather
+   than per row: all three sets are sixteen fixed-width tiles, so one
+   duration gives all three the same speed. Rows at visibly different
+   speeds read as a bug.
+
+   `translate3d`, not `translateX`: it keeps the animation on the
+   compositor, so three tracks of sixteen images each cost no layout
+   per frame. */
+.mh-cl-track {
+  display: flex;
+  width: max-content;
+  animation: mh-cl-slide 56s linear infinite;
+  will-change: transform;
+}
+
+.mh-cl-track[data-reverse='true'] {
+  animation-direction: reverse;
+}
+
+/* Hover and keyboard focus both stop it. This is the rule that makes
+   the row a list a reader can use rather than a thing they watch:
+   stop the track and the mark under the cursor stays under it. */
+.mh-cl-row:hover .mh-cl-track,
+.mh-cl-row:focus-within .mh-cl-track {
+  animation-play-state: paused;
+}
+
+@keyframes mh-cl-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* The trailing padding is not decoration: it carries the gap BETWEEN
+   the two sets. With the gap only between tiles, a set is 16 tiles +
+   15 gaps and -50% of the track lands 10px off, which is a visible
+   jump once a loop. With it, each set is exactly 16 × (tile + gap)
+   and the two halves are identical. */
+.mh-cl-set {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0 10px 0 0;
   list-style: none;
 }
 
-/* 360, not 420. At two columns a 48-logo wall is twenty-four rows and
-   about 1,900px of scrolling on a phone, which is the opposite of
-   showing it. Three columns halves that, and 48 still divides exactly.
-   Two is kept only for the narrowest devices, where three would put
-   each mark in 96px. */
-@media (min-width: 360px) {
-  .mh-cl-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+/* A fixed tile, which the grid did not need and a track does: the
+   duration above is only one speed for all three rows if all three
+   sets are the same width. */
+.mh-cl-set > * {
+  flex: none;
+  width: clamp(132px, 12vw, 168px);
 }
 
-@media (min-width: 640px) {
-  .mh-cl-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+/* No motion means no hidden marks. The copy goes — it exists only to
+   hide the loop's seam — and each row becomes an ordinary horizontal
+   scroller, so every one of the forty-eight is still reachable. */
+@media (prefers-reduced-motion: reduce) {
+  .mh-cl-track {
+    animation: none;
+    will-change: auto;
   }
-}
 
-@media (min-width: 1024px) {
-  .mh-cl-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .mh-cl-track [aria-hidden='true'],
+  .mh-cl-set[aria-hidden='true'] {
+    display: none;
   }
-}
 
-@media (min-width: 1280px) {
-  .mh-cl-grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+  .mh-cl-row {
+    overflow-x: auto;
+    scrollbar-width: thin;
   }
 }
 
@@ -2782,12 +2846,13 @@
    REDUCED MOTION
    ═══════════════════════════════════════════════════════════════
 
-   The availability pulse is the last thing on this page that moves
-   without being asked to, so it is the one thing that stops. There
-   were four more and all four went with the elements that carried
-   them: the hero's drifting ring cluster, its scroll cue, and the two
-   sliding marquee tracks in the client section, which are a static
-   grid now (see section 2).
+   Two things on this page move without being asked to: the
+   availability pulse, which stops here, and the three client tracks,
+   which stop beside the rule that sets them — their reduced-motion
+   branch also has to restore scrolling to the rows, so it belongs
+   with the layout rather than in this list (see section 2). Two more
+   went with the elements that carried them: the hero's drifting ring
+   cluster and its scroll cue.
 
    The transitions that respond to a hover or a click are left alone:
    a reader who has asked for less motion has not asked for a page
