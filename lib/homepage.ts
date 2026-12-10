@@ -892,56 +892,119 @@ export const RESULT_CHIPS: Record<string, string> = {
    Nothing here carries a figure. Every number on the page still comes
    from `STATS`, which derives from `CAREER_STATS`. */
 
-export type BeforeAfter = {
-  /** The symptom, as the person with the problem would say it. */
-  now: { title: string; note: string };
-  /** What replaces it. One sentence, and no figure. */
-  after: string;
+export type HeroMetric = {
+  /** The figure, exactly as it is displayed. */
+  value: string;
+  /** What the figure counts. */
+  label: string;
+  /** The sentence that makes the figure checkable. */
+  note: string;
+  /**
+   * Whether the count-up in app/layout.tsx should animate it. Its regex is
+   * `^([0-9.]+)(.*)$`, so it can animate "9+ Yrs" and "500K+" and cannot
+   * animate "< 1.2s" or "AI + ERP": those two are flagged false rather
+   * than left to fail silently at runtime.
+   */
+  count: boolean;
+  /** One card carries the accent, which is what the design does. */
+  accent?: true;
 };
 
 /**
- * Four rows, read across.
+ * The strip directly under the hero, cloned from the owner's design.
+ *
+ * The copy is his, supplied verbatim. Two of the four are already in the
+ * record: nine years is `CAREER_STATS`, and 500K+ is the product count.
+ * The other two are claims about how the work is done rather than counts
+ * of it, which is why they are written out rather than derived.
+ */
+export const HERO_METRICS: readonly HeroMetric[] = [
+  {
+    value: '9+ Yrs',
+    label: 'Production Experience',
+    note: 'Enterprise commerce and custom web systems',
+    count: true,
+  },
+  {
+    value: '500K+',
+    label: 'SKUs & Orders Scaled',
+    note: 'High-concurrency Magento and Shopify pipelines',
+    count: true,
+    accent: true,
+  },
+  {
+    value: '< 1.2s',
+    label: 'Core Web Vitals',
+    note: 'Real-device speed and edge-cached storefronts',
+    count: false,
+  },
+  {
+    value: 'AI + ERP',
+    label: 'Deep Integrations',
+    note: 'Documented RAG, n8n and warehouse syncs',
+    count: false,
+  },
+];
+
+export type BeforeAfter = {
+  /** The symptom, as the person with the problem would say it. */
+  now: { title: string; note: string };
+  /** What replaces it, named and then explained, not one line. */
+  after: { title: string; note: string };
+};
+
+/**
+ * Four rows, read across, cloned from the owner's design.
  *
  * The left column is the state the reader arrived in and the right column
  * is what the work puts there instead, and the two are paired on purpose:
  * a problems list with no answer beside it is a page telling a visitor
  * their site is bad.
  *
- * Four, not nine. `PROBLEMS` above has nine and they are all real, but the
- * card sets `grid-auto-rows: 1fr` on both columns so row n on the left
- * aligns with row n on the right, and nine rows of that is a 1,100px wall
- * before the reader reaches a single service. These four are the ones that
- * come up first in an actual audit conversation.
+ * Both sides now carry a title and a note. The right column used to be one
+ * sentence against the left's two lines, which made the panels different
+ * heights and the pairing hard to read across.
  */
 export const BEFORE_AFTER: readonly BeforeAfter[] = [
   {
     now: {
-      title: 'It passes the lab score and still feels slow',
-      note: 'A green Lighthouse run on a desktop says nothing about a real phone on a real network.',
+      title: 'Slow Storefront & Cart Drop-offs',
+      note: 'Bloated themes and unindexed queries costing mobile conversions and ad spend.',
     },
-    after: 'Performance measured on real devices, against the journey that earns the order.',
+    after: {
+      title: 'Sub-Second Speed',
+      note: 'Headless Next.js or tuned Magento and Shopify builds, made for real-device Core Web Vitals.',
+    },
   },
   {
     now: {
-      title: 'Traffic arrives and does not buy',
-      note: 'The analytics say where people stop. They do not say why, so nothing gets fixed.',
+      title: 'Broken Inventory & ERP Syncs',
+      note: 'Manual order fixes between Magento/Shopify, warehouses, and accounting systems.',
     },
-    after: 'Checkout and search instrumented, so the drop-off has a cause you can act on.',
+    after: {
+      title: 'Automated Ops Pipelines',
+      note: 'Real-time APIs and webhooks syncing orders, ERPs, CRMs, and AWS deployments cleanly.',
+    },
   },
   {
     now: {
-      title: 'Search spends its budget on the wrong pages',
-      note: 'Facets, filters and duplicates indexed; the pages you sell from, crawled last.',
+      title: 'Generic AI Hype, Zero ROI',
+      note: 'Off-the-shelf chatbots that hallucinate instead of reading your actual catalog or PDFs.',
     },
-    after: 'A crawl and an index that match the catalogue you actually want found.',
+    after: {
+      title: 'Production-Grade AI',
+      note: 'Documented RAG search and automated PDF/OCR pipelines grounded on your live business data.',
+    },
   },
   {
     now: {
-      title: 'Stock, price and orders sync by script',
-      note: 'Integrations written one at a time, so every schema change on either side is an outage.',
+      title: 'Agency Handoff Chaos',
+      note: 'Context lost between the strategist who scoped it and junior teams touching production.',
     },
-    after:
-      'ERP and CRM integration built as a contract, with retries and a place to look when it fails.',
+    after: {
+      title: 'Direct Principal Execution',
+      note: 'One person, end to end: from platform architecture to zero-downtime launch and telemetry.',
+    },
   },
 ];
 

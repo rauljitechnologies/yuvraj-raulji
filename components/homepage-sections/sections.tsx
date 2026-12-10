@@ -274,16 +274,30 @@ export function Problems() {
     <section className="mh-sec mh-pb yr-rv" aria-labelledby="problem-h">
       <div className="mh-in">
         <div className="mh-pb-head">
-          <span className="mh-kick">The problem</span>
+          <span className="mh-kick">Diagnostic comparison</span>
           <h2 id="problem-h" className="mh-h2">
-            Does your store sound like <span className="mh-em">this?</span>
+            Is your tech stack holding back <span className="mh-em">your revenue?</span>
           </h2>
-          <p className="mh-lead">Four symptoms that come up first in almost every audit.</p>
         </div>
 
         <div className="mh-pb-card">
           <div className="mh-pb-col mh-pb-now">
-            <h3>Your platform now</h3>
+            <div className="mh-pb-top">
+              <span className="mh-pb-tag">Current Bottlenecks</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+            </div>
             <ul>
               {BEFORE_AFTER.map((row) => (
                 <li key={row.now.title}>
@@ -300,15 +314,30 @@ export function Problems() {
           </div>
 
           <div className="mh-pb-col mh-pb-after">
-            <h3>After the work</h3>
+            <div className="mh-pb-top">
+              <span className="mh-pb-tag">After My Architecture</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="12" r="9.2" />
+                <path d="m8.2 12.2 2.6 2.6 5-5.4" />
+              </svg>
+            </div>
             <ul>
               {BEFORE_AFTER.map((row) => (
-                <li key={row.after}>
+                <li key={row.after.title}>
                   <span aria-hidden="true" className="mh-pb-i">
                     ✓
                   </span>
                   <span>
-                    <strong>{row.after}</strong>
+                    <strong>{row.after.title}</strong>
+                    <p>{row.after.note}</p>
                   </span>
                 </li>
               ))}

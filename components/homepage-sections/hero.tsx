@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { STATS } from '../../lib/homepage';
+import { HERO_METRICS, STATS } from '../../lib/homepage';
 import { stackIcon } from '../../lib/stack';
 import { LOCATION, NAME } from '../../lib/identity';
 
@@ -185,17 +185,24 @@ export function Hero() {
                 the two links ending at x=1376, with the headline running the
                 full 1312 above both. */}
             <div className="mh-hero-foot">
+              {/* His own words, first person, which is what a hero lede
+                  on a personal site should be: the page is him, not a
+                  company. The platform names take weight because the
+                  sentence is read by someone checking whether their
+                  stack is on the list, not by someone reading prose.
+
+                  The one edit to what he wrote: the em dash before
+                  "helping" is a colon. `check-prohibited-titles.sh`
+                  fails the build on an em dash in marketing copy. */}
               <p className="mh-hero-lead">
-              {/* The stack names take weight, which is what the design
-                  does and what a scanning reader needs: the sentence is
-                  read by someone checking whether their platform is on
-                  the list, not by someone reading prose. */}
-              Senior software developer and technology strategist specializing in{' '}
-              <b>
-                Magento 2, Adobe Commerce, Shopify Plus, Next.js and React storefronts, Node.js APIs
-              </b>
-              , and <b>applied generative AI systems</b>.
-            </p>
+                I’m {NAME}, a Senior Software Developer and Technology Strategist specializing in{' '}
+                <b>enterprise eCommerce architecture</b> and <b>applied generative AI</b>. From
+                complex <b>Magento 2 / Adobe Commerce</b> and <b>Shopify Plus</b> builds to
+                blazing-fast <b>Next.js &amp; React storefronts</b> and <b>Node.js APIs</b>, I
+                bridge deep technical execution with business strategy: helping brands modernize
+                legacy stacks, automate operations, and ship AI systems that actually work in
+                production.
+              </p>
 
               <div className="mh-ctas">
                 <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
@@ -329,17 +336,23 @@ export function Hero() {
 
           They keep their position directly under the hero, so a reader
           still meets the proof immediately, but on their own quiet band
-          where they are read rather than crowded past. */}
+          where they are read rather than crowded past.
+
+          The four are `HERO_METRICS` in lib/homepage.ts, which is the
+          owner's own copy, rather than the first four of `CAREER_STATS`:
+          two of the four he wants here are claims about how the work is
+          done rather than counts of it, and there is nothing in the
+          record for those to derive from. */}
       <section className="mh-record yr-rv" aria-label="The record">
         <div className="mh-in">
           <ul className="mh-hero-figs">
-            {figures.map((stat) => (
-              <li key={stat.label}>
-                <Link href={stat.href ?? '/experience/'}>
-                  <span className="mh-hero-fig-v mh-count">{stat.value}</span>
-                  <span className="mh-hero-fig-l">{stat.label}</span>
-                  <span className="mh-hero-fig-n">{stat.note}</span>
-                </Link>
+            {HERO_METRICS.map((m) => (
+              <li key={m.label} className={m.accent ? 'is-accent' : undefined}>
+                <span className={m.count ? 'mh-hero-fig-v mh-count' : 'mh-hero-fig-v'}>
+                  {m.value}
+                </span>
+                <span className="mh-hero-fig-l">{m.label}</span>
+                <span className="mh-hero-fig-n">{m.note}</span>
               </li>
             ))}
           </ul>
