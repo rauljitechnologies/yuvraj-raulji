@@ -31,3 +31,7 @@ qa-screenshots/
 # Local render helpers, written by the redesign pass. Not part of the site.
 /.shot.mjs
 /.gen-portrait.mjs
+
+# Throwaway measurement scripts run against out/ during QA.
+# They are scratch, not tooling: anything worth keeping belongs in scripts/.
+.*.mjs
