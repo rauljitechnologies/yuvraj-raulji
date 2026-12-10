@@ -269,7 +269,7 @@ export function Hero() {
             {figures.map((stat) => (
               <li key={stat.label}>
                 <Link href={stat.href ?? '/experience/'}>
-                  <span className="mh-hero-fig-v">{stat.value}</span>
+                  <span className="mh-hero-fig-v mh-count">{stat.value}</span>
                   <span className="mh-hero-fig-l">{stat.label}</span>
                   <span className="mh-hero-fig-n">{stat.note}</span>
                 </Link>

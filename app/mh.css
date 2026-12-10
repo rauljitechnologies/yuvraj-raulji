@@ -1246,14 +1246,55 @@
    A 2x2 grid under the type on a phone, a single column beside it
    from 1024. Hairline-ruled rather than carded: four boxes next to a
    headline this size would read as the subject of the screen. */
+/* ── The record, as four cards ──────────────────────────────────
+
+   This was a hairline strip: a 1px grid gap with the line colour
+   showing through, which reads as a table of figures. The owner's
+   mockup gives each figure its own bordered card, and at this point
+   on the page that is the better object — the four numbers are the
+   first proof a reader meets and a table asks to be scanned rather
+   than read.
+
+   The figures count up when they scroll into view. The animation is
+   in the inline script with the reveals, so it costs no bundle, and
+   it parses the suffix rather than assuming one: "9+", "500K+" and
+   "1M+" each animate their number and keep their own tail. Under
+   `prefers-reduced-motion` the observer is never created and the
+   final value is what was server-rendered, so nothing has to be
+   undone. */
 .mh-hero-figs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
+  gap: clamp(12px, 1.4vw, 20px);
   margin: 0;
   padding: 0;
-  background: var(--mh-line);
   list-style: none;
+}
+
+.mh-hero-figs > li {
+  border: 1px solid var(--mh-line-2);
+  border-radius: var(--mh-r-tile);
+  background: color-mix(in srgb, var(--mh-card) 72%, transparent);
+  transition: border-color 0.24s var(--mh-ease);
+}
+
+.mh-hero-figs > li:hover {
+  border-color: color-mix(in srgb, var(--mh-accent) 38%, transparent);
+}
+
+.mh-hero-figs > li > a {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 100%;
+  padding: clamp(20px, 2.2vw, 28px);
+  text-decoration: none;
+}
+
+/* Tabular figures, so a number that is counting up does not shift the
+   card's width on every frame. */
+.mh-hero-fig-v {
+  font-variant-numeric: tabular-nums;
 }
 
 .mh-hero-figs li {
@@ -2240,14 +2281,28 @@
   color: var(--mh-dim);
 }
 
+/* Two panels with a gap, not one card split down the middle. The
+   mockup separates them, and separated is the honest shape: they are
+   two states of the same business, not two columns of one table. */
 .mh-pb-card {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(14px, 1.6vw, 22px);
   max-width: 1100px;
   margin: 0 auto;
-  overflow: hidden;
+}
+
+.mh-pb-col {
   border: 1px solid var(--mh-line-2);
   border-radius: var(--mh-r-tile);
+}
+
+.mh-pb-now {
+  border-color: color-mix(in srgb, #d92d3a 26%, transparent);
+}
+
+.mh-pb-after {
+  border-color: color-mix(in srgb, var(--mh-live) 30%, transparent);
 }
 
 .mh-pb-col {
@@ -2336,14 +2391,35 @@
    the card says nothing. The negative column goes neutral and the
    positive one keeps the brand: the distinction is chroma against no
    chroma, which survives at a glance and in greyscale. */
+/* ── The two sides are told apart by MEANING, not by inversion ──
+
+   This was ink against paper: the problems column on the page ground
+   and the answers column inverted to ivory. That reads as two halves
+   of a card and says nothing about which half is the bad news.
+
+   The mockup uses semantic colour and it is right to. The symptoms
+   take a rose wash and a rose mark; the answers take the live green
+   this page already owns. `--mh-live` was declared for the
+   availability dot with a note saying it stays green whatever the
+   accent does, because a status colour means something; "this is the
+   fixed state" is the same kind of claim.
+
+   Crimson is kept out of both. It is the brand's accent and it is
+   spent on the call to action at the bottom of this section, so using
+   it for the error mark here would put the loudest colour on the
+   page's worst news. */
+.mh-pb-now {
+  background: color-mix(in srgb, #d92d3a 5%, var(--mh-bg));
+}
+
 .mh-pb-now .mh-pb-i {
-  background: var(--mh-chip);
-  color: var(--mh-faint);
+  background: color-mix(in srgb, #d92d3a 16%, transparent);
+  color: color-mix(in srgb, #d92d3a 70%, var(--mh-fg));
 }
 
 .mh-pb-after .mh-pb-i {
-  background: var(--mh-accent-2);
-  color: #fff;
+  background: var(--mh-live);
+  color: #06281e;
 }
 
 .mh-pb-col li strong {
