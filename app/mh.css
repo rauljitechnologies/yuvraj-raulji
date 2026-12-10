@@ -154,7 +154,19 @@
      d3 needed no change at all: 28 at 390 and 3.2vw above it is
      already exactly what the reference sets, which is what you would
      expect from a page that used to be set in this same face. */
-  --mh-d1: clamp(54px, 10.6vw, 184px); /* the h1, once */
+  /* The ceiling is 172 and not the reference's 184, and the reason is
+     the copy rather than the scale. At 184px "Turning Ideas Into" needs
+     about 1420px and the shell is 1376, so above roughly 1620 the
+     authored two-line break collapsed into three and the block went
+     back to the thin, stepped shape this headline was rewritten to get
+     rid of. The reference's own longest line is fourteen characters
+     where ours is eighteen, so the same ceiling does not buy the same
+     composition.
+
+     172 keeps the two lines from 480 all the way to 1920 with about
+     50px of air. Holding the shape the reference HAS is worth more than
+     matching a number it happens to use. */
+  --mh-d1: clamp(54px, 10.6vw, 172px); /* the h1, once */
   --mh-d2: clamp(48px, 6.4vw, 100px); /* every section h2 */
   --mh-d3: clamp(28px, 3.2vw, 48px); /* a chapter or a step */
   --mh-d4: clamp(24px, 2.36vw, 34px); /* a card title, an FAQ question */
@@ -1029,11 +1041,16 @@
    the type column is 56% of the shell now rather than all of it, and
    "eCommerce" at 148px in that width broke to two lines. */
 /* The reference site's display line, measured rather than copied by eye.
-   At 390 it sits on a 54px floor, at 1920 on a 184px ceiling, and at
-   768, 1280 and 1440 it lands on exactly 10.60vw — three points on one
-   line, which is what tells you it is a single clamp and not a set of
-   breakpoints. Weight 600, leading 0.86, tracking -0.045em at every one
-   of those widths.
+   At 390 it sits on a 54px floor and at 768, 1280 and 1440 it lands on
+   exactly 10.60vw — three points on one line, which is what tells you
+   it is a single clamp and not a set of breakpoints. Weight 600,
+   leading 0.86, tracking -0.045em at every one of those widths.
+
+   The ceiling is 172 where the reference's is 184, and that is a copy
+   difference rather than a scale one: see the note on `--mh-d1`. At
+   184px this headline's longest line needs about 1420px against a
+   1376px shell, so above roughly 1620 the authored two-line break
+   collapsed into three.
 
    This was clamp(42px, 7vw, 128px) at 0.9 and -0.042em, which is the
    same shape one step quieter. */
@@ -1047,7 +1064,7 @@
   margin: 0;
   color: var(--mh-fg);
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(54px, 10.6vw, 184px);
+  font-size: clamp(54px, 10.6vw, 172px);
   font-weight: 600;
   line-height: 0.86;
   letter-spacing: -0.045em;

@@ -122,19 +122,26 @@ import './mh.css';
  * This file once loaded six, which is the fault the note above records;
  * matching the reference happens to move in the same direction.
  */
+/* ── No `weight` array, and that is the whole point ──────────────────
+   Listing weights makes next/font fetch a STATIC cut per weight. This
+   did, and the result was three Geist files registering as four
+   separate faces (Geist 300, 400, 500, 600) where the reference
+   registers exactly one: `Geist 300 700`, a single variable file
+   carrying the whole axis.
+
+   Every other font property on the headline already matched the
+   reference to the character. The faces did not, and a static 600 and
+   a variable axis interpolated to 600 are not required to rasterise
+   identically. Omitting `weight` is what asks for the variable file. */
 const geist = Geist({
   subsets: ['latin'],
   display: 'swap',
-  /* 300-700 variable, the same range the reference requests. One file
-     covers the display at 600 and the sentences at 400. */
-  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-display-src',
 });
 
 const geistBody = Geist({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-body-src',
 });
 

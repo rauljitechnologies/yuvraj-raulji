@@ -98,12 +98,21 @@ export function Hero() {
           </p>
 
           <h1 id="hero-title" className="mh-h1">
-            {/* The trailing space in each line is load-bearing. JSX drops
-                whitespace that spans a newline, so with the spans set to
-                `display: inline` under 560px (see app/mh.css) the lines
-                rendered as one run-together word. */}
-            <span>Turning </span>
-            <span>Ideas Into </span>
+            {/* ── Two lines, chosen by measurement ──────────────────────
+                Six break patterns were rendered at 152.64px and measured
+                against the 1312px shell. This one fills 90% of it with 9%
+                mean raggedness; the three-line set it replaces filled 74%
+                with 27%, which is why the block read thin and stepped
+                against the reference's. The one fuller option, breaking
+                after "Turning Ideas", came to 1264px on a 1312 shell and
+                left 48px of air, which is too tight to survive the widths
+                between the clamp's stops.
+
+                The trailing space on the first line is load-bearing. JSX
+                drops whitespace that spans a newline, so with the spans
+                set to `display: inline` under 560px (see app/mh.css) the
+                lines rendered as one run-together word. */}
+            <span>Turning Ideas Into </span>
             <span>
               Digital <b>Growth.</b>
             </span>
