@@ -789,13 +789,37 @@ export function Reviews() {
                 </div>
               )}
 
+              {/* ── The attribution ──────────────────────────────────
+                  An initials disc beside the name, which is the card
+                  treatment in the owner's mockup. The initials come
+                  from whatever `name` holds, so a real company name
+                  dropped into lib/testimonials.ts later produces the
+                  right disc with no change here.
+
+                  What the mockup also puts on these cards is a row of
+                  five stars on every one and a "5.0 track record"
+                  badge above them. There is no rating behind either:
+                  none of these clients scored anything, the brief
+                  rules out fabricated ratings by name, and lib/schema
+                  deliberately emits no `aggregateRating`. The disc is
+                  the part of that card that is true. */}
               <figcaption className="mh-rv-by">
                 {t.placeholder ? (
                   <span>Awaiting a real, attributable quote</span>
                 ) : (
                   <>
-                    <b>{t.name}</b>
-                    <span>{t.role}</span>
+                    <span aria-hidden="true" className="mh-rv-pic">
+                      {t.name
+                        .split(/\s+/)
+                        .slice(0, 2)
+                        .map((w) => w[0])
+                        .join('')
+                        .toUpperCase()}
+                    </span>
+                    <span className="mh-rv-who">
+                      <b>{t.name}</b>
+                      <span>{t.role}</span>
+                    </span>
                   </>
                 )}
               </figcaption>

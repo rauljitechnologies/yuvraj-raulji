@@ -4660,6 +4660,39 @@
   }
 }
 
+/* ── The review attribution ─────────────────────────────────────
+   An initials disc beside the name, from the owner's mockup. The
+   mockup also puts five stars on every card and a "5.0" badge above
+   them; there is no rating behind either, so neither is here. */
+.mh-rv-by {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mh-rv-pic {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--mh-line-2);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mh-accent) 12%, transparent);
+  color: var(--mh-accent);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mh-rv-who {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
 /* ── The About pillars ──────────────────────────────────────────
 
    Three cards under the portrait: what gets decided, who builds it,
