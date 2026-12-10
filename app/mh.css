@@ -53,6 +53,9 @@
      --ink-surface, restated here because this stylesheet is loaded on
      every route and must not depend on the order the two files land. */
   --mh-bg: #101113;
+  /* The ruled grid's ink, as an rgb triple so the alpha can be set
+     at the point of use. Light lines on the charcoal ground. */
+  --mh-grid-rgb: 243 240 235;
   --mh-fg: #f3f0eb;
   --mh-card: #17191d;
   --mh-dim: #c9c9d1; /* 11.5:1 on --mh-bg — body copy */
@@ -220,6 +223,7 @@
      through wherever a component resolved its ground from the other
      file. Two light grounds is one more than a site can have. */
   --mh-bg: #f3f0eb;
+  --mh-grid-rgb: 17 17 17;
   --mh-fg: #101113;
   --mh-card: #ffffff;
   --mh-dim: #43454d;
@@ -1025,7 +1029,19 @@
      The equivalent here is the same idea at the page's own value: a
      wide crimson bloom behind the photograph and a cooler one low and
      left, both faint enough that neither reads as a colour. */
+  /* ── The architectural grid ────────────────────────────────────
+     Two hairline gradients at a 48px pitch, which is the thing the
+     design has that a text-and-type comparison could never surface:
+     the whole screen sits on a faint ruled grid, and it is most of
+     why the ground reads as drafted rather than as a flat fill.
+
+     3% of the page ink, so it is a texture and not a table. It is
+     scoped to the hero rather than put on `body`, because every
+     section below this one lays its own cards over the ground and
+     the grid would only show in the seams. */
   background:
+    linear-gradient(to right, rgb(var(--mh-grid-rgb) / 3%) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgb(var(--mh-grid-rgb) / 3%) 1px, transparent 1px) 0 0 / 48px 48px,
     radial-gradient(52% 58% at 76% 28%, rgb(217 45 58 / 11%), transparent 70%),
     radial-gradient(44% 48% at 8% 86%, rgb(120 140 200 / 6%), transparent 72%),
     var(--mh-bg);
@@ -1448,7 +1464,10 @@
   z-index: 1;
   padding: 12px 10px 10px;
   border: 1px solid var(--mh-line-2);
-  border-radius: var(--mh-r-tile);
+  /* 30px, measured off the design. `--mh-r-tile` ceilings at 16 and
+     made the panel read as a card where the design reads as a
+     device. */
+  border-radius: 30px;
   background: var(--mh-card);
   box-shadow: var(--mh-shadow-lift);
 }
@@ -1584,8 +1603,10 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1040 / 1020;
-  border-radius: calc(var(--mh-r-tile) - 4px);
+  /* 4 / 4.35, the design's own ratio, which makes the panel 508px
+     tall at 430 wide where mine was 459. */
+  aspect-ratio: 4 / 4.35;
+  border-radius: 16px;
   object-fit: cover;
   object-position: 50% 14%;
 }
@@ -1894,7 +1915,7 @@
   }
 
   .mh-hero-shot img {
-    aspect-ratio: 1040 / 1020;
+    aspect-ratio: 4 / 4.35;
     object-position: 50% 14%;
   }
 
