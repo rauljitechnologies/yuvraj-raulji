@@ -10,7 +10,6 @@ import {
   CONTACT,
   PORTRAITS,
   PROJECTS,
-  STATS,
 } from '../../lib/homepage';
 import { CLIENTS, CLIENTS_LABEL, CLIENTS_NOTE, clientLogo, type Client } from '../../lib/clients';
 import { STACK_GROUPS, stackIcon } from '../../lib/stack';
@@ -243,12 +242,14 @@ export function Clients() {
    BELOW the claim it supports, where a reader who bounces off the
    hero never reaches it.
 
-   The data did not move: `STATS` is still lib/homepage.ts reading
+   The data did not move: it is still lib/homepage.ts reading
    lib/career.ts, and components/homepage-sections/hero.tsx takes the
    same `.slice(0, 4)`. What moved is which component renders it.
 
-   `STATS` is still imported in this file: the About plate's badge
-   reads `STATS[0]` for the years figure rather than restating it. */
+   `STATS` is no longer imported here: the About plate that read
+   `STATS[0]` for its years badge is gone, replaced by the design's
+   identity card, and the years figure now appears once on the page,
+   in the metrics strip under the hero. */
 
 /* ═══════════════════════════════════════════════════════════════
    4 — THE PROBLEM
@@ -517,111 +518,148 @@ export function SelectedWork() {
  * will check.
  */
 export function About() {
-  const years = STATS[0];
-
   return (
     <section id="about" className="mh-sec yr-rv" aria-labelledby="ab-h">
-      <div className="mh-in mh-ab">
-        {/* The plate and the pillars are one column: the portrait is the
-            person and the pillars are the terms, and a grid that treats
-            them as two siblings puts the terms under the prose instead. */}
-        <div className="mh-ab-side">
-        <div className="mh-ab-plate">
-          <Image
-            src={PORTRAITS.hero}
-            alt={`${NAME}, ${LOCATION}`}
-            width={960}
-            height={1200}
-            sizes="(max-width: 900px) 420px, 38vw"
-            loading="lazy"
-          />
-          <p className="mh-ab-badge">
-            <b>{years.value}</b>
-            <span>
-              years, continuous
-              <br />
-              professional engineering
-            </span>
-          </p>
-        </div>
+      {/* One card around the whole section, which is the design's own
+          shape: the prose and the terms are one statement about one
+          person, and two bare columns on the page ground read as two
+          unrelated blocks that happen to be adjacent. */}
+      <div className="mh-in">
+        <div className="mh-ab-card">
+          <div className="mh-ab">
+            <div className="mh-ab-body">
+              <span className="mh-kick">About • Direct Principal Ownership</span>
+              <h2 id="ab-h" className="mh-h2">
+                One person, <span className="mh-em">end to end.</span>
+              </h2>
 
-        {/* ── The three pillars ────────────────────────────────────
-            From the owner's mockup. They sit under the portrait rather
-            than beside the prose, because the prose is the story and
-            these are the terms: what gets decided, who builds it, and
-            how it is judged afterwards.
+              {/* A ruled quote rather than a hanging serif one. The rule
+                  is the only place in this section the accent appears,
+                  and it marks the sentence the rest of the column is
+                  there to support. */}
+              <blockquote className="mh-ab-quote">
+                <p>
+                  “The platform decision is the one a business cannot easily reverse. That is the
+                  part worth getting right.”
+                </p>
+              </blockquote>
 
-            The third takes the ink ground. Three identical cards read
-            as a list; one inverted says the last is the one the work is
-            measured against. */}
-        <ol className="mh-ab-pillars">
-          {ABOUT_PILLARS.map((p) => (
-            <li key={p.no} className="mh-ab-pillar mh-spot">
-              <span className="mh-ab-pillar-k">
-                <b aria-hidden="true">{p.no}</b> {p.kicker}
-              </span>
-              <h3>{p.title}</h3>
-              <p>{p.body}</p>
-            </li>
-          ))}
-        </ol>
-        </div>
+              <div className="mh-ab-copy">
+                {/* Three short paragraphs rather than two 40-word ones. The
+                    measure here is 68 characters and a 40-word sentence sets
+                    to four lines of it, which on a page whose other prose runs
+                    to two is where a reader starts skimming. Each paragraph
+                    answers one thing now: what, how, and whether I am free. */}
+                <p>
+                  Senior software developer and technology consultant, based in{' '}
+                  <strong>Vadodara, Gujarat, India</strong>. I work across Magento 2 and Adobe
+                  Commerce, Shopify and Shopify Plus, WooCommerce, headless storefronts, and the
+                  generative AI layer now sitting on top of all of them.
+                </p>
+                <p>
+                  Architecture, delivery and the measurement afterwards are one job here, so
+                  nothing is lost in the handover between the consultant who scoped it and the team
+                  that built it.
+                </p>
+                <p className="mh-ab-free">
+                  Available for project work, remote development and long-term contracts,
+                  worldwide.
+                </p>
+              </div>
 
-        <div className="mh-ab-body">
-          <span className="mh-kick">About</span>
-          <h2 id="ab-h" className="mh-h2">
-            One person, <span className="mh-em">end to end.</span>
-          </h2>
+              {/* Two, not three. The design has two here, and the résumé
+                  is linked four other times on this page, so the third
+                  button was spending the row on a link already made. */}
+              <div className="mh-ctas">
+                <Link href="/contact/" data-event="contact_cta_click" className="mh-btn">
+                  <span className="mh-roll">
+                    <span>
+                      <span>Say hello</span>
+                      <span aria-hidden="true">Say hello</span>
+                    </span>
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M21.4 2.6 11 13" />
+                    <path d="M21.4 2.6 14.8 21.4l-3.8-8.4-8.4-3.8Z" />
+                  </svg>
+                </Link>
+                <a href={CONTACT.linkedin} target="_blank" rel="noopener" className="mh-btn-2">
+                  <span className="mh-roll">
+                    <span>
+                      <span>LinkedIn ↗</span>
+                      <span aria-hidden="true">LinkedIn ↗</span>
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </div>
 
-          <div className="mh-ab-copy">
-            <p className="mh-pull">
-              “The platform decision is the one a business cannot easily reverse. That is the part
-              worth getting right.”
-            </p>
-            {/* Three short paragraphs rather than two 40-word ones. The
-                measure here is 68 characters and a 40-word sentence sets
-                to four lines of it, which on a page whose other prose runs
-                to two is where a reader starts skimming. Each paragraph
-                answers one thing now: what, how, and whether I am free. */}
-            <p>
-              Senior software developer and technology consultant, based in {LOCATION}. I work
-              across Magento 2 and Adobe Commerce, Shopify and Shopify Plus, WooCommerce, headless
-              storefronts, and the generative AI layer now sitting on top of all of them.
-            </p>
-            <p>
-              Architecture, delivery and the measurement afterwards are one job here, so nothing is
-              lost in the handover between the consultant who scoped it and the team that built it.
-            </p>
-            <p>
-              Available for project work, remote development and long-term contracts, worldwide.
-            </p>
-          </div>
-
-          <div className="mh-ctas">
-            <Link href="/contact/" data-event="contact_cta_click" className="mh-btn">
-              <span className="mh-roll">
-                <span>
-                  <span>Say hello</span>
-                  <span aria-hidden="true">Say hello</span>
+            {/* The identity card and the three terms are one column: the
+                card says who, the terms say what that buys. */}
+            <div className="mh-ab-side">
+              <div className="mh-ab-id">
+                <span className="mh-ab-id-ph">
+                  <Image
+                    src={PORTRAITS.hero}
+                    alt={`${NAME}, ${LOCATION}`}
+                    width={960}
+                    height={1200}
+                    sizes="96px"
+                    loading="lazy"
+                  />
                 </span>
-              </span>
-            </Link>
-            <a href={CONTACT.linkedin} target="_blank" rel="noopener" className="mh-btn-2">
-              <span className="mh-roll">
-                <span>
-                  <span>LinkedIn ↗</span>
-                  <span aria-hidden="true">LinkedIn ↗</span>
+                <span className="mh-ab-id-t">
+                  <span className="mh-ab-id-pill">
+                    <i aria-hidden="true" />
+                    Direct Consultant
+                  </span>
+                  <b>{NAME}</b>
+                  <span className="mh-ab-id-l">
+                    {LOCATION} • Serving US, UK, EU, UAE and IN
+                  </span>
                 </span>
-              </span>
-            </a>
-            <Link href="/resume/" className="mh-btn-2">
-              <span className="mh-roll">
-                <span>
-                  <span>Résumé</span>
-                  <span aria-hidden="true">Résumé</span>
-                </span>
-              </span>
-            </Link>
+              </div>
+
+              {/* ── The three terms ───────────────────────────────────
+                  What gets decided, who builds it, and how it is judged
+                  afterwards. The third takes the ink ground: three
+                  identical cards read as a list, and one inverted says
+                  the last is the one the work is measured against. */}
+              <ol className="mh-ab-pillars">
+                {ABOUT_PILLARS.map((p) => (
+                  <li key={p.no} className="mh-ab-pillar mh-spot">
+                    <span className="mh-ab-pillar-top">
+                      <span className="mh-ab-pillar-k">
+                        <b aria-hidden="true">{p.no}</b> · {p.kicker}
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {p.icon.map((d) => (
+                          <path key={d} d={d} />
+                        ))}
+                      </svg>
+                    </span>
+                    <h3>{p.title}</h3>
+                    <p>{p.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </div>

@@ -1046,26 +1046,39 @@ export type Chapter = {
  * The third is set on the ink ground. Three identical cards is a list;
  * one of them inverted says the last is where the work is judged.
  */
-export type Pillar = { no: string; kicker: string; title: string; body: string };
+export type Pillar = {
+  no: string;
+  kicker: string;
+  title: string;
+  body: string;
+  /** The glyph at the card's top right, as `<path d>` strings. */
+  icon: readonly string[];
+};
 
 export const ABOUT_PILLARS: readonly Pillar[] = [
   {
     no: '01',
     kicker: 'Architecture',
     title: 'Platform and system decisions',
-    body: 'Platform selection across Magento 2, Shopify Plus, WooCommerce and headless Next.js, made before a line of code is written and without a stake in the answer.',
+    body: 'Unbiased platform selection across Magento 2, Shopify Plus, WooCommerce, and headless Next.js before a single line of code is written.',
+    // A compass: the decision made before the route is taken.
+    icon: ['M12 2.8a9.2 9.2 0 1 0 0 18.4 9.2 9.2 0 0 0 0-18.4Z', 'm15.6 8.4-2 5.2-5.2 2 2-5.2 5.2-2Z'],
   },
   {
     no: '02',
     kicker: 'Delivery',
-    title: 'Nothing lost in the handover',
-    body: 'The person who scoped your ERP sync, your custom module or your retrieval pipeline is the one who builds and ships it.',
+    title: 'Zero handover loss',
+    body: 'The person who scoped your ERP sync, custom module, or RAG AI workflow is the exact senior practitioner building and shipping it.',
+    // Angle brackets: the work itself.
+    icon: ['m8 17-5-5 5-5', 'm16 7 5 5-5 5'],
   },
   {
     no: '03',
     kicker: 'Measurement',
-    title: 'Telemetry you can defend',
-    body: 'GA4, Tag Manager, Core Web Vitals and conversion tracking verified after launch, so the next step is argued from numbers rather than from opinion.',
+    title: 'Defensible telemetry and growth',
+    body: 'GA4, GTM, Core Web Vitals, GEO/AEO visibility, and conversion tracking verified post-launch so every next step pays for itself.',
+    // A trace: what the thing does once it is live.
+    icon: ['M2.8 12h4l2.4-7 4.4 14 2.4-7h4.2'],
   },
 ] as const;
 
