@@ -981,12 +981,31 @@
   margin: 0 auto;
 }
 
+/* ── The vertical rhythm ────────────────────────────────────────
+
+   Three gaps, three different sizes, and that is the point. They were
+   one value and measured 24, 24 and 26px: the chip sat as far from the
+   headline as the headline sat from the paragraph, so nothing grouped
+   and the column read as four unrelated objects stacked.
+
+   The chip belongs to the headline, so it is tight against it. The
+   paragraph is a different thought, so the break before it is twice
+   that. The buttons are the ask, so the break before them is larger
+   again. Those three distances are what make the column read as
+   heading / copy / action instead of as a list. */
 .mh-hero-say {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(18px, 2.4vh, 28px);
   min-width: 0;
+}
+
+.mh-hero-say > * + * {
+  margin-top: clamp(20px, 2.6vh, 30px);
+}
+
+.mh-hero-say .mh-h1 {
+  margin-top: clamp(14px, 1.8vh, 20px);
 }
 
 /* ── The availability line ───────────────────────────────────── */
@@ -1188,7 +1207,47 @@
   line-height: 1.5;
 }
 
-/* ── The foot row, and the figures strip ─────────────────────────
+/* ── The portrait plate ─────────────────────────────────────────
+
+   A photo panel on the page's own ground, with the crimson sitting
+   behind it as a sliver down two edges rather than as a frame: the
+   offset pseudo-element is the page's existing plate device, and one
+   red object at the edge of a photograph is enough.
+
+   `aspect-ratio` rather than a height, so the panel cannot change
+   shape between the three image cuts, and `object-position: 50% 12%`
+   because the crop that matters is the face, which sits high in a
+   1040x1456 frame. */
+.mh-hero-shot {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 440px;
+  margin-left: auto;
+}
+
+.mh-hero-shot::before {
+  position: absolute;
+  z-index: 0;
+  border-radius: var(--mh-r-tile);
+  background: var(--mh-grad);
+  content: '';
+  inset: 26px -18px -18px 26px;
+}
+
+.mh-hero-shot img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1040 / 1240;
+  border-radius: var(--mh-r-tile);
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* ── The composition, and the figures strip ──────────────────────
 
    The hero was a two-column grid: type on the left, the four figures in
    a 430px column on the right. It is one column now, because the
@@ -1224,8 +1283,75 @@
 }
 
 @media (min-width: 1024px) {
+  /* Two columns for the type and the photograph, and the figures run
+     the full width underneath both. The photo column is clamped rather
+     than fractional so the type column cannot be squeezed by it at any
+     width between 1024 and 1920. */
+  .mh-hero-inner {
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 31vw, 440px);
+    grid-template-areas:
+      'say shot'
+      'figs figs';
+    gap: clamp(40px, 5vw, 72px) clamp(40px, 5vw, 80px);
+    align-items: center;
+  }
+
+  .mh-hero-say {
+    grid-area: say;
+  }
+
+  .mh-hero-shot {
+    grid-area: shot;
+  }
+
   .mh-hero-figs {
+    grid-area: figs;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* The headline shares the row with a photograph now, so it cannot
+     take the 10.6vw it takes when it has the whole shell. 7vw is the
+     size at which the authored two-line break still holds in the type
+     column: at 1440 that column is about 790px and "Turning Ideas
+     Into" needs 7.72px of width per point of size, so 100px fits and
+     the 172px ceiling would not. */
+  .mh-hero-say .mh-h1 {
+    font-size: clamp(44px, 7vw, 104px);
+  }
+
+  /* ── Filling the column ───────────────────────────────────────
+     The photograph is 550px tall and the text came to 413, so the text
+     column floated in the middle of its row with 69px of dead space
+     above and below it and the hero read as unfilled. Measured, not
+     guessed.
+
+     `stretch` makes the column the row's full height and the content
+     sits at the TOP of it, so the chip lines up with the top edge of
+     the photograph and whatever slack is left falls under the buttons
+     in one place. Top-aligned with the slack below reads as a
+     composition; centred with half the slack above and half below is
+     what read as unfilled.
+
+     The break before the paragraph is a clamp and not `auto`. Pinning
+     the buttons to the bottom was tried and it put the whole 119px
+     surplus into that one gap: 141px between a headline and its own
+     paragraph is not a break, it is a hole. 72px is the ceiling at
+     which the two still read as one thought. */
+  .mh-hero-say {
+    align-self: stretch;
+    justify-content: flex-start;
+  }
+
+  .mh-hero-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(20px, 2.6vh, 32px);
+    margin-top: clamp(28px, 5vh, 56px);
+  }
+
+  .mh-hero-foot .mh-hero-lead {
+    flex: 0 0 auto;
+    max-width: 44ch;
   }
 
   .mh-hero-fig-n {

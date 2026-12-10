@@ -1,5 +1,7 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { STATS } from '../../lib/homepage';
+import { LOCATION, NAME } from '../../lib/identity';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -156,6 +158,29 @@ export function Hero() {
         {/* Every figure links to the page that evidences it, which is what
             `STAT_LINKS` exists for. A number on a personal site that cannot
             be checked is a number nobody believes. */}
+        {/* ── The portrait ─────────────────────────────────────────────
+            `yr-portrait-*`, not `PORTRAITS.hero`: there are two source
+            photographs in the repo and the About plate already uses the
+            other one, so the hero does not open with the same picture the
+            page repeats two sections later.
+
+            Three cuts and a `sizes` that states the real box. The plate is
+            about 300px at 1024 and 440px at 1920, so a DPR-2 phone needs
+            around 880 and the 1040 covers it; the 480 genuinely serves the
+            narrow stacked layout rather than being skipped. It is the LCP
+            candidate on this screen alongside the headline, so it is
+            `priority` and not lazy. */}
+        <div className="mh-hero-shot">
+          <Image
+            src="/assets/home/yr-portrait-1040.webp"
+            alt={`${NAME}, ${LOCATION}`}
+            width={1040}
+            height={1456}
+            sizes="(max-width: 1023px) 320px, (max-width: 1440px) 34vw, 440px"
+            priority
+          />
+        </div>
+
         <ul className="mh-hero-figs" aria-label="The record">
           {figures.map((stat) => (
             <li key={stat.label}>
