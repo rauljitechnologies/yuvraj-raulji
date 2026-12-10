@@ -17,7 +17,7 @@ import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
 import Link from 'next/link';
-import { WorkCarousel, type WorkItem } from './interactive';
+import { StoryRail, WorkCarousel, type WorkItem } from './interactive';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -402,57 +402,24 @@ export function Services() {
           </p>
         </div>
 
-        {/* ── Six cards on a rail ──────────────────────────────────
-            This was `StoryRail`, a client component that dimmed five of
-            the six chapters and lit the one nearest the middle of the
-            viewport as you scrolled. It read as five greyed-out
-            paragraphs, and the owner's mockup makes the same six a row
-            of cards with every one legible. It is right: these are six
-            services, not one story with five footnotes.
+        {/* ── Six chapters on a thread ─────────────────────────────
+            Back to the rail, which is what the reference does and what
+            the owner asked for after a spell as a horizontal row of
+            cards. The row was more legible per card and shipped no
+            JavaScript; what it lost was the thing this section is for.
 
-            Server-rendered, so the whole section ships no JavaScript
-            where it used to ship an IntersectionObserver and a state
-            hook. The rail is `scroll-snap-type: x mandatory`, which
-            gets a trackpad, a touch drag, a keyboard and a screen
-            reader's own navigation for free; the two arrows are a
-            delegated handler in the inline script for the desktop
-            mouse that has none of those. */}
-        <div className="mh-sg-rail-wrap">
-          <ol className="mh-sg-rail" id="sv-rail">
-            {CHAPTERS.map((chapter, k) => (
-              <li key={chapter.name} className="mh-sg-card mh-spot">
-                <span className="mh-sg-no" aria-hidden="true">
-                  {String(k + 1).padStart(2, '0')}
-                </span>
-                <span className="mh-chapter">Chapter {k + 1} · {chapter.name}</span>
-                <h3>{chapter.title}</h3>
-                <p>
-                  {chapter.body.map((part, j) =>
-                    typeof part === 'string' ? (
-                      part
-                    ) : (
-                      <Link key={j} href={part.href}>
-                        {part.text}
-                      </Link>
-                    ),
-                  )}
-                </p>
-              </li>
-            ))}
-          </ol>
+            Six cards side by side are six services to choose between.
+            Six chapters threaded on one line, with the line filling as
+            you descend, are one story about a business over time, and
+            the order is the argument: build it, get it found, get
+            traffic, convert, measure, grow. The dimming is what makes
+            a reader read it in that order rather than scan it.
 
-          {/* `type="button"` and `aria-controls`: these scroll a list, they
-              do not submit or navigate. Hidden from a touch device, which
-              already has the gesture. */}
-          <div className="mh-sg-nav" aria-hidden="true">
-            <button type="button" className="mh-sg-arrow" data-rail="sv-rail" data-dir="-1">
-              <span className="sr-only">Previous chapter</span>←
-            </button>
-            <button type="button" className="mh-sg-arrow" data-rail="sv-rail" data-dir="1">
-              <span className="sr-only">Next chapter</span>→
-            </button>
-          </div>
-        </div>
+            The cost is an IntersectionObserver and a state hook. With
+            no script, or under `prefers-reduced-motion`, every chapter
+            renders at full opacity with the whole rail drawn, which is
+            a perfectly good section. */}
+        <StoryRail chapters={CHAPTERS} />
       </div>
     </section>
   );
