@@ -2148,10 +2148,13 @@
      this is the same face doing the same job one size down. 21px with
      default leading read as a paragraph in bold rather than as a
      heading. */
-  font-size: clamp(24px, 2.1vw, 32px);
+  /* The reference's own form heading, "Let's start with you": 24px at
+     390, 34px at 1440, leading 1.05, tracking -0.04em. Same role, same
+     numbers. */
+  font-size: clamp(24px, 2.36vw, 34px);
   font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
 }
 
 .yr-step-head p {

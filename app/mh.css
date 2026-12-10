@@ -132,12 +132,32 @@
   --mh-r-tile: clamp(12px, 1.3vw, 16px);
   --mh-section: clamp(80px, 10vw, 150px);
 
-  /* The display scale. Four steps, all clamped, all tracked tight: this
-     page is set to be read from further away than an interior page. */
-  --mh-d1: clamp(48px, 10.6vw, 184px); /* the h1, once */
-  --mh-d2: clamp(40px, 6vw, 92px); /* every section h2 */
+  /* ── The display scale, cloned from the reference ──────────────
+     Four steps, all clamped, all tracked tight. Every number below
+     was read off mdsajibfreelancer.com with a headless browser at
+     390 and 1440 — every heading element on the page, grouped by
+     distinct computed style — rather than estimated from a
+     screenshot. The vw figure in each is the slope those two points
+     describe.
+
+     The reference has no h4, h5 or h6 anywhere. It has one h1, eight
+     distinct h2 treatments and four h3s, which is a display SCALE
+     used per section rather than a size per tag. These four steps are
+     that scale; which heading tag takes which step is a decision the
+     section makes.
+
+       d1   54 -> 10.6vw -> 184   lh 0.86   the h1, once
+       d2   48 ->  6.4vw -> 100   lh 0.88   a section's display line
+       d3   28 ->  3.2vw ->  48   lh 0.95   a chapter or a step
+       d4   24 -> 2.36vw ->  34   lh 1.05   a card title, a form step
+
+     d3 needed no change at all: 28 at 390 and 3.2vw above it is
+     already exactly what the reference sets, which is what you would
+     expect from a page that used to be set in this same face. */
+  --mh-d1: clamp(54px, 10.6vw, 184px); /* the h1, once */
+  --mh-d2: clamp(48px, 6.4vw, 100px); /* every section h2 */
   --mh-d3: clamp(28px, 3.2vw, 48px); /* a chapter or a step */
-  --mh-d4: clamp(19px, 1.7vw, 24px); /* a card title, an FAQ question */
+  --mh-d4: clamp(24px, 2.36vw, 34px); /* a card title, an FAQ question */
   /* A figure set as a graphic. The longest value is "500K+" — five
      glyphs at roughly 0.56em each after the -0.045em tracking, so about
      2.8em wide — and the tile it sits in is 343px at 1440 minus 80px of
@@ -242,6 +262,10 @@
    The reference design sets these at 11px; 11px is not the exemption, and
    scripts/qa-screenshots.mjs reads every computed font size on the page and
    reports anything under the floor that is not this. */
+/* 0.22em, which is the reference's eyebrow exactly: 12px, Geist Mono,
+   weight 500, uppercase, tracked 0.22em. Its SECOND mono label, an 11px
+   400 at 0.14em, is the one this used to match; the 0.14em was the
+   smaller of the two labels applied to the role of the larger. */
 .mh-kick {
   display: block;
   margin: 0;
@@ -250,17 +274,20 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
 /* Every section heading on the page. One class, one clamp. */
+/* 0.88 and -0.045em. The reference sets its display h2s between 0.86
+   and 0.88 and tracks every one of them at -0.045em, the same tracking
+   as its h1; 0.92 was a step looser than any of them. */
 .mh-h2 {
   margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: var(--mh-d2);
   font-weight: 600;
-  line-height: 0.92;
+  line-height: 0.88;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
@@ -3184,22 +3211,20 @@
 
 /* The display faces at their floor size. See the note on `.mh-h1`.
 
-   `.mh-h1` is NOT in this block any more. Opening a display line's
-   leading and tracking as it gets small is the ordinary move and it is
-   what this did, to 0.95 and -0.03em under 700px. The reference the
-   owner asked to match does not: measured at 390 it holds 0.86 and
-   -0.045em, the same numbers it uses at 1920. This override, and a
-   second one in the 1100px block, were between the headline and that
-   match at exactly one width, which is the kind of thing only a
-   width-by-width comparison finds. The other faces keep their floor
-   settings; only the headline was specified. */
+   Neither `.mh-h1` nor `.mh-h2` is in this block any more, and the
+   reason is the same for both. Opening a display line's leading and
+   tracking as it gets small is the ordinary move, and this did it: the
+   h1 to 0.95 and -0.03em, the h2 to 1.0 and -0.03em. The reference does
+   not. Measured at 390 its h1 holds 0.86 and -0.045em, the same numbers
+   it uses at 1920, and its display h2s sit between 0.86 and 0.95 with
+   -0.045em on every one of them.
+
+   Both overrides were between a heading and its match at exactly one
+   width out of the ones sampled, which is the kind of thing only a
+   width-by-width comparison finds and the reason this was measured at
+   two widths rather than one. The faces below keep their floor
+   settings; only the two display lines were specified. */
 @media (width <= 700px) {
-
-  .mh-h2 {
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-
   .mh-sg-story h3,
   .mh-step h3,
   .mh-bt-title {
