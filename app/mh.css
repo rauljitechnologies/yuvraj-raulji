@@ -521,21 +521,24 @@
   object-fit: cover;
 }
 
-/* The name in the crimson at 800, after the portrait.
+/* The name in the page's own ink at 800, after the portrait.
 
-   `--mh-accent` on the dark scope is #F85460, not the brand's plain
-   #D92D3A — it is the opened-up cut that exists so SMALL text can
-   clear the floor on this ground, and it measures 5.78:1 here against
-   the plain crimson's 3.95:1.
+   It was `--mh-accent` — #F85460 on charcoal, #B91F2D on paper — and
+   the owner asked for black. The token is `--mh-fg` rather than a
+   literal #000, because it has to answer for both grounds: on the
+   light scope it resolves to #101113, which is the black that was
+   asked for, and on the charcoal default it resolves to the ivory,
+   because black on #101113 is a wordmark nobody can read.
 
-   That matters for what the weight is doing. An earlier note here
-   claimed 700 was structural, on the grounds that #D92D3A only passes
-   as "large text" (14pt bold) and would fail at 400. It reads well
-   and it was wrong about the colour: at 5.78:1 this passes AA at any
-   size and any weight. The weight is a design choice, which is what
-   the owner asked for, and nothing is propping it up. */
+   Contrast goes up, not down: 16.3:1 on the charcoal against the
+   accent's 5.78:1. The crimson is still in the header — it is the
+   accent on the current nav link and on the enquire button — so the
+   bar keeps the brand colour and the name stops competing with it.
+
+   The weight stays at 800: it was a design choice rather than
+   something propping the colour up, and it still is. */
 .mh-logo-text {
-  color: var(--mh-accent);
+  color: var(--mh-fg);
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 20px;
   /* 800, Manrope's heaviest cut and the one type calls Black. The
