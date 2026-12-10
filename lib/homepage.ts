@@ -971,6 +971,41 @@ export type Chapter = {
  * build on one that does not, which is the check that stops this list
  * drifting as the service pages are renamed.
  */
+/**
+ * The three pillars under the About portrait.
+ *
+ * From the owner's mockup, which states the offer as architecture,
+ * delivery and measurement rather than as a list of technologies. That
+ * is the right division for this page: the technologies are already
+ * eight sections away in their own block, and what a buyer is deciding
+ * here is whether one person can carry a project end to end.
+ *
+ * The third is set on the ink ground. Three identical cards is a list;
+ * one of them inverted says the last is where the work is judged.
+ */
+export type Pillar = { no: string; kicker: string; title: string; body: string };
+
+export const ABOUT_PILLARS: readonly Pillar[] = [
+  {
+    no: '01',
+    kicker: 'Architecture',
+    title: 'Platform and system decisions',
+    body: 'Platform selection across Magento 2, Shopify Plus, WooCommerce and headless Next.js, made before a line of code is written and without a stake in the answer.',
+  },
+  {
+    no: '02',
+    kicker: 'Delivery',
+    title: 'Nothing lost in the handover',
+    body: 'The person who scoped your ERP sync, your custom module or your retrieval pipeline is the one who builds and ships it.',
+  },
+  {
+    no: '03',
+    kicker: 'Measurement',
+    title: 'Telemetry you can defend',
+    body: 'GA4, Tag Manager, Core Web Vitals and conversion tracking verified after launch, so the next step is argued from numbers rather than from opinion.',
+  },
+] as const;
+
 export const CHAPTERS: readonly Chapter[] = [
   {
     name: 'Build',

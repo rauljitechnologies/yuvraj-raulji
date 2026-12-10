@@ -1,5 +1,6 @@
 import { LOCATION, NAME } from '../../lib/identity';
 import {
+  ABOUT_PILLARS,
   APPROACH,
   APPROACH_DELIVERABLE,
   BEFORE_AFTER,
@@ -492,6 +493,10 @@ export function About() {
   return (
     <section id="about" className="mh-sec yr-rv" aria-labelledby="ab-h">
       <div className="mh-in mh-ab">
+        {/* The plate and the pillars are one column: the portrait is the
+            person and the pillars are the terms, and a grid that treats
+            them as two siblings puts the terms under the prose instead. */}
+        <div className="mh-ab-side">
         <div className="mh-ab-plate">
           <Image
             src={PORTRAITS.hero}
@@ -509,6 +514,28 @@ export function About() {
               professional engineering
             </span>
           </p>
+        </div>
+
+        {/* ── The three pillars ────────────────────────────────────
+            From the owner's mockup. They sit under the portrait rather
+            than beside the prose, because the prose is the story and
+            these are the terms: what gets decided, who builds it, and
+            how it is judged afterwards.
+
+            The third takes the ink ground. Three identical cards read
+            as a list; one inverted says the last is the one the work is
+            measured against. */}
+        <ol className="mh-ab-pillars">
+          {ABOUT_PILLARS.map((p) => (
+            <li key={p.no} className="mh-ab-pillar mh-spot">
+              <span className="mh-ab-pillar-k">
+                <b aria-hidden="true">{p.no}</b> {p.kicker}
+              </span>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))}
+        </ol>
         </div>
 
         <div className="mh-ab-body">

@@ -4660,6 +4660,91 @@
   }
 }
 
+/* ── The About pillars ──────────────────────────────────────────
+
+   Three cards under the portrait: what gets decided, who builds it,
+   how it is judged. From the owner's mockup, which states the offer
+   that way rather than as a list of technologies; the technologies
+   already have their own block eight sections down, and what a buyer
+   is deciding here is whether one person carries a project end to end.
+
+   The third is inverted. Three identical cards read as a list; one on
+   the ink ground says the last is the one the work is measured
+   against. */
+.mh-ab-side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.mh-ab-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mh-ab-pillar {
+  padding: clamp(16px, 1.8vw, 22px);
+  border: 1px solid var(--mh-line-2);
+  border-radius: var(--mh-r-card);
+  background: color-mix(in srgb, var(--mh-card) 70%, transparent);
+}
+
+.mh-ab-pillar-k {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--mh-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mh-ab-pillar-k b {
+  color: var(--mh-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-ab-pillar h3 {
+  margin: 8px 0 5px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.mh-ab-pillar p {
+  margin: 0;
+  color: var(--mh-dim);
+  font-size: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* The last one on the ink ground. `--mh-inv-*` flips with the theme,
+   so on paper this is the charcoal card and on charcoal it is the
+   ivory one: in both it is the one that is not like the other two. */
+.mh-ab-pillar:last-child {
+  border-color: transparent;
+  background: var(--mh-inv-bg);
+  color: var(--mh-inv-fg);
+}
+
+.mh-ab-pillar:last-child .mh-ab-pillar-k {
+  color: var(--mh-inv-dim);
+}
+
+.mh-ab-pillar:last-child p {
+  color: var(--mh-inv-dim);
+}
+
 /* ═══════════════════════════════════════════════════════════════
    THE SERVICE RAIL
    ═══════════════════════════════════════════════════════════════
