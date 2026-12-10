@@ -1001,15 +1001,24 @@
    The ceiling came down 148px to 128px when the right column arrived:
    the type column is 56% of the shell now rather than all of it, and
    "eCommerce" at 148px in that width broke to two lines. */
+/* The reference site's display line, measured rather than copied by eye.
+   At 390 it sits on a 54px floor, at 1920 on a 184px ceiling, and at
+   768, 1280 and 1440 it lands on exactly 10.60vw — three points on one
+   line, which is what tells you it is a single clamp and not a set of
+   breakpoints. Weight 600, leading 0.86, tracking -0.045em at every one
+   of those widths.
+
+   This was clamp(42px, 7vw, 128px) at 0.9 and -0.042em, which is the
+   same shape one step quieter. */
 .mh-h1 {
   max-width: 14ch;
   margin: 0;
   color: var(--mh-fg);
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(42px, 7vw, 128px);
+  font-size: clamp(54px, 10.6vw, 184px);
   font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.042em;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
 }
 
 .mh-h1 span {
@@ -1035,12 +1044,14 @@
 
 /* ── The lede ────────────────────────────────────────────────── */
 
+/* The reference's body step: 17px floor, 1.35vw, 20px ceiling, leading
+   1.5 flat. Measured at the same five widths as the display line. */
 .mh-hero-lead {
   max-width: 50ch;
   margin: 0;
   color: var(--mh-dim);
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: 1.6;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.5;
 }
 
 .mh-ctas {
@@ -1151,10 +1162,17 @@
 /* ── Narrow ──────────────────────────────────────────────────── */
 
 @media (max-width: 700px) {
+  /* Only the measure cap comes off here now.
+
+     The leading and tracking used to open up on small screens, to 0.98
+     and -0.028em, which is the ordinary thing to do: tight display
+     settings that read at 128px get cramped at 54. The reference does
+     not do it. Measured at 390 it holds 0.86 and -0.045em, the same
+     numbers it uses at 1920, and the owner asked for that typography
+     exactly. Overriding them here left the one width that did not
+     match. */
   .mh-h1 {
     max-width: none;
-    line-height: 0.98;
-    letter-spacing: -0.028em;
   }
 
   .mh-ctas .mh-btn,
@@ -3164,12 +3182,18 @@
   }
 }
 
-/* The display faces at their floor size. See the note on `.mh-h1`. */
+/* The display faces at their floor size. See the note on `.mh-h1`.
+
+   `.mh-h1` is NOT in this block any more. Opening a display line's
+   leading and tracking as it gets small is the ordinary move and it is
+   what this did, to 0.95 and -0.03em under 700px. The reference the
+   owner asked to match does not: measured at 390 it holds 0.86 and
+   -0.045em, the same numbers it uses at 1920. This override, and a
+   second one in the 1100px block, were between the headline and that
+   match at exactly one width, which is the kind of thing only a
+   width-by-width comparison finds. The other faces keep their floor
+   settings; only the headline was specified. */
 @media (width <= 700px) {
-  .mh-h1 {
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-  }
 
   .mh-h2 {
     line-height: 1;

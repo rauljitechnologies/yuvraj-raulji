@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Serif, Inter, JetBrains_Mono, Manrope } from 'next/font/google';
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import Script from 'next/script';
 import { UIProvider } from '../components/ui-context';
 import { GA_MEASUREMENT_ID, SITE_URL } from '../lib/site';
@@ -95,29 +95,55 @@ import './mh.css';
  * swap from costing layout shift. CLS measured 0 before this change and has
  * to stay there.
  */
-const manrope = Manrope({
+/**
+ * ── Geist for both roles, which is one face fewer, not one more ─────────
+ *
+ * Manrope set the display and Inter set the sentences. The owner asked for
+ * the typography of a reference site to be matched exactly, and that site
+ * runs Geist for BOTH, with Geist Mono for its labels.
+ *
+ * Measured off the reference at five widths rather than eyeballed:
+ *
+ *   display   Geist 600, clamp(54px, 10.6vw, 184px), line-height 0.86,
+ *             letter-spacing -0.045em. The floor binds at 390 and the
+ *             ceiling at 1920; 768, 1280 and 1440 all land on exactly
+ *             10.60vw, which is what identifies it as one clamp and not
+ *             a set of breakpoints.
+ *   body      Geist 400, clamp(17px, 1.35vw, 20px), line-height 1.5.
+ *   labels    Geist Mono 500, uppercase, tracked.
+ *
+ * Both roles keep their own CSS variable. `--font-display-src` and
+ * `--font-body-src` now resolve to the same family, and that is the point
+ * of leaving them separate: every rule in four stylesheets still says which
+ * ROLE it is setting, so giving the display its own face again later is a
+ * change to this file alone rather than a search across the site.
+ *
+ * The face count goes from three to two, and the request count with it.
+ * This file once loaded six, which is the fault the note above records;
+ * matching the reference happens to move in the same direction.
+ */
+const geist = Geist({
   subsets: ['latin'],
   display: 'swap',
-  /* Variable 200-800 in one file. The display line is set at 200, a section
-     heading at 700, and the emphasis half of a heading at 800; narrowing
-     this to static cuts would be three requests instead of one. */
+  /* 300-700 variable, the same range the reference requests. One file
+     covers the display at 600 and the sentences at 400. */
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-display-src',
 });
 
-const inter = Inter({
+const geistBody = Geist({
   subsets: ['latin'],
   display: 'swap',
-  /* Variable 100-900. Body is 400, emphasis and buttons 500. */
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-body-src',
 });
 
-const jetbrains = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
   display: 'swap',
-  /* One cut. The guideline sets labels, eyebrows and tags at 500 and
-     nothing else uses this face, so the other eight weights would be bytes
-     on the critical path for nothing. */
-  weight: ['500'],
+  /* Two cuts, as the reference loads: 400 for the smaller labels and 500
+     for the eyebrows the guideline sets at that weight. */
+  weight: ['400', '500'],
   variable: '--font-mono-src',
 });
 
@@ -159,7 +185,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable} ${jetbrains.variable} ${instrument.variable}`}
+      className={`${geist.variable} ${geistBody.variable} ${geistMono.variable} ${instrument.variable}`}
     >
       <body className="bg-ground text-ink font-body overflow-x-hidden">
         {/* The GTM noscript iframe stood here. It went with the container.
