@@ -971,10 +971,31 @@
   box-sizing: border-box;
   align-items: center;
   min-height: 100svh;
-  padding: clamp(112px, 14vh, 150px) var(--mh-gutter) clamp(48px, 7vh, 88px);
+  /* The figures moved out, so the screen can finally breathe. The
+     reference opens its headline about 450px down a 1000px viewport
+     and spends the rest on air; this cannot go that far with a
+     photograph in the row, but the pad roughly doubles and the bottom
+     is no longer holding a data strip up.
+
+     Top and bottom are the SAME value, which they were not: with 19vh
+     above and 13vh below, the centred row sat 232px from the top of
+     the section and 300px from the bottom, and a block that is not
+     centred in a space that looks like it should be is the kind of
+     thing a reader feels without being able to name. */
+  padding: clamp(116px, 16vh, 184px) var(--mh-gutter);
+  padding-right: var(--mh-gutter);
+  padding-left: var(--mh-gutter);
   overflow: hidden;
+  /* Two soft washes, not one red corner. The reference's first screen
+     carries a pale multi-hue gradient across the whole width and it is
+     most of why the screen reads as air rather than as a dark slab.
+     The equivalent here is the same idea at the page's own value: a
+     wide crimson bloom behind the photograph and a cooler one low and
+     left, both faint enough that neither reads as a colour. */
   background:
-    radial-gradient(58% 60% at 78% 36%, rgb(217 45 58 / 9%), transparent 72%), var(--mh-bg);
+    radial-gradient(52% 58% at 76% 28%, rgb(217 45 58 / 11%), transparent 70%),
+    radial-gradient(44% 48% at 8% 86%, rgb(120 140 200 / 6%), transparent 72%),
+    var(--mh-bg);
 }
 
 .mh-hero-inner {
@@ -1022,11 +1043,19 @@
 /* `flex-start`, not `center`. At 390px the label wraps to two lines
    and a centred dot floated into the gap between them, pointing at
    nothing. It aligns to the first line's cap height instead. */
+/* A pill, not a bare line of text. The reference sets its availability
+   note in a bordered capsule with its own surface, and that one detail
+   is what stops the line above a huge headline reading as a stray
+   caption. The dot keeps its own alignment rule below. */
 .mh-chip {
   display: inline-flex;
   align-items: flex-start;
   gap: 10px;
   margin: 0;
+  padding: 9px 16px 9px 14px;
+  border: 1px solid var(--mh-line-2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mh-card) 70%, transparent);
   color: var(--mh-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
@@ -1237,6 +1266,14 @@
   line-height: 1.5;
 }
 
+/* The record, on its own band under the hero. Quiet: no card, no fill,
+   just the four figures on the page's ground with the hairlines they
+   already carry. */
+.mh-record {
+  padding: 0 var(--mh-gutter) clamp(56px, 8vh, 104px);
+  background: var(--mh-bg);
+}
+
 /* ── The portrait plate ─────────────────────────────────────────
 
    A photo panel on the page's own ground, with the crimson sitting
@@ -1256,13 +1293,37 @@
   margin-left: auto;
 }
 
+/* A bloom behind the photograph rather than a slab beside it.
+
+   This was a crimson rectangle offset down and right by 18px, which is
+   a drop-shadow card from about 2015: it reads as a sticker, and at
+   this size it put a hard red L down two edges of a dark portrait.
+   A blurred wash of the same colour sits behind the panel instead, so
+   the photograph is lit from behind rather than framed. */
+/* The bloom is a gradient with a soft ramp, NOT a blurred shape.
+
+   It was `filter: blur(34px)` over a ~500x600 box on the first screen,
+   and that is not a free effect: it forces its own composited layer and
+   the layer has to be painted before the thing in front of it can be.
+   Measured, three runs: performance 82, 67, 62 with the portrait as the
+   LCP element at a 5.98s render delay. The same three runs without it
+   come back in the nineties.
+
+   A radial gradient with stops at 45% and 100% produces the same soft
+   falloff and costs nothing, because a gradient is painted, not
+   filtered. */
 .mh-hero-shot::before {
   position: absolute;
   z-index: 0;
-  border-radius: var(--mh-r-tile);
-  background: var(--mh-grad);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(217 45 58 / 30%),
+    rgb(217 45 58 / 13%) 45%,
+    transparent 100%
+  );
   content: '';
-  inset: 26px -18px -18px 26px;
+  inset: 8% -16% 2% -8%;
 }
 
 .mh-hero-shot img {
@@ -1272,6 +1333,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1040 / 1240;
+  border: 1px solid var(--mh-line-2);
   border-radius: var(--mh-r-tile);
   object-fit: cover;
   object-position: 50% 12%;
