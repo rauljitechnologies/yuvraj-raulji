@@ -196,12 +196,13 @@ export function Hero() {
                   fails the build on an em dash in marketing copy. */}
               <p className="mh-hero-lead">
                 I’m {NAME}, a Senior Software Developer and Technology Strategist specializing in{' '}
-                <b>enterprise eCommerce architecture</b> and <b>applied generative AI</b>. From
-                complex <b>Magento 2 / Adobe Commerce</b> and <b>Shopify Plus</b> builds to
-                blazing-fast <b>Next.js &amp; React storefronts</b> and <b>Node.js APIs</b>, I
-                bridge deep technical execution with business strategy: helping brands modernize
-                legacy stacks, automate operations, and ship AI systems that actually work in
-                production.
+                <b>enterprise eCommerce architecture</b>, <b>headless commerce</b>, and{' '}
+                <b>applied generative AI systems</b>. From scalable{' '}
+                <b>Magento 2 / Adobe Commerce</b> and <b>Shopify Plus</b> development to
+                high-performance <b>Next.js and React storefronts</b> and custom{' '}
+                <b>Node.js APIs</b>, I help brands modernize legacy tech stacks, streamline
+                operations, and deploy production-ready AI automation that drives measurable
+                revenue growth.
               </p>
 
               <div className="mh-ctas">
