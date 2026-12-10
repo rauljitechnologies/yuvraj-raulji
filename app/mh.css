@@ -2352,11 +2352,25 @@
   background: linear-gradient(180deg, var(--mh-bg), var(--mh-chip));
 }
 
+/* ── The split, and why it moved ────────────────────────────────
+
+   It was a 480px heading column, a 96px gap and whatever was left for
+   the questions, which at 1440 gave the questions 746px of a 1312px
+   shell. That reads as cramped for two reasons at once: the questions
+   are the content and they had 57% of the row, and the heading column
+   ran out of things to say about a third of the way down, so the
+   section's left side was mostly empty while its right side was
+   wrapping.
+
+   The heading column is now 400px and the gap 72px, which puts the
+   questions at about 840 — a fifth wider — and the heading type is
+   stepped down to match the narrower column rather than being left to
+   wrap into three lines in it. */
 .mh-fq-in {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: clamp(40px, 6vw, 96px);
+  gap: clamp(36px, 4.6vw, 72px);
   max-width: var(--mh-shell);
   margin: 0 auto;
 }
@@ -2365,12 +2379,28 @@
   display: flex;
   flex: 1 1 340px;
   flex-direction: column;
-  gap: 20px;
-  max-width: 480px;
+  gap: 18px;
+  /* `max-width` is what actually sets the column, not the basis: it grows
+     into the free space, hits 400 and freezes, and the questions take the
+     rest. Dropping the grow instead would leave it at its 340px basis and
+     make the 400 dead. */
+  max-width: 400px;
+}
+
+/* The display line is `--mh-d2` everywhere else, which ceilings at
+   92px and needs about 460px to set "Before you" on one line. In a
+   400px column that wraps to three lines and the lockup falls apart,
+   so this heading takes its own ceiling. */
+.mh-fq-l .mh-h2 {
+  font-size: clamp(36px, 4.4vw, 64px);
+}
+
+.mh-fq-l .mh-lead {
+  font-size: 16px;
 }
 
 .mh-fq-r {
-  flex: 1.4 1 480px;
+  flex: 1 1 560px;
   min-width: 0;
   border-top: 1px solid var(--mh-line-2);
 }
