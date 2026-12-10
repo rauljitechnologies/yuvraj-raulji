@@ -2456,32 +2456,18 @@
   transform: rotate(45deg);
 }
 
-/* 62ch, and the number is measured rather than chosen by feel.
+/* The answer runs the full width of the questions column.
 
-   The answer sits in a 1.4fr column of a 1376px shell, so at 1440px
-   it ran to 690px — 85 characters at this size and face. Comfortable
-   reading is 45 to 75; past about 80 the eye loses the start of the
-   next line on the return sweep, which is the one readability fault a
-   reader feels without being able to name it.
+   It was capped at 50ch — about 65 characters in Geist, which is the
+   comfortable end of the reading-measure range. The cap is off by
+   choice: these answers are two or three sentences, not prose a
+   reader settles into, and a short paragraph floating in the left
+   half of an 846px column read as unfinished next to the question
+   above it, which runs the full width.
 
-   ── Why the number is 50 and not 65 ───────────────────────────
-
-   `ch` is the advance of the digit ZERO, not of an average
-   character, and the two are only close in a monospace. Measured in
-   Geist on this page, a box of 62ch holds 74 characters of real
-   lowercase prose: the digit is about 1.3 times the average letter,
-   so the familiar "65ch for 65 characters" rule overshoots by nearly
-   a third in this face. 50ch is the value that actually produces a
-   65-character line here, and it was arrived at by rendering the
-   page and counting rather than by trusting the unit's name.
-
-   (app/globals.css sets `--measure: 65ch` for the other 85 routes
-   and has the same overshoot. Out of scope here, worth knowing.)
-
-   The 56px right padding stays on top of it: it keeps the last line
-   clear of the open/close sign in the column beside it. */
+   The 56px right padding stays: it keeps the last line clear of the
+   open/close sign in the column beside it. */
 .mh-fq-r details p {
-  max-width: 50ch;
   margin: 0;
   padding: 0 56px 26px 0;
   color: var(--mh-dim);
