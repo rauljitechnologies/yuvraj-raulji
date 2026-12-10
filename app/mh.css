@@ -1037,8 +1037,13 @@
 
    This was clamp(42px, 7vw, 128px) at 0.9 and -0.042em, which is the
    same shape one step quieter. */
+/* No measure cap. It was 14ch, which at the d1 ceiling is about 1060px
+   and broke "Building Digital Commerce That Drives Growth." over five
+   lines in a column it was already sharing with the figures. The
+   reference runs its headline across the whole 1312px shell and sets it
+   in three authored lines; this one does the same, and the three spans
+   in hero.tsx are those lines. */
 .mh-h1 {
-  max-width: 14ch;
   margin: 0;
   color: var(--mh-fg);
   font-family: var(--font-display), system-ui, sans-serif;
@@ -1166,19 +1171,44 @@
   line-height: 1.5;
 }
 
-/* ── The two-column composition ──────────────────────────────── */
+/* ── The foot row, and the figures strip ─────────────────────────
+
+   The hero was a two-column grid: type on the left, the four figures in
+   a 430px column on the right. It is one column now, because the
+   headline is the thing this screen is for and a 430px neighbour was
+   taking a third of its width: at the d1 ceiling that meant five lines
+   where the reference sets three.
+
+   So the reference's composition instead. The headline runs the full
+   shell. Below it one row holds the lede on the left at its own measure
+   and the two buttons pushed to the right edge. The figures keep their
+   place on the first screen but as a strip underneath, four across,
+   which is also where they read as a row of proof rather than as a
+   sidebar. */
+.mh-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(20px, 3vw, 40px);
+  width: 100%;
+}
+
+.mh-hero-foot .mh-hero-lead {
+  /* 500px is the reference's own measure for this paragraph, and it is
+     what keeps the row a row: unconstrained the lede would take the
+     whole width and push the buttons onto a line of their own. */
+  flex: 1 1 340px;
+  max-width: 500px;
+}
+
+.mh-hero-foot .mh-ctas {
+  flex: 0 0 auto;
+}
 
 @media (min-width: 1024px) {
-  .mh-hero-inner {
-    /* The figures column is clamped rather than fractional so the type
-       column cannot be squeezed by it at any width between 1024 and
-       1376. */
-    grid-template-columns: minmax(0, 1fr) clamp(290px, 31vw, 430px);
-    gap: clamp(40px, 5vw, 80px);
-  }
-
   .mh-hero-figs {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .mh-hero-fig-n {

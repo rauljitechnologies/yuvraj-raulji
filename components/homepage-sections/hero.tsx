@@ -109,29 +109,38 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="mh-hero-lead">
-            I am a Software Developer and Technology Strategist specializing in eCommerce
-            development, web application architecture and digital technology solutions.
-          </p>
+          {/* ── The foot row ─────────────────────────────────────────
+              The lede and the buttons share one row below the headline,
+              the lede held to its own measure on the left and the buttons
+              pushed to the shell's right edge. That is the reference's
+              composition, measured at 1440: a 500px paragraph at x=64 and
+              the two links ending at x=1376, with the headline running the
+              full 1312 above both. */}
+          <div className="mh-hero-foot">
+            <p className="mh-hero-lead">
+              I am a Software Developer and Technology Strategist specializing in eCommerce
+              development, web application architecture and digital technology solutions.
+            </p>
 
-          <div className="mh-ctas">
-            <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
-              <span className="mh-roll">
-                <span>
-                  <span>Start a project</span>
-                  <span aria-hidden="true">Start a project</span>
+            <div className="mh-ctas">
+              <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
+                <span className="mh-roll">
+                  <span>
+                    <span>Start a project</span>
+                    <span aria-hidden="true">Start a project</span>
+                  </span>
                 </span>
-              </span>
-            </Link>
+              </Link>
 
-            <Link href="/work/" data-event="cta_click" className="mh-btn-2 mh-btn--lg">
-              <span className="mh-roll">
-                <span>
-                  <span>View my work</span>
-                  <span aria-hidden="true">View my work</span>
+              <Link href="/work/" data-event="cta_click" className="mh-btn-2 mh-btn--lg">
+                <span className="mh-roll">
+                  <span>
+                    <span>View my work</span>
+                    <span aria-hidden="true">View my work</span>
+                  </span>
                 </span>
-              </span>
-            </Link>
+              </Link>
+            </div>
           </div>
         </div>
 
