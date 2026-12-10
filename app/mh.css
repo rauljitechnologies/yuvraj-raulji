@@ -1079,12 +1079,31 @@
   min-width: 0;
 }
 
-.mh-hero-say > * + * {
-  margin-top: clamp(20px, 2.6vh, 30px);
+/* ── Ported from the design, value for value ────────────────────
+
+   Its left column spaces itself with a margin under each block rather
+   than one gap between all of them, and the four numbers are not the
+   same: 24 under the chip, 24 under the headline, 32 under the lede,
+   40 under the buttons, then a 20px pad above the rule the stack row
+   sits on.
+
+   Measured against mine before this: 19 / 41 / 33 / 213. The last one
+   is the one you could see — the stack row sat two hundred pixels
+   below the buttons because it was inheriting a flex gap meant for
+   something else. */
+.mh-hero-say > .mh-chip {
+  margin-bottom: 24px;
 }
 
+/* 40, not the design's 24. The design's own H1 ends on a gradient
+   swash drawn UNDER the baseline of "Digital Growth."; ours does not,
+   so the measured 24 reads tight where the design's reads open. */
 .mh-hero-say .mh-h1 {
-  margin-top: clamp(14px, 1.8vh, 20px);
+  margin-bottom: 40px;
+}
+
+.mh-hero-foot .mh-hero-lead {
+  margin-bottom: 0;
 }
 
 /* ── The availability line ───────────────────────────────────── */
@@ -1101,7 +1120,10 @@
   align-items: flex-start;
   gap: 10px;
   margin: 0;
-  padding: 9px 16px 9px 14px;
+  /* 6px/14px and 0.05em of tracking, lifted off the design: the pill
+     was 602px wide against its 536 almost entirely on letter-spacing,
+     and 36.5 tall against its 30.5 on the vertical padding. */
+  padding: 6px 14px;
   border: 1px solid color-mix(in srgb, var(--mh-live) 32%, transparent);
   border-radius: 999px;
   /* Tinted with the live green rather than the card colour. The dot
@@ -1111,11 +1133,10 @@
      used: it is the accent, and availability is a status. */
   background: color-mix(in srgb, var(--mh-live) 9%, transparent);
   color: color-mix(in srgb, var(--mh-live) 30%, var(--mh-fg));
-  color: var(--mh-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -1457,12 +1478,15 @@
   inset: -6% -18% 0 -12%;
 }
 
-/* The window. A hairline, a radius and a title bar, so the photograph
-   reads as something on a screen rather than as a pasted rectangle. */
+/* The window. A hairline and a radius, so the photograph reads as a
+   mounted plate rather than as a pasted rectangle. The browser chrome
+   that used to sit on top of it — three dots, the address, a time
+   zone — came off: a fake title bar is the tell that reads as a
+   generated mockup, and the portrait is stronger without it. */
 .mh-hero-frame {
   position: relative;
   z-index: 1;
-  padding: 12px 10px 10px;
+  padding: 10px;
   border: 1px solid var(--mh-line-2);
   /* 30px, measured off the design. `--mh-r-tile` ceilings at 16 and
      made the panel read as a card where the design reads as a
@@ -1470,63 +1494,6 @@
   border-radius: 30px;
   background: var(--mh-card);
   box-shadow: var(--mh-shadow-lift);
-}
-
-/* The title bar. A real one has an address in it, and that is what
-   makes this read as a window rather than as three dots glued to a
-   photograph. The right-hand slot carries the time zone, which is the
-   fact an international visitor is actually weighing. */
-.mh-hero-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 4px 10px;
-}
-
-.mh-hero-dots {
-  display: flex;
-  flex: none;
-  gap: 7px;
-}
-
-.mh-hero-dots i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--mh-line-2);
-}
-
-
-.mh-hero-url {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  flex: 1 1 auto;
-  justify-content: center;
-  color: var(--mh-dim);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-}
-
-/* The live dot, not a padlock. The mockup puts a shield here; a shield
-   claims a security property, and what is true and worth saying is
-   that the person behind the address is taking work. */
-.mh-hero-url i {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--mh-live);
-}
-
-.mh-hero-tz {
-  flex: none;
-  color: var(--mh-faint);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.08em;
 }
 
 /* ── The dock ───────────────────────────────────────────────────
@@ -1590,13 +1557,6 @@
   .mh-hero-dock b {
     display: none;
   }
-}
-
-/* One of the three carries the accent. Three identical grey dots is a
-   decoration; one live one is the same device the rest of the page
-   uses for a status. */
-.mh-hero-dots i:first-child {
-  background: var(--mh-accent-2);
 }
 
 .mh-hero-frame img {
@@ -1665,22 +1625,6 @@
   gap: 2px;
 }
 
-/* On the dark pill the globe is the live green, the same mark the
-   availability dot it replaced was carrying. */
-.mh-hero-card-globe {
-  display: grid;
-  width: 15px;
-  height: 15px;
-  flex: none;
-  place-items: center;
-  color: var(--mh-live);
-}
-
-.mh-hero-card-globe svg {
-  width: 15px;
-  height: 15px;
-}
-
 .mh-hero-card b {
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 12px;
@@ -1706,31 +1650,6 @@
   right: -12%;
 }
 
-/* Outside the frame, under its bottom-left corner. It sat at
-   `bottom: 6%` INSIDE the panel and collided with the dock, which is
-   pinned 18px from the same edge: two objects claiming one corner.
-   Inverted as well, so the three badges are not three identical
-   cards. */
-.mh-hero-card--c {
-  right: auto;
-  bottom: -20px;
-  left: 6%;
-  flex-direction: row;
-  align-items: center;
-  gap: 9px;
-  border-left-color: transparent;
-  background: var(--mh-inv-bg);
-  color: var(--mh-inv-fg);
-}
-
-.mh-hero-card--c b {
-  color: var(--mh-inv-fg);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
 .mh-hero-card-dot {
   width: 7px;
   height: 7px;
@@ -1751,12 +1670,6 @@
   }
 }
 
-@media (width <= 640px) {
-  .mh-hero-card--c {
-    display: none;
-  }
-}
-
 /* ── Core expertise ─────────────────────────────────────────────
    One wrapping row: a label, then six marks with their names. The
    marks are 16px because that is the size the files are drawn to
@@ -1765,9 +1678,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 9px 14px;
-  margin: clamp(22px, 3vh, 34px) 0 0;
-  padding-top: clamp(18px, 2.2vh, 24px);
+  gap: 8px 14px;
+  margin: 40px 0 0;
+  padding-top: 20px;
   border-top: 1px solid var(--mh-line);
 }
 
@@ -1930,14 +1843,16 @@
      column: at 1440 that column is about 790px and "Turning Ideas
      Into" needs 7.72px of width per point of size, so 100px fits and
      the 172px ceiling would not. */
-  /* 64px at 1440, which is the size in the owner's design, measured
-     off it rather than chosen. 4.45vw is the slope that lands there,
-     and the floor is its own mobile step. The headline was 101px; at
-     that size it dominated a screen the design balances between the
-     type and the panel, and the lede and the buttons read as
-     afterthoughts beneath it. */
+  /* 64px, leading 1.06, tracking -0.03em: the design's own three
+     numbers. The leading and tracking had been 0.94 and -0.045em,
+     taken from a DIFFERENT reference site earlier in this work, and
+     they are tighter than this design sets. At 1.06 the descender
+     collision those tight values were guarding against cannot happen
+     either, so the guard goes with them. */
   .mh-hero-say .mh-h1 {
     font-size: clamp(36px, 4.45vw, 64px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
   }
 
   /* ── Filling the column ───────────────────────────────────────
@@ -1973,8 +1888,8 @@
   .mh-hero-foot {
     flex-direction: column;
     align-items: flex-start;
-    gap: clamp(22px, 3vh, 34px);
-    margin-top: clamp(26px, 4vh, 40px);
+    gap: 32px;
+    margin-top: 0;
   }
 
   .mh-hero-foot .mh-hero-lead {
@@ -1993,8 +1908,63 @@
   /* 500 on the secondary, which is what the design sets. The shared
      button rule is 600 and stays 600 everywhere else; this is scoped
      to the hero row. */
+  /* px-7 py-3.5 rounded-2xl in the design: 28px of side padding, 14
+     of top and bottom, a 16px radius and a 52px box. Mine were 60px
+     tall with a 12px radius. */
+  /* px-7 py-3.5 rounded-2xl text-base, read off the design. The roll
+     wrapper caps its own line box at 1.25em, so the 24px line the
+     design gets from `leading-normal` has to be set on the roll, not
+     on the button, or the box lands 2px short. */
+  .mh-hero-foot .mh-btn,
+  .mh-hero-foot .mh-btn-2 {
+    height: auto;
+    min-height: 0;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 16px;
+    font-size: 16px;
+  }
+
+  .mh-hero-foot .mh-roll {
+    height: 24px;
+    line-height: 24px;
+  }
+
+  /* 16px, the size the design's lucide glyphs render at. */
+  .mh-hero-foot .mh-btn svg,
+  .mh-hero-foot .mh-btn-2 svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+  }
+
+  .mh-hero-foot .mh-btn:hover svg {
+    transform: translateX(4px);
+  }
+
+  .mh-hero-foot .mh-btn-2:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mh-hero-foot .mh-btn svg,
+    .mh-hero-foot .mh-btn-2 svg {
+      transition: none;
+    }
+
+    .mh-hero-foot .mh-btn:hover svg,
+    .mh-hero-foot .mh-btn-2:hover svg {
+      transform: none;
+    }
+  }
+
   .mh-hero-foot .mh-btn-2 {
     font-weight: 500;
+  }
+
+  .mh-hero-foot .mh-ctas {
+    gap: 14px;
   }
 
   .mh-hero-fig-n {

@@ -124,11 +124,12 @@ const ICON_LAYERS = [
 
 const ICON_AWARD = ['M12 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z', 'm8.6 13.4-1.1 8.1L12 19l4.5 2.5-1.1-8.1'] as const;
 
-const ICON_GLOBE = [
-  'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z',
-  'M2 12h20',
-  'M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20Z',
-] as const;
+/* The two arrows the design puts inside its buttons: a right arrow on
+   the filled one and an up-right one on the outline, which is the
+   convention for "this goes somewhere else on the site". */
+const ICON_ARROW = ['M5 12h14', 'm13 6 6 6-6 6'] as const;
+
+const ICON_ARROW_UP = ['M7 17 17 7', 'M8 7h9v9'] as const;
 
 export function Hero() {
   /* Four, not five. `CAREER_STATS` has a fifth — "40+ Brands Served" —
@@ -190,8 +191,10 @@ export function Hero() {
                   read by someone checking whether their platform is on
                   the list, not by someone reading prose. */}
               Senior software developer and technology strategist specializing in{' '}
-              <b>Magento 2, Adobe Commerce, Shopify Plus, Next.js storefronts</b>, and{' '}
-              <b>applied generative AI systems</b>.
+              <b>
+                Magento 2, Adobe Commerce, Shopify Plus, Next.js and React storefronts, Node.js APIs
+              </b>
+              , and <b>applied generative AI systems</b>.
             </p>
 
               <div className="mh-ctas">
@@ -202,6 +205,7 @@ export function Hero() {
                       <span aria-hidden="true">Book a Strategy Call</span>
                     </span>
                   </span>
+                  <CardIcon d={ICON_ARROW} />
                 </Link>
 
                 <Link href="/work/" data-event="cta_click" className="mh-btn-2 mh-btn--lg">
@@ -211,30 +215,31 @@ export function Hero() {
                       <span aria-hidden="true">View my work</span>
                     </span>
                   </span>
+                  <CardIcon d={ICON_ARROW_UP} />
                 </Link>
               </div>
             </div>
+
+            {/* ── Core expertise ───────────────────────────────────────────
+                Six marks under the buttons, which is the row in the mockup.
+                They are the SVGs already in public/assets/stack serving the
+                technology block further down the page, so this costs six
+                files of about a kilobyte each and no new asset.
+
+                Names beside the marks, not marks alone. A logo row with no
+                words is a guessing game for anyone who does not already know
+                the ecosystem, and the people reading this row are deciding
+                whether to enquire. */}
+            <p className="mh-hero-stack">
+              <span className="mh-hero-stack-l">Core Stack:</span>
+              {CORE_STACK.map((t) => (
+                <span key={t.label} className="mh-hero-stack-i">
+                  <img src={stackIcon(t.icon)} alt="" aria-hidden="true" width={16} height={16} />
+                  {t.label}
+                </span>
+              ))}
+            </p>
           </div>
-
-          {/* ── Core expertise ───────────────────────────────────────────
-              Six marks under the buttons, which is the row in the mockup.
-              They are the SVGs already in public/assets/stack serving the
-              technology block further down the page, so this costs six
-              files of about a kilobyte each and no new asset.
-
-              Names beside the marks, not marks alone. A logo row with no
-              words is a guessing game for anyone who does not already know
-              the ecosystem, and the people reading this row are deciding
-              whether to enquire. */}
-          <p className="mh-hero-stack">
-            <span className="mh-hero-stack-l">Core Stack:</span>
-            {CORE_STACK.map((t) => (
-              <span key={t.label} className="mh-hero-stack-i">
-                <img src={stackIcon(t.icon)} alt="" aria-hidden="true" width={16} height={16} />
-                {t.label}
-              </span>
-            ))}
-          </p>
 
           {/* Every figure links to the page that evidences it, which is what
               `STAT_LINKS` exists for. A number on a personal site that cannot
@@ -259,26 +264,6 @@ export function Hero() {
             <span aria-hidden="true" className="mh-hero-ribbon" />
 
             <div className="mh-hero-frame">
-              {/* The title bar carries what a real one does: the dots, the
-                  address, and where the person answering it is. The
-                  mockup puts a shield beside the URL; this uses the
-                  page's own live dot instead, because the shield claims
-                  a security property and the dot states availability,
-                  which is the thing that is actually true. */}
-              <div className="mh-hero-bar">
-                <span aria-hidden="true" className="mh-hero-dots">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className="mh-hero-url">
-                  <i aria-hidden="true" />
-                  yuvrajraulji.com
-                </span>
-                <span aria-hidden="true" className="mh-hero-tz">
-                  IST • Worldwide
-                </span>
-              </div>
               {/* A plain <img> with its own srcset, not next/image, for the
                   reason written over the client grid in ./sections.tsx:
                   `output: 'export'` turns the optimiser off, so next/image
@@ -329,19 +314,6 @@ export function Hero() {
                 <b>{STATS[3].value} SKUs Scaled</b>
                 <span>IBM GenAI Certified</span>
               </span>
-            </p>
-            {/* The third badge overhangs the foot of the frame rather
-                than sitting inside it, which is where the mockup puts
-                it and, more to the point, where it is not on top of the
-                dock. It carries the location and the reach, because
-                that is the question an overseas buyer has about a
-                person in Vadodara and the answer is on the first
-                screen rather than three sections down. */}
-            <p className="mh-hero-card mh-hero-card--c">
-              <span className="mh-hero-card-globe" aria-hidden="true">
-                <CardIcon d={ICON_GLOBE} />
-              </span>
-              <b>Vadodara, India • Available Worldwide</b>
             </p>
           </div>
 
