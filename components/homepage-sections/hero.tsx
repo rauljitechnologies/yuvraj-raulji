@@ -148,7 +148,7 @@ export function Hero() {
                 first screen can carry. */}
             <p className="mh-chip">
               <span aria-hidden="true" className="mh-pulse" />
-              Available for project work, remote development and long-term contracts
+              Available for project work, remote development & long-term contracts
             </p>
 
             <h1 id="hero-title" className="mh-h1">
@@ -198,8 +198,8 @@ export function Hero() {
                 <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
                   <span className="mh-roll">
                     <span>
-                      <span>Book a strategy call</span>
-                      <span aria-hidden="true">Book a strategy call</span>
+                      <span>Book a Strategy Call</span>
+                      <span aria-hidden="true">Book a Strategy Call</span>
                     </span>
                   </span>
                 </Link>
@@ -227,7 +227,7 @@ export function Hero() {
               the ecosystem, and the people reading this row are deciding
               whether to enquire. */}
           <p className="mh-hero-stack">
-            <span className="mh-hero-stack-l">Core stack</span>
+            <span className="mh-hero-stack-l">Core Stack:</span>
             {CORE_STACK.map((t) => (
               <span key={t.label} className="mh-hero-stack-i">
                 <img src={stackIcon(t.icon)} alt="" aria-hidden="true" width={16} height={16} />
@@ -276,7 +276,7 @@ export function Hero() {
                   yuvrajraulji.com
                 </span>
                 <span aria-hidden="true" className="mh-hero-tz">
-                  IST · Worldwide
+                  IST • Worldwide
                 </span>
               </div>
               {/* A plain <img> with its own srcset, not next/image, for the
@@ -301,9 +301,9 @@ export function Hero() {
               <p className="mh-hero-dock">
                 <span>
                   <i aria-hidden="true" />
-                  Next.js · Magento 2 · Shopify Plus
+                  Next.js • Magento 2 • Shopify Plus
                 </span>
-                <b>End to end</b>
+                <b>End to End</b>
               </p>
             </div>
 
@@ -313,7 +313,7 @@ export function Hero() {
               </span>
               <span className="mh-hero-card-t">
                 <b>{STATS[0].value} Years Exp.</b>
-                <span>Senior architect</span>
+                <span>Senior Architect</span>
               </span>
             </p>
             <p className="mh-hero-card mh-hero-card--b">
@@ -326,8 +326,8 @@ export function Hero() {
                     count from lib/career.ts, and the certification is
                     IBM with AcceleratorX, November 2026, recorded in
                     lib/certifications.ts. */}
-                <b>{STATS[3].value} SKUs scaled</b>
-                <span>IBM GenAI certified</span>
+                <b>{STATS[3].value} SKUs Scaled</b>
+                <span>IBM GenAI Certified</span>
               </span>
             </p>
             {/* The third badge overhangs the foot of the frame rather
@@ -341,9 +341,7 @@ export function Hero() {
               <span className="mh-hero-card-globe" aria-hidden="true">
                 <CardIcon d={ICON_GLOBE} />
               </span>
-              <b>
-                {LOCATION.split(',')[0]}, India · available worldwide
-              </b>
+              <b>Vadodara, India • Available Worldwide</b>
             </p>
           </div>
 
