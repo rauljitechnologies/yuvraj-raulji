@@ -177,7 +177,7 @@ function TechExpertise() {
 
       <div className="mh-tech-grid yr-rv-group">
         {STACK_GROUPS.map((g) => (
-          <section key={g.group} className="mh-tech-group yr-rv" aria-labelledby={`tg-${g.group}`}>
+          <section key={g.group} className="mh-tech-group mh-spot yr-rv" aria-labelledby={`tg-${g.group}`}>
             <h4 id={`tg-${g.group}`} className="mh-tech-name">
               {g.group}
             </h4>
@@ -596,7 +596,7 @@ export function Process() {
           <div className="mh-in">
             <ol className="mh-pc-rail">
               {APPROACH.map((step) => (
-                <li key={step.no} className="mh-step">
+                <li key={step.no} className="mh-step mh-spot">
                   <div className="mh-step-top">
                     <span aria-hidden="true" className="mh-step-no">
                       {step.no}
@@ -694,7 +694,7 @@ export function Reviews() {
           {TESTIMONIALS.map((t) => (
             <figure
               key={t.id}
-              className="mh-rv-card"
+              className="mh-rv-card mh-spot"
               data-empty={t.placeholder ? 'true' : undefined}
             >
               {t.placeholder ? (
@@ -831,7 +831,7 @@ export function Notes() {
 
         <div className="mh-bt-list">
           {posts.map((post) => (
-            <Link key={post.slug} href={`/insights/${post.slug}/`} className="mh-bt-card">
+            <Link key={post.slug} href={`/insights/${post.slug}/`} className="mh-bt-card mh-spot">
               <span className="mh-bt-img">
                 {post.img ? (
                   <Image

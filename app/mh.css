@@ -4583,3 +4583,63 @@
     --mh-ft-line: 1;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   THE SPOTLIGHT
+   ═══════════════════════════════════════════════════════════════
+
+   A soft radial of the accent that follows the pointer across a
+   card. It is the one effect from the owner's mockup that earns its
+   keep: it marks which card the pointer is on, which a page of
+   same-sized cards otherwise leaves to a border colour.
+
+   Three things make it cheap enough to put on the first screen.
+
+   It is painted, not filtered: a radial-gradient, where the mockup's
+   sibling effects used `backdrop-filter` and `blur()`. A 34px blur on
+   this page cost 25 Lighthouse points when it was tried on the hero.
+
+   It is driven by two custom properties and nothing else, so a
+   pointer move writes two values and triggers no layout and no style
+   recalculation beyond this element's own background.
+
+   And it is gated on `pointer: fine`. On a touch screen there is no
+   hovering pointer to follow, so the rule does not exist there rather
+   than being painted and never seen.
+
+   The cursor ring, the 3D tilt and the magnetic buttons from the same
+   mockup are deliberately NOT here. They run a rAF loop or a pointer
+   handler on every frame, do nothing at all on touch, and this page
+   is already missing its LCP target by 1.3s. */
+@media (pointer: fine) {
+  .mh-spot {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .mh-spot::before {
+    position: absolute;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(217 45 58 / 13%),
+      transparent 64%
+    );
+    content: '';
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s var(--mh-ease);
+    pointer-events: none;
+  }
+
+  .mh-spot:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-spot::before {
+    transition: none;
+  }
+}
