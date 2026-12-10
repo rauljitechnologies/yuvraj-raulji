@@ -1244,9 +1244,16 @@
    instead of a hard edge. `.mh-cl` already clips its overflow, so
    the negative margin cannot put a scrollbar on the document. */
 .mh-cl-wall {
+  /* One gap, declared once and used in three places: between the
+     tiles, between the rows, and as the trailing pad that carries the
+     gap BETWEEN the two copies of a set. The seamless loop depends on
+     those last two being the same number, so they cannot be allowed
+     to drift apart as separate literals. */
+  --mh-cl-gap: clamp(12px, 1.4vw, 22px);
+
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--mh-cl-gap);
   width: auto;
   margin-inline: calc(var(--mh-gutter) * -1);
   /* Both ends dissolve rather than cutting. 7% is enough to finish a
@@ -1304,14 +1311,14 @@
 
 /* The trailing padding is not decoration: it carries the gap BETWEEN
    the two sets. With the gap only between tiles, a set is 16 tiles +
-   15 gaps and -50% of the track lands 10px off, which is a visible
+   15 gaps and -50% of the track lands one gap off, which is a visible
    jump once a loop. With it, each set is exactly 16 × (tile + gap)
    and the two halves are identical. */
 .mh-cl-set {
   display: flex;
-  gap: 10px;
+  gap: var(--mh-cl-gap);
   margin: 0;
-  padding: 0 10px 0 0;
+  padding: 0 var(--mh-cl-gap) 0 0;
   list-style: none;
 }
 
@@ -1353,15 +1360,20 @@
 
    So each cell is a white card. Forty-eight of them is a bright block
    on a charcoal page and that is the trade: this section is the
-   page's proof, and proof you cannot read is decoration. The 10px gap
-   is doing real work — at 1px the tiles merge into one white slab, and
-   at 10px they read as forty-eight separate marks. */
+   page's proof, and proof you cannot read is decoration. The gap is
+   doing real work — at 1px the tiles merge into one white slab, and
+   it was 10px, which separated them without letting the charcoal
+   actually read between them. At 22px the ground shows through and
+   the wall is forty-eight marks rather than one bright slab. */
 .mh-cl-cell {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: clamp(74px, 7.6vw, 104px);
-  padding: 14px clamp(12px, 1.6vw, 22px);
+  /* Room around the mark, not just between the tiles. A logo set
+     against the tile's edge reads as a cropped image; this is the
+     white margin a brand sheet would put around it. */
+  padding: 18px clamp(16px, 1.9vw, 28px);
   border-radius: var(--mh-r-card);
   background: #fff;
   transition:
