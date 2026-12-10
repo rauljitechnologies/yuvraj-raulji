@@ -304,12 +304,17 @@ export function ProjectForm({
           the step changes so the new heading is announced, but it must not sit
           in the Tab order on the way back. */}
       <div ref={stepRef} tabIndex={-1} className="yr-step-head">
-        <h3>{step === 1 ? 'What are you building?' : 'How do I reach you?'}</h3>
-        <p>
-          {step === 1
-            ? 'The service and a few lines about the work. Everything else on this step is optional.'
-            : 'Name and email are all I need. The rest helps me answer with something specific.'}
-        </p>
+        <span className="yr-step-no" aria-hidden="true">
+          {step === 1 ? '01' : '02'}
+        </span>
+        <div>
+          <h3>{step === 1 ? 'What are you building?' : 'How do I reach you?'}</h3>
+          <p>
+            {step === 1
+              ? 'The service and a few lines about the work. Everything else on this step is optional.'
+              : 'Name and email are all I need. The rest is what lets me answer with something specific rather than a rate.'}
+          </p>
+        </div>
       </div>
 
       {/* Both steps stay MOUNTED and the inactive one is hidden.
@@ -531,7 +536,7 @@ export function ProjectForm({
 
         <p className="yr-form-note">
           {step === 1 ? (
-            'Replies within 24 hours on business days.'
+            'One more step. Replies within 24 hours on business days.'
           ) : (
             <>
               Your details go to one inbox and are used only to answer this enquiry. See the{' '}

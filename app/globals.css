@@ -2119,20 +2119,57 @@
   border-radius: 4px;
 }
 
+/* The numeral is the structure, and it is here because the content IS a
+   sequence: step one has to happen before step two, and that is the one
+   fact a reader needs that the heading alone does not carry. It is the
+   same device the process section uses, at the size this context can
+   afford. */
+.yr-step-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.yr-step-no {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
 .yr-step-head h3 {
   margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 21px;
+  /* 0.86 and -0.045em, the display settings the headline uses, because
+     this is the same face doing the same job one size down. 21px with
+     default leading read as a paragraph in bold rather than as a
+     heading. */
+  font-size: clamp(24px, 2.1vw, 32px);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
 
 .yr-step-head p {
-  max-width: 54ch;
-  margin: 7px 0 0;
+  max-width: 52ch;
+  margin: 10px 0 0;
   font-size: 15px;
   line-height: 1.55;
-  opacity: 0.65;
+  opacity: 0.6;
+}
+
+@media (width <= 560px) {
+  .yr-step-head {
+    gap: 12px;
+  }
+
+  .yr-step-no {
+    font-size: 30px;
+  }
 }
 
 /* ── The optional half ─────────────────────────────────────── */
@@ -2186,6 +2223,22 @@
   text-transform: none;
 }
 
+/* Under 560 the label and its parenthetical were two narrow columns
+   fighting for a 290px row, so "ADD CONTEXT" broke over two lines beside
+   a note breaking over two of its own. The row wraps instead and the
+   note takes a line of its own, indented past the marker so it still
+   reads as belonging to the label above it. */
+@media (width <= 560px) {
+  .yr-more summary {
+    flex-wrap: wrap;
+  }
+
+  .yr-more summary span {
+    flex: 1 1 100%;
+    padding-left: 27px;
+  }
+}
+
 .yr-more summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -2194,12 +2247,17 @@
 
 /* ── The controls ──────────────────────────────────────────── */
 
+/* The controls sit on their own rule, so the form has a bottom edge
+   rather than trailing off into the page. */
 .yr-form-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 18px;
-  padding-top: var(--sp-tight);
+  margin-top: var(--sp-tight);
+  padding-top: var(--sp-card);
+  border-top: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 .yr-form-go {

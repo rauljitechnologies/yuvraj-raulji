@@ -531,10 +531,20 @@ export function ChoiceGroup({
   const errId = `${name}-error`;
   const hintId = `${name}-hint`;
 
-  const box =
-    variant === 'card'
-      ? 'items-start gap-2.5 rounded-lg px-3.5 py-3 text-[15px] leading-[1.35]'
-      : 'items-center gap-2 rounded-full px-3.5 py-2 text-[14px] leading-[1.2]';
+  /* ── One shape, two sizes ────────────────────────────────────────────
+
+     The service list was an `auto-fit` card grid and it was the worst
+     thing on the form. Fourteen labels of very different lengths in equal
+     columns gives ragged two and three line cards, a last row of two with
+     a hole where the fifteenth would be, and a large radio dot on every
+     one that makes the whole set read as a checkbox list rather than as a
+     choice between services.
+
+     A wrapping row of chips has none of those problems: a chip is as wide
+     as its own words, the rows fill themselves, and there is no empty cell
+     to explain. `card` is the same chip one step larger, for the group
+     that is the most important question on its step. */
+  const chip = variant === 'card' ? 'px-4 py-2.5 text-[15px]' : 'px-3.5 py-2 text-[13.5px]';
 
   return (
     <fieldset
@@ -559,23 +569,14 @@ export function ChoiceGroup({
       </legend>
 
       {hint ? (
-        <p
-          id={hintId}
-          className={`m-0 mb-3 font-manrope text-small font-normal leading-[1.5] ${t.hint}`}
-        >
+        <p id={hintId} className={`m-0 mb-3 font-manrope text-small font-normal leading-[1.5] ${t.hint}`}>
           {hint}
         </p>
       ) : null}
 
-      <div
-        className={
-          variant === 'card'
-            ? 'grid gap-2 [grid-template-columns:repeat(auto-fit,minmax(min(196px,100%),1fr))]'
-            : 'flex flex-wrap gap-2'
-        }
-      >
+      <div className="flex flex-wrap gap-2">
         {options.map((o) => (
-          <label key={o} className="relative cursor-pointer">
+          <label key={o} className="cursor-pointer">
             <input
               type="radio"
               name={name}
@@ -584,36 +585,28 @@ export function ChoiceGroup({
               onChange={() => onChange(o)}
               className="peer sr-only"
             />
-            {/* Every `peer-checked:` below is written as an arbitrary
-                DESCENDANT variant, `[&>span]`, and that is not style. Tailwind
-                compiles `peer-checked:x` to `.peer:checked ~ .x`, a SIBLING
-                selector, so it reaches this span and stops: the mark inside it
-                is a descendant and silently never changed. Written as
-                `peer-checked:[&>span]:…` the rule becomes
-                `.peer:checked ~ .y > span`, which does reach it. */}
+            {/* ── The selected state is not carried by colour alone ───────
+                WCAG 1.4.1 asks that colour never be the only carrier of
+                information, and "the crimson one is the chosen one" is
+                exactly that. A selected chip also FILLS, which is a large
+                luminance change rather than a hue change, and its label
+                goes to 500. Hue, luminance and weight move together, so
+                the selection still reads on a monochrome screen and under
+                the common forms of colour blindness.
+
+                The border is 1px in every state, so choosing changes
+                colours and never a width: nothing in the row reflows. */}
             <span
-              className={`flex h-full border font-manrope font-normal transition-[border-color,background-color,color,box-shadow] duration-200 ${box} ${
-                t.surface
-              } ${t.text} ${
+              className={`inline-flex items-center rounded-full border font-manrope font-normal leading-[1.25] transition-[background-color,border-color,color] duration-200 ${chip} ${
                 error ? 'border-error' : `${t.rule} ${t.ruleHover}`
-              } peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:border-accent peer-focus-visible:shadow-[0_0_0_3px_rgb(217_45_58_/_22%)] peer-checked:[&>span:first-child]:border-accent peer-checked:[&>span:first-child]:bg-accent peer-checked:[&>span:first-child]:text-white peer-checked:[&>span:first-child>span]:opacity-100`}
+              } ${t.surface} ${t.text} peer-checked:border-accent peer-checked:bg-accent peer-checked:font-medium peer-checked:text-white peer-focus-visible:border-accent peer-focus-visible:shadow-[0_0_0_3px_rgb(217_45_58_/_22%)]`}
             >
-              {/* The mark. Its box is drawn at every state, so choosing an
-                  option changes a colour and never a width: a tick that
-                  appears from nothing reflows the whole row it is in. */}
-              <span
-                aria-hidden="true"
-                className={`mt-px grid h-4 w-4 shrink-0 place-items-center rounded-full border text-[10px] leading-none transition-colors duration-200 ${
-                  error ? 'border-error' : t.rule
-                }`}
-              >
-                <span className="opacity-0 transition-opacity duration-200">✓</span>
-              </span>
               {o}
             </span>
           </label>
         ))}
       </div>
+
 
       <Err id={errId} msg={error} />
     </fieldset>
