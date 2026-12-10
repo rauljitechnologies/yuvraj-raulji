@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ProjectForm } from '../forms/project-form';
 import { CONTACT } from '../../lib/homepage';
 
 /**
@@ -6,24 +7,50 @@ import { CONTACT } from '../../lib/homepage';
  * THE CLOSING BAND — section 12, and the ask
  * ══════════════════════════════════════════════════════════════════════════
  *
- * One heading, one sentence, one button, on the second and last ink ground
- * on the page. The gradient behind it is the same blue-to-green wash as the
- * problem section, which is what ties the page's two dark bands together.
+ * The ask, and the form to answer it, side by side on the last band of the
+ * page.
  *
- * ── Why the button is /contact/ and not the enquiry modal ────────────────
+ * ── Why the form is here and not one click away ─────────────────────────
  *
- * The modal is right for an in-page call to action: it keeps a reader who is
- * halfway down the page where they were. This one is the last thing on the
- * page, there is nothing left to keep them from, and a real URL is something
- * a reader can open in a new tab, bookmark, or arrive at from a search
- * result. The modal is still wired to the calls to action above.
+ * This was a heading, a sentence and two buttons: one to /contact/ and one
+ * to WhatsApp. Both are a page away from the thing they are for, and the
+ * bottom of a long page is the worst place to ask for another navigation —
+ * a reader who has scrolled twelve sections has already decided, and what
+ * they meet is a button promising a form somewhere else.
  *
- * ── What the sentence does ──────────────────────────────────────────────
+ * `ProjectForm` is the site's one enquiry form and `'homepage'` has been a
+ * legal `form_location` in lib/lead.ts the whole time; the homepage instance
+ * the note in that component describes had simply been removed at some
+ * point. It is rendered here, so the ask and the answer are the same screen,
+ * and the analytics can finally tell a homepage enquiry from a modal one.
  *
- * It removes the last objection, which at the bottom of a consultancy page
- * is always the same one: what does it cost to find out. The answer is
- * nothing, and saying so is worth more here than another claim about the
- * work.
+ * ── What the left column is for ─────────────────────────────────────────
+ *
+ * A form with nothing beside it is a tax. The left column is the reason to
+ * pay it: what it costs to ask (nothing), when a reply comes (one working
+ * day), and what happens to the message (one inbox). Those are the three
+ * objections at the moment of the ask, and each is one line.
+ *
+ * Under them are the two routes for a reader who does not want a form at
+ * all — WhatsApp, and the address in plain text so it can be copied. /contact/
+ * is still linked, quietly, for the reader who wants a page they can
+ * bookmark or open in a new tab.
+ *
+ * ── Why the form sits on its own plate ──────────────────────────────────
+ *
+ * `tone="dark"` reads as a colour and is not one. tailwind.config maps the
+ * tone's `text-ink` and `bg-ground` to `--text-rgb` and `--bg-rgb`, the
+ * page's own ink and ground, both of which flip with the theme. The tone is
+ * really "drawn for the page's ground", so the plate is `--mh-bg` and the
+ * band around it is `--mh-card`: one step apart in both themes, which is
+ * what separates the form from the ask without making the band a frame
+ * around a second card.
+ *
+ * Built first as a fixed charcoal panel, on the reasoning that a build-time
+ * prop cannot answer a runtime theme. On the light theme that was a black
+ * plate holding a form drawn in near-black ink, which is to say an empty box
+ * with a red button at the bottom of it. The note is kept because the
+ * reasoning was plausible and wrong.
  *
  * `Testimonials` used to be exported from this file and is now `Reviews` in
  * ./sections.tsx, next to the other ten sections; there was no reason for
@@ -33,38 +60,48 @@ export function FinalCta() {
   return (
     <section id="contact" className="mh-cta yr-rv" aria-labelledby="cta-h">
       <div className="mh-cta-in">
-        <div>
+        <div className="mh-cta-l">
+          <span className="mh-kick">Start a project</span>
+
           <h2 id="cta-h" className="mh-h2">
-            Your store deserves a platform that keeps up.
+            Your business deserves
+            <br />
+            <span className="mh-em">a better website.</span>
           </h2>
+
           <p>
             Tell me what you are hitting. You get the platform read and a straight answer on what it
-            would take before anything is agreed, and a reply inside a day on IST business days.
+            would take before anything is agreed.
           </p>
+
+          {/* The three objections at the moment of the ask, one line each.
+              A list rather than a paragraph: a reader at the bottom of a
+              long page scans, and three short lines survive a scan where a
+              fourth sentence does not. */}
+          <ul className="mh-cta-pts">
+            <li>Free to ask: the platform recommendation and the first read cost nothing.</li>
+            <li>A reply inside one working day, IST.</li>
+            <li>One inbox, read by me. Nothing is sold on or passed around.</li>
+          </ul>
+
+          <div className="mh-cta-alt">
+            <span className="mh-kick">Prefer not to type?</span>
+            <p>
+              <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="mh-cta-link">
+                WhatsApp ↗
+              </a>
+              <a href={`mailto:${CONTACT.email}`} className="mh-cta-link">
+                {CONTACT.email}
+              </a>
+              <Link href="/contact/" data-event="contact_cta_click" className="mh-cta-link">
+                Full contact page →
+              </Link>
+            </p>
+          </div>
         </div>
 
-        <div className="mh-ctas">
-          <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
-            <span className="mh-roll">
-              <span>
-                <span>Start a project</span>
-                <span aria-hidden="true">Start a project</span>
-              </span>
-            </span>
-          </Link>
-          <a
-            href={CONTACT.whatsapp}
-            target="_blank"
-            rel="noopener"
-            className="mh-btn-2 mh-btn-2--lg"
-          >
-            <span className="mh-roll">
-              <span>
-                <span>WhatsApp ↗</span>
-                <span aria-hidden="true">WhatsApp ↗</span>
-              </span>
-            </span>
-          </a>
+        <div className="mh-cta-plate">
+          <ProjectForm tone="dark" id="home-project-form" source="homepage" />
         </div>
       </div>
     </section>

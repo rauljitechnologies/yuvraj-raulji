@@ -2881,15 +2881,29 @@
   padding: var(--mh-section) var(--mh-gutter);
 }
 
+/* Two columns: the ask on the left, the form on the right, split
+   1 : 0.82 rather than evenly. The left column is a heading and four
+   short blocks and does not want half a 1312px band; the form wants
+   enough width that its two-up rows keep a label and its field
+   reading as a pair.
+
+   Both tracks are fractions, and that is the part worth stating. A
+   fixed `minmax(0, 560px)` for the form was the first version and it
+   does not shrink: at 1024 it took 560 of an 809px row and left the
+   heading 249px, which is a four-line heading in a column narrower
+   than the form's own first field. Fractions make the two shrink
+   together, so the narrow end of the two-column range still reads. */
 .mh-cta-in {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  /* Centred, not top-aligned: the left column is four short blocks
+     and the form is twice its height, so aligning the tops left the
+     ask hanging off the top of a 900px panel. */
   align-items: center;
-  justify-content: space-between;
-  gap: 28px;
+  gap: clamp(32px, 4vw, 64px);
   max-width: var(--mh-shell);
   margin: 0 auto;
-  padding: clamp(32px, 5vw, 72px);
+  padding: clamp(28px, 4vw, 56px);
   /* ── Not a red rectangle ──────────────────────────────────────
      This was a 58% crimson radial over a 30% amber one on near-black,
      which is a RED BACKGROUND however the stops are described: the
@@ -2911,18 +2925,123 @@
   color: var(--mh-fg);
 }
 
+.mh-cta-l {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* The display line is `--mh-d2` elsewhere and ceilings at 92px. The
+   left column is about 576px once the 560px form column and the gap
+   are taken out of the band, and "Your business deserves" is the
+   longer of the two authored lines: measured in Manrope at this
+   weight it needs 9.2px of width per point of size, so 52 is where it
+   still holds one line and 64 broke it into three. */
 .mh-cta-in .mh-h2 {
-  max-width: 20ch;
+  max-width: 16ch;
+  margin: 0;
   color: var(--mh-fg);
+  font-size: clamp(34px, 3.6vw, 52px);
 }
 
 .mh-cta-in p {
   max-width: 46ch;
-  margin: 14px 0 0;
+  margin: 0;
   color: var(--mh-dim);
   font-size: 17px;
   line-height: 1.55;
   text-wrap: pretty;
+}
+
+/* Three lines, each with a crimson tick set in the margin rather than
+   in the text flow, so a line that wraps hangs under its first word
+   and not under the mark. */
+.mh-cta-pts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mh-cta-pts li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--mh-dim);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mh-cta-pts li::before {
+  position: absolute;
+  left: 0;
+  color: var(--mh-accent);
+  content: '✓';
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mh-cta-alt {
+  margin-top: 6px;
+  padding-top: 20px;
+  border-top: 1px solid var(--mh-line-2);
+}
+
+.mh-cta-alt p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 12px;
+}
+
+.mh-cta-link {
+  color: var(--mh-fg);
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--mh-accent);
+  padding-bottom: 2px;
+  transition: color 0.22s var(--mh-ease);
+}
+
+.mh-cta-link:hover {
+  color: var(--mh-accent);
+}
+
+/* ── The plate, and the ground it has to be ─────────────────────
+
+   `tone="dark"` on ProjectForm does not mean "dark": tailwind.config
+   maps the tone's `text-ink` and `bg-ground` to `--text-rgb` and
+   `--bg-rgb`, which are the PAGE's ink and ground and flip with the
+   theme. So the tone is really "drawn for the page's own ground", and
+   the plate has to be that ground or the controls disappear.
+
+   Built first as a fixed #101113 panel, on the reasoning that a prop
+   cannot answer a runtime theme. On the light theme that produced a
+   black plate holding a form drawn in near-black ink: a visibly empty
+   box with a red button at the bottom. `--mh-bg` is the fix and the
+   whole fix.
+
+   It sits inside the band, whose ground is `--mh-card`, so the two
+   are one step apart in both themes: #101113 inside #17191D on
+   charcoal, ivory inside white on paper. One step is enough with the
+   hairline; more would make the band a frame around a second card. */
+/* 1000, not the 900 the other two-column grids share. Those collapse
+   when their narrow column drops under about 30 characters; this one
+   has to collapse while the form column can still hold a two-up row,
+   and at 901 that column was 320px, which puts a label and its field
+   in 150. */
+@media (width <= 1000px) {
+  .mh-cta-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.mh-cta-plate {
+  padding: clamp(22px, 2.6vw, 34px);
+  border: 1px solid var(--mh-line-2);
+  border-radius: var(--mh-r-card);
+  background: var(--mh-bg);
 }
 
 /* ═══════════════════════════════════════════════════════════════
