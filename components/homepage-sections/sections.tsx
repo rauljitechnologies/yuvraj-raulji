@@ -17,7 +17,7 @@ import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
 import Link from 'next/link';
-import { StoryRail, WorkCarousel, type WorkItem } from './interactive';
+import { WorkCarousel, type WorkItem } from './interactive';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -339,7 +339,7 @@ export function Problems() {
  *
  * The chapters and their links are `CHAPTERS` in lib/homepage.ts; the note
  * there says why the service links sit inside the prose rather than beside
- * it. The rail's behaviour is `StoryRail` in ./interactive.tsx.
+ * it. The rail is server-rendered scroll-snap; see the note on it below.
  *
  * Services is the fifth section and not the twelfth. That is the one
  * ordering decision worth calling out: on the page this replaced a buyer
@@ -371,7 +371,57 @@ export function Services() {
           </p>
         </div>
 
-        <StoryRail chapters={CHAPTERS} />
+        {/* ── Six cards on a rail ──────────────────────────────────
+            This was `StoryRail`, a client component that dimmed five of
+            the six chapters and lit the one nearest the middle of the
+            viewport as you scrolled. It read as five greyed-out
+            paragraphs, and the owner's mockup makes the same six a row
+            of cards with every one legible. It is right: these are six
+            services, not one story with five footnotes.
+
+            Server-rendered, so the whole section ships no JavaScript
+            where it used to ship an IntersectionObserver and a state
+            hook. The rail is `scroll-snap-type: x mandatory`, which
+            gets a trackpad, a touch drag, a keyboard and a screen
+            reader's own navigation for free; the two arrows are a
+            delegated handler in the inline script for the desktop
+            mouse that has none of those. */}
+        <div className="mh-sg-rail-wrap">
+          <ol className="mh-sg-rail" id="sv-rail">
+            {CHAPTERS.map((chapter, k) => (
+              <li key={chapter.name} className="mh-sg-card mh-spot">
+                <span className="mh-sg-no" aria-hidden="true">
+                  {String(k + 1).padStart(2, '0')}
+                </span>
+                <span className="mh-chapter">Chapter {k + 1} · {chapter.name}</span>
+                <h3>{chapter.title}</h3>
+                <p>
+                  {chapter.body.map((part, j) =>
+                    typeof part === 'string' ? (
+                      part
+                    ) : (
+                      <Link key={j} href={part.href}>
+                        {part.text}
+                      </Link>
+                    ),
+                  )}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          {/* `type="button"` and `aria-controls`: these scroll a list, they
+              do not submit or navigate. Hidden from a touch device, which
+              already has the gesture. */}
+          <div className="mh-sg-nav" aria-hidden="true">
+            <button type="button" className="mh-sg-arrow" data-rail="sv-rail" data-dir="-1">
+              <span className="sr-only">Previous chapter</span>←
+            </button>
+            <button type="button" className="mh-sg-arrow" data-rail="sv-rail" data-dir="1">
+              <span className="sr-only">Next chapter</span>→
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

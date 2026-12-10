@@ -22,7 +22,8 @@
     "check:ds": "node scripts/check-design-system.mjs",
     "check:overflow": "node scripts/check-overflow.mjs out",
     "qa": "node scripts/qa-screenshots.mjs",
-    "qa:lighthouse": "node scripts/lighthouse.mjs"
+    "qa:lighthouse": "node scripts/lighthouse.mjs",
+    "preview": "node scripts/preview.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.79.0",

@@ -4661,6 +4661,155 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   THE SERVICE RAIL
+   ═══════════════════════════════════════════════════════════════
+
+   Six chapters as six cards on a horizontal snap rail, which is the
+   shape in the owner's mockup. It replaces a vertical list that dimmed
+   five of the six at any moment; these are six services and all six
+   should be readable.
+
+   `scroll-snap-type: x mandatory` is the whole mechanism. It gives a
+   trackpad, a touch drag, the keyboard and a screen reader's own
+   navigation the right behaviour with no script, which is why the
+   section now ships none. The two arrows exist for the desktop mouse,
+   which has none of those affordances. */
+.mh-sg-rail-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.mh-sg-rail {
+  display: flex;
+  gap: clamp(16px, 1.8vw, 24px);
+  /* Out to the gutter on both sides, so a card can sit against the
+     edge of the screen rather than stopping at an invisible line. */
+  margin: 0 calc(-1 * var(--mh-gutter));
+  padding: 4px var(--mh-gutter) 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--mh-gutter);
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.mh-sg-card {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  flex: none;
+  flex-direction: column;
+  gap: 14px;
+  width: min(86vw, 400px);
+  padding: clamp(24px, 2.6vw, 34px);
+  border: 1px solid var(--mh-line-2);
+  border-radius: var(--mh-r-tile);
+  background: var(--mh-card);
+  scroll-snap-align: start;
+  transition: border-color 0.24s var(--mh-ease);
+}
+
+.mh-sg-card:hover {
+  border-color: color-mix(in srgb, var(--mh-accent) 36%, transparent);
+}
+
+/* The numeral is structure, not decoration: these chapters are a
+   sequence and the order is the one fact the title alone does not
+   carry. Same device as the process steps, at the size a card can
+   afford. */
+.mh-sg-no {
+  color: color-mix(in srgb, var(--mh-accent) 60%, transparent);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-sg-card .mh-chapter {
+  display: block;
+  color: var(--mh-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mh-sg-card h3 {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--mh-d4);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.mh-sg-card p {
+  margin: 0;
+  color: var(--mh-dim);
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.mh-sg-card a {
+  color: var(--mh-fg);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--mh-accent) 60%, transparent);
+  text-underline-offset: 3px;
+  transition: color 0.2s var(--mh-ease);
+}
+
+.mh-sg-card a:hover {
+  color: var(--mh-accent);
+}
+
+/* Arrows: pointer only. A touch device already has the gesture, and a
+   keyboard already has Tab and the scroll container. */
+.mh-sg-nav {
+  display: none;
+}
+
+@media (pointer: fine) {
+  .mh-sg-nav {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+}
+
+.mh-sg-arrow {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--mh-line-2);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mh-fg);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  transition:
+    border-color 0.2s var(--mh-ease),
+    background-color 0.2s var(--mh-ease);
+}
+
+.mh-sg-arrow:hover {
+  border-color: var(--mh-accent);
+  background: color-mix(in srgb, var(--mh-accent) 10%, transparent);
+}
+
+.mh-sg-arrow:focus-visible {
+  outline: 2px solid var(--mh-accent);
+  outline-offset: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
    THE SPOTLIGHT
    ═══════════════════════════════════════════════════════════════
 

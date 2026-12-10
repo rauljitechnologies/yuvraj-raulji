@@ -160,108 +160,18 @@ export function WorkCarousel({ items }: { items: readonly WorkItem[] }) {
   );
 }
 
-/**
- * ══════════════════════════════════════════════════════════════════════════
- * THE STORY RAIL
- * ══════════════════════════════════════════════════════════════════════════
- *
- * Wraps the six chapters and does two things: marks the one the reader is on,
- * and fills the rail's gradient to match.
- *
- * ── Why an IntersectionObserver and not a scroll handler ─────────────────
- *
- * The thing being measured is "which chapter is in the middle band of the
- * viewport", and a scroll handler answers that by reading six bounding rects
- * on every event — six forced layouts per frame while scrolling, for a
- * boolean that changes maybe six times in the whole section.
- *
- * One observer with `rootMargin: '-45% 0px -45% 0px'` collapses the root to a
- * 10%-tall band across the middle of the viewport and reports only when a
- * chapter crosses it. The browser does the geometry off the main thread, and
- * this component does one state write per chapter change.
- *
- * ── The gradient ─────────────────────────────────────────────────────────
- *
- * `--mh-done` scales the second copy of the rail on Y from the top
- * (`.mh-sg-story::after` in app/mh.css), so the accent fills downward as the
- * reader descends. It is set to `(active + 1) / n`, which puts the leading
- * edge at the bottom of the current chapter rather than at its dot — the dot
- * is where the reader is, and the fill is what they have passed.
- *
- * Both default to "everything on": with no script, `data-on` is absent and
- * CSS treats the undefined `--mh-done` as 1, so the no-JavaScript state is
- * six readable chapters and a full rail rather than six chapters at 22%
- * opacity.
- */
-export type ChapterData = {
-  name: string;
-  title: string;
-  body: readonly (string | { text: string; href: string })[];
-};
+/* `StoryRail` stood here.
 
-export function StoryRail({ chapters }: { chapters: readonly ChapterData[] }) {
-  const ref = useRef<HTMLOListElement | null>(null);
-  /* `null` means "no chapter has been chosen yet", which is the state the
-     server renders and the state a reduced-motion reader stays in. It is not
-     the same as 0, and conflating the two dims five of six chapters before
-     the reader has scrolled at all. */
-  const [active, setActive] = useState<number | null>(null);
+   It rendered the six service chapters as a vertical list and used an
+   IntersectionObserver to light the one nearest the middle of the
+   viewport while dimming the other five. The effect was five greyed-out
+   paragraphs at any moment, and the owner's mockup makes the same six a
+   row of cards with every one readable.
 
-  useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
+   The replacement is server-rendered scroll-snap in ./sections.tsx, so
+   this section now ships no JavaScript at all where it shipped an
+   observer, a state hook and a client boundary. Deleted rather than kept
+   warm: nothing imports it, and the behaviour it implemented is one the
+   design no longer wants.
+*/
 
-    const items = Array.from(root.children) as HTMLElement[];
-
-    /* Reduced motion: no dimming and no travelling gradient. The chapters
-       are the content, and a reader who has asked for less motion has not
-       asked to read them one at a time. */
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const k = items.indexOf(entry.target as HTMLElement);
-          if (k >= 0) setActive(k);
-        }
-      },
-      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
-    );
-
-    for (const item of items) io.observe(item);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <ol
-      ref={ref}
-      className="mh-sg-story"
-      style={
-        active === null
-          ? undefined
-          : ({ '--mh-done': (active + 1) / chapters.length } as React.CSSProperties)
-      }
-    >
-      {chapters.map((chapter, k) => (
-        <li key={chapter.name} data-on={active === null || active === k}>
-          <span className="mh-chapter">
-            Chapter {k + 1} · {chapter.name}
-          </span>
-          <h3>{chapter.title}</h3>
-          <p>
-            {chapter.body.map((part, j) =>
-              typeof part === 'string' ? (
-                <span key={j}>{part}</span>
-              ) : (
-                <Link key={j} href={part.href}>
-                  {part.text}
-                </Link>
-              ),
-            )}
-          </p>
-        </li>
-      ))}
-    </ol>
-  );
-}
