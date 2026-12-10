@@ -528,21 +528,44 @@ export function About() {
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * Five cards on a horizontal rail, alternating ink and paper.
+ * Five cards on a horizontal rail, alternating ink and paper. From 768px
+ * up the section PINS and the rail is driven by the page's own scroll:
+ * the page holds still until the five steps have gone past, which is what
+ * the owner asked for.
  *
- * ── Why a scroll-snap rail and not a pinned section ──────────────────────
+ * ── Why this is two layouts and not one ─────────────────────────────────
  *
- * The reference design pins a 320vh section and drives the rail from the
- * page's own scroll position. That reads beautifully with a mouse wheel and
- * it has three costs: it takes 320vh of document height for five cards, it
- * cannot be driven by a keyboard at all, and a reader who wants to get past
- * it has to scroll through the whole thing.
+ * The rail was a `scroll-snap-type: x mandatory` strip and the pin was
+ * refused, for reasons that were right about the implementation of the
+ * time: a pinned section driven by a scroll listener takes a fixed 320vh
+ * whatever is in it, cannot be moved by a keyboard, and traps a reader who
+ * wants past it.
  *
- * A `scroll-snap-type: x mandatory` rail gets the same reading order, works
- * with a trackpad, a touch drag, a keyboard and a screen reader's own
- * navigation, takes the height of one card, and lets the page move on. The
- * steps are `APPROACH` from lib/homepage.ts, which /how-we-work/ renders as
- * prose from the same array.
+ * Two of those three are not true of the pin built here.
+ *
+ *   It is driven by a CSS view-timeline, not a listener, so the thing
+ *   moving the rail is the page scroll itself — a keyboard's space bar,
+ *   arrow keys and Page Down drive it exactly as a wheel does, because
+ *   they are the same scroll. No JavaScript ships for it at all.
+ *
+ *   The pinned height is computed from the rail — five cards, four gaps
+ *   and two gutters, less one viewport — rather than being a round 320vh,
+ *   so the scroll it costs is the scroll the rail actually needs and the
+ *   travel is roughly 1:1 with the wheel.
+ *
+ * The third is real and is the trade the owner accepted: a reader who
+ * wants past the section scrolls through it. That is what pinning is.
+ *
+ * Everything else keeps the snap rail, and not as a consolation —
+ * `@supports (animation-timeline: view())` guards the pin, so a browser
+ * without scroll-driven animation gets the rail rather than a broken pin;
+ * `prefers-reduced-motion` gets the rail because a section that moves
+ * sideways under a still finger is exactly what that setting asks about;
+ * and under 768 the rail stays, because a horizontal swipe is the natural
+ * gesture on a phone and pinning fights the thumb that already works.
+ *
+ * The steps are `APPROACH` from lib/homepage.ts, which /how-we-work/
+ * renders as prose from the same array.
  */
 export function Process() {
   return (
@@ -564,24 +587,40 @@ export function Process() {
         </div>
       </div>
 
-      <div className="mh-in">
-        <ol className="mh-pc-rail">
-          {APPROACH.map((step) => (
-            <li key={step.no} className="mh-step">
-              <div className="mh-step-top">
-                <span aria-hidden="true" className="mh-step-no">
-                  {step.no}
-                </span>
-                <span className="mh-kick">Step {step.no}</span>
-              </div>
-              <div className="mh-step-b">
-                <h3>{step.name}</h3>
-                <p>{step.body}</p>
-                <span className="mh-step-get">You get: {APPROACH_DELIVERABLE[step.no]}</span>
-              </div>
-            </li>
-          ))}
-        </ol>
+      {/* Three wrappers, and two of them do nothing until the pin is on:
+          `mh-pc-pin` is the tall element the view-timeline is read from,
+          `mh-pc-stick` is what sticks and clips. Unpinned they are plain
+          divs and the rail renders exactly as it did. */}
+      <div className="mh-pc-pin">
+        <div className="mh-pc-stick">
+          <div className="mh-in">
+            <ol className="mh-pc-rail">
+              {APPROACH.map((step) => (
+                <li key={step.no} className="mh-step">
+                  <div className="mh-step-top">
+                    <span aria-hidden="true" className="mh-step-no">
+                      {step.no}
+                    </span>
+                    <span className="mh-kick">Step {step.no}</span>
+                  </div>
+                  <div className="mh-step-b">
+                    <h3>{step.name}</h3>
+                    <p>{step.body}</p>
+                    <span className="mh-step-get">You get: {APPROACH_DELIVERABLE[step.no]}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* The one thing pinning takes away is knowing how much of a
+              section is left, so it is given back: a rule along the
+              bottom of the frame that fills on the same timeline as the
+              pan. Decorative — the steps are numbered and the numbers
+              are the real progress indicator for anyone not looking at
+              it. Hidden entirely when the rail is not pinned. */}
+          <span aria-hidden="true" className="mh-pc-bar" />
+        </div>
       </div>
     </section>
   );

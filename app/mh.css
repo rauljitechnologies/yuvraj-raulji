@@ -2230,11 +2230,13 @@
    8 — THE PROCESS
    ═══════════════════════════════════════════════════════════════
 
-   Five cards on a horizontal rail. The original pins a 320vh section
-   and drives the rail from scroll; this is a scroll-snap rail instead,
-   which gets the same reading order, works with a keyboard and a
-   trackpad, needs no scroll listener and no height hack, and does not
-   trap a reader who wants to get past it. */
+   Five cards on a horizontal rail, in two layouts. Below 768, without
+   scroll-driven animation, or under `prefers-reduced-motion`, it is a
+   scroll-snap strip you swipe. Everywhere else the section PINS and
+   the rail is panned by the page's own scroll — the page holds still
+   until the five steps have gone past. The note over `Process` in
+   components/homepage-sections/sections.tsx has the reasoning and the
+   one cost that is real. */
 .mh-pc {
   background: var(--mh-bg);
 }
@@ -2247,6 +2249,26 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
+}
+
+@keyframes mh-pc-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* -100% puts the rail's right edge on the viewport's left edge;
+   +100cqw brings it back by one viewport, which lands that edge on
+   the viewport's RIGHT edge — the last card finishing in frame with
+   its gutter intact, rather than the rail running off into nothing. */
+@keyframes mh-pc-pan {
+  to {
+    transform: translateX(calc(-100% + 100cqw));
+  }
+}
+
+.mh-pc-bar {
+  display: none;
 }
 
 .mh-step {
@@ -2346,6 +2368,136 @@
 .mh-step:nth-child(even) .mh-step-get {
   background: var(--mh-inv-chip);
   color: var(--mh-inv-fg);
+}
+
+/* ── The pin ────────────────────────────────────────────────────
+
+   Three gates, and each one is a different question.
+
+     @supports   a browser without `animation-timeline` would give a
+                 sticky 250vh box with a rail frozen at step one. The
+                 snap rail is the answer there, not a broken pin.
+     no-preference  a section that slides sideways under a finger that
+                 is not moving is the exact thing that setting is
+                 about.
+     >= 768      a horizontal swipe is the natural gesture on a phone
+                 and the rail already answers it; pinning there fights
+                 a thumb that works.
+
+   `view-timeline` on the tall element, read by the rail inside it.
+   `animation-range: contain 0% contain 100%` is the period during
+   which that element COVERS the viewport, which is exactly the period
+   its sticky child is pinned — so the pan starts the frame the
+   section locks and finishes the frame it lets go, with no listener
+   and no measurement to keep in sync. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (width >= 768px) {
+    /* The height is the rail, not a round number: five cards, four
+       20px gaps and two gutters, less the one viewport-width of it
+       that is on screen at the start. That is how far the rail has to
+       travel, so spending the same distance in page scroll makes the
+       pan roughly 1:1 with the wheel — a 320vh constant would be too
+       fast at one width and too slow at another.
+
+       It does not have to be exact: `animation-range` ties the pan to
+       the pinned period however long that is, so this number sets the
+       SPEED and never the end point. */
+    .mh-pc-pin {
+      --mh-pc-card: min(88vw, 520px);
+      --mh-pc-w: calc(5 * var(--mh-pc-card) + 80px + 2 * var(--mh-gutter));
+
+      height: calc(100svh + var(--mh-pc-w) - 100vw);
+      view-timeline-name: --mh-pc;
+      view-timeline-axis: block;
+      /* `auto` — the default — makes a view timeline measure against
+         the scrollport MINUS its scroll-padding, and app/globals.css
+         sets `scroll-padding-top: calc(var(--header-h) + var(--space-4))`
+         on the root so an anchor jump clears the sticky header. Left on
+         auto the pan started 88px before the section locked, so the
+         first card was already a tenth of the way out of frame at the
+         moment the pin took hold, and the last 88px of the pinned
+         scroll was dead. Measured: the pan ran at 0.93× the wheel and
+         finished early. Stating 0 takes the anchor offset back out of
+         a timeline that is not an anchor jump. */
+      view-timeline-inset: 0;
+    }
+
+    /* Full bleed: the negative margin cancels `.mh-sec`'s gutter, so
+       cards enter and leave at the viewport edge rather than at an
+       invisible line inside it.
+
+       `container-type: inline-size` is not a layout decision — it is
+       what gives the keyframe below a `cqw` to end on. The rail has
+       to stop with its right edge on the viewport's right edge, and
+       `100vw` is the viewport INCLUDING the scrollbar, which would
+       overshoot by the scrollbar's width on a classic-scrollbar
+       desktop. `100cqw` is this element, which is the real number. */
+    .mh-pc-stick {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      box-sizing: border-box;
+      height: 100svh;
+      margin-inline: calc(-1 * var(--mh-gutter));
+      overflow: hidden;
+      container-type: inline-size;
+    }
+
+    .mh-pc-stick > .mh-in {
+      max-width: none;
+      margin: 0;
+    }
+
+    /* The strip stops being a scroller and becomes a track. Snap off
+       with it: nothing scrolls here any more, and a snap rule on a
+       transformed element is a stale instruction. */
+    .mh-pc-rail {
+      width: max-content;
+      margin: 0;
+      padding: 4px var(--mh-gutter);
+      overflow: visible;
+      scroll-snap-type: none;
+      animation: mh-pc-pan linear both;
+      animation-timeline: --mh-pc;
+      animation-range: contain 0% contain 100%;
+    }
+
+    /* Taller in a pinned frame than in a strip. The card is
+       min-height 420 because that is what the copy needs; in a 100svh
+       frame that is a 420px band floating in a 900px window with
+       240px of nothing above and below it. 68svh fills the frame
+       without the card becoming a page of its own, and the 560 cap
+       stops it stretching on a tall monitor. */
+    .mh-step {
+      min-height: min(560px, 68svh);
+      scroll-snap-align: none;
+    }
+
+    .mh-pc-bar {
+      position: absolute;
+      bottom: clamp(24px, 4svh, 44px);
+      left: var(--mh-gutter);
+      display: block;
+      width: calc(100% - 2 * var(--mh-gutter));
+      height: 2px;
+      border-radius: 2px;
+      background: var(--mh-line-2);
+    }
+
+    .mh-pc-bar::before {
+      position: absolute;
+      border-radius: inherit;
+      background: var(--mh-grad);
+      content: '';
+      inset: 0;
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: mh-pc-fill linear both;
+      animation-timeline: --mh-pc;
+      animation-range: contain 0% contain 100%;
+    }
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
