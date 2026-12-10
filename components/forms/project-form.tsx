@@ -4,14 +4,8 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { track } from '../../lib/analytics';
 import {
-  BUDGET_OPTIONS,
-  BUSINESS_TYPE_OPTIONS,
-  ENGAGEMENT_OPTIONS,
   GOAL_OPTIONS,
-  PLATFORM_OPTIONS,
   PROJECT_EMPTY,
-  STAGE_OPTIONS,
-  TIMELINE_OPTIONS,
   fieldErrors,
   projectSchema,
   projectToLead,
@@ -20,7 +14,6 @@ import {
 import { submitLead, type LeadFields, type LeadResult } from '../../lib/lead';
 import { CONTACT } from '../../lib/contact';
 import {
-  ChoiceGroup,
   FormResult,
   Honeypot,
   TextArea,
@@ -72,8 +65,8 @@ import {
  * field revalidates as it is edited, so an error clears when it is fixed
  * rather than on the next submit.
  */
-/** The three steps, as a type rather than three literals in six places. */
-type Step = 1 | 2 | 3;
+/** The two steps, as a type rather than two literals in six places. */
+type Step = 1 | 2;
 
 /** What each step is called, in the badge row and in its own heading. */
 const STEPS: readonly { no: Step; badge: string; head: string; sub: string }[] = [
@@ -82,16 +75,9 @@ const STEPS: readonly { no: Step; badge: string; head: string; sub: string }[] =
     badge: 'Chapter',
     head: 'Which chapter matches your priority right now?',
     sub: 'One click. It is the answer that routes the enquiry, and everything after it is shorter.',
-
   },
   {
     no: 2,
-    badge: 'Platform',
-    head: 'Your platform, and the engagement model.',
-    sub: 'All optional. Each one is a round trip saved before I can answer with anything specific.',
-  },
-  {
-    no: 3,
     badge: 'Say hello',
     head: 'Your details.',
     sub: 'Name and work email are all I need. The rest lets me answer with something specific rather than a rate.',
@@ -142,8 +128,7 @@ export function ProjectForm({
    */
   const STEP_FIELDS = {
     1: ['service'],
-    2: ['platform', 'engagement', 'company', 'country', 'budget', 'timeline', 'stage', 'businessType'],
-    3: ['name', 'email', 'website', 'message'],
+    2: ['name', 'email', 'website', 'message'],
   } as const;
 
   const validate = (v: ProjectInput) => {
@@ -176,7 +161,7 @@ export function ProjectForm({
 
   /** The step a given field lives on, for sending a reader back to it. */
   const stepOf = (field: string): Step =>
-    (([1, 2, 3] as const).find((n) => (STEP_FIELDS[n] as readonly string[]).includes(field)) ?? 3);
+    (([1, 2] as const).find((n) => (STEP_FIELDS[n] as readonly string[]).includes(field)) ?? 2);
 
   /**
    * Focus follows the step, from an effect rather than from the click.
@@ -209,7 +194,7 @@ export function ProjectForm({
    */
   const advance = () => {
     const from = step;
-    if (from === 3) return;
+    if (from === 2) return;
     setSubmitted(true);
     const stepErrors = errorsFor(validate(f), from);
     if (Object.keys(stepErrors).length) {
@@ -243,8 +228,8 @@ export function ProjectForm({
     e.preventDefault();
     if (sending) return;
     /* Submitting is only legal from the last step. See the note on the keys
-       below: a stray default action on an earlier step used to get this far. */
-    if (step !== 3) return;
+       below: a stray default action on step one used to get this far. */
+    if (step !== 2) return;
     setSubmitted(true);
 
     const parsed = projectSchema.safeParse(f);
@@ -444,124 +429,7 @@ export function ProjectForm({
         ) : null}
       </div>
 
-      {/* ── Step two: the platform and the shape of the work ─────────────
-          Every field here is optional, which is why they are all on one
-          step rather than folded behind a disclosure: a step a reader can
-          skip in one click costs nothing, and a fold on a step they have
-          already decided to fill in is a second click for no reason.
-
-          The context that is genuinely secondary — the company, the stage,
-          the business type — stays folded. */}
       <div hidden={step !== 2} className={step === 2 ? 'flex flex-col gap-7' : undefined}>
-        <div className="yr-fg yr-fg-2">
-          <ChoiceGroup
-            name="platform"
-            legend="Step 2A: Current or Target Stack"
-            tone={tone}
-            options={PLATFORM_OPTIONS}
-            variant="row"
-            value={f.platform ?? ''}
-            onChange={set('platform')}
-            error={errors.platform}
-          />
-
-          <ChoiceGroup
-            name="engagement"
-            legend="Step 2B: Engagement Model"
-            tone={tone}
-            options={ENGAGEMENT_OPTIONS}
-            variant="row"
-            value={f.engagement ?? ''}
-            onChange={set('engagement')}
-            error={errors.engagement}
-          />
-        </div>
-
-        {/* ── Everything the design does not ask ───────────────────────
-            Folded, so the step on screen is the design's two columns and
-            nothing else. It is not dropped: `scoreLead_` on the endpoint
-            weights the budget band and the country, and a form that
-            stops collecting them sends every lead through unscored.
-            That was a real bug on this site earlier and it is not worth
-            reintroducing for a step that is already one click to skip.
-
-            `<details>` rather than state: it opens with scripting off,
-            it is a disclosure widget to a screen reader with no ARIA at
-            all, and it costs nothing to render. */}
-        <details className="yr-more">
-          <summary>
-            Add context <span aria-hidden="true">(optional, and it speeds up my reply)</span>
-          </summary>
-
-          <div className="flex flex-col gap-7 pt-6">
-            <div className="yr-fg yr-fg-2">
-              <TextField
-                name="company"
-                label="Company name"
-                tone={tone}
-                autoComplete="organization"
-                placeholder="Your company"
-                value={f.company ?? ''}
-                onChange={set('company')}
-                error={errors.company}
-              />
-              <TextField
-                name="country"
-                label="Country"
-                tone={tone}
-                autoComplete="country-name"
-                placeholder="Where you are"
-                hint="So I can answer inside your working day rather than mine."
-                value={f.country ?? ''}
-                onChange={set('country')}
-                error={errors.country}
-              />
-            </div>
-
-            <ChoiceGroup
-              name="budget"
-              legend="Budget range"
-              tone={tone}
-              options={BUDGET_OPTIONS}
-              value={f.budget ?? ''}
-              onChange={set('budget')}
-              error={errors.budget}
-            />
-
-            <ChoiceGroup
-              name="timeline"
-              legend="Timeline"
-              tone={tone}
-              options={TIMELINE_OPTIONS}
-              value={f.timeline ?? ''}
-              onChange={set('timeline')}
-              error={errors.timeline}
-            />
-
-            <ChoiceGroup
-              name="businessType"
-              legend="Business type"
-              tone={tone}
-              options={BUSINESS_TYPE_OPTIONS}
-              value={f.businessType ?? ''}
-              onChange={set('businessType')}
-              error={errors.businessType}
-            />
-
-            <ChoiceGroup
-              name="stage"
-              legend="Project stage"
-              tone={tone}
-              options={STAGE_OPTIONS}
-              value={f.stage ?? ''}
-              onChange={set('stage')}
-              error={errors.stage}
-            />
-          </div>
-        </details>
-      </div>
-
-      <div hidden={step !== 3} className={step === 3 ? 'flex flex-col gap-7' : undefined}>
         <div className="yr-fg yr-fg-3">
           <TextField
             name="name"
@@ -636,11 +504,10 @@ export function ProjectForm({
 
             Distinct keys force a new node, so there is nothing left to
             activate. The `step !== 3` guard in `submit` is the belt to this
-            fix's braces: submitting is only ever legal from the last step. */}
-        {step < 3 ? (
+            fix's braces: submitting is only ever legal from step two. */}
+        {step < 2 ? (
           <button key="continue" type="button" onClick={advance} className="yr-form-go">
-            {step === 1 ? 'Next: Platform & Engagement' : 'Next: Your Details'}{' '}
-            <span aria-hidden="true">&rarr;</span>
+            Next: Your Details <span aria-hidden="true">&rarr;</span>
           </button>
         ) : (
           <button key="send" type="submit" disabled={sending} className="yr-form-go">
@@ -650,9 +517,7 @@ export function ProjectForm({
 
         <p className="yr-form-note">
           {step === 1 ? (
-            'Two short steps after this. Replies within 24 hours on business days.'
-          ) : step === 2 ? (
-            'One more step, and every field on this one was optional.'
+            'One short step after this. Replies within 24 hours on business days.'
           ) : (
             <>
               Your details go to one inbox and are used only to answer this enquiry. See the{' '}
