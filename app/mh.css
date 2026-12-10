@@ -3875,9 +3875,12 @@
 .mh-cta-card {
   position: relative;
   overflow: hidden;
-  max-width: 1024px;
+  /* The full shell, not 1024. The ask and the form sit side by side
+     now, and at 1024 the form's own two-up rows were collapsing to
+     one before the card had run out of page. */
+  max-width: var(--mh-shell);
   margin: 0 auto;
-  padding: clamp(28px, 4vw, 56px);
+  padding: clamp(28px, 4vw, 64px);
   border-radius: 32px;
   background: var(--mh-inv-bg);
   color: var(--mh-inv-fg);
@@ -3924,20 +3927,31 @@
   pointer-events: none;
 }
 
-/* ── The header ─────────────────────────────────────────────────
-   The ask on the left, the three objections on the right, bottom
-   aligned, with a hairline under the pair. The design's own funnel
-   header, with his heading in it rather than "Start a Project". */
-.mh-cta-head {
+/* ── The ask and the form, side by side ─────────────────────────
+   1 : 1.15, the form taking the larger share because it is three
+   steps of controls against four short blocks of prose. Both tracks
+   are fractions: a fixed column for the form does not shrink, and at
+   the narrow end of the two-column range it took the width the
+   heading needed. */
+.mh-cta-grid {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: end;
-  gap: clamp(24px, 3vw, 40px);
-  margin-bottom: 40px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid rgb(var(--mh-inv-fg-rgb, 243 240 235) / 12%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(32px, 4vw, 64px);
+}
+
+/* Not sticky. It was, on the reasoning that the ask should stay
+   beside a form the reader works down over three steps. In practice
+   the offset meant that anyone arriving at the section saw the left
+   column starting 120px below the card's own top edge, which reads as
+   a misalignment rather than as a behaviour. No step is tall enough
+   for the ask to scroll out of view anyway. */
+@media (width <= 900px) {
+  .mh-cta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .mh-cta-pill {
@@ -3968,15 +3982,15 @@
 }
 
 .mh-cta-sub {
-  max-width: 52ch;
-  margin: 12px 0 0;
+  max-width: 46ch;
+  margin: 16px 0 0;
   color: var(--mh-inv-dim);
   font-size: 16px;
   line-height: 1.6;
 }
 
 .mh-cta-pts {
-  margin: 0;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -4017,12 +4031,10 @@
    in a form has already decided that by the time they reach the
    bottom of one. */
 .mh-cta-alt {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 12px 20px;
+  gap: 10px 20px;
   margin-top: 32px;
   padding-top: 24px;
   border-top: 1px solid rgb(var(--mh-inv-fg-rgb, 243 240 235) / 12%);
@@ -4053,12 +4065,7 @@
   text-decoration-color: currentcolor;
 }
 
-@media (width <= 760px) {
-  .mh-cta-head {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-  }
-}
+
 
 /* ═══════════════════════════════════════════════════════════════
    NARROW WIDTHS

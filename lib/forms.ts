@@ -231,7 +231,7 @@ export const ENGAGEMENT_OPTIONS = [
   'Fixed-Scope Project Build',
   'Remote Senior Development',
   'Long-Term Consulting Contract',
-  'Technical and SEO Audit First',
+  'Technical & SEO Audit First',
 ] as const;
 
 /**
@@ -258,25 +258,25 @@ export type Goal = {
 export const GOAL_OPTIONS: readonly Goal[] = [
   {
     no: '01',
-    title: 'Platform Build and Replatforming',
-    note: 'Magento 2, Adobe Commerce, Shopify Plus, WooCommerce, or headless Next.js.',
+    title: 'Platform Build & Replatforming',
+    note: 'Magento 2, Adobe Commerce, Shopify Plus, WooCommerce, or Headless Next.js.',
     icon: ['m12 2 9 5-9 5-9-5 9-5Z', 'm3 12 9 5 9-5', 'm3 17 9 5 9-5'],
   },
   {
     no: '02',
-    title: 'Technical SEO, GEO and AEO Audit',
-    note: 'Crawl budget, Core Web Vitals, AI search optimisation, and conversion lift.',
+    title: 'Technical SEO, GEO & AEO Audit',
+    note: 'Crawl budget, Core Web Vitals, AI Search Optimization (AXO), and conversion lift.',
     icon: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z', 'm20 20-4.1-4.1', 'm8.4 11 1.9 1.9 3.4-3.6'],
   },
   {
     no: '03',
-    title: 'ERP, CRM and Warehouse Sync',
+    title: 'ERP, CRM & Warehouse Sync',
     note: 'Connecting stock, pricing, orders, and returns cleanly across your systems.',
     icon: ['M6 3v12', 'M18 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z', 'M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z', 'M6 15a9 9 0 0 1 9-9h0'],
   },
   {
     no: '04',
-    title: 'AI Agents, RAG and n8n Automation',
+    title: 'AI Agents, RAG & n8n Automation',
     note: 'Documented, reviewable AI automation and custom LLM integrations.',
     icon: ['M9 3h6v3H9z', 'M5 6h14v12H5z', 'M9 11h.01', 'M15 11h.01', 'M9.5 15h5'],
   },

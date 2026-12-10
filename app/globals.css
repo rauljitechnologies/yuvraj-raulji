@@ -2156,6 +2156,46 @@
   }
 }
 
+/* ── What to do after sending ──────────────────────────────── */
+
+/* The design's two next steps under the confirmation: one quiet, one
+   accented. The quiet one is a <button> because it resets the form in
+   place; the accented one is a real link off-site. */
+.yr-result-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.yr-result-acts > * {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-out, ease);
+}
+
+.yr-result-acts > *:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.yr-result-acts > a {
+  border-color: transparent;
+  background: var(--accent);
+  color: #fff;
+}
+
+.yr-result-acts > a:hover {
+  background: var(--accent-deep, var(--accent));
+}
+
 /* ── Step one: the four goal cards ─────────────────────────── */
 
 /* A 2-up grid that stacks under 600. Four cards of two lines each,

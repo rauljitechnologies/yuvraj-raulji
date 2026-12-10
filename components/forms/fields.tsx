@@ -436,12 +436,15 @@ export function FormResult({
   sentHeading,
   sentBody,
   email,
+  /** What to do next, from the design's own confirmation state. */
+  actions,
 }: {
   result: 'sent' | 'fallback';
   tone: Tone;
   sentHeading: string;
   sentBody: ReactNode;
   email: string;
+  actions?: ReactNode;
 }) {
   const t = TONE[tone];
   return (
@@ -470,7 +473,9 @@ export function FormResult({
             {email}
           </a>
         </p>
-      ) : null}
+      ) : (
+        actions ?? null
+      )}
     </div>
   );
 }

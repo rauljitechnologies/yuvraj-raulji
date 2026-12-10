@@ -82,18 +82,19 @@ const STEPS: readonly { no: Step; badge: string; head: string; sub: string }[] =
     badge: 'Chapter',
     head: 'Which chapter matches your priority right now?',
     sub: 'One click. It is the answer that routes the enquiry, and everything after it is shorter.',
+
   },
   {
     no: 2,
     badge: 'Platform',
-    head: 'The platform, and how you want to work.',
+    head: 'Your platform, and the engagement model.',
     sub: 'All optional. Each one is a round trip saved before I can answer with anything specific.',
   },
   {
     no: 3,
     badge: 'Say hello',
-    head: 'How do I reach you?',
-    sub: 'Name, email and a few lines about the work. The rest lets me answer with something specific rather than a rate.',
+    head: 'Your details.',
+    sub: 'Name and work email are all I need. The rest lets me answer with something specific rather than a rate.',
   },
 ];
 
@@ -292,23 +293,42 @@ export function ProjectForm({
       <FormResult
         result={result}
         tone={tone}
-        sentHeading="Enquiry received"
+        sentHeading="Message received. Let's build."
         sentBody={
           <>
-            {/*
-              The brief's sentence, with "enquiry" rather than its "inquiry":
-              the rest of the site uses the British spelling throughout and one
-              American one in the confirmation reads as a copied string. The
-              second sentence is the existing commitment, kept because "get
-              back to you" with no timeframe is the part a waiting buyer
-              notices, and "Replies within 24 hours" is already printed beside
-              the button they just pressed.
-            */}
-            Thank you for your enquiry. I will review your requirements and get back to you, within
-            24 hours, including if I think you do not need the project you just described.
+            {/* The design's own confirmation, with its em dash as a full
+                stop: check-prohibited-titles fails the build on an em
+                dash, and this string is rendered copy like any other. */}
+            Thank you. I have received your brief and will reply directly with initial
+            architectural notes, within 24 hours, including if I think you do not need the project
+            you just described.
           </>
         }
         email={CONTACT.email}
+        /* The design's two next steps. "Send another note" remounts the
+           form by resetting every piece of its state, rather than
+           reloading: a reader who has just sent one enquiry and wants to
+           send a second should not lose the page. */
+        actions={
+          <div className="yr-result-acts">
+            <button
+              type="button"
+              onClick={() => {
+                setResult(null);
+                setF(PROJECT_EMPTY);
+                setErrors({});
+                setSubmitted(false);
+                setStep(1);
+                started.current = false;
+              }}
+            >
+              Send another note
+            </button>
+            <a href={CONTACT.linkedin} target="_blank" rel="noopener">
+              Connect on LinkedIn ↗
+            </a>
+          </div>
+        }
       />
     );
   }
@@ -436,7 +456,7 @@ export function ProjectForm({
         <div className="yr-fg yr-fg-2">
           <ChoiceGroup
             name="platform"
-            legend="Current or target stack"
+            legend="Step 2A: Current or Target Stack"
             tone={tone}
             options={PLATFORM_OPTIONS}
             variant="row"
@@ -447,7 +467,7 @@ export function ProjectForm({
 
           <ChoiceGroup
             name="engagement"
-            legend="Engagement model"
+            legend="Step 2B: Engagement Model"
             tone={tone}
             options={ENGAGEMENT_OPTIONS}
             variant="row"
@@ -545,23 +565,23 @@ export function ProjectForm({
         <div className="yr-fg yr-fg-3">
           <TextField
             name="name"
-            label="Full name"
+            label="Your Name"
             tone={tone}
             required
             autoComplete="name"
-            placeholder="Your name"
+            placeholder="Rohan Mehta"
             value={f.name}
             onChange={set('name')}
             error={errors.name}
           />
           <TextField
             name="email"
-            label="Business email"
+            label="Work Email"
             tone={tone}
             required
             type="email"
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder="rohan@company.com"
             value={f.email}
             onChange={set('email')}
             error={errors.email}
@@ -585,7 +605,7 @@ export function ProjectForm({
           tone={tone}
           required
           rows={4}
-          placeholder="Share a brief note on your platform, catalogue size, or bottlenecks."
+          placeholder="Share a brief note on your platform, catalog size, or bottlenecks."
           value={f.message}
           onChange={set('message')}
           error={errors.message}
@@ -619,12 +639,12 @@ export function ProjectForm({
             fix's braces: submitting is only ever legal from the last step. */}
         {step < 3 ? (
           <button key="continue" type="button" onClick={advance} className="yr-form-go">
-            {step === 1 ? 'Next: platform and engagement' : 'Next: your details'}{' '}
+            {step === 1 ? 'Next: Platform & Engagement' : 'Next: Your Details'}{' '}
             <span aria-hidden="true">&rarr;</span>
           </button>
         ) : (
           <button key="send" type="submit" disabled={sending} className="yr-form-go">
-            {sending ? 'Sending…' : 'Say hello and send brief'}
+            {sending ? 'Sending…' : 'Say hello & send brief'}
           </button>
         )}
 

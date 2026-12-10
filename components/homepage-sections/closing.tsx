@@ -60,62 +60,66 @@ export function FinalCta() {
   return (
     <section id="contact" className="mh-cta yr-rv" aria-labelledby="cta-h">
       <div className="mh-in">
-        {/* One ink card holding the ask and the form, which is the design's
-            own shape. The two-column band it replaces put the argument on
-            the left and the form on the right, and at the bottom of a long
-            page nobody reads a column of reasons beside a form they have
-            already decided to fill in. The reasons are three lines in the
-            header now, and the form has the full measure. */}
+        {/* One ink card holding the ask and the form side by side. Ink,
+            not the card ground: this is the one place on the page the
+            reader is asked for something, and the inversion is what
+            marks it as the end of the argument rather than as a twelfth
+            section. */}
         <div className="mh-cta-card">
-          {/* Two soft lights behind the card's own ground. Gradients, not
-              `filter: blur()`: a blurred shape forces its own composited
-              layer and cost this page 25 Lighthouse points the last time
-              one was tried. */}
+          {/* Two soft lights behind the card's own ground. Gradients,
+              not `filter: blur()`: a blurred shape forces its own
+              composited layer and cost this page 25 Lighthouse points
+              the last time one was tried here. */}
           <span aria-hidden="true" className="mh-cta-glow" />
 
-          <div className="mh-cta-head">
-            <div>
+          <div className="mh-cta-grid">
+            {/* The ask. Sticky on a tall viewport, so it stays beside
+                the form as the reader works down three steps rather
+                than scrolling away at step two. */}
+            <div className="mh-cta-ask">
               <p className="mh-cta-pill">
                 <span aria-hidden="true" className="mh-pulse" />
                 Direct consultation • Vadodara and worldwide
               </p>
+
               <h2 id="cta-h" className="mh-h2">
                 Your business deserves <span className="mh-em">a better website.</span>
               </h2>
+
               <p className="mh-cta-sub">
                 Pick the chapter you are in now. You get the platform read and a straight answer on
                 what it would take, before anything is agreed.
               </p>
+
+              {/* The three objections at the moment of the ask, one line
+                  each. A reader at the bottom of a long page scans, and
+                  three short lines survive a scan where a fourth
+                  sentence does not. */}
+              <ul className="mh-cta-pts">
+                <li>Free to ask: the platform read costs nothing.</li>
+                <li>A reply inside one working day, IST.</li>
+                <li>One inbox, read by me. Nothing is passed on.</li>
+              </ul>
+
+              <div className="mh-cta-alt">
+                <span className="mh-kick">Prefer not to type?</span>
+                <p>
+                  <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="mh-cta-link">
+                    WhatsApp ↗
+                  </a>
+                  <a href={`mailto:${CONTACT.email}`} className="mh-cta-link">
+                    {CONTACT.email}
+                  </a>
+                  <Link href="/contact/" data-event="contact_cta_click" className="mh-cta-link">
+                    Full contact page →
+                  </Link>
+                </p>
+              </div>
             </div>
 
-            {/* The three objections at the moment of the ask, one line
-                each. A reader at the bottom of a long page scans, and three
-                short lines survive a scan where a fourth sentence does
-                not. */}
-            <ul className="mh-cta-pts">
-              <li>Free to ask: the platform read costs nothing.</li>
-              <li>A reply inside one working day, IST.</li>
-              <li>One inbox, read by me. Nothing is passed on.</li>
-            </ul>
-          </div>
-
-          <div className="mh-cta-form">
-            <ProjectForm tone="dark" id="home-project-form" source="homepage" />
-          </div>
-
-          <div className="mh-cta-alt">
-            <span className="mh-kick">Prefer not to type?</span>
-            <p>
-              <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="mh-cta-link">
-                WhatsApp ↗
-              </a>
-              <a href={`mailto:${CONTACT.email}`} className="mh-cta-link">
-                {CONTACT.email}
-              </a>
-              <Link href="/contact/" data-event="contact_cta_click" className="mh-cta-link">
-                Full contact page →
-              </Link>
-            </p>
+            <div className="mh-cta-form">
+              <ProjectForm tone="dark" id="home-project-form" source="homepage" />
+            </div>
           </div>
         </div>
       </div>
