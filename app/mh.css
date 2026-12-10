@@ -193,7 +193,27 @@
    preference about a reader's windows, not a licence to repaint a brand.
    A reader who wants paper says so with the toggle, and that choice
    persists in localStorage. See the matching note in app/globals.css. */
-:root[data-theme='light'] {
+/* ── The default ground is paper ────────────────────────────────
+
+   `:not([data-theme='dark'])` rather than `[data-theme='light']`, and
+   that one change is what makes the light palette the DEFAULT instead
+   of an opt-in.
+
+     no attribute        -> paper   (what a first visitor gets)
+     data-theme="light"  -> paper
+     data-theme="dark"   -> charcoal, from the bare `:root` above
+
+   The charcoal was the default for the life of this file and the note
+   at the top called it "the brand, not a mode". The owner has now
+   shown the design he wants four separate times and every one of them
+   is on cream, so cream is what the site opens on. The charcoal is
+   unchanged and one click away; nothing about it is lost.
+
+   Specificity is why the bare `:root` above still works as the dark
+   palette: this selector is 0,2,0 against its 0,1,0, so it wins
+   whenever it matches, and it stops matching the moment the root says
+   dark. */
+:root:not([data-theme='dark']) {
   /* The ivory, and the same ivory app/globals.css uses.
      This was #FAFBFC and that was #F3F0EB, so a reader who chose the
      light theme got a cool blue-white page with warm ivory showing

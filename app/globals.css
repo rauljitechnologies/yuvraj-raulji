@@ -34,7 +34,9 @@
      the brand's ground is charcoal and the one piece of real photography
      the site owns is a cutout on black. `.theme-band` lifts a section one
      step off that ground, `.theme-paper` inverts a section to ivory, and
-     `[data-theme='light']` puts the whole page on ivory from the header
+     Paper is the default ground: the light tokens sit on
+     `:root:not([data-theme='dark'])`, so no attribute means ivory and
+     `[data-theme='dark']` is the opt-in
      toggle. Each re-declares only the tokens whose ROLE changes. See THE
      THREE SCOPES further down.
      ═══════════════════════════════════════════════════════════════ */
@@ -389,7 +391,8 @@
                       run or a single editorial plate. Used sparingly: a
                       dark site with six paper bands is a light site.
 
-       [data-theme='light']  the whole page in paper, from the header
+       (no attribute)        the whole page in paper, from the header
+       [data-theme='light']  the same, stated
                       toggle. Same tokens as .theme-paper at the root.
 
      The small-text red differs per scope and that is the only token whose
@@ -413,7 +416,7 @@
 
   /* ── Paper: a band, and the whole page under the toggle. ── */
   .theme-paper,
-  :root[data-theme='light'] {
+  :root:not([data-theme='dark']) {
     --bg: var(--off-white);
     /* On a warm ground a grey card reads as dirty and white reads as
        raised, so a card lifts with white rather than with a tint. */
@@ -445,8 +448,8 @@
 
   /* A band inside the light page inverts back to the dark ground, so the
      rhythm survives the toggle rather than flattening to one colour. */
-  :root[data-theme='light'] .theme-band,
-  :root[data-theme='light'] .theme-ink {
+  :root:not([data-theme='dark']) .theme-band,
+  :root:not([data-theme='dark']) .theme-ink {
     --bg: var(--ink);
     --surface: var(--ink-surface);
     --surface-elevated: var(--ink-elevated);
