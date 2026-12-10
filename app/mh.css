@@ -970,7 +970,20 @@
   display: flex;
   box-sizing: border-box;
   align-items: center;
-  min-height: 100svh;
+  /* No forced 100svh.
+
+     The reference's first screen is full because its headline is
+     physically enormous: three lines at 152px is a 394px block. Ours
+     is two lines at 101px, 195px, because it shares the row with a
+     photograph. Measured, the content came to 432px in a 1000px
+     viewport and covered 43% of it, and a section that is 100svh tall
+     and 43% full is the whole of "it does not cover".
+
+     Sized to its content with symmetric padding it is about 800px at
+     1440, which is 80% of that viewport and within a point of the
+     coverage the reference gets. `min-height` stays as a floor for
+     short windows so the hero never collapses under its own nav. */
+  min-height: min(100svh, 720px);
   /* The figures moved out, so the screen can finally breathe. The
      reference opens its headline about 450px down a 1000px viewport
      and spends the rest on air; this cannot go that far with a
@@ -1392,8 +1405,40 @@
     grid-area: say;
   }
 
+  /* The photograph is as tall as the column beside it, not as tall as
+     its own file.
+
+     With the buttons moved up beside the lede the type column came to
+     about 390px and the portrait, at a fixed 1040/1240 ratio, stayed at
+     525. One column covering the row and the other stopping 135px
+     short is the same unfilled reading as before, moved to the other
+     side. Stretching the panel and letting the image cover it makes
+     both columns end on the same line, and the crop that produces at
+     440px wide is a head-and-shoulders frame, which is the right crop
+     for a hero anyway. `object-position` keeps the face in it. */
+  /* The photograph is sized to the TEXT, not the other way round.
+
+     Stretching it to the row was tried and it made both boxes 615px
+     while the text inside its box still stopped at about 400, so the
+     column covered the row and the content did not: the same hole,
+     one level deeper. `fit-content` lets the row take the height the
+     type actually needs, and the portrait matches it.
+
+     1040/1020 at 440px wide is a 431px panel, within 30px of the type
+     column at every width measured, and the crop it produces is a
+     head-and-shoulders frame. `object-position` keeps the face in it. */
+  .mh-hero-inner {
+    align-items: start;
+  }
+
   .mh-hero-shot {
     grid-area: shot;
+    align-self: start;
+  }
+
+  .mh-hero-shot img {
+    aspect-ratio: 1040 / 1020;
+    object-position: 50% 14%;
   }
 
   .mh-hero-figs {
@@ -1430,20 +1475,44 @@
      paragraph is not a break, it is a hole. 72px is the ceiling at
      which the two still read as one thought. */
   .mh-hero-say {
-    align-self: stretch;
+    align-self: start;
     justify-content: flex-start;
   }
 
+  /* ── The buttons go beside the lede, not under it ─────────────
+     Measured at 1440: the type column is 800px and only the headline
+     reaches the end of it, at 97%. The lede stopped at 64% and the
+     buttons, stacked beneath, at 44%, so three of the four things in
+     the column ended around halfway and the right half of it read as
+     unfinished.
+
+     Widening the lede is not the fix. 800px at 17px is about ninety
+     characters to a line, well past the point where the eye loses the
+     start of the next one on the return sweep. The empty half needs a
+     JOB, and the buttons are the one element that is happy at the end
+     of a line rather than under one.
+
+     They share the row now, the lede at a measure it can still be read
+     at and the buttons pushed to the column's right edge, so the row
+     spans the column. `flex-wrap` keeps the stack at the widths where
+     the two genuinely do not fit. */
   .mh-hero-foot {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: clamp(20px, 2.6vh, 32px);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 2.6vh, 28px) clamp(24px, 2.4vw, 36px);
     margin-top: clamp(28px, 5vh, 56px);
   }
 
   .mh-hero-foot .mh-hero-lead {
+    flex: 1 1 290px;
+    max-width: clamp(290px, 30vw, 420px);
+  }
+
+  .mh-hero-foot .mh-ctas {
     flex: 0 0 auto;
-    max-width: 44ch;
+    margin-left: auto;
   }
 
   .mh-hero-fig-n {
