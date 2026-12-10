@@ -97,6 +97,40 @@ const CORE_STACK = [
  * signal has been, and that the header is now carrying it alone above the
  * fold, before anything else comes out of this column.
  */
+
+/**
+ * The three marks on the hero cards.
+ *
+ * Inline paths, not `lucide-react`. The library is a dependency here
+ * but importing from it on this screen would pull a component runtime
+ * onto the page that decides the LCP; three `<path>` strings cost
+ * nothing and render server-side. The shapes are lucide's own
+ * layers / award / globe, which is what the owner's design uses.
+ */
+function CardIcon({ d }: { d: readonly string[] }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+      {d.map((p) => (
+        <path key={p} d={p} strokeLinecap="round" strokeLinejoin="round" />
+      ))}
+    </svg>
+  );
+}
+
+const ICON_LAYERS = [
+  'm12 2 9 5-9 5-9-5 9-5Z',
+  'm3 12 9 5 9-5',
+  'm3 17 9 5 9-5',
+] as const;
+
+const ICON_AWARD = ['M12 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z', 'm8.6 13.4-1.1 8.1L12 19l4.5 2.5-1.1-8.1'] as const;
+
+const ICON_GLOBE = [
+  'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z',
+  'M2 12h20',
+  'M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20Z',
+] as const;
+
 export function Hero() {
   /* Four, not five. `CAREER_STATS` has a fifth — "40+ Brands Served" —
      and the client wall two screens down now shows forty-eight marks,
@@ -135,7 +169,11 @@ export function Hero() {
                   lines rendered as one run-together word. */}
               <span>Turning Ideas Into </span>
               <span>
-                Digital <b>Growth.</b>
+                {/* The whole second line takes the accent, not just the last word.
+                    That is how the owner's design sets it, and it is the better
+                    call: "Digital Growth." is the claim, and colouring only
+                    "Growth." splits one phrase into a grey half and a red half. */}
+                <b>Digital Growth.</b>
               </span>
             </h1>
 
@@ -266,12 +304,22 @@ export function Hero() {
             </div>
 
             <p className="mh-hero-card mh-hero-card--a">
-              <b>{STATS[0].value} Years</b>
-              <span>eCommerce architecture</span>
+              <span className="mh-hero-card-i" aria-hidden="true">
+                <CardIcon d={ICON_LAYERS} />
+              </span>
+              <span className="mh-hero-card-t">
+                <b>{STATS[0].value} Years</b>
+                <span>eCommerce architecture</span>
+              </span>
             </p>
             <p className="mh-hero-card mh-hero-card--b">
-              <b>{STATS[1].value} Projects</b>
-              <span>Delivered</span>
+              <span className="mh-hero-card-i" aria-hidden="true">
+                <CardIcon d={ICON_AWARD} />
+              </span>
+              <span className="mh-hero-card-t">
+                <b>{STATS[1].value} Projects</b>
+                <span>Delivered</span>
+              </span>
             </p>
             {/* The third badge overhangs the foot of the frame rather
                 than sitting inside it, which is where the mockup puts
@@ -281,7 +329,9 @@ export function Hero() {
                 person in Vadodara and the answer is on the first
                 screen rather than three sections down. */}
             <p className="mh-hero-card mh-hero-card--c">
-              <span aria-hidden="true" className="mh-hero-card-dot" />
+              <span className="mh-hero-card-globe" aria-hidden="true">
+                <CardIcon d={ICON_GLOBE} />
+              </span>
               <b>
                 {LOCATION.split(',')[0]}, India · available worldwide
               </b>
