@@ -1038,8 +1038,8 @@
    This was clamp(42px, 7vw, 128px) at 0.9 and -0.042em, which is the
    same shape one step quieter. */
 /* No measure cap. It was 14ch, which at the d1 ceiling is about 1060px
-   and broke "Building Digital Commerce That Drives Growth." over five
-   lines in a column it was already sharing with the figures. The
+   and broke the headline over five lines in a column it was already
+   sharing with the figures. The
    reference runs its headline across the whole 1312px shell and sets it
    in three authored lines; this one does the same, and the three spans
    in hero.tsx are those lines. */

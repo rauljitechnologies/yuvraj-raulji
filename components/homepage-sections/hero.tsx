@@ -102,10 +102,10 @@ export function Hero() {
                 whitespace that spans a newline, so with the spans set to
                 `display: inline` under 560px (see app/mh.css) the lines
                 rendered as one run-together word. */}
-            <span>Building Digital </span>
-            <span>Commerce That </span>
+            <span>Turning </span>
+            <span>Ideas Into </span>
             <span>
-              Drives <b>Growth.</b>
+              Digital <b>Growth.</b>
             </span>
           </h1>
 
