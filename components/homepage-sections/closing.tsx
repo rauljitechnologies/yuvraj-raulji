@@ -73,10 +73,11 @@ export function FinalCta() {
           </RvItem>
 
           <RvItem>
+            {/* No authored <br>. At the d2 step in this column the measure
+                decides where the lines fall, which is what the reference
+                does with this same sentence. */}
             <h2 id="cta-h" className="mh-h2">
-              Your business deserves
-              <br />
-              <span className="mh-em">a better website.</span>
+              Your business deserves <span className="mh-em">a better website.</span>
             </h2>
           </RvItem>
 

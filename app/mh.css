@@ -2927,11 +2927,11 @@
 }
 
 /* Two columns: the ask on the left, the form on the right, split
-   0.85 : 1 rather than evenly. The larger share goes to the form and
-   not to the heading, which is the opposite of how the band read at
-   first: the ask is four short blocks and a display line, and the
-   form is nine fields whose rows only go two-up once the form itself
-   clears 440px. Width spent on the left is width the rows do not get.
+   1 : 0.95, which is the reference's own split measured at 1440: a
+   596px column for the ask and 566px for the form, side by side with
+   a 75px gutter. The ask takes the slightly larger share because its
+   heading is now the full d2 display step and needs the room to wrap;
+   the form still clears 440px, which is where its rows go two-up.
 
    Both tracks are fractions, and that is the part worth stating. A
    fixed `minmax(0, 560px)` for the form was the first version and it
@@ -2941,7 +2941,7 @@
    together, so the narrow end of the two-column range still reads. */
 .mh-cta-in {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
   /* Centred, not top-aligned: the left column is four short blocks
      and the form is twice its height, so aligning the tops left the
      ask hanging off the top of a 900px panel. */
@@ -2984,17 +2984,22 @@
    needs 10.2px of column per point of size, so the ceiling is 48 and
    the slope 3.4vw. 52 and 3.6vw were both arrived at by arithmetic on
    a guessed ratio and both broke the line into three. */
-/* No `ch` cap. There was a 16ch one, which at 52px is 416px — a
-   narrower limit than the column itself, so the authored break was
-   overridden by a measure rule and the heading went to three lines
-   inside a column with room for two. The column is the measure
-   here. */
-.mh-cta-in .mh-h2 {
-  margin: 0;
-  color: var(--mh-fg);
-  font-size: clamp(32px, 3.4vw, 48px);
-}
+/* ── The heading takes the full d2 step ─────────────────────────
 
+   It was clamp(32px, 3.4vw, 48px), bisected so that "Your business
+   deserves" held one line in this column. That constraint was mine and
+   it was wrong. The reference sets this exact heading at 92.16px in a
+   596px column and simply lets it wrap over three lines: the size is
+   the point and the line breaks fall where the measure puts them.
+
+   So there is no override here any more. The heading is `.mh-h2` at
+   the d2 step like every other section's display line, which is what
+   the reference does and what makes this band match the rest of the
+   page instead of being the one section with a smaller heading.
+
+   The authored <br> went with it, for the same reason: a hard break is
+   an instruction about where the line ends, and at this size in this
+   column the measure already decides that. */
 .mh-cta-in p {
   max-width: 46ch;
   margin: 0;
