@@ -72,6 +72,31 @@ import {
  * field revalidates as it is edited, so an error clears when it is fixed
  * rather than on the next submit.
  */
+/** The three steps, as a type rather than three literals in six places. */
+type Step = 1 | 2 | 3;
+
+/** What each step is called, in the badge row and in its own heading. */
+const STEPS: readonly { no: Step; badge: string; head: string; sub: string }[] = [
+  {
+    no: 1,
+    badge: 'Chapter',
+    head: 'Which chapter matches your priority right now?',
+    sub: 'One click. It is the answer that routes the enquiry, and everything after it is shorter.',
+  },
+  {
+    no: 2,
+    badge: 'Platform',
+    head: 'The platform, and how you want to work.',
+    sub: 'All optional. Each one is a round trip saved before I can answer with anything specific.',
+  },
+  {
+    no: 3,
+    badge: 'Say hello',
+    head: 'How do I reach you?',
+    sub: 'Name, email and a few lines about the work. The rest lets me answer with something specific rather than a rate.',
+  },
+];
+
 export function ProjectForm({
   tone = 'dark',
   id,
@@ -90,8 +115,8 @@ export function ProjectForm({
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<LeadResult | null>(null);
-  /** 1 = what you are building. 2 = who you are and how you want to work. */
-  const [step, setStep] = useState<1 | 2>(1);
+  /** 1 = the chapter. 2 = the platform and how you want to work. 3 = you. */
+  const [step, setStep] = useState<Step>(1);
   /** `form_start` fires once per mount, on the first keystroke or choice. */
   const started = useRef(false);
   /*
@@ -115,8 +140,9 @@ export function ProjectForm({
    * a required field to end up on neither step.
    */
   const STEP_FIELDS = {
-    1: ['service', 'message', 'website', 'company', 'platform', 'stage', 'businessType'],
-    2: ['name', 'email', 'country', 'budget', 'timeline', 'engagement'],
+    1: ['service'],
+    2: ['platform', 'engagement', 'budget', 'timeline', 'website', 'company', 'stage', 'businessType'],
+    3: ['name', 'email', 'country', 'message'],
   } as const;
 
   const validate = (v: ProjectInput) => {
@@ -125,7 +151,7 @@ export function ProjectForm({
   };
 
   /** Only the errors that belong to the step being left or submitted. */
-  const errorsFor = (all: Record<string, string>, which: 1 | 2) =>
+  const errorsFor = (all: Record<string, string>, which: Step) =>
     Object.fromEntries(
       Object.entries(all).filter(([k]) => (STEP_FIELDS[which] as readonly string[]).includes(k)),
     );
@@ -145,7 +171,11 @@ export function ProjectForm({
     if (submitted) setErrors(validate(next));
   };
 
-  const goTo = (n: 1 | 2) => setStep(n);
+  const goTo = (n: Step) => setStep(n);
+
+  /** The step a given field lives on, for sending a reader back to it. */
+  const stepOf = (field: string): Step =>
+    (([1, 2, 3] as const).find((n) => (STEP_FIELDS[n] as readonly string[]).includes(field)) ?? 3);
 
   /**
    * Focus follows the step, from an effect rather than from the click.
@@ -169,14 +199,23 @@ export function ProjectForm({
     stepRef.current?.focus();
   }, [step]);
 
-  const continueToContact = () => {
+  /**
+   * Leave the current step for the next one, if the current one validates.
+   *
+   * Generic over the step rather than written twice. With three steps the
+   * two-copy version would have been two places for the validation, the
+   * event and the focus move to drift apart.
+   */
+  const advance = () => {
+    const from = step;
+    if (from === 3) return;
     setSubmitted(true);
-    const stepErrors = errorsFor(validate(f), 1);
+    const stepErrors = errorsFor(validate(f), from);
     if (Object.keys(stepErrors).length) {
       setErrors(stepErrors);
       track('form_validation_error', {
         form: 'project',
-        step: 1,
+        step: from,
         /* The field NAME, never its value: the same event carrying what was
            typed would put a real person's details into analytics. */
         field: Object.keys(stepErrors)[0],
@@ -187,8 +226,8 @@ export function ProjectForm({
     }
     setErrors({});
     setSubmitted(false);
-    track('form_step_completed', { form: 'project', step: 1, form_location: source });
-    goTo(2);
+    track('form_step_completed', { form: 'project', step: from, form_location: source });
+    goTo((from + 1) as Step);
   };
 
   const focusFirst = (errs: Record<string, string>) => {
@@ -202,27 +241,28 @@ export function ProjectForm({
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (sending) return;
-    /* Submitting is only legal from step two. See the note on the keys
-       below: a stray default action on step one used to get this far. */
-    if (step !== 2) return;
+    /* Submitting is only legal from the last step. See the note on the keys
+       below: a stray default action on an earlier step used to get this far. */
+    if (step !== 3) return;
     setSubmitted(true);
 
     const parsed = projectSchema.safeParse(f);
     if (!parsed.success) {
       const errs = fieldErrors(parsed.error);
       setErrors(errs);
-      /* A blocker left behind on step one cannot be fixed from step two, so
-         the reader is taken back to it rather than being told the form is
-         invalid with nothing on screen to correct. */
-      const onStepOne = Object.keys(errorsFor(errs, 1)).length > 0;
+      /* A blocker left behind on an earlier step cannot be fixed from this
+         one, so the reader is taken back to the earliest step that has one
+         rather than being told the form is invalid with nothing on screen to
+         correct. */
+      const back = Math.min(...Object.keys(errs).map(stepOf)) as Step;
       track('form_validation_error', {
         form: 'project',
-        step: onStepOne ? 1 : 2,
+        step: back,
         field: Object.keys(errs)[0],
         form_location: source,
       });
-      if (onStepOne) goTo(1);
-      requestAnimationFrame(() => focusFirst(onStepOne ? errorsFor(errs, 1) : errs));
+      if (back !== step) goTo(back);
+      requestAnimationFrame(() => focusFirst(errorsFor(errs, back)));
       return;
     }
 
@@ -278,23 +318,23 @@ export function ProjectForm({
       <Honeypot value={f.hp ?? ''} onChange={set('hp')} />
 
       {/* ── The progress indicator ───────────────────────────────────────
-          Two segments, named. A bare "1 of 2" says how far but not what is
-          coming, and the thing that keeps someone moving through a two-step
-          form is knowing the second step is short. `aria-current="step"`
-          carries the same fact to a screen reader; the segment widths carry
-          nothing, so they are decorative and hidden. */}
-      <ol className="yr-steps m-0 flex list-none gap-3 p-0" aria-label="Progress">
-        {([1, 2] as const).map((n) => (
+          Three named badges with a hairline between them, which is the
+          design's own funnel header. A bare "1 of 3" says how far but not
+          what is coming, and the thing that keeps someone moving through a
+          three-step form is seeing that the last one is short.
+          `aria-current="step"` carries the same fact to a screen reader. */}
+      <ol className="yr-steps" aria-label="Progress">
+        {STEPS.map((st) => (
           <li
-            key={n}
-            className="yr-step flex-1"
-            data-state={step === n ? 'current' : step > n ? 'done' : 'todo'}
-            aria-current={step === n ? 'step' : undefined}
+            key={st.no}
+            className="yr-step"
+            data-state={step === st.no ? 'current' : step > st.no ? 'done' : 'todo'}
+            aria-current={step === st.no ? 'step' : undefined}
           >
-            <span aria-hidden="true" className="yr-step-bar" />
+            <b aria-hidden="true">{st.no}</b>
             <span className="yr-step-label">
-              <b>{n === 1 ? 'Your project' : 'You'}</b>
-              {step > n ? <span className="sr-only"> (completed)</span> : null}
+              {st.badge}
+              {step > st.no ? <span className="sr-only"> (completed)</span> : null}
             </span>
           </li>
         ))}
@@ -305,15 +345,11 @@ export function ProjectForm({
           in the Tab order on the way back. */}
       <div ref={stepRef} tabIndex={-1} className="yr-step-head">
         <span className="yr-step-no" aria-hidden="true">
-          {step === 1 ? '01' : '02'}
+          {String(step).padStart(2, '0')}
         </span>
         <div>
-          <h3>{step === 1 ? 'What are you building?' : 'How do I reach you?'}</h3>
-          <p>
-            {step === 1
-              ? 'The service and a few lines about the work. Everything else on this step is optional.'
-              : 'Name and email are all I need. The rest is what lets me answer with something specific rather than a rate.'}
-          </p>
+          <h3>{STEPS[step - 1].head}</h3>
+          <p>{STEPS[step - 1].sub}</p>
         </div>
       </div>
 
@@ -344,57 +380,80 @@ export function ProjectForm({
           onChange={set('service')}
           error={errors.service}
         />
+      </div>
 
-        <TextArea
-          name="message"
-          label="Project requirements"
+      {/* ── Step two: the platform and the shape of the work ─────────────
+          Every field here is optional, which is why they are all on one
+          step rather than folded behind a disclosure: a step a reader can
+          skip in one click costs nothing, and a fold on a step they have
+          already decided to fill in is a second click for no reason.
+
+          The context that is genuinely secondary — the company, the stage,
+          the business type — stays folded. */}
+      <div hidden={step !== 2} className={step === 2 ? 'flex flex-col gap-7' : undefined}>
+        <div className="yr-fg yr-fg-2">
+          <TextField
+            name="platform"
+            label="Current or target platform"
+            tone={tone}
+            placeholder="What you are on now"
+            hint={PLATFORM_HINT}
+            value={f.platform ?? ''}
+            onChange={set('platform')}
+            error={errors.platform}
+          />
+          <TextField
+            name="website"
+            label="Store URL"
+            tone={tone}
+            autoComplete="url"
+            placeholder="yourstore.com"
+            hint="A store URL tells me the platform and the scale before I read a word."
+            value={f.website ?? ''}
+            onChange={set('website')}
+            error={errors.website}
+          />
+        </div>
+
+        <ChoiceGroup
+          name="engagement"
+          legend="How you want to work"
           tone={tone}
-          required
-          rows={6}
-          placeholder="What you are building or fixing, the platform it is on, and what is in the way."
-          value={f.message}
-          onChange={set('message')}
-          error={errors.message}
+          options={ENGAGEMENT_OPTIONS}
+          value={f.engagement ?? ''}
+          onChange={set('engagement')}
+          error={errors.engagement}
         />
 
-        {/* ── The optional half, folded away ───────────────────────────────
-            Five more fields shown on a first step is a first step that looks
-            like a form. Folded, step one is a choice and a box, and the
-            context is there for the reader who wants to give it.
+        <ChoiceGroup
+          name="budget"
+          legend="Budget range"
+          tone={tone}
+          options={BUDGET_OPTIONS}
+          value={f.budget ?? ''}
+          onChange={set('budget')}
+          error={errors.budget}
+        />
 
-            `<details>` rather than state: it opens with scripting off, it is
-            a disclosure widget to a screen reader with no ARIA at all, and it
-            costs nothing to render. The same argument as the FAQ. */}
+        <ChoiceGroup
+          name="timeline"
+          legend="Timeline"
+          tone={tone}
+          options={TIMELINE_OPTIONS}
+          value={f.timeline ?? ''}
+          onChange={set('timeline')}
+          error={errors.timeline}
+        />
+
+        {/* `<details>` rather than state: it opens with scripting off, it is
+            a disclosure widget to a screen reader with no ARIA at all, and
+            it costs nothing to render. The same argument as the FAQ. */}
         <details className="yr-more">
           <summary>
             Add context <span aria-hidden="true">(optional, and it speeds up my reply)</span>
           </summary>
 
           <div className="flex flex-col gap-7 pt-6">
-            <div className="yr-fg yr-fg-2">
-              <TextField
-                name="website"
-                label="Company website"
-                tone={tone}
-                autoComplete="url"
-                placeholder="yourstore.com"
-                hint="A store URL tells me the platform and the scale before I read a word."
-                value={f.website ?? ''}
-                onChange={set('website')}
-                error={errors.website}
-              />
-              <TextField
-                name="platform"
-                label="Current platform"
-                tone={tone}
-                placeholder="What you are on now"
-                hint={PLATFORM_HINT}
-                value={f.platform ?? ''}
-                onChange={set('platform')}
-                error={errors.platform}
-              />
-            </div>
-
             <TextField
               name="company"
               label="Company name"
@@ -429,8 +488,8 @@ export function ProjectForm({
         </details>
       </div>
 
-      <div hidden={step !== 2} className={step === 2 ? 'flex flex-col gap-7' : undefined}>
-        <div className="yr-fg yr-fg-2">
+      <div hidden={step !== 3} className={step === 3 ? 'flex flex-col gap-7' : undefined}>
+        <div className="yr-fg yr-fg-3">
           <TextField
             name="name"
             label="Full name"
@@ -454,48 +513,29 @@ export function ProjectForm({
             onChange={set('email')}
             error={errors.email}
           />
+          <TextField
+            name="country"
+            label="Country"
+            tone={tone}
+            autoComplete="country-name"
+            placeholder="Where you are"
+            hint="So I can answer inside your working day rather than mine."
+            value={f.country ?? ''}
+            onChange={set('country')}
+            error={errors.country}
+          />
         </div>
 
-        <TextField
-          name="country"
-          label="Country"
+        <TextArea
+          name="message"
+          label="What are we building or fixing?"
           tone={tone}
-          autoComplete="country-name"
-          placeholder="Where you are"
-          hint="So I can answer inside your working day rather than mine."
-          value={f.country ?? ''}
-          onChange={set('country')}
-          error={errors.country}
-        />
-
-        <ChoiceGroup
-          name="budget"
-          legend="Budget range"
-          tone={tone}
-          options={BUDGET_OPTIONS}
-          value={f.budget ?? ''}
-          onChange={set('budget')}
-          error={errors.budget}
-        />
-
-        <ChoiceGroup
-          name="timeline"
-          legend="Timeline"
-          tone={tone}
-          options={TIMELINE_OPTIONS}
-          value={f.timeline ?? ''}
-          onChange={set('timeline')}
-          error={errors.timeline}
-        />
-
-        <ChoiceGroup
-          name="engagement"
-          legend="How you want to work"
-          tone={tone}
-          options={ENGAGEMENT_OPTIONS}
-          value={f.engagement ?? ''}
-          onChange={set('engagement')}
-          error={errors.engagement}
+          required
+          rows={4}
+          placeholder="Your platform, catalogue size, and what is in the way."
+          value={f.message}
+          onChange={set('message')}
+          error={errors.message}
         />
       </div>
 
@@ -504,8 +544,8 @@ export function ProjectForm({
           bare <button> inside a form defaults to submit, so Enter in any
           field on step one would have posted a half-filled form. */}
       <div className="yr-form-foot">
-        {step === 2 ? (
-          <button type="button" onClick={() => goTo(1)} className="yr-form-back">
+        {step > 1 ? (
+          <button type="button" onClick={() => goTo((step - 1) as Step)} className="yr-form-back">
             <span aria-hidden="true">&larr;</span> Back
           </button>
         ) : null}
@@ -516,27 +556,30 @@ export function ProjectForm({
             from "button" to "submit". The click that advanced the step is
             still being dispatched, and the browser evaluates the default
             action AFTER the handler has run, by which time the node it is
-            looking at says submit. Pressing Continue therefore advanced to
-            step two and immediately posted the form, which failed
-            validation on the two fields that had just appeared and fired a
-            spurious form_validation_error on every single advance.
+            looking at says submit. Pressing Continue therefore advanced a
+            step and immediately posted the form, which failed validation on
+            the fields that had just appeared and fired a spurious
+            form_validation_error on every single advance.
 
             Distinct keys force a new node, so there is nothing left to
-            activate. The `step !== 2` guard in `submit` is the belt to this
-            fix's braces: submitting is only ever legal from step two. */}
-        {step === 1 ? (
-          <button key="continue" type="button" onClick={continueToContact} className="yr-form-go">
-            Continue <span aria-hidden="true">&rarr;</span>
+            activate. The `step !== 3` guard in `submit` is the belt to this
+            fix's braces: submitting is only ever legal from the last step. */}
+        {step < 3 ? (
+          <button key="continue" type="button" onClick={advance} className="yr-form-go">
+            {step === 1 ? 'Next: platform and engagement' : 'Next: your details'}{' '}
+            <span aria-hidden="true">&rarr;</span>
           </button>
         ) : (
           <button key="send" type="submit" disabled={sending} className="yr-form-go">
-            {sending ? 'Sending…' : 'Send enquiry'}
+            {sending ? 'Sending…' : 'Say hello and send brief'}
           </button>
         )}
 
         <p className="yr-form-note">
           {step === 1 ? (
-            'One more step. Replies within 24 hours on business days.'
+            'Two short steps after this. Replies within 24 hours on business days.'
+          ) : step === 2 ? (
+            'One more step, and every field on this one was optional.'
           ) : (
             <>
               Your details go to one inbox and are used only to answer this enquiry. See the{' '}

@@ -78,6 +78,11 @@
   --mh-inv-fg: #101113;
   --mh-inv-dim: #43454d;
   --mh-inv-chip: #e6e2da;
+  /* The same two as channel triples, for the places that need an
+     alpha of the inverted pair — a hairline on the ink card, and the
+     Tailwind `ink`/`ground` pair the form's own classes resolve. */
+  --mh-inv-bg-rgb: 243 240 235;
+  --mh-inv-fg-rgb: 16 17 19;
 
   /* ── The accent, and why it is one hue now ─────────────────────
      This shipped as a crimson-to-amber gradient. The reasoning for it
@@ -235,6 +240,8 @@
   --mh-inv-fg: #f3f0eb;
   --mh-inv-dim: #a6a6aa;
   --mh-inv-chip: #24262b;
+  --mh-inv-bg-rgb: 16 17 19;
+  --mh-inv-fg-rgb: 243 240 235;
   --mh-star: #b8761a;
   /* On paper the ramp runs the other way and closes on the deep cut:
      #F85460 is 2.5:1 on white and illegal for anything. */
@@ -3855,255 +3862,202 @@
   padding: var(--mh-section) var(--mh-gutter);
 }
 
-/* Two columns: the ask on the left, the form on the right, split
-   1 : 0.95, which is the reference's own split measured at 1440: a
-   596px column for the ask and 566px for the form, side by side with
-   a 75px gutter. The ask takes the slightly larger share because its
-   heading is now the full d2 display step and needs the room to wrap;
-   the form still clears 440px, which is where its rows go two-up.
+/* ── One ink card ───────────────────────────────────────────────
+   The ask and the form in a single panel, which is the design's own
+   shape. It replaces a two-column band that put the argument on the
+   left and the form on the right: at the bottom of a long page nobody
+   reads a column of reasons beside a form they have already decided
+   to fill in, and the form was working in half the width.
 
-   Both tracks are fractions, and that is the part worth stating. A
-   fixed `minmax(0, 560px)` for the form was the first version and it
-   does not shrink: at 1024 it took 560 of an 809px row and left the
-   heading 249px, which is a four-line heading in a column narrower
-   than the form's own first field. Fractions make the two shrink
-   together, so the narrow end of the two-column range still reads. */
-.mh-cta-in {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-  /* Centred, not top-aligned: the left column is four short blocks
-     and the form is twice its height, so aligning the tops left the
-     ask hanging off the top of a 900px panel. */
-  align-items: center;
-  gap: clamp(32px, 4vw, 64px);
-  max-width: var(--mh-shell);
+   Ink, not the card ground. This is the one place on the page the
+   reader is asked for something, and the inversion is what marks it
+   as the end of the argument rather than as a twelfth section. */
+.mh-cta-card {
+  position: relative;
+  overflow: hidden;
+  max-width: 1024px;
   margin: 0 auto;
   padding: clamp(28px, 4vw, 56px);
-  /* ── Not a red rectangle ──────────────────────────────────────
-     This was a 58% crimson radial over a 30% amber one on near-black,
-     which is a RED BACKGROUND however the stops are described: the
-     band arrived as a slab of colour, the white button on it was the
-     only thing that could be read at a glance, and the closing ask on
-     a page whose accent is used nowhere else at that strength read as
-     a different site's banner.
+  border-radius: 32px;
+  background: var(--mh-inv-bg);
+  color: var(--mh-inv-fg);
+  box-shadow: 0 32px 70px -15px rgb(16 17 19 / 28%);
 
-     The brief rules out red backgrounds explicitly and it is right to.
-     The band is the card ground with a hairline, a single 14% crimson
-     at the corner the heading starts from, and the crimson is spent
-     where it converts: on the button. One red object, at the moment of
-     the ask, on a surface quiet enough for it to be the loudest thing
-     on the screen. */
-  border: 1px solid var(--mh-line-2);
-  border-radius: var(--mh-r-tile);
+  /* ── The form's own ink and ground, swapped ───────────────────
+     `tone="dark"` is not a colour. tailwind.config maps the tone's
+     `text-ink` and `bg-ground` onto `--text-rgb` and `--bg-rgb`, the
+     PAGE's ink and ground, both of which flip with the theme: the
+     tone really means "drawn for whatever the page ground is".
+
+     This card is the one surface on the page that inverts, so without
+     this the form renders the page's near-black ink on the card's
+     charcoal and the whole thing disappears. It did: the service
+     cards rendered as a required asterisk on an empty black panel.
+
+     Exactly the bug /contact/ had with the tones the other way round,
+     which is why this is swapped at the token rather than by passing
+     a different `tone`: a build-time prop cannot answer a runtime
+     theme, and these two tokens already do. */
+  --text-rgb: var(--mh-inv-fg-rgb);
+  --bg-rgb: var(--mh-inv-bg-rgb);
+}
+
+/* ── Not a red rectangle ────────────────────────────────────────
+   Two soft lights at opposite corners, at 16% and 9%. An earlier
+   version of this band was a 58% crimson radial over a 30% amber one,
+   which is a RED BACKGROUND however the stops are described: the
+   white button on it was the only thing that could be read at a
+   glance. The brief rules out red backgrounds explicitly and it is
+   right to. The crimson is spent where it converts, on the button.
+
+   Gradients, not `filter: blur()`: a blurred shape forces its own
+   composited layer and cost this page 25 Lighthouse points the last
+   time one was tried here. */
+.mh-cta-glow {
+  position: absolute;
+  z-index: 0;
   background:
-    radial-gradient(75% 95% at 92% 0, rgb(217 45 58 / 14%), transparent 62%), var(--mh-card);
-  color: var(--mh-fg);
+    radial-gradient(42% 46% at 96% 100%, rgb(217 45 58 / 16%), transparent 70%),
+    radial-gradient(34% 38% at 2% 0, rgb(217 140 45 / 9%), transparent 72%);
+  content: '';
+  inset: 0;
+  pointer-events: none;
 }
 
-.mh-cta-l {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+/* ── The header ─────────────────────────────────────────────────
+   The ask on the left, the three objections on the right, bottom
+   aligned, with a hairline under the pair. The design's own funnel
+   header, with his heading in it rather than "Start a Project". */
+.mh-cta-head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 3vw, 40px);
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgb(var(--mh-inv-fg-rgb, 243 240 235) / 12%);
 }
 
-/* The display line is `--mh-d2` elsewhere and ceilings at 92px. The
-   ask column runs from about 360px at the two-column floor to 550 at
-   1920, and "Your business deserves" is the longer of the two
-   authored lines. Measured by bisection rather than estimated: it
-   needs 10.2px of column per point of size, so the ceiling is 48 and
-   the slope 3.4vw. 52 and 3.6vw were both arrived at by arithmetic on
-   a guessed ratio and both broke the line into three. */
-/* ── The heading takes the full d2 step ─────────────────────────
-
-   It was clamp(32px, 3.4vw, 48px), bisected so that "Your business
-   deserves" held one line in this column. That constraint was mine and
-   it was wrong. The reference sets this exact heading at 92.16px in a
-   596px column and simply lets it wrap over three lines: the size is
-   the point and the line breaks fall where the measure puts them.
-
-   So there is no override here any more. The heading is `.mh-h2` at
-   the d2 step like every other section's display line, which is what
-   the reference does and what makes this band match the rest of the
-   page instead of being the one section with a smaller heading.
-
-   The authored <br> went with it, for the same reason: a hard break is
-   an instruction about where the line ends, and at this size in this
-   column the measure already decides that. */
-.mh-cta-in p {
-  max-width: 46ch;
-  margin: 0;
-  color: var(--mh-dim);
-  font-size: 17px;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-/* Three lines, each with a crimson tick set in the margin rather than
-   in the text flow, so a line that wraps hangs under its first word
-   and not under the mark. */
-.mh-cta-pts {
-  display: flex;
-  flex-direction: column;
+.mh-cta-pill {
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
-  margin: 2px 0 0;
+  margin: 0 0 16px;
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--mh-live) 26%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mh-live) 14%, transparent);
+  color: color-mix(in srgb, var(--mh-live) 46%, var(--mh-inv-fg));
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* The heading lives inside a 1024px card now, not across a full
+   shell, so the 92px display step it used to take would set it to
+   four lines. 44px is the design's own ceiling for this slot. */
+.mh-cta-card .mh-h2 {
+  margin: 0;
+  color: var(--mh-inv-fg);
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.12;
+}
+
+.mh-cta-sub {
+  max-width: 52ch;
+  margin: 12px 0 0;
+  color: var(--mh-inv-dim);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.mh-cta-pts {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .mh-cta-pts li {
   position: relative;
-  padding-left: 26px;
-  color: var(--mh-dim);
-  font-size: 15px;
+  padding: 0 0 0 24px;
+  color: var(--mh-inv-dim);
+  font-size: 14px;
   line-height: 1.5;
 }
 
-.mh-cta-pts li::before {
-  position: absolute;
-  left: 0;
-  color: var(--mh-accent);
-  content: '✓';
-  font-size: 14px;
-  font-weight: 600;
+.mh-cta-pts li + li {
+  margin-top: 10px;
 }
 
+/* A tick, drawn rather than set: a text glyph here renders at a
+   different weight in every font fallback. */
+.mh-cta-pts li::before {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 9px;
+  height: 5px;
+  border-bottom: 2px solid var(--mh-live);
+  border-left: 2px solid var(--mh-live);
+  content: '';
+  rotate: -45deg;
+}
+
+.mh-cta-form {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── The alternatives ───────────────────────────────────────────
+   Under the form, not beside it. Someone who does not want to fill
+   in a form has already decided that by the time they reach the
+   bottom of one. */
 .mh-cta-alt {
-  margin-top: 6px;
-  padding-top: 20px;
-  border-top: 1px solid var(--mh-line-2);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 20px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(var(--mh-inv-fg-rgb, 243 240 235) / 12%);
+}
+
+.mh-cta-alt .mh-kick {
+  color: var(--mh-inv-dim);
 }
 
 .mh-cta-alt p {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-top: 12px;
+  gap: 12px 20px;
+  margin: 0;
 }
 
 .mh-cta-link {
-  color: var(--mh-fg);
-  font-size: 15px;
-  text-decoration: none;
-  border-bottom: 1px solid var(--mh-accent);
-  padding-bottom: 2px;
-  transition: color 0.22s var(--mh-ease);
+  color: var(--mh-inv-fg);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--mh-inv-fg) 30%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s var(--mh-ease);
 }
 
 .mh-cta-link:hover {
-  color: var(--mh-accent);
+  text-decoration-color: currentcolor;
 }
 
-/* ── The plate, and the ground it has to be ─────────────────────
-
-   `tone="dark"` on ProjectForm does not mean "dark": tailwind.config
-   maps the tone's `text-ink` and `bg-ground` to `--text-rgb` and
-   `--bg-rgb`, which are the PAGE's ink and ground and flip with the
-   theme. So the tone is really "drawn for the page's own ground", and
-   the plate has to be that ground or the controls disappear.
-
-   Built first as a fixed #101113 panel, on the reasoning that a prop
-   cannot answer a runtime theme. On the light theme that produced a
-   black plate holding a form drawn in near-black ink: a visibly empty
-   box with a red button at the bottom. `--mh-bg` is the fix and the
-   whole fix.
-
-   It sits inside the band, whose ground is `--mh-card`, so the two
-   are one step apart in both themes: #101113 inside #17191D on
-   charcoal, ivory inside white on paper. One step is enough with the
-   hairline; more would make the band a frame around a second card. */
-/* 1000, not the 900 the other two-column grids share. Those collapse
-   when their narrow column drops under about 30 characters; this one
-   has to collapse while the form column can still hold a two-up row,
-   and at 901 that column was 320px, which puts a label and its field
-   in 150. */
-@media (width <= 1000px) {
-  .mh-cta-in {
+@media (width <= 760px) {
+  .mh-cta-head {
     grid-template-columns: minmax(0, 1fr);
+    align-items: start;
   }
-}
-
-.mh-cta-plate {
-  position: relative;
-  padding: clamp(22px, 2.6vw, 34px);
-  border-radius: var(--mh-r-card);
-  background: var(--mh-bg);
-  /* The plate lifts off the band rather than being drawn on it. A
-     shadow and not a heavier border: the sheen below owns the rim,
-     and two edge treatments on one box is one too many. */
-  box-shadow: var(--mh-shadow-lift);
-}
-
-/* ── The sheen ──────────────────────────────────────────────────
-
-   A conic crimson that turns once a minute, masked so only the 1px
-   rim of the plate carries it. The panel gets a light travelling
-   round its border and nothing moving inside it, which is the whole
-   point: something is trying to be typed in there.
-
-   `mask-composite: exclude` is what cuts the middle out — paint the
-   full rounded box, subtract the same box inset by the border width,
-   and what is left is the border. It is the only way to put a
-   gradient on a rounded 1px edge without a second element behind it.
-
-   The resting state is not nothing: at 0deg the ramp already draws a
-   normal hairline, so a browser that refuses the animation, and a
-   reader who has asked for no motion, still get an edge rather than a
-   plate with no border at all. */
-.mh-cta-sheen {
-  position: absolute;
-  z-index: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--mh-sheen, 0deg),
-    var(--mh-line-2),
-    var(--mh-accent) 12%,
-    var(--mh-line-2) 32%,
-    var(--mh-line-2) 68%,
-    var(--mh-accent-2) 82%,
-    var(--mh-line-2)
-  );
-  content: '';
-  inset: 0;
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* `@property` is what makes the turn animatable at all: an angle in a
-   conic gradient is not an interpolatable value to the engine unless
-   the custom property carrying it is registered with a type. Without
-   this the whole thing snaps from 0 to 360 at the end of the minute
-   instead of turning. */
-@property --mh-sheen {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mh-cta-sheen {
-    animation: mh-sheen 60s linear infinite;
-  }
-}
-
-@keyframes mh-sheen {
-  to {
-    --mh-sheen: 360deg;
-  }
-}
-
-/* Above the sheen, which is at z-index 0 and would otherwise sit over
-   the controls at the plate's edges. */
-.mh-cta-form {
-  position: relative;
-  z-index: 1;
 }
 
 /* ═══════════════════════════════════════════════════════════════

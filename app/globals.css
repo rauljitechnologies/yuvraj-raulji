@@ -2078,37 +2078,82 @@
 
 /* ── Progress ──────────────────────────────────────────────── */
 
-.yr-step-bar {
-  display: block;
-  height: 3px;
-  border-radius: 3px;
-  background: currentColor;
-  opacity: 0.16;
-  transition: opacity 0.3s var(--ease-out, ease);
+/* Three numbered badges with a hairline between them, which is the
+   design's funnel header. It was three segments of a progress bar;
+   the badges say the same thing and say it in the same row as the
+   step's name, where the bar needed a label underneath it. */
+.yr-steps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.yr-step[data-state='current'] .yr-step-bar,
-.yr-step[data-state='done'] .yr-step-bar {
-  background: var(--accent);
-  opacity: 1;
+.yr-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  transition:
+    background 0.25s var(--ease-out, ease),
+    color 0.25s var(--ease-out, ease);
+}
+
+/* The hairline between two badges, drawn by the second of the pair so
+   there is never a trailing one after the last. */
+.yr-step + .yr-step::before {
+  width: 16px;
+  height: 1px;
+  margin-left: -4px;
+  background: currentColor;
+  content: '';
+  opacity: 0.25;
+}
+
+.yr-step b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .yr-step-label {
-  display: block;
-  padding-top: 9px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.5;
+  opacity: 0.55;
+}
+
+/* The current step takes the accent, and it is the only filled badge:
+   a reader glances at this row to find out where they are, and two
+   filled badges would make them read it. */
+.yr-step[data-state='current'] {
+  background: var(--accent);
+  color: #fff;
 }
 
 .yr-step[data-state='current'] .yr-step-label {
+  font-weight: 600;
   opacity: 1;
 }
 
-.yr-step-label b {
-  font-weight: 500;
+/* Done is marked, but quietly. It is behind the reader. */
+.yr-step[data-state='done'] {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.yr-step[data-state='done'] .yr-step-label {
+  opacity: 0.8;
+}
+
+@media (width <= 560px) {
+  /* The names go; the numerals and the accent still say where you
+     are, and three names plus two rules do not fit a phone row. */
+  .yr-step-label {
+    display: none;
+  }
 }
 
 /* ── The step heading ──────────────────────────────────────── */
@@ -2356,8 +2401,10 @@
     transform: none;
   }
 
+  /* The step badges animate their fill; under reduced motion they
+     change state without the fade. */
   .yr-more summary::before,
-  .yr-step-bar {
+  .yr-step {
     transition: none;
   }
 }
