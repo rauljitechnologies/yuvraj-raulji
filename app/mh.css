@@ -1375,39 +1375,88 @@
   padding: 0 0 clamp(32px, 4vw, 52px);
 }
 
-/* `auto-fit` with a floor rather than a fixed count: the groups hold
-   between five and nine items each, so a fixed grid leaves the short
-   ones half empty and forces the long ones to wrap awkwardly.
+/* ── Rows, not a column grid ─────────────────────────────────────
 
-   258px, not 300. At 300 the shell fitted three columns, and seven
-   groups across three columns leaves the seventh alone on its own row
-   with two empty cells beside it. At 258 it fits four — 4 + 3 — and
-   the block closes. Below that it steps to 3, 2 and 1 on its own.
+   This was `auto-fit, minmax(258px, 1fr)` — four columns of groups,
+   and it had two faults that came from the same place: the groups
+   hold between five and nine items, and a grid row is as tall as its
+   tallest cell.
 
-   `masonry` is not available, so rows align on their tallest group;
-   the hairline above each group is what keeps that reading as a grid
-   rather than as uneven gaps. */
+     · Seven groups over four columns is 4 + 3, so the last cell was
+       permanently empty — a quarter of the second row was a hole.
+     · "eCommerce Platforms" has five chips and sat beside
+       "eCommerce Architecture" with six long ones, so it carried
+       about 180px of dead space under it to match its neighbour's
+       height. Every short group paid that.
+
+   A 258px column also has room for roughly one chip per line, so the
+   long labels — "Generative Engine Optimization", "Retrieval-
+   Augmented Generation" — each took a line of their own and the
+   groups read as ragged stacks rather than as sets.
+
+   The unit is a ROW now: the group name in a fixed column, its chips
+   flowing across the whole remaining width. Nothing aligns to a
+   neighbour's height because nothing has a neighbour, every row is
+   exactly as tall as its own content, and the chip area is ~1050px at
+   1440 instead of 258 — four or five chips to a line, so a set reads
+   as a set. The hairline over each row is what still makes it a
+   table.
+
+   It is also the same shape as the FAQ above it: label left, content
+   right, ruled. Two sections of this page already answer "what is
+   this group" the same way. */
 .mh-tech-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(258px, 100%), 1fr));
-  gap: clamp(28px, 3.2vw, 40px) clamp(24px, 2.6vw, 40px);
-}
-
-.mh-tech-group {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding-top: 18px;
+}
+
+/* The left column is clamped rather than fixed: 240px at full width
+   holds "SEO & Digital Optimization" on two lines, and it tracks down
+   to 200 before the stacked layout below takes over. */
+.mh-tech-group {
+  display: grid;
+  grid-template-columns: clamp(200px, 16vw, 240px) 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 20px 0;
   border-top: 1px solid var(--mh-line-2);
 }
 
+/* The block has to close at the bottom or the last row reads as cut
+   off — the rule above a row only ever belongs to that row. */
+.mh-tech-group:last-child {
+  border-bottom: 1px solid var(--mh-line-2);
+}
+
+/* 8px of optical lead-in: the chip beside it carries 7px of padding
+   and a 1px border before its text starts, so without this the name
+   sits a chip's padding higher than the words it labels. */
 .mh-tech-name {
   margin: 0;
+  padding-top: 8px;
   color: var(--mh-fg);
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.012em;
+}
+
+/* 900, not 760. At 768 the two columns still fit, but a 200px name
+   column breaks "Frontend Development" and "SEO & Digital
+   Optimization" across two lines while squeezing the chips back to
+   ~470px — half the fault this rewrite exists to fix, and an awkward
+   label on top of it. From here down the name goes above its row and
+   both take the full width. */
+@media (width <= 900px) {
+  .mh-tech-group {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 0;
+  }
+
+  .mh-tech-name {
+    padding-top: 0;
+  }
 }
 
 .mh-tech-items {
