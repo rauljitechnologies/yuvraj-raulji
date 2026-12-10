@@ -2038,8 +2038,17 @@
    A component rendered in three containers has to answer to its
    container, so the form is one and the rows are container queries.
    The numbers are the widths at which a label and its field still
-   read as a pair: 440 for two columns, 600 for three. Under those it
-   stacks, which is never wrong, only taller. */
+   read as a pair: 440 for two columns, 780 for three. Under those it
+   stacks, which is never wrong, only taller.
+
+   780, not 600. 600 was measured against the three-up this row used
+   to hold — Country, Budget, Timeline — whose values are short. The
+   row now holds Your Name, Work Email and Store URL / LinkedIn, and
+   inside the closing card's 609px column that threshold was just low
+   enough to take three columns of 187px: every placeholder clipped,
+   `https://yourstore.com` unreadable, and the whole step looking
+   broken rather than narrow. Three of these need 240px each plus two
+   gaps, which is 780. */
 .yr-form {
   container: yr-form / inline-size;
 }
@@ -2056,7 +2065,15 @@
   }
 }
 
-@container yr-form (width >= 600px) {
+/* Two columns, so the third field takes the whole second row rather
+   than sitting in a half-width cell beside a hole. */
+@container yr-form (440px <= width < 780px) {
+  .yr-fg-3 > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@container yr-form (width >= 780px) {
   .yr-fg-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
