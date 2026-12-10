@@ -474,3 +474,148 @@ export function FormResult({
     </div>
   );
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   CHOICE GROUPS
+   ═══════════════════════════════════════════════════════════════
+
+   ── Why these are not selects ────────────────────────────────────────────
+
+   The service field has fourteen options and is the one answer that routes
+   the whole enquiry. In a native select that is a closed box, a tap, a
+   scrolling list on a phone, and a reader who has to open it to find out
+   whether the thing they want is even offered. Shown, the same fourteen are
+   a two-second scan, one click, and a statement of what this person does.
+   Budget, timeline and engagement are the same argument at five or six
+   options: faster to answer shown than hidden.
+
+   ── Why they are still radios ────────────────────────────────────────────
+
+   Every one of these is a real `<input type="radio">` inside a `<fieldset>`
+   with a `<legend>`. A screen reader announces "Service required, radio
+   group, 3 of 14"; arrow keys move within the group and Tab leaves it, which
+   is the behaviour a radio group is supposed to have and the thing a div with
+   click handlers has to reimplement and usually gets wrong.
+
+   `sr-only` + `peer` rather than `appearance: none` on the input: the input
+   keeps its real focus and checked state for assistive technology and for the
+   keyboard, and the visible box is a sibling styled from `peer-checked:` and
+   `peer-focus-visible:`. Nothing about the control is faked.
+*/
+
+export function ChoiceGroup({
+  name,
+  legend,
+  options,
+  value,
+  onChange,
+  tone,
+  error,
+  required,
+  hint,
+  variant = 'chip',
+}: {
+  name: string;
+  legend: string;
+  options: readonly string[];
+  value: string;
+  onChange: (v: string) => void;
+  tone: Tone;
+  error?: string;
+  required?: boolean;
+  hint?: string;
+  /** `card` is the two-column grid for the service list; `chip` is a wrap row. */
+  variant?: 'chip' | 'card';
+}) {
+  const t = TONE[tone];
+  const errId = `${name}-error`;
+  const hintId = `${name}-hint`;
+
+  const box =
+    variant === 'card'
+      ? 'items-start gap-2.5 rounded-lg px-3.5 py-3 text-[15px] leading-[1.35]'
+      : 'items-center gap-2 rounded-full px-3.5 py-2 text-[14px] leading-[1.2]';
+
+  return (
+    <fieldset
+      className="m-0 min-w-0 border-0 p-0"
+      aria-describedby={`${hint ? hintId : ''} ${error ? errId : ''}`.trim() || undefined}
+    >
+      <legend
+        className={`mb-3 flex items-baseline gap-1 p-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.14em] ${t.label}`}
+      >
+        {legend}
+        {required ? (
+          <>
+            <span className="sr-only"> (required)</span>
+            <span
+              aria-hidden="true"
+              className="font-manrope text-[15px] font-normal leading-none tracking-normal text-accent"
+            >
+              *
+            </span>
+          </>
+        ) : null}
+      </legend>
+
+      {hint ? (
+        <p
+          id={hintId}
+          className={`m-0 mb-3 font-manrope text-small font-normal leading-[1.5] ${t.hint}`}
+        >
+          {hint}
+        </p>
+      ) : null}
+
+      <div
+        className={
+          variant === 'card'
+            ? 'grid gap-2 [grid-template-columns:repeat(auto-fit,minmax(min(196px,100%),1fr))]'
+            : 'flex flex-wrap gap-2'
+        }
+      >
+        {options.map((o) => (
+          <label key={o} className="relative cursor-pointer">
+            <input
+              type="radio"
+              name={name}
+              value={o}
+              checked={value === o}
+              onChange={() => onChange(o)}
+              className="peer sr-only"
+            />
+            {/* Every `peer-checked:` below is written as an arbitrary
+                DESCENDANT variant, `[&>span]`, and that is not style. Tailwind
+                compiles `peer-checked:x` to `.peer:checked ~ .x`, a SIBLING
+                selector, so it reaches this span and stops: the mark inside it
+                is a descendant and silently never changed. Written as
+                `peer-checked:[&>span]:…` the rule becomes
+                `.peer:checked ~ .y > span`, which does reach it. */}
+            <span
+              className={`flex h-full border font-manrope font-normal transition-[border-color,background-color,color,box-shadow] duration-200 ${box} ${
+                t.surface
+              } ${t.text} ${
+                error ? 'border-error' : `${t.rule} ${t.ruleHover}`
+              } peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:border-accent peer-focus-visible:shadow-[0_0_0_3px_rgb(217_45_58_/_22%)] peer-checked:[&>span:first-child]:border-accent peer-checked:[&>span:first-child]:bg-accent peer-checked:[&>span:first-child]:text-white peer-checked:[&>span:first-child>span]:opacity-100`}
+            >
+              {/* The mark. Its box is drawn at every state, so choosing an
+                  option changes a colour and never a width: a tick that
+                  appears from nothing reflows the whole row it is in. */}
+              <span
+                aria-hidden="true"
+                className={`mt-px grid h-4 w-4 shrink-0 place-items-center rounded-full border text-[10px] leading-none transition-colors duration-200 ${
+                  error ? 'border-error' : t.rule
+                }`}
+              >
+                <span className="opacity-0 transition-opacity duration-200">✓</span>
+              </span>
+              {o}
+            </span>
+          </label>
+        ))}
+      </div>
+
+      <Err id={errId} msg={error} />
+    </fieldset>
+  );
+}

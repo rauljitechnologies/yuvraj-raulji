@@ -206,8 +206,26 @@ export default function ContactPage() {
                 and why there is no rate card.
               </p>
             </div>
+            {/* `tone="dark"`, and the name is the trap. It does not mean
+                "dark": tailwind.config maps that tone's `text-ink` and
+                `bg-ground` to `--text-rgb` and `--bg-rgb`, the page's own ink
+                and ground, both of which flip with the theme. So it means
+                "drawn for the page's ground", which is exactly what this
+                panel is: `bg-[var(--bg)]`.
+
+                It was `tone="paper"`, which draws the controls in `--bg-rgb`
+                — the ground itself. Measured on the exported page, every
+                label and every input on this form was its own background
+                colour at a contrast ratio of 1.00:1, in all three theme
+                states. The site's main conversion form was invisible.
+
+                Nothing caught it: check-contrast.mjs tests token pairs from a
+                list and this combination was not on it, and Lighthouse's
+                colour-contrast audit skips text it computes as having no
+                contrast against an identical background rather than flagging
+                it. The guard added for this is in the audit's stage five. */}
             <div className="min-w-0 bg-[var(--bg)] p-card">
-              <ProjectForm tone="paper" id="project-form" source="contact-page" />
+              <ProjectForm tone="dark" id="project-form" source="contact-page" />
             </div>
           </Rise>
 

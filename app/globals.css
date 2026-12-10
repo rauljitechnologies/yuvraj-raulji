@@ -2058,3 +2058,242 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   THE TWO-STEP ENQUIRY FORM
+   ═══════════════════════════════════════════════════════════════
+
+   Step one asks what you are building, step two asks who you are.
+   That order is the whole design decision: a stranger will describe
+   a problem before they will hand over an address, and asking for
+   the address first is asking for commitment before there is any.
+
+   These rules are in CSS rather than utilities because they are a
+   component's own chrome, not a page's layout, and because the
+   progress bar and the disclosure both need state selectors that
+   read better written out than as a stack of arbitrary variants. */
+
+/* ── Progress ──────────────────────────────────────────────── */
+
+.yr-step-bar {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.16;
+  transition: opacity 0.3s var(--ease-out, ease);
+}
+
+.yr-step[data-state='current'] .yr-step-bar,
+.yr-step[data-state='done'] .yr-step-bar {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.yr-step-label {
+  display: block;
+  padding-top: 9px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.yr-step[data-state='current'] .yr-step-label {
+  opacity: 1;
+}
+
+.yr-step-label b {
+  font-weight: 500;
+}
+
+/* ── The step heading ──────────────────────────────────────── */
+
+/* It takes focus when the step changes, so it needs a focus ring
+   that reads as "you are here" rather than as a control you can
+   operate. An offset outline on the heading block does both. */
+.yr-step-head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+
+.yr-step-head h3 {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.yr-step-head p {
+  max-width: 54ch;
+  margin: 7px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  opacity: 0.65;
+}
+
+/* ── The optional half ─────────────────────────────────────── */
+
+.yr-more {
+  border-top: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 15%, transparent);
+  padding-top: 18px;
+}
+
+.yr-more summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.yr-more summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The marker is drawn, not typed: a "+" glyph that turns 45 degrees
+   into a cross is one character and one transition, where two icons
+   are two things to keep in sync with the open state. */
+.yr-more summary::before {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: '+';
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.3s var(--ease-out, ease);
+}
+
+.yr-more[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.yr-more summary span {
+  opacity: 0.55;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.yr-more summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ── The controls ──────────────────────────────────────────── */
+
+.yr-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  padding-top: var(--sp-tight);
+}
+
+.yr-form-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 52px;
+  flex: none;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s var(--ease-out, ease),
+    transform 0.2s var(--ease-out, ease);
+}
+
+/* `--accent` is the one the page uses for a FILL. On the light scope
+   that token is already the deep cut, so the hover has to go deeper
+   again rather than brighter, or the button lightens under the
+   cursor and the white on it drops below the floor. */
+.yr-form-go:hover:not(:disabled) {
+  background: var(--accent-deep, #b91f2d);
+  transform: translateY(-1px);
+}
+
+.yr-form-go:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.yr-form-go:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.yr-form-go:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.yr-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  flex: none;
+  padding: 0 20px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 15px;
+  transition: border-color 0.2s var(--ease-out, ease);
+}
+
+.yr-form-back:hover {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.yr-form-back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.yr-form-note {
+  max-width: 42ch;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.6;
+}
+
+.yr-form-note a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yr-form-go:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .yr-more summary::before,
+  .yr-step-bar {
+    transition: none;
+  }
+}

@@ -52,10 +52,48 @@
  * this file.
  */
 
+/**
+ * The enquiry funnel, named by the brief.
+ *
+ * ── Why `form_start` is the one that matters ────────────────────────────
+ *
+ * It is the denominator. Without it there is no form completion rate, only
+ * a count of submissions, and a count cannot tell you whether a form change
+ * helped: more submissions with more traffic is not an improvement. Every
+ * other change in the audit is measured against the rate this event makes
+ * computable, so it is the first thing implemented and not the last.
+ *
+ * ── Why `generate_lead` stays beside `form_submit_success` ──────────────
+ *
+ * They fire on the same moment, which normally doubles a conversion count.
+ * This pair is the exception: `generate_lead` is a GA4 RECOMMENDED event
+ * with reporting built around it, and it is the one marked as the
+ * conversion. `form_submit_success` is the funnel's own last step, matching
+ * the three events before it, and is NOT marked as a conversion. One is for
+ * GA4's reports, the other is for reading the funnel; marking both would be
+ * the bug.
+ *
+ * ── No personal information in any of them ──────────────────────────────
+ *
+ * Parameters carry which form, where it was rendered, which step, and which
+ * FIELD NAME failed. Never a field's value: `form_validation_error` with
+ * `field: 'email'` says a validation rule fired; the same event carrying the
+ * address would put a real person's email into analytics.
+ */
 export type LeadEvent =
-  /** A submission the endpoint confirmed. Marked as a conversion in GA4. */
+  /** First interaction with any field. The denominator for everything below. */
+  | 'form_start'
+  /** Step one validated and the reader moved on. Multi-step drop-off. */
+  | 'form_step_completed'
+  /** A submit attempt stopped by validation. Carries the field name only. */
+  | 'form_validation_error'
+  /** The funnel's last step. Not the conversion; see above. */
+  | 'form_submit_success'
+  /** A submission the endpoint did not confirm. Alert on it. */
+  | 'form_submit_error'
+  /** A submission the endpoint confirmed. Marked as THE conversion in GA4. */
   | 'generate_lead'
-  /** A submission that could not be confirmed. Not a conversion; alert on it. */
+  /** Legacy name, kept so existing GA4 reports do not break mid-quarter. */
   | 'form_error';
 
 type Params = Record<string, string | number | boolean | undefined>;

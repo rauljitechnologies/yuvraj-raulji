@@ -181,6 +181,22 @@ export async function submitLead(f: LeadFields): Promise<LeadResult> {
     role: f.role || '',
     platform: f.platform || '',
     timeline: f.timeline || '',
+    /* `country` and `budget`, which this body did not carry.
+
+       Both have had a column in the sheet and a `p.` read in
+       google-apps-script/Code.gs the whole time, and `projectToLead` has
+       been mapping them into `LeadFields` since the form started asking for
+       them. They were simply never added here, so every enquiry that
+       SUCCEEDED arrived with both columns empty.
+
+       That is worse than a missing field. `scoreLead_` scores a lead on
+       what the form collects, and with role and platform no longer asked
+       for, budget is the main qualifying signal left: blank, every enquiry
+       came out at the bottom of the band. The only path that carried them
+       was `openMailFallback`, which runs when the endpoint is UNREACHABLE —
+       so the failure path was better instrumented than the success path. */
+    country: f.country || '',
+    budget: f.budget || '',
     funnel: f.funnel || '',
     page: typeof location !== 'undefined' ? location.href : '',
     hp: '',

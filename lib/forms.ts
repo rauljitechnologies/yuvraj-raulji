@@ -162,35 +162,94 @@ const honeypot = z.string().optional().or(z.literal(''));
  * bans them and scripts/check-prohibited-titles.sh fails the build on one, so
  * the ranges read "to" rather than a dash.
  */
+/**
+ * ── The option lists, and why they are the owner's and not mine ─────────
+ *
+ * These were six services, four budget bands and five timelines, chosen when
+ * the brief named the fields but not their values. The brief now names every
+ * value, so the lists are his: fourteen services, five budget bands, five
+ * timelines and six engagement types.
+ *
+ * The length is the point of the first one. Fourteen options in a native
+ * select is a bad control; fourteen options as a grid of choices is a
+ * two-second scan and one click, and it is the field that routes the whole
+ * enquiry. See `ServiceGrid` in components/forms/project-form.tsx.
+ */
 export const SERVICE_OPTIONS = [
-  'Magento Development',
-  'Shopify Development',
-  'Next.js Development',
-  'eCommerce Maintenance',
-  'API Integration',
+  'eCommerce Development',
+  'Magento 2 / Adobe Commerce',
+  'Shopify / Shopify Plus',
+  'WooCommerce Development',
+  'Headless Commerce / Next.js',
+  'Website Development',
+  'Platform Migration',
+  'Performance Optimization',
+  'Technical SEO and AI Search',
+  'Generative AI and Automation',
+  'API and Third-Party Integrations',
+  'Technology Consulting',
+  'Ongoing Development Partnership',
   'Other',
 ] as const;
 
+/* The bands open lower and run higher than the four they replace. The
+   bottom one exists so a small first piece of work has somewhere to go
+   rather than being rounded up into a band the sender cannot afford, and
+   "Not sure yet" stays because it is the honest answer often enough that
+   removing it only produces a wrong one. */
 export const BUDGET_OPTIONS = [
-  '$1,000 to $3,000',
-  '$3,000 to $5,000',
+  'Under $1,000',
+  '$1,000 to $5,000',
   '$5,000 to $10,000',
-  '$10,000+',
+  '$10,000 to $25,000',
+  '$25,000+',
   'Not sure yet',
 ] as const;
 
-/**
- * Timeline bands.
- *
- * The brief asks for the field and does not name the options, so these are
- * the four shapes a reply actually has to plan around, plus the honest fifth.
- */
 export const TIMELINE_OPTIONS = [
-  'As soon as possible',
+  'Immediately',
+  'Within 2 weeks',
   'Within 1 month',
-  '1 to 3 months',
-  '3 months or later',
-  'Just exploring',
+  'Within 3 months',
+  'Flexible',
+] as const;
+
+/**
+ * How the sender wants to work, which is a different question from what
+ * they want built and a different question again from what it costs.
+ *
+ * It is the field that separates a one-off build from the retainer and
+ * partnership work the site is positioned for, and nothing else on the form
+ * asks it.
+ */
+export const ENGAGEMENT_OPTIONS = [
+  'Fixed-price project',
+  'Hourly development',
+  'Monthly retainer',
+  'Remote contract',
+  'Long-term partnership',
+  'Open to discussion',
+] as const;
+
+/** What they are on now. Free text: the list of platforms is not closed. */
+export const PLATFORM_HINT = 'Magento 2, Shopify, WooCommerce, custom build, nothing yet';
+
+/** Where the work is, which changes what a first reply can usefully say. */
+export const STAGE_OPTIONS = [
+  'Just an idea',
+  'Planning and scoping',
+  'Ready to start',
+  'Already in progress',
+  'Live and needs work',
+] as const;
+
+export const BUSINESS_TYPE_OPTIONS = [
+  'B2C / Direct to consumer',
+  'B2B / Wholesale',
+  'Marketplace',
+  'Agency or studio',
+  'Startup',
+  'Other',
 ] as const;
 
 export const projectSchema = z.object({
@@ -234,6 +293,35 @@ export const projectSchema = z.object({
     .refine((v) => v === '' || (TIMELINE_OPTIONS as readonly string[]).includes(v), 'Choose one of the listed timelines.')
     .optional()
     .or(z.literal('')),
+  /* The four the brief adds. All optional, all validated against their list
+     where they have one, so a hand-posted body cannot write junk into a
+     column the sheet is going to read. */
+  engagement: z
+    .string()
+    .trim()
+    .refine(
+      (v) => v === '' || (ENGAGEMENT_OPTIONS as readonly string[]).includes(v),
+      'Choose one of the listed engagement types.',
+    )
+    .optional()
+    .or(z.literal('')),
+  /** Free text, because the set of platforms a business can be on is not closed. */
+  platform: z.string().trim().max(120).optional().or(z.literal('')),
+  stage: z
+    .string()
+    .trim()
+    .refine((v) => v === '' || (STAGE_OPTIONS as readonly string[]).includes(v), 'Choose one of the listed stages.')
+    .optional()
+    .or(z.literal('')),
+  businessType: z
+    .string()
+    .trim()
+    .refine(
+      (v) => v === '' || (BUSINESS_TYPE_OPTIONS as readonly string[]).includes(v),
+      'Choose one of the listed business types.',
+    )
+    .optional()
+    .or(z.literal('')),
   hp: honeypot,
 });
 
@@ -250,6 +338,10 @@ export const PROJECT_EMPTY: ProjectInput = {
   message: '',
   budget: '',
   timeline: '',
+  engagement: '',
+  platform: '',
+  stage: '',
+  businessType: '',
   hp: '',
 };
 
@@ -286,10 +378,41 @@ export function projectToLead(d: ProjectData): LeadFields {
     /* The selected service, not the constant 'Project enquiry' this sent when
        the form had nothing to put here. */
     service: d.service,
-    message: d.message,
+    /* The sheet has had a `platform` column and an unused `p.platform` read
+       since before this form existed. The brief asks for current platform,
+       so the column finally gets what it was built for. */
+    platform: d.platform,
+    message: withContext(d),
     funnel: 'project',
     hp: d.hp,
   };
+}
+
+/**
+ * The three answers with nowhere to go, appended to the message.
+ *
+ * google-apps-script/Code.gs writes a FIXED eighteen-column row, and
+ * business type, project stage and engagement type have no column in it.
+ * Sending them as extra parameters would be worse than not collecting them:
+ * the endpoint reads named fields, so they would be accepted by the request
+ * and then silently dropped, which looks identical to working.
+ *
+ * So they go into `message`, which is a column, under a labelled rule. The
+ * enquiry still reads as the sender wrote it, and the three answers are
+ * there to be read and to be moved into columns later.
+ *
+ * The alternative is three new columns, which is a change to a deployed
+ * Apps Script and a change to production. That is the owner's call and not
+ * a side effect of a form redesign.
+ */
+function withContext(d: ProjectData): string {
+  const extra = [
+    d.businessType ? `Business type: ${d.businessType}` : '',
+    d.stage ? `Project stage: ${d.stage}` : '',
+    d.engagement ? `Engagement: ${d.engagement}` : '',
+  ].filter(Boolean);
+
+  return extra.length ? `${d.message}\n\n--\n${extra.join('\n')}` : d.message;
 }
 
 /**
