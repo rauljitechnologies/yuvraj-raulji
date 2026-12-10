@@ -1,6 +1,24 @@
 import Link from 'next/link';
 import { STATS } from '../../lib/homepage';
+import { stackIcon } from '../../lib/stack';
 import { LOCATION, NAME } from '../../lib/identity';
+
+/**
+ * The six marks under the buttons.
+ *
+ * Not `STACK_GROUPS.flatMap(...)`: that is forty-eight items and this row
+ * is six. Which six is an editorial choice about what to lead with, so it
+ * is stated here rather than derived from a taxonomy that is ordered for a
+ * different purpose. The slugs are the file stems in public/assets/stack.
+ */
+const CORE_STACK = [
+  { icon: 'nextdotjs', label: 'Next.js' },
+  { icon: 'react', label: 'React' },
+  { icon: 'magento', label: 'Magento 2' },
+  { icon: 'shopify', label: 'Shopify' },
+  { icon: 'amazonwebservices', label: 'AWS' },
+  { icon: 'nodedotjs', label: 'Node.js' },
+] as const;
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -155,49 +173,81 @@ export function Hero() {
             </div>
           </div>
 
+          {/* ── Core expertise ───────────────────────────────────────────
+              Six marks under the buttons, which is the row in the mockup.
+              They are the SVGs already in public/assets/stack serving the
+              technology block further down the page, so this costs six
+              files of about a kilobyte each and no new asset.
+
+              Names beside the marks, not marks alone. A logo row with no
+              words is a guessing game for anyone who does not already know
+              the ecosystem, and the people reading this row are deciding
+              whether to enquire. */}
+          <p className="mh-hero-stack">
+            <span className="mh-hero-stack-l">Core expertise</span>
+            {CORE_STACK.map((t) => (
+              <span key={t.label} className="mh-hero-stack-i">
+                <img src={stackIcon(t.icon)} alt="" aria-hidden="true" width={16} height={16} />
+                {t.label}
+              </span>
+            ))}
+          </p>
+
           {/* Every figure links to the page that evidences it, which is what
               `STAT_LINKS` exists for. A number on a personal site that cannot
               be checked is a number nobody believes. */}
-          {/* ── The portrait ─────────────────────────────────────────────
-              `yr-portrait-*`, not `PORTRAITS.hero`: there are two source
+          {/* ── The panel ─────────────────────────────────────────────
+              A window frame around the portrait, three floating cards and
+              a soft ribbon behind it: the composition in the owner's
+              mockup. The frame's dots are decorative and `aria-hidden`;
+              the cards are real text, so they are read by a screen reader
+              and indexed, rather than being pixels inside an image.
+
+              `yr-portrait-*` and not `PORTRAITS.hero`: there are two source
               photographs in the repo and the About plate already uses the
-              other one, so the hero does not open with the same picture the
-              page repeats two sections later.
+              other one, so the page does not open with the picture it
+              repeats two sections later.
 
-              Three cuts and a `sizes` that states the real box. The plate is
-              about 300px at 1024 and 440px at 1920, so a DPR-2 phone needs
-              around 880 and the 1040 covers it; the 480 genuinely serves the
-              narrow stacked layout rather than being skipped. It is the LCP
-              candidate on this screen alongside the headline, so it is
-              `priority` and not lazy. */}
+              The figures come from `STATS`, which reads lib/career.ts. The
+              mockup's card says "5+ Years" and the record says nine, so the
+              card says nine: a hero is the last place to understate a
+              number that is already evidenced. */}
           <div className="mh-hero-shot">
-            {/* A plain <img> with its own srcset, not next/image, for the
-                reason written over the client grid in ./sections.tsx:
-                `output: 'export'` turns the optimiser off, so next/image
-                ships a wrapper and whatever single file it was handed. It
-                was handed the 1040, which then became the LCP element on
-                every viewport including a phone.
+            <span aria-hidden="true" className="mh-hero-ribbon" />
 
-                Three cuts and a `sizes` that states the real box. The
-                plate is 320px below 1024 and 440px above 1440, so a DPR-1
-                desktop takes the 480 at 11 KB where it was taking the 1040
-                at 34 KB. `fetchpriority="high"` keeps it on the critical
-                path without the wrapper. */}
-            <img
-              src="/assets/home/yr-portrait-720.webp"
-              srcSet="/assets/home/yr-portrait-480.webp 480w, /assets/home/yr-portrait-720.webp 720w, /assets/home/yr-portrait-1040.webp 1040w"
-              sizes="(max-width: 1023px) 320px, (max-width: 1440px) 34vw, 440px"
-              alt={`${NAME}, ${LOCATION}`}
-              /* 1240, not the file's 1456: the CSS crops this to
-                 `aspect-ratio: 1040 / 1240`, and width/height exist to
-                 reserve the box the page will actually draw. Stating the
-                 file's own ratio reserves a taller box than the one that
-                 appears. */
-              width={1040}
-              height={1240}
-              fetchPriority="high"
-              decoding="async"
-            />
+            <div className="mh-hero-frame">
+              <span aria-hidden="true" className="mh-hero-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              {/* A plain <img> with its own srcset, not next/image, for the
+                  reason written over the client grid in ./sections.tsx:
+                  `output: 'export'` turns the optimiser off, so next/image
+                  ships a wrapper and whatever single file it was handed. */}
+              <img
+                src="/assets/home/yr-portrait-720.webp"
+                srcSet="/assets/home/yr-portrait-480.webp 480w, /assets/home/yr-portrait-720.webp 720w, /assets/home/yr-portrait-1040.webp 1040w"
+                sizes="(max-width: 1023px) 300px, (max-width: 1440px) 32vw, 420px"
+                alt={`${NAME}, ${LOCATION}`}
+                width={1040}
+                height={1020}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
+
+            <p className="mh-hero-card mh-hero-card--a">
+              <b>{STATS[0].value} Years</b>
+              <span>eCommerce architecture</span>
+            </p>
+            <p className="mh-hero-card mh-hero-card--b">
+              <b>{STATS[1].value} Projects</b>
+              <span>Delivered</span>
+            </p>
+            <p className="mh-hero-card mh-hero-card--c">
+              <b>Full-stack and cloud</b>
+            </p>
           </div>
 
         </div>

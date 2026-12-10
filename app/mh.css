@@ -1168,9 +1168,34 @@
 /* The one accent word on the screen: the outcome, and nothing else. A
    coloured LINE reads as decoration; a coloured WORD reads as
    emphasis. */
+/* ── The swoosh ─────────────────────────────────────────────────
+   The mockup draws a hand-made underline beneath the accent word, and
+   it is the one piece of that composition with no equivalent anywhere
+   else on the site. Two tapered strokes in the brand's own ramp, as an
+   inline SVG background: an image rather than a border because a
+   border is straight and this is not, and a background rather than a
+   second element because the word already has one box and does not
+   need two.
+
+   Crimson into crimson, not crimson into amber. The note over the
+   accent tokens explains why that second hue was taken out of this
+   palette: at display size it reads as a sunset and belongs to no
+   brand. The mockup's underline goes orange; this one does not. */
 .mh-h1 b {
+  position: relative;
   color: var(--mh-accent);
   font-weight: inherit;
+}
+
+.mh-h1 b::after {
+  position: absolute;
+  right: 0.06em;
+  bottom: -0.16em;
+  left: 0.02em;
+  height: 0.17em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23D92D3A'/%3E%3Cstop offset='1' stop-color='%23F85460'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 16C72 5 208 5 295 12' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M30 23C96 15 204 14 266 19' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round' opacity='.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  content: '';
+  pointer-events: none;
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
@@ -1287,69 +1312,217 @@
   background: var(--mh-bg);
 }
 
-/* ── The portrait plate ─────────────────────────────────────────
+/* ── The panel ──────────────────────────────────────────────────
 
-   A photo panel on the page's own ground, with the crimson sitting
-   behind it as a sliver down two edges rather than as a frame: the
-   offset pseudo-element is the page's existing plate device, and one
-   red object at the edge of a photograph is enough.
+   A window frame around the portrait, three floating cards and a soft
+   ribbon behind, which is the composition in the owner's mockup. Every
+   piece of it is drawn in CSS over one photograph: the cards are live
+   text, so they are read and indexed rather than baked into an image,
+   and the whole panel re-colours with the theme instead of being a
+   screenshot of one.
 
-   `aspect-ratio` rather than a height, so the panel cannot change
-   shape between the three image cuts, and `object-position: 50% 12%`
-   because the crop that matters is the face, which sits high in a
-   1040x1456 frame. */
+   The mockup is a light composition and this site is charcoal by
+   brand, so the panel is built from the page's own tokens. On the
+   light theme it lands very close to the mockup; on the default
+   charcoal it is the same composition in the brand's own values. */
 .mh-hero-shot {
   position: relative;
-  align-self: center;
   width: 100%;
   max-width: 440px;
   margin-left: auto;
 }
 
-/* A bloom behind the photograph rather than a slab beside it.
-
-   This was a crimson rectangle offset down and right by 18px, which is
-   a drop-shadow card from about 2015: it reads as a sticker, and at
-   this size it put a hard red L down two edges of a dark portrait.
-   A blurred wash of the same colour sits behind the panel instead, so
-   the photograph is lit from behind rather than framed. */
-/* The bloom is a gradient with a soft ramp, NOT a blurred shape.
-
-   It was `filter: blur(34px)` over a ~500x600 box on the first screen,
-   and that is not a free effect: it forces its own composited layer and
-   the layer has to be painted before the thing in front of it can be.
-   Measured, three runs: performance 82, 67, 62 with the portrait as the
-   LCP element at a 5.98s render delay. The same three runs without it
-   come back in the nineties.
-
-   A radial gradient with stops at 45% and 100% produces the same soft
-   falloff and costs nothing, because a gradient is painted, not
-   filtered. */
-.mh-hero-shot::before {
+/* The ribbon. A wide, very soft ellipse of the accent behind the
+   panel, which is what the mockup's painted swirl does at a tenth of
+   the complexity. A gradient, not a blurred shape: `filter: blur()`
+   on the first screen forces its own composited layer and cost this
+   page 25 Lighthouse points when it was tried. */
+.mh-hero-ribbon {
   position: absolute;
   z-index: 0;
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgb(217 45 58 / 30%),
-    rgb(217 45 58 / 13%) 45%,
+    rgb(217 45 58 / 26%),
+    rgb(217 45 58 / 10%) 52%,
     transparent 100%
   );
   content: '';
-  inset: 8% -16% 2% -8%;
+  inset: -6% -18% 0 -12%;
 }
 
-.mh-hero-shot img {
+/* The window. A hairline, a radius and a title bar, so the photograph
+   reads as something on a screen rather than as a pasted rectangle. */
+.mh-hero-frame {
   position: relative;
   z-index: 1;
+  padding: 36px 10px 10px;
+  border: 1px solid var(--mh-line-2);
+  border-radius: var(--mh-r-tile);
+  background: var(--mh-card);
+  box-shadow: var(--mh-shadow-lift);
+}
+
+.mh-hero-dots {
+  position: absolute;
+  top: 13px;
+  left: 16px;
+  display: flex;
+  gap: 7px;
+}
+
+.mh-hero-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mh-line-2);
+}
+
+/* One of the three carries the accent. Three identical grey dots is a
+   decoration; one live one is the same device the rest of the page
+   uses for a status. */
+.mh-hero-dots i:first-child {
+  background: var(--mh-accent-2);
+}
+
+.mh-hero-frame img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1040 / 1240;
-  border: 1px solid var(--mh-line-2);
-  border-radius: var(--mh-r-tile);
+  aspect-ratio: 1040 / 1020;
+  border-radius: calc(var(--mh-r-tile) - 4px);
   object-fit: cover;
-  object-position: 50% 12%;
+  object-position: 50% 14%;
+}
+
+/* ── The floating cards ─────────────────────────────────────────
+
+   Absolute, so they overhang the frame's edges the way the mockup
+   has them. `max-width` in ch rather than px: these are two short
+   strings and the box should be the width of the words.
+
+   No emoji. The brief rules out emoji as professional icons, and a
+   rocket beside a years figure is exactly what it means. The accent
+   rule down the left edge does the same job of marking the card as
+   the page's own object. */
+.mh-hero-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 11px 15px 11px 14px;
+  border: 1px solid var(--mh-line-2);
+  border-left: 3px solid var(--mh-accent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--mh-card) 92%, transparent);
+  box-shadow: var(--mh-shadow-lift);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mh-hero-card b {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: var(--mh-fg);
+}
+
+.mh-hero-card span {
+  color: var(--mh-faint);
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+.mh-hero-card--a {
+  top: 17%;
+  left: -14%;
+}
+
+.mh-hero-card--b {
+  top: 49%;
+  right: -12%;
+}
+
+.mh-hero-card--c {
+  bottom: 6%;
+  left: 12%;
+}
+
+/* Under 1200 the panel is narrow enough that a card hanging 14% past
+   its edge reaches the type column. They tuck inside instead. */
+@media (width <= 1200px) {
+  .mh-hero-card--a {
+    left: 4%;
+  }
+
+  .mh-hero-card--b {
+    right: 2%;
+  }
+}
+
+@media (width <= 480px) {
+  .mh-hero-card--c {
+    display: none;
+  }
+}
+
+/* ── Core expertise ─────────────────────────────────────────────
+   One wrapping row: a label, then six marks with their names. The
+   marks are 16px because that is the size the files are drawn to
+   read at; below that they are shapes. */
+.mh-hero-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: clamp(26px, 4vh, 44px) 0 0;
+  padding-top: clamp(20px, 2.6vh, 28px);
+  border-top: 1px solid var(--mh-line);
+}
+
+.mh-hero-stack-l {
+  color: var(--mh-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mh-hero-stack-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--mh-dim);
+  font-size: 14px;
+}
+
+/* Each mark sits on a charcoal disc, in BOTH themes, and that is a
+   correctness fix rather than a style.
+
+   lib/stack.ts states it plainly: every file has its colour baked in,
+   the brand's own hex except where that measures under 3:1 on the
+   #101113 ground. Two of these six are therefore drawn in #F3F0EB —
+   Next.js and AWS — and on the light theme they were ivory on ivory
+   and simply not there. Giving the mark the ground it was authored
+   for fixes both of them without touching six SVG files, and the disc
+   reads as a deliberate chip rather than a patch.
+
+   The value is a literal and not a token on purpose: a token that
+   flips with the theme is exactly what these files cannot sit on. */
+.mh-hero-stack-i img {
+  box-sizing: content-box;
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  padding: 6px;
+  border-radius: 50%;
+  background: #101113;
 }
 
 /* ── The composition, and the figures strip ──────────────────────
