@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { STATS } from '../../lib/homepage';
 import { stackIcon } from '../../lib/stack';
 import { LOCATION, NAME } from '../../lib/identity';
+import { CONTACT } from '../../lib/homepage';
 
 /**
  * The six marks under the buttons.
@@ -216,11 +217,26 @@ export function Hero() {
             <span aria-hidden="true" className="mh-hero-ribbon" />
 
             <div className="mh-hero-frame">
-              <span aria-hidden="true" className="mh-hero-dots">
-                <i />
-                <i />
-                <i />
-              </span>
+              {/* The title bar carries what a real one does: the dots, the
+                  address, and where the person answering it is. The
+                  mockup puts a shield beside the URL; this uses the
+                  page's own live dot instead, because the shield claims
+                  a security property and the dot states availability,
+                  which is the thing that is actually true. */}
+              <div className="mh-hero-bar">
+                <span aria-hidden="true" className="mh-hero-dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="mh-hero-url">
+                  <i aria-hidden="true" />
+                  yuvrajraulji.com
+                </span>
+                <span aria-hidden="true" className="mh-hero-tz">
+                  {CONTACT.timezone}
+                </span>
+              </div>
               {/* A plain <img> with its own srcset, not next/image, for the
                   reason written over the client grid in ./sections.tsx:
                   `output: 'export'` turns the optimiser off, so next/image
@@ -235,6 +251,18 @@ export function Hero() {
                 fetchPriority="high"
                 decoding="async"
               />
+              {/* The dock. Three platform names and the way the work is
+                  taken on, sitting on the photograph the way the mockup
+                  has it. It is the shortest statement of the offer on
+                  the page, and it is on the one element a visitor looks
+                  at first. */}
+              <p className="mh-hero-dock">
+                <span>
+                  <i aria-hidden="true" />
+                  Next.js · Magento 2 · Shopify Plus
+                </span>
+                <b>End to end</b>
+              </p>
             </div>
 
             <p className="mh-hero-card mh-hero-card--a">
@@ -245,8 +273,18 @@ export function Hero() {
               <b>{STATS[1].value} Projects</b>
               <span>Delivered</span>
             </p>
+            {/* The third badge overhangs the foot of the frame rather
+                than sitting inside it, which is where the mockup puts
+                it and, more to the point, where it is not on top of the
+                dock. It carries the location and the reach, because
+                that is the question an overseas buyer has about a
+                person in Vadodara and the answer is on the first
+                screen rather than three sections down. */}
             <p className="mh-hero-card mh-hero-card--c">
-              <b>Full-stack and cloud</b>
+              <span aria-hidden="true" className="mh-hero-card-dot" />
+              <b>
+                {LOCATION.split(',')[0]}, India · available worldwide
+              </b>
             </p>
           </div>
 
