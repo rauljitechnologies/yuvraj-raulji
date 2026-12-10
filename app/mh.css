@@ -2882,10 +2882,11 @@
 }
 
 /* Two columns: the ask on the left, the form on the right, split
-   1 : 0.82 rather than evenly. The left column is a heading and four
-   short blocks and does not want half a 1312px band; the form wants
-   enough width that its two-up rows keep a label and its field
-   reading as a pair.
+   0.85 : 1 rather than evenly. The larger share goes to the form and
+   not to the heading, which is the opposite of how the band read at
+   first: the ask is four short blocks and a display line, and the
+   form is nine fields whose rows only go two-up once the form itself
+   clears 440px. Width spent on the left is width the rows do not get.
 
    Both tracks are fractions, and that is the part worth stating. A
    fixed `minmax(0, 560px)` for the form was the first version and it
@@ -2895,7 +2896,7 @@
    together, so the narrow end of the two-column range still reads. */
 .mh-cta-in {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   /* Centred, not top-aligned: the left column is four short blocks
      and the form is twice its height, so aligning the tops left the
      ask hanging off the top of a 900px panel. */
@@ -2932,16 +2933,21 @@
 }
 
 /* The display line is `--mh-d2` elsewhere and ceilings at 92px. The
-   left column is about 576px once the 560px form column and the gap
-   are taken out of the band, and "Your business deserves" is the
-   longer of the two authored lines: measured in Manrope at this
-   weight it needs 9.2px of width per point of size, so 52 is where it
-   still holds one line and 64 broke it into three. */
+   ask column runs from about 360px at the two-column floor to 550 at
+   1920, and "Your business deserves" is the longer of the two
+   authored lines. Measured by bisection rather than estimated: it
+   needs 10.2px of column per point of size, so the ceiling is 48 and
+   the slope 3.4vw. 52 and 3.6vw were both arrived at by arithmetic on
+   a guessed ratio and both broke the line into three. */
+/* No `ch` cap. There was a 16ch one, which at 52px is 416px — a
+   narrower limit than the column itself, so the authored break was
+   overridden by a measure rule and the heading went to three lines
+   inside a column with room for two. The column is the measure
+   here. */
 .mh-cta-in .mh-h2 {
-  max-width: 16ch;
   margin: 0;
   color: var(--mh-fg);
-  font-size: clamp(34px, 3.6vw, 52px);
+  font-size: clamp(32px, 3.4vw, 48px);
 }
 
 .mh-cta-in p {
@@ -3038,10 +3044,87 @@
 }
 
 .mh-cta-plate {
+  position: relative;
   padding: clamp(22px, 2.6vw, 34px);
-  border: 1px solid var(--mh-line-2);
   border-radius: var(--mh-r-card);
   background: var(--mh-bg);
+  /* The plate lifts off the band rather than being drawn on it. A
+     shadow and not a heavier border: the sheen below owns the rim,
+     and two edge treatments on one box is one too many. */
+  box-shadow: var(--mh-shadow-lift);
+}
+
+/* ── The sheen ──────────────────────────────────────────────────
+
+   A conic crimson that turns once a minute, masked so only the 1px
+   rim of the plate carries it. The panel gets a light travelling
+   round its border and nothing moving inside it, which is the whole
+   point: something is trying to be typed in there.
+
+   `mask-composite: exclude` is what cuts the middle out — paint the
+   full rounded box, subtract the same box inset by the border width,
+   and what is left is the border. It is the only way to put a
+   gradient on a rounded 1px edge without a second element behind it.
+
+   The resting state is not nothing: at 0deg the ramp already draws a
+   normal hairline, so a browser that refuses the animation, and a
+   reader who has asked for no motion, still get an edge rather than a
+   plate with no border at all. */
+.mh-cta-sheen {
+  position: absolute;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--mh-sheen, 0deg),
+    var(--mh-line-2),
+    var(--mh-accent) 12%,
+    var(--mh-line-2) 32%,
+    var(--mh-line-2) 68%,
+    var(--mh-accent-2) 82%,
+    var(--mh-line-2)
+  );
+  content: '';
+  inset: 0;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* `@property` is what makes the turn animatable at all: an angle in a
+   conic gradient is not an interpolatable value to the engine unless
+   the custom property carrying it is registered with a type. Without
+   this the whole thing snaps from 0 to 360 at the end of the minute
+   instead of turning. */
+@property --mh-sheen {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mh-cta-sheen {
+    animation: mh-sheen 60s linear infinite;
+  }
+}
+
+@keyframes mh-sheen {
+  to {
+    --mh-sheen: 360deg;
+  }
+}
+
+/* Above the sheen, which is at z-index 0 and would otherwise sit over
+   the controls at the plate's edges. */
+.mh-cta-form {
+  position: relative;
+  z-index: 1;
 }
 
 /* ═══════════════════════════════════════════════════════════════

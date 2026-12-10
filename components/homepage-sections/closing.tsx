@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ProjectForm } from '../forms/project-form';
+import { Rv, RvGroup, RvItem } from './rv';
 import { CONTACT } from '../../lib/homepage';
 
 /**
@@ -60,49 +61,72 @@ export function FinalCta() {
   return (
     <section id="contact" className="mh-cta yr-rv" aria-labelledby="cta-h">
       <div className="mh-cta-in">
-        <div className="mh-cta-l">
-          <span className="mh-kick">Start a project</span>
+        {/* Staggered rather than one block: the five things on the left are
+            read in order and arriving in order is what says so. `each` is
+            60ms, which the page uses everywhere a list reveals. */}
+        <RvGroup className="mh-cta-l" each={0.06}>
+          <RvItem>
+            <p className="mh-chip">
+              <span aria-hidden="true" className="mh-pulse" />
+              Available for project work
+            </p>
+          </RvItem>
 
-          <h2 id="cta-h" className="mh-h2">
-            Your business deserves
-            <br />
-            <span className="mh-em">a better website.</span>
-          </h2>
+          <RvItem>
+            <h2 id="cta-h" className="mh-h2">
+              Your business deserves
+              <br />
+              <span className="mh-em">a better website.</span>
+            </h2>
+          </RvItem>
 
-          <p>
-            Tell me what you are hitting. You get the platform read and a straight answer on what it
-            would take before anything is agreed.
-          </p>
+          <RvItem>
+            <p>
+              Tell me what you are hitting. You get the platform read and a straight answer on what
+              it would take before anything is agreed.
+            </p>
+          </RvItem>
 
           {/* The three objections at the moment of the ask, one line each.
               A list rather than a paragraph: a reader at the bottom of a
               long page scans, and three short lines survive a scan where a
               fourth sentence does not. */}
-          <ul className="mh-cta-pts">
-            <li>Free to ask: the platform recommendation and the first read cost nothing.</li>
-            <li>A reply inside one working day, IST.</li>
-            <li>One inbox, read by me. Nothing is sold on or passed around.</li>
-          </ul>
+          <RvItem>
+            <ul className="mh-cta-pts">
+              <li>Free to ask: the platform recommendation and the first read cost nothing.</li>
+              <li>A reply inside one working day, IST.</li>
+              <li>One inbox, read by me. Nothing is sold on or passed around.</li>
+            </ul>
+          </RvItem>
 
-          <div className="mh-cta-alt">
-            <span className="mh-kick">Prefer not to type?</span>
-            <p>
-              <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="mh-cta-link">
-                WhatsApp ↗
-              </a>
-              <a href={`mailto:${CONTACT.email}`} className="mh-cta-link">
-                {CONTACT.email}
-              </a>
-              <Link href="/contact/" data-event="contact_cta_click" className="mh-cta-link">
-                Full contact page →
-              </Link>
-            </p>
+          <RvItem>
+            <div className="mh-cta-alt">
+              <span className="mh-kick">Prefer not to type?</span>
+              <p>
+                <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="mh-cta-link">
+                  WhatsApp ↗
+                </a>
+                <a href={`mailto:${CONTACT.email}`} className="mh-cta-link">
+                  {CONTACT.email}
+                </a>
+                <Link href="/contact/" data-event="contact_cta_click" className="mh-cta-link">
+                  Full contact page →
+                </Link>
+              </p>
+            </div>
+          </RvItem>
+        </RvGroup>
+
+        <Rv className="mh-cta-plate" delay={0.12}>
+          {/* The sheen. A conic crimson that turns once a minute behind the
+              plate's own ground, masked to the edge so only the 1px rim
+              carries it: the panel has a light moving around its border and
+              nothing moving inside it, where someone is trying to type. */}
+          <span aria-hidden="true" className="mh-cta-sheen" />
+          <div className="mh-cta-form">
+            <ProjectForm tone="dark" id="home-project-form" source="homepage" />
           </div>
-        </div>
-
-        <div className="mh-cta-plate">
-          <ProjectForm tone="dark" id="home-project-form" source="homepage" />
-        </div>
+        </Rv>
       </div>
     </section>
   );

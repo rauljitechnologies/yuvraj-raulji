@@ -2019,3 +2019,42 @@
     transform: none;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   THE ENQUIRY FORM'S ROWS
+   ═══════════════════════════════════════════════════════════════
+
+   `ProjectForm` renders in three places at three very different
+   widths: the homepage plate at about 515px, the /contact/ card, and
+   the modal. Its two-up and three-up rows were `sm:grid-cols-2` and
+   `sm:grid-cols-3`, and a Tailwind breakpoint reads the VIEWPORT —
+   so at 1440 the three-up row went to three columns inside a 515px
+   plate and put Country, Budget and Timeline in 160px each, with
+   every placeholder clipped mid-word.
+
+   A component rendered in three containers has to answer to its
+   container, so the form is one and the rows are container queries.
+   The numbers are the widths at which a label and its field still
+   read as a pair: 440 for two columns, 600 for three. Under those it
+   stacks, which is never wrong, only taller. */
+.yr-form {
+  container: yr-form / inline-size;
+}
+
+.yr-fg {
+  display: grid;
+  gap: var(--sp-card);
+}
+
+@container yr-form (width >= 440px) {
+  .yr-fg-2,
+  .yr-fg-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container yr-form (width >= 600px) {
+  .yr-fg-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

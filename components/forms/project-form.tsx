@@ -157,10 +157,10 @@ export function ProjectForm({
   }
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate id={id} className="relative flex flex-col gap-6">
+    <form ref={formRef} onSubmit={submit} noValidate id={id} className="yr-form relative flex flex-col gap-6">
       <Honeypot value={f.hp ?? ''} onChange={set('hp')} />
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="yr-fg yr-fg-2">
         <TextField
           name="name"
           label="Full name"
@@ -201,7 +201,7 @@ export function ProjectForm({
         error={errors.service}
       />
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="yr-fg yr-fg-2">
         <TextField
           name="company"
           label="Company name"
@@ -237,7 +237,7 @@ export function ProjectForm({
         error={errors.message}
       />
 
-      <div className="grid gap-6 sm:grid-cols-3">
+      <div className="yr-fg yr-fg-3">
         <TextField
           name="country"
           label="Country"

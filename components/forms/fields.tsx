@@ -55,27 +55,36 @@ export type Tone = 'dark' | 'paper';
    and on the dark sections they are the off-white. */
 const TONE = {
   dark: {
-    label: 'text-ink/55',
-    rule: 'border-ink/20',
+    label: 'text-ink/70',
+    rule: 'border-ink/15',
+    ruleHover: 'hover:border-ink/30',
+    surface: 'bg-ink/5',
     text: 'text-ink',
-    placeholder: 'placeholder:text-ink/40',
+    placeholder: 'placeholder:text-ink/35',
     chevron: '%23f5f3ee',
     selectBg: 'bg-ground',
     hint: 'text-ink/45',
   },
   paper: {
-    label: 'text-ground/55',
-    rule: 'border-ground/20',
+    label: 'text-ground/70',
+    rule: 'border-ground/15',
+    ruleHover: 'hover:border-ground/30',
+    surface: 'bg-ground/5',
     text: 'text-ground',
-    placeholder: 'placeholder:text-ground/55',
+    placeholder: 'placeholder:text-ground/45',
     chevron: '%23050505',
     selectBg: 'bg-white',
     hint: 'text-ground/50',
   },
 } as const;
 
+/* `group` is load-bearing: the label is the <label> element wrapping its own
+   control, so `group-focus-within:` on the label TEXT turns the name accent
+   the moment the field it names takes focus. That is the cheapest version of
+   the active state — the eye is already on the field, and the label is what
+   tells it which of nine it is in. */
 function labelClass(tone: Tone) {
-  return `flex flex-col gap-2.5 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.16em] ${TONE[tone].label}`;
+  return `group flex flex-col gap-2 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.14em] transition-colors duration-200 ${TONE[tone].label}`;
 }
 
 /**
@@ -89,11 +98,50 @@ function labelClass(tone: Tone) {
  * Shrinking the controls is what lets the cell shrink. This was a real bug on
  * the homepage form and the note is carried here so it does not come back.
  */
+/**
+ * ── Three states, and why the field has a surface now ────────────────────
+ *
+ * These were bottom-ruled: a 1px line under a transparent box, and the only
+ * difference between resting, focused and invalid was that line's colour.
+ * Nine of them stacked reads as a wireframe rather than as a form, and on a
+ * plate of the page's own ground there is nothing to tell a reader where the
+ * field they are about to type in begins.
+ *
+ * So the control is a box: a 4.5% wash of the page ink, a full hairline, and
+ * a radius. The three states are then distinguishable at a glance and each
+ * one is doing a different job:
+ *
+ *   resting   hairline at 15%, which is a boundary and not a demand.
+ *   hover     30%, so a pointer learns the whole box is the target rather
+ *             than just the line under it.
+ *
+ * The three numbers are 5, 15 and 30 and not 4.5, 14 and 28, which is not a
+ * rounding preference. tailwind.config replaces the default scales to make
+ * the system strict, and an opacity off the scale does not warn: it emits
+ * NOTHING. `border-ink/14` compiled to no rule at all, so the field kept the
+ * `border` shorthand's own colour and rendered a solid off-white box. The
+ * symptom reads as a design choice, which is exactly what the config's own
+ * note says about missing utilities.
+ *   focus     the border goes accent and a 3px ring at 22% opens around it.
+ *             A ring rather than a heavier border: the border is 1px in
+ *             every state, so nothing reflows at the moment of focus.
+ *   invalid   the error border, and the ring in the error colour if it is
+ *             also focused, so fixing a field does not lose its outline.
+ *
+ * 200ms on the transition. The 2026 guidance on form feedback is 200-300ms
+ * — long enough to read as a state change, short enough that it is not a
+ * thing you wait for — and the page's own `--mh-ease` is already in that
+ * range for everything else that responds to a pointer.
+ */
 function fieldClass(tone: Tone, invalid: boolean) {
   const t = TONE[tone];
-  return `w-full min-w-0 appearance-none rounded-none border-0 border-b bg-transparent py-3 font-manrope text-[17px] font-light leading-[1.4] outline-none transition-colors ${
+  return `w-full min-w-0 appearance-none rounded-lg border px-3.5 py-3 font-manrope text-[17px] font-light leading-[1.4] outline-none transition-[border-color,box-shadow,background-color] duration-200 ${
     t.text
-  } ${t.placeholder} ${invalid ? 'border-error' : `${t.rule} focus:border-accent`}`;
+  } ${t.surface} ${t.placeholder} ${
+    invalid
+      ? 'border-error focus:shadow-[0_0_0_3px_rgb(217_45_58_/_22%)]'
+      : `${t.rule} ${t.ruleHover} focus:border-accent focus:shadow-[0_0_0_3px_rgb(217_45_58_/_22%)]`
+  }`;
 }
 
 function Err({ id, msg }: { id: string; msg?: string }) {
@@ -150,7 +198,12 @@ interface Base {
  */
 function LabelRow({ label, required }: { label: string; required?: boolean }) {
   return (
-    <span className="flex items-baseline gap-1">
+    /* `group-focus-within:text-accent` — the <label> wrapping this is the
+       `group`, so the name turns accent the moment its own control takes
+       focus. It is the active state's cheapest half: the field already draws
+       a ring, and this says which of nine the ring belongs to without the
+       reader looking away from what they are typing. */
+    <span className="flex items-baseline gap-1 transition-colors duration-200 group-focus-within:text-accent">
       {label}
       {required ? (
         <>
