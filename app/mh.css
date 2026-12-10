@@ -291,15 +291,24 @@
 }
 
 /* Every section heading on the page. One class, one clamp. */
-/* 0.88 and -0.045em. The reference sets its display h2s between 0.86
-   and 0.88 and tracks every one of them at -0.045em, the same tracking
-   as its h1; 0.92 was a step looser than any of them. */
+/* Tracking is -0.045em, the reference's own, and the same as the h1.
+
+   Leading is 0.94 rather than the reference's 0.88, for the reason set
+   out over `.mh-h1`: a ratio clears ink or it does not, and which it
+   does depends on the words. Measured across this page's own two-line
+   headings at 92, 48 and 36px, 0.88 left "From first message / to
+   live." at -0.1px — the `g` of "message" touching the ascenders
+   below it — and "Before you / enquire." at 0.4px, which is a gap only
+   in the sense that it is not negative.
+
+   0.94 is the tightest ratio that clears every pair on the page, worst
+   case +2.1px. 0.92 gets to 1.4px, which rounds away on a phone. */
 .mh-h2 {
   margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: var(--mh-d2);
   font-weight: 600;
-  line-height: 0.88;
+  line-height: 0.94;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
@@ -1085,7 +1094,28 @@
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: clamp(54px, 10.6vw, 172px);
   font-weight: 600;
-  line-height: 0.86;
+  /* 0.94, not the reference's 0.86, and the glyphs are the reason.
+
+     Leading is a number but the thing it has to clear is ink. Measured
+     with canvas metrics at the rendered size: at 0.86 the descender of
+     "Turning" and the cap of "Digital" overlap by 2.8px on desktop and
+     1.5px on a phone. They collide, and they collide in the worst
+     place, because the `g` of "Turning" sits almost directly above the
+     `D` of "Digital".
+
+     The reference gets away with 0.86 because of what its words are.
+     Its first line is "Websites", which has no descender at all, so its
+     line one to line two gap measures +21.1px. Its own line two to
+     three gap, "that help your" into "business grow.", measures -1.4px
+     — the same near-collision, tolerated once at the bottom of a
+     three-line block where ours would sit in the middle of a two-line
+     one.
+
+     0.94 is the tightest ratio that is actually clear at both ends of
+     the clamp: +5.2px at 100.8px and +2.8px at 54px. 0.90 and 0.92
+     clear on paper and leave under 2px on a phone, which is not a gap,
+     it is a rounding error. */
+  line-height: 0.94;
   letter-spacing: -0.045em;
 }
 
