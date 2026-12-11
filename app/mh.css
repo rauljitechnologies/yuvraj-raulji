@@ -5315,8 +5315,25 @@
   min-width: 0;
 }
 
+/* ── The first column is a stack with a gap ─────────────────────
+
+   Measured on the export: `.mh-ft-lead`'s `margin-top: 22px` and
+   `.mh-ft-socials`'s `margin-top: 24px` both computed to 0. The
+   global `p, ul { margin: 0 }` loads after this file and wins on
+   both, so the lede sat flush under the label and the five social
+   buttons sat flush against the last line of the lede — no air
+   anywhere in the one column that carries the footer's sentence.
+
+   A gap on the parent cannot be reset by a rule about children,
+   which is why the spacing lives here now rather than on each item.
+   26px at the desktop end: the lede is 30px display type, and the
+   buttons under it are a different kind of object. */
 .mh-ft-col:first-child {
+  display: flex;
   max-width: 460px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 1.9cqw, 26px);
 }
 
 /* The column label, and the rule that draws itself in under it. The
@@ -5376,6 +5393,9 @@
 }
 
 .mh-ft-lead {
+  /* The margin is kept for the footer's other callers, where this
+     column is not the flex stack above; it is overridden to 0 by the
+     global reset on this page and the gap does the work. */
   margin-top: 22px;
   color: var(--mh-ft-ink);
   font-size: clamp(22px, 2.2cqw, 30px);
@@ -5484,8 +5504,11 @@
   translate: -50% 0;
 }
 
+/* No margin of its own: this one is a <div>, so the global reset
+   does NOT zero it, and against the parent's gap it would have been
+   the only item in the column spaced 48px instead of 26. */
 .mh-ft-credits {
-  margin-top: 22px;
+  margin-top: 0;
   color: var(--mh-ft-muted);
   font-size: 14px;
   line-height: 1.6;
