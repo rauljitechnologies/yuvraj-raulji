@@ -3496,7 +3496,15 @@
   padding: 4px var(--mh-gutter) 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
+  /* Hidden, like every other scroller on the site. A UA scrollbar
+     under the cards is a permanent 15px bar on Windows and on any
+     "always show" setting, and the next card's edge already says the
+     strip moves. */
+  scrollbar-width: none;
+}
+
+.mh-pc-rail::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes mh-pc-fill {
@@ -3519,18 +3527,28 @@
   display: none;
 }
 
+/* The card reads top to bottom with the deliverable held at the
+   foot, and nothing holds the middle open.
+
+   It was `justify-content: space-between` over a 420px floor, which
+   put the number at the top, the words at the bottom and a 200px
+   hole between them on every card — five cards of air at the widest
+   point of a section that pins the page to show them. The content
+   starts at the top now and `margin-top: auto` on the deliverable
+   does the one piece of spacing that was worth keeping. */
 .mh-step {
+  position: relative;
   display: flex;
   box-sizing: border-box;
   flex: none;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  width: min(88vw, 520px);
-  min-height: 420px;
-  padding: clamp(24px, 3vw, 44px);
+  gap: 20px;
+  width: min(88vw, 500px);
+  min-height: 384px;
+  padding: clamp(24px, 2.6vw, 38px);
+  overflow: hidden;
   border: 1px solid var(--mh-line);
-  border-radius: var(--mh-r-tile);
+  border-radius: 24px;
   background: var(--mh-card);
   scroll-snap-align: start;
 }
@@ -3541,53 +3559,73 @@
   color: var(--mh-inv-fg);
 }
 
+/* The step marker: a mono label on a hairline. The number beside it
+   is the watermark below, so this row is one short string and a rule
+   rather than a 150px figure facing a label that says the same
+   number in words. */
 .mh-step-top {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  align-items: center;
   gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--mh-line);
 }
 
+.mh-step:nth-child(even) .mh-step-top {
+  border-bottom-color: rgb(255 255 255 / 16%);
+}
+
+/* The figure, as a watermark in the corner rather than as the first
+   thing in the card. Outlined, not filled: five 150px solid crimson
+   numerals down a rail made the number the loudest thing in a
+   section about what you are handed. It is `aria-hidden` and the
+   mono label beside it carries the step for a screen reader. */
 .mh-step-no {
-  color: var(--mh-accent);
+  position: absolute;
+  top: -0.22em;
+  right: 0.06em;
+  color: transparent;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(76px, 9vw, 150px);
+  font-size: clamp(132px, 13vw, 210px);
   font-weight: 600;
-  line-height: 0.75;
-  letter-spacing: -0.045em;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--mh-accent) 26%, transparent);
+  pointer-events: none;
+  user-select: none;
 }
 
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .mh-step-no {
-    background: var(--mh-grad-120);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+.mh-step:nth-child(even) .mh-step-no {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--mh-accent) 46%, transparent);
+}
 
-  /* The alternation was crimson-to-amber against crimson-to-amber
-     reversed, which on neighbouring steps read as two different
-     brands. One hue now, and the alternation is the DIRECTION of the
-     ramp rather than its colour. */
-  .mh-step:nth-child(even) .mh-step-no {
-    background-image: linear-gradient(300deg, var(--mh-accent), var(--mh-accent-2));
+/* Where `-webkit-text-stroke` is not supported the figure would be
+   invisible rather than outlined, so it takes a flat tint instead.
+   Both are the same decision — a mark, not a headline. */
+@supports not (-webkit-text-stroke: 1px red) {
+  .mh-step-no {
+    color: color-mix(in srgb, var(--mh-accent) 18%, transparent);
   }
 }
 
 .mh-step-b {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
+/* 40px, not 52. The step names are one word each — Audit, Diagnose,
+   Prioritize — and at 52 one word was wider than the paragraph that
+   explains it. */
 .mh-step h3 {
   margin: 0;
   text-wrap: balance;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(30px, 3.2vw, 52px);
+  font-size: clamp(28px, 2.6vw, 40px);
   font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 .mh-step p {
@@ -3604,17 +3642,25 @@
   color: var(--mh-inv-dim);
 }
 
+/* The deliverable, at the foot of the card whatever the paragraph
+   above it did. It is the section's whole argument — each step ends
+   with something you are handed — so it is the one element that sits
+   in the same place on all five cards. */
 .mh-step-get {
   align-self: flex-start;
-  padding: 9px 16px;
+  margin-top: auto;
+  padding: 10px 16px;
+  border: 1px solid color-mix(in srgb, var(--mh-accent) 24%, transparent);
   border-radius: 999px;
-  background: var(--mh-chip);
+  background: color-mix(in srgb, var(--mh-accent) 7%, transparent);
   font-size: 14px;
   font-weight: 500;
+  line-height: 1.4;
 }
 
 .mh-step:nth-child(even) .mh-step-get {
-  background: var(--mh-inv-chip);
+  border-color: color-mix(in srgb, var(--mh-accent) 42%, transparent);
+  background: color-mix(in srgb, var(--mh-accent) 14%, transparent);
   color: var(--mh-inv-fg);
 }
 
@@ -3711,14 +3757,23 @@
       animation-range: contain 0% contain 100%;
     }
 
-    /* Taller in a pinned frame than in a strip. The card is
-       min-height 420 because that is what the copy needs; in a 100svh
-       frame that is a 420px band floating in a 900px window with
-       240px of nothing above and below it. 68svh fills the frame
-       without the card becoming a page of its own, and the 560 cap
-       stops it stretching on a tall monitor. */
+    /* Taller in a pinned frame than in a strip, but no longer tall
+       enough to open a hole.
+
+       This was min(560px, 68svh), from when the card ran
+       `space-between` and the number filled the top third. With the
+       figure moved to the corner the content is about 330px, and
+       any floor above that reopens the hole one element lower: at
+       470 there were still 150px between the paragraph and the
+       deliverable on every card.
+
+       So the pinned card has no floor of its own. It takes the
+       section's 384px base, and five cards in one flex row stretch
+       to the tallest of them, which is the longest deliverable —
+       the copy sets the height and nothing in the frame stretches
+       it. A 384px band centred in a 900px frame is the shape of the
+       content; a 560px band with a hole in it is not. */
     .mh-step {
-      min-height: min(560px, 68svh);
       scroll-snap-align: none;
     }
 
