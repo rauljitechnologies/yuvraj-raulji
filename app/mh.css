@@ -3013,30 +3013,35 @@
   }
 }
 
-/* The whole card is the link. A card with a linked title inside it
-   has a 40×20px hit target sitting in a 420px target the cursor says
-   is clickable, which is the most common way a card like this is
-   built and the most common way it disappoints. */
+/* ── The card ───────────────────────────────────────────────────
+   A 4:5 plate: the cover fills it, a scrim sits over it, and the
+   words sit on the scrim. The note above the card's markup in
+   components/homepage-sections/sections.tsx says why it is not the
+   photo-over-a-white-tray it was through two rewrites.
+
+   The whole plate is the link. A card with a linked title inside it
+   puts a 40×20px hit target inside a 450px one the cursor already
+   says is clickable, which is the most common way a card like this
+   is built and the most common way it disappoints. */
 .mh-wk-card {
-  display: flex;
+  position: relative;
+  display: block;
   width: 100%;
-  flex-direction: column;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 1px solid var(--mh-line-2);
-  border-radius: 20px;
-  background: var(--mh-card);
-  color: inherit;
+  border-radius: 22px;
+  background: var(--mh-chip);
+  color: #fff;
   text-decoration: none;
+  isolation: isolate;
   transition:
-    border-color 0.28s var(--mh-ease),
-    transform 0.28s var(--mh-ease),
-    box-shadow 0.28s var(--mh-ease);
+    transform 0.4s var(--mh-ease),
+    box-shadow 0.4s var(--mh-ease);
 }
 
 .mh-wk-card:hover {
-  border-color: color-mix(in srgb, var(--mh-accent) 38%, transparent);
-  transform: translateY(-3px);
-  box-shadow: 0 22px 44px -28px rgb(0 0 0 / 45%);
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -32px rgb(0 0 0 / 55%);
 }
 
 .mh-wk-card:focus-visible {
@@ -3045,12 +3050,9 @@
 }
 
 .mh-wk-shot {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: block;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  border-bottom: 1px solid var(--mh-line-2);
-  background: var(--mh-chip);
 }
 
 .mh-wk-shot img {
@@ -3058,14 +3060,35 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s var(--mh-ease);
+  transition: transform 0.7s var(--mh-ease);
 }
 
 .mh-wk-card:hover .mh-wk-shot img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
-/* The ghost tile, for a case with no cover: its three-letter short
+/* The scrim, and the reason white type on a photograph is a decision
+   rather than a hope: 86% black at the foot, where the name and the
+   stack sit, and clear of the photograph by two thirds of the way up
+   — the ramp is short so the cover is a cover for most of the plate
+   and a ground only where there are words on it. It is drawn on
+   the shot rather than the card so the hover scale moves the
+   photograph underneath it and the gradient holds still. */
+.mh-wk-shot::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 86%) 0%,
+    rgb(0 0 0 / 64%) 20%,
+    rgb(0 0 0 / 22%) 44%,
+    rgb(0 0 0 / 4%) 68%,
+    transparent 86%
+  );
+  content: '';
+}
+
+/* The ghost plate, for a case with no cover: its three-letter short
    code on the chip ground. `PROJECTS` allows `cover: null` and all
    six carry one today, so this is the state nothing currently
    renders — it is here so adding a seventh case without a photograph
@@ -3076,42 +3099,75 @@
   place-items: center;
   color: var(--mh-dim);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 28px;
+  font-size: 34px;
   letter-spacing: 0.18em;
 }
 
-/* The index, bottom-left of the cover, on a blurred plate so it
-   holds on a photograph of any brightness. `backdrop-filter` is
-   progressive: where it is unsupported the plate is a flat tint of
-   the card ground, which is the same shape one step less elegant. */
-.mh-wk-no {
+/* The index and the open mark, in the two top corners of the plate.
+   Both are `aria-hidden`: the card is one link and its name already
+   reads "Fashion · D2C, Headless fashion storefront, Magento 2 ·
+   Next.js · Varnish". */
+.mh-wk-no,
+.mh-wk-go {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
-  padding: 4px 10px;
+  z-index: 1;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 26%);
+  background: rgb(0 0 0 / 28%);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+.mh-wk-no {
+  left: 18px;
+  padding: 5px 11px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--mh-bg) 72%, transparent);
-  color: var(--mh-fg);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  backdrop-filter: blur(8px);
+  letter-spacing: 0.12em;
+}
+
+.mh-wk-go {
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition:
+    transform 0.32s var(--mh-ease),
+    border-color 0.32s var(--mh-ease),
+    background 0.32s var(--mh-ease);
+}
+
+.mh-wk-go svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* The accent appears once per card and only on hover: the mark that
+   says this plate opens something. */
+.mh-wk-card:hover .mh-wk-go {
+  border-color: transparent;
+  background: var(--mh-accent-2-deep);
+  transform: translate(2px, -2px);
 }
 
 .mh-wk-body {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
   padding: clamp(20px, 1.8vw, 26px);
 }
 
-/* 0.18em, close to the page eyebrow's 0.22: the string is the
-   industry alone now that the number sits on the cover, so it is
-   short enough to carry the wider tracking without wrapping. */
 .mh-wk-k {
-  color: var(--mh-faint);
+  color: rgb(255 255 255 / 76%);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 500;
@@ -3121,62 +3177,21 @@
 
 .mh-wk-body b {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 23px;
+  font-size: clamp(21px, 1.8vw, 25px);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.16;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-/* The stack and the arrow on one baseline at the foot of the card.
-   `margin-top: auto` against the flexed body, so the row sits at the
-   bottom whatever the title did above it and the six cards line their
-   feet up across the rail. */
-.mh-wk-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  gap: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--mh-line-2);
-}
-
-/* The arrow is the card's affordance and it is `aria-hidden`: the
-   whole card is already a link and a screen reader has the name. It
-   takes the accent and steps right on hover, which is the only
-   movement in the card besides the cover's scale. */
-.mh-wk-go {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  flex: none;
-  place-items: center;
-  border: 1px solid var(--mh-line-2);
-  border-radius: 50%;
-  color: var(--mh-dim);
-  transition:
-    transform 0.28s var(--mh-ease),
-    border-color 0.28s var(--mh-ease),
-    background 0.28s var(--mh-ease),
-    color 0.28s var(--mh-ease);
-}
-
-.mh-wk-go svg {
-  width: 15px;
-  height: 15px;
-}
-
-.mh-wk-card:hover .mh-wk-go {
-  border-color: transparent;
-  background: var(--mh-accent-2-deep);
-  color: #fff;
-  transform: translateX(3px);
-}
-
+/* A hairline above the stack rather than a gap: it is the card's own
+   rule, and it is what keeps the last line from reading as a third
+   sentence of the title. */
 .mh-wk-stack {
-  min-width: 0;
-  color: var(--mh-dim);
+  margin-top: 5px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  color: rgb(255 255 255 / 78%);
   font-size: 14px;
   line-height: 1.45;
 }
@@ -4384,11 +4399,11 @@
 }
 
 @media (width <= 700px) {
-  /* 3:2 on a phone. The card is 80vw here, and at 16:9 that is a
-     188px photograph over a 120px body — a picture with a caption
-     rather than a card. */
-  .mh-wk-shot {
-    aspect-ratio: 3 / 2;
+  /* 5:6 on a phone, not 4:5. At 80vw a 4:5 plate is 390px tall and
+     the rail is then taller than half the screen; 5:6 holds the same
+     shape one step squarer. */
+  .mh-wk-card {
+    aspect-ratio: 5 / 6;
   }
 
   .mh-ctas .mh-btn,

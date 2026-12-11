@@ -542,21 +542,36 @@ export function SelectedWork() {
         <ul id="wk-rail" className="mh-wk-rail">
           {PROJECTS.map((p) => (
             <li key={p.id}>
+              {/* ── The card ──────────────────────────────────────
+                  A 4:5 plate with the cover filling it and the words
+                  ON the photograph, under a scrim, rather than a
+                  landscape photo in the top half of a white box with
+                  three lines of text underneath it.
+
+                  That box is what the section looked like through two
+                  rewrites and it is the shape of a blog teaser, not a
+                  piece of work: the cover sat in its own compartment
+                  doing nothing but filling space, and the card's job
+                  — here is a thing I built, for this kind of business,
+                  on this stack — was three small lines in a tray.
+
+                  Everything on the plate is white against the scrim,
+                  in both themes, because the ground is a photograph in
+                  both themes. The scrim reaches 88% black at the foot,
+                  which is what makes that safe over a cover as pale as
+                  the fashion one and as dark as the nutrition one. */}
               <Link href={`/work/${p.id}/`} className="mh-wk-card">
                 <span className="mh-wk-shot">
-                  {/* `alt=""`. The cover is decorative: the name, the
-                      industry and the stack are all in the same link, and
-                      a screen reader reading "Headless fashion storefront,
-                      Fashion · D2C" and then the caption that says the same
-                      thing is the carousel's one accessibility complaint
-                      carried forward. */}
+                  {/* `alt=""`: the industry, the name and the stack are
+                      all text in the same link, so a described cover
+                      would have a screen reader read the card twice. */}
                   {p.cover ? (
                     <Image
                       src={p.cover}
                       alt=""
                       width={960}
-                      height={540}
-                      sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw"
+                      height={1200}
+                      sizes="(max-width: 700px) 80vw, 380px"
                       loading="lazy"
                     />
                   ) : (
@@ -564,34 +579,30 @@ export function SelectedWork() {
                       {p.short}
                     </span>
                   )}
-                  {/* The index, on the cover rather than in the body.
-                      It said "01 · FASHION · D2C" on one line, which
-                      made the industry — the thing a reader sorts on —
-                      the second item in a string that starts with a
-                      number nobody is looking for. */}
-                  <span className="mh-wk-no" aria-hidden="true">
-                    {p.no}
-                  </span>
                 </span>
+
+                <span className="mh-wk-no" aria-hidden="true">
+                  {p.no}
+                </span>
+
+                <span className="mh-wk-go" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M7 17 17 7" />
+                    <path d="M8.5 7H17v8.5" />
+                  </svg>
+                </span>
+
                 <span className="mh-wk-body">
                   <span className="mh-wk-k">{p.industry}</span>
                   <b>{p.name}</b>
-                  <span className="mh-wk-foot">
-                    <span className="mh-wk-stack">{p.stack}</span>
-                    <span className="mh-wk-go" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M5 12h13" />
-                        <path d="m12.5 6.2 6 5.8-6 5.8" />
-                      </svg>
-                    </span>
-                  </span>
+                  <span className="mh-wk-stack">{p.stack}</span>
                 </span>
               </Link>
             </li>
