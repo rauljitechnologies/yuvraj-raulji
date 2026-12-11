@@ -2480,6 +2480,12 @@
   border-color: color-mix(in srgb, currentColor 14%, transparent);
 }
 
+/* The submit shares the homepage's button system: a 14px rectangle,
+   52px tall. It was an 8px box, which made it the fourth radius on
+   the homepage — the form renders inside the closing card there, so
+   the one button a reader is actually driven towards was the one
+   shaped unlike every other button around it. See the note over
+   `.mh-btn` in app/mh.css. */
 .yr-form-go {
   display: inline-flex;
   align-items: center;
@@ -2488,7 +2494,7 @@
   flex: none;
   padding: 0 28px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 14px;
   background: var(--accent);
   color: #fff;
   cursor: pointer;
@@ -2508,7 +2514,11 @@
    cursor and the white on it drops below the floor. */
 .yr-form-go:hover:not(:disabled) {
   background: var(--accent-deep, #b91f2d);
-  transform: translateY(-1px);
+  /* -2px and a cast shadow, which is what the page's own filled
+     button does on hover. At -1px with no shadow the two primaries
+     on one screen answered the cursor differently. */
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -16px color-mix(in srgb, var(--accent) 80%, transparent);
 }
 
 .yr-form-go:active:not(:disabled) {

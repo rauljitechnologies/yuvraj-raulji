@@ -405,11 +405,28 @@
 }
 
 /* ── The buttons ─────────────────────────────────────────────────
-   Two: a filled pill and an outlined one. Both 999px, both carrying a
-   label that rolls up on hover — the label is in the markup twice
-   inside a 1.25em window, and the inner column translates by -50%.
-   The second copy is `aria-hidden`, so the accessible name is the
-   label once. */
+
+   Two: a filled one and an outlined one, both carrying a label that
+   rolls up on hover — the label is in the markup twice inside a
+   1.25em window, and the inner column translates by -50%. The second
+   copy is `aria-hidden`, so the accessible name is the label once.
+
+   ── One radius, and why it is not the pill ──────────────────────
+
+   The page had four. Measured on the export: 999px on seven buttons,
+   16px on the hero's two (read off the design's `rounded-2xl`), 12px
+   on the About pair and 8px on the form's submit, which lives in
+   app/globals.css and had never been part of this system at all.
+   Four radii on one page is not a decision, it is four authors.
+
+   The one it settles on is 14px, not the pill, because this page
+   already spends the pill on LABELS — the availability chip, the
+   diagnostic tags, the review count, the `mh-kick` marks. When a
+   status chip and a call to action are the same shape, the shape
+   stops saying anything. Pills label, rectangles act.
+
+   `--lg` keeps 16, which is both the design's own figure for the
+   hero and the right step up for a 60px box. */
 .mh-btn,
 .mh-btn-2 {
   display: inline-flex;
@@ -419,7 +436,7 @@
   min-height: 52px;
   padding: 0 26px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 14px;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 15px;
   font-weight: 600;
@@ -452,15 +469,22 @@
 .mh-btn {
   background: var(--mh-accent-2);
   color: #fff;
+  box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--mh-accent-2) 70%, transparent);
 }
 
 .mh-btn:hover,
 .mh-btn:focus-visible {
   background: var(--mh-accent-2-deep);
+  box-shadow: 0 16px 30px -16px color-mix(in srgb, var(--mh-accent-2) 80%, transparent);
 }
 
 /* Secondary: a hairline and the page's own ground, so it reads as the
-   quieter of the two without needing a second fill colour. */
+   quieter of the two without needing a second fill colour.
+
+   Its hover takes a 7% fill as well as the darker edge. A border
+   going from 16% to 100% ink is a change you have to look for; on a
+   58px box at arm's length the fill is what tells a reader the thing
+   under the cursor is live. */
 .mh-btn-2 {
   background: transparent;
   border: 1px solid var(--mh-line-2);
@@ -470,11 +494,21 @@
 .mh-btn-2:hover,
 .mh-btn-2:focus-visible {
   border-color: var(--mh-fg);
+  background: color-mix(in srgb, var(--mh-fg) 7%, transparent);
 }
 
 .mh-btn:hover,
 .mh-btn-2:hover {
   transform: translateY(-2px);
+}
+
+/* Pressed. Both buttons lift 2px on hover and nothing took the lift
+   away again, so a click had no state of its own: the cursor went
+   down and the button stayed where the hover put it. */
+.mh-btn:active,
+.mh-btn-2:active {
+  transform: translateY(0);
+  transition-duration: 0.08s;
 }
 
 .mh-btn:focus-visible,
@@ -483,11 +517,32 @@
   outline-offset: 3px;
 }
 
+/* Disabled, for the two that are <button> rather than <a>. */
+.mh-btn:disabled,
+.mh-btn-2:disabled {
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .mh-btn--lg,
 .mh-btn-2--lg {
   min-height: 60px;
   padding: 0 30px;
+  border-radius: 16px;
   font-size: 16px;
+}
+
+/* The header keeps its pill, at the owner's request: the bar is a
+   999px capsule floating over the page and a 14px button inside a
+   capsule is a rectangle in a slot. The rule above is the page's;
+   this is the one place that is not part of it. */
+.mh-header .mh-btn,
+.mh-header .mh-btn-2,
+.mh-sheet .mh-btn,
+.mh-sheet .mh-btn-2 {
+  border-radius: 999px;
 }
 
 /* The gradient dot. The only decoration the primary button carries, and
@@ -1354,21 +1409,13 @@
   gap: 10px;
 }
 
-/* ── Square in the hero, pill everywhere else ───────────────────
-   Owner's call, and it earns itself: the first screen is now a hard
-   grid — a hairline column of figures on the right, a headline on a
-   tight measure on the left — and two pills in the middle of that
-   were the only soft shape on the screen. A square button sits with
-   the rules.
-
-   Scoped to `.mh-ctas`, which is the hero's own wrapper, so the
-   header's "Let's talk" and the buttons on the other 85 routes keep
-   the pill they share. That is a deliberate split, not an oversight:
-   the hero is the one place with a grid to agree with. */
-.mh-ctas .mh-btn,
-.mh-ctas .mh-btn-2 {
-  border-radius: var(--mh-r-card);
-}
+/* The hero's pair used to carry `--mh-r-card` here, from when the
+   rest of the page's buttons were pills and the first screen's hard
+   grid wanted a squarer shape than a pill in the middle of it. The
+   whole system is a 14px rectangle now — see the note over `.mh-btn`
+   — so the hero no longer needs an exception to get one, and a
+   third radius inside the same row of two buttons was the opposite
+   of the point. */
 
 /* ── The figures ─────────────────────────────────────────────────
 
@@ -1952,13 +1999,15 @@
      wrapper caps its own line box at 1.25em, so the 24px line the
      design gets from `leading-normal` has to be set on the roll, not
      on the button, or the box lands 2px short. */
+  /* The radius is not set here any more: 16px is what `--lg` carries
+     in the shared rule, which is the same figure the design gives
+     these two. */
   .mh-hero-foot .mh-btn,
   .mh-hero-foot .mh-btn-2 {
     height: auto;
     min-height: 0;
     gap: 10px;
     padding: 14px 28px;
-    border-radius: 16px;
     font-size: 16px;
   }
 
