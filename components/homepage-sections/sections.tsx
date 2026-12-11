@@ -17,7 +17,7 @@ import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
 import Link from 'next/link';
-import { StoryRail, WorkCarousel, type WorkItem } from './interactive';
+import { StoryRail } from './interactive';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -478,24 +478,34 @@ export function Services() {
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * Six case studies in a carousel. The slides are `PROJECTS` from
- * lib/homepage.ts, which is the same array /work/ renders in full, so the
- * homepage cannot show a project the case-study index does not have.
+ * Six case studies, all six on screen. `PROJECTS` from lib/homepage.ts is the
+ * same array /work/ renders in full, so the homepage cannot show a project
+ * the case-study index does not have.
  *
- * `industry` rather than a result figure in the caption. The result chips in
+ * ── Why this is a grid and was a carousel ───────────────────────────────
+ *
+ * The carousel showed one project at a time: a 735px-tall cover photo, a
+ * name, an industry, and five projects behind two arrows. Three things were
+ * wrong with it, and none of them is fixable by styling the arrows.
+ *
+ * The section is called Selected work and its job is the count as much as
+ * the cases — six platforms across six industries is the claim, and a
+ * reader who does not press an arrow five times sees one. The covers are
+ * commissioned-looking stock, so the thing filling two thirds of the band
+ * was the least informative element in it, while `role`, `stack` and `no`
+ * sat unused in the data. And it was the section's only client component:
+ * a slideshow's worth of JavaScript for content that does not move.
+ *
+ * Six cards at 16:9 cost less vertical space than the one slide did, and
+ * each carries what a reader actually sorts on — the industry, what the
+ * work was, and what it was built with.
+ *
+ * `industry` and `stack` rather than a result figure. The result chips in
  * `RESULT_CHIPS` are still placeholders flagged as such, and a performance
  * number is the most quotable claim on the page: it does not go on the
  * homepage until it is in the record.
  */
 export function SelectedWork() {
-  const items: WorkItem[] = PROJECTS.map((p) => ({
-    id: p.id,
-    name: p.name,
-    industry: p.industry,
-    cover: p.cover ?? '',
-    href: `/work/${p.id}/`,
-  }));
-
   return (
     <section id="work" className="mh-sec mh-sec--tight yr-rv" aria-labelledby="wk-h">
       <div className="mh-in">
@@ -509,7 +519,54 @@ export function SelectedWork() {
           </p>
         </div>
 
-        <WorkCarousel items={items} />
+        <ul className="mh-wk-grid">
+          {PROJECTS.map((p) => (
+            <li key={p.id}>
+              <Link href={`/work/${p.id}/`} className="mh-wk-card">
+                <span className="mh-wk-shot">
+                  {/* `alt=""`. The cover is decorative: the name, the
+                      industry and the stack are all in the same link, and
+                      a screen reader reading "Headless fashion storefront,
+                      Fashion · D2C" and then the caption that says the same
+                      thing is the carousel's one accessibility complaint
+                      carried forward. */}
+                  {p.cover ? (
+                    <Image
+                      src={p.cover}
+                      alt=""
+                      width={960}
+                      height={540}
+                      sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span className="mh-wk-ghost" aria-hidden="true">
+                      {p.short}
+                    </span>
+                  )}
+                </span>
+                <span className="mh-wk-body">
+                  <span className="mh-wk-k">
+                    {p.no} · {p.industry}
+                  </span>
+                  <b>{p.name}</b>
+                  <span className="mh-wk-stack">{p.stack}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mh-wk-more">
+          <Link href="/work/" className="mh-btn-2">
+            <span className="mh-roll">
+              <span>
+                <span>See all projects →</span>
+                <span aria-hidden="true">See all projects →</span>
+              </span>
+            </span>
+          </Link>
+        </p>
       </div>
     </section>
   );

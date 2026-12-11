@@ -2951,48 +2951,62 @@
    6 — SELECTED WORK
    ═══════════════════════════════════════════════════════════════
 
-   A carousel where every slide occupies the same grid cell and is
-   translated into place, so the track has the height of one slide and
-   the browser is never asked to lay out fourteen of them side by side.
-   Only the current slide is in the tab order; the rest are
-   `aria-hidden` with `tabindex="-1"`. */
-.mh-wk-track {
+   Six cards, three up, each a cover over a three-line body: the
+   industry, the project, the stack. It was a carousel — one slide in
+   the same grid cell as the other five, translated into place — and
+   the note above `SelectedWork` in components/homepage-sections/
+   sections.tsx says why one project at a time was the wrong unit for
+   a section whose claim is six.
+
+   `auto-fit` with a 320px floor rather than a column count: three at
+   the shell, two from about 1060px down, one under 700px, and no
+   breakpoint of its own to keep in step with the rest of the page. */
+.mh-wk-grid {
   display: grid;
-  overflow: hidden;
-  touch-action: pan-y;
-}
-
-.mh-wk-item {
-  display: flex;
-  flex-direction: column;
-  grid-area: 1 / 1;
-  gap: 16px;
-  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: clamp(20px, 2.2vw, 32px);
+  margin: 0;
   padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    transform 1.1s cubic-bezier(0.65, 0, 0.25, 1),
-    visibility 0s linear 1.1s;
+  list-style: none;
 }
 
-.mh-wk-item:focus-visible {
-  border-radius: 24px;
+/* The whole card is the link. A card with a linked title inside it
+   has a 40×20px hit target sitting in a 420px target the cursor says
+   is clickable, which is the most common way a card like this is
+   built and the most common way it disappoints. */
+.mh-wk-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--mh-line-2);
+  border-radius: 20px;
+  background: var(--mh-card);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.28s var(--mh-ease),
+    transform 0.28s var(--mh-ease),
+    box-shadow 0.28s var(--mh-ease);
+}
+
+.mh-wk-card:hover {
+  border-color: color-mix(in srgb, var(--mh-accent) 38%, transparent);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -28px rgb(0 0 0 / 45%);
+}
+
+.mh-wk-card:focus-visible {
   outline: 2px solid var(--mh-accent);
-  outline-offset: -2px;
+  outline-offset: 3px;
 }
 
 .mh-wk-shot {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--mh-r-tile);
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--mh-line-2);
   background: var(--mh-chip);
 }
 
@@ -3001,89 +3015,68 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.6s var(--mh-ease);
 }
 
-.mh-wk-cap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 20px;
-  padding: 0 6px 2px;
+.mh-wk-card:hover .mh-wk-shot img {
+  transform: scale(1.04);
 }
 
-.mh-wk-cap b {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(20px, 2vw, 30px);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
-.mh-wk-cap span {
-  color: var(--mh-dim);
-  font-size: 15px;
-}
-
-.mh-wk-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  margin-top: clamp(24px, 3vw, 36px);
-}
-
-.mh-wk-nav {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.mh-wk-arrow {
+/* The ghost tile, for a case with no cover: its three-letter short
+   code on the chip ground. `PROJECTS` allows `cover: null` and all
+   six carry one today, so this is the state nothing currently
+   renders — it is here so adding a seventh case without a photograph
+   is a data edit rather than a layout bug. */
+.mh-wk-ghost {
   display: grid;
+  height: 100%;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  border: 1px solid var(--mh-line-2);
-  border-radius: 50%;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  transition:
-    background 0.25s,
-    color 0.25s,
-    border-color 0.25s;
-}
-
-.mh-wk-arrow:hover {
-  border-color: var(--mh-inv-bg);
-  background: var(--mh-inv-bg);
-  color: var(--mh-inv-fg);
-}
-
-.mh-wk-arrow:focus-visible {
-  outline: 2px solid var(--mh-accent);
-  outline-offset: 3px;
-}
-
-.mh-wk-arrow svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.mh-wk-count {
-  min-width: 64px;
   color: var(--mh-dim);
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 28px;
+  letter-spacing: 0.18em;
+}
+
+.mh-wk-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(20px, 1.8vw, 26px);
+}
+
+.mh-wk-k {
+  color: var(--mh-dim);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mh-wk-body b {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* The stack line sits at the foot of the body whatever the title
+   does: `margin-top: auto` against the flexed body, so a two-line
+   name and a one-line name still line their stacks up across the
+   row. */
+.mh-wk-stack {
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--mh-dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mh-wk-more {
+  margin: clamp(28px, 3vw, 40px) 0 0;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -4230,18 +4223,46 @@
   }
 }
 
+/* ── Selected work on a phone ───────────────────────────────────
+   The card turns on its side: cover left, the three lines right.
+
+   Stacked, six full-width 16:9 cards run 2,680px — six screens of
+   phone for one section, on a page that is already long, and the
+   cover is 240px of it each time. On its side the same card is about
+   150px, the six of them fit in two screens, and the section is a
+   list a thumb can scan instead of a reel it has to travel. */
 @media (width <= 700px) {
+  .mh-wk-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
   .mh-wk-shot {
-    aspect-ratio: 3 / 2;
-    border-radius: 18px;
+    width: 38%;
+    flex: none;
+    aspect-ratio: auto;
+    border-right: 1px solid var(--mh-line-2);
+    border-bottom: 0;
   }
 
-  .mh-wk-bar {
-    justify-content: center;
+  .mh-wk-body {
+    padding: 16px 18px;
   }
 
-  .mh-wk-cap {
-    flex-direction: column;
+  /* 0.06em, not the 0.14em the eyebrow takes everywhere else: the
+     body column is 180px here and "02 · HORTICULTURE · D2C" is 23
+     characters, which the wider tracking wraps onto a second line
+     for three of the six cards. */
+  .mh-wk-k {
+    letter-spacing: 0.06em;
+  }
+
+  .mh-wk-body b {
+    font-size: 18px;
+  }
+
+  .mh-wk-stack {
+    padding-top: 8px;
   }
 
   .mh-ctas .mh-btn,
@@ -4272,7 +4293,8 @@
     animation: none;
   }
 
-  .mh-wk-item,
+  .mh-wk-card,
+  .mh-wk-shot img,
   .mh-sg-story li > *,
   .mh-sg-story li::before {
     transition: none;
