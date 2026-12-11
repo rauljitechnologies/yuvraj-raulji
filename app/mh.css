@@ -4717,14 +4717,24 @@
   text-transform: uppercase;
 }
 
-/* The heading lives inside a 1024px card now, not across a full
-   shell, so the 92px display step it used to take would set it to
-   four lines. 44px is the design's own ceiling for this slot. */
+/* 50px, at the owner's request, where it was 44.
+
+   The 44 came from the design and from a card that was 1024px wide;
+   the card is the page's full shell now, so the ask sits in a 530px
+   column with room for a larger line, and it is the one sentence on
+   the page that asks for something.
+
+   50 and not more, because of where the line breaks: measured in
+   that column, 46 through 50 all set "Your business deserves / a
+   better website." in two, and 52 pushes it to three with "a"
+   stranded at the end of the second — a one-letter orphan in front
+   of the serif phrase the whole heading turns on. 50 is the largest
+   size that keeps the lockup. */
 .mh-cta-card .mh-h2 {
   margin: 0;
   color: var(--mh-inv-fg);
-  font-size: clamp(30px, 3.2vw, 44px);
-  line-height: 1.12;
+  font-size: clamp(32px, 3.5vw, 50px);
+  line-height: 1.1;
 }
 
 .mh-cta-sub {
