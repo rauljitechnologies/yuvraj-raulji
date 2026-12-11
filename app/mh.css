@@ -4273,46 +4273,66 @@
   background: var(--mh-bg);
 }
 
+/* The band step, like every other heading on the page. */
+.mh-bt .mh-h2 {
+  font-size: clamp(36px, 4.4vw, 66px);
+}
+
+/* ── Three cards across, not three bands down ───────────────────
+
+   Each post was a full-width row — a 660px cover on the left, a 42px
+   title on the right — and three of them ran 1,200px before the
+   button under them. On a homepage this is the LAST thing before the
+   ask: three articles are a signal that the work is written down,
+   not a reading list, and at a third of the width each they say the
+   same thing in a third of the page.
+
+   The 42px title went with the width. Three 42px titles stacked down
+   a page are three headlines competing with the section's own, and
+   at card width they would set to four lines each.
+
+   `auto-fit` with a 300px floor: three at the shell, two from about
+   1000px, one under 700. */
 .mh-bt-list {
   display: grid;
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(20px, 2.2vw, 30px);
 }
 
 .mh-bt-card {
   display: flex;
   box-sizing: border-box;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: clamp(18px, 3vw, 40px);
-  padding: clamp(10px, 1.2vw, 14px);
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--mh-line);
-  border-radius: var(--mh-r-card);
+  border-radius: 22px;
   background: var(--mh-card);
-  box-shadow: var(--mh-shadow-lift);
   color: inherit;
   text-decoration: none;
   transition:
-    transform 0.45s var(--mh-ease),
-    box-shadow 0.45s;
+    transform 0.32s var(--mh-ease),
+    border-color 0.32s var(--mh-ease),
+    box-shadow 0.32s var(--mh-ease);
 }
 
 .mh-bt-card:hover {
+  border-color: color-mix(in srgb, var(--mh-accent) 36%, transparent);
   transform: translateY(-4px);
+  box-shadow: 0 26px 50px -32px rgb(0 0 0 / 45%);
 }
 
 .mh-bt-card:focus-visible {
   outline: 2px solid var(--mh-accent);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 .mh-bt-img {
   display: block;
-  flex: 1.25 340px;
-  aspect-ratio: 16 / 9;
-  min-width: 0;
   overflow: hidden;
-  border-radius: clamp(16px, 2vw, 24px);
-  background: var(--mh-inv-bg);
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--mh-line);
+  background: var(--mh-chip);
 }
 
 .mh-bt-img img {
@@ -4320,7 +4340,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.8s var(--mh-ease);
+  transition: transform 0.7s var(--mh-ease);
 }
 
 .mh-bt-card:hover .mh-bt-img img {
@@ -4329,22 +4349,21 @@
 
 .mh-bt-body {
   display: flex;
-  flex: 320px;
+  flex: 1;
   flex-direction: column;
-  justify-content: center;
-  gap: 16px;
+  gap: 10px;
   min-width: 0;
-  padding: clamp(8px, 1.6vw, 24px) clamp(10px, 2vw, 28px) clamp(14px, 2vw, 24px) 0;
+  padding: clamp(20px, 1.8vw, 26px);
 }
 
 .mh-bt-meta {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: var(--mh-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -4352,36 +4371,54 @@
   display: block;
   margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(24px, 3vw, 42px);
+  font-size: 21px;
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  line-height: 1.22;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 
+/* Three lines, then an ellipsis. The summaries are 20 to 30 words
+   and differ by a line or two; clamped, the three cards' read links
+   sit on the same baseline whichever one is longest. */
 .mh-bt-ex {
+  display: -webkit-box;
+  overflow: hidden;
   margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   color: var(--mh-dim);
-  font-size: clamp(16px, 1.25vw, 18px);
+  font-size: 15px;
   line-height: 1.55;
   text-wrap: pretty;
 }
 
+/* At the foot of the card, over a hairline: the same shape the work
+   cards and the process cards end with. */
 .mh-bt-read {
   display: inline-flex;
+  margin-top: auto;
   gap: 8px;
-  font-size: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mh-line);
+  color: var(--mh-accent);
+  font-size: 14px;
   font-weight: 600;
+  transition: gap 0.28s var(--mh-ease);
 }
 
 .mh-bt-card:hover .mh-bt-read {
-  color: var(--mh-accent-ink);
+  gap: 14px;
 }
 
+/* Left, under the first card, not centred under three. The section
+   reads left to right from a left-aligned heading; a centred button
+   at the foot of it is the one element on the band with no edge to
+   line up with. */
 .mh-foot-link {
   display: flex;
-  justify-content: center;
-  margin-top: clamp(28px, 4vw, 48px);
+  justify-content: flex-start;
+  margin-top: clamp(26px, 3vw, 38px);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -4650,8 +4687,7 @@
    settings; only the two display lines were specified. */
 @media (width <= 700px) {
   .mh-sg-story h3,
-  .mh-step h3,
-  .mh-bt-title {
+  .mh-step h3 {
     letter-spacing: -0.025em;
   }
 
