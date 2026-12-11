@@ -189,9 +189,17 @@ export const metadata: Metadata = {
 const isProd = process.env.NODE_ENV === 'production';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  /* `suppressHydrationWarning` below is for <html>'s ATTRIBUTES, not its
+     tree: the pre-paint script at the foot of this file sets `data-theme` and
+     `data-rv` on <html> before React loads, which is the whole point of it
+     running there, and React then reports the two attributes it did not
+     render as a hydration mismatch on every page load in dev. The warning is
+     a false positive, and it buried a real one — the homepage form stealing
+     focus on mount — under its own stack trace. */
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geist.variable} ${geistBody.variable} ${geistMono.variable} ${instrument.variable}`}
     >
       <body className="bg-ground text-ink font-body overflow-x-hidden">

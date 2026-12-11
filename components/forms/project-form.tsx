@@ -173,15 +173,23 @@ export function ProjectForm({
    * landed nowhere. From an effect keyed on `step` the move happens after the
    * commit, so nothing is left to overwrite it.
    *
-   * The initial render is skipped: focus belongs to the reader until they do
-   * something, and stealing it on mount would yank the page to the form.
+   * Mount is skipped: focus belongs to the reader until they do something,
+   * and stealing it on mount would yank the page to the form.
+   *
+   * The guard remembers WHICH step was last focused, not merely that the
+   * effect has run before. A `mounted` boolean was the first version of it
+   * and it skipped the wrong run: Strict Mode mounts a component, tears the
+   * effect down and mounts it again on the same instance, so the boolean was
+   * already true by the second run and that run focused step one. On the
+   * homepage, where this form is the last band of a 17,000px page, hydration
+   * ended by throwing the reader 15,000px down to it. Comparing against the
+   * step itself means a repeated mount is a no-op — same step, nothing to
+   * move to — and only a real change of step moves focus.
    */
-  const mounted = useRef(false);
+  const focused = useRef<Step>(step);
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (focused.current === step) return;
+    focused.current = step;
     stepRef.current?.focus();
   }, [step]);
 
