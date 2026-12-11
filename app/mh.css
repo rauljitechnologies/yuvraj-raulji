@@ -2976,6 +2976,15 @@
    simply `calc(100% / 3)`. On a phone it is 80vw: at 86 the next card
    starts one pixel past the rail's right edge, which is a full-width
    card and no sign that a second one exists. */
+/* 66px at the ceiling, which is the step Services, the diagnostic
+   comparison and the FAQ take. `--mh-d2` runs to 92 and set two short
+   words at the size the page spends on its longest sentences, so the
+   band read as louder than the ones around it and the cards under it
+   read as smaller than they are. */
+.mh-wk-head .mh-h2 {
+  font-size: clamp(36px, 4.4vw, 66px);
+}
+
 .mh-wk-rail {
   display: flex;
   gap: clamp(16px, 1.8vw, 28px);
@@ -3071,6 +3080,25 @@
   letter-spacing: 0.18em;
 }
 
+/* The index, bottom-left of the cover, on a blurred plate so it
+   holds on a photograph of any brightness. `backdrop-filter` is
+   progressive: where it is unsupported the plate is a flat tint of
+   the card ground, which is the same shape one step less elegant. */
+.mh-wk-no {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mh-bg) 72%, transparent);
+  color: var(--mh-fg);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(8px);
+}
+
 .mh-wk-body {
   display: flex;
   flex: 1;
@@ -3079,34 +3107,78 @@
   padding: clamp(20px, 1.8vw, 26px);
 }
 
+/* 0.18em, close to the page eyebrow's 0.22: the string is the
+   industry alone now that the number sits on the cover, so it is
+   short enough to carry the wider tracking without wrapping. */
 .mh-wk-k {
-  color: var(--mh-dim);
+  color: var(--mh-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
 .mh-wk-body b {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-/* The stack line sits at the foot of the body whatever the title
-   does: `margin-top: auto` against the flexed body, so a two-line
-   name and a one-line name still line their stacks up across the
-   row. */
-.mh-wk-stack {
+/* The stack and the arrow on one baseline at the foot of the card.
+   `margin-top: auto` against the flexed body, so the row sits at the
+   bottom whatever the title did above it and the six cards line their
+   feet up across the rail. */
+.mh-wk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-top: auto;
-  padding-top: 10px;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mh-line-2);
+}
+
+/* The arrow is the card's affordance and it is `aria-hidden`: the
+   whole card is already a link and a screen reader has the name. It
+   takes the accent and steps right on hover, which is the only
+   movement in the card besides the cover's scale. */
+.mh-wk-go {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--mh-line-2);
+  border-radius: 50%;
+  color: var(--mh-dim);
+  transition:
+    transform 0.28s var(--mh-ease),
+    border-color 0.28s var(--mh-ease),
+    background 0.28s var(--mh-ease),
+    color 0.28s var(--mh-ease);
+}
+
+.mh-wk-go svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mh-wk-card:hover .mh-wk-go {
+  border-color: transparent;
+  background: var(--mh-accent-2-deep);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+.mh-wk-stack {
+  min-width: 0;
   color: var(--mh-dim);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 /* The arrows and the way out of the section, on one line under the
@@ -4349,6 +4421,7 @@
 
   .mh-wk-card,
   .mh-wk-shot img,
+  .mh-wk-go,
   .mh-sg-story li > *,
   .mh-sg-story li::before {
     transition: none;

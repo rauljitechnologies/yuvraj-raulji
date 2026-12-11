@@ -514,10 +514,19 @@ export function SelectedWork() {
   return (
     <section id="work" className="mh-sec mh-sec--tight yr-rv" aria-labelledby="wk-h">
       <div className="mh-in">
-        <div className="mh-head">
-          <h2 id="wk-h" className="mh-h2">
-            Selected work
-          </h2>
+        {/* The lockup every other section on this page has: a mono
+            eyebrow, then a display line with its last phrase in the
+            italic serif. This was the one `mh-head` with a bare
+            heading and no kicker — 92px of "Selected work" over a
+            lede, which is why it read as the oldest band on the page
+            next to Services and Notes. */}
+        <div className="mh-head mh-wk-head">
+          <div className="mh-head-stack">
+            <span className="mh-kick">Case studies</span>
+            <h2 id="wk-h" className="mh-h2">
+              Selected <span className="mh-em">work.</span>
+            </h2>
+          </div>
           <p className="mh-lead">
             Commerce platforms for fashion, nutrition, horticulture, B2B procurement, marketplaces
             and engineering manufacture.
@@ -555,13 +564,34 @@ export function SelectedWork() {
                       {p.short}
                     </span>
                   )}
+                  {/* The index, on the cover rather than in the body.
+                      It said "01 · FASHION · D2C" on one line, which
+                      made the industry — the thing a reader sorts on —
+                      the second item in a string that starts with a
+                      number nobody is looking for. */}
+                  <span className="mh-wk-no" aria-hidden="true">
+                    {p.no}
+                  </span>
                 </span>
                 <span className="mh-wk-body">
-                  <span className="mh-wk-k">
-                    {p.no} · {p.industry}
-                  </span>
+                  <span className="mh-wk-k">{p.industry}</span>
                   <b>{p.name}</b>
-                  <span className="mh-wk-stack">{p.stack}</span>
+                  <span className="mh-wk-foot">
+                    <span className="mh-wk-stack">{p.stack}</span>
+                    <span className="mh-wk-go" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M5 12h13" />
+                        <path d="m12.5 6.2 6 5.8-6 5.8" />
+                      </svg>
+                    </span>
+                  </span>
                 </span>
               </Link>
             </li>
