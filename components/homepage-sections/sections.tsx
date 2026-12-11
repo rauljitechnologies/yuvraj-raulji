@@ -1159,47 +1159,70 @@ export function Notes() {
           </p>
         </div>
 
-        {/* ── Not three of the same card ──────────────────────────
-            The first post is the lead: a full cover, the summary, and
-            the width of the other two put together. The second and
-            third are rows — a thumbnail and a title — because that is
-            what they are on a homepage: the proof that there is more
-            than one.
+        {/* ── An index, not a card wall ───────────────────────────
 
-            Three identical cards make a reader compare them, which is
-            the wrong question for a reading list, and a grid of three
-            equal teasers is what every template does with this slot. */}
-        <div className="mh-bt-list">
+            Three versions of this section were cards: three
+            full-width bands, then three equal teasers, then a lead
+            and two rows. The page already answers in cards — the
+            work plates, the review cards, the process cards, the FAQ
+            rows — and a fourth set of them at the foot of it is the
+            reason this band kept reading as filler.
+
+            So the articles are an index: a rule, a number, the date,
+            the title at display size, and the cover as a plate on
+            the right. It is the shape a journal uses, it is read in
+            one pass rather than compared three ways, and it is 450px
+            instead of 1,250. */}
+        <ol className="mh-bt-list">
           {posts.map((post, i) => (
-            <Link
-              key={post.slug}
-              href={`/insights/${post.slug}/`}
-              className={`mh-bt-card mh-spot${i === 0 ? ' mh-bt-card--lead' : ''}`}
-            >
-              <span className="mh-bt-img">
-                {post.img ? (
-                  <Image
-                    src={post.img}
-                    alt=""
-                    width={960}
-                    height={540}
-                    sizes="(max-width: 760px) 100vw, 46vw"
-                    loading="lazy"
-                  />
-                ) : null}
-              </span>
-              <span className="mh-bt-body">
-                <span className="mh-bt-meta">
-                  <span>{post.date}</span>
-                  {post.readTime ? <span>· {post.readTime}</span> : null}
+            <li key={post.slug}>
+              <Link href={`/insights/${post.slug}/`} className="mh-bt-row">
+                <span aria-hidden="true" className="mh-bt-no">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="mh-bt-title">{post.title}</span>
-                <span className="mh-bt-ex">{post.summary}</span>
-                <span className="mh-bt-read">Read the article →</span>
-              </span>
-            </Link>
+
+                <span className="mh-bt-main">
+                  <span className="mh-bt-meta">
+                    <span>{post.date}</span>
+                    {post.readTime ? <span>· {post.readTime}</span> : null}
+                  </span>
+                  <span className="mh-bt-title">{post.title}</span>
+                  <span className="mh-bt-ex">{post.summary}</span>
+                </span>
+
+                {/* The cover, as a plate on the rule rather than the
+                    top half of a card. `alt=""`: the title is in the
+                    same link. */}
+                <span className="mh-bt-img">
+                  {post.img ? (
+                    <Image
+                      src={post.img}
+                      alt=""
+                      width={640}
+                      height={400}
+                      sizes="200px"
+                      loading="lazy"
+                    />
+                  ) : null}
+                </span>
+
+                <span aria-hidden="true" className="mh-bt-go">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M7 17 17 7" />
+                    <path d="M8.5 7H17v8.5" />
+                  </svg>
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ol>
 
         <p className="mh-foot-link">
           <Link href="/insights/" className="mh-btn-2">

@@ -4278,168 +4278,72 @@
   font-size: clamp(36px, 4.4vw, 66px);
 }
 
-/* ── A lead and two rows ────────────────────────────────────────
+/* ── The index ──────────────────────────────────────────────────
 
-   Three versions of this section: three full-width bands at 1,979px,
-   then three identical cards across, and now this. The uniform grid
-   was shorter but it asked the wrong question — three equal teasers
-   make a reader compare them, when what the slot has to say is "the
-   work gets written down, and here is the most recent of it".
+   Ruled rows, not cards. The page answers in cards four times before
+   this band — the work plates, the review cards, the process cards,
+   the FAQ rows — and a fifth set of them at the foot of it read as
+   filler whatever the proportions were. An index has its own
+   texture: a hairline, a number, the date, the title at display
+   size, and the cover as a plate on the rule.
 
-   So the first post takes the left column at full height with its
-   cover, its summary and a 30px title, and the other two are rows in
-   the right column: a thumbnail, the date, the title. Same three
-   posts, one of them clearly the one to read first.
-
-   1.12fr / 1fr, and the two columns collapse at 1000px, where the
-   lead's cover would be narrower than its own summary. */
+   Three rows are 450px against the 1,250 the cards took, which
+   matters here because this is the last thing before the ask. */
 .mh-bt-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--mh-line-2);
+}
+
+.mh-bt-row {
   display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  gap: clamp(20px, 2vw, 28px);
-  align-items: stretch;
-}
-
-.mh-bt-card--lead {
-  grid-row: span 2;
-}
-
-@media (width <= 1000px) {
-  .mh-bt-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .mh-bt-card--lead {
-    grid-row: auto;
-  }
-}
-
-.mh-bt-card {
-  display: flex;
-  box-sizing: border-box;
-  height: 100%;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--mh-line);
-  border-radius: 22px;
-  background: var(--mh-card);
+  align-items: center;
+  grid-template-columns: 54px minmax(0, 1fr) 200px 48px;
+  gap: clamp(20px, 2.2vw, 36px);
+  padding: clamp(20px, 2.2vw, 30px) 0;
+  border-bottom: 1px solid var(--mh-line-2);
   color: inherit;
   text-decoration: none;
-  transition:
-    transform 0.32s var(--mh-ease),
-    border-color 0.32s var(--mh-ease),
-    box-shadow 0.32s var(--mh-ease);
+  transition: background 0.3s var(--mh-ease);
 }
 
-.mh-bt-card:hover {
-  border-color: color-mix(in srgb, var(--mh-accent) 36%, transparent);
-  transform: translateY(-4px);
-  box-shadow: 0 26px 50px -32px rgb(0 0 0 / 45%);
+/* The row tints rather than lifts: a card that rises off a ruled
+   list breaks the rules either side of it. The inset keeps the tint
+   clear of the hairlines' ends. */
+.mh-bt-row:hover {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--mh-accent) 5%, transparent) 12%,
+    color-mix(in srgb, var(--mh-accent) 5%, transparent) 88%,
+    transparent
+  );
 }
 
-.mh-bt-card:focus-visible {
+.mh-bt-row:focus-visible {
   outline: 2px solid var(--mh-accent);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
-/* The lead's cover is the top of its card; a row's is a thumbnail
-   beside the text. One element, two jobs, switched by the modifier
-   rather than by a second component. */
-.mh-bt-img {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background: var(--mh-chip);
+.mh-bt-no {
+  color: var(--mh-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  transition: color 0.3s var(--mh-ease);
 }
 
-.mh-bt-card--lead .mh-bt-img {
-  border-bottom: 1px solid var(--mh-line);
+.mh-bt-row:hover .mh-bt-no {
+  color: var(--mh-accent);
 }
 
-.mh-bt-img img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s var(--mh-ease);
-}
-
-.mh-bt-card:hover .mh-bt-img img {
-  transform: scale(1.04);
-}
-
-.mh-bt-body {
+.mh-bt-main {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 10px;
   min-width: 0;
-  padding: clamp(20px, 1.8vw, 26px);
-}
-
-/* ── The two rows ───────────────────────────────────────────────
-   Thumbnail left at 4:3 over a fixed 38%, text right. No summary and
-   no read link: the row is a title and a date, and the whole row is
-   the link. */
-.mh-bt-card:not(.mh-bt-card--lead) {
-  flex-direction: row;
-  align-items: stretch;
-}
-
-/* An inset square, not a full-bleed column. The rows stretch to the
-   lead's height, so a 38% edge-to-edge thumbnail became a 250x310
-   portrait crop of a landscape photograph. A 150px square centred in
-   the row keeps the crop honest and makes the row read as a list
-   item rather than as a small version of the lead. */
-.mh-bt-card:not(.mh-bt-card--lead) .mh-bt-img {
-  width: clamp(116px, 11vw, 152px);
-  flex: none;
-  align-self: center;
-  margin: clamp(14px, 1.2vw, 18px);
-  margin-right: 0;
-  border-radius: 14px;
-  aspect-ratio: 1;
-}
-
-.mh-bt-card:not(.mh-bt-card--lead) .mh-bt-body {
-  justify-content: center;
+  flex-direction: column;
   gap: 8px;
-  padding: clamp(16px, 1.4vw, 22px);
-}
-
-@media (width <= 480px) {
-  /* Under 480 the square plus two columns of text leaves the title
-     about 150px of measure, so the row stacks like the lead. */
-  .mh-bt-card:not(.mh-bt-card--lead) {
-    flex-direction: column;
-  }
-
-  .mh-bt-card:not(.mh-bt-card--lead) .mh-bt-img {
-    width: auto;
-    align-self: stretch;
-    margin: 0;
-    border-radius: 0;
-    aspect-ratio: 16 / 9;
-  }
-}
-
-.mh-bt-card:not(.mh-bt-card--lead) .mh-bt-ex {
-  display: none;
-}
-
-.mh-bt-card:not(.mh-bt-card--lead) .mh-bt-title {
-  font-size: 18px;
-  -webkit-line-clamp: 3;
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-}
-
-.mh-bt-card:not(.mh-bt-card--lead) .mh-bt-read {
-  margin-top: 10px;
-  padding-top: 0;
-  border-top: 0;
-  font-size: 13px;
 }
 
 .mh-bt-meta {
@@ -4453,57 +4357,127 @@
   text-transform: uppercase;
 }
 
+/* The display line the section is actually made of. At index scale
+   it can carry the size the card versions could not: three 42px
+   titles in a card wall were three headlines competing with the
+   section heading, but three on a ruled list are the list. */
 .mh-bt-title {
   display: block;
   margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 21px;
+  font-size: clamp(22px, 2.3vw, 32px);
   font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.028em;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
   text-wrap: balance;
 }
 
-/* The lead carries the section's second-largest display line, which
-   is what makes it the lead rather than a card that happens to be
-   wider. */
-.mh-bt-card--lead .mh-bt-title {
-  font-size: clamp(23px, 2.1vw, 30px);
-  line-height: 1.14;
-  letter-spacing: -0.032em;
-}
-
-/* Three lines, then an ellipsis. The summaries are 20 to 30 words
-   and differ by a line or two; clamped, the three cards' read links
-   sit on the same baseline whichever one is longest. */
 .mh-bt-ex {
   display: -webkit-box;
   overflow: hidden;
+  max-width: 68ch;
   margin: 0;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   color: var(--mh-dim);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
-/* At the foot of the card, over a hairline: the same shape the work
-   cards and the process cards end with. */
-.mh-bt-read {
-  display: inline-flex;
-  margin-top: auto;
-  gap: 8px;
-  padding-top: 16px;
-  border-top: 1px solid var(--mh-line);
-  color: var(--mh-accent);
-  font-size: 14px;
-  font-weight: 600;
-  transition: gap 0.28s var(--mh-ease);
+/* The cover: a 200x124 plate on the rule.
+
+   It was desaturated until the row was hovered, which is a good
+   effect and the wrong bet: a resting grey state needs `(hover:
+   hover)` to be true to ever come back, and this environment cannot
+   emulate that media feature — neither Playwright's device profiles
+   nor CDP's `setEmulatedMedia` move it, so the phone case could not
+   be checked. An unverifiable rule whose failure mode is "every
+   cover on the page is grey forever" is not worth the effect. The
+   row has three hover signals without it: the tint, the scale, and
+   the arrow. */
+.mh-bt-img {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background: var(--mh-chip);
 }
 
-.mh-bt-card:hover .mh-bt-read {
-  gap: 14px;
+.mh-bt-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--mh-ease);
+}
+
+.mh-bt-row:hover .mh-bt-img img {
+  transform: scale(1.05);
+}
+
+.mh-bt-go {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--mh-line-2);
+  border-radius: 50%;
+  color: var(--mh-dim);
+  transition:
+    transform 0.3s var(--mh-ease),
+    border-color 0.3s var(--mh-ease),
+    background 0.3s var(--mh-ease),
+    color 0.3s var(--mh-ease);
+}
+
+.mh-bt-go svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mh-bt-row:hover .mh-bt-go {
+  border-color: transparent;
+  background: var(--mh-accent-2-deep);
+  color: #fff;
+  transform: translate(2px, -2px);
+}
+
+/* ── Narrower ───────────────────────────────────────────────────
+   Below 1000 the plate and the arrow come out of the grid: at 200px
+   and 48px they were taking a third of the row from a title that
+   needs the measure. The cover goes under the text at full width,
+   which is also where a thumb expects it on a phone. */
+@media (width <= 1000px) {
+  .mh-bt-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 14px 18px;
+  }
+
+  .mh-bt-img {
+    grid-column: 2;
+    aspect-ratio: 2 / 1;
+  }
+
+  .mh-bt-go {
+    display: none;
+  }
+}
+
+@media (width <= 560px) {
+  .mh-bt-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The number joins the meta line rather than holding a column of
+     its own in a 350px row. */
+  .mh-bt-no {
+    display: none;
+  }
+
+  .mh-bt-img {
+    grid-column: 1;
+  }
 }
 
 /* Left, under the first card, not centred under three. The section
