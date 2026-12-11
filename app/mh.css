@@ -121,6 +121,11 @@
   --mh-live: #12c08a;
   --mh-grad: linear-gradient(100deg, #f85460, #d92d3a);
   --mh-grad-120: linear-gradient(120deg, #f85460, #d92d3a);
+  /* The accent as it has to be drawn ON the inverted card, which is
+     the ivory one here: the deep cut, because #F85460 is 2.5:1 on
+     ivory. `--mh-grad-inv` beside it is the same decision as a ramp;
+     this is the flat one, for a word rather than a figure. */
+  --mh-accent-inv: #b91f2d;
   --mh-grad-inv: linear-gradient(120deg, #d92d3a, #b91f2d);
   --mh-star: #f5a524;
 
@@ -251,6 +256,9 @@
   --mh-accent-2-deep: #8e0b20;
   --mh-grad: linear-gradient(100deg, #b91f2d, #d92d3a);
   --mh-grad-120: linear-gradient(120deg, #b91f2d, #d92d3a);
+  /* Here the inverted card is the near-black one, so the accent on
+     it runs the other way: the bright end, 5.8:1 on that ground. */
+  --mh-accent-inv: #f85460;
   --mh-grad-inv: linear-gradient(120deg, #f85460, #d92d3a);
   --mh-shadow: 0 10px 30px -18px rgb(11 13 18 / 25%);
   --mh-shadow-lift: 0 30px 70px -44px rgb(11 13 18 / 45%);
@@ -3542,10 +3550,10 @@
   box-sizing: border-box;
   flex: none;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   width: min(88vw, 500px);
-  min-height: 384px;
-  padding: clamp(24px, 2.6vw, 38px);
+  min-height: 340px;
+  padding: clamp(24px, 2.4vw, 34px);
   overflow: hidden;
   border: 1px solid var(--mh-line);
   border-radius: 24px;
@@ -3567,7 +3575,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding-bottom: 18px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--mh-line);
 }
 
@@ -3580,23 +3588,30 @@
    numerals down a rail made the number the loudest thing in a
    section about what you are handed. It is `aria-hidden` and the
    mono label beside it carries the step for a screen reader. */
+/* Bottom-right, inside the card, level with the deliverable.
+
+   It was 210px pinned to the top-right with a negative offset, which
+   ran off two edges and crossed the rule under the step label — a
+   figure clipped by its own card reads as a mistake rather than as a
+   watermark. At 120px in the corner it fills the space the short copy
+   leaves and sits opposite the pill instead of over the header. */
 .mh-step-no {
   position: absolute;
-  top: -0.22em;
-  right: 0.06em;
+  right: clamp(16px, 1.6vw, 22px);
+  bottom: clamp(8px, 1.1vw, 16px);
   color: transparent;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(132px, 13vw, 210px);
+  font-size: clamp(84px, 8vw, 110px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.05em;
-  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--mh-accent) 26%, transparent);
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--mh-accent) 30%, transparent);
   pointer-events: none;
   user-select: none;
 }
 
 .mh-step:nth-child(even) .mh-step-no {
-  -webkit-text-stroke-color: color-mix(in srgb, var(--mh-accent) 46%, transparent);
+  -webkit-text-stroke-color: color-mix(in srgb, var(--mh-accent) 52%, transparent);
 }
 
 /* Where `-webkit-text-stroke` is not supported the figure would be
@@ -3612,7 +3627,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 /* 40px, not 52. The step names are one word each — Audit, Diagnose,
@@ -3646,22 +3661,48 @@
    above it did. It is the section's whole argument — each step ends
    with something you are handed — so it is the one element that sits
    in the same place on all five cards. */
+/* The deliverable. A pale pink pill was the whole thing tinted to
+   carry two words of label; the plate is neutral now and the accent
+   is spent on "YOU GET" alone, which is the part that is a label.
+   `max-width` keeps the longest of the five clear of the figure in
+   the corner behind it. */
 .mh-step-get {
+  display: flex;
+  max-width: 62%;
   align-self: flex-start;
+  align-items: baseline;
   margin-top: auto;
-  padding: 10px 16px;
-  border: 1px solid color-mix(in srgb, var(--mh-accent) 24%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--mh-accent) 7%, transparent);
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid var(--mh-line);
+  border-radius: 16px;
+  background: var(--mh-chip);
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
+}
+
+.mh-step-get-k {
+  flex: none;
+  color: var(--mh-accent);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .mh-step:nth-child(even) .mh-step-get {
-  border-color: color-mix(in srgb, var(--mh-accent) 42%, transparent);
-  background: color-mix(in srgb, var(--mh-accent) 14%, transparent);
+  border-color: rgb(255 255 255 / 16%);
+  background: var(--mh-inv-chip);
   color: var(--mh-inv-fg);
+}
+
+/* The inverted card flips which end of the ramp is legible — ivory
+   in the dark theme, near-black in the light one — so the label takes
+   `--mh-accent-inv`, which is the flat accent for that ground. */
+.mh-step:nth-child(even) .mh-step-get-k {
+  color: var(--mh-accent-inv);
 }
 
 /* ── The pin ────────────────────────────────────────────────────
@@ -4542,6 +4583,23 @@
 }
 
 @media (width <= 700px) {
+  /* On a phone the deliverable takes the full card and the figure
+     moves out of its way, to the empty right of the step label. At
+     56% the plate was 190px wide and "a written picture of the
+     system as it is" set to five lines beside a corner figure. */
+  .mh-step-get {
+    max-width: none;
+  }
+
+  /* Clear of the rule under the step label, not across it: 56px
+     from the top edge ends 30px above the hairline. */
+  .mh-step-no {
+    top: 10px;
+    right: 16px;
+    bottom: auto;
+    font-size: 56px;
+  }
+
   /* 5:6 on a phone, not 4:5. At 80vw a 4:5 plate is 390px tall and
      the rail is then taller than half the screen; 5:6 holds the same
      shape one step squarer. */

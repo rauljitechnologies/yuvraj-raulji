@@ -899,7 +899,10 @@ export function Process() {
                   <div className="mh-step-b">
                     <h3>{step.name}</h3>
                     <p>{step.body}</p>
-                    <span className="mh-step-get">You get: {APPROACH_DELIVERABLE[step.no]}</span>
+                    <span className="mh-step-get">
+                      <span className="mh-step-get-k">You get</span>
+                      {APPROACH_DELIVERABLE[step.no]}
+                    </span>
                   </div>
                 </li>
               ))}
