@@ -143,7 +143,22 @@
   --mh-shell: 1376px;
   --mh-r-card: clamp(10px, 1vw, 12px);
   --mh-r-tile: clamp(12px, 1.3vw, 16px);
-  --mh-section: clamp(80px, 10vw, 150px);
+  /* ── The gap between two sections ─────────────────────────────
+     Measured on the export: at 10vw this was 144px a side at 1440,
+     so every join between two sections was 288px of empty page, and
+     160px on a phone. The owner read it as too much, and the site's
+     own guideline agrees — BRAND-DESIGN-GUIDELINE asks for 96 to
+     128 on desktop and 64 on a phone, which scripts/check-type-scale
+     enforces on `--section-py` for the other 85 routes while this
+     page ran 20% over it on a token of its own.
+
+     7.5vw lands on 96 at 1280, which is the guideline's desktop
+     floor, 108 at 1440 and 64 on a phone: a 216px join where there
+     was a 288px one, and 128 where there was 160. Not the 128px
+     ceiling, because the join is TWO paddings and this page's bands
+     carry their own grounds — at 128 a side the colour changes
+     would sit 256px apart again. */
+  --mh-section: clamp(64px, 7.5vw, 112px);
 
   /* ── The display scale, cloned from the reference ──────────────
      Four steps, all clamped, all tracked tight. Every number below
@@ -2572,7 +2587,10 @@
    ground, with a single 10% crimson at the corner the heading starts
    from. */
 .mh-pb {
-  padding: clamp(72px, 9vw, 130px) var(--mh-gutter);
+  /* The band takes the page's own section padding rather than a
+     clamp of its own: it is a ground change, so an extra 18px a side
+     read as the band being loose rather than as emphasis. */
+  padding: var(--mh-section) var(--mh-gutter);
   background:
     radial-gradient(48% 48% at 100% 0, rgb(217 45 58 / 10%), transparent 72%), var(--mh-card);
   color: var(--mh-fg);
