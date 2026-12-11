@@ -4278,25 +4278,40 @@
   font-size: clamp(36px, 4.4vw, 66px);
 }
 
-/* ── Three cards across, not three bands down ───────────────────
+/* ── A lead and two rows ────────────────────────────────────────
 
-   Each post was a full-width row — a 660px cover on the left, a 42px
-   title on the right — and three of them ran 1,200px before the
-   button under them. On a homepage this is the LAST thing before the
-   ask: three articles are a signal that the work is written down,
-   not a reading list, and at a third of the width each they say the
-   same thing in a third of the page.
+   Three versions of this section: three full-width bands at 1,979px,
+   then three identical cards across, and now this. The uniform grid
+   was shorter but it asked the wrong question — three equal teasers
+   make a reader compare them, when what the slot has to say is "the
+   work gets written down, and here is the most recent of it".
 
-   The 42px title went with the width. Three 42px titles stacked down
-   a page are three headlines competing with the section's own, and
-   at card width they would set to four lines each.
+   So the first post takes the left column at full height with its
+   cover, its summary and a 30px title, and the other two are rows in
+   the right column: a thumbnail, the date, the title. Same three
+   posts, one of them clearly the one to read first.
 
-   `auto-fit` with a 300px floor: three at the shell, two from about
-   1000px, one under 700. */
+   1.12fr / 1fr, and the two columns collapse at 1000px, where the
+   lead's cover would be narrower than its own summary. */
 .mh-bt-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: clamp(20px, 2.2vw, 30px);
+  grid-template-columns: 1.12fr 1fr;
+  gap: clamp(20px, 2vw, 28px);
+  align-items: stretch;
+}
+
+.mh-bt-card--lead {
+  grid-row: span 2;
+}
+
+@media (width <= 1000px) {
+  .mh-bt-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mh-bt-card--lead {
+    grid-row: auto;
+  }
 }
 
 .mh-bt-card {
@@ -4327,12 +4342,18 @@
   outline-offset: 3px;
 }
 
+/* The lead's cover is the top of its card; a row's is a thumbnail
+   beside the text. One element, two jobs, switched by the modifier
+   rather than by a second component. */
 .mh-bt-img {
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  border-bottom: 1px solid var(--mh-line);
   background: var(--mh-chip);
+}
+
+.mh-bt-card--lead .mh-bt-img {
+  border-bottom: 1px solid var(--mh-line);
 }
 
 .mh-bt-img img {
@@ -4356,6 +4377,71 @@
   padding: clamp(20px, 1.8vw, 26px);
 }
 
+/* ── The two rows ───────────────────────────────────────────────
+   Thumbnail left at 4:3 over a fixed 38%, text right. No summary and
+   no read link: the row is a title and a date, and the whole row is
+   the link. */
+.mh-bt-card:not(.mh-bt-card--lead) {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+/* An inset square, not a full-bleed column. The rows stretch to the
+   lead's height, so a 38% edge-to-edge thumbnail became a 250x310
+   portrait crop of a landscape photograph. A 150px square centred in
+   the row keeps the crop honest and makes the row read as a list
+   item rather than as a small version of the lead. */
+.mh-bt-card:not(.mh-bt-card--lead) .mh-bt-img {
+  width: clamp(116px, 11vw, 152px);
+  flex: none;
+  align-self: center;
+  margin: clamp(14px, 1.2vw, 18px);
+  margin-right: 0;
+  border-radius: 14px;
+  aspect-ratio: 1;
+}
+
+.mh-bt-card:not(.mh-bt-card--lead) .mh-bt-body {
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(16px, 1.4vw, 22px);
+}
+
+@media (width <= 480px) {
+  /* Under 480 the square plus two columns of text leaves the title
+     about 150px of measure, so the row stacks like the lead. */
+  .mh-bt-card:not(.mh-bt-card--lead) {
+    flex-direction: column;
+  }
+
+  .mh-bt-card:not(.mh-bt-card--lead) .mh-bt-img {
+    width: auto;
+    align-self: stretch;
+    margin: 0;
+    border-radius: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.mh-bt-card:not(.mh-bt-card--lead) .mh-bt-ex {
+  display: none;
+}
+
+.mh-bt-card:not(.mh-bt-card--lead) .mh-bt-title {
+  font-size: 18px;
+  -webkit-line-clamp: 3;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.mh-bt-card:not(.mh-bt-card--lead) .mh-bt-read {
+  margin-top: 10px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 13px;
+}
+
 .mh-bt-meta {
   display: flex;
   align-items: center;
@@ -4376,6 +4462,15 @@
   line-height: 1.22;
   letter-spacing: -0.028em;
   text-wrap: balance;
+}
+
+/* The lead carries the section's second-largest display line, which
+   is what makes it the lead rather than a card that happens to be
+   wider. */
+.mh-bt-card--lead .mh-bt-title {
+  font-size: clamp(23px, 2.1vw, 30px);
+  line-height: 1.14;
+  letter-spacing: -0.032em;
 }
 
 /* Three lines, then an ellipsis. The summaries are 20 to 30 words

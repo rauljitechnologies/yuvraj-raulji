@@ -1159,9 +1159,23 @@ export function Notes() {
           </p>
         </div>
 
+        {/* ── Not three of the same card ──────────────────────────
+            The first post is the lead: a full cover, the summary, and
+            the width of the other two put together. The second and
+            third are rows — a thumbnail and a title — because that is
+            what they are on a homepage: the proof that there is more
+            than one.
+
+            Three identical cards make a reader compare them, which is
+            the wrong question for a reading list, and a grid of three
+            equal teasers is what every template does with this slot. */}
         <div className="mh-bt-list">
-          {posts.map((post) => (
-            <Link key={post.slug} href={`/insights/${post.slug}/`} className="mh-bt-card mh-spot">
+          {posts.map((post, i) => (
+            <Link
+              key={post.slug}
+              href={`/insights/${post.slug}/`}
+              className={`mh-bt-card mh-spot${i === 0 ? ' mh-bt-card--lead' : ''}`}
+            >
               <span className="mh-bt-img">
                 {post.img ? (
                   <Image
