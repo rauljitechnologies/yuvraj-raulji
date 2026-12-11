@@ -3497,6 +3497,22 @@
   background: var(--mh-bg);
 }
 
+/* 66px, the band step Services, the diagnostic comparison, the FAQ
+   and Selected work all take. This was the last full-width heading
+   left on `--mh-d2`, which ceilings at 92: "From first message / to
+   live." set 173px tall over a lede, and then 344px of nothing
+   before the first card. */
+.mh-pc .mh-h2 {
+  font-size: clamp(36px, 4.4vw, 66px);
+}
+
+/* Half the old 64px. The pinned frame already puts air above the
+   first card — it centres a 400px card in the viewport — so the
+   head's own bottom margin was being spent twice. */
+.mh-pc .mh-head {
+  margin-bottom: clamp(24px, 2.4vw, 32px);
+}
+
 .mh-pc-rail {
   display: flex;
   gap: 20px;
@@ -3553,7 +3569,7 @@
   gap: 18px;
   width: min(88vw, 500px);
   min-height: 340px;
-  padding: clamp(24px, 2.4vw, 34px);
+  padding: clamp(24px, 2.6vw, 38px);
   overflow: hidden;
   border: 1px solid var(--mh-line);
   border-radius: 24px;
@@ -3643,12 +3659,15 @@
   letter-spacing: -0.035em;
 }
 
+/* 18px. This is the one paragraph in the section and it was set a
+   step under the page's body size, inside a 500px card with room for
+   it. */
 .mh-step p {
-  max-width: 44ch;
+  max-width: 42ch;
   margin: 0;
   color: var(--mh-dim);
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: 18px;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
@@ -3774,6 +3793,12 @@
       align-items: center;
       box-sizing: border-box;
       height: 100svh;
+      /* Biased above centre. Centred in a 900px frame a 400px card
+         left 250px over it, which is what the reader meets in the
+         frame where the section arrives and the head is still on
+         screen. The bias spends that on the bottom of the frame
+         instead, where the progress rule lives. */
+      padding-bottom: 10svh;
       margin-inline: calc(-1 * var(--mh-gutter));
       overflow: hidden;
       container-type: inline-size;
@@ -3808,13 +3833,12 @@
        470 there were still 150px between the paragraph and the
        deliverable on every card.
 
-       So the pinned card has no floor of its own. It takes the
-       section's 384px base, and five cards in one flex row stretch
-       to the tallest of them, which is the longest deliverable —
-       the copy sets the height and nothing in the frame stretches
-       it. A 384px band centred in a 900px frame is the shape of the
-       content; a 560px band with a hole in it is not. */
+       The pinned card takes a floor just above what the copy needs:
+       at 18px body the tallest of the five is about 370px, so 400
+       fills the frame a little better than the 340 base without
+       reopening the gap above the deliverable. */
     .mh-step {
+      min-height: min(400px, 48svh);
       scroll-snap-align: none;
     }
 
