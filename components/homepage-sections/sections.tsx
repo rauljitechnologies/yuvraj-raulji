@@ -259,11 +259,12 @@ export function Clients() {
  * The one ink section in the middle of the page, and the only place the
  * page addresses the reader's situation rather than the offer.
  *
- * Two columns inside one card: the state they arrived in on the left, what
- * replaces it on the right. Both columns are `grid-auto-rows: 1fr`, so row
- * n on the left lines up with row n on the right at every width — the pairing
- * is the argument, and a card where row three on the left sits beside row
- * four on the right makes it unreadable.
+ * Two panels with the turn between them: the state they arrived in on the
+ * left, what replaces it on the right. Both columns are `grid-auto-rows: 1fr`,
+ * so row n on the left lines up with row n on the right at every width — the
+ * pairing is the argument, and a card where row three on the left sits beside
+ * row four on the right makes it unreadable. The rows are ruled rather than
+ * spaced, which is what makes that alignment something a reader can see.
  *
  * Under 900px the card stacks and the two columns become two lists, which is
  * the one width where the pairing is carried by the order rather than by the
@@ -302,8 +303,22 @@ export function Problems() {
             <ul>
               {BEFORE_AFTER.map((row) => (
                 <li key={row.now.title}>
+                  {/* Drawn, not typed. ✕ and ✓ as text are a 13px string
+                      inside a 26px disc, which is under the page's 14px
+                      floor and is reported as such by the QA sweep — a
+                      glyph nobody reads, failing a rule about reading.
+                      As a stroked path it is the same mark at any size
+                      and matches the panel headers' own icons. */}
                   <span aria-hidden="true" className="mh-pb-i">
-                    ✕
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                    >
+                      <path d="m7 7 10 10M17 7 7 17" />
+                    </svg>
                   </span>
                   <span>
                     <strong>{row.now.title}</strong>
@@ -313,6 +328,30 @@ export function Problems() {
               ))}
             </ul>
           </div>
+
+          {/* The turn, in the gutter between the two panels.
+
+              The section is called a diagnostic COMPARISON and the two panels
+              said so only by standing next to each other. This is the one
+              mark that says the right-hand column is what the left-hand one
+              becomes, and it costs a 48px column of the grid to say it.
+
+              `aria-hidden`, and not in the DOM order a screen reader needs:
+              the panels' own tags already read "Current Bottlenecks" and
+              "After My Architecture", which is the same sentence in words. */}
+          <span className="mh-pb-turn" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 12h13" />
+              <path d="m12.5 6.2 6 5.8-6 5.8" />
+            </svg>
+          </span>
 
           <div className="mh-pb-col mh-pb-after">
             <div className="mh-pb-top">
@@ -334,7 +373,16 @@ export function Problems() {
               {BEFORE_AFTER.map((row) => (
                 <li key={row.after.title}>
                   <span aria-hidden="true" className="mh-pb-i">
-                    ✓
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m6.4 12.4 3.8 3.8L17.6 8" />
+                    </svg>
                   </span>
                   <span>
                     <strong>{row.after.title}</strong>
