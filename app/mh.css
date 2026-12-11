@@ -1247,7 +1247,11 @@
   background: color-mix(in srgb, var(--mh-live) 9%, transparent);
   color: color-mix(in srgb, var(--mh-live) 30%, var(--mh-fg));
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
+  /* 12px, which is the brief's one exemption from the 14px floor and
+     the size every other mono label on this page is set at. At 11
+     this was under the floor, and it is the first line of the page:
+     scripts/qa-screenshots.mjs reported it at all four widths. */
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1626,7 +1630,7 @@
   min-width: 0;
   color: #f3f0eb;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -1648,7 +1652,7 @@
   background: #f3f0eb;
   color: #101113;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.06em;
 }
@@ -1734,10 +1738,15 @@
   color: var(--mh-fg);
 }
 
+/* The second line of a floating card is a label, so it is set like
+   one: 12px mono, which is the exemption, rather than 11px of the
+   body face, which is simply under the floor. */
 .mh-hero-card-t > span {
   color: var(--mh-faint);
-  font-size: 11px;
-  line-height: 1.25;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
 }
 
 .mh-hero-card--a {
@@ -1787,7 +1796,7 @@
 .mh-hero-stack-l {
   color: var(--mh-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1809,7 +1818,7 @@
   background: color-mix(in srgb, var(--mh-card) 60%, transparent);
   color: var(--mh-fg);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.02em;
   transition: border-color 0.2s var(--mh-ease);
@@ -1874,8 +1883,21 @@
   max-width: 500px;
 }
 
+/* `0 1 auto`, not `0 0 auto`.
+
+   With shrink off the row kept its max-content width — the two
+   buttons and their gap, 448px — at every viewport, so from 468px
+   down the second button hung past the right edge of the screen and
+   was CLIPPED by the hero's own `overflow: hidden`. That is why
+   scripts/check-overflow.mjs never caught it: nothing scrolled, the
+   button was simply half missing on every phone.
+
+   Shrinking lets `.mh-ctas`'s own `flex-wrap: wrap` do its job: at
+   390 the two buttons take a line each. */
 .mh-hero-foot .mh-ctas {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 1024px) {
@@ -1883,12 +1905,17 @@
      the full width underneath both. The photo column is clamped rather
      than fractional so the type column cannot be squeezed by it at any
      width between 1024 and 1920. */
+  /* One row, and the reason this is a fix rather than a tidy-up:
+     the template carried a second row, `figs figs`, from when the
+     four figures sat inside the hero. They are their own section
+     now — `.mh-record`, see components/homepage-sections/hero.tsx —
+     so that row has been empty for a while, and an empty grid row
+     still takes its row gap. Measured at 1440: 72px of nothing under
+     the hero's own content, inside the padding, every load. */
   .mh-hero-inner {
     grid-template-columns: minmax(0, 1fr) clamp(300px, 31vw, 440px);
-    grid-template-areas:
-      'say shot'
-      'figs figs';
-    gap: clamp(40px, 5vw, 72px) clamp(40px, 5vw, 80px);
+    grid-template-areas: 'say shot';
+    gap: clamp(40px, 5vw, 80px);
     align-items: center;
   }
 
@@ -1930,10 +1957,6 @@
   .mh-hero-shot img {
     aspect-ratio: 4 / 4.35;
     object-position: 50% 14%;
-  }
-
-  .mh-hero-figs {
-    grid-area: figs;
   }
 
   /* The headline shares the row with a photograph now, so it cannot
@@ -2000,7 +2023,7 @@
   }
 
   .mh-hero-foot .mh-ctas {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     margin-left: 0;
   }
 
