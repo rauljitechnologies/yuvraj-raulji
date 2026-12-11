@@ -4573,8 +4573,22 @@
   z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  align-items: start;
+  align-items: stretch;
   gap: clamp(32px, 4vw, 64px);
+}
+
+/* The ask runs the height of the card and puts its last block at the
+   foot of it.
+
+   The column was `align-items: start`, so the prose ended 260px above
+   the bottom of the card and the two ways out of the form — WhatsApp
+   and the address — sat in the middle of the left side with a quarter
+   of the card empty under them. They are the alternatives to the
+   thing in the other column, so they belong level with the end of
+   it. */
+.mh-cta-ask {
+  display: flex;
+  flex-direction: column;
 }
 
 /* Not sticky. It was, on the reasoning that the ask should stay
@@ -4591,6 +4605,10 @@
 
 .mh-cta-pill {
   display: inline-flex;
+  /* `align-self`, because the ask is a flex column now and a flex
+     item stretches to the cross axis by default: the pill ran the
+     full width of the column as a 530px bar. */
+  align-self: flex-start;
   align-items: center;
   gap: 10px;
   margin: 0 0 16px;
@@ -4600,9 +4618,12 @@
   background: color-mix(in srgb, var(--mh-live) 14%, transparent);
   color: color-mix(in srgb, var(--mh-live) 46%, var(--mh-inv-fg));
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
+  /* 12px, which is the page's one exemption from the 14px floor —
+     the mono uppercase label. At 11 it was under the floor and
+     reported as such by scripts/qa-screenshots.mjs on every width. */
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -4618,9 +4639,9 @@
 
 .mh-cta-sub {
   max-width: 46ch;
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   color: var(--mh-inv-dim);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.6;
 }
 
@@ -4632,21 +4653,21 @@
 
 .mh-cta-pts li {
   position: relative;
-  padding: 0 0 0 24px;
+  padding: 0 0 0 26px;
   color: var(--mh-inv-dim);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
 .mh-cta-pts li + li {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 /* A tick, drawn rather than set: a text glyph here renders at a
    different weight in every font fallback. */
 .mh-cta-pts li::before {
   position: absolute;
-  top: 6px;
+  top: 7px;
   left: 0;
   width: 9px;
   height: 5px;
@@ -4669,10 +4690,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  margin-top: auto;
   gap: 10px 20px;
-  margin-top: 32px;
   padding-top: 24px;
   border-top: 1px solid rgb(var(--mh-inv-fg-rgb, 243 240 235) / 12%);
+}
+
+/* The one case where `margin-top: auto` has nothing to push against:
+   stacked under 900px the column is as tall as its content, so the
+   block needs its own space above the rule. */
+@media (width <= 900px) {
+  .mh-cta-alt {
+    margin-top: 32px;
+  }
 }
 
 .mh-cta-alt .mh-kick {

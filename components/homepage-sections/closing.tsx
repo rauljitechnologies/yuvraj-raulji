@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { ProjectForm } from '../forms/project-form';
 import { CONTACT } from '../../lib/homepage';
 
@@ -32,9 +31,16 @@ import { CONTACT } from '../../lib/homepage';
  * objections at the moment of the ask, and each is one line.
  *
  * Under them are the two routes for a reader who does not want a form at
- * all — WhatsApp, and the address in plain text so it can be copied. /contact/
- * is still linked, quietly, for the reader who wants a page they can
- * bookmark or open in a new tab.
+ * all — WhatsApp, and the address in plain text so it can be copied.
+ *
+ * A third link to /contact/ sat beside them and is gone at the owner's
+ * request. The page it pointed at is the same form this card already
+ * renders, so the link offered a reader at the bottom of a long page one
+ * more navigation to reach what was in front of them; the nav still carries
+ * it for anyone who wants a page to bookmark. The `contact_cta_click` event
+ * went with it; the hero's "Start a project", the services band and the two
+ * buttons in components/relocated.tsx still emit it, so the name stays live
+ * in the analytics and only this one source is gone.
  *
  * ── Why the form sits on its own plate ──────────────────────────────────
  *
@@ -110,9 +116,6 @@ export function FinalCta() {
                   <a href={`mailto:${CONTACT.email}`} className="mh-cta-link">
                     {CONTACT.email}
                   </a>
-                  <Link href="/contact/" data-event="contact_cta_click" className="mh-cta-link">
-                    Full contact page →
-                  </Link>
                 </p>
               </div>
             </div>
