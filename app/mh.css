@@ -2958,16 +2958,50 @@
    sections.tsx says why one project at a time was the wrong unit for
    a section whose claim is six.
 
-   `auto-fit` with a 320px floor rather than a column count: three at
-   the shell, two from about 1060px down, one under 700px, and no
-   breakpoint of its own to keep in step with the rest of the page. */
-.mh-wk-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: clamp(20px, 2.2vw, 32px);
+   A native horizontal scroller with scroll-snap, not a transformed
+   track: the browser owns the scroll position, so touch momentum,
+   trackpad, Tab and the arrows all move the same thing and none of it
+   is state this page has to hold. The note above `SelectedWork` in
+   components/homepage-sections/sections.tsx says why the section is
+   this and not the deck or the contact sheet it has been.
+
+   `overflow-x: auto` on a flex row is contained — the rail scrolls,
+   the page does not — which is the one thing the carousel this
+   replaced got wrong twice. scripts/check-overflow.mjs is the check
+   that keeps it honest.
+
+   Cards are clamp(286px, 26vw, 380px). At the shell that is three
+   cards and a third of the fourth: the cut card at the right edge is
+   what says the rail moves, and it is the reason the width is not
+   simply `calc(100% / 3)`. On a phone it is 80vw: at 86 the next card
+   starts one pixel past the rail's right edge, which is a full-width
+   card and no sign that a second one exists. */
+.mh-wk-rail {
+  display: flex;
+  gap: clamp(16px, 1.8vw, 28px);
+  overflow-x: auto;
   margin: 0;
-  padding: 0;
+  padding: 2px 0 6px;
   list-style: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.mh-wk-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.mh-wk-rail > li {
+  display: flex;
+  flex: 0 0 clamp(286px, 26vw, 380px);
+  scroll-snap-align: start;
+}
+
+@media (width <= 700px) {
+  .mh-wk-rail > li {
+    flex-basis: 80vw;
+  }
 }
 
 /* The whole card is the link. A card with a linked title inside it
@@ -2976,7 +3010,7 @@
    built and the most common way it disappoints. */
 .mh-wk-card {
   display: flex;
-  height: 100%;
+  width: 100%;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--mh-line-2);
@@ -3075,8 +3109,62 @@
   line-height: 1.5;
 }
 
-.mh-wk-more {
-  margin: clamp(28px, 3vw, 40px) 0 0;
+/* The arrows and the way out of the section, on one line under the
+   rail. The arrows are a convenience and not the only way through —
+   the rail is a scroller first — so they sit at the left where a
+   reader's hand already is after a swipe, with the button to the
+   index at the far end of the same row. */
+.mh-wk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: clamp(24px, 2.6vw, 36px);
+}
+
+.mh-wk-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mh-wk-arrow {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--mh-line-2);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--mh-ease),
+    color 0.25s var(--mh-ease),
+    border-color 0.25s var(--mh-ease);
+}
+
+.mh-wk-arrow:hover {
+  border-color: var(--mh-inv-bg);
+  background: var(--mh-inv-bg);
+  color: var(--mh-inv-fg);
+}
+
+.mh-wk-arrow:focus-visible {
+  outline: 2px solid var(--mh-accent);
+  outline-offset: 3px;
+}
+
+.mh-wk-arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -4223,46 +4311,12 @@
   }
 }
 
-/* ── Selected work on a phone ───────────────────────────────────
-   The card turns on its side: cover left, the three lines right.
-
-   Stacked, six full-width 16:9 cards run 2,680px — six screens of
-   phone for one section, on a page that is already long, and the
-   cover is 240px of it each time. On its side the same card is about
-   150px, the six of them fit in two screens, and the section is a
-   list a thumb can scan instead of a reel it has to travel. */
 @media (width <= 700px) {
-  .mh-wk-card {
-    flex-direction: row;
-    align-items: stretch;
-  }
-
+  /* 3:2 on a phone. The card is 80vw here, and at 16:9 that is a
+     188px photograph over a 120px body — a picture with a caption
+     rather than a card. */
   .mh-wk-shot {
-    width: 38%;
-    flex: none;
-    aspect-ratio: auto;
-    border-right: 1px solid var(--mh-line-2);
-    border-bottom: 0;
-  }
-
-  .mh-wk-body {
-    padding: 16px 18px;
-  }
-
-  /* 0.06em, not the 0.14em the eyebrow takes everywhere else: the
-     body column is 180px here and "02 · HORTICULTURE · D2C" is 23
-     characters, which the wider tracking wraps onto a second line
-     for three of the six cards. */
-  .mh-wk-k {
-    letter-spacing: 0.06em;
-  }
-
-  .mh-wk-body b {
-    font-size: 18px;
-  }
-
-  .mh-wk-stack {
-    padding-top: 8px;
+    aspect-ratio: 3 / 2;
   }
 
   .mh-ctas .mh-btn,

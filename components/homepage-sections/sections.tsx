@@ -478,27 +478,32 @@ export function Services() {
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * Six case studies, all six on screen. `PROJECTS` from lib/homepage.ts is the
- * same array /work/ renders in full, so the homepage cannot show a project
- * the case-study index does not have.
+ * Six case studies on a rail that snaps, with the whole card as the link.
+ * `PROJECTS` from lib/homepage.ts is the same array /work/ renders in full,
+ * so the homepage cannot show a project the case-study index does not have.
  *
- * ── Why this is a grid and was a carousel ───────────────────────────────
+ * ── Three versions, and what each one got wrong ─────────────────────────
  *
- * The carousel showed one project at a time: a 735px-tall cover photo, a
- * name, an industry, and five projects behind two arrows. Three things were
- * wrong with it, and none of them is fixable by styling the arrows.
+ * A CAROUSEL first: one project at a time, a 735px cover photo of stock
+ * fashion, a name, an industry, and five projects behind two arrows. Six
+ * clicks to see a section whose claim is six, and `role`, `stack` and `no`
+ * sat unused in the data the whole time.
  *
- * The section is called Selected work and its job is the count as much as
- * the cases — six platforms across six industries is the claim, and a
- * reader who does not press an arrow five times sees one. The covers are
- * commissioned-looking stock, so the thing filling two thirds of the band
- * was the least informative element in it, while `role`, `stack` and `no`
- * sat unused in the data. And it was the section's only client component:
- * a slideshow's worth of JavaScript for content that does not move.
+ * Then a GRID of all six, which answered that and lost the thing the
+ * carousel had: at three up the covers are 400px wide, the section is a
+ * contact sheet, and on a phone it was six screens of scrolling.
  *
- * Six cards at 16:9 cost less vertical space than the one slide did, and
- * each carries what a reader actually sorts on — the industry, what the
- * work was, and what it was built with.
+ * This is the rail: a native horizontal scroller with scroll-snap. Cards
+ * are big enough to look at (420px at the shell, 86vw on a phone), three
+ * and a bit are in view so the fourth peeking past the edge says there are
+ * more, and getting to them is a swipe, a trackpad flick, a Tab, or an
+ * arrow — not six clicks through a deck that hides five sixths of itself.
+ *
+ * The arrows are two buttons carrying `data-rail`; the delegated handler at
+ * the foot of app/layout.tsx scrolls the rail by one card and one gap. No
+ * client component, no slide index, no transform arithmetic — the browser
+ * owns the scroll position, which is also why momentum, overscroll and
+ * focus-scrolling behave the way a reader expects them to.
  *
  * `industry` and `stack` rather than a result figure. The result chips in
  * `RESULT_CHIPS` are still placeholders flagged as such, and a performance
@@ -519,7 +524,13 @@ export function SelectedWork() {
           </p>
         </div>
 
-        <ul className="mh-wk-grid">
+        {/* The rail. `data-rail` and `data-dir` on the arrows below are
+            read by the delegated handler at the foot of app/layout.tsx,
+            which scrolls this element by one card plus one gap — so the
+            arrows cost no client component and no JavaScript of their
+            own, and the rail still works without the script: it is a
+            native scroller, so touch, trackpad and Tab all move it. */}
+        <ul id="wk-rail" className="mh-wk-rail">
           {PROJECTS.map((p) => (
             <li key={p.id}>
               <Link href={`/work/${p.id}/`} className="mh-wk-card">
@@ -557,7 +568,32 @@ export function SelectedWork() {
           ))}
         </ul>
 
-        <p className="mh-wk-more">
+        <div className="mh-wk-bar">
+          <div className="mh-wk-nav">
+            <button
+              type="button"
+              className="mh-wk-arrow"
+              data-rail="wk-rail"
+              data-dir="-1"
+              aria-label="Scroll to previous projects"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="mh-wk-arrow"
+              data-rail="wk-rail"
+              data-dir="1"
+              aria-label="Scroll to next projects"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
           <Link href="/work/" className="mh-btn-2">
             <span className="mh-roll">
               <span>
@@ -566,7 +602,7 @@ export function SelectedWork() {
               </span>
             </span>
           </Link>
-        </p>
+        </div>
       </div>
     </section>
   );
