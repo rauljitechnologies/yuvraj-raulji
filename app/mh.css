@@ -3375,8 +3375,12 @@
 /* 48px, the design's `text-5xl`. The page's own `--mh-h2` runs to 72
    and set this one to two lines of display type beside a column of
    16px prose, which reads as a title page rather than as a section. */
+/* 56, from 48. The card spans the page's full shell now, so this is
+   a section heading in everything but its ground, and at 48 it sat a
+   step under the 63px the other bands take while carrying the same
+   job. Still under them, because it is inside a card. */
 .mh-ab-card .mh-h2 {
-  font-size: clamp(32px, 3.6vw, 48px);
+  font-size: clamp(32px, 3.9vw, 56px);
 }
 
 /* The design's own rhythm: 12 under the kicker, 24 under the heading
@@ -3460,8 +3464,12 @@
   background: color-mix(in srgb, var(--mh-live) 12%, var(--mh-card));
   color: color-mix(in srgb, var(--mh-live) 32%, var(--mh-fg));
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
+  /* 12px: the brief's one exemption from the 14px floor. At 10 this
+     was the smallest string on the page and the only one two steps
+     under it. */
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .mh-ab-id-pill i {
@@ -3481,32 +3489,41 @@
   line-height: 1.2;
 }
 
+/* 14px. This one is set in the BODY face, so the mono exemption
+   does not cover it and 12 was simply under the floor. */
 .mh-ab-id-l {
   color: var(--mh-dim);
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 /* ── The pull quote ─────────────────────────────────────────────
    A crimson rule down the left rather than a hanging serif italic.
    The rule is the only place the accent appears in this section, and
-   it marks the one sentence the rest of the column supports. */
+   it marks the one sentence the rest of the column supports.
+
+   The tint behind it has gone. A 5% crimson wash with a rounded
+   right edge made the quote a BOX, and the section already holds
+   four of those on the right — the identity card and the three
+   pillars. A rule and the page's own ground is the quieter mark,
+   and it is the one the note above describes. */
 .mh-ab-quote {
   margin: 0;
-  padding: 16px 20px;
-  border-left: 4px solid var(--mh-accent-2-deep);
-  border-radius: 0 16px 16px 0;
-  background: color-mix(in srgb, var(--mh-accent) 5%, var(--mh-bg));
+  padding: 2px 0 2px 22px;
+  border-left: 3px solid var(--mh-accent-2-deep);
 }
 
+/* 22px at 600, not 20 at 700. Without the tint the quote needs its
+   own weight to stay the loudest line in the column, and 700 beside
+   a 56px heading read as shouting rather than as emphasis. */
 .mh-ab-quote p {
   margin: 0;
   color: var(--mh-fg);
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(18px, 1.5vw, 20px);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
   text-wrap: pretty;
 }
 
@@ -5834,7 +5851,7 @@
   gap: 8px;
   color: var(--mh-faint);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
