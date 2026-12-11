@@ -1102,7 +1102,17 @@ export function Faq() {
           {FAQS.slice(0, HOME_FAQ_COUNT).map((item) => (
             <details key={item.no}>
               <summary>
-                {item.q}
+                {/* The index, in the page's mono. Every other list on
+                    this page is numbered — the process steps, the work
+                    cards, the about pillars — and six unnumbered rows
+                    in the middle of them read as a widget rather than
+                    as part of the page. It also gives the question a
+                    left edge to start from, which is what the answer
+                    below then aligns to. */}
+                <span aria-hidden="true" className="mh-fq-no">
+                  {item.no}
+                </span>
+                <span className="mh-fq-q">{item.q}</span>
                 <span aria-hidden="true" className="mh-fq-sign">
                   +
                 </span>

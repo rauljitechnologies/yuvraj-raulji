@@ -3978,32 +3978,103 @@
   font-size: clamp(36px, 4.4vw, 64px);
 }
 
+/* Sticky, because the questions column is twice its height and six
+   open answers take it further still: the heading and the way out of
+   the section should still be on screen at the bottom of the list. */
+@media (width >= 900px) {
+  .mh-fq-l {
+    position: sticky;
+    top: 120px;
+  }
+}
+
 .mh-fq-l .mh-lead {
   font-size: 16px;
 }
 
+/* ── The questions ──────────────────────────────────────────────
+   Cards, not hairline rows. Every other block on this page is a card
+   with a hairline and a radius now — the metrics strip, the diagnostic
+   panels, the About terms, the form's goal cards — and six bare rows
+   in the middle of them read as an unstyled list rather than as a
+   deliberate change of texture. */
 .mh-fq-r {
+  display: flex;
   flex: 1 1 560px;
   min-width: 0;
-  border-top: 1px solid var(--mh-line-2);
+  flex-direction: column;
+  gap: 12px;
 }
 
 .mh-fq-r details {
-  border-bottom: 1px solid var(--mh-line-2);
+  border: 1px solid var(--mh-line-2);
+  border-radius: 16px;
+  background: var(--mh-card);
+  transition: border-color 0.24s var(--mh-ease);
 }
 
+.mh-fq-r details:hover {
+  border-color: color-mix(in srgb, var(--mh-accent) 34%, transparent);
+}
+
+/* The open row takes the page's ground rather than the card's, one
+   step away from the five still shut around it. The border alone was
+   doing that job and a hairline is not much of a signal at arm's
+   length. */
+.mh-fq-r details[open] {
+  border-color: color-mix(in srgb, var(--mh-accent) 34%, transparent);
+  background: var(--mh-bg);
+}
+
+/* ── The question ───────────────────────────────────────────────
+   17px, not the 34px display step it was set at. At 34 a question
+   ran to two lines, the six of them outweighed the section heading
+   above them, and the sign sat marooned 500px from the last word of
+   the shortest one. This is a list of questions, not six headings. */
+/* Top-aligned, not centred. A question that wraps to two or three
+   lines on a phone put the index and the sign halfway down the row,
+   level with nothing; against the first line they read as marks on
+   the question itself. The two offsets below are optical centring
+   on that first line, whose box is 24px. */
 .mh-fq-r summary {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 24px 0;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 22px;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: var(--mh-d4);
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
   list-style: none;
   cursor: pointer;
+}
+
+/* The index column. `flex: none` with a fixed width, because the one
+   thing a number down the left of a list has to do is line up. */
+.mh-fq-no {
+  width: 22px;
+  flex: none;
+  margin-top: 6px;
+  color: var(--mh-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: color 0.24s var(--mh-ease);
+}
+
+/* The question takes the slack, so the sign is pushed to the right
+   edge without `justify-content: space-between` deciding where the
+   number sits. */
+.mh-fq-q {
+  flex: 1;
+  min-width: 0;
+}
+
+.mh-fq-r details[open] .mh-fq-no,
+.mh-fq-r summary:hover .mh-fq-no {
+  color: var(--mh-accent);
 }
 
 .mh-fq-r summary::-webkit-details-marker {
@@ -4015,46 +4086,63 @@
   outline-offset: 3px;
 }
 
+/* ── The sign ───────────────────────────────────────────────────
+   A quiet bordered circle that takes the accent when its answer is
+   open, rather than six filled crimson discs down the column. The
+   page spends crimson on the call to action; six of them beside a
+   list of questions is the loudest colour on the page attached to
+   its least urgent content. */
 .mh-fq-sign {
   display: grid;
   flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
+  margin-top: -2px;
   border: 1px solid var(--mh-line-2);
   border-radius: 50%;
-  background: var(--mh-accent-2);
-  color: #fff;
-  font-size: 20px;
-  font-weight: 500;
+  color: var(--mh-dim);
+  font-size: 17px;
+  font-weight: 400;
   line-height: 1;
-  /* A single "+" glyph doing both states: upright when the answer is shut,
-     turned 45 degrees into a cross when it is open. One character, one
-     transition, and no second icon to keep in sync with the open state. */
+  /* A single "+" glyph doing both states: upright when the answer is
+     shut, turned 45 degrees into a cross when it is open. One
+     character, one transition, and no second icon to keep in sync. */
   transform: rotate(0deg);
-  transition: transform 0.45s var(--mh-ease);
+  transition:
+    transform 0.45s var(--mh-ease),
+    background 0.24s var(--mh-ease),
+    border-color 0.24s var(--mh-ease),
+    color 0.24s var(--mh-ease);
+}
+
+.mh-fq-r summary:hover .mh-fq-sign {
+  border-color: color-mix(in srgb, var(--mh-accent) 44%, transparent);
+  color: var(--mh-fg);
 }
 
 .mh-fq-r details[open] .mh-fq-sign {
+  border-color: transparent;
+  background: var(--mh-accent-2-deep);
+  color: #fff;
   transform: rotate(45deg);
 }
 
-/* The answer runs the full width of the questions column.
+/* The answer sits under its question inside the same card, indented
+   to nothing: it is the same column of text, one weight down. The
+   20px right padding keeps the last line clear of the sign's column.
 
-   It was capped at 50ch — about 65 characters in Geist, which is the
-   comfortable end of the reading-measure range. The cap is off by
-   choice: these answers are two or three sentences, not prose a
-   reader settles into, and a short paragraph floating in the left
-   half of an 846px column read as unfinished next to the question
-   above it, which runs the full width.
-
-   The 56px right padding stays: it keeps the last line clear of the
-   open/close sign in the column beside it. */
+   No measure cap. These answers are two or three sentences, not prose
+   a reader settles into, and a short paragraph floating in the left
+   half of the card read as unfinished beside the question above it. */
 .mh-fq-r details p {
   margin: 0;
-  padding: 0 56px 26px 0;
+  /* 60px, which is the summary's 22px padding plus the 22px index
+     column plus its 16px gap: the answer starts where the question
+     starts, not under the number. */
+  padding: 0 22px 20px 60px;
   color: var(--mh-dim);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.6;
   text-wrap: pretty;
 }
