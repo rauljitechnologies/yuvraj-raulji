@@ -3876,23 +3876,55 @@
   background: var(--mh-bg);
 }
 
-.mh-rv-score {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 22px;
-  border: 1px solid var(--mh-line);
-  border-radius: 22px;
-  background: var(--mh-card);
+/* The band step, like every other section heading on the page. This
+   and Process were the last two left on `--mh-d2`, which ceilings at
+   92px: "In clients' / own words." stood 173px tall beside a plate
+   carrying the number 3. */
+.mh-rv .mh-h2 {
+  font-size: clamp(36px, 4.4vw, 66px);
 }
 
-.mh-rv-score b {
+/* The count, as an annotation on a rule rather than a card of its
+   own. A bordered white plate holding one numeral floated beside the
+   heading like a tooltip; the rule ties it to the column of cards
+   below, which is what it is counting. */
+.mh-rv-score {
+  display: flex;
+  max-width: 340px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid color-mix(in srgb, var(--mh-accent) 40%, transparent);
+}
+
+.mh-rv-score > b {
+  color: var(--mh-accent);
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 44px;
+  font-size: 46px;
   font-weight: 600;
-  line-height: 1;
+  line-height: 0.9;
   letter-spacing: -0.04em;
+}
+
+/* The two lines beside the figure: what it counts, then the
+   qualifier. The qualifier is the sentence that keeps the claim
+   honest — see the note in the markup — so it is not dropped to a
+   size below the page's floor to make the block tidier. */
+.mh-rv-score .mh-rv-by {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  color: var(--mh-dim);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.mh-rv-score .mh-rv-by b {
+  color: var(--mh-fg);
+  font-size: 15px;
 }
 
 .mh-stars {
@@ -3911,11 +3943,11 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
   margin: 0;
-  padding: 28px;
+  padding: 28px 30px;
   border: 1px solid var(--mh-line);
-  border-radius: 26px;
+  border-radius: 24px;
   background: var(--mh-card);
 }
 
@@ -3926,32 +3958,54 @@
   gap: 12px;
 }
 
+/* A mono label, not a grey pill. Every other label on this page is
+   12px mono uppercase and tracked; "Client" in a chip was a sixth
+   voice for the one word on the card that is not the quote. */
 .mh-rv-src {
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--mh-chip);
-  color: var(--mh-dim);
-  font-size: 14px;
-  font-weight: 600;
+  color: var(--mh-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
+/* 18px. The quote is the card — everything else on it is a label —
+   and it was set at the size the page uses for captions. */
 .mh-rv-card blockquote {
-  margin: 16px 0 0;
+  margin: 14px 0 0;
   color: var(--mh-fg);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.55;
   text-wrap: pretty;
 }
 
+/* One rule, and a row.
+
+   This was two: a column here and, 1,500 lines down, a second
+   `.mh-rv-by` that set `align-items: center` and a 12px gap to put
+   the initials disc beside the name — but never set
+   `flex-direction`, so the column survived and the whole attribution
+   rendered centred under a left-aligned quote. The disc sat over the
+   role like an avatar in a dialog box. */
 .mh-rv-by {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: 12px;
   color: var(--mh-dim);
   font-size: 14px;
 }
 
+/* The rule belongs to the CARD's attribution, not to the class: the
+   count beside the heading reuses `.mh-rv-by` for its two lines and
+   was drawing a hairline across the top of itself. */
+.mh-rv-card .mh-rv-by {
+  padding-top: 20px;
+  border-top: 1px solid var(--mh-line);
+}
+
 .mh-rv-by b {
+  display: block;
   color: var(--mh-fg);
   font-size: 15px;
 }
@@ -5458,12 +5512,11 @@
 /* ── The review attribution ─────────────────────────────────────
    An initials disc beside the name, from the owner's mockup. The
    mockup also puts five stars on every card and a "5.0" badge above
-   them; there is no rating behind either, so neither is here. */
-.mh-rv-by {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+   them; there is no rating behind either, so neither is here.
+
+   `.mh-rv-by` itself is up with the rest of the section now: the
+   copy of it that lived here set half a layout and silently
+   inherited the other half from the first. */
 
 .mh-rv-pic {
   display: grid;
