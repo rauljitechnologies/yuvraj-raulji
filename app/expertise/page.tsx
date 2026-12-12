@@ -8,7 +8,7 @@ import { Btn, Marker, Section, Shell } from '../../components/homepage/primitive
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Icon } from '../../components/ui/icons';
 import { FitSimulator } from '../../components/expertise/fit-simulator';
-import { GuideGrid } from '../../components/expertise/guide-grid';
+import { GuideLedger } from '../../components/expertise/guide-ledger';
 import { CAPABILITIES } from '../../lib/capabilities';
 import { EXPERTISE_HUB, PILLARS, pillarHref } from '../../lib/expertise';
 import { expertiseHubSchema, type Crumb } from '../../lib/schema';
@@ -261,7 +261,7 @@ export default function ExpertiseHub() {
                   </ul>
 
                   {c.evidence ? (
-                    <div className="yr-panel">
+                    <div className="yr-note">
                       <span className="yr-xk">Production record</span>
                       <p>{c.evidence}</p>
                     </div>
@@ -276,11 +276,13 @@ export default function ExpertiseHub() {
       {/*
         ── The guides ────────────────────────────────────────────────────
 
-        One card per technology page, each carrying the condition to think
-        twice about and the four questions that page answers. The filter row
-        and the four questions are client-side; see components/expertise/
-        guide-grid.tsx for why the questions are a `<details>` rather than
-        the design's modal, and why filtering is state rather than a route.
+        One ROW per technology page, not one card: the two things a reader
+        is comparing are the case for it and the case against it, and as
+        two columns of a ledger those line up all the way down the page
+        instead of landing at a different height in every cell. See
+        components/expertise/guide-ledger.tsx for the rest of that
+        argument, for why the four questions are a `<details>` rather than
+        the design's modal, and why filtering is state and not a route.
       */}
       <Section id="guides" labelledBy="guides-title">
         <Shell>
@@ -299,7 +301,7 @@ export default function ExpertiseHub() {
             </Rv>
           </div>
 
-          <GuideGrid />
+          <GuideLedger />
         </Shell>
       </Section>
 
@@ -359,8 +361,8 @@ export default function ExpertiseHub() {
                     ))}
                   </ul>
 
-                  <div className="yr-panel yr-panel--warn">
-                    <span className="yr-xk">Wrong choice when</span>
+                  <div className="yr-note yr-note--no">
+                    <span className="yr-xk yr-xk--no">Wrong choice when</span>
                     <p>{p.wrong}</p>
                   </div>
 

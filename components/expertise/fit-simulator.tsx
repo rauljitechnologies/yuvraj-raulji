@@ -8,51 +8,56 @@ import { FIT_SCENARIOS } from '../../lib/expertise-guides';
  * THE FIT SIMULATOR
  * ══════════════════════════════════════════════════════════════════════════
  *
- * The hero's right column: pick the operational situation you are actually
- * in, read the stack that fits it and the stack that does not.
+ * The hero's right column, and the page's claim demonstrated rather than
+ * asserted: pick the operational situation you are actually in, read the
+ * stack that fits it and the stack that does not.
  *
- * ── Why the second panel is the point ───────────────────────────────────
+ * ── Why the second output is the point ──────────────────────────────────
  *
  * A page that recommends something for every situation is a menu, and a
- * reader cannot tell a recommendation from a default. The wrong-fit panel is
- * the same claim made in reverse, and it is the one that costs something to
- * publish — which is exactly why it is worth more than the first half.
+ * reader cannot tell a recommendation from a default. The wrong-fit output
+ * is the same claim made in reverse, and it is the one that costs
+ * something to publish, which is exactly why it is worth more than the
+ * first half. The two share an edge rather than sitting apart, because
+ * they are read against each other.
  *
  * ── Why it is a client component and what it costs ──────────────────────
  *
- * One `useState` holding an index. Everything it renders is in the markup on
- * the server, so the no-JavaScript state is the first scenario fully written
- * out rather than an empty frame: the buttons stop changing the panels and
- * nothing else about the page is different.
+ * One `useState` holding an index. Everything it renders is in the markup
+ * on the server, so the no-JavaScript state is the first scenario fully
+ * written out rather than an empty frame: the rows stop changing the
+ * outputs and nothing else about the page is different.
  *
- * The buttons are a radio group, not a tablist. They are not tabs in the
- * ARIA sense — there is one panel and it is replaced, not switched between —
+ * The rows are a radio group, not a tablist. They are not tabs in the ARIA
+ * sense — there is one output and it is replaced, not switched between —
  * and a radio group is what "pick the one that describes you" means to a
- * screen reader. `aria-live="polite"` on the panel announces the change once
- * rather than reading both halves on every keystroke through the group.
+ * screen reader. `aria-live="polite"` announces the change once rather
+ * than reading both halves on every keystroke through the group.
+ *
+ * ── The window chrome is gone ───────────────────────────────────────────
+ *
+ * The design drew this as a browser window with three traffic-light dots
+ * and a centred title. Nothing else on this site has one, a fake title bar
+ * is a picture of an application, and the three dots were the only thing
+ * in the hero that a reader could mistake for something clickable.
  */
 export function FitSimulator() {
   const [i, setI] = useState(0);
   const s = FIT_SCENARIOS[i];
 
   return (
-    <div className="yr-fit">
-      <div className="yr-fit-top">
-        <span aria-hidden="true" className="yr-fit-dots">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="yr-fit-name">Architecture fit, and wrong fit</span>
-        <span className="yr-fit-live">Interactive</span>
+    <div className="yr-sim">
+      <div className="yr-sim-hd">
+        <b>Architecture fit</b>
+        <span>One input, two answers</span>
       </div>
 
-      <div className="yr-fit-body">
-        <fieldset className="yr-fit-pick">
+      <div className="yr-sim-body">
+        <fieldset className="yr-sim-pick">
           <legend>Select your current operational reality</legend>
-          <div className="yr-fit-opts">
+          <div className="yr-sim-opts">
             {FIT_SCENARIOS.map((sc, k) => (
-              <label key={sc.label} className="yr-fit-opt" data-on={k === i}>
+              <label key={sc.label} className="yr-sim-opt" data-on={k === i}>
                 <input
                   type="radio"
                   name="fit-scenario"
@@ -66,33 +71,29 @@ export function FitSimulator() {
           </div>
         </fieldset>
 
-        <div className="yr-fit-out" aria-live="polite">
-          <div className="yr-fit-card yr-fit-card--yes">
-            <div className="yr-fit-head">
-              <span className="yr-fit-k">
-                <b aria-hidden="true">✓</b> Recommended stack
-              </span>
-              <span className="yr-fit-tag">{s.tag}</span>
+        <div className="yr-sim-out" aria-live="polite">
+          <div className="yr-sim-card yr-sim-card--yes">
+            <div className="yr-sim-top">
+              <span className="yr-xk yr-xk--yes">Reach for</span>
+              <span className="yr-sim-tag">{s.tag}</span>
             </div>
-            <p className="yr-fit-t">{s.recTitle}</p>
-            <p className="yr-fit-w">{s.recWhy}</p>
+            <p className="yr-sim-t">{s.recTitle}</p>
+            <p className="yr-sim-w">{s.recWhy}</p>
           </div>
 
-          <div className="yr-fit-card yr-fit-card--no">
-            <div className="yr-fit-head">
-              <span className="yr-fit-k">
-                <b aria-hidden="true">✕</b> Think twice
-              </span>
-              <span className="yr-fit-tag">{s.avoidBadge}</span>
+          <div className="yr-sim-card yr-sim-card--no">
+            <div className="yr-sim-top">
+              <span className="yr-xk yr-xk--no">Do not reach for</span>
+              <span className="yr-sim-tag">{s.avoidBadge}</span>
             </div>
-            <p className="yr-fit-t">{s.avoidTitle}</p>
-            <p className="yr-fit-w">{s.avoidWhy}</p>
+            <p className="yr-sim-t">{s.avoidTitle}</p>
+            <p className="yr-sim-w">{s.avoidWhy}</p>
           </div>
         </div>
       </div>
 
-      <p className="yr-fit-foot">
-        <span>Need a second opinion on your setup?</span>
+      <p className="yr-sim-foot">
+        <span>Your situation not on the list?</span>
         <a href="#next">Bring the problem →</a>
       </p>
     </div>
