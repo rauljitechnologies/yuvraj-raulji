@@ -22,6 +22,8 @@
  * the property is absent rather than estimated.
  */
 
+import { GUIDES, GUIDE_COUNT } from './expertise-guides';
+import { NumberWord } from './numbers';
 import { TIMELINE } from './home';
 import { PRIVACY } from './legal';
 import { REMOTE } from './remote';
@@ -416,8 +418,12 @@ export function expertiseHubSchema(crumbs: Crumb[]) {
     webPageNode({
       path: '/expertise/',
       name: 'Expertise',
-      description:
-        'Nine technology pages plus eCommerce consulting: Shopify, Magento, WooCommerce, WordPress, headless commerce, AI commerce, AI search, AI automation and digital transformation.',
+      /* The list is written out and the count is read off GUIDES, so the
+         two cannot disagree. They did: this said nine and named nine while
+         the hub rendered eleven rows. */
+      description: `${NumberWord(GUIDE_COUNT)} technology guides plus eCommerce consulting: ${GUIDES.map(
+        (g) => g.name,
+      ).join(', ')}.`,
       type: 'CollectionPage',
       crumbs,
     }),

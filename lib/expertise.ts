@@ -30,6 +30,8 @@
    ═══════════════════════════════════════════════════════════════ */
 
 import type { IconName } from '../components/ui/icons';
+import { GUIDE_COUNT } from './expertise-guides';
+import { NumberWord } from './numbers';
 
 export interface PillarProblem {
   /** The symptom, phrased the way the person with the problem would phrase it. */
@@ -135,7 +137,10 @@ export const EXPERTISE_HUB = {
   description:
     'Eleven technology pages plus eCommerce consulting: Magento, Shopify, WooCommerce, headless commerce and AI. What each is for, and when it is the wrong choice.',
   eyebrow: 'Expertise',
-  h1: ['Nine technologies.', 'And the situation', 'each one is wrong for.'] as const,
+  /* The count is read off the list rather than typed, because this said
+     "Nine" while the list held eleven: two technology pages were added and
+     the headline describing them did not know. See lib/numbers.ts. */
+  h1: [`${NumberWord(GUIDE_COUNT)} technologies.`, 'And the situation', 'each one is wrong for.'] as const,
   lede:
     'Anyone can publish a service list. The useful half is knowing when not to reach for something, so every page below carries the case against itself alongside the case for it.',
   body:

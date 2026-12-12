@@ -27,10 +27,24 @@
 export type GuideGroup = 'commerce' | 'headless' | 'ai' | 'growth';
 
 export interface GuideCard {
-  /** Two-digit ordering marker. Sequence is the IA, not a ranking. */
-  num: string;
-  /** Joins to TECHNOLOGIES in lib/technology.ts. */
+  /**
+   * Joins to TECHNOLOGIES in lib/technology.ts, unless `href` overrides it.
+   * Also the React key, so it has to be unique whether or not it resolves
+   * to a technology page.
+   */
   slug: string;
+  /**
+   * Where the guide actually lives, for the entries that are not one of the
+   * eleven technology pages at the root.
+   *
+   * Generative AI is the only one so far. It is a technology by any reading
+   * and the page covering it is a service page rather than a technology
+   * page, which is a fact about this site's routing and not about the
+   * subject, so the row carries its own href instead of being left off the
+   * list to keep a URL pattern tidy. scripts/check-links.mjs resolves it
+   * either way.
+   */
+  href?: string;
   name: string;
   group: GuideGroup;
   /** The kind of thing it is, not the category it files under. */
@@ -53,7 +67,6 @@ export const GUIDE_GROUPS: readonly { id: GuideGroup | 'all'; label: string }[] 
 
 export const GUIDES: readonly GuideCard[] = [
   {
-    num: '01',
     slug: 'shopify',
     name: 'Shopify',
     group: 'commerce' as GuideGroup,
@@ -70,7 +83,6 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
   {
-    num: '02',
     slug: 'magento',
     name: 'Magento',
     group: 'commerce' as GuideGroup,
@@ -87,7 +99,6 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
   {
-    num: '03',
     slug: 'woocommerce',
     name: 'WooCommerce',
     group: 'commerce' as GuideGroup,
@@ -104,7 +115,6 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
   {
-    num: '04',
     slug: 'wordpress',
     name: 'WordPress',
     group: 'headless' as GuideGroup,
@@ -121,7 +131,6 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
   {
-    num: '05',
     slug: 'headless-commerce',
     name: 'Headless Commerce',
     group: 'headless' as GuideGroup,
@@ -138,7 +147,6 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
   {
-    num: '06',
     slug: 'ai-commerce',
     name: 'AI Commerce',
     group: 'ai' as GuideGroup,
@@ -155,7 +163,6 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
   {
-    num: '07',
     slug: 'ai-search',
     name: 'AI Search',
     group: 'ai' as GuideGroup,
@@ -172,7 +179,6 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
   {
-    num: '08',
     slug: 'ai-automation',
     name: 'AI Automation',
     group: 'ai' as GuideGroup,
@@ -189,7 +195,23 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
   {
-    num: '09',
+    slug: 'generative-ai',
+    href: '/services/generative-ai/',
+    name: 'Generative AI',
+    group: 'ai' as GuideGroup,
+    categoryLabel: 'Applied Language Models',
+    summary:
+      'Language models pointed at the problems that are genuinely language problems, with an evaluation harness around them so an output can be checked rather than trusted.',
+    thinkTwice:
+      'Work that needs the same answer every time, or a process nobody has written down: a model is the wrong tool for both of those.',
+    questions: [
+      'Large language models, embeddings, retrieval and prompt design, applied through an evaluation harness and a human review step. Certified with IBM and AcceleratorX in November 2026.',
+      'Teams sitting on text work that scales badly: thousands of product descriptions, supplier documents read by hand, or support questions whose answers are already written down somewhere nobody can find.',
+      'Think twice when the task needs a deterministic answer, when the source data is inconsistent, or when nobody can say what a good output looks like. Without that last one there is nothing to evaluate against, and an unevaluated model is a confident guess.',
+      'AI is the subject here rather than the extension. What extends it is the engineering around it: retrieval that grounds an answer in live data, schema validation on the way out, and an approval step wherever the output writes to something.',
+    ],
+  },
+  {
     slug: 'digital-transformation',
     name: 'Digital Transformation',
     group: 'growth' as GuideGroup,
@@ -206,7 +228,6 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
   {
-    num: '10',
     slug: 'nextjs',
     name: 'Next.js',
     group: 'headless' as GuideGroup,
@@ -223,7 +244,6 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
   {
-    num: '11',
     slug: 'mixpanel',
     name: 'Mixpanel',
     group: 'growth' as GuideGroup,
@@ -240,6 +260,15 @@ export const GUIDES: readonly GuideCard[] = [
     ],
   },
 ];
+
+/**
+ * How many guides there are, for every sentence on the site that says so
+ * out loud. The H1, the section heading, the OG alt and the schema
+ * description all printed "nine" while this array held eleven, because the
+ * number was prose in five files and the array was the twelfth thing to
+ * change. See lib/numbers.ts.
+ */
+export const GUIDE_COUNT = GUIDES.length;
 
 /** The four questions, in the order every guide answers them. */
 export const GUIDE_QUESTIONS: readonly string[] = [

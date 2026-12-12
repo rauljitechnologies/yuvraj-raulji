@@ -4,6 +4,8 @@
  */
 
 import type { IconName } from '../components/ui/icons';
+import { GUIDE_COUNT } from './expertise-guides';
+import { numberWord } from './numbers';
 import { POSTS } from './posts';
 
 /* Moved to lib/contact.ts, and re-exported here so every server-side import
@@ -105,7 +107,7 @@ function card(file: string, alt: string) {
 /** Platform hubs and their service pages. */
 export const OG_EXPERTISE = card(
   'og-expertise.jpg',
-  'Nine technologies, and where each one is the wrong choice',
+  `${numberWord(GUIDE_COUNT)} technologies, and where each one is the wrong choice`,
 );
 
 /** /hire/ */

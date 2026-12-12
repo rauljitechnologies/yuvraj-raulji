@@ -10,6 +10,8 @@ import { Icon } from '../../components/ui/icons';
 import { FitSimulator } from '../../components/expertise/fit-simulator';
 import { GuideLedger } from '../../components/expertise/guide-ledger';
 import { CAPABILITIES } from '../../lib/capabilities';
+import { GUIDE_COUNT } from '../../lib/expertise-guides';
+import { NumberWord } from '../../lib/numbers';
 import { EXPERTISE_HUB, PILLARS, pillarHref } from '../../lib/expertise';
 import { expertiseHubSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
@@ -289,10 +291,15 @@ export default function ExpertiseHub() {
           <Marker label="By technology" />
 
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
+            {/* Both halves counted off the same array the ledger renders,
+                so the heading cannot say nine over eleven rows again. */}
             <Lines
               as="h2"
               id="guides-title"
-              lines={['Nine technologies.', 'Nine honest limits.']}
+              lines={[
+                `${NumberWord(GUIDE_COUNT)} technologies.`,
+                `${NumberWord(GUIDE_COUNT)} honest limits.`,
+              ]}
             />
             <Rv delay={0.18}>
               <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">

@@ -4,6 +4,7 @@ import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise, type DisplayLine } from '../../components/homepage/motion';
 import { Btn, InlineLink, Marker, Section, Shell } from '../../components/homepage/primitives';
 import { HIRE, TECH_HIRE } from '../../lib/hire';
+import { NumberWord } from '../../lib/numbers';
 import { hireSchema, type Crumb } from '../../lib/schema';
 import { OG_HIRE, SITE_URL } from '../../lib/site';
 import { TECHNOLOGIES_BY_SLUG, techHref } from '../../lib/technology';
@@ -23,7 +24,7 @@ import '../home.css';
  *   04 Three models  advisory, defined work, ongoing
  *   05 How it starts the four steps
  *   06 The facts     what is actually verifiable, and nothing more
- *   07 Platforms     the nine technologies, each with its own hire section
+ *   07 Platforms     the technologies, each with its own hire section
  *   08 FAQ           open text, because the schema has to match it
  *   09 Final CTA
  *
@@ -100,8 +101,9 @@ function Head({
 }
 
 export default function Hire() {
-  /* The nine technologies, resolved through their hire sections so this list
-     and those sections cannot describe a different set of platforms. */
+  /* The technologies, resolved through their hire sections so this list
+     and those sections cannot describe a different set of platforms. The
+     count below is read off the result for the same reason. */
   const platforms = Object.values(TECH_HIRE)
     .map((h) => ({ hire: h, tech: TECHNOLOGIES_BY_SLUG[h.slug] }))
     .filter((p) => Boolean(p.tech));
@@ -285,7 +287,7 @@ export default function Hire() {
       </Section>
 
       {/* ── 07 Platforms ────────────────────────────────────────────
-          The nine technologies, each linking to its own hire section rather
+          The technologies, each linking to its own hire section rather
           than to the top of the page, so the reader lands on the platform
           argument they were looking for. */}
       <Section id="platforms" labelledBy="platforms-title">
@@ -294,7 +296,7 @@ export default function Hire() {
             label="Platforms"
             id="platforms-title"
             lines={['What this is', 'hired for.']}
-            lede="Nine technologies with a real delivery record behind them. Anything outside this list would mean charging you to learn it, which is said in the first conversation rather than after."
+            lede={`${NumberWord(platforms.length)} technologies with a real delivery record behind them. Anything outside this list would mean charging you to learn it, which is said in the first conversation rather than after.`}
           />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
             {platforms.map(({ hire, tech }, i) => (

@@ -2,7 +2,13 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { GUIDES, GUIDE_GROUPS, GUIDE_QUESTIONS, type GuideGroup } from '../../lib/expertise-guides';
+import {
+  GUIDES,
+  GUIDE_GROUPS,
+  GUIDE_QUESTIONS,
+  type GuideCard,
+  type GuideGroup,
+} from '../../lib/expertise-guides';
 import { techHref } from '../../lib/technology';
 
 /**
@@ -45,6 +51,15 @@ import { techHref } from '../../lib/technology';
  * its own focus ring; the only other target in the row is the guide link
  * in the opened body, so there is no nested-interactive problem.
  */
+/**
+ * Where a guide's page is.
+ *
+ * Ten of the twelve are technology pages at the root and resolve from the
+ * slug; Generative AI is covered by a service page, so it carries its own.
+ * The row does not care which, and neither should a reader.
+ */
+const guideHref = (g: GuideCard) => g.href ?? techHref(g.slug);
+
 export function GuideLedger() {
   const [group, setGroup] = useState<GuideGroup | 'all'>('all');
   const shown = GUIDES.filter((g) => group === 'all' || g.group === group);
@@ -75,8 +90,12 @@ export function GuideLedger() {
           <li key={g.slug}>
             <details className="yr-gl-row">
               <summary className="yr-gl-sum">
+                {/* The row's position in the WHOLE list, not in the
+                    filtered one. Filtering to three rows numbered 06, 07
+                    and 08 says which three of the twelve they are;
+                    renumbering them 01, 02, 03 would say nothing. */}
                 <span aria-hidden="true" className="yr-gl-n">
-                  {g.num}
+                  {String(GUIDES.indexOf(g) + 1).padStart(2, '0')}
                 </span>
 
                 <span className="yr-gl-id">
@@ -116,7 +135,7 @@ export function GuideLedger() {
                 </dl>
 
                 <p className="yr-gl-go">
-                  <Link href={techHref(g.slug)}>Read the {g.name} guide →</Link>
+                  <Link href={guideHref(g)}>Read the {g.name} guide →</Link>
                 </p>
               </div>
             </details>
