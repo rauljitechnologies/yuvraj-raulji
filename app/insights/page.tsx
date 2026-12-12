@@ -154,7 +154,7 @@ export default function Insights() {
                   {featured.title}
                 </Link>
               </h3>
-              <p className="mt-block max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
+              <p className="mt-block max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
                 {featured.summary}
               </p>
               <p className="mt-block font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-faint">
@@ -176,7 +176,7 @@ export default function Insights() {
           <div className="mb-head flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
             <Lines as="h2" id="archive-title" lines={['Everything,', 'by subject.']} />
             <Rise delay={0.18} className="max-w-[420px]">
-              <p className="m-0 font-manrope text-[15px] font-light leading-[1.7] text-ink/55">
+              <p className="m-0 font-manrope text-[15px] font-light leading-[1.7] text-ink-muted">
                 {ALL_WRITING.length} pieces, newest first. The filters are the subjects that have
                 writing behind them, so none of them returns an empty page.
               </p>

@@ -71,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/55';
+  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
 export default function RemoteWork() {
   return (
@@ -125,7 +125,7 @@ export default function RemoteWork() {
                   {f.value}
                 </dd>
                 {f.note ? (
-                  <dd className="m-0 mt-tight max-w-[46ch] font-manrope text-[14px] font-light leading-[1.6] text-ink/50">
+                  <dd className="m-0 mt-tight max-w-[46ch] font-manrope text-[14px] font-light leading-[1.6] text-ink-muted">
                     {f.note}
                   </dd>
                 ) : null}
@@ -142,7 +142,7 @@ export default function RemoteWork() {
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="engagement-title" lines={['Seven ways', 'to work together.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
                 You do not have to pick one. Describe the work and I will tell you which fits,
                 including when the cheapest option is the right one.
               </p>
@@ -214,7 +214,7 @@ export default function RemoteWork() {
                 {REMOTE.industries.map((s) => (
                   <li
                     key={s}
-                    className="border-b border-line py-3 font-manrope text-[15px] font-light leading-[1.5] text-ink/55"
+                    className="border-b border-line py-3 font-manrope text-[15px] font-light leading-[1.5] text-ink-muted"
                   >
                     {s}
                   </li>
@@ -230,7 +230,7 @@ export default function RemoteWork() {
                     </li>
                   ))}
                 </ul>
-                <p className="m-0 mt-item max-w-[46ch] font-manrope text-[15px] font-light leading-[1.7] text-ink/50">
+                <p className="m-0 mt-item max-w-[46ch] font-manrope text-[15px] font-light leading-[1.7] text-ink-muted">
                   The short list. The{' '}
                   <Link
                     href="/expertise/"
@@ -253,7 +253,7 @@ export default function RemoteWork() {
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="start-title" lines={['Four steps,', 'no charge for any.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
                 No follow-up sequence afterwards either. If the scope says you do not need the
                 work, that is the end of it.
               </p>
@@ -272,7 +272,7 @@ export default function RemoteWork() {
                 <h3 className="m-0 mt-item font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
                   {p.title}
                 </h3>
-                <p className="m-0 mt-tight font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
+                <p className="m-0 mt-tight font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                   {p.body}
                 </p>
               </Rise>
@@ -293,7 +293,7 @@ export default function RemoteWork() {
                   {s.value.replace('+', '')}
                   {s.value.includes('+') && <span className="text-accent">+</span>}
                 </dd>
-                <dt className="m-0 mt-3 font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.18em] text-ink/55">
+                <dt className="m-0 mt-3 font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.18em] text-ink-muted">
                   {s.label}
                 </dt>
               </Rise>

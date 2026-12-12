@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/55';
+  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
 const hasArtwork = certImageAvailable();
 
@@ -95,7 +95,7 @@ export default function Certifications() {
                     <p className="m-0 mt-item font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.2em] text-accent-bright">
                       {f.completed}
                     </p>
-                    <p className="m-0 mt-tight font-manrope text-[14px] font-light leading-[1.6] text-ink/45">
+                    <p className="m-0 mt-tight font-manrope text-[14px] font-light leading-[1.6] text-ink-muted">
                       Original certificate available on request.
                     </p>
                   </div>
@@ -123,7 +123,7 @@ export default function Certifications() {
                       <dt className="m-0 font-manrope text-[17px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
                         {t.name}
                       </dt>
-                      <dd className="m-0 mt-2 max-w-[56ch] font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
+                      <dd className="m-0 mt-2 max-w-[56ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                         {t.body}
                       </dd>
                     </div>
@@ -134,7 +134,7 @@ export default function Certifications() {
               {/* The honest caveat about dates, stated rather than left for a
                   reader to work out from the timestamps. */}
               <Rise delay={0.32} className="mt-grid">
-                <p className="m-0 max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[15px] font-light leading-[1.7] text-ink/50">
+                <p className="m-0 max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[15px] font-light leading-[1.7] text-ink-muted">
                   {f.applied}
                 </p>
               </Rise>
@@ -150,7 +150,7 @@ export default function Certifications() {
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="all-title" lines={['Everything', 'on the record.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[54ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/55">
+              <p className="m-0 max-w-[54ch] font-manrope text-[16px] font-light leading-[1.7] text-ink-muted">
                 {CERTS.verificationNote}
               </p>
             </Rise>
@@ -180,7 +180,7 @@ export default function Certifications() {
                       c.name
                     )}
                   </p>
-                  <p className="m-0 mt-1.5 font-mono text-eyebrow uppercase leading-[1.5] tracking-[0.16em] text-ink/45">
+                  <p className="m-0 mt-1.5 font-mono text-eyebrow uppercase leading-[1.5] tracking-[0.16em] text-ink-muted">
                     {c.issuer}
                   </p>
                 </div>

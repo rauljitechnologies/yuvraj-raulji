@@ -222,7 +222,7 @@ export default function ExpertiseHub() {
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
             <Lines as="h2" id="stack-title" lines={['Seven categories.', 'No percentage bars.']} />
             <Rv delay={0.18}>
-              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
+              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
                 What the work in each category actually consists of, and where it sits in the
                 record. A skill rated out of a hundred tells you nothing about what the missing
                 part is.
@@ -302,7 +302,7 @@ export default function ExpertiseHub() {
               ]}
             />
             <Rv delay={0.18}>
-              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
+              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
                 {EXPERTISE_HUB.body}
               </p>
             </Rv>
@@ -337,7 +337,7 @@ export default function ExpertiseHub() {
               lines={['Decisions before code.', 'Ownership after launch.']}
             />
             <Rv delay={0.18}>
-              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
+              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
                 Three shapes of engagement for a team that needs one accountable owner rather
                 than a handoff between vendors.
               </p>

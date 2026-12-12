@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/55';
+  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
 /* Resolved once at build time, in a server component, and threaded into both
    the schema and the markup so the two can never disagree about whether the
@@ -144,7 +144,7 @@ export default function Resume() {
                 {!available ? (
                   /* Honest, and specific about what to do instead. It is not an
                      apology: this page is the complete record either way. */
-                  <p className="m-0 mt-item max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[15px] font-light leading-[1.7] text-ink/50">
+                  <p className="m-0 mt-item max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[15px] font-light leading-[1.7] text-ink-muted">
                     This page is the current version of the record. If you need it as a file for an
                     applicant tracking system, email me and I will send it straight back.
                   </p>
@@ -157,7 +157,7 @@ export default function Resume() {
               <dl className="m-0 mt-tight border-t border-line">
                 {RESUME.contact.map((c) => (
                   <div key={c.label} className="flex flex-wrap items-baseline gap-x-4 border-b border-line py-3.5">
-                    <dt className="font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.18em] text-ink/45">
+                    <dt className="font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.18em] text-ink-muted">
                       {c.label}
                     </dt>
                     <dd className="m-0 ml-auto font-manrope text-[15px] font-light leading-[1.4] text-ink/75">
@@ -201,12 +201,12 @@ export default function Resume() {
                       {r.period}
                     </p>
                     {r.current ? (
-                      <p className="m-0 mt-2.5 font-mono text-eyebrow uppercase leading-none tracking-[0.18em] text-ink/45">
+                      <p className="m-0 mt-2.5 font-mono text-eyebrow uppercase leading-none tracking-[0.18em] text-ink-muted">
                         Current
                       </p>
                     ) : null}
                     {r.location ? (
-                      <p className="m-0 mt-2.5 font-mono text-eyebrow uppercase leading-[1.5] tracking-[0.14em] text-ink/45">
+                      <p className="m-0 mt-2.5 font-mono text-eyebrow uppercase leading-[1.5] tracking-[0.14em] text-ink-muted">
                         {r.location}
                       </p>
                     ) : null}
@@ -279,7 +279,7 @@ export default function Resume() {
                     key={g.group}
                     className="grid gap-x-8 gap-y-3 border-b border-line py-6 sm:grid-cols-[11rem_1fr]"
                   >
-                    <dt className="m-0 font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.16em] text-ink/55">
+                    <dt className="m-0 font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.16em] text-ink-muted">
                       {g.group}
                     </dt>
                     <dd className="m-0">
@@ -304,7 +304,7 @@ export default function Resume() {
                     <dt className="m-0 font-manrope text-[16px] font-light leading-[1.5] text-ink/75">
                       {e.qualification}
                     </dt>
-                    <dd className="m-0 mt-1.5 font-mono text-eyebrow uppercase leading-none tracking-[0.16em] text-ink/45">
+                    <dd className="m-0 mt-1.5 font-mono text-eyebrow uppercase leading-none tracking-[0.16em] text-ink-muted">
                       {e.period}
                     </dd>
                   </div>
@@ -333,7 +333,7 @@ export default function Resume() {
                         c.name
                       )}
                     </dt>
-                    <dd className="m-0 mt-1.5 font-mono text-eyebrow uppercase leading-none tracking-[0.16em] text-ink/45">
+                    <dd className="m-0 mt-1.5 font-mono text-eyebrow uppercase leading-none tracking-[0.16em] text-ink-muted">
                       {c.issuer}
                       {c.date ? ` | ${c.date}` : ''}
                     </dd>

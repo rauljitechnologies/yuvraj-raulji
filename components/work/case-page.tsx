@@ -44,9 +44,9 @@ const accentLastLine = (lines: readonly string[]): readonly DisplayLine[] =>
   lines.map((text, i) => (i === lines.length - 1 ? { text, accent: true } : text));
 
 const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/55';
+  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
-const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink/55';
+const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink-muted';
 
 function Head({ label, id, lines }: { label: string; id: string; lines: readonly string[] }) {
   return (
@@ -302,7 +302,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
                       <h4 className="m-0 max-w-[30ch] font-manrope text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
                         {p.title}
                       </h4>
-                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
+                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                         {p.excerpt}
                       </p>
                       <p className={`${LABEL} self-center whitespace-nowrap`}>{p.readTime}</p>

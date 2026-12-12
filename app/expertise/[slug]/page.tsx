@@ -91,7 +91,7 @@ const LABEL =
   'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-faint';
 
 /* One body size, so eight sections cannot drift into eight body sizes. */
-const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink/50';
+const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink-muted';
 
 function Head({
   label,
@@ -345,7 +345,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                           {w.name}
                         </a>
                       </h3>
-                      <p className="m-0 mt-4 font-manrope text-[15px] font-light leading-[1.65] text-ink/50">
+                      <p className="m-0 mt-4 font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                         {w.summary}
                       </p>
                       {w.outcome ? (
@@ -441,23 +441,22 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
               this same array. */}
           <dl className="m-0 border-t border-line">
             {pillar.faqs.map((f, i) => (
-              <div key={f.q} className="border-b border-line">
-                <Rise
-                  delay={Math.min(i, 3) * 0.05}
-                  className="grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[44px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[52px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
+              <Rise
+                key={f.q}
+                delay={Math.min(i, 3) * 0.05}
+                className="border-b border-line grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[44px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[52px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
+              >
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <dt className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
-                    {f.q}
-                  </dt>
-                  <dd className={`m-0 max-w-[66ch] ${BODY}`}>{f.a}</dd>
-                </Rise>
-              </div>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <dt className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
+                  {f.q}
+                </dt>
+                <dd className={`m-0 max-w-[66ch] ${BODY}`}>{f.a}</dd>
+              </Rise>
             ))}
           </dl>
         </Shell>

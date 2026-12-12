@@ -66,7 +66,7 @@ export const metadata: Metadata = {
 };
 
 const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/55';
+  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
 export default function Services() {
   return (
@@ -107,7 +107,7 @@ export default function Services() {
               lines={[`${SERVICE_COUNT_WORD_CAP} services,`, 'each its own page.']}
             />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
                 Each page carries the problems it solves, what gets built, the technologies, the
                 delivery process and the questions that come up. Each also says what it is not.
               </p>
@@ -124,7 +124,7 @@ export default function Services() {
                   <h3 className="m-0 mt-item max-w-[22ch] font-manrope text-[clamp(19px,2vw,25px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent-bright">
                     {sp.label}
                   </h3>
-                  <p className="m-0 mt-tight max-w-[44ch] font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
+                  <p className="m-0 mt-tight max-w-[44ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                     {sp.lede}
                   </p>
                 </Link>
@@ -218,7 +218,7 @@ export default function Services() {
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="index-title" lines={['The full index,', 'platform by platform.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
                 Eleven platform pages, and the individual services under each. If you already know
                 what you need, it is faster to go straight there.
               </p>

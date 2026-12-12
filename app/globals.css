@@ -209,7 +209,7 @@
     --focus: var(--primary-bright);
 
     /* The three alpha-channel aliases the pre-existing utilities compile
-       against: `text-ink/45`, `border-accent/30`, `text-ground/60` and the
+       against: `text-ink-muted`, `border-accent/30`, `text-ground/60` and the
        18 others like them. Each mirrors the semantic colour above it. */
     --text-rgb: var(--off-white-rgb);
     --bg-rgb: var(--ink-rgb);

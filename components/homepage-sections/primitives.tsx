@@ -85,7 +85,7 @@ export function SectionLabel({
       <span aria-hidden="true" className="h-px w-5 shrink-0 bg-accent" />
       <span
         className={`font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.3em] ${
-          tone === 'light' ? 'text-ground/55' : 'text-ink/55'
+          tone === 'light' ? 'text-ground/55' : 'text-ink-muted'
         }`}
       >
         {children}

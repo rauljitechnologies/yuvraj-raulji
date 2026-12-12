@@ -172,7 +172,7 @@ export function ContactModal() {
                 <br />
                 <span className="text-ink/40">Conversation</span>
               </h2>
-              <p className="text-[.88rem] leading-[1.8] text-ink/55 max-w-[300px]">
+              <p className="text-[.88rem] leading-[1.8] text-ink-muted max-w-[300px]">
                 Tell me what is in front of you and what it is costing. I read every message myself
                 and reply within 24 hours on IST business days.
               </p>

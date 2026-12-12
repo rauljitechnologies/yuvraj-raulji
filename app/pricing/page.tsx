@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/55';
+  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
 export default function Pricing() {
   return (
@@ -173,7 +173,7 @@ export default function Pricing() {
                         {/* The disqualifier, per model. It is what stops the
                             five cards reading as five ways to sell the same
                             thing, and it is the sentence that earns the rest. */}
-                        <p className="m-0 mt-item max-w-[48ch] border-l-2 border-line pl-5 font-manrope text-[15px] font-light leading-[1.65] text-ink/45">
+                        <p className="m-0 mt-item max-w-[48ch] border-l-2 border-line pl-5 font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                           <span className="text-ink/70">Not for: </span>
                           {m.notFor}
                         </p>
@@ -194,7 +194,7 @@ export default function Pricing() {
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="process-title" lines={['Four steps', 'to a real number.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
                 No charge for any of it, and no follow-up sequence afterwards. If the scope says
                 you do not need the work, that is the end of it.
               </p>
@@ -213,7 +213,7 @@ export default function Pricing() {
                 <h3 className="m-0 mt-item font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
                   {p.title}
                 </h3>
-                <p className="m-0 mt-tight font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
+                <p className="m-0 mt-tight font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                   {p.body}
                 </p>
               </Rise>

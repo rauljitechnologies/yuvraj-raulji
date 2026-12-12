@@ -42,8 +42,8 @@ import { Rise } from '../homepage/motion';
  * instead of having to go and find out.
  */
 
-const dt = 'font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/55';
-const dd = 'm-0 mt-2.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/55';
+const dt = 'font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
+const dd = 'm-0 mt-2.5 font-manrope text-[15px] font-light leading-[1.6] text-ink-muted';
 
 export function WorkCases() {
   const [active, setActive] = useState<WorkFilter>('all');
@@ -78,7 +78,7 @@ export function WorkCases() {
 
       <p
         aria-live="polite"
-        className="mt-5 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.24em] text-ink/55"
+        className="mt-5 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.24em] text-ink-muted"
       >
         {shown.length === 0
           ? `No case studies under ${activeLabel}`
@@ -94,7 +94,7 @@ export function WorkCases() {
         <div className="mt-block border border-ink/10 bg-surface p-8 sm:p-10">
           <p className="m-0 max-w-[34ch] font-manrope text-[clamp(20px,2.2vw,28px)] font-light leading-[1.25] tracking-[-0.02em] text-ink/80">
             Nothing published here yet.{' '}
-            <span className="text-ink/55">
+            <span className="text-ink-muted">
               When an engagement in this discipline has a measured outcome, it appears on this page
               and not before.
             </span>

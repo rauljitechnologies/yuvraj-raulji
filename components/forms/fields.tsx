@@ -63,7 +63,7 @@ const TONE = {
     placeholder: 'placeholder:text-ink/35',
     chevron: '%23f5f3ee',
     selectBg: 'bg-ground',
-    hint: 'text-ink/45',
+    hint: 'text-ink-muted',
   },
   paper: {
     label: 'text-ground/70',

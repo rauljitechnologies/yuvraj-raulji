@@ -134,6 +134,24 @@
      does not. */
   --display-grad-1: linear-gradient(96deg, #d92d3a 0%, #e8402f 52%, #f97316 100%);
   --display-grad-2: linear-gradient(100deg, var(--accent-bright), var(--accent));
+
+  /* ── Geometry, off the homepage ────────────────────────────────
+     `--mh-r-card`, `--mh-r-tile` and `--mh-shadow` from app/mh.css,
+     restated because that file is the homepage's scope and is not
+     loaded on the other 88 routes. The shadow is declared twice a
+     few lines down because it has to be: on charcoal it is black at
+     70%, on ivory it is the near-black ink at 25%, and one value
+     gives you either a smudge or nothing. */
+  --r-card: clamp(10px, 1vw, 12px);
+  --r-tile: clamp(8px, 0.8vw, 10px);
+  --shadow: 0 10px 30px -18px rgb(0 0 0 / 70%);
+  --shadow-lift: 0 30px 70px -44px rgb(0 0 0 / 85%);
+  --grid-gap: clamp(14px, 1.4vw, 20px);
+}
+
+:root:not([data-theme='dark']) .yr-page {
+  --shadow: 0 10px 30px -18px rgb(11 13 18 / 25%);
+  --shadow-lift: 0 30px 70px -44px rgb(11 13 18 / 45%);
 }
 
 /* The interior ground, and the interior face.
@@ -199,7 +217,7 @@
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   line-height: 1;
-  color: rgb(var(--text-rgb) / 0.55);
+  color: var(--text-muted);
 }
 
 /* ── Display type ────────────────────────────────────────────────
@@ -407,7 +425,7 @@
   letter-spacing: 0.24em;
   text-transform: uppercase;
   line-height: 1.5;
-  color: rgb(var(--text-rgb) / 0.55);
+  color: var(--text-muted);
 }
 
 /* Eyebrow variant that carries the red. --accent-bright, never --accent:
@@ -1386,3 +1404,80 @@ a:focus-visible .yr-frame::after {
    reads as a second border a few pixels inside the first. Keeping the
    two-axis dissolve lets the photograph melt into the plate, and the
    plate supplies the shape the ivory ground cannot. */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE CARD GRIDS, CONVERTED TO THE HOMEPAGE'S CARD LANGUAGE
+   ══════════════════════════════════════════════════════════════════════════
+
+   ── What was different ──────────────────────────────────────────────────
+
+   The homepage is built out of separated cards: a 10-12px radius, a
+   hairline border, a soft shadow, and air between them. The other 88 routes
+   were built out of the opposite thing — cells butted together over a 1px
+   gap, with a bordered parent painted in the rule colour showing through as
+   hairlines. Flat, no radius, no shadow, no air. Both are defensible and
+   the site was running both, which is the thing that made an interior page
+   read as a different site even after the type was fixed.
+
+   The owner asked for the homepage's design everywhere, so these grids take
+   the homepage's geometry.
+
+   ── Why this is one rule and not 47 class strings ───────────────────────
+
+   `gap-px border border-line bg-line` appears on 47 grid containers across
+   16 files, with a different `grid-cols` on nearly every one and a cell
+   padding that varies per section. Editing all of that by hand is 100
+   string replacements across templates covering 89 routes, none of which
+   can be eyeballed, to express ONE decision.
+
+   `.gap-px.bg-line` matches exactly those containers and nothing else:
+   `bg-line` alone is used as a hairline ground in a few other places, and
+   `gap-px` alone is used for tight stacks, but the pair is only ever this
+   pattern. So the decision is written once, it is reversible in one place,
+   and no template had to be touched to make it.
+
+   Unlayered, so it beats the Tailwind utilities it is overriding: utilities
+   live in `@layer utilities` and an unlayered rule wins over every layer
+   regardless of specificity.
+
+   ── Why the cell is matched two levels deep ─────────────────────────────
+
+   Half of these grids paint the cell on the direct child and half wrap it
+   in an `<li class="flex">` with the painted element inside, because the
+   wrapper is what the reveal animation needs to be. Matching the element
+   that actually carries the ground — `bg-surface` or `bg-[var(--bg)]` — at
+   either depth puts the border on the thing a reader sees as the card, and
+   leaves the wrapper transparent, which is what it already was.
+
+   It also removes a bug nobody filed: a grid whose last row is short used
+   to show the parent's rule colour as an empty grey cell. With the parent
+   transparent there is nothing there to see. */
+
+.yr-page .gap-px.bg-line {
+  gap: var(--grid-gap);
+  border-width: 0;
+  background: transparent;
+}
+
+.yr-page .gap-px.bg-line > .bg-surface,
+.yr-page .gap-px.bg-line > .bg-\[var\(--bg\)\],
+.yr-page .gap-px.bg-line > * > .bg-surface,
+.yr-page .gap-px.bg-line > * > .bg-\[var\(--bg\)\] {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+/* The lift is the homepage's shadow rather than a translate. Several of
+   these grids already animate `transform` on hover, and a card that moves
+   AND casts is two answers to one question; the transform stays where a
+   template asks for it and the shadow is added under it. */
+.yr-page .gap-px.bg-line > .bg-surface:hover,
+.yr-page .gap-px.bg-line > .bg-\[var\(--bg\)\]:hover,
+.yr-page .gap-px.bg-line > * > .bg-surface:hover,
+.yr-page .gap-px.bg-line > * > .bg-\[var\(--bg\)\]:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}

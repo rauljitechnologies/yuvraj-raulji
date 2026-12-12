@@ -82,7 +82,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/55';
+  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
 export default async function ServiceDetail({ params }: Props) {
   const { slug } = await params;
@@ -172,7 +172,7 @@ export default async function ServiceDetail({ params }: Props) {
               */}
               <Rise delay={0.2} className="mt-grid">
                 <h3 className={LABEL}>What this page is not</h3>
-                <p className="m-0 mt-tight max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[16px] font-light leading-[1.7] text-ink/55">
+                <p className="m-0 mt-tight max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[16px] font-light leading-[1.7] text-ink-muted">
                   {service.boundary.body}
                 </p>
                 <div className="mt-item">
@@ -203,7 +203,7 @@ export default async function ServiceDetail({ params }: Props) {
                 <h3 className="m-0 max-w-[36ch] font-manrope text-[clamp(18px,1.9vw,24px)] font-semibold leading-[1.25] tracking-[-0.02em]">
                   {c.symptom}
                 </h3>
-                <p className="m-0 mt-item max-w-[48ch] font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
+                <p className="m-0 mt-item max-w-[48ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                   {c.impact}
                 </p>
               </Rise>
@@ -315,13 +315,13 @@ export default async function ServiceDetail({ params }: Props) {
               {cases.map((w, i) => (
                 <Rise key={w.id} as="li" delay={Math.min(i, 3) * 0.05} className="bg-[var(--bg)]">
                   <Link href={w.href} className="group flex h-full flex-col p-card">
-                    <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/45">
+                    <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted">
                       {w.category}
                     </span>
                     <h3 className="m-0 mt-item font-manrope text-[clamp(18px,1.9vw,24px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent-bright">
                       {w.name}
                     </h3>
-                    <p className="m-0 mt-tight max-w-[44ch] font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
+                    <p className="m-0 mt-tight max-w-[44ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                       {w.summary}
                     </p>
                     <ul className="m-0 mt-auto flex list-none flex-wrap gap-2 p-0 pt-item">
@@ -398,7 +398,7 @@ export default async function ServiceDetail({ params }: Props) {
                       empty one. All seventeen pages carry a note on every
                       link today. */}
                   {r.note ? (
-                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
+                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                       {r.note}
                     </p>
                   ) : null}

@@ -140,7 +140,7 @@ export default function MagentoShopifyMigration() {
             </p>
           </Rise>
           <Rise delay={0.12} className="mt-block border-t border-line pt-7">
-            <p className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/55">
+            <p className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted">
               Usually the right move for
             </p>
             <ul className="m-0 mt-4 flex list-none flex-col gap-2 p-0">

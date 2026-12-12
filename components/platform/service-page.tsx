@@ -60,9 +60,9 @@ const accentLastLine = (lines: readonly string[]): readonly DisplayLine[] =>
   lines.map((text, i) => (i === lines.length - 1 ? { text, accent: true } : text));
 
 const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink/55';
+  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
-const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink/55';
+const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink-muted';
 
 function Head({
   label,
@@ -371,7 +371,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                   {o.context ? (
                     <div className="mt-auto pt-6">
                       <h4 className={`${LABEL} mb-2 block`}>Where this came from</h4>
-                      <p className="m-0 font-manrope text-[14px] font-light leading-[1.6] text-ink/55">
+                      <p className="m-0 font-manrope text-[14px] font-light leading-[1.6] text-ink-muted">
                         {o.context}
                       </p>
                     </div>
@@ -396,23 +396,22 @@ export function ServicePage({ service }: { service: PlatformService }) {
           <Head label="Questions" id="faq-title" lines={['What people ask', 'before starting.']} />
           <dl className="m-0 border-t border-line">
             {service.faqs.map((f, i) => (
-              <div key={f.q} className="border-b border-line">
-                <Rise
-                  delay={Math.min(i, 3) * 0.05}
-                  className="grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[44px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[52px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
+              <Rise
+                key={f.q}
+                delay={Math.min(i, 3) * 0.05}
+                className="border-b border-line grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[44px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[52px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
+              >
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <dt className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
-                    {f.q}
-                  </dt>
-                  <dd className={`m-0 max-w-[66ch] ${BODY}`}>{f.a}</dd>
-                </Rise>
-              </div>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <dt className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
+                  {f.q}
+                </dt>
+                <dd className={`m-0 max-w-[66ch] ${BODY}`}>{f.a}</dd>
+              </Rise>
             ))}
           </dl>
         </Shell>
@@ -439,7 +438,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                     </InlineLink>
                   </h3>
                   {r.note ? (
-                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
+                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                       {r.note}
                     </p>
                   ) : null}
@@ -461,7 +460,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                       <h4 className="m-0 max-w-[30ch] font-manrope text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
                         {p.title}
                       </h4>
-                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
+                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
                         {p.excerpt}
                       </p>
                       <p className={`${LABEL} self-center whitespace-nowrap`}>{p.readTime}</p>

@@ -199,7 +199,7 @@ export function PageHero({
         {eyebrow ? (
           <Eager as="div" className="mb-item flex items-center gap-3.5">
             <span aria-hidden="true" className="h-px w-11 bg-accent" />
-            <span className="font-mono text-eyebrow font-medium uppercase leading-[1.6] tracking-[0.3em] text-ink/55">
+            <span className="font-mono text-eyebrow font-medium uppercase leading-[1.6] tracking-[0.3em] text-ink-muted">
               {eyebrow}
             </span>
           </Eager>
