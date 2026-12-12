@@ -36,9 +36,21 @@
  * Copy in this file avoids em-dashes on purpose.
  */
 
+import type { IconName } from '../components/ui/icons';
+
 export interface CapabilityGroup {
   /** Category name, as the brief names it. */
   group: string;
+  /**
+   * The card's glyph, from the site's own 14-icon set.
+   *
+   * Held here rather than mapped in the template, so the seven cards cannot
+   * fall out of step with the seven categories when one is added or reordered,
+   * and so the choice is reviewable next to the category it labels. The names
+   * resolve against `IconName` in components/ui/icons.tsx, which is a union:
+   * a glyph that does not exist fails typecheck rather than rendering empty.
+   */
+  icon: IconName;
   /** What work in this category actually consists of. Never a rating. */
   description: string;
   items: readonly string[];
@@ -54,6 +66,7 @@ export interface CapabilityGroup {
 export const CAPABILITIES: readonly CapabilityGroup[] = [
   {
     group: 'Magento & Adobe Commerce',
+    icon: 'magento',
     description:
       'Building inside the platform rather than around it: modules written through the plugin and preference system so an upgrade does not become a project, multi-store structures where shared logic is genuinely shared, and B2B account hierarchies with the approval chains a real procurement process needs.',
     items: [
@@ -72,6 +85,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
   },
   {
     group: 'Shopify & Shopify Plus',
+    icon: 'shopify',
     description:
       'Theme architecture structured so a merchandiser can work without a developer, private and custom apps on the Admin and Storefront APIs, and checkout extensibility through the supported extension points rather than through script injection that breaks on the next platform update.',
     items: [
@@ -90,6 +104,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
   },
   {
     group: 'Frontend',
+    icon: 'web',
     description:
       'Rendering strategy chosen per route against what the data actually does, rather than one strategy applied everywhere. Static for a catalogue, incremental for what changes, server-rendered for what is personal, with Core Web Vitals treated as an acceptance criterion carrying a number.',
     items: [
@@ -105,6 +120,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
   },
   {
     group: 'Backend',
+    icon: 'architecture',
     description:
       'The services behind a storefront and the contracts between them. API design that is versioned, documented and authenticated properly, built for the consumers that exist rather than every consumer that might.',
     items: ['PHP', 'Node.js', 'GraphQL', 'REST APIs', 'MySQL', 'PostgreSQL', 'MongoDB'],
@@ -114,6 +130,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
   },
   {
     group: 'Infrastructure & DevOps',
+    icon: 'server',
     description:
       'Where a commerce platform stops being code and starts being a running system. Caching layers, search, queues and the release process, with the part that matters written down so a deploy is not something only one person can do.',
     items: [
@@ -136,6 +153,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
   },
   {
     group: 'Generative AI',
+    icon: 'generative',
     description:
       'Applied to the problems that are genuinely language problems: catalogue content at a scale no copywriter can match, assistants grounded in your own product data rather than in a model’s memory, and the operational steps that are really text moving between systems. Certified with IBM and AcceleratorX in November 2026.',
     items: [
@@ -155,6 +173,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
   },
   {
     group: 'Measurement',
+    icon: 'analytics',
     description:
       'Instrumenting what the business needs to decide with, rather than what is easy to collect. Event schemas defined before the dashboard, so two departments stop disagreeing about what a conversion is.',
     items: ['GA4', 'Google Tag Manager', 'dataLayer', 'MoEngage', 'WebEngage', 'Technical SEO'],

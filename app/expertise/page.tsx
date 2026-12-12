@@ -1,16 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Breadcrumbs, Page } from '../../components/chrome/page';
 import { TechnologyEcosystem } from '../../components/relocated';
-import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Marker, Section, Shell, Tag } from '../../components/homepage/primitives';
+import { Lines } from '../../components/homepage/motion';
+import { Eager, Rv, RvGroup, RvItem } from '../../components/homepage-sections/rv';
+import { Btn, Marker, Section, Shell } from '../../components/homepage/primitives';
 import { ContactButton } from '../../components/homepage/contact-button';
+import { Icon } from '../../components/ui/icons';
+import { FitSimulator } from '../../components/expertise/fit-simulator';
+import { GuideGrid } from '../../components/expertise/guide-grid';
+import { CAPABILITIES } from '../../lib/capabilities';
 import { EXPERTISE_HUB, PILLARS, pillarHref } from '../../lib/expertise';
-import { TECHNOLOGIES, techHref } from '../../lib/technology';
 import { expertiseHubSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
-import { CAPABILITIES } from '../../lib/capabilities';
+import '../expertise.css';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -39,292 +43,390 @@ export const metadata: Metadata = {
 };
 
 /**
- * Expertise hub.
+ * The one capability category that is drawn on the ink ground.
  *
- * The index for the nine technology pages at the root of the site, plus the one
- * discipline that is not a technology.
+ * Matched by name rather than by index, because the index means two things
+ * in app/expertise.css at once: the sixth and seventh cards are the ones
+ * that take a half-row span. Reordering CAPABILITIES is a layout change as
+ * well as a content one, and a name here makes that visible instead of
+ * quietly moving the inversion onto whatever lands sixth.
+ */
+const INK_CATEGORY = 'Generative AI';
+
+/** The hero's jump row. Four anchors, matching the four section ids below. */
+const JUMPS: readonly { href: string; label: string }[] = [
+  { href: '#stack', label: '01 · The stack' },
+  { href: '#guides', label: '02 · The guides' },
+  { href: '#advisory', label: '03 · Advisory' },
+  { href: '#ecosystem', label: '04 · Ecosystem' },
+];
+
+/**
+ * The three things thirty minutes is actually for, in the closing band.
  *
- * Every card names its own limit. A visitor should be able to rule a technology
- * out from this page without opening it, which is the point of a hub: it should
- * be usable on its own rather than a menu that forces a click per row to find
- * out what is behind each label.
+ * Written as a promise about the call rather than as a sales process, which
+ * is the distinction the design draws: step three is what the reader leaves
+ * with whether or not the work is bought.
+ */
+const STEPS: readonly { k: string; title: string; body: string }[] = [
+  {
+    k: '01',
+    title: 'Bring the problem',
+    body: 'The store URL, the slow workflow, the replatforming question, or the integration that keeps breaking.',
+  },
+  {
+    k: '02',
+    title: 'We name the decision',
+    body: 'Whether the root of it is platform fit, data sync, search architecture or an undocumented process.',
+  },
+  {
+    k: '03',
+    title: 'You leave with a step',
+    body: 'One sequenced next action, whether it is built together or handed to a team you already have.',
+  },
+];
+
+/**
+ * ══════════════════════════════════════════════════════════════════════════
+ * EXPERTISE — the hub
+ * ══════════════════════════════════════════════════════════════════════════
+ *
+ * The index for the eleven technology pages at the root of the site, the
+ * seven capability categories behind them, and the three advisory pillars
+ * that sit before a technology has been chosen at all.
+ *
+ * ── The one rule the page is built on ───────────────────────────────────
+ *
+ * Every card names its own limit. A visitor should be able to rule a
+ * technology out from this page without opening it, which is the point of a
+ * hub: it should be usable on its own rather than a menu that forces a click
+ * per row to find out what is behind each label. An index where every entry
+ * is a recommendation reads as a menu; one where each entry names the case
+ * against itself reads as a point of view, and it is the fastest way to
+ * establish that this is not a vendor page.
+ *
+ * ── Ported from the owner's design, with three deliberate differences ───
+ *
+ * The page follows the standalone design he supplied ("Technology Expertise
+ * & Architectural Decisions"). Three things in it are not transcribed:
+ *
+ *   THE CHROME IS THE SITE'S. The design draws its own floating header and
+ *   its own footer. This renders through `Page`, because a nav that differs
+ *   on one route is a bug wearing a mockup.
+ *
+ *   THE BOOKING MODAL IS THE SITE'S. The design builds a second enquiry form
+ *   with its own fields and its own success state, and submits it nowhere.
+ *   Every call to action here opens the existing modal, which is already
+ *   wired to the live lead endpoint and already instrumented.
+ *
+ *   THE COPY IS THE CONTENT MODEL'S. Headings, ledes, limits and the
+ *   capability record come out of lib/, so this page and the eleven pages it
+ *   indexes cannot disagree about what a technology is for. See the note at
+ *   the top of lib/expertise-guides.ts for the one content model written for
+ *   this page specifically.
+ *
+ * Layout and styling live in app/expertise.css under the `yr-` namespace.
  */
 export default function ExpertiseHub() {
   return (
     <Page schema={expertiseHubSchema(crumbs)} active="Expertise">
-      <PageHero
-        eyebrow={EXPERTISE_HUB.eyebrow}
-        lines={EXPERTISE_HUB.h1}
-        lede={EXPERTISE_HUB.lede}
-        crumbs={crumbs}
+      {/*
+        ── The hero ──────────────────────────────────────────────────────
+
+        Not `PageHero`, which is one column: the claim needs the fit
+        simulator beside it, because the simulator is the argument the
+        headline is making and a reader who scrolls past it has only read
+        the claim. Everything else about this hero is `PageHero`'s — the
+        same top padding under the fixed nav, the same breadcrumb, the same
+        `Lines instant` headline and the same CSS-only entrance.
+
+        `Eager`, not `Rv`, for the same reason it is used there: a reveal
+        that waits on hydration leaves the first screen painted and empty
+        for seconds on a throttled phone, and this is the first screen.
+      */}
+      <section
+        aria-labelledby="page-title"
+        className="yr-section yr-section--open !pt-[118px] md:!pt-[146px]"
       >
-        <ContactButton>Discuss a project</ContactButton>
-        <Btn href="/work/" variant="ghost">
-          See the work
-        </Btn>
-      </PageHero>
+        <Shell>
+          <Breadcrumbs crumbs={crumbs} />
+
+          <div className="yr-xhero">
+            <div>
+              {/* The pill the design puts over the H1. It is in the accent
+                  rather than the live green that the availability pill
+                  elsewhere on the site uses, because this is a claim about
+                  the page and not a status. */}
+              <Eager className="yr-xhero-pill">
+                <i aria-hidden="true" />
+                Honest limits. No percentage bars.
+              </Eager>
+
+              <Lines
+                as="h1"
+                id="page-title"
+                size="1"
+                lines={EXPERTISE_HUB.h1}
+                instant
+                delay={0.08}
+              />
+
+              <Eager delay={0.28} className="mt-head">
+                <p className="yr-lede max-w-[54ch]">{EXPERTISE_HUB.lede}</p>
+              </Eager>
+
+              <Eager delay={0.4} className="mt-head flex flex-wrap gap-3 sm:gap-4">
+                <ContactButton>Discuss a project</ContactButton>
+                <Btn href="/work/" variant="ghost">
+                  See the work
+                </Btn>
+              </Eager>
+
+              {/* The jump row. The design's own device, and the one thing
+                  that makes a page this long navigable without a second
+                  sticky bar. */}
+              <Eager delay={0.5} className="yr-xjump">
+                <span>Jump to</span>
+                {JUMPS.map((j) => (
+                  <a key={j.href} href={j.href}>
+                    {j.label}
+                  </a>
+                ))}
+              </Eager>
+            </div>
+
+            <Eager delay={0.34}>
+              <FitSimulator />
+            </Eager>
+          </div>
+        </Shell>
+      </section>
 
       {/*
-        The nine technology pages, in the homepage's card grid: cells over a 1px
-        gap, a mono ordinal, the technology at display size with the accent rule
-        under it, and the limit named inside the card.
+        ── The stack ─────────────────────────────────────────────────────
 
-        The limit is here rather than only on the page it belongs to, and that
-        is deliberate. An index where every entry is a recommendation reads as a
-        menu; one where each entry names the case against itself reads as a
-        point of view, and it is the fastest way to establish that this is not a
-        vendor page.
-
-        The heading carries the link, so the anchor text is the technology name
-        and nothing else has to carry it, and `after:absolute after:inset-0`
-        stretches that one link over the whole card so the entire cell is a
-        target without a second, competing anchor in the markup.
+        Descriptions, not percentages. A skill bar reading "Magento 92%" is a
+        number with no definition behind it, and nobody can say what the
+        missing 8% is. Each category instead says what the work in it
+        consists of, and carries a figure from the verified record only where
+        one exists: a category with no measured number says nothing rather
+        than borrowing one from a neighbour, which is why four cards close on
+        a record panel and three do not.
       */}
-      {/* ── The capability matrix ───────────────────────────────────
-          First, above the technology hubs, because "what do you actually work
-          in" is the question this page gets and the hubs answer "what do you
-          consult on". It was missing entirely: nine of the technologies the
-          brief names appeared nowhere on this page.
-
-          Descriptions, not percentages. A skill bar reading "Magento 92%" is a
-          number with no definition behind it, and nobody can say what the
-          missing 8% is. Each category instead says what the work in it
-          consists of, and carries a figure from the verified record only where
-          one exists. */}
-      <Section id="stack" labelledBy="stack-title">
+      <Section id="stack" labelledBy="stack-title" className="yr-xband">
         <Shell>
           <Marker label="The stack" />
 
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
             <Lines as="h2" id="stack-title" lines={['Seven categories.', 'No percentage bars.']} />
-            <Rise delay={0.18}>
+            <Rv delay={0.18}>
               <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
                 What the work in each category actually consists of, and where it sits in the
                 record. A skill rated out of a hundred tells you nothing about what the missing
                 part is.
               </p>
-            </Rise>
+            </Rv>
           </div>
 
-          <dl className="m-0 grid list-none gap-px border border-line bg-line p-0 lg:grid-cols-2">
+          <RvGroup as="ul" className="yr-cap-grid" each={0.05}>
             {CAPABILITIES.map((c, i) => (
-              <Rise key={c.group} delay={Math.min(i, 6) * 0.04} className="bg-[var(--bg)] p-card">
-                <dt>
-                  <h3 className="m-0 font-manrope text-[clamp(19px,2vw,26px)] font-semibold leading-[1.2] tracking-[-0.02em]">
-                    {c.href ? (
-                      <Link
-                        href={c.href}
-                        className="transition-colors duration-200 hover:text-accent-bright"
-                      >
-                        {c.group}
-                      </Link>
-                    ) : (
-                      c.group
-                    )}
-                  </h3>
-                </dt>
-                <dd className="m-0">
-                  <p className="m-0 mt-item max-w-[54ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
-                    {c.description}
-                  </p>
+              <RvItem key={c.group} as="li">
+                <article
+                  className={`yr-cap ${
+                    c.group === INK_CATEGORY ? 'yr-cap--ink theme-ink' : ''
+                  }`}
+                >
+                  <div className="yr-cap-top">
+                    <div className="yr-cap-h">
+                      <span className="yr-cap-i">
+                        <Icon name={c.icon} size={20} />
+                      </span>
+                      <h3 className="yr-cap-t">
+                        {c.href ? <Link href={c.href}>{c.group}</Link> : c.group}
+                      </h3>
+                    </div>
+                    <span aria-hidden="true" className="yr-cap-n">
+                      {String(i + 1).padStart(2, '0')} / {CAPABILITIES.length}
+                    </span>
+                  </div>
 
-                  <ul className="m-0 mt-item flex list-none flex-wrap gap-2 p-0">
+                  <p className="yr-cap-d">{c.description}</p>
+
+                  <ul className="yr-cap-tags">
                     {c.items.map((it) => (
                       <li key={it}>
-                        <Tag>{it}</Tag>
+                        <span className="yr-chip">{it}</span>
                       </li>
                     ))}
                   </ul>
 
-                  {/* Printed only where the record carries a figure. A category
-                      with no verified number says nothing rather than
-                      borrowing one from a neighbour. */}
                   {c.evidence ? (
-                    <p className="m-0 mt-item max-w-[54ch] border-l-2 border-accent/40 pl-5 font-manrope text-[14px] font-light leading-[1.65] text-ink/50">
-                      {c.evidence}
-                    </p>
+                    <div className="yr-panel">
+                      <span className="yr-xk">Production record</span>
+                      <p>{c.evidence}</p>
+                    </div>
                   ) : null}
-                </dd>
-              </Rise>
+                </article>
+              </RvItem>
             ))}
-          </dl>
+          </RvGroup>
         </Shell>
       </Section>
 
-      <Section id="technology" labelledBy="technology-title">
+      {/*
+        ── The guides ────────────────────────────────────────────────────
+
+        One card per technology page, each carrying the condition to think
+        twice about and the four questions that page answers. The filter row
+        and the four questions are client-side; see components/expertise/
+        guide-grid.tsx for why the questions are a `<details>` rather than
+        the design's modal, and why filtering is state rather than a route.
+      */}
+      <Section id="guides" labelledBy="guides-title">
         <Shell>
           <Marker label="By technology" />
 
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-            <Lines as="h2" id="technology-title" lines={['Nine technologies.', 'Nine honest limits.']} />
-            <Rise delay={0.18}>
+            <Lines
+              as="h2"
+              id="guides-title"
+              lines={['Nine technologies.', 'Nine honest limits.']}
+            />
+            <Rv delay={0.18}>
               <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
                 {EXPERTISE_HUB.body}
               </p>
-            </Rise>
+            </Rv>
           </div>
 
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
-            {TECHNOLOGIES.map((t, i) => (
-              <li key={t.slug} className="flex">
-                <Rise
-                  delay={Math.min(i, 3) * 0.06}
-                  className="group relative flex w-full flex-col bg-surface p-6 transition-colors duration-300 hover:bg-[var(--bg)] sm:p-8 lg:p-10"
-                >
-                  <div className="flex items-start justify-between">
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-eyebrow font-medium text-accent-bright"
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span aria-hidden="true" className="font-mono text-h3 text-ink-faint">
-                      ↗
-                    </span>
-                  </div>
-
-                  <h3 className="mb-4 mt-item font-manrope text-[clamp(22px,2.2vw,32px)] font-semibold leading-[1.08] tracking-[-0.03em]">
-                    <a
-                      href={techHref(t.slug)}
-                      className="transition-colors duration-200 after:absolute after:inset-0 after:content-[''] group-hover:text-accent-bright"
-                    >
-                      {t.label}
-                    </a>
-                  </h3>
-
-                  <div
-                    aria-hidden="true"
-                    className="h-0.5 w-16 origin-left bg-accent transition-transform duration-500 group-hover:scale-x-[1.6]"
-                  />
-
-                  <p className="mt-6 max-w-[52ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/55">
-                    {t.description}
-                  </p>
-
-                  {/* `mt-auto` so the limit sits on the floor of every card
-                      whatever the description above it runs to, which is what
-                      keeps a two-column grid of unequal text from looking
-                      ragged along the bottom. */}
-                  <div className="mt-auto border-l border-accent/40 pl-5 pt-8">
-                    <p className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-accent-bright">
-                      Think twice when
-                    </p>
-                    <p className="m-0 mt-2.5 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
-                      {t.fit.thinkTwice[0]}.
-                    </p>
-                  </div>
-                </Rise>
-              </li>
-            ))}
-          </ul>
+          <GuideGrid />
         </Shell>
       </Section>
 
-      {/* ── The discipline ────────────────────────────────────────
-          Every card above is a technology. This is the one entry that is not:
-          the conversation that happens before a technology has been chosen, and
-          the one a fair number of these engagements should start with. It sits
-          apart from the grid because putting it inside would file a discipline
-          as a tenth platform. */}
       {/*
-        One section per pillar, and each one says which pillar it is.
+        ── Advisory ──────────────────────────────────────────────────────
 
-        This block was written for a single entry and later wrapped in a map
-        over three, which is how all three came to render `id="consulting"`,
-        `aria-labelledby="consulting-title"` and the heading "When the platform
-        is still an open question." Three consequences, all of them real: the
-        page shipped duplicate element ids, which is invalid HTML; every
-        section's `aria-labelledby` resolved to the *first* title, so a screen
-        reader announced all three as the same region; and the outline read as
-        one heading repeated three times, which told a crawler nothing about
-        what the sections contained.
+        The three entries on this page that are not technologies: the
+        conversation that happens before one has been chosen, and the two
+        kinds of ownership that start after launch. They were three full-width
+        sections, one per pillar, which gave a discipline the same weight as
+        the whole stack above it and put 2,400px between the first card and
+        the third. Three cards in a row is the design's arrangement and the
+        honest one: they are siblings, and a reader is choosing between them.
 
-        The heading is the pillar's own `h1`, which is already authored and
-        already distinct. The line it replaced was also only true of the first
-        pillar: website management and eCommerce management are not questions
-        about which platform to choose.
+        Every card closes on `wrong`, the same field the pillar's own page
+        opens with.
       */}
-      {PILLARS.map((p) => (
-        <Section key={p.slug} id={p.slug} labelledBy={`${p.slug}-title`}>
-          <Shell>
-            <Marker label={p.eyebrow} />
-            <div className="mb-head flex flex-wrap items-end justify-between gap-8">
-              <Lines as="h2" id={`${p.slug}-title`} lines={p.h1} />
-            </div>
-            <div className="grid gap-x-16 gap-y-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-              <Rise>
-                <h3 className="m-0 font-manrope text-[clamp(22px,2.2vw,32px)] font-semibold leading-[1.08] tracking-[-0.03em]">
-                  <a
-                    href={pillarHref(p.slug)}
-                    className="transition-colors duration-200 hover:text-accent-bright"
-                  >
-                    {p.label}
-                  </a>
-                </h3>
-                <div
-                  aria-hidden="true"
-                  className="mt-4 h-0.5 w-16 bg-accent"
-                />
-                <div className="mt-block flex flex-wrap gap-2">
-                  {p.stack.slice(0, 4).map((sTag) => (
-                    <Tag key={sTag}>{sTag}</Tag>
-                  ))}
-                </div>
-              </Rise>
-              <Rise delay={0.12}>
-                <p className="m-0 max-w-[56ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
-                  {p.lede}
-                </p>
-                <div className="mt-6 border-l border-accent/40 pl-5">
-                  <p className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-accent-bright">
-                    Wrong choice when
-                  </p>
-                  <p className="m-0 mt-2.5 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink/55">
-                    {p.wrong}
-                  </p>
-                </div>
-              </Rise>
-            </div>
-          </Shell>
-        </Section>
-      ))}
+      <Section id="advisory" labelledBy="advisory-title" className="yr-xband">
+        <Shell>
+          <Marker label="Advisory & ownership" />
 
-      {/* The question the index leaves a reader with, set as the homepage sets
-          a statement: one line, large and light, with the turn at 600. */}
+          <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
+            <Lines
+              as="h2"
+              id="advisory-title"
+              lines={['Decisions before code.', 'Ownership after launch.']}
+            />
+            <Rv delay={0.18}>
+              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink/55">
+                Three shapes of engagement for a team that needs one accountable owner rather
+                than a handoff between vendors.
+              </p>
+            </Rv>
+          </div>
+
+          <RvGroup as="ul" className="yr-adv" each={0.07}>
+            {PILLARS.map((p) => (
+              <RvItem key={p.slug} as="li">
+                <article className="yr-adv-card">
+                  <div className="yr-adv-top">
+                    <span className="yr-adv-k">{p.label}</span>
+                    <Icon name={p.icon} size={20} className="yr-adv-i" />
+                  </div>
+
+                  {/* The pillar's own H1, which is already written and
+                      already distinct. The line that stood here was a single
+                      string reused for all three. */}
+                  <h3>
+                    <Link href={pillarHref(p.slug)}>{p.h1.join(' ')}</Link>
+                  </h3>
+
+                  <p>{p.lede}</p>
+
+                  <ul className="yr-adv-list">
+                    {p.stack.slice(0, 4).map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+
+                  <div className="yr-panel yr-panel--warn">
+                    <span className="yr-xk">Wrong choice when</span>
+                    <p>{p.wrong}</p>
+                  </div>
+
+                  <p className="yr-adv-go">
+                    <Link href={pillarHref(p.slug)}>{p.cta} →</Link>
+                  </p>
+                </article>
+              </RvItem>
+            ))}
+          </RvGroup>
+        </Shell>
+      </Section>
+
       {/*
         The technology ecosystem, relocated from the homepage in redesign v2.
 
         It is additive rather than duplicative, which is worth stating because
         this page already carries two technology sections. `#stack` is seven
-        CAPABILITY categories (what the work consists of) and `#technology` is
-        the nine technologies that have their own hub page. Neither is a list
-        of the 32 named technologies grouped by the layer they sit in, which
-        is what this is and what a client's technical reviewer asks for.
+        CAPABILITY categories (what the work consists of) and `#guides` is the
+        eleven technologies that have their own page. Neither is a list of the
+        32 named technologies grouped by the layer they sit in, which is what
+        this is and what a client's technical reviewer asks for.
 
         See components/relocated.tsx for the full move map.
       */}
       <TechnologyEcosystem />
 
+      {/*
+        ── The closing ask ───────────────────────────────────────────────
+
+        On the ink ground, which is the one inversion in the page's lower
+        half and the design's own call: the sections above it alternate
+        between the ground and a lifted band, so the only way for the last
+        one to read as an end rather than as a sixth band is to invert.
+      */}
       <Section id="next" labelledBy="next-title" tall>
         <Shell>
-          <Lines
-            as="h2"
-            id="next-title"
-            lines={['Not sure which', 'of these it is?']}
-            className="max-w-[20ch]"
-          />
-          <Rise delay={0.2} className="mt-block">
-            <p className="m-0 max-w-[56ch] font-manrope text-[17px] font-light leading-[1.75] text-ink/55 sm:text-[19px]">
-              That is usually the right starting position. Most engagements begin as one of these
-              and turn out to be another, which is what the first conversation is for.
-            </p>
-          </Rise>
-          <Rise delay={0.3} className="mt-block flex flex-wrap gap-3 sm:gap-4">
-            <ContactButton>Discuss a project</ContactButton>
-            <Btn href="/about/" variant="ghost">
-              About Yuvraj Raulji
-            </Btn>
-          </Rise>
+          <Rv>
+            <div className="yr-xnext theme-ink">
+              <span className="yr-xk">Next step</span>
+
+              <h2 id="next-title">Have a system that has outgrown the decision behind it?</h2>
+
+              <p>
+                Thirty minutes is usually enough to separate a platform limit from an
+                integration bottleneck, and to decide which of the two has to change first.
+              </p>
+
+              <ul className="yr-xsteps">
+                {STEPS.map((s) => (
+                  <li key={s.k} className="yr-xstep">
+                    <span className="yr-xk">Step {s.k}</span>
+                    <b>{s.title}</b>
+                    <p>{s.body}</p>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="yr-xnext-ctas">
+                <ContactButton>Bring the problem</ContactButton>
+                <Btn href="/about/" variant="ghost">
+                  About Yuvraj Raulji
+                </Btn>
+              </div>
+            </div>
+          </Rv>
         </Shell>
       </Section>
     </Page>

@@ -29,6 +29,8 @@
    TYPES
    ═══════════════════════════════════════════════════════════════ */
 
+import type { IconName } from '../components/ui/icons';
+
 export interface PillarProblem {
   /** The symptom, phrased the way the person with the problem would phrase it. */
   symptom: string;
@@ -57,6 +59,15 @@ export interface Anchor {
 
 export interface Pillar {
   slug: string;
+  /**
+   * The glyph on the hub's card for this pillar, from the site's own set.
+   *
+   * On the pillar's own page the heading carries the identification; on the
+   * hub three cards sit side by side and the glyph is what separates them at
+   * a glance. Held here for the same reason `CapabilityGroup.icon` is: a
+   * mapping kept in the template drifts the moment a pillar is reordered.
+   */
+  icon: IconName;
   /** Nav and card label. Short. */
   label: string;
   /** Two-digit ordering marker. Sequence is the IA, not a ranking. */
@@ -139,6 +150,7 @@ export const PILLARS: Pillar[] = [
   /* ── 01 ──────────────────────────────────────────────────────── */
   {
     slug: 'ecommerce-consulting',
+    icon: 'strategy',
     cta: 'Discuss a platform decision',
     label: 'eCommerce Consulting',
     num: '01',
@@ -257,6 +269,7 @@ export const PILLARS: Pillar[] = [
      ─────────────────────────────────────────────────────────────── */
   {
     slug: 'website-management',
+    icon: 'server',
     cta: 'Discuss ongoing ownership',
     label: 'Website Management',
     num: '02',
@@ -419,6 +432,7 @@ export const PILLARS: Pillar[] = [
      ─────────────────────────────────────────────────────────────── */
   {
     slug: 'ecommerce-management',
+    icon: 'performance',
     cta: 'Discuss store operations',
     label: 'eCommerce Management',
     num: '03',

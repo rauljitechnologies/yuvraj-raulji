@@ -1,0 +1,1060 @@
+/**
+ * ══════════════════════════════════════════════════════════════════════════
+ * /expertise/ — the hub
+ * ══════════════════════════════════════════════════════════════════════════
+ *
+ * Built from the design the owner supplied as a standalone Tailwind page
+ * ("Technology Expertise & Architectural Decisions"). Two things about the
+ * port are decisions rather than transcription:
+ *
+ *   THE CHROME IS THE SITE'S. The design draws its own header and footer;
+ *   this page keeps `Page`'s, because a nav that differs on one route is a
+ *   bug wearing a mockup. Only the page's own bands are ported.
+ *
+ *   THE COLOURS ARE TOKENS. The design names `cream`, `obsidian` and
+ *   `crimson` as literals. Every one of them resolves to a token that
+ *   already exists here — `--bg`, `--text`, `--accent` — so the page follows
+ *   the theme instead of pinning one half of it. That is also why the tinted
+ *   panels are `color-mix` against the accent rather than the design's flat
+ *   rose: on the dark theme a fixed `#fff1f2` is a light rectangle in the
+ *   middle of a dark card.
+ *
+ * Classes are `yr-` prefixed, which is this route's namespace; `mh-` belongs
+ * to the homepage system in app/mh.css and nothing here reads it.
+ */
+
+/* ═══════════════════════════════════════════════════════════════
+   SHARED PIECES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* The mono label the design puts over every band and inside every panel.
+   12px is the floor exemption; the design sets 10 and 11 in places, which
+   scripts/qa-screenshots.mjs reports at every width. */
+.yr-xk {
+  display: block;
+  color: var(--accent-bright);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* A chip. The design's `px-3 py-1 rounded-xl bg-cream border` tag. */
+.yr-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: rgb(var(--text-rgb) / 4%);
+  color: var(--text-secondary);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* The two tinted panels inside a card: the record, and the warning. One
+   shape, two meanings, so they are one rule and a modifier. */
+.yr-panel {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgb(var(--text-rgb) / 3.5%);
+}
+
+.yr-panel p {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.yr-panel--warn {
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.yr-panel--warn .yr-xk {
+  color: var(--accent-bright);
+}
+
+/* A lifted band.
+
+   The design alternates its sections between the ground and a white band,
+   which is the device that keeps a 7,000px page from reading as one column
+   of cards. It draws that band as `bg-white/65` over cream, and this is that
+   literally: the surface token mixed back into the ground. A flat
+   `var(--surface)` would not do, because on the ivory scope `--surface` is
+   pure white and so is a card, and the cards would vanish into the band they
+   sit on. Mixed, the band lands between the two and every card still lifts
+   one step off it.
+
+   `--rule` is already on `.yr-section` as a top hairline, so only the
+   closing edge is added here. */
+.yr-xband {
+  background: color-mix(in srgb, var(--surface) 62%, var(--bg));
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THE HERO
+   ═══════════════════════════════════════════════════════════════
+
+   Two columns from 1024: the claim on the left, the fit simulator on the
+   right. Below that the simulator goes under the claim rather than beside
+   it, because at 900px it would be 340px wide and its two panels are
+   paragraphs. */
+.yr-xhero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+
+@media (width >= 1024px) {
+  .yr-xhero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(40px, 4.5vw, 72px);
+  }
+}
+
+/* The H1 sits in half a row here, not across the shell, so it takes a size
+   of its own rather than the site's full-width display step. `--fs-h1` tops
+   out at 80px, which across a 620px column is three words a line and six
+   lines of headline next to a panel that is only five deep.
+
+   54px and not the design's 58, and the two pixels are measured rather than
+   taste. The longest authored line, "each one is wrong for.", sets at
+   10.05em in this face; the left column stops growing at 558px once the
+   shell hits its max width, while a `vw` ceiling does not, so at 58px that
+   line wrapped and the headline rendered as four lines from 1440 up. Every
+   break in `EXPERTISE_HUB.h1` is authored and doing typographic work, and a
+   fourth one that the viewport invented is the thing this file is supposed
+   to prevent. 54 x 10.05 is 543px, which clears the narrowest the column
+   gets. The floor is the scale's, so nothing about the phone rendering
+   changes: the override only bites once there are two columns to be out of
+   proportion with. */
+@media (width >= 1024px) {
+  .yr-xhero .yr-display--1 {
+    font-size: clamp(40px, 4vw, 54px);
+  }
+}
+
+/* The availability-style pill over the H1, in the accent rather than the
+   live green: this one is a claim about the page, not a status. */
+.yr-xhero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 7px 15px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  color: color-mix(in srgb, var(--accent) 70%, var(--text));
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.yr-xhero-pill i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* The jump row. Four anchors to the bands below, which is the design's own
+   device and the one thing that makes a 7,500px page navigable. */
+.yr-xjump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.yr-xjump > span {
+  color: var(--text-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.yr-xjump a {
+  display: inline-flex;
+  padding: 6px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.yr-xjump a:hover {
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THE FIT SIMULATOR
+   ═══════════════════════════════════════════════════════════════ */
+
+.yr-fit {
+  /* The status green, and the only hue on this page that is neither the
+     brand accent nor a neutral. It means "this is the one that fits", which
+     is a status rather than an accent, so it does not follow the theme's
+     accent the way everything else here does. The value is the one
+     `--mh-live` already holds in app/mh.css; that file is the homepage's
+     scope and is not loaded on this route, which is why it is restated here
+     rather than read across. */
+  --yr-live: #12c08a;
+
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lift, 0 30px 70px -44px rgb(11 13 18 / 25%));
+}
+
+.yr-fit-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+  background: rgb(var(--text-rgb) / 3%);
+}
+
+/* The three dots. A window chrome cue, so it is decorative and hidden. */
+.yr-fit-dots {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+}
+
+.yr-fit-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(var(--text-rgb) / 16%);
+}
+
+.yr-fit-dots i:first-child {
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.yr-fit-name {
+  flex: 1;
+  color: var(--text-secondary);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  text-align: center;
+}
+
+.yr-fit-live {
+  flex: none;
+  color: var(--accent-bright);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.yr-fit-body {
+  padding: 18px;
+}
+
+.yr-fit-pick {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.yr-fit-pick legend {
+  padding: 0 0 10px;
+  color: var(--text-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.yr-fit-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The whole label is the control, and the radio inside it is visually
+   hidden rather than removed: arrow keys move through the group, the focus
+   ring lands on the label, and a screen reader is told this is one choice
+   of five. */
+.yr-fit-opt {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.yr-fit-opt input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+.yr-fit-opt:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+.yr-fit-opt[data-on='true'] {
+  border-color: transparent;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.yr-fit-opt:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.yr-fit-out {
+  display: grid;
+  gap: 12px;
+}
+
+.yr-fit-card {
+  padding: 15px 17px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* Green for the fit, accent for the warning. The green is the same status
+   colour the rest of the site reserves for "this is true now", and the
+   accent is the page's own; neither is a new hue. */
+.yr-fit-card--yes {
+  border-color: color-mix(in srgb, var(--yr-live) 30%, transparent);
+  background: color-mix(in srgb, var(--yr-live) 7%, transparent);
+}
+
+.yr-fit-card--no {
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+/* Wraps, so on a phone the pill drops under the label rather than
+   squeezing "Recommended stack" onto two lines beside it. */
+.yr-fit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 9px;
+}
+
+.yr-fit-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.yr-fit-card--yes .yr-fit-k {
+  color: color-mix(in srgb, var(--yr-live) 70%, var(--text));
+}
+
+.yr-fit-card--no .yr-fit-k {
+  color: var(--accent-bright);
+}
+
+.yr-fit-tag {
+  flex: none;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgb(var(--bg-rgb) / 70%);
+  color: var(--text-secondary);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.yr-fit-t {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.yr-fit-w {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.yr-fit-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.yr-fit-foot a {
+  color: var(--accent-bright);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.yr-fit-foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THE STACK — seven capability cards
+   ═══════════════════════════════════════════════════════════════
+
+   Two across at the top, three across under it, in the design's own
+   arrangement. `auto-fit` would make them equal and lose that; the spans
+   below are the layout. */
+.yr-cap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 1.6vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 760px) {
+  .yr-cap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1180px) {
+  .yr-cap-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  /* 01 and 02 take half the row; 03, 04 and 05 take a third of the next;
+     06 and 07 close on a half each. */
+  .yr-cap-grid > li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .yr-cap-grid > li:nth-child(n + 3):nth-child(-n + 5) {
+    grid-column: span 2;
+  }
+
+  .yr-cap-grid > li:nth-child(n + 6) {
+    grid-column: span 3;
+  }
+}
+
+.yr-cap {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: clamp(20px, 2vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+
+.yr-cap:hover {
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  transform: translateY(-3px);
+}
+
+/* One card inverts, and it is Generative AI rather than the last one in the
+   grid. That is the design's own call and it is the right one: seven
+   identical cards read as a list of equals, and the one category here that
+   is two years old rather than nine is also the one a reader has come to
+   check. Putting it on the ink ground says it is the subject rather than
+   the sixth row.
+
+   The inversion is `.theme-ink` in app/globals.css, applied on the same
+   element, and that is the whole mechanism: it swaps the ROLES of the
+   tokens, so the chips, the record panel, the secondary text and the
+   hairlines inside this card all resolve against the dark ground without a
+   second set of colour rules here. Five such overrides stood in this file
+   and each one was a value chosen against one of the site's two grounds,
+   which is exactly the drift the token scopes exist to prevent. */
+.yr-cap--ink {
+  border-color: var(--border);
+}
+
+.yr-cap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.yr-cap-h {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+/* The icon tile. A glyph in a tinted square, which is the design's one
+   piece of decoration per card. */
+.yr-cap-i {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  place-items: center;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+.yr-cap-i svg {
+  width: 20px;
+  height: 20px;
+}
+
+.yr-cap-t {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.yr-cap-t a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.yr-cap-t a:hover {
+  color: var(--accent-bright);
+}
+
+.yr-cap-n {
+  flex: none;
+  color: var(--text-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.yr-cap-d {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.yr-cap-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+/* The record sits at the foot of the card whatever the list above it did,
+   so the seven cards line their evidence up across the grid. */
+.yr-cap .yr-panel {
+  margin-top: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THE GUIDES
+   ═══════════════════════════════════════════════════════════════ */
+
+.yr-gd-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.yr-gd-tab {
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.yr-gd-tab:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+.yr-gd-tab[data-on='true'] {
+  border-color: transparent;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.yr-gd-tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.yr-gd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: clamp(16px, 1.6vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yr-gd-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: clamp(20px, 1.9vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+
+.yr-gd-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  transform: translateY(-3px);
+}
+
+.yr-gd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.yr-gd-k {
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgb(var(--text-rgb) / 4%);
+  color: var(--text-secondary);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.yr-gd-q {
+  flex: none;
+  color: var(--text-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.yr-gd-name {
+  margin: 0 0 10px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(22px, 1.9vw, 27px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.yr-gd-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.yr-gd-name a:hover {
+  color: var(--accent-bright);
+}
+
+.yr-gd-sum {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.yr-gd-tt {
+  margin-bottom: 16px;
+  padding: 13px 15px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.yr-gd-tt-k {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--accent-bright);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.yr-gd-tt p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* The four questions. Closed, the card is a teaser; open, it is the guide's
+   own summary, and both states are in the HTML. */
+.yr-gd-more {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+}
+
+.yr-gd-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.yr-gd-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.yr-gd-more summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.yr-gd-sign {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.yr-gd-more[open] .yr-gd-sign {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: rotate(45deg);
+}
+
+.yr-gd-more dl {
+  margin: 14px 0 0;
+}
+
+.yr-gd-more dt {
+  color: var(--text-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.yr-gd-more dd {
+  margin: 5px 0 14px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.yr-gd-more dd:last-child {
+  margin-bottom: 0;
+}
+
+.yr-gd-go {
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.yr-gd-go a {
+  color: var(--accent-bright);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.yr-gd-go a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ADVISORY — the three consulting pillars
+   ═══════════════════════════════════════════════════════════════ */
+
+.yr-adv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(16px, 1.6vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yr-adv-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: clamp(22px, 2vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+
+.yr-adv-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  transform: translateY(-3px);
+}
+
+/* The head row: what the engagement is called, and its glyph. The label is
+   the pillar's own, so the card says which of the three it is before the
+   heading has to. */
+.yr-adv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.yr-adv-k {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent-bright);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.yr-adv-i {
+  flex: none;
+  color: var(--accent);
+}
+
+/* The scope list. Four of the pillar's own stack entries, as a list and not
+   as chips: these are activities rather than technologies, and the chip is
+   this page's mark for a named tool. */
+.yr-adv-list {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.yr-adv-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  padding: 5px 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.yr-adv-list li::before {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+  transform: translateY(-3px);
+}
+
+.yr-adv-card h3 {
+  margin: 12px 0 10px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(21px, 1.8vw, 25px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.yr-adv-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.yr-adv-card h3 a:hover {
+  color: var(--accent-bright);
+}
+
+.yr-adv-card > p {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.yr-adv-go {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--accent-bright);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THE NEXT STEP
+   ═══════════════════════════════════════════════════════════════
+
+   The closing ask, inverted onto the ink ground. `.theme-ink` rides along
+   on the panel for the same reason it does on the capability card above:
+   the buttons inside it are the site's own `.yr-btn`, which reads `--text`
+   and `--border`, and a panel that repainted only its own background and
+   colour left the ghost button drawing a dark outline with dark text on the
+   dark ground. Swapping the token roles fixes the panel and everything that
+   ever gets put inside it. */
+.yr-xnext {
+  padding: clamp(28px, 3.4vw, 54px);
+  border-radius: 28px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.yr-xnext h2 {
+  max-width: 20ch;
+  margin: 14px 0 14px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(30px, 3.6vw, 50px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.yr-xnext > p {
+  max-width: 62ch;
+  margin: 0 0 30px;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* `--accent-bright` and not `--accent`: these are 12px mono labels, and the
+   flat crimson measures 3.95:1 on the ink ground. The note in
+   app/globals.css above the token block is about exactly this case. */
+.yr-xnext .yr-xk {
+  color: var(--accent-bright);
+}
+
+.yr-xsteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: clamp(14px, 1.4vw, 20px);
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.yr-xstep {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.yr-xstep b {
+  display: block;
+  margin: 8px 0 6px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.yr-xstep p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.yr-xstep .yr-xk {
+  color: var(--accent-bright);
+}
+
+.yr-xnext-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
