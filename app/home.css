@@ -109,6 +109,31 @@
      on the site and the second gutter scale. */
   --shell: var(--container);
   --gut: var(--container-px);
+
+  /* ── The two accent ramps ──────────────────────────────────────
+     The homepage sets the accented run of a heading as a gradient
+     rather than a flat colour, and it uses two different ones: the
+     hero H1 takes a crimson that opens into orange, and every heading
+     under it takes the crimson ramp. Both were literals scoped to
+     `.mh-h1 b` and `.mh-em`, with a note saying they were deliberately
+     NOT tokens so nothing else on the site picked them up. The owner
+     has asked for them on every heading on the site, so they are
+     tokens now, and that note is the thing that changed.
+
+     --display-grad-2 is written FROM the accent tokens rather than as
+     a pair of hex values, so it follows the scope on its own: on ivory
+     it runs #B91F2D into #D92D3A and on charcoal it runs #F85460 into
+     #D92D3A, which is exactly the two values `--mh-grad` is declared
+     as twice in app/mh.css.
+
+     --display-grad-1 cannot be, because orange is not in this
+     palette. It is the hero ramp from the owner's design, verbatim,
+     and it is the one place on the site where a second hue appears.
+     It is also why the ramps are split by SIZE: the orange end is
+     2.3:1 on ivory, which an 80px headline carries and a 20px h3
+     does not. */
+  --display-grad-1: linear-gradient(96deg, #d92d3a 0%, #e8402f 52%, #f97316 100%);
+  --display-grad-2: linear-gradient(100deg, var(--accent-bright), var(--accent));
 }
 
 /* The interior ground, and the interior face.
@@ -192,24 +217,33 @@
    these headlines are authored in the content model, and letting the
    browser rebalance them would undo that. */
 
-.yr-display {
-  /* Manrope, mixed case, 300. Was Space Grotesk at 500 in all caps, which is a
-     poster voice; the homepage sets every headline as a light mixed-case line
-     with one weight change inside it, and that is the voice being matched here.
-     Caps also cost width, which is why these clamps still fit after the swap:
-     the same string sets narrower in mixed case than it did in capitals. */
-  /* The display serif. Newsreader is variable 200-800, so the soft and strong
-     halves below are unchanged by the swap; see the note in app/layout.tsx for
-     why a single-cut serif was rejected.
+/* ══════════════════════════════════════════════════════════════════════════
+   THE DISPLAY VOICE IS THE HOMEPAGE'S
+   ══════════════════════════════════════════════════════════════════════════
 
-     The clamps in the three size rules move with this, not because the serif
-     is bigger but because it is optically smaller: Newsreader's cap height and
-     x-height both sit below Manrope's at the same font-size, so the same
-     authored line reads about one step quieter until the size compensates. */
+   One family and two voices was the state of this before: the homepage set
+   its headlines in Geist at 800 over a 0.94 leading and -0.045em, and the
+   other 88 routes set theirs in the same Geist at 300 over 1.06 and
+   -0.022em. Same font file, same request, and they did not look like the
+   same site — a geometric sans at 300 and the same sans at 800 read as two
+   typefaces to anyone who is not comparing them side by side, which is
+   nobody. The owner's note on it was exactly that: use the homepage's font
+   everywhere.
+
+   So these rules now carry `.mh-h1` and `.mh-h2`'s numbers rather than a
+   second set. The weight contrast inside a headline survives, because that
+   is a different device and the homepage has one of its own; what changed
+   is where both ends of it sit. See `.yr-display__soft` below.
+
+   0.94 and not tighter. The note above `.mh-h1` in app/mh.css measured the
+   collision: at 0.86 the descender of "Turning" overlapped the cap of
+   "Digital" by 2.8px. Interior headlines top out at 80px against the
+   homepage's 172, so the same ratio is the same clearance. */
+.yr-display {
   font-family: var(--font-heading);
-  font-weight: 300;
-  line-height: 1.06;
-  letter-spacing: -0.022em;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
 }
 
 /* Hero H1. Tighter still, because it is the only type on the page large
@@ -220,22 +254,22 @@
      wants past 90px; a high contrast serif closes up at that tracking, so the
      two changes cannot both land on the same declaration. */
   font-size: var(--hd-1-serif, var(--hd-1));
-  line-height: 1.02;
-  letter-spacing: -0.026em;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
 }
 
 /* One sentence, set as the whole section. Section 02 and the closing
    question are the only two things that use it. */
 .yr-display--statement {
   font-size: var(--hd-statement-serif, var(--hd-statement));
-  line-height: 1.04;
-  letter-spacing: -0.026em;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
 }
 
 .yr-display--2 {
   font-size: var(--hd-2-serif, var(--hd-2));
-  line-height: 1.08;
-  letter-spacing: -0.022em;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
 }
 
 .yr-display--3 {
@@ -247,49 +281,105 @@
   letter-spacing: -0.01em;
 }
 
-/* The two-tone headline, which is the homepage's one typographic move: the
-   opening lines are set light and a shade back, and the line the sentence turns
-   on is set solid at 600. It used to run the other way here, with the trailing
-   line dropped to the faint tone, so an interior headline faded out exactly
-   where the homepage leans in. */
+/* The two-tone headline: the opening lines sit one weight back and a shade
+   off the ink, and the line the sentence turns on is solid. The device is
+   kept; both ends moved up. 600 against 800 is `.mh-h2` against `.mh-h1`,
+   so an interior headline is now built out of the two weights the homepage
+   already uses rather than out of a lighter pair nothing else on the site
+   sets. 300 against 600 is what stood here, and the soft half of it was
+   the thing that read as a different typeface. */
 .yr-display__soft {
-  font-weight: 300;
-  color: rgb(var(--text-rgb) / 0.8);
+  font-weight: 600;
+  color: rgb(var(--text-rgb) / 0.78);
 }
 
 .yr-display__strong {
-  font-weight: 600;
+  font-weight: 800;
   color: var(--text);
 }
 
-/* ── Wider weight contrast, at the two display sizes only ──────────────────
-   The sans is variable 200-800 and the heading system was using 300 against
-   600 of it, a 300 point span, because the faces that came before could not
-   reach 200. It can now.
+/* ── The span narrows at the two display sizes ─────────────────────────────
+   The opposite of what stood here, and for the same reason it was written.
+   The old rule opened the span WIDER at --1 and --statement, 200 against
+   700, because a bigger size carries more contrast. That argument holds for
+   a light headline. It does not hold for this one: at 80px, 600 beside 800
+   is already a visible step, and dropping the opening lines further would
+   put the hero back in the voice this change is removing.
 
-   At --1 and --statement the span opens to 200 against 700. That is the whole
-   of option C: more editorial contrast out of the face already loaded, rather
-   than a second family and another 104 KB.
-
-   Scoped by size rather than applied to the classes themselves, because
-   `.yr-display--3` is a section heading at 1.15 to 1.65rem and 200 there is
-   thin enough on this ground to read as a loading state. The two sizes below
-   are both well past the 24px where a light weight stops costing legibility. */
+   700 against 800 at the hero size, then. The turn is still legible and
+   both halves are unmistakably the homepage's weight. */
 .yr-display--1 .yr-display__soft,
 .yr-display--statement .yr-display__soft {
-  font-weight: 200;
+  font-weight: 700;
 }
 
 .yr-display--1 .yr-display__strong,
 .yr-display--statement .yr-display__strong {
-  font-weight: 700;
+  font-weight: 800;
 }
 
-/* The one word in a headline that carries the red. Used on BUSINESS in the
-   hero and nowhere else per headline: two accented words in one sentence
-   and neither is emphasis any more. */
+/* ── The accented run ─────────────────────────────────────────────────────
+
+   The one run in a headline that carries the red, and the homepage's
+   signature move. It was a flat crimson recolour of the same sans here,
+   which is the quietest possible version of the loudest thing the homepage
+   does; it now follows the homepage exactly, including the split between
+   its two sizes:
+
+     AT THE HERO SIZE, the heavy sans with the crimson-into-orange ramp.
+     That is `.mh-h1 b`, which is "Digital Growth." on the homepage.
+
+     AT EVERY SIZE UNDER IT, Instrument Serif, italic, with the crimson
+     ramp. That is `.mh-em`, which is "your revenue?" and "steady growth."
+     The face is already loaded for the homepage, so this costs no request,
+     and the tracking opens back up because a high-contrast serif closes up
+     at the tracking a geometric sans wants at display size.
+
+   It stays opt-in. 32 headlines across the content models pass
+   `{ text, accent: true }` and no other line gets it: two accented runs in
+   one sentence and neither of them is emphasis any more.
+
+   The flat colour is set FIRST and the gradient only inside `@supports`,
+   so a browser without `background-clip: text` gets a solid accent rather
+   than a heading painted in transparent. `inline-block` with
+   `width: fit-content` is load-bearing for the same kind of reason:
+   `Lines` renders each authored line as a block, and a gradient painted
+   across a full-width block spends its whole ramp on the COLUMN rather
+   than on the words, so a short accented line would show only the first
+   inch of it. */
 .yr-display__accent {
+  display: inline-block;
+  width: fit-content;
   color: var(--accent);
+  font-family: var(--font-serif-display), 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* The hero keeps the sans it is already set in. See `.mh-h1 b`. */
+.yr-display--1 .yr-display__accent,
+.yr-display--statement .yr-display__accent {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .yr-display__accent {
+    background: var(--display-grad-2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .yr-display--1 .yr-display__accent,
+  .yr-display--statement .yr-display__accent {
+    background: var(--display-grad-1);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
 }
 
 .yr-lede {
