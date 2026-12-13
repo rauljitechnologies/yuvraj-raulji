@@ -155,13 +155,24 @@ export default function ExpertiseHub() {
 
           <div className="yr-xhero">
             <div>
-              {/* The pill the design puts over the H1. It is in the accent
-                  rather than the live green that the availability pill
-                  elsewhere on the site uses, because this is a claim about
-                  the page and not a status. */}
-              <Eager className="yr-xhero-pill">
-                <i aria-hidden="true" />
-                Honest limits. No percentage bars.
+              {/* `PageHero`'s eyebrow, to the pixel: a red hairline and the
+                  section name in the mono face.
+
+                  What stood here was a pill reading "Honest limits. No
+                  percentage bars." It was the design's, and it was the one
+                  badge on the site: no other route has one, so it read as
+                  imported rather than as part of the page. Worse, it was a
+                  page talking about its own design decisions. "No
+                  percentage bars" is a thing this page does not do, and a
+                  reader who has never seen a skill bar is being told, in
+                  the loudest position on the screen, about a problem they
+                  do not have. The H1 under it already makes the actual
+                  claim. */}
+              <Eager as="div" className="mb-item flex items-center gap-3.5">
+                <span aria-hidden="true" className="h-px w-11 bg-accent" />
+                <span className="font-mono text-eyebrow font-medium uppercase leading-[1.6] tracking-[0.3em] text-ink-muted">
+                  {EXPERTISE_HUB.eyebrow}
+                </span>
               </Eager>
 
               <Lines
@@ -220,12 +231,22 @@ export default function ExpertiseHub() {
           <Marker label="The stack" />
 
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-            <Lines as="h2" id="stack-title" lines={['Seven categories.', 'No percentage bars.']} />
+            {/* "Seven categories. No percentage bars." and a lede arguing
+                that a skill rated out of a hundred tells you nothing. Both
+                were the page defending a design decision instead of using
+                the space to say something: the reader is here to find out
+                what the work consists of, and nobody arrived wanting a
+                skill bar. The heading names the thing and the lede
+                describes it. */}
+            <Lines
+              as="h2"
+              id="stack-title"
+              lines={['Seven categories,', { text: 'and what is in them.', accent: true }]}
+            />
             <Rv delay={0.18}>
               <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
-                What the work in each category actually consists of, and where it sits in the
-                record. A skill rated out of a hundred tells you nothing about what the missing
-                part is.
+                What the work in each category actually consists of, which platforms it is done
+                on, and where it sits in the record.
               </p>
             </Rv>
           </div>

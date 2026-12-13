@@ -49,7 +49,10 @@ export function FitSimulator() {
     <div className="yr-sim">
       <div className="yr-sim-hd">
         <b>Architecture fit</b>
-        <span>One input, two answers</span>
+        {/* The count, not "One input, two answers", which was the panel
+            describing its own interaction model to someone looking
+            straight at it. */}
+        <span>{FIT_SCENARIOS.length} situations</span>
       </div>
 
       <div className="yr-sim-body">

@@ -121,21 +121,13 @@
   text-transform: uppercase;
 }
 
-/* The two halves of the page's one device. The glyph is drawn from a
-   pseudo-element rather than typed into the markup, so the mark and the
-   colour cannot be set independently and come apart. */
+/* The two halves of the page's one device, told apart by colour and by
+   what they say. There were a green tick and a red cross in front of them
+   as well, and that is the most recognisable shape a generated landing
+   page has: neither glyph carried anything the key beside it was not
+   already saying, so the decorative mark was the loud one. */
 .yr-xk--yes {
   color: color-mix(in srgb, var(--x-live) 62%, var(--text));
-}
-
-.yr-xk--yes::before {
-  content: '✓';
-  font-size: 13px;
-}
-
-.yr-xk--no::before {
-  content: '✕';
-  font-size: 12px;
 }
 
 /* No glyph and no colour: a neutral key for the half of a pair that is a
