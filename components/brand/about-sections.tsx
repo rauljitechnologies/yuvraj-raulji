@@ -177,7 +177,7 @@ export function Opening() {
 
 export function Journey() {
   return (
-    <Section id="journey" labelledBy="journey-title">
+    <Section id="journey" labelledBy="journey-title" className="yr-band">
       <Shell>
         <Marker label="The journey" />
 
@@ -318,7 +318,7 @@ export function Focus() {
 
 export function Process() {
   return (
-    <Section id="process" labelledBy="process-title" className="yr-paper">
+    <Section id="process" labelledBy="process-title" className="yr-band">
       <Shell>
         <Marker label="Method" />
 

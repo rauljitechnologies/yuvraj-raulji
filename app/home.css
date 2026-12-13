@@ -1489,3 +1489,29 @@ a:focus-visible .yr-frame::after {
   border-color: var(--border-strong);
   box-shadow: var(--shadow);
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   A LIFTED BAND
+   ══════════════════════════════════════════════════════════════════════════
+
+   The homepage alternates its sections between the ivory ground and a white
+   one. Measured on the export, that is what the eye is actually following
+   down that page: twelve sections, six of them lifted. /about/ had none —
+   ten sections, every one on the same ivory, so the page read as one
+   continuous column however good the sections were. /expertise/ grew this
+   rule first and it belongs here rather than in one route's stylesheet.
+
+   `color-mix` rather than a flat `var(--surface)`, because on the ivory
+   scope `--surface` IS pure white and so is a card: a flat band would make
+   every card on it vanish. Mixed to 62% the band lands between the ground
+   and the card, which is also the `bg-white/65` the owner's designs draw it
+   as. On the charcoal scope the same expression lifts toward
+   `--ink-surface`, so the device survives the theme.
+
+   `.yr-section` already draws a top hairline, so only the closing edge is
+   added here. */
+.yr-band {
+  background: color-mix(in srgb, var(--surface) 62%, var(--bg));
+  border-bottom: 1px solid var(--rule);
+}

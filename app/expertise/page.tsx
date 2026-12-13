@@ -226,7 +226,7 @@ export default function ExpertiseHub() {
         than borrowing one from a neighbour, which is why four cards close on
         a record panel and three do not.
       */}
-      <Section id="stack" labelledBy="stack-title" className="yr-xband">
+      <Section id="stack" labelledBy="stack-title" className="yr-band">
         <Shell>
           <Marker label="The stack" />
 
@@ -347,7 +347,7 @@ export default function ExpertiseHub() {
         Every card closes on `wrong`, the same field the pillar's own page
         opens with.
       */}
-      <Section id="advisory" labelledBy="advisory-title" className="yr-xband">
+      <Section id="advisory" labelledBy="advisory-title" className="yr-band">
         <Shell>
           <Marker label="Advisory & ownership" />
 

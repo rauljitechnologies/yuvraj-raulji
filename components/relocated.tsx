@@ -258,7 +258,7 @@ export function TechnologyPosition() {
  */
 export function WhyWorkWithMe() {
   return (
-    <Section id="why-me" labelledBy="why-me-title" tone="light">
+    <Section id="why-me" labelledBy="why-me-title" tone="light" className="yr-band">
       <Container>
         <SectionHeading
           id="why-me-title"

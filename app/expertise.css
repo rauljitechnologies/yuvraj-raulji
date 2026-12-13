@@ -83,24 +83,6 @@
   --x-lift: 0 30px 70px -44px rgb(11 13 18 / 45%);
 }
 
-/* A lifted band.
-
-   The design alternates its sections between the ground and a white band,
-   which is what keeps a page this long from reading as one column of
-   cards. It draws that band as `bg-white/65` over cream, and this is that
-   literally: the surface token mixed back into the ground. A flat
-   `var(--surface)` would not do, because on the ivory scope `--surface` IS
-   pure white and so is a card, and the cards would vanish into the band
-   they sit on. Mixed, the band lands between the two and every card still
-   lifts one step off it.
-
-   `--rule` is already on `.yr-section` as a top hairline, so only the
-   closing edge is added here. */
-.yr-xband {
-  background: color-mix(in srgb, var(--surface) 62%, var(--bg));
-  border-bottom: 1px solid var(--rule);
-}
-
 /* ═══════════════════════════════════════════════════════════════
    SHARED PIECES
    ═══════════════════════════════════════════════════════════════ */
