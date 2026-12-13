@@ -162,7 +162,7 @@ export default function ExperiencePage() {
                       aria-hidden="true"
                       className="absolute left-0 top-[38px] hidden h-[7px] w-[7px] -translate-x-1/2 bg-accent md:block"
                     />
-                    <h3 className="m-0 font-manrope text-[clamp(21px,2.2vw,30px)] font-semibold leading-[1.15] tracking-[-0.02em]">
+                    <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.02em]">
                       <span className="sr-only">{t.year}: </span>
                       {t.title}
                     </h3>
@@ -219,7 +219,7 @@ export default function ExperiencePage() {
                       aria-hidden="true"
                       className="absolute left-0 top-[38px] hidden h-[7px] w-[7px] -translate-x-1/2 bg-accent md:block"
                     />
-                    <h3 className="m-0 font-manrope text-[clamp(21px,2.2vw,30px)] font-semibold leading-[1.15] tracking-[-0.02em]">
+                    <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.02em]">
                       {r.title}
                     </h3>
                     <p className="m-0 mt-2.5 font-mono text-eyebrow uppercase leading-[1.5] tracking-[0.14em] text-ink-muted">

@@ -134,7 +134,7 @@ export default async function ServiceDetail({ params }: Props) {
                 the markup and the visible text match, which is the condition
                 that markup has to meet.
               */}
-              <h3 className="m-0 mb-item max-w-[46ch] font-manrope text-[clamp(17px,1.7vw,21px)] font-semibold leading-[1.3] tracking-[-0.02em]">
+              <h3 className="m-0 mb-item max-w-[46ch] font-manrope text-h4 font-semibold leading-[1.3] tracking-[-0.02em]">
                 {service.quickAnswer.question}
               </h3>
               <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-light leading-[1.7] text-ink/65">
@@ -200,7 +200,7 @@ export default async function ServiceDetail({ params }: Props) {
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
             {service.challenges.map((c, i) => (
               <Rise key={c.symptom} as="li" delay={Math.min(i, 3) * 0.05} className="bg-[var(--bg)] p-card">
-                <h3 className="m-0 max-w-[36ch] font-manrope text-[clamp(18px,1.9vw,24px)] font-semibold leading-[1.25] tracking-[-0.02em]">
+                <h3 className="m-0 max-w-[36ch] font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                   {c.symptom}
                 </h3>
                 <p className="m-0 mt-item max-w-[48ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
@@ -289,7 +289,7 @@ export default async function ServiceDetail({ params }: Props) {
                   {step.num}
                 </span>
                 <div>
-                  <h3 className="m-0 font-manrope text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     {step.title}
                   </h3>
                   <p className="m-0 mt-tight max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
@@ -318,7 +318,7 @@ export default async function ServiceDetail({ params }: Props) {
                     <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted">
                       {w.category}
                     </span>
-                    <h3 className="m-0 mt-item font-manrope text-[clamp(18px,1.9vw,24px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent-bright">
+                    <h3 className="m-0 mt-item font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent-bright">
                       {w.name}
                     </h3>
                     <p className="m-0 mt-tight max-w-[44ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
@@ -387,7 +387,7 @@ export default async function ServiceDetail({ params }: Props) {
             {service.related.map((r, i) => (
               <li key={r.href} className="bg-[var(--bg)]">
                 <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     <InlineLink href={r.href} lead>
                       {r.label}
                     </InlineLink>

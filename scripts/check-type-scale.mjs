@@ -93,6 +93,7 @@ const SCALE = [
   { token: 'fs-h1', min: 40, max: 80 },
   { token: 'fs-h2', min: 32, max: 48 },
   { token: 'fs-h3', min: 20, max: 28 },
+  { token: 'fs-h4', min: 18, max: 22 },
   { token: 'fs-body', min: 17, max: 18 },
   { token: 'fs-small', min: 14, max: 14 },
   { token: 'fs-eyebrow', min: 12, max: 12 },

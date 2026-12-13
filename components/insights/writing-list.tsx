@@ -149,7 +149,7 @@ export function WritingList() {
                   {/* The cover carries `alt=""` because this heading is the
                       link and says the same thing; a described cover here
                       would make a screen reader read every card twice. */}
-                  <h3 className="m-0 font-manrope text-[22px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[25px]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.15] tracking-[-0.02em] sm:text-h3">
                     <Link
                       href={`/insights/${w.slug}/`}
                       className="transition-colors duration-200 hover:text-accent-bright"

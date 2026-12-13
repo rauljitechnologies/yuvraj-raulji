@@ -209,7 +209,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="m-0 max-w-[26ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
+                  <h3 className="m-0 max-w-[26ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                     {p.symptom}
                   </h3>
                   <div>
@@ -250,7 +250,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                   >
                     {step.num}
                   </span>
-                  <h3 className="m-0 mt-6 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 mt-6 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     {step.title}
                   </h3>
                   <p className={`m-0 mt-4 max-w-[46ch] ${BODY}`}>{step.body}</p>
@@ -274,7 +274,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                   delay={Math.min(i, 3) * 0.06}
                   className="flex h-full flex-col p-6 sm:p-8 lg:p-10"
                 >
-                  <h3 className="m-0 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     {c.group}
                   </h3>
                   <p className="m-0 mt-6 flex flex-wrap gap-2">
@@ -312,7 +312,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                     {/* The card was unlinked while /work/{slug}/ did not exist.
                         Now it does, so the proof on a service page routes to the
                         build rather than dead-ending. */}
-                    <h3 className="m-0 mt-5 font-manrope text-[21px] font-semibold leading-[1.2] tracking-[-0.025em]">
+                    <h3 className="m-0 mt-5 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em]">
                       <InlineLink href={w.href} lead>
                         {w.name}
                       </InlineLink>
@@ -361,7 +361,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                     </p>
                   ) : null}
                   <h3
-                    className={`m-0 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em] ${
+                    className={`m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em] ${
                       o.metric ? 'mt-5' : ''
                     }`}
                   >
@@ -432,7 +432,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
             {service.related.map((r, i) => (
               <li key={r.href} className="bg-[var(--bg)]">
                 <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     <InlineLink href={r.href} lead>
                       {r.label}
                     </InlineLink>
@@ -457,7 +457,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                       href={`/insights/${p.slug}/`}
                       className="group grid gap-x-10 gap-y-2 py-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto]"
                     >
-                      <h4 className="m-0 max-w-[30ch] font-manrope text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
+                      <h4 className="m-0 max-w-[30ch] font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
                         {p.title}
                       </h4>
                       <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">

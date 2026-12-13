@@ -67,7 +67,7 @@ function Cell({ title, body }: { title: string; body: string }) {
   return (
     <li className="bg-[var(--bg)]">
       <div className="flex h-full flex-col p-6 sm:p-8 lg:p-10">
-        <h3 className="m-0 font-manrope text-[clamp(18px,1.7vw,22px)] font-semibold leading-[1.2] tracking-[-0.02em]">
+        <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
           {title}
         </h3>
         <p className={`m-0 mt-4 max-w-[46ch] ${BODY}`}>{body}</p>

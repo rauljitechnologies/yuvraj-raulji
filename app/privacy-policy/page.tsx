@@ -81,7 +81,7 @@ export default function PrivacyPolicy() {
                 delay={Math.min(i, 4) * 0.04}
                 className="border-t border-line pb-block pt-item first:border-t-0 first:pt-0"
               >
-                <h3 className="m-0 font-manrope text-[clamp(19px,1.8vw,25px)] font-semibold leading-[1.2] tracking-[-0.02em]">
+                <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.2] tracking-[-0.02em]">
                   {c.heading}
                 </h3>
                 {c.body.map((para) => (

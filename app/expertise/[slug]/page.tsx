@@ -203,7 +203,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
+                  <h3 className="m-0 max-w-[24ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                     {p.symptom}
                   </h3>
                   <p className={`m-0 max-w-[66ch] ${BODY}`}>{p.body}</p>
@@ -278,7 +278,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                   >
                     {step.num}
                   </span>
-                  <h3 className="m-0 mt-6 max-w-[24ch] font-manrope text-[clamp(20px,2vw,28px)] font-semibold leading-[1.15] tracking-[-0.025em]">
+                  <h3 className="m-0 mt-6 max-w-[24ch] font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
                     {step.title}
                   </h3>
                   <p className={`m-0 mt-4 max-w-[52ch] ${BODY}`}>{step.body}</p>
@@ -332,7 +332,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                     </div>
                     <div className="flex flex-1 flex-col p-6">
                       <span className={`${LABEL} text-accent-bright`}>{w.category}</span>
-                      <h3 className="m-0 mt-4 font-manrope text-[21px] font-semibold leading-[1.15] tracking-[-0.02em]">
+                      <h3 className="m-0 mt-4 font-manrope text-h4 font-semibold leading-[1.15] tracking-[-0.02em]">
                         {/* `#id` rather than the bare /work/ in the record:
                             every case on the Work page carries an anchor with
                             this same id, so the link lands on the case rather
@@ -380,7 +380,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                       href={`/insights/${p.slug}/`}
                       className="group grid gap-x-10 gap-y-3 py-7 sm:py-9 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:py-10"
                     >
-                      <h3 className="m-0 max-w-[30ch] font-manrope text-[clamp(19px,1.9vw,26px)] font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
+                      <h3 className="m-0 max-w-[30ch] font-manrope text-h3 font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
                         {p.title}
                       </h3>
                       <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
@@ -414,7 +414,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
             {pillar.related.map((r, i) => (
               <li key={r.href} className="bg-[var(--bg)]">
                 <Rise delay={i * 0.07} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     <InlineLink href={r.href} lead>
                       {r.label}
                     </InlineLink>

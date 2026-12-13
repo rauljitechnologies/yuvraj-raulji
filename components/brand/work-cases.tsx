@@ -146,7 +146,7 @@ export function WorkCases() {
                     /work/{slug}/ existed the six cards on this index went
                     nowhere, so the page that a buyer opens looking for proof
                     was also the end of the road. */}
-                <h3 className="m-0 font-manrope text-[26px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[30px]">
+                <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.05] tracking-[-0.03em] sm:text-h3">
                   <Link
                     href={`/work/${c.id}/`}
                     className="transition-colors duration-200 hover:text-accent-bright"

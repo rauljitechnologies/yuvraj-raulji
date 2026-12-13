@@ -279,7 +279,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
             {study.related.map((r, i) => (
               <li key={r.href} className="bg-[var(--bg)]">
                 <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-[18px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     <InlineLink href={r.href} lead>
                       {r.label}
                     </InlineLink>
@@ -299,7 +299,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
                       href={`/insights/${p.slug}/`}
                       className="group grid gap-x-10 gap-y-2 py-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto]"
                     >
-                      <h4 className="m-0 max-w-[30ch] font-manrope text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
+                      <h4 className="m-0 max-w-[30ch] font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
                         {p.title}
                       </h4>
                       <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
@@ -324,7 +324,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
               <li key={c.id} className="bg-[var(--bg)]">
                 <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
                   <p className={LABEL}>{c.industry}</p>
-                  <h3 className="m-0 mt-4 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 mt-4 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     <InlineLink href={`/work/${c.id}/`} lead>
                       {c.name}
                     </InlineLink>

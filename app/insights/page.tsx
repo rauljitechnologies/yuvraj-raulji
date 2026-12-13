@@ -146,7 +146,7 @@ export default function Insights() {
               <p className="yr-label yr-label--accent m-0">{featured.category}</p>
               {/* h3, not h2: the section's own "The most recent thing I wrote."
                   is the h2 and this sits under it. */}
-              <h3 className="m-0 mt-item font-manrope text-[clamp(26px,3.2vw,40px)] font-semibold leading-[1.1] tracking-[-0.03em]">
+              <h3 className="m-0 mt-item font-manrope text-h2 font-semibold leading-[1.1] tracking-[-0.03em]">
                 <Link
                   href={`/insights/${featured.slug}/`}
                   className="transition-colors duration-200 hover:text-accent-bright"

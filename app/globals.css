@@ -234,6 +234,16 @@
     --fs-h1: clamp(2.5rem, 6vw, 5rem); /* 40 -> 80 */
     --fs-h2: clamp(2rem, 4vw, 3rem); /* 32 -> 48 */
     --fs-h3: clamp(1.25rem, 2vw, 1.75rem); /* 20 -> 28 */
+    /* H4 completes the heading scale. The site renders h1 to h4 and the
+       scale stopped at h3, so fourteen h4s were left with no size of their
+       own: eleven of them carried no class at all, which under Tailwind's
+       preflight means `font-size: inherit` and a sub-heading rendering at
+       body size and body weight. h5 and h6 do not get tokens because they
+       do not need new values, only a declared role: they resolve to
+       --fs-body and --fs-small in the base block further down.
+       1.53vw and not 1.5, so the 22px ceiling is actually reached at 1440
+       rather than approached. */
+    --fs-h4: clamp(1.125rem, 1.53vw, 1.375rem); /* 18 -> 22 */
     /* Body is 17px rising to 18px. The brief names both ends, and the
        bottom end is 17 rather than 16: this is a reading page, not an app. */
     --fs-body: clamp(1.0625rem, 0.9rem + 0.35vw, 1.125rem); /* 17 -> 18 */
@@ -2585,5 +2595,111 @@
   .yr-more summary::before,
   .yr-step {
     transition: none;
+  }
+}
+
+@layer base {
+  /* ═══════════════════════════════════════════════════════════════
+     h1 TO h6 — ONE DECLARED ROLE EACH
+     ═══════════════════════════════════════════════════════════════
+
+     ── What this closes ─────────────────────────────────────────
+
+     The scale defined three heading sizes and the site renders four
+     levels. Tailwind's preflight resets every heading to
+     `font-size: inherit; font-weight: inherit`, which is the right
+     default for a utility-first project and means a heading with no
+     size utility on it is invisible as a heading. Measured across
+     app/ and components/: 95 h3s and 22 h2s carry explicit
+     utilities, and of 14 h4s, ELEVEN carry no class at all. Those
+     eleven rendered at body size in body weight, so a sub-heading
+     on /pricing/, /services/, /hire/ and three shared templates
+     looked like the paragraph under it.
+
+     h5 and h6 were unused. They are declared anyway, because the
+     reason to have a scale is that the next person does not have to
+     invent one, and an undeclared level is how the h4s got here.
+
+     ── Why @layer base and not a plain rule ─────────────────────
+
+     Layer order decides this, not specificity. These sit in the
+     same layer as preflight and after it, so they beat the reset;
+     `@layer utilities` comes later, so every `text-[19px]` already
+     written still wins; and app/home.css and app/mh.css are
+     unlayered, so `.yr-display--1` and `.mh-h1` win over both.
+
+     Nothing that was styled changes. Only what was unstyled does,
+     which is the whole intent.
+
+     ── The scale, and why it narrows as it descends ─────────────
+
+       h1  40 -> 80   800   the page's one title
+       h2  32 -> 48   800   a section
+       h3  20 -> 28   700   a card or a row inside one
+       h4  18 -> 22   700   a sub-heading inside that
+       h5  17 -> 18   600   body size, carried by weight alone
+       h6  14         600   the smallest heading, at the floor
+
+     Leading opens and tracking relaxes on the way down, because
+     both are optical corrections for size: 0.94 and -0.045em are
+     what an 80px line needs and what a 14px line would be strangled
+     by. The two display sizes carry `.yr-display`'s own numbers so
+     a bare h1 and a `Lines` h1 are the same object.
+
+     One colour. Every heading is `--text`, the scope's ink; the
+     hierarchy is size and weight. The only heading that is not ink
+     is an accented run, which is opt-in per headline and documented
+     on `.yr-display__accent` in app/home.css. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--text);
+    font-family: var(--font-heading);
+    text-wrap: pretty;
+  }
+
+  h1 {
+    font-size: var(--fs-h1);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+  }
+
+  h2 {
+    font-size: var(--fs-h2);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+  }
+
+  h3 {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  h4 {
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  h5 {
+    font-size: var(--fs-body);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  h6 {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
   }
 }

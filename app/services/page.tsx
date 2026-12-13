@@ -121,7 +121,7 @@ export default function Services() {
                   <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-accent-bright">
                     {sp.eyebrow}
                   </span>
-                  <h3 className="m-0 mt-item max-w-[22ch] font-manrope text-[clamp(19px,2vw,25px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent-bright">
+                  <h3 className="m-0 mt-item max-w-[22ch] font-manrope text-h3 font-semibold leading-[1.2] tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent-bright">
                     {sp.label}
                   </h3>
                   <p className="m-0 mt-tight max-w-[44ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
@@ -157,7 +157,7 @@ export default function Services() {
                   </p>
 
                   <div>
-                    <h3 className="m-0 font-manrope text-[clamp(22px,2.4vw,32px)] font-semibold leading-[1.15] tracking-[-0.025em]">
+                    <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
                       {g.name}
                     </h3>
                     <p className="m-0 mt-item max-w-[62ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/60">

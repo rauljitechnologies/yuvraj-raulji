@@ -255,7 +255,7 @@ export default async function Article({ params }: Props) {
             <ul className="m-0 grid list-none gap-0 p-0 border-t border-ink/10">
               {faqs.map((f) => (
                 <li key={f.q} className="border-b border-ink/10 py-7">
-                  <h3 className="m-0 max-w-[60ch] font-manrope text-[18px] font-semibold leading-[1.35] tracking-[-0.02em]">
+                  <h3 className="m-0 max-w-[60ch] font-manrope text-h4 font-semibold leading-[1.35] tracking-[-0.02em]">
                     {f.q}
                   </h3>
                   <p className="m-0 mt-3 max-w-[70ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
@@ -308,7 +308,7 @@ export default async function Article({ params }: Props) {
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-6">
-                      <h3 className="m-0 font-manrope text-[19px] font-semibold leading-[1.2] tracking-[-0.02em]">
+                      <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
                         <Link
                           href={`/insights/${r.slug}/`}
                           className="transition-colors duration-200 hover:text-accent-bright"

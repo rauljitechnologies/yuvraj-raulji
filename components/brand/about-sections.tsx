@@ -191,7 +191,7 @@ export function Journey() {
                     aria-hidden="true"
                     className="absolute left-0 top-[38px] hidden h-[7px] w-[7px] -translate-x-1/2 bg-accent md:block"
                   />
-                  <h3 className="m-0 font-manrope text-[clamp(21px,2.2vw,30px)] font-semibold leading-[1.15] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.02em]">
                     {era.shift}
                   </h3>
                   <p className="m-0 mt-4 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
@@ -250,7 +250,7 @@ export function Beliefs() {
                 >
                   {b.num}
                 </span>
-                <h3 className="m-0 mt-6 max-w-[26ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
+                <h3 className="m-0 mt-6 max-w-[26ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                   {b.claim}
                 </h3>
                 <p className="m-0 mt-4 max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink-muted">
@@ -333,7 +333,7 @@ export function Process() {
                 >
                   {step.num}
                 </span>
-                <h3 className="m-0 font-manrope text-[clamp(21px,2.1vw,29px)] font-semibold leading-[1.22] tracking-[-0.025em]">
+                <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                   {step.verb} <span className="font-light text-ink-muted">{step.object}</span>
                 </h3>
                 <p className="m-0 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.75] text-ink/60">

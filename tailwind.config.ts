@@ -121,6 +121,15 @@ const config: Config = {
       h1: ['var(--fs-h1)', { lineHeight: 'var(--lh-heading)', letterSpacing: 'var(--tracking-h1)' }],
       h2: ['var(--fs-h2)', { lineHeight: 'var(--lh-heading)', letterSpacing: 'var(--tracking-h2)' }],
       h3: ['var(--fs-h3)', { lineHeight: 'var(--lh-heading)' }],
+      /* h4, h5 and h6 complete the scale. They were missing, and what grew
+         in the gap was 24 different arbitrary sizes on h3 and h4 elements
+         across the templates, from 18px to 40px, for what the system calls
+         two levels. A level with no utility is a level every template
+         invents for itself. h5 and h6 alias --fs-body and --fs-small
+         rather than introducing new values: they are roles, not sizes. */
+      h4: ['var(--fs-h4)', { lineHeight: '1.2', letterSpacing: '-0.025em' }],
+      h5: ['var(--fs-body)', { lineHeight: '1.35', letterSpacing: '-0.015em' }],
+      h6: ['var(--fs-small)', { lineHeight: '1.4', letterSpacing: '-0.01em' }],
       body: ['var(--fs-body)', { lineHeight: 'var(--lh-body)' }],
       small: ['var(--fs-small)', { lineHeight: 'var(--lh-body)' }],
       eyebrow: [

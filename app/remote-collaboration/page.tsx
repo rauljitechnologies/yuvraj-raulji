@@ -170,7 +170,7 @@ export default function RemoteWork() {
                 </span>
                 <div className="grid gap-x-10 gap-y-2 lg:grid-cols-[1fr_1.2fr]">
                   <div>
-                    <h3 className="m-0 font-manrope text-[clamp(18px,1.9vw,24px)] font-semibold leading-[1.2] tracking-[-0.02em]">
+                    <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
                       {m.name}
                     </h3>
                     <p className="m-0 mt-2 max-w-[42ch] font-manrope text-[15px] font-light leading-[1.6] text-accent-bright">
@@ -269,7 +269,7 @@ export default function RemoteWork() {
                 >
                   {p.num}
                 </p>
-                <h3 className="m-0 mt-item font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                <h3 className="m-0 mt-item font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                   {p.title}
                 </h3>
                 <p className="m-0 mt-tight font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">

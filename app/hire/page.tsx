@@ -167,7 +167,7 @@ export default function Hire() {
             {HIRE.notThis.points.map((pt, i) => (
               <li key={pt.title} className="bg-[var(--bg)]">
                 <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-[18px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     {pt.title}
                   </h3>
                   <p className={`m-0 mt-4 max-w-[40ch] ${BODY}`}>{pt.body}</p>
@@ -200,7 +200,7 @@ export default function Hire() {
                   >
                     {m.num}
                   </span>
-                  <h3 className="m-0 mt-6 font-manrope text-[21px] font-semibold leading-[1.2] tracking-[-0.025em]">
+                  <h3 className="m-0 mt-6 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em]">
                     {m.name}
                   </h3>
                   <p className="m-0 mt-3 max-w-[40ch] font-manrope text-[16px] font-light leading-[1.5] text-ink/75">
@@ -253,7 +253,7 @@ export default function Hire() {
                   >
                     {step.num}
                   </span>
-                  <h3 className="m-0 mt-6 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 mt-6 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     {step.title}
                   </h3>
                   <p className={`m-0 mt-4 max-w-[42ch] ${BODY}`}>{step.body}</p>
@@ -275,7 +275,7 @@ export default function Hire() {
             {HIRE.facts.map((f, i) => (
               <li key={f.label} className="bg-[var(--bg)]">
                 <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] text-accent-bright">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em] text-accent-bright">
                     {f.label}
                   </h3>
                   <p className={`m-0 mt-4 max-w-[40ch] ${BODY}`}>{f.body}</p>
@@ -302,7 +302,7 @@ export default function Hire() {
             {platforms.map(({ hire, tech }, i) => (
               <li key={hire.slug} className="bg-[var(--bg)]">
                 <Rise delay={Math.min(i, 3) * 0.05} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     <InlineLink href={`${techHref(hire.slug)}#hire`} lead>
                       {`Hire ${tech.name} expertise`}
                     </InlineLink>

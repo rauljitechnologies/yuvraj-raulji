@@ -213,7 +213,7 @@ export default function Resume() {
                   </div>
 
                   <div className="border-t border-line pb-grid pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-7">
-                    <h3 className="m-0 font-manrope text-[clamp(20px,2.1vw,28px)] font-semibold leading-[1.15] tracking-[-0.02em]">
+                    <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.02em]">
                       {r.title}
                     </h3>
                     <p className="m-0 mt-2.5 font-manrope text-[15px] font-medium leading-[1.5] text-accent-bright">

@@ -128,7 +128,7 @@ export default function Pricing() {
                   </div>
 
                   <div>
-                    <h3 className="m-0 font-manrope text-[clamp(22px,2.4vw,32px)] font-semibold leading-[1.15] tracking-[-0.025em]">
+                    <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
                       {m.name}
                     </h3>
                     <p className="m-0 mt-3 max-w-[58ch] font-manrope text-[18px] font-light leading-[1.6] text-accent-bright">
@@ -210,7 +210,7 @@ export default function Pricing() {
                 >
                   {p.num}
                 </p>
-                <h3 className="m-0 mt-item font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                <h3 className="m-0 mt-item font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                   {p.title}
                 </h3>
                 <p className="m-0 mt-tight font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">

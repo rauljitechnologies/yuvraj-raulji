@@ -246,7 +246,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
               {services.map((svc, i) => (
                 <li key={svc.slug} className="bg-[var(--bg)]">
                   <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                    <h3 className="m-0 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                    <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                       <InlineLink href={serviceHref(svc.platform, svc.slug)} lead>
                         {svc.label}
                       </InlineLink>
@@ -287,7 +287,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
+                  <h3 className="m-0 max-w-[24ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                     {p.symptom}
                   </h3>
                   <p className={`m-0 max-w-[52ch] ${BODY}`}>{p.body}</p>
@@ -328,7 +328,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                   >
                     {stage.num}
                   </span>
-                  <h3 className="m-0 mt-6 font-manrope text-[clamp(20px,2vw,28px)] font-semibold uppercase leading-[1.15] tracking-[-0.02em]">
+                  <h3 className="m-0 mt-6 font-manrope text-h3 font-semibold uppercase leading-[1.15] tracking-[-0.02em]">
                     {stage.title}
                   </h3>
                   {/*
@@ -377,7 +377,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
             {tech.capabilities.map((group, i) => (
               <li key={group.group} className="bg-[var(--bg)]">
                 <Rise delay={Math.min(i, 3) * 0.07} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-[19px] font-semibold uppercase leading-[1.2] tracking-[-0.01em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold uppercase leading-[1.2] tracking-[-0.01em]">
                     {group.group}
                   </h3>
                   <ul className="m-0 mt-6 list-none p-0">
@@ -428,7 +428,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <h3 className="m-0 mt-5 max-w-[20ch] font-manrope text-[clamp(21px,2.1vw,29px)] font-semibold leading-[1.15] tracking-[-0.025em]">
+                    <h3 className="m-0 mt-5 max-w-[20ch] font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
                       {a.title}
                     </h3>
                   </div>
@@ -483,7 +483,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="m-0 font-manrope text-[clamp(18px,1.8vw,24px)] font-semibold uppercase leading-[1.2] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold uppercase leading-[1.2] tracking-[-0.02em]">
                     {layer.name}
                   </h3>
                   <p className={`m-0 max-w-[52ch] ${BODY}`}>{layer.detail}</p>
@@ -655,7 +655,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                     </div>
                     <div className="flex flex-1 flex-col p-6">
                       <span className={`${LABEL} text-accent-bright`}>{w.category}</span>
-                      <h3 className="m-0 mt-4 font-manrope text-[21px] font-semibold leading-[1.15] tracking-[-0.02em]">
+                      <h3 className="m-0 mt-4 font-manrope text-h4 font-semibold leading-[1.15] tracking-[-0.02em]">
                         <a
                           /* `w.href` is the case study's own page now, not the
                              /work/ index with a fragment. */
@@ -716,7 +716,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                     </p>
                   ) : null}
                   <h3
-                    className={`m-0 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em] ${
+                    className={`m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em] ${
                       o.metric ? 'mt-5' : ''
                     }`}
                   >
@@ -833,7 +833,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
             {tech.related.map((r, i) => (
               <li key={r.href} className="bg-[var(--bg)]">
                 <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-[19px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     <InlineLink href={r.href} lead>
                       {r.label}
                     </InlineLink>
@@ -858,7 +858,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                       href={`/insights/${p.slug}/`}
                       className="group grid gap-x-10 gap-y-2 py-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto]"
                     >
-                      <h4 className="m-0 max-w-[30ch] font-manrope text-[19px] font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
+                      <h4 className="m-0 max-w-[30ch] font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
                         {p.title}
                       </h4>
                       <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
