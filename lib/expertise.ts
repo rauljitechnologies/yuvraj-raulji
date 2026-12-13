@@ -140,7 +140,16 @@ export const EXPERTISE_HUB = {
   /* The count is read off the list rather than typed, because this said
      "Nine" while the list held eleven: two technology pages were added and
      the headline describing them did not know. See lib/numbers.ts. */
-  h1: [`${NumberWord(GUIDE_COUNT)} technologies.`, 'And the situation', 'each one is wrong for.'] as const,
+  /* The last line carries the accent, which on the hero size is the
+     crimson-into-orange ramp the homepage sets "Digital Growth." in. It is
+     the right line for it: the first two set the subject up and this one is
+     the claim the page is actually making. One accented run per headline,
+     per the note on `.yr-display__accent` in app/home.css. */
+  h1: [
+    `${NumberWord(GUIDE_COUNT)} technologies.`,
+    'And the situation',
+    { text: 'each one is wrong for.', accent: true },
+  ] as const,
   lede:
     'Anyone can publish a service list. The useful half is knowing when not to reach for something, so every page below carries the case against itself alongside the case for it.',
   body:

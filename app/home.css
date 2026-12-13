@@ -375,12 +375,20 @@
   letter-spacing: -0.02em;
 }
 
-/* The hero keeps the sans it is already set in. See `.mh-h1 b`. */
+/* The hero keeps the sans it is already set in. See `.mh-h1 b`.
+
+   No `font-weight` here, deliberately. It was `inherit`, which reads off
+   the h1 and therefore resolved to `.yr-display`'s 600, quietly beating the
+   800 that `.yr-display--1 .yr-display__strong` had already set on the same
+   span: the accented line of a hero came out a weight lighter than the
+   unaccented line above it, which is backwards. Leaving the property out
+   lets soft and strong decide, as they do on every other line, and the
+   serif's own 400 still wins at the smaller sizes because that rule is a
+   single class and these two are not. */
 .yr-display--1 .yr-display__accent,
 .yr-display--statement .yr-display__accent {
   font-family: inherit;
   font-style: normal;
-  font-weight: inherit;
   letter-spacing: inherit;
 }
 
