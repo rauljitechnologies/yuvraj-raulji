@@ -143,7 +143,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
               </p>
             </Rise>
             <Rise delay={0.12}>
-              <h3 className={LABEL}>Best suited for</h3>
+              <p className={LABEL}>Best suited for</p>
               <ul className="m-0 mt-6 list-none border-t border-line p-0">
                 {service.quickAnswer.bestFor.map((b) => (
                   <li
@@ -213,7 +213,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                     {p.symptom}
                   </h3>
                   <div>
-                    <h4 className={`${LABEL} mb-3 block text-accent-bright`}>What it costs</h4>
+                    <p className={`${LABEL} mb-3 block text-accent-bright`}>What it costs</p>
                     <p className="m-0 max-w-[60ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/65">
                       {p.impact}
                     </p>
@@ -370,7 +370,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
                   <p className={`m-0 mt-4 max-w-[52ch] ${BODY}`}>{o.body}</p>
                   {o.context ? (
                     <div className="mt-auto pt-6">
-                      <h4 className={`${LABEL} mb-2 block`}>Where this came from</h4>
+                      <p className={`${LABEL} mb-2 block`}>Where this came from</p>
                       <p className="m-0 font-manrope text-[14px] font-light leading-[1.6] text-ink-muted">
                         {o.context}
                       </p>
@@ -449,7 +449,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
 
           {posts.length ? (
             <Rise delay={0.24} className="mt-tail border-t border-line pt-8">
-              <h3 className={LABEL}>The reasoning, written out</h3>
+              <p className={LABEL}>The reasoning, written out</p>
               <ul className="m-0 mt-2 list-none p-0">
                 {posts.map((p) => (
                   <li key={p.slug} className="border-b border-line">

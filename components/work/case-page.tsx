@@ -291,7 +291,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
 
           {posts.length ? (
             <Rise delay={0.2} className="mt-tail border-t border-line pt-8">
-              <h3 className={LABEL}>Written out in full</h3>
+              <p className={LABEL}>Written out in full</p>
               <ul className="m-0 mt-2 list-none p-0">
                 {posts.map((p) => (
                   <li key={p.slug} className="border-b border-line">

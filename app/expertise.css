@@ -623,7 +623,9 @@
 .yr-cap-t {
   margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(18px, 1.5vw, 21px);
+  /* h4. The card title sits beside a 38px glyph tile and over a chip
+     list, which is what h4 is for. */
+  font-size: var(--fs-h4);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
@@ -822,7 +824,7 @@
 .yr-gl-id h3 {
   margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(21px, 1.9vw, 26px);
+  font-size: var(--fs-h3);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -1018,7 +1020,7 @@
 .yr-adv-card h3 {
   margin: 0 0 10px;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(20px, 1.7vw, 24px);
+  font-size: var(--fs-h3);
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.03em;
@@ -1116,7 +1118,7 @@
   max-width: 20ch;
   margin: 14px 0;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(30px, 3.6vw, 50px);
+  font-size: var(--fs-h2);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.04em;

@@ -134,7 +134,7 @@ export default function Hire() {
               </p>
             </Rise>
             <Rise delay={0.12}>
-              <h3 className={LABEL}>Worth a conversation when</h3>
+              <p className={LABEL}>Worth a conversation when</p>
               <ul className="m-0 mt-6 list-none border-t border-line p-0">
                 {HIRE.quickAnswer.bestFor.map((b) => (
                   <li
@@ -208,7 +208,7 @@ export default function Hire() {
                   </p>
                   <p className={`m-0 mt-5 max-w-[46ch] ${BODY}`}>{m.body}</p>
                   <div className="mt-auto pt-7">
-                    <h4 className={`${LABEL} mb-3 block`}>Fits when</h4>
+                    <p className={`${LABEL} mb-3 block`}>Fits when</p>
                     <ul className="m-0 list-none border-t border-line p-0">
                       {m.fitsWhen.map((f) => (
                         <li

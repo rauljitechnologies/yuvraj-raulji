@@ -171,7 +171,7 @@ export default async function ServiceDetail({ params }: Props) {
                 and the note there applies: it is not a courtesy.
               */}
               <Rise delay={0.2} className="mt-grid">
-                <h3 className={LABEL}>What this page is not</h3>
+                <p className={LABEL}>What this page is not</p>
                 <p className="m-0 mt-tight max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[16px] font-light leading-[1.7] text-ink-muted">
                   {service.boundary.body}
                 </p>

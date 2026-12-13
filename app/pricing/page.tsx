@@ -85,7 +85,7 @@ export default function Pricing() {
               </Rise>
 
               <Rise delay={0.22} className="mt-grid">
-                <h3 className={LABEL}>What you get instead</h3>
+                <p className={LABEL}>What you get instead</p>
                 <ul className="m-0 mt-tight grid list-none gap-2.5 p-0">
                   {PRICING.whyNoPrices.instead.map((i) => (
                     <li
@@ -137,12 +137,12 @@ export default function Pricing() {
 
                     <div className="mt-grid grid gap-x-10 gap-y-item lg:grid-cols-2">
                       <div>
-                        <h4 className={LABEL}>Best for</h4>
+                        <p className={LABEL}>Best for</p>
                         <p className="m-0 mt-tight max-w-[48ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
                           {m.bestFor}
                         </p>
 
-                        <h4 className={`${LABEL} mt-item`}>How it is structured</h4>
+                        <p className={`${LABEL} mt-item`}>How it is structured</p>
                         <ul className="m-0 mt-tight grid list-none gap-2 p-0">
                           {m.structure.map((x) => (
                             <li
@@ -157,7 +157,7 @@ export default function Pricing() {
                       </div>
 
                       <div>
-                        <h4 className={LABEL}>What is included</h4>
+                        <p className={LABEL}>What is included</p>
                         <ul className="m-0 mt-tight grid list-none gap-2 p-0">
                           {m.includes.map((x) => (
                             <li

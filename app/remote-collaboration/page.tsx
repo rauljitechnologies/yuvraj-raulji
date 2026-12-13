@@ -209,7 +209,7 @@ export default function RemoteWork() {
             </div>
 
             <Rise delay={0.24}>
-              <h3 className={LABEL}>Sectors on the record</h3>
+              <p className={LABEL}>Sectors on the record</p>
               <ul className="m-0 mt-tight list-none border-t border-line p-0">
                 {REMOTE.industries.map((s) => (
                   <li
@@ -222,7 +222,7 @@ export default function RemoteWork() {
               </ul>
 
               <div className="mt-grid">
-                <h3 className={LABEL}>Built with</h3>
+                <p className={LABEL}>Built with</p>
                 <ul className="m-0 mt-tight flex list-none flex-wrap gap-2 p-0">
                   {SPECIALTIES.map((t) => (
                     <li key={t}>

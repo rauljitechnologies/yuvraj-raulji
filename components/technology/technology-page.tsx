@@ -206,7 +206,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
               </p>
             </Rise>
             <Rise delay={0.12}>
-              <h3 className={LABEL}>Best suited for</h3>
+              <p className={LABEL}>Best suited for</p>
               <ul className="m-0 mt-6 list-none border-t border-line p-0">
                 {tech.quickAnswer.bestFor.map((b) => (
                   <li
@@ -292,7 +292,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                   </h3>
                   <p className={`m-0 max-w-[52ch] ${BODY}`}>{p.body}</p>
                   <div>
-                    <h4 className={`${LABEL} mb-3 block text-accent-bright`}>Opportunity</h4>
+                    <p className={`${LABEL} mb-3 block text-accent-bright`}>Opportunity</p>
                     <p className="m-0 max-w-[52ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/65">
                       {p.opportunity}
                     </p>
@@ -512,7 +512,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
           />
           <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
             <Rise>
-              <h3 className={LABEL}>Good fit</h3>
+              <p className={LABEL}>Good fit</p>
               <ul className="m-0 mt-6 list-none border-t border-line p-0">
                 {tech.fit.goodFit.map((g) => (
                   <li
@@ -526,7 +526,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
               </ul>
             </Rise>
             <Rise delay={0.12}>
-              <h3 className={`${LABEL} text-accent-bright`}>Think twice</h3>
+              <p className={`${LABEL} text-accent-bright`}>Think twice</p>
               <ul className="m-0 mt-6 list-none border-t border-line p-0">
                 {tech.fit.thinkTwice.map((t) => (
                   <li
@@ -725,7 +725,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                   <p className={`m-0 mt-4 max-w-[52ch] ${BODY}`}>{o.body}</p>
                   {o.context ? (
                     <div className="mt-auto pt-6">
-                      <h4 className={`${LABEL} mb-2 block`}>Where this came from</h4>
+                      <p className={`${LABEL} mb-2 block`}>Where this came from</p>
                       <p className="m-0 font-manrope text-[14px] font-light leading-[1.6] text-ink-muted">
                         {o.context}
                       </p>
@@ -802,7 +802,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                 </p>
               </Rise>
               <Rise delay={0.12}>
-                <h3 className={LABEL}>Where this usually goes</h3>
+                <p className={LABEL}>Where this usually goes</p>
                 <ul className="m-0 mt-6 list-none border-t border-line p-0">
                   {hire.routes.map((r) => (
                     <li key={r.href} className="border-b border-line py-5">
@@ -850,7 +850,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
 
           {posts.length ? (
             <Rise delay={0.24} className="mt-tail border-t border-line pt-8">
-              <h3 className={LABEL}>The reasoning, written out</h3>
+              <p className={LABEL}>The reasoning, written out</p>
               <ul className="m-0 mt-2 list-none p-0">
                 {posts.map((p) => (
                   <li key={p.slug} className="border-b border-line">

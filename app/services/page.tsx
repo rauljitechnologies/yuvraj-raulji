@@ -166,7 +166,7 @@ export default function Services() {
 
                     <div className="mt-grid grid gap-x-10 gap-y-item lg:grid-cols-[1.3fr_1fr]">
                       <div>
-                        <h4 className={LABEL}>What that covers</h4>
+                        <p className={LABEL}>What that covers</p>
                         <ul className="m-0 mt-tight grid list-none gap-2 p-0 sm:grid-cols-2">
                           {g.capabilities.map((c) => (
                             <li
@@ -184,7 +184,7 @@ export default function Services() {
                           where it goes, which is the rule the rest of the site
                           is written under. */}
                       <div>
-                        <h4 className={LABEL}>Read in depth</h4>
+                        <p className={LABEL}>Read in depth</p>
                         <ul className="m-0 mt-tight grid list-none gap-2.5 p-0">
                           {g.platforms.map((slug) => {
                             const tech = TECHNOLOGIES_BY_SLUG[slug];

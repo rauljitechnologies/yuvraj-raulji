@@ -171,6 +171,20 @@ function TechExpertise() {
     <div className="mh-tech">
       <div className="mh-tech-head">
         <span aria-hidden="true" className="mh-rule" />
+        {/* An h3, and it stays one.
+
+            It was demoted to a <p> on the reasoning that applied to 34
+            labels on the interior routes: a 12px mono uppercase run is an
+            eyebrow, and `Marker` says an eyebrow is not a level in the
+            outline. That reasoning does not reach this one, and Lighthouse
+            said so — heading-order went to 98 on the homepage.
+
+            The difference is what sits under it. "Best for" sits over a
+            value inside a card and has nothing beneath it; this names a
+            block containing six sub-headings, so removing it left those
+            six orphaned at h4 under an h2. It is a section title set
+            small, which is a decision about how a title looks, not
+            evidence that it is not one. */}
         <h3 className="mh-kick">Technology expertise</h3>
         <span aria-hidden="true" className="mh-rule" />
       </div>
@@ -215,6 +229,10 @@ export function Clients() {
     <section id="clients" className="mh-cl yr-rv" aria-labelledby="cl-h">
       <div className="mh-cl-head">
         <span aria-hidden="true" className="mh-rule" />
+        {/* An h2, for the same reason as the kick above: it is this
+            section's title, and it is the level the "Technology
+            expertise" h3 after it hangs from. Demoting it broke the chain
+            from the hero's h1 down to the technology group names. */}
         <h2 id="cl-h" className="mh-kick">
           {CLIENTS_LABEL}
         </h2>

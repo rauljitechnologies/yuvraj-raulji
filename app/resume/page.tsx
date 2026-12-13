@@ -153,7 +153,7 @@ export default function Resume() {
             </div>
 
             <Rise delay={0.24}>
-              <h3 className={LABEL}>Contact</h3>
+              <p className={LABEL}>Contact</p>
               <dl className="m-0 mt-tight border-t border-line">
                 {RESUME.contact.map((c) => (
                   <div key={c.label} className="flex flex-wrap items-baseline gap-x-4 border-b border-line py-3.5">
@@ -272,7 +272,7 @@ export default function Resume() {
 
           <div className="grid gap-x-12 gap-y-grid lg:grid-cols-[1.3fr_1fr]">
             <Rise>
-              <h3 className={LABEL}>Technical skills</h3>
+              <p className={LABEL}>Technical skills</p>
               <dl className="m-0 mt-tight border-t border-line">
                 {RESUME.skills.map((g) => (
                   <div
@@ -297,7 +297,7 @@ export default function Resume() {
             </Rise>
 
             <Rise delay={0.14}>
-              <h3 className={LABEL}>Education</h3>
+              <p className={LABEL}>Education</p>
               <dl className="m-0 mt-tight border-t border-line">
                 {RESUME.education.map((e) => (
                   <div key={e.qualification} className="border-b border-line py-4">
@@ -311,7 +311,7 @@ export default function Resume() {
                 ))}
               </dl>
 
-              <h3 className={`${LABEL} mt-grid`}>Certifications</h3>
+              <p className={`${LABEL} mt-grid`}>Certifications</p>
               <dl className="m-0 mt-tight border-t border-line">
                 {RESUME.certifications.map((c) => (
                   <div key={`${c.name}-${c.issuer}`} className="border-b border-line py-4">

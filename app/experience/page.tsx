@@ -290,7 +290,7 @@ export default function ExperiencePage() {
 
           <div className="grid gap-x-12 gap-y-14 lg:grid-cols-[1.3fr_1fr]">
             <Rise>
-              <h3 className={LABEL}>Technologies</h3>
+              <p className={LABEL}>Technologies</p>
               <dl className="m-0 mt-6 border-t border-line">
                 {TECH_PROFICIENCIES.map((g) => (
                   <div
@@ -309,7 +309,7 @@ export default function ExperiencePage() {
             </Rise>
 
             <Rise delay={0.12}>
-              <h3 className={LABEL}>Education</h3>
+              <p className={LABEL}>Education</p>
               <ul className="m-0 mt-6 list-none border-t border-line p-0">
                 {EDUCATION.map((e) => (
                   <li key={e.qualification} className="border-b border-line py-5">
@@ -321,7 +321,7 @@ export default function ExperiencePage() {
                 ))}
               </ul>
 
-              <h3 className={`mt-head ${LABEL}`}>Certifications</h3>
+              <p className={`mt-head ${LABEL}`}>Certifications</p>
               <ul className="m-0 mt-6 list-none border-t border-line p-0">
                 {CERTIFICATIONS.map((c) => (
                   <li key={c.name} className="border-b border-line py-5">

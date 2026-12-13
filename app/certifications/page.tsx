@@ -116,7 +116,7 @@ export default function Certifications() {
               </Rise>
 
               <Rise delay={0.24} className="mt-grid">
-                <h3 className={LABEL}>What it covers</h3>
+                <p className={LABEL}>What it covers</p>
                 <dl className="m-0 mt-tight border-t border-line">
                   {f.topics.map((t) => (
                     <div key={t.name} className="border-b border-line py-5">

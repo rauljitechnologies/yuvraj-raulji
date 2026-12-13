@@ -227,7 +227,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
           />
           <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
             <Rise>
-              <h3 className={LABEL}>Signals it is time</h3>
+              <p className={LABEL}>Signals it is time</p>
               <ul className="m-0 mt-6 list-none border-t border-line p-0">
                 {pillar.signals.map((sig) => (
                   <li
@@ -244,7 +244,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
             </Rise>
 
             <Rise delay={0.12} className="flex flex-col">
-              <h3 className={`${LABEL} text-accent-bright`}>And when it is the wrong call</h3>
+              <p className={`${LABEL} text-accent-bright`}>And when it is the wrong call</p>
               <div className="mt-6 border border-line bg-surface p-6 sm:p-8">
                 <p className="m-0 font-manrope text-[clamp(19px,2vw,26px)] font-light leading-[1.35] tracking-[-0.025em] text-ink/85">
                   {pillar.wrong}
@@ -288,7 +288,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
           </ol>
 
           <Rise delay={0.3} className="mt-block border-t border-line pt-8">
-            <h3 className={LABEL}>Stack</h3>
+            <p className={LABEL}>Stack</p>
             <p className="m-0 mt-4 flex flex-wrap gap-2">
               {pillar.stack.map((tag) => (
                 <Tag key={tag}>{tag}</Tag>
