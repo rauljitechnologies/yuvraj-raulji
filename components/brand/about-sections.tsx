@@ -153,10 +153,26 @@ export function Opening() {
    The same seven eras the homepage renders, at length. One story, one array;
    two versions of it would drift apart inside a month.
 
-   Drawn as the homepage draws its evolution: one hairline running down the
-   content column with an accent node at each entry, so the eye follows a
-   single line from 2010 to now, and the year sits out in the left margin
-   where it can be scanned without reading the prose.
+   ── Why it is a timeline now and not a list ──────────────────────────
+
+   It was seven paragraphs with a 12px date in the margin and a hairline
+   between each. Every entry was legible and the sequence was not: a rule
+   per entry draws six separations where the section needs one continuity,
+   and the year, which is the thing a reader scans for, was the smallest
+   text in the row.
+
+   So the spine runs the whole height with a node per entry, the year is set
+   as a figure at h3, and each era carries `title` — a sentence saying what
+   changed. Reading the seven titles in order is the arc; before, the
+   heading was `shift`, and "Magento" on its own is not a story.
+
+   No era filter, which the supplied design puts above this. Seven entries
+   in date order are read top to bottom, and a control that hides four of
+   them is furniture over a list short enough to take in at once. The same
+   control earns its place on /expertise/, where twelve guides are compared
+   rather than read in sequence.
+
+   Layout in app/about.css.
    ═══════════════════════════════════════════════════════════════ */
 
 export function Journey() {
@@ -172,31 +188,24 @@ export function Journey() {
           </Rise>
         </div>
 
-        <ol className="m-0 list-none p-0">
+        <ol className="yr-tl">
           {JOURNEY.eras.map((era, i) => (
             <li key={era.year}>
-              <Rise
-                delay={Math.min(i, 5) * 0.05}
-                className="grid gap-x-8 gap-y-2 md:grid-cols-[150px_minmax(0,1fr)] lg:gap-x-10 lg:grid-cols-[190px_minmax(0,1fr)]"
-              >
-                <p className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.18em] text-accent-bright md:pt-8 lg:pt-9">
-                  {era.year}
-                </p>
-
-                {/* The rail. `border-l` runs the full height of the entry and
-                    the node sits on it, so the line is continuous between
-                    entries rather than restarting at each one. */}
-                <div className="relative border-t border-line pb-8 pt-6 sm:pb-10 sm:pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-8 lg:pl-10 lg:pt-9">
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 top-[38px] hidden h-[7px] w-[7px] -translate-x-1/2 bg-accent md:block"
-                  />
-                  <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.02em]">
-                    {era.shift}
-                  </h3>
-                  <p className="m-0 mt-4 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
-                    {era.body}
+              <Rise delay={Math.min(i, 5) * 0.05} className="yr-tl-row">
+                <div className="yr-tl-when">
+                  {/* A <p>, not a heading: the year labels the entry whose
+                      heading is the sentence beside it. `<time>` only where
+                      the value is a real date, which "Now" is not. */}
+                  <p className="yr-tl-year">
+                    {/^\d{4}$/.test(era.year) ? <time dateTime={era.year}>{era.year}</time> : era.year}
                   </p>
+                  <span className="yr-tl-shift">{era.shift}</span>
+                  <span className="yr-tl-note">{era.note}</span>
+                </div>
+
+                <div className="yr-tl-what">
+                  <h3>{era.title}</h3>
+                  <p>{era.body}</p>
                 </div>
               </Rise>
             </li>

@@ -1,0 +1,237 @@
+/**
+ * ══════════════════════════════════════════════════════════════════════════
+ * /about/ — the timeline
+ * ══════════════════════════════════════════════════════════════════════════
+ *
+ * The rest of this page needs no stylesheet of its own: the beliefs, the
+ * method, the focus row and the nine reasons are all card grids, and those
+ * took the homepage's card language site-wide in app/home.css. The journey
+ * is the one section that is not a grid of anything, and it was the one
+ * section still rendering as a flat list of paragraphs with a date in the
+ * margin.
+ *
+ * ── What a timeline has to do that a list does not ──────────────────────
+ *
+ * Carry the arc without being read. Seven entries in date order is already
+ * a sequence; what the list was missing is a reader's ability to see it as
+ * one. So three things are added and one is taken away:
+ *
+ *   A SPINE. One continuous rule from 2010 to now with a node at each
+ *   entry. The list had a hairline per entry, which draws six separations
+ *   rather than one continuity.
+ *
+ *   THE YEAR AT DISPLAY SIZE. It was a 12px mono label in the margin. It is
+ *   the thing being scanned, so it is set as a figure.
+ *
+ *   A SENTENCE PER ENTRY. `Era.title`. Reading the seven headings in order
+ *   is the whole career; before, the heading was `shift` and "Magento" on
+ *   its own is not a story.
+ *
+ *   AND NO ERA FILTER. The design puts four filter pills over this. Seven
+ *   entries in chronological order are read top to bottom, and a control
+ *   that hides four of them is furniture over a list short enough to take
+ *   in at once. The filter earns its place on /expertise/, where twelve
+ *   guides are compared rather than read in order.
+ *
+ * Classes are `yr-` prefixed; geometry and colour come from the tokens in
+ * app/home.css and app/globals.css, so nothing here declares a hex.
+ */
+
+/* ── The spine ───────────────────────────────────────────────────────────
+   Drawn on the <ol> rather than per entry, so it is one line. It stops
+   short at both ends: a rule that runs past the first and last node reads
+   as a list that continues off the page in both directions, and this one
+   starts at a date and ends at now. */
+.yr-tl {
+  display: grid;
+  position: relative;
+  gap: 0;
+  margin: 0;
+  padding: 0 0 0 clamp(24px, 3vw, 38px);
+  list-style: none;
+}
+
+.yr-tl::before {
+  position: absolute;
+  top: clamp(14px, 1.6vw, 22px);
+  bottom: clamp(14px, 1.6vw, 22px);
+  left: 0;
+  width: 1px;
+  background: var(--border);
+  content: '';
+}
+
+.yr-tl > li {
+  position: relative;
+  padding-block: clamp(22px, 2.6vw, 34px);
+}
+
+.yr-tl > li + li {
+  border-top: 1px solid var(--border);
+}
+
+/* The node. A filled square on the spine, in the accent, with the page
+   ground punched around it so the rule does not run through it. */
+.yr-tl > li::before {
+  position: absolute;
+  top: clamp(30px, 3.4vw, 44px);
+  left: calc(clamp(24px, 3vw, 38px) * -1);
+  width: 7px;
+  height: 7px;
+  box-sizing: content-box;
+  border: 4px solid var(--bg);
+  background: var(--accent);
+  content: '';
+  transform: translateX(-3px);
+}
+
+/* The last node is the live one, so it takes the status green and a ring
+   rather than the accent: everything above it happened, and this one is
+   still happening. */
+.yr-tl > li:last-child::before {
+  background: var(--x-live, #12c08a);
+}
+
+.yr-tl-row {
+  display: grid;
+  gap: 10px clamp(24px, 3.5vw, 56px);
+  align-items: start;
+}
+
+@media (width >= 860px) {
+  .yr-tl-row {
+    grid-template-columns: minmax(170px, 15rem) minmax(0, 1fr);
+  }
+}
+
+/* ── The year block ───────────────────────────────────────────────────── */
+.yr-tl-when {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+/* The figure. `--fs-h3` rather than a size of its own: a year is a heading
+   in everything but tag, and the scale already has a level for a line this
+   size. Tabular, so seven of them line up down the column. */
+.yr-tl-year {
+  margin: 0;
+  color: var(--accent-bright);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--fs-h3);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.yr-tl-shift {
+  color: var(--text);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.yr-tl-note {
+  color: var(--text-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ── What changed ─────────────────────────────────────────────────────── */
+.yr-tl-what h3 {
+  margin: 0;
+  max-width: 34ch;
+}
+
+.yr-tl-what p {
+  margin: 12px 0 0;
+  max-width: 66ch;
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE AVAILABILITY CHIP
+   ══════════════════════════════════════════════════════════════════════════
+
+   The hero had no eyebrow and the supplied design puts a status pill there,
+   which is the one thing its hero carried that this one did not.
+
+   It is a chip and not a badge, and the distinction is the one that got a
+   pill removed from /expertise/ last week: that one said "Honest limits. No
+   percentage bars.", which is a page describing its own design decisions.
+   This says whether the person is available for work, on the page whose job
+   is to introduce him. The homepage already carries it, so this is the same
+   claim in the same place in the reading order rather than a new device.
+
+   Green and not the accent, for the reason the homepage's note gives:
+   availability is a status, and a status colour means something. The value
+   is `--mh-live`, restated because app/mh.css is the homepage's scope.
+
+   `color-mix` toward the ink rather than the flat green, because the flat
+   #12C08A is 2.3:1 on ivory and this is a 12px label.
+
+   50% and not 62, and the twelve points are measured. The ratio has to be
+   taken against the chip's OWN ground, not the page's: the 9% green tint
+   behind the text lifts ivory to #DFECE2, and at 62% green the label came
+   out #117D5D on that, which is 4.19:1 where a 12px label needs 4.5.
+   Lighthouse put /about/ at 96 for it. At 50% it is 5.53:1 on ivory and
+   9.92:1 on charcoal.
+
+   The dot beside it stays the pure green: a 7px dot is a graphic, and a
+   graphic needs 3:1, not 4.5. */
+.yr-avail {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 var(--sp-item);
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, var(--yr-avail-live) 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--yr-avail-live) 9%, transparent);
+  color: color-mix(in srgb, var(--yr-avail-live) 50%, var(--text));
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.yr-page {
+  --yr-avail-live: #12c08a;
+}
+
+.yr-avail i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin-top: 0.33em;
+  border-radius: 50%;
+  background: var(--yr-avail-live);
+  animation: yr-avail-pulse 2.2s ease-out infinite;
+}
+
+@keyframes yr-avail-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(18 192 138 / 55%);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgb(18 192 138 / 0%);
+  }
+}
+
+/* A dot that pulses forever is motion nobody asked for. */
+@media (prefers-reduced-motion: reduce) {
+  .yr-avail i {
+    animation: none;
+  }
+}

@@ -469,7 +469,23 @@ export const POSITIONS: Position[] = [
 
 export interface Era {
   year: string;
+  /** The move itself, in one or two words. The timeline's tag. */
   shift: string;
+  /**
+   * What changed, as a sentence.
+   *
+   * New with the timeline. Reading the seven of these in order is the whole
+   * arc without reading a paragraph, which is what a timeline is for and
+   * what the list before it could not do: `shift` alone is "Magento", and
+   * "Magento" is not a story.
+   *
+   * Written from the body underneath rather than imported with the design
+   * that asked for it, so nothing here is a claim the record does not
+   * already carry.
+   */
+  title: string;
+  /** Three or four words of context beside the year. Dates, stack, scale. */
+  note: string;
   body: string;
 }
 
@@ -483,12 +499,18 @@ export const ERAS: Era[] = [
   {
     year: '2010',
     shift: 'Web',
+    title:
+      'Formal study, and the stack underneath the frameworks.',
+    note: 'Diploma 2010 · Degree 2013',
     body:
       'Six years of formal study in information technology: a diploma from 2010, a degree from 2013. The point at which this stopped being a hobby.',
   },
   {
     year: '2014',
     shift: 'Commerce',
+    title:
+      'From pages that describe a thing to pages that sell it.',
+    note: 'First production stores',
     body:
       'The first websites and online stores. Building for other people, and discovering that the interesting problems were never the ones on the page.',
   },
@@ -502,30 +524,45 @@ export const ERAS: Era[] = [
   {
     year: '2016',
     shift: 'Magento',
+    title:
+      'Taking the platform apart to find out how it works.',
+    note: 'Before it was a job',
     body:
       'Magento, learned before it was a job: modules pulled apart to find out how the platform actually worked. The platform that turns a catalogue into an architecture problem, which is the lesson that has stayed useful longest.',
   },
   {
     year: '2018',
     shift: 'Shopify & scale',
+    title:
+      'Hosted speed on one side, Saudi retail complexity on the other.',
+    note: 'Gulf and D2C',
     body:
       'Shopify storefronts for consumer brands, then commerce builds for Saudi retail across grocery, commercial kitchen equipment and fashion. Two very different answers to the same question about where complexity should live.',
   },
   {
     year: '2020',
     shift: 'Headless & performance',
+    title:
+      'Decoupling the frontend, and automating the back office.',
+    note: 'AWS · Varnish · Redis',
     body:
       'Headless frontends over REST and GraphQL, and high-traffic B2B commerce: 90% of order and quote processing automated, page load times cut by 60% through Varnish, Redis, full-page cache and database tuning.',
   },
   {
     year: '2023',
     shift: 'Transformation',
+    title:
+      'Twelve platforms, and the point where the work stops being code.',
+    note: '12+ multi-store platforms',
     body:
       'Architecture direction across 12+ multi-store Magento 2 platforms carrying 500K+ SKUs and 1M+ monthly users, with five-level approval workflows for development, B2B orders, quotes and vendor management. The work stopped being code and became process.',
   },
   {
     year: 'Now',
     shift: 'AI',
+    title:
+      'Retrieval and agents, pointed at the work that absorbs people.',
+    note: 'RAG · agents · n8n',
     body:
       'Where the process work leads. Retrieval, agents and automation aimed at the parts of a commerce operation that absorb people who should be doing something else.',
   },

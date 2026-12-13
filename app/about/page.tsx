@@ -13,7 +13,8 @@ import { ABOUT_HERO } from '../../lib/about';
 import { ABOUT_DESCRIPTION, brandAboutSchema } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
-import { ROLE_LINE } from '../../lib/identity';
+import { AVAILABILITY_CHIP, ROLE_LINE } from '../../lib/identity';
+import '../about.css';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -84,6 +85,12 @@ export default function About() {
           so passing it here printed the same sentence twice on the page,
           three lines apart in the HTML. See the note in lib/about.ts. */}
       <PageHero
+        chip={
+          <p className="yr-avail">
+            <i aria-hidden="true" />
+            {AVAILABILITY_CHIP}
+          </p>
+        }
         lines={ABOUT_HERO.headline}
         lede={ABOUT_HERO.lede}
         crumbs={crumbs}

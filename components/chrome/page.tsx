@@ -137,12 +137,24 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
  * above the H1 on every page.
  */
 export function PageHero({
+  chip,
   eyebrow,
   lines,
   lede,
   crumbs,
   children,
 }: {
+  /**
+   * A status chip above the headline. Opt-in and currently used by one
+   * route, /about/, where the question "is he available" is part of what
+   * the page is for.
+   *
+   * A slot rather than a string, because the chip carries a live dot and a
+   * page that wanted a different status should not have to fight a shape
+   * decided here. `Eager` like everything else in this hero: it is in the
+   * first viewport, so it cannot wait on hydration to become visible.
+   */
+  chip?: ReactNode;
   eyebrow?: string;
   /** Plain strings, or `{ text, accent: true }` for a line set in the red. */
   lines: readonly DisplayLine[];
@@ -196,6 +208,8 @@ export function PageHero({
           Everything below the fold keeps the Motion wrappers, because down
           there waiting for the reader to scroll is the entire point.
         */}
+        {chip ? <Eager as="div">{chip}</Eager> : null}
+
         {eyebrow ? (
           <Eager as="div" className="mb-item flex items-center gap-3.5">
             <span aria-hidden="true" className="h-px w-11 bg-accent" />

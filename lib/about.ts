@@ -19,7 +19,14 @@ export const ABOUT_HERO = {
    * The H1. Two lines, and the second is the argument: everybody has the same
    * technology available, so the technology is not the differentiator.
    */
-  headline: ['Technology changes.', 'How we think about it', 'matters more.'] as const,
+  /* The turn takes the accent, so the hero reads the way the homepage's
+     does: the claim in ink, the line it turns on in the crimson-into-orange
+     ramp. "matters more." is the argument the page is making. */
+  headline: [
+    'Technology changes.',
+    'How we think about it',
+    { text: 'matters more.', accent: true },
+  ] as const,
   /**
    * The hero lede.
    *
