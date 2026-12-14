@@ -123,7 +123,7 @@ export default function ContactPage() {
       */}
       <PageHero
         eyebrow="Contact"
-        lines={['Have a project in mind?', "Let's build it together."]}
+        lines={['Have a project in mind?', { text: "Let's build it together.", accent: true }]}
         lede="Whether you need a new eCommerce platform, custom development, technical improvements or ongoing remote development support, I'd be happy to discuss your requirements. A replatforming you have been putting off, a checkout that loses people you already paid for, a catalogue that has outgrown its architecture, or an AI idea that needs someone to tell you which half of it is real: a few lines is enough to start."
         crumbs={crumbs}
       />

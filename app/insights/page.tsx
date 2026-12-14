@@ -90,7 +90,7 @@ export default function Insights() {
     <Page schema={blogHubSchema(crumbs)} active="Insights">
       <PageHero
         eyebrow="Writing"
-        lines={['Commerce and AI,', 'written for the people', 'making the decision.']}
+        lines={['Commerce and AI,', 'written for the people', { text: 'making the decision.', accent: true }]}
         lede="Long-form technical writing on Magento 2, Shopify, headless commerce, AWS, analytics and AI. Written to be useful to somebody who has the problem, which is a harder brief than written to rank."
         crumbs={crumbs}
       >

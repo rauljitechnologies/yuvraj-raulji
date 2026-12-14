@@ -66,7 +66,7 @@ export default function ExperiencePage() {
     <Page schema={experienceSchema(crumbs)} active="Experience">
       <PageHero
         eyebrow="Experience"
-        lines={['Built.', 'Migrated.', 'Scaled.']}
+        lines={['Built.', 'Migrated.', { text: 'Scaled.', accent: true }]}
         lede="Nine years building the same thing from different angles: systems a business can actually run on. Four employers since 2018, from the first Magento role to leading a development team, with the Generative AI certification in 2026."
         crumbs={crumbs}
       >

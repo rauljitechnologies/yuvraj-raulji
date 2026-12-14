@@ -1710,3 +1710,64 @@ a:focus-visible .yr-frame::after {
   background: var(--bg);
   box-shadow: none;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE HERO SWOOSH, ON EVERY PAGE
+   ══════════════════════════════════════════════════════════════════════════
+
+   The homepage draws a hand-made underline beneath the accent run of its H1.
+   It is the single most recognisable mark the brand owns and it existed on
+   exactly one of 91 pages: the note over `.mh-h1 b::after` in app/mh.css
+   calls it "the one piece of that composition with no equivalent anywhere
+   else on the site", which was a description of a gap rather than a decision.
+
+   Same two tapered strokes, same inline-SVG background, same ramp. An image
+   rather than a border because a border is straight and this is not, and a
+   background rather than a second element because the run already has one box
+   and does not need two.
+
+   Scoped to the two display sizes that are HEADINGS OF A PAGE — `--1` is the
+   hero H1 and `--statement` is the one-sentence section. A section h2 at
+   `--2` does not take it: a mark that appears nine times down a page is a
+   texture, and this one is meant to be the page's signature.
+
+   It lands on 57 of the 84 pages with a hero H1, which is every page whose
+   headline carries an accent run. The other 27 are mostly the templated
+   /services/ children, whose H1s are plain; giving them an accent is a copy
+   decision rather than a CSS one.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* The mask has to let the stroke out.
+
+   `.yr-linemask` is `overflow: hidden` with 0.14em of padding below the
+   content box, which is the room a descender needs and about half the room
+   this needs. The extra padding is cancelled by an equal negative margin, so
+   the heading's spacing is unchanged and only the clip moves. */
+.yr-display--1 .yr-linemask,
+.yr-display--statement .yr-linemask {
+  padding-bottom: 0.32em;
+  margin-bottom: -0.32em;
+}
+
+.yr-display--1 .yr-display__accent,
+.yr-display--statement .yr-display__accent {
+  position: relative;
+}
+
+/* Clear of the descenders, not tight under the baseline.
+
+   The homepage's sits at -0.16em because "That Drives Growth." has no
+   descender in it. Interior headlines are not so lucky: /pricing/ accents
+   "Built around your goals.", which has a g and a y, and a stroke drawn at
+   the homepage's offset runs straight through both. -0.26em clears them. */
+.yr-display--1 .yr-display__accent::after,
+.yr-display--statement .yr-display__accent::after {
+  position: absolute;
+  right: 0.06em;
+  bottom: -0.26em;
+  left: 0.02em;
+  height: 0.17em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23D92D3A'/%3E%3Cstop offset='.55' stop-color='%23F0523F'/%3E%3Cstop offset='1' stop-color='%23F97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 16C72 5 208 5 295 12' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M30 23C96 15 204 14 266 19' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round' opacity='.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  content: '';
+  pointer-events: none;
+}

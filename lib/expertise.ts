@@ -74,8 +74,20 @@ export interface Pillar {
   label: string;
   /** Two-digit ordering marker. Sequence is the IA, not a ranking. */
   num: string;
-  /** The single H1. Held as lines because each break does typographic work. */
-  h1: readonly string[];
+  /**
+   * The single H1. Held as lines because each break does typographic work,
+   * and the last line is the accented run.
+   *
+   * One accented run per headline, which is the rule the hub's own h1 note
+   * states a few lines down and the rule every other hero on the site
+   * follows. These three were plain, so they were also the three guides
+   * missing the hero swoosh in app/home.css, which hangs off that run.
+   *
+   * The union is written out rather than importing `DisplayLine` from
+   * components/homepage/motion.tsx: lib/ does not depend on components/.
+   * Same reasoning, and same shape, as lib/service-pages.ts.
+   */
+  h1: readonly (string | { readonly text: string; readonly accent?: boolean })[];
   /**
    * The call to action for this pillar, in its own words.
    *
@@ -168,7 +180,7 @@ export const PILLARS: Pillar[] = [
     cta: 'Discuss a platform decision',
     label: 'eCommerce Consulting',
     num: '01',
-    h1: ['eCommerce consulting', 'for decisions that', 'are hard to reverse.'],
+    h1: ['eCommerce consulting', 'for decisions that', { text: 'are hard to reverse.', accent: true }],
     title: 'eCommerce Consulting | Yuvraj Raulji',
     description:
       'Independent eCommerce consulting: platform selection, build versus buy, phasing and technical due diligence, from nine years of Magento and Shopify builds.',
@@ -287,7 +299,7 @@ export const PILLARS: Pillar[] = [
     cta: 'Discuss ongoing ownership',
     label: 'Website Management',
     num: '02',
-    h1: ['Someone has to own', 'the whole estate.'],
+    h1: ['Someone has to own', { text: 'the whole estate.', accent: true }],
     title: 'Website Management Services | Yuvraj Raulji',
     description:
       'Ongoing technical ownership across a web estate: release discipline, patch cadence, monitoring, hosting and the decisions nobody currently makes.',
@@ -450,7 +462,7 @@ export const PILLARS: Pillar[] = [
     cta: 'Discuss store operations',
     label: 'eCommerce Management',
     num: '03',
-    h1: ['A store is an operation,', 'not a project that ended.'],
+    h1: ['A store is an operation,', { text: 'not a project that ended.', accent: true }],
     title: 'eCommerce Management Services | Yuvraj Raulji',
     description:
       'Running an online store as an operation: catalogue and merchandising, pricing and promotions, order and stock accuracy, reporting and the trading rhythm.',

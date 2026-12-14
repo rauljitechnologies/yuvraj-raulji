@@ -104,8 +104,25 @@ export interface ServicePage {
    */
   featured?: boolean;
   eyebrow: string;
-  /** The single H1, held as lines because each break does typographic work. */
-  h1: readonly string[];
+  /**
+   * The single H1, held as lines because each break does typographic work.
+   *
+   * The last line is `{ text, accent: true }` on all seventeen. Every other
+   * hero on the site turns on its final line — the homepage, /about/,
+   * /pricing/, the four platform hubs — and these were the one group that
+   * did not, so seventeen pages carried a headline in flat ink while the
+   * rest of the site carried one with a turn in it. The accent run is also
+   * what the hero swoosh in app/home.css hangs off, so without it they were
+   * the only pages missing the mark as well.
+   *
+   * The union is written out rather than imported. `DisplayLine` lives in
+   * components/homepage/motion.tsx, and the note on `finalHeadline` below
+   * states the rule it would break: lib/ does not depend on components/.
+   * The shape is structurally identical, so `Lines` accepts it without a
+   * cast, and if the two ever disagree the compiler says so at the call
+   * site rather than here.
+   */
+  h1: readonly (string | { readonly text: string; readonly accent?: boolean })[];
   lede: string;
   cta: string;
 
@@ -261,7 +278,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Magento 2 Development',
     navLabel: 'Magento Development',
     eyebrow: 'Magento 2 | Open Source',
-    h1: ['Magento development', 'for catalogues that have', 'outgrown the defaults.'],
+    h1: ['Magento development', 'for catalogues that have', { text: 'outgrown the defaults.', accent: true }],
     lede:
       'Custom module development, multi-store architecture, B2B workflows and the performance work that follows. Nine years on the platform, most of it on stores where the catalogue size is the architecture problem.',
     cta: 'Discuss Your Magento Project',
@@ -403,7 +420,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Shopify Development',
     navLabel: 'Shopify Development',
     eyebrow: 'Shopify | Liquid | Apps',
-    h1: ['Shopify development', 'for brands that have', 'outgrown the theme.'],
+    h1: ['Shopify development', 'for brands that have', { text: 'outgrown the theme.', accent: true }],
     lede:
       'Custom theme architecture, private apps, checkout extensibility and app consolidation. The work that starts when the store is working and the stack around it is not.',
     cta: 'Discuss Your Shopify Project',
@@ -546,7 +563,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Full Stack Development',
     navLabel: 'Full Stack Development',
     eyebrow: 'Next.js | React | Node.js',
-    h1: ['Full stack development', 'for the product around', 'the commerce platform.'],
+    h1: ['Full stack development', 'for the product around', { text: 'the commerce platform.', accent: true }],
     lede:
       'Next.js and React on the front, Node.js and APIs behind it. The internal tools, customer portals and custom applications a commerce platform cannot be, built by someone who knows what it has to talk to.',
     cta: 'Discuss a build',
@@ -690,7 +707,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Headless Commerce Development',
     navLabel: 'Headless Commerce',
     eyebrow: 'Composable | API-first',
-    h1: ['Headless commerce,', 'when the trade is', 'actually worth making.'],
+    h1: ['Headless commerce,', 'when the trade is', { text: 'actually worth making.', accent: true }],
     lede:
       'Decoupled storefronts on Next.js and React over GraphQL, built for the cases that justify them. The honest version of this service includes telling you when it does not.',
     cta: 'Discuss a headless build',
@@ -834,7 +851,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'eCommerce Architecture',
     navLabel: 'eCommerce Architecture',
     eyebrow: 'Architecture | Scale',
-    h1: ['eCommerce architecture', 'for decisions that are', 'expensive to reverse.'],
+    h1: ['eCommerce architecture', 'for decisions that are', { text: 'expensive to reverse.', accent: true }],
     lede:
       'Platform selection, system design, integration architecture and scale planning. The work that happens before the build, and determines most of what the build will cost.',
     cta: 'Discuss an architecture engagement',
@@ -1009,7 +1026,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Generative AI Integration',
     navLabel: 'Generative AI',
     eyebrow: 'LLMs | RAG | Automation',
-    h1: ['Generative AI', 'applied to problems', 'that are actually language problems.'],
+    h1: ['Generative AI', 'applied to problems', { text: 'that are actually language problems.', accent: true }],
     lede:
       'Retrieval-augmented assistants, catalogue content at scale and workflow automation, grounded in your own data. Certified with IBM and AcceleratorX in November 2026, and deliberately scoped to where it earns its place.',
     cta: 'Discuss an AI project',
@@ -1187,7 +1204,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'API Development & Integration',
     navLabel: 'API Integration',
     eyebrow: 'REST | GraphQL | ERP',
-    h1: ['API development', 'and the integrations', 'nobody wants to own.'],
+    h1: ['API development', 'and the integrations', { text: 'nobody wants to own.', accent: true }],
     lede:
       'ERP, CRM, payment, logistics and PIM connected to your commerce platform, with the failure behaviour defined rather than discovered. The least glamorous work on this site and the most frequently load-bearing.',
     cta: 'Discuss an integration',
@@ -1362,7 +1379,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'eCommerce Website Development',
     navLabel: 'eCommerce Development',
     eyebrow: 'Platform-agnostic | End to end',
-    h1: ['An online store built', 'for the business behind it,', 'not the demo.'],
+    h1: ['An online store built', 'for the business behind it,', { text: 'not the demo.', accent: true }],
     lede:
       'A complete eCommerce build, from choosing the platform to the handover. For a business launching its first store, or replacing one that has stopped keeping up.',
     cta: 'Discuss your store',
@@ -1510,7 +1527,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Website Maintenance & Support',
     navLabel: 'Maintenance & Support',
     eyebrow: 'Retainer | Ongoing',
-    h1: ['Someone who owns', 'the platform', 'between projects.'],
+    h1: ['Someone who owns', 'the platform', { text: 'between projects.', accent: true }],
     lede:
       'Patching, upgrades, monitoring and the occasional thing that breaks at a bad time. For a store that works and needs to keep working, without a developer on payroll.',
     cta: 'Get Technical Support',
@@ -1689,7 +1706,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Performance Optimization',
     navLabel: 'Performance Optimization',
     eyebrow: 'Core Web Vitals | Speed',
-    h1: ['Finding out where', 'the time actually goes.'],
+    h1: ['Finding out where', { text: 'the time actually goes.', accent: true }],
     lede:
       'Store speed and Core Web Vitals work that starts with measurement rather than a checklist. The bottleneck is usually not where the team assumes, which is why the guesses have not worked.',
     cta: 'Discuss a performance audit',
@@ -1864,7 +1881,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Adobe Commerce Development',
     navLabel: 'Adobe Commerce',
     eyebrow: 'Adobe Commerce | Commerce Cloud',
-    h1: ['Adobe Commerce', 'development for the', 'features you pay for.'],
+    h1: ['Adobe Commerce', 'development for the', { text: 'features you pay for.', accent: true }],
     lede:
       'B2B company accounts, shared catalogues, customer segments, Page Builder and Commerce Cloud. The licensed half of the platform, built properly rather than worked around.',
     cta: 'Discuss an Adobe Commerce project',
@@ -2013,7 +2030,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Shopify Plus Development',
     navLabel: 'Shopify Plus',
     eyebrow: 'Shopify Plus | Functions',
-    h1: ['Shopify Plus work', 'that needs the tier,', 'and knows why.'],
+    h1: ['Shopify Plus work', 'that needs the tier,', { text: 'and knows why.', accent: true }],
     lede:
       'Checkout extensibility, Shopify Functions, B2B on Plus, expansion stores and Markets. The things the tier exists for, built on the supported extension points.',
     cta: 'Discuss a Shopify Plus project',
@@ -2162,7 +2179,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Next.js & React Development',
     navLabel: 'Next.js & React',
     eyebrow: 'Next.js | React | TypeScript',
-    h1: ['Next.js and React,', 'with the rendering', 'decision made on purpose.'],
+    h1: ['Next.js and React,', 'with the rendering', { text: 'decision made on purpose.', accent: true }],
     lede:
       'App Router applications, commerce storefronts and interfaces over existing APIs. The decisions that matter are made before the first component, and most of them are about where things render.',
     cta: 'Discuss Your Next.js Project',
@@ -2309,7 +2326,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Custom Module Development',
     navLabel: 'Custom Modules',
     eyebrow: 'Magento | Shopify | WordPress',
-    h1: ['Custom modules', 'built through the platform,', 'not around it.'],
+    h1: ['Custom modules', 'built through the platform,', { text: 'not around it.', accent: true }],
     lede:
       'Magento 2 modules, Shopify apps and WordPress plugins written against the extension points the platform documents, so an upgrade is a Tuesday rather than a project.',
     cta: 'Discuss a custom module',
@@ -2457,7 +2474,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'ERP & CRM Integration',
     navLabel: 'ERP & CRM Integration',
     eyebrow: 'ERP | CRM | Middleware',
-    h1: ['Making the store', 'and the back office', 'agree.'],
+    h1: ['Making the store', 'and the back office', { text: 'agree.', accent: true }],
     lede:
       'Stock, pricing, orders and customers synchronised between the storefront and the systems that run the business, with the failure behaviour designed rather than discovered.',
     cta: 'Discuss an integration',
@@ -2632,7 +2649,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Workflow Automation',
     navLabel: 'Workflow Automation',
     eyebrow: 'n8n | Integrations | AI',
-    h1: ['Automating the work', 'that is eating', 'your people.'],
+    h1: ['Automating the work', 'that is eating', { text: 'your people.', accent: true }],
     lede:
       'Operational processes wired together so the repetitive parts run themselves, with a person kept in the loop exactly where the cost of being wrong requires one.',
     cta: 'Discuss an automation',
@@ -2807,7 +2824,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'AI eCommerce Development',
     navLabel: 'AI eCommerce Development',
     eyebrow: 'Commerce build | AI in the architecture',
-    h1: ['A store built so', 'the AI parts can', 'actually work.'],
+    h1: ['A store built so', 'the AI parts can', { text: 'actually work.', accent: true }],
     lede:
       'A commerce build where the catalogue, the search layer and the event data are designed for AI from the start, rather than a model attached later to a platform that cannot feed it. Nine years of commerce engineering underneath, and the generative AI work scoped to where it earns its place.',
     cta: 'Discuss an AI-ready build',

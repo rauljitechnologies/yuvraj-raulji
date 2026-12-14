@@ -59,7 +59,7 @@ export default function WorkPage() {
     <Page schema={brandWorkSchema(crumbs)} active="Work">
       <PageHero
         eyebrow="Selected work"
-        lines={['Digital commerce,', 'technology and', 'transformation.']}
+        lines={['Digital commerce,', 'technology and', { text: 'transformation.', accent: true }]}
         lede="Six builds around real business problems. Read them as case studies in technology and business thinking: the interesting part of every one of these was the decision made before any code was written."
         crumbs={crumbs}
       >
