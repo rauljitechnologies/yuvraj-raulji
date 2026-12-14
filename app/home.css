@@ -142,7 +142,11 @@
      few lines down because it has to be: on charcoal it is black at
      70%, on ivory it is the near-black ink at 25%, and one value
      gives you either a smudge or nothing. */
-  --r-card: clamp(10px, 1vw, 12px);
+  /* The homepage's `--mh-r-tile`, to the character. It was
+     clamp(10px, 1vw, 12px), which is a 4px tighter corner than the tile
+     beside it on the homepage — small enough that nobody names it and
+     large enough that the two never quite read as the same object. */
+  --r-card: clamp(12px, 1.3vw, 16px);
   --r-tile: clamp(8px, 0.8vw, 10px);
   --shadow: 0 10px 30px -18px rgb(0 0 0 / 70%);
   --shadow-lift: 0 30px 70px -44px rgb(0 0 0 / 85%);
@@ -1508,12 +1512,38 @@ a:focus-visible .yr-frame::after {
   background: transparent;
 }
 
+/* ── The fill and the rest state ────────────────────────────────────────
+
+   The first pass gave these the homepage's radius, its hairline and its
+   hover, and stopped one step short of the thing that actually makes a
+   homepage card look like a homepage card: a card there is WHITE and it
+   casts at rest.
+
+   Measured on the export: a /services/ card computed
+   `background rgb(243,240,235)` — `--bg`, the ivory ground — and
+   `box-shadow: none`, against `--mh-card: #ffffff` and
+   `0 20px 50px -20px rgb(16 17 19 / 8%)` on `.mh-ab-card`. So an interior
+   card was a hairline rectangle drawn on the page, and a homepage card was
+   an object sitting on it. That is the difference the owner kept seeing
+   after the type and the geometry had both been unified, and no amount of
+   matching the radius closes it.
+
+   Half these cells carry `bg-surface` (already white) and half
+   `bg-[var(--bg)]` (ivory), which is two conventions for one thing. The
+   declaration below settles it for both: whatever the template asked for,
+   a card in one of these grids is the surface.
+
+   `--shadow` is the same expression as `--mh-shadow`, declared on
+   `.yr-page` at the top of this file — the tokens were already aligned;
+   nothing was spending them. */
 .yr-page .gap-px.bg-line > .bg-surface,
 .yr-page .gap-px.bg-line > .bg-\[var\(--bg\)\],
 .yr-page .gap-px.bg-line > * > .bg-surface,
 .yr-page .gap-px.bg-line > * > .bg-\[var\(--bg\)\] {
   border: 1px solid var(--border);
   border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
   transition:
     border-color 0.25s,
     box-shadow 0.25s;
@@ -1528,7 +1558,7 @@ a:focus-visible .yr-frame::after {
 .yr-page .gap-px.bg-line > * > .bg-surface:hover,
 .yr-page .gap-px.bg-line > * > .bg-\[var\(--bg\)\]:hover {
   border-color: var(--border-strong);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-lift);
 }
 
 
@@ -1555,4 +1585,55 @@ a:focus-visible .yr-frame::after {
 .yr-band {
   background: color-mix(in srgb, var(--surface) 62%, var(--bg));
   border-bottom: 1px solid var(--rule);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE CARDS THAT ARE NOT IN A GRID
+   ══════════════════════════════════════════════════════════════════════════
+
+   The rule above reaches the 47 `gap-px bg-line` grids, which is most of the
+   site's cards and none of its biggest ones. Thirteen cards are written
+   standalone, and the four that matter are the same component copied four
+   times: the cover card on /work/, /insights/, an article's "more reading"
+   row and the technology pages. Those were square-cornered, flat and
+   unshadowed next to a homepage built out of lifted tiles.
+
+   Matched on the hairline each already carries rather than by adding a class
+   to four templates, for the reason the grid rule gives: one decision, one
+   place, reversible in one edit.
+
+   Two tiers, because they are two different objects:
+
+     .border-ink/15   a top-level card. Radius, the resting shadow, and
+                      `overflow: hidden` so the cover photograph is clipped
+                      by the corner instead of squaring it off again.
+     .border-line     a panel INSIDE something — the production-record block
+                      on /expertise/, an article aside. Radius only: a panel
+                      that casts a shadow inside a card that casts a shadow
+                      reads as a card inside a card.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.yr-page .bg-surface.border-ink\/15 {
+  overflow: hidden;
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+}
+
+.yr-page .bg-surface.border-ink\/15:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.yr-page .bg-surface.border-line,
+.yr-page .bg-surface.border-ink\/10 {
+  border-radius: var(--r-card);
+}
+
+/* ── The filter control ──────────────────────────────────────────────────
+   /work/ and /insights/. Every control on the homepage is a pill — the nav,
+   the theme switch, the buttons, the tech chips — and these were the one
+   square-cornered control left on the site. The shape is the only thing
+   changing: the 3:1 border and the mono label are both load-bearing and
+   documented above `.yr-filter`. */
+.yr-filter {
+  border-radius: 999px;
 }
