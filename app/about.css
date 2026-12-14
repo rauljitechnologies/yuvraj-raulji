@@ -337,3 +337,30 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE HERO HEADLINE, SOLID
+   ══════════════════════════════════════════════════════════════════════════
+
+   "Technology changes. / How we think about it" in the page's full ink,
+   with "matters more." keeping the crimson-into-orange ramp.
+
+   `.yr-display__soft` paints the lines before the turn at 78% of `--text`,
+   which is the two-tone device every interior headline on the site is built
+   out of. It is the right default: a headline that leans into its last line
+   needs the lines before it to step back, and at 78% on ivory those lines are
+   a warm charcoal rather than a grey.
+
+   On this page the owner wants them black. The weight contrast that carries
+   the turn is untouched — 700 against 800, and the accent on the third line
+   is doing most of the work anyway — so what is lost is a tonal step the red
+   already makes without it.
+
+   Scoped to `.yr-about` on <main>, not written bare: app/about.css is a
+   global stylesheet, and an unscoped `.yr-display__soft` here would repaint
+   the opening lines of every headline on all 86 interior pages.
+
+   16.62:1 on the ivory ground, up from 12.6:1. */
+.yr-about .yr-display--1 .yr-display__soft {
+  color: var(--text);
+}

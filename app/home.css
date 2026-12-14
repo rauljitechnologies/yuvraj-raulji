@@ -1335,6 +1335,16 @@ a:focus-visible .yr-frame::after {
   gap: 40px;
 }
 
+/* Capped at every width, not only from 1024 up where the two-column
+   layout caps it. Below that the figure is a full-width row, and a
+   720x1008 portrait stretched across a 768px tablet is a 900px-tall
+   headshot in the middle of a paragraph — which the cutout hid while it
+   was dissolving into the ivory and the plate behind it now cannot. The
+   value is the one the wide layout already uses. */
+.yr-about-open-fig {
+  max-width: 420px;
+}
+
 .yr-about-open-fig picture {
   display: block;
 }
@@ -1385,24 +1395,55 @@ a:focus-visible .yr-frame::after {
 }
 
 /* ── The About portrait on the ivory scope ────────────────────────
-   Same problem and same answer as the homepage hero (see the note on
-   `:root[data-theme='light'] .mh-hero-figure::after` in app/mh.css):
-   the cutout's field is the charcoal ground, so on the ivory it needs
-   a plate or it reads as a grey rectangle. Here the plate is a panel
+   The cutout's field is the charcoal ground, so on the ivory it needs
+   a plate or it reads as a black rectangle. Here the plate is a panel
    around the figure rather than a bleed, because this one sits inside
-   a column of text rather than at the edge of a full-height hero. */
-:root[data-theme='light'] .yr-about-open-fig {
+   a column of text rather than at the edge of a full-height hero. The
+   homepage solves the same problem by mounting its portrait in a drawn
+   window frame (`.mh-hero-frame`), which works on either ground.
+
+   ── `:not([data-theme='dark'])`, and why it was wrong ──────────────
+
+   This was `[data-theme='light']`, which is the reader who has opened
+   the theme menu and asked for paper. It is NOT the default: the token
+   block in app/globals.css puts the light scope on
+   `:root:not([data-theme='dark'])`, so no attribute at all is also
+   ivory, and that is what every first-time visitor gets. The plate
+   therefore painted for nobody except the handful of readers who had
+   explicitly chosen a theme that already looked the same, and /about/
+   opened on a black box with a feathered edge sitting in the middle of
+   an ivory page.
+
+   app/mh.css:226 already carries the note about this exact selector
+   being the wrong one to hang the paper scope off. These two rules
+   predate it. */
+:root:not([data-theme='dark']) .yr-about-open-fig {
   position: relative;
   isolation: isolate;
 }
 
-:root[data-theme='light'] .yr-about-open-fig::after {
+:root:not([data-theme='dark']) .yr-about-open-fig::after {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -5% -7% -3%;
+  /* No horizontal bleed under 1024. Above it the figure is a column
+     capped at 420px with a gutter either side, so the plate can sit
+     proud of the photograph; below it the figure is the full width of
+     the shell, and a percentage bleed off a full-width box is a box
+     wider than the page. Measured at 768 it put the document at
+     scrollWidth 785 against a 768 viewport. The mask fades the
+     photograph's left and right edges at 7% anyway, so flush is not a
+     hard edge — it is the same dissolve with the plate starting where
+     the image does. */
+  inset: -5% 0 -3%;
   border-radius: var(--r-2xl);
   background: var(--ink);
+}
+
+@media (min-width: 1024px) {
+  :root:not([data-theme='dark']) .yr-about-open-fig::after {
+    inset: -5% -6% -3%;
+  }
 }
 
 /* The mask is NOT overridden on this scope, and that is the point.

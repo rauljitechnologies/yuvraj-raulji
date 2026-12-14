@@ -8,6 +8,8 @@ import {
   Process,
 } from '../../components/brand/about-sections';
 import { Page, PageHero } from '../../components/chrome/page';
+import { ContactButton } from '../../components/homepage/contact-button';
+import { Btn } from '../../components/homepage/primitives';
 import { Certification, TechnologyPosition, WhyWorkWithMe } from '../../components/relocated';
 import { ABOUT_HERO } from '../../lib/about';
 import { ABOUT_DESCRIPTION, brandAboutSchema } from '../../lib/schema-brand';
@@ -80,7 +82,13 @@ export const metadata: Metadata = {
  */
 export default function About() {
   return (
-    <Page schema={brandAboutSchema(crumbs)} active="About">
+    /* `scope`, for one rule. The hero's opening lines are painted by
+       `.yr-display__soft` at 78% of the ink on all 86 interior pages, and the
+       owner asked for them solid black here. `.yr-about` on <main> is what
+       keeps that one override from reaching the other 85, since app/about.css
+       is a global stylesheet like every other file in app/ and a bare
+       `.yr-display__soft` rule in it would repaint the whole site. */
+    <Page schema={brandAboutSchema(crumbs)} active="About" scope="yr-about">
       {/* `lede`, not `opening`. The Opening section below renders `opening`,
           so passing it here printed the same sentence twice on the page,
           three lines apart in the HTML. See the note in lib/about.ts. */}
@@ -94,7 +102,33 @@ export default function About() {
         lines={ABOUT_HERO.headline}
         lede={ABOUT_HERO.lede}
         crumbs={crumbs}
-      />
+      >
+        {/*
+          The two calls to action this hero had none of.
+
+          `PageHero` renders `children` under the lede, and fourteen of the
+          twenty templates that use it pass a pair: /experience/ offers "Work
+          with me" and "See the work", /resume/ the download and the PDF. Of
+          the six that passed none, five have a reason — /contact/ is the form
+          itself, /faq/ and /privacy-policy/ are reference pages — and /about/
+          did not. So the page a reader lands on to find out who this is ended
+          its first screen in 125px of empty ivory and asked for nothing, and
+          the next invitation was the footer, nine sections down.
+
+          The modal rather than a link to /contact/, which is what every other
+          primary call on the site opens: the reader is mid-page and the form
+          is three fields.
+
+          The ghost goes to /work/ and not /experience/. The journey section
+          below already closes on the employment record, and a reader who is
+          still at the top of an About page wants the evidence before the
+          chronology.
+        */}
+        <ContactButton>Start a conversation</ContactButton>
+        <Btn href="/work/" variant="ghost">
+          See the work
+        </Btn>
+      </PageHero>
 
       {/* Order and ground are one decision here, not two.
           Opening stays dark so it reads as the tail of the hero rather than as
