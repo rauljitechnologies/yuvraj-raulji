@@ -145,7 +145,19 @@ export function personNode({ full = false }: { full?: boolean } = {}) {
        the schema.org property for something wanted, and publishing a demand
        for employment contradicts a site that offers services. Removed with
        the recruiter funnel it belonged to. */
-    knowsAbout: [
+    /* ── De-duplicated ──────────────────────────────────────────────
+       The literal list below opens with `ROLES_ADDITIONAL`, which already
+       contains "Magento 2", "Shopify" and "Generative AI", and then names
+       Magento 2 and Generative AI again further down; "Full-Stack
+       Development" and "Full Stack Development" were both in it as well.
+       The published node carried forty entries with four of them repeated,
+       which tells a parser nothing it did not already know and reads, to
+       anything weighing the list, as a term being pushed.
+
+       `Set` preserves first-insertion order, so the additional titles still
+       lead for the reason the note below gives, and a term added to
+       `ROLES_ADDITIONAL` can no longer collide with one written out here. */
+    knowsAbout: [...new Set([
       /* The additional titles first, because they are the strongest entity
          terms on the page and `jobTitle` can only carry one of them. */
       ...ROLES_ADDITIONAL,
@@ -185,7 +197,7 @@ export function personNode({ full = false }: { full?: boolean } = {}) {
       'Docker',
       'Redis',
       'Elasticsearch',
-    ],
+    ])],
     /* The current employer, named. It was absent from this node entirely: the
        record in lib/site.ts anonymised every employer, so there was nothing
        true to put here. lib/career.ts names them, so `worksFor` can finally
@@ -926,15 +938,28 @@ export function certificationsSchema(crumbs: Crumb[]) {
 /**
  * /pricing/
  *
- * `FAQPage` plus a `Service` whose `hasOfferCatalog` lists the five
- * engagement models, and **no `price`, `priceRange` or `PriceSpecification`
- * anywhere in it**.
+ * `FAQPage` plus a `Service` whose `hasOfferCatalog` carries the ten priced
+ * lines: three hourly rates, three monthly engagements and four fixed-price
+ * builds.
  *
- * That omission is the whole point. The page publishes no number, and an
- * `Offer` carrying a price that is not on the page is precisely the markup
- * mismatch the rest of this file is written to avoid. Rich results built on a
- * price the page does not show are also the kind a manual review removes. The
- * `Offer` nodes therefore describe availability and category only.
+ * ── This node used to carry no price at all ───────────────────────────────
+ *
+ * Deliberately, and the note here said so: the page published no number, and
+ * an `Offer` carrying a price the page does not show is exactly the markup
+ * mismatch the rest of this file exists to avoid, and the kind of rich result
+ * a manual review removes.
+ *
+ * The rule has not changed; the page has. Every figure emitted below is read
+ * from the same `PRICING` object the page prints from, so the visible price
+ * and the structured one cannot drift apart. That is the whole reason `Tier`
+ * carries `amount`, `currency` and `period` beside `display` rather than
+ * asking this function to parse a glyph out of "₹1,70,000".
+ *
+ * `UnitPriceSpecification` for the hourly and monthly lines, because both are
+ * a price PER something and `unitCode` is the field that says which (HUR,
+ * MON). The four build tiers are floors rather than prices, so they emit
+ * `minPrice` on a `PriceSpecification` and no `price` — a starting figure
+ * published as a price is a quote the page never gave.
  */
 export function pricingSchema(crumbs: Crumb[]) {
   const path = PRICING.path;
@@ -960,14 +985,32 @@ export function pricingSchema(crumbs: Crumb[]) {
       audience: { '@type': 'Audience', audienceType: PRICING.audience },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Engagement models',
-        itemListElement: PRICING.models.map((m) => ({
+        name: 'Engagement models and rates',
+        itemListElement: [
+          ...PRICING.hourly.tiers,
+          ...PRICING.monthly.tiers,
+          ...PRICING.projects.tiers,
+        ].map((t) => ({
           '@type': 'Offer',
-          /* No `price` and no `priceSpecification`. See the note above. */
+          priceCurrency: t.currency,
+          priceSpecification: t.from
+            ? {
+                '@type': 'PriceSpecification',
+                minPrice: t.amount,
+                priceCurrency: t.currency,
+                valueAddedTaxIncluded: false,
+              }
+            : {
+                '@type': 'UnitPriceSpecification',
+                price: t.amount,
+                priceCurrency: t.currency,
+                unitCode: t.period === 'HOUR' ? 'HUR' : 'MON',
+                valueAddedTaxIncluded: false,
+              },
           itemOffered: {
             '@type': 'Service',
-            name: m.name,
-            description: m.shape,
+            name: t.name,
+            description: t.blurb ?? t.stack.join(', '),
             provider: personRef,
           },
         })),

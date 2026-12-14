@@ -1,66 +1,80 @@
 /**
- * /pricing/ : engagement models, and deliberately no prices.
+ * /pricing/ : the rate card, and the three ways work is bought.
  *
- * ── Why there are no numbers on this page ──────────────────────────────────
+ * ── This page used to publish no numbers at all ────────────────────────────
  *
- * The brief is explicit: do not invent prices. That is not a limitation to
- * work around, it is the correct position for this page, and the page says so
- * out loud rather than leaving a reader to notice the absence.
+ * It argued the position at length: one figure would be wrong for most of the
+ * work, a performance diagnosis and a headless replatform differ by an order
+ * of magnitude, and a quote against a real scope is more honest than a rate
+ * card anyone would have to caveat. That argument was sound while there was
+ * no rate card on the record, which is the only reason it was made.
  *
- * Two reasons, and both are stated in `whyNoPrices` below because a pricing
- * page that shows no price and does not explain itself reads as evasion:
+ * There is one now. The owner supplied the rates below directly, so they ARE
+ * the record, and CONTENT-PRINCIPLES.md section 1 is satisfied the same way it
+ * always is: nothing here is invented, every number traces to what he gave.
  *
- *   1. There is no rate card on the record. Publishing one here would be
- *      inventing a commercial fact, which CONTENT-PRINCIPLES.md section 1
- *      forbids in the same terms it forbids inventing a case study metric.
- *   2. The work genuinely does not have one number. A Magento performance
- *      diagnosis and a headless replatform are different orders of magnitude,
- *      and a single published figure would be wrong for both.
+ * The old `whyNoPrices` block is gone rather than softened. A page carrying
+ * both a rate card and a section explaining why it has no rate card is not a
+ * nuance, it is a contradiction a reader hits in one scroll.
  *
- * What the page does instead is the thing a buyer actually needs before a
- * call: how each engagement is structured, what is inside it, what is not,
- * and which one fits the situation they are in. That is answerable without a
- * number and it is most of what a pricing page is for.
+ * ── The three structures, and why they are not tiers ──────────────────────
  *
- * ── Why these five models ─────────────────────────────────────────────────
+ * Hourly, dedicated monthly, and fixed-price project. They are three
+ * commercial shapes rather than three sizes of one thing: a buyer picks the
+ * one that matches how their work arrives, not how much of it they can
+ * afford. Inside the first two, the three lines (commerce, modern web,
+ * generative AI) ARE a ladder, and that is honest, because they price
+ * different skills rather than different service levels.
  *
- * They are the five shapes the brief names, and each is a genuinely different
- * commercial structure rather than a tier of the same one. There is no
- * "Starter / Pro / Enterprise" ladder, because the work is not a product and
- * a ladder would imply a worse version of it exists.
+ * ── Two currencies, deliberately left as supplied ─────────────────────────
+ *
+ * Hourly is quoted in USD and the monthly and project figures in INR, which
+ * is how the owner gave them and how the two markets actually buy. The
+ * `currency` field below is what the schema emits, so a crawler is never left
+ * to infer it from a glyph.
  *
  * Copy in this file avoids em-dashes on purpose.
  */
 
 import { CONTACT } from './site';
 
-export interface EngagementModel {
-  num: string;
+/**
+ * One priced line.
+ *
+ * `display` is what the page prints and `amount` + `currency` + `period` are
+ * what the Offer node emits, so the visible price and the structured one
+ * cannot drift. `from` marks a floor rather than a price, which is the
+ * difference between a project tier and an hourly rate and is the one thing
+ * a rate card most often states ambiguously.
+ */
+export interface Tier {
   name: string;
-  /** The one-line summary of the commercial shape. */
-  shape: string;
-  /** Who this is the right answer for. */
-  bestFor: string;
-  /** How it is actually structured and billed. */
-  structure: readonly string[];
-  /** What is inside the engagement. */
-  includes: readonly string[];
-  /** What it is not, so the wrong buyer self-selects out. */
-  notFor: string;
+  display: string;
+  unit: string;
+  amount: number;
+  currency: 'USD' | 'INR';
+  period: 'HOUR' | 'MONTH' | 'PROJECT';
+  from?: boolean;
+  /** The sentence under the price, where the tier needs one. */
+  blurb?: string;
+  /** A commercial condition, printed as a mono line. */
+  note?: string;
+  /** What the rate covers. */
+  stack: readonly string[];
 }
 
 export const PRICING = {
   path: '/pricing/',
   label: 'Pricing',
-  eyebrow: 'How engagements are structured',
-  h1: ['Engagement models,', { text: 'and what is in each.' }],
+  eyebrow: 'Pricing and engagement',
+  h1: ['Flexible development.', 'Clear pricing.', { text: 'Built around your goals.', accent: true }],
   lede:
-    'Five ways to work together, each a different commercial shape rather than a tier of the same one. Every engagement starts with the same conversation about what is actually in front of you, and the scope follows from that rather than the other way round.',
-  cta: 'Request a Project Estimate',
+    'Whether you need dedicated development support, a long-term technology partner or a completely customized eCommerce platform, choose an engagement model that works for your business. Hourly development, dedicated monthly engagements and fixed-price project development.',
+  cta: 'Discuss your project',
 
   title: 'Pricing & Engagement Models | Yuvraj Raulji',
   description:
-    'Hourly consulting, fixed-scope eCommerce development, retainer, contract engineering and long-term partnership. How each is structured and what is included.',
+    'Hourly development from $15/hour, dedicated monthly engagements from ₹1,70,000/month, and fixed-price eCommerce builds from ₹1,70,000. Magento, Shopify, Next.js and generative AI.',
 
   primaryKeyword: 'ecommerce development engagement models',
   secondaryKeywords: [
@@ -70,198 +84,268 @@ export const PRICING = {
     'contract magento engineer',
   ],
   searchIntent:
-    'Commercial. A buyer working out what an engagement would look like and what it would cost to find out.',
+    'Commercial. A buyer working out what an engagement would look like and what it would cost.',
   audience:
     'Businesses, agencies and engineering leaders comparing how to buy senior commerce engineering.',
   purpose:
-    'Explain the commercial structures honestly, state plainly why no rate card is published, and route to a quote.',
+    'State the rates plainly, show the three structures work is bought in, and route to a scoped quote.',
   entities: ['Yuvraj Raulji', 'eCommerce Consulting', 'Engagement Model', 'Technical Consulting'],
 
-  /**
-   * The answer to the question the page does not answer with a number.
-   *
-   * It sits high on the page, directly under the hero, because a reader who
-   * has to scroll past five cards to find out why there is no price has
-   * already drawn their own conclusion.
-   */
-  whyNoPrices: {
-    heading: ['Why there are', 'no numbers here.'],
-    body: [
-      'Because any number I printed would be wrong for most of the people reading it. A performance diagnosis on a slow Magento store and a headless replatform with an ERP integration behind it are not the same size of work, and one published figure would misprice both.',
-      'And because a quote is cheap to get. Describe what is in front of you and you get a real number against a real scope, usually the same day. That is a better use of both our time than a rate card you would have to caveat anyway.',
-    ],
-    /* What a buyer gets instead of a price, stated as a commitment. */
-    instead: [
-      'A scope written down before anything starts, in terms you can hold me to.',
-      'A fixed number for fixed-scope work, not an estimate that drifts.',
-      'A clear hourly rate once I know what the work is, confirmed in writing.',
-      'A recommendation that no project is needed, where that is the honest answer.',
+  /* ═══════════════════════════════════════════════════════════════
+     01 HOURLY
+
+     Three rates, because they price three different skills. The ladder is
+     real: a Magento module and a RAG pipeline are not the same hour.
+     ═══════════════════════════════════════════════════════════════ */
+  hourly: {
+    num: '01',
+    label: 'Hourly development',
+    heading: ['Flexible', 'development support.'],
+    body:
+      'Ideal for businesses that need expert development on specific tasks, ongoing improvements or short-term technical requirements.',
+    tiers: [
+      {
+        name: 'Magento & eCommerce Development',
+        display: '$15',
+        unit: 'per hour',
+        amount: 15,
+        currency: 'USD',
+        period: 'HOUR',
+        stack: [
+          'Magento 2',
+          'Adobe Commerce',
+          'Shopify',
+          'Shopify Plus',
+          'WooCommerce',
+          'Custom eCommerce integrations',
+        ],
+      },
+      {
+        name: 'Modern Web Development',
+        display: '$20',
+        unit: 'per hour',
+        amount: 20,
+        currency: 'USD',
+        period: 'HOUR',
+        stack: [
+          'Next.js',
+          'React.js',
+          'Node.js',
+          'Custom web applications',
+          'REST and GraphQL APIs',
+        ],
+      },
+      {
+        name: 'Generative AI Development',
+        display: '$30',
+        unit: 'per hour',
+        amount: 30,
+        currency: 'USD',
+        period: 'HOUR',
+        stack: [
+          'Generative AI applications',
+          'LLM integrations',
+          'AI agents',
+          'RAG applications',
+          'AI automation',
+          'Custom AI workflows',
+        ],
+      },
+    ] as readonly Tier[],
+  },
+
+  /* ═══════════════════════════════════════════════════════════════
+     02 DEDICATED MONTHLY
+     ═══════════════════════════════════════════════════════════════ */
+  monthly: {
+    num: '02',
+    label: 'Dedicated monthly development',
+    heading: ['A long-term', 'technology partnership.'],
+    body:
+      'Get consistent development capacity, structured delivery and ongoing technical support through a dedicated monthly engagement.',
+    tiers: [
+      {
+        name: 'Magento & Shopify Development',
+        display: '₹1,70,000',
+        unit: 'per month',
+        amount: 170000,
+        currency: 'INR',
+        period: 'MONTH',
+        note: 'Minimum commitment: 6 months',
+        stack: ['Magento 2', 'Adobe Commerce', 'Shopify', 'Shopify Plus', 'WooCommerce'],
+      },
+      {
+        name: 'Modern Web Development',
+        display: '₹2,00,000',
+        unit: 'per month',
+        amount: 200000,
+        currency: 'INR',
+        period: 'MONTH',
+        note: 'Minimum commitment: 6 months',
+        stack: ['Next.js', 'React.js', 'Node.js', 'Custom web applications'],
+      },
+      {
+        name: 'Generative AI Development',
+        display: '₹2,50,000',
+        unit: 'per month',
+        amount: 250000,
+        currency: 'INR',
+        period: 'MONTH',
+        note: 'Minimum commitment: 6 months',
+        stack: [
+          'Generative AI',
+          'LLMs',
+          'AI agents',
+          'RAG',
+          'API integrations',
+          'Workflow automation',
+        ],
+      },
+    ] as readonly Tier[],
+    /** What the monthly fee buys, identical across the three lines. */
+    includesLabel: 'Every dedicated engagement includes',
+    includes: [
+      'Up to 40 working hours per week',
+      'Dedicated development capacity',
+      'Weekly task planning',
+      'Progress updates',
+      'Technical implementation',
+      'Development and testing',
+      'Ongoing project collaboration',
     ],
   },
 
-  models: [
-    {
-      num: '01',
-      name: 'Hourly Technical Consulting',
-      shape: 'Time, bought in blocks, against questions rather than deliverables.',
-      bestFor:
-        'A decision you would rather not make alone: a platform choice, an architecture review, a proposal from someone else that you cannot independently evaluate.',
-      structure: [
-        'Billed hourly, in agreed blocks, with the time logged against what it was spent on.',
-        'No minimum retainer and no commitment past the block you have bought.',
-        'Scheduled sessions plus written follow-up, because the reasoning is the deliverable and it needs to survive the call.',
-      ],
-      includes: [
-        'Architecture and platform review',
-        'Code and infrastructure assessment',
-        'Written recommendation with the reasoning behind it',
-        'Second opinion on an estimate, proposal or vendor',
-        'Direct access, with no account manager in between',
-      ],
-      notFor:
-        'Implementation. If the answer turns out to be "build this", that is a different engagement and I will say so.',
-    },
-    {
-      num: '02',
-      name: 'Fixed-Scope Development',
-      shape: 'A defined piece of work, a fixed number, an end date.',
-      bestFor:
-        'Work you can describe: a migration, a module, an integration, a checkout rebuild, a performance programme with a target.',
-      structure: [
-        'Scoped first, in writing, including what is explicitly out of scope.',
-        'Fixed price against that scope, staged across agreed milestones.',
-        'Change requests priced separately rather than absorbed quietly, so the number you agreed stays the number.',
-      ],
-      includes: [
-        'Technical specification and architecture',
-        'Implementation, code review and testing',
-        'Deployment, with the release process documented',
-        'Handover documentation written for your team, not for me',
-        'A defined warranty period after go-live',
-      ],
-      notFor:
-        'Work nobody can describe yet. If the scope is genuinely unknown, an hourly diagnosis first is cheaper than a fixed price padded for the unknown.',
-    },
-    {
-      num: '03',
-      name: 'Monthly Retainer',
-      shape: 'A reserved block of capacity each month, with priority access.',
-      bestFor:
-        'A live platform that needs someone to own it technically: a steady stream of changes, releases and the occasional thing that breaks at a bad time.',
-      structure: [
-        'An agreed number of hours each month, reserved rather than sold speculatively.',
-        'Rolling monthly, cancellable with notice. No annual lock-in.',
-        'Priority response, and a standing slot rather than joining a queue.',
-      ],
-      includes: [
-        'Platform maintenance, upgrades and security patching',
-        'Performance monitoring and tuning',
-        'Feature development inside the monthly allocation',
-        'Incident response during agreed hours',
-        'A monthly written summary of what changed and what it cost',
-      ],
-      notFor:
-        'A large build. A retainer that gets consumed by one project is not a retainer, and the project should be scoped as one.',
-    },
-    {
-      num: '04',
-      name: 'Contract Engineering',
-      shape: 'A senior engineer inside your team, for a fixed term.',
-      bestFor:
-        'A team that needs commerce or full-stack depth for a defined period: a release to get out, a gap to cover, a capability to build in-house.',
-      structure: [
-        'Fixed-term contract, full-time or an agreed fraction of a week.',
-        'Working inside your process: your board, your standups, your review cycle, your definition of done.',
-        'Monthly or milestone billing against the agreed term.',
-      ],
-      includes: [
-        'Hands-on development in your stack and your repository',
-        'Architecture input and code review for the wider team',
-        'Mentoring, where the brief includes building the capability',
-        'Documentation and handover at the end of the term',
-      ],
-      notFor:
-        'A permanent seat. If that is what you are filling, the remote work page is the right place to start.',
-    },
-    {
-      num: '05',
-      name: 'Long-Term Development Partnership',
-      shape: 'An ongoing technical relationship rather than a sequence of projects.',
-      bestFor:
-        'A business whose platform is the business: a multi-year roadmap, a growing catalogue, and a need for the person who makes the decisions to remember why the last ones were made.',
-      structure: [
-        'An annual or multi-year arrangement, reviewed quarterly against the roadmap.',
-        'Blended commercially: a retained base for continuity, with projects scoped on top.',
-        'Involved in the roadmap rather than handed it, which is the whole point of the model.',
-      ],
-      includes: [
-        'Technical ownership of the platform and its direction',
-        'Roadmap planning alongside the commercial side of the business',
-        'Architecture governance as the platform and team grow',
-        'Everything in the retainer and fixed-scope models',
-        'Continuity: the context does not get rebuilt every engagement',
-      ],
-      notFor:
-        'A first engagement. This is where a working relationship ends up, not where it starts, and it should follow a project that went well.',
-    },
-  ] as readonly EngagementModel[],
+  /* ═══════════════════════════════════════════════════════════════
+     03 FIXED-PRICE BUILDS
 
-  /**
-   * The route to a number, in four steps, with the honest timings.
-   *
-   * No step promises something that is not in my control: "usually the same
-   * day" is hedged because it depends on the day, and a promise this page
-   * cannot keep is the fastest way to make the rest of it untrustworthy.
-   */
+     `from: true` on all four. These are floors, and the footnote says so
+     in the same breath rather than three screens later.
+     ═══════════════════════════════════════════════════════════════ */
+  projects: {
+    num: '03',
+    label: 'Complete eCommerce website development',
+    heading: ['Build a platform', 'that grows with you.'],
+    body:
+      'Four starting points, from a first store to a fully customized commerce ecosystem. Every figure is a starting point rather than a quote.',
+    tiers: [
+      {
+        name: 'Basic eCommerce Website',
+        display: '₹1,70,000',
+        unit: 'starting at',
+        amount: 170000,
+        currency: 'INR',
+        period: 'PROJECT',
+        from: true,
+        blurb:
+          'For businesses looking to establish their online store with essential eCommerce functionality.',
+        stack: [],
+      },
+      {
+        name: 'Mid-Level eCommerce Website',
+        display: '₹3,00,000',
+        unit: 'starting at',
+        amount: 300000,
+        currency: 'INR',
+        period: 'PROJECT',
+        from: true,
+        blurb:
+          'For growing businesses requiring customized storefronts, integrations and advanced store functionality.',
+        stack: [],
+      },
+      {
+        name: 'Advanced eCommerce Website',
+        display: '₹7,00,000',
+        unit: 'starting at',
+        amount: 700000,
+        currency: 'INR',
+        period: 'PROJECT',
+        from: true,
+        blurb:
+          'For established businesses requiring advanced architecture, customized workflows and scalable eCommerce solutions.',
+        stack: [],
+      },
+      {
+        name: 'Enterprise & Fully Customized Development',
+        display: '₹15,00,000+',
+        unit: 'starting at',
+        amount: 1500000,
+        currency: 'INR',
+        period: 'PROJECT',
+        from: true,
+        blurb:
+          'For complex digital commerce ecosystems, headless platforms, enterprise integrations and fully customized business solutions.',
+        stack: [],
+      },
+    ] as readonly Tier[],
+    footnote:
+      'Final project pricing depends on business requirements, technical complexity, integrations and project scope.',
+  },
+
+  /* ═══════════════════════════════════════════════════════════════
+     04 THE PROCESS
+     ═══════════════════════════════════════════════════════════════ */
   process: [
     {
       num: '01',
-      title: 'Tell me what is in front of you',
-      body: 'A few paragraphs is enough. The platform, the problem, and what you have already tried or been quoted.',
+      title: 'Discovery',
+      body: 'Understand your business, requirements, technical environment and objectives.',
     },
     {
       num: '02',
-      title: 'A short call, or a written reply',
-      body: 'Whichever is faster for the question. Usually within 24 hours, and the call is 30 minutes rather than an hour of discovery theatre.',
+      title: 'Planning',
+      body: 'Define the scope, architecture, deliverables, timeline and engagement model.',
     },
     {
       num: '03',
-      title: 'A written scope and a number',
-      body: 'What the work is, what it is not, the structure it fits, and the figure. Usually within a few days of the call.',
+      title: 'Development',
+      body: 'Build, integrate and implement the agreed solution.',
     },
     {
       num: '04',
-      title: 'Decide, including deciding not to',
-      body: 'No follow-up sequence and no pressure. If the answer is that you do not need this, the scope will say so.',
+      title: 'Testing and delivery',
+      body: 'Validate functionality, performance, responsiveness and technical quality.',
+    },
+    {
+      num: '05',
+      title: 'Ongoing support',
+      body: 'Provide continued development and optimization according to the agreed engagement.',
     },
   ],
 
   faqs: [
     {
-      q: 'Why is there no price list on this page?',
-      a: 'Because one number would be wrong for most of the work. A performance diagnosis and a headless replatform differ by an order of magnitude, and publishing a single rate would misprice both. A quote against a real scope takes a day or two and is accurate, which a rate card cannot be.',
+      q: 'Can I hire you on an hourly basis?',
+      a: 'Yes. Hourly development is available for specific tasks, enhancements, integrations and technical support, from $15 per hour for commerce work.',
+    },
+    {
+      q: 'Do you offer long-term development contracts?',
+      a: 'Yes. Dedicated monthly development engagements are available with a minimum six-month commitment, from ₹1,70,000 per month.',
+    },
+    {
+      q: 'Do you work with international clients?',
+      a: 'Yes. Remote collaboration is available for businesses and agencies across different locations, and has been the default for nine years.',
+    },
+    {
+      q: 'Can you develop a fully customized eCommerce website?',
+      a: 'Yes. Projects range from standard eCommerce implementations to complex enterprise platforms and custom digital commerce ecosystems.',
+    },
+    {
+      q: 'Are the listed prices final?',
+      a: 'Hourly and monthly rates are based on the stated engagement model. Fixed-price projects are estimated after reviewing the requirements and technical scope, so the figures above are starting points rather than quotes.',
+    },
+    {
+      q: 'Are hosting, third-party licenses and external services included?',
+      a: 'These are evaluated separately and included in the proposal only when specifically agreed.',
     },
     {
       q: 'How do I get an actual number?',
       a: `Describe the work on the contact page or email ${CONTACT.email}. You get a written scope and a figure, usually within a few days of a short call. There is no charge for the quote.`,
     },
-    {
-      q: 'Which engagement model should I pick?',
-      a: 'You do not have to. Describe the problem and I will tell you which one fits, including when the answer is the cheapest one on the page. A decision you are unsure about is hourly consulting; work you can describe is fixed scope; a live platform that needs owning is a retainer.',
-    },
-    {
-      q: 'Do you charge for the first conversation?',
-      a: 'No. The first call and the scope that follows it are free, because neither is the work and pricing them would just slow down finding out whether there is any.',
-    },
-    {
-      q: 'Can a fixed-scope project turn into a retainer?',
-      a: 'Often, and that is the usual path into one. A platform that has just been built or migrated is the platform most in need of someone to own it, and by then the context is already there.',
-    },
-    {
-      q: 'Do you work with agencies as a subcontractor?',
-      a: 'Yes, white-labelled where that is what the arrangement needs. The agency partner page covers how that works and what the commercial structure looks like.',
-    },
   ],
 
-  finalHeadline: ['Describe the work,', { text: 'get a real number.', accent: true }],
+  closing: {
+    headline: ["Let's discuss", { text: 'your project.', accent: true }],
+    body:
+      "Have a project in mind or need ongoing development support? Share your requirements and I'll help identify the right engagement model for your business.",
+  },
 } as const;

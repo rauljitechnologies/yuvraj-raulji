@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Marker, Section, Shell } from '../../components/homepage/primitives';
-import { PRICING } from '../../lib/pricing';
+import { Btn, InlineLink, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { PRICING, type Tier } from '../../lib/pricing';
 import { pricingSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
@@ -11,19 +11,33 @@ import '../home.css';
 /**
  * /pricing/
  *
- * Section order, and the one decision that matters:
- *
  *   01 Hero
- *   02 Why there are no numbers   <- second, not last
- *   03 The five models
- *   04 How to get a number
- *   05 FAQ
- *   06 CTA
+ *   02 Hourly development          three rates
+ *   03 Dedicated monthly           three rates, one inclusions list
+ *   04 Complete eCommerce builds   four starting points
+ *   05 How we work                 five steps
+ *   06 Questions
+ *   07 Closing ask
  *
- * Section 02 sits directly under the hero. A reader who has to scroll past
- * five cards looking for a price before being told why there is not one has
- * already decided the page is evasive, and nothing after that lands. Stating
- * it immediately is the difference between a considered position and a gap.
+ * ── What this replaced ────────────────────────────────────────────────────
+ *
+ * A page that published no numbers and argued the position at length, in a
+ * section sitting directly under the hero. That argument was correct while
+ * there was no rate card on the record. There is one now, supplied by the
+ * owner, and the argument went with it rather than being softened: a page
+ * carrying both a rate card and a section explaining why it has no rate card
+ * is a contradiction a reader hits in one scroll, not a nuance.
+ *
+ * ── The price is the heading ──────────────────────────────────────────────
+ *
+ * In each tier the figure is set at display size and the service name is the
+ * mono line above it. That is the opposite of the usual rate card, where the
+ * tier is named large and the number hides at the bottom in body copy, and it
+ * is the right way round here: a reader on this page has come for the number,
+ * and making them hunt for it is the thing the old page was accused of.
+ *
+ * The cards are the site's own `.yr-panel`, so a tier here is the same object
+ * as a role on /resume/ and an engagement model on /how-we-work/.
  */
 
 const crumbs: Crumb[] = [
@@ -56,135 +70,227 @@ export const metadata: Metadata = {
 const LABEL =
   'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
+/**
+ * One priced card.
+ *
+ * On a rate, `unit` shares the figure's baseline so "$15 per hour" reads as
+ * one phrase; a unit parked on its own line turns every rate into two facts
+ * the reader has to join up. On a floor it leads instead, because that is
+ * where English puts it. See the note at the call site.
+ */
+function TierCard({ tier }: { tier: Tier }) {
+  return (
+    <div className="yr-panel flex h-full flex-col">
+      <p className={LABEL}>{tier.name}</p>
+
+      {/* The unit leads on a floor and trails on a rate, because English
+          puts it in different places: "starting at ₹1,70,000", but
+          "$15 per hour". Printed in one fixed order it read
+          "₹1,70,000 starting at". */}
+      <p
+        className={`m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1 ${
+          tier.from ? 'mt-item flex-col items-start gap-y-2' : 'mt-card'
+        }`}
+      >
+        {tier.from ? (
+          <span className="font-mono text-eyebrow font-medium uppercase tracking-[0.16em] text-ink-muted">
+            {tier.unit}
+          </span>
+        ) : null}
+        <span className="font-manrope text-[clamp(32px,4vw,44px)] font-extrabold leading-none tracking-[-0.04em] text-accent-bright [font-variant-numeric:tabular-nums]">
+          {tier.display}
+        </span>
+        {tier.from ? null : (
+          <span className="font-mono text-eyebrow font-medium uppercase tracking-[0.16em] text-ink-muted">
+            {tier.unit}
+          </span>
+        )}
+      </p>
+
+      {tier.note ? (
+        <p className="m-0 mt-tight font-mono text-eyebrow uppercase tracking-[0.12em] text-ink-faint">
+          {tier.note}
+        </p>
+      ) : null}
+
+      {tier.blurb ? (
+        <p className="m-0 mt-item max-w-[46ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+          {tier.blurb}
+        </p>
+      ) : null}
+
+      {tier.stack.length ? (
+        <ul className="m-0 mt-item grid list-none gap-2 p-0">
+          {tier.stack.map((s) => (
+            <li
+              key={s}
+              className="flex gap-3.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/60"
+            >
+              <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
+              <span>{s}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+/** The shared section header: mono marker, two-tone heading, support line. */
+function Head({
+  id,
+  marker,
+  lines,
+  body,
+}: {
+  id: string;
+  marker: string;
+  lines: readonly (string | { readonly text: string; readonly accent?: boolean })[];
+  body: string;
+}) {
+  return (
+    <>
+      <Marker label={marker} />
+      <div className="mb-grid flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+        <Lines as="h2" id={id} lines={lines} />
+        <Rise delay={0.14}>
+          <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+            {body}
+          </p>
+        </Rise>
+      </div>
+    </>
+  );
+}
+
 export default function Pricing() {
   return (
     <Page schema={pricingSchema(crumbs)}>
       <PageHero eyebrow={PRICING.eyebrow} lines={PRICING.h1} lede={PRICING.lede} crumbs={crumbs}>
         <ContactButton variant="primary">{PRICING.cta}</ContactButton>
-        <Btn href="#models" variant="ghost">
-          See the five models
+        <Btn href="#hourly" variant="ghost">
+          See the rates
         </Btn>
       </PageHero>
 
-      {/* ── 02 The position on prices ──────────────────────────────── */}
-      <Section id="no-prices" labelledBy="no-prices-title">
+      {/* ── 02 Hourly ─────────────────────────────────────────────── */}
+      <Section id="hourly" labelledBy="hourly-title">
         <Shell>
-          <Marker label="On prices" />
-          <div className="grid gap-x-12 gap-y-grid lg:grid-cols-[1fr_1.25fr]">
-            <Lines as="h2" id="no-prices-title" lines={PRICING.whyNoPrices.heading} />
-            <div>
-              <Rise delay={0.12}>
-                {PRICING.whyNoPrices.body.map((para) => (
-                  <p
-                    key={para}
-                    className="m-0 mb-item max-w-[62ch] font-manrope text-[18px] font-light leading-[1.7] text-ink/65"
-                  >
-                    {para}
-                  </p>
-                ))}
+          <Head
+            id="hourly-title"
+            marker={PRICING.hourly.label}
+            lines={PRICING.hourly.heading}
+            body={PRICING.hourly.body}
+          />
+          <ul className="m-0 grid list-none gap-card p-0 lg:grid-cols-3">
+            {PRICING.hourly.tiers.map((t, i) => (
+              <Rise key={t.name} as="li" delay={Math.min(i, 2) * 0.06} className="flex">
+                <TierCard tier={t} />
               </Rise>
-
-              <Rise delay={0.22} className="mt-grid">
-                <p className={LABEL}>What you get instead</p>
-                <ul className="m-0 mt-tight grid list-none gap-2.5 p-0">
-                  {PRICING.whyNoPrices.instead.map((i) => (
-                    <li
-                      key={i}
-                      className="flex gap-3.5 font-manrope text-[16px] font-light leading-[1.65] text-ink/60"
-                    >
-                      <span aria-hidden="true" className="mt-[12px] h-px w-3 shrink-0 bg-accent/50" />
-                      <span>{i}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Rise>
-            </div>
-          </div>
+            ))}
+          </ul>
         </Shell>
       </Section>
 
-      {/* ── 03 The models ─────────────────────────────────────────── */}
-      <Section id="models" labelledBy="models-title">
+      {/* ── 03 Dedicated monthly ──────────────────────────────────── */}
+      <Section id="monthly" labelledBy="monthly-title" className="yr-band">
         <Shell>
-          <Marker label="Engagement models" />
-          <div className="mb-grid">
-            <Lines as="h2" id="models-title" lines={['Five shapes,', 'not five tiers.']} />
+          <Head
+            id="monthly-title"
+            marker={PRICING.monthly.label}
+            lines={PRICING.monthly.heading}
+            body={PRICING.monthly.body}
+          />
+          <ul className="m-0 grid list-none gap-card p-0 lg:grid-cols-3">
+            {PRICING.monthly.tiers.map((t, i) => (
+              <Rise key={t.name} as="li" delay={Math.min(i, 2) * 0.06} className="flex">
+                <TierCard tier={t} />
+              </Rise>
+            ))}
+          </ul>
+
+          {/* One inclusions list, not three. The three lines above differ only
+              in the skill being bought; what the month buys is identical, and
+              printing it inside each card would say the same thing three
+              times and make the prices harder to compare. */}
+          <Rise delay={0.2} className="yr-panel mt-card">
+            <p className={LABEL}>{PRICING.monthly.includesLabel}</p>
+            <ul className="m-0 mt-item grid list-none gap-2.5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+              {PRICING.monthly.includes.map((x) => (
+                <li
+                  key={x}
+                  className="flex gap-3.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/60"
+                >
+                  <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+          </Rise>
+        </Shell>
+      </Section>
+
+      {/* ── 04 Fixed-price builds ─────────────────────────────────── */}
+      <Section id="projects" labelledBy="projects-title">
+        <Shell>
+          <Head
+            id="projects-title"
+            marker={PRICING.projects.label}
+            lines={PRICING.projects.heading}
+            body={PRICING.projects.body}
+          />
+          <ul className="m-0 grid list-none gap-card p-0 sm:grid-cols-2 xl:grid-cols-4">
+            {PRICING.projects.tiers.map((t, i) => (
+              <Rise key={t.name} as="li" delay={Math.min(i, 3) * 0.05} className="flex">
+                <TierCard tier={t} />
+              </Rise>
+            ))}
+          </ul>
+
+          <Rise delay={0.22} className="mt-card">
+            <p className="m-0 max-w-[72ch] border-l-2 border-line pl-5 font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+              {PRICING.projects.footnote}
+            </p>
+          </Rise>
+        </Shell>
+      </Section>
+
+      {/* ── 05 How we work ────────────────────────────────────────── */}
+      <Section id="process" labelledBy="process-title" className="yr-band">
+        <Shell>
+          <Marker label="How we work" />
+          <div className="mb-grid flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+            <Lines as="h2" id="process-title" lines={['Five steps,', 'in that order.']} />
+            <Rise delay={0.14}>
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+                The same sequence on an hourly task and an enterprise build, with the depth of each
+                step scaled to the work.{' '}
+                <InlineLink href="/how-we-work/">How an engagement runs, at length</InlineLink>.
+              </p>
+            </Rise>
           </div>
 
-          {/* Cards, not hairline rows.
-
-              Each of these was a rule across the page with the ordinal alone
-              in a 180px column and four hundred words to the right of it, so
-              five engagement models read as one undifferentiated column of
-              text with 180px of empty ivory running down its left edge. They
-              are the units a reader compares, which is what a card is for,
-              and `.yr-panel` is the homepage's card. The ordinal moves onto
-              the heading's baseline, which is where it was always pointing. */}
-          <ol className="m-0 grid list-none gap-card p-0">
-            {PRICING.models.map((m, i) => (
-              <li key={m.name} className="flex">
-                <Rise delay={Math.min(i, 4) * 0.05} className="yr-panel w-full">
-                  <div>
-                    <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                      <p
-                        aria-hidden="true"
-                        className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                      >
-                        {m.num}
-                      </p>
-                      <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
-                        {m.name}
-                      </h3>
-                    </div>
-                    <p className="m-0 mt-3 max-w-[58ch] font-manrope text-[18px] font-light leading-[1.6] text-accent-bright">
-                      {m.shape}
-                    </p>
-
-                    <div className="mt-card grid gap-x-10 gap-y-item lg:grid-cols-2">
-                      <div>
-                        <p className={LABEL}>Best for</p>
-                        <p className="m-0 mt-tight max-w-[48ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
-                          {m.bestFor}
-                        </p>
-
-                        <p className={`${LABEL} mt-item`}>How it is structured</p>
-                        <ul className="m-0 mt-tight grid list-none gap-2 p-0">
-                          {m.structure.map((x) => (
-                            <li
-                              key={x}
-                              className="flex gap-3.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/60"
-                            >
-                              <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
-                              <span>{x}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div>
-                        <p className={LABEL}>What is included</p>
-                        <ul className="m-0 mt-tight grid list-none gap-2 p-0">
-                          {m.includes.map((x) => (
-                            <li
-                              key={x}
-                              className="flex gap-3.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/60"
-                            >
-                              <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
-                              <span>{x}</span>
-                            </li>
-                          ))}
-                        </ul>
-
-                        {/* The disqualifier, per model. It is what stops the
-                            five cards reading as five ways to sell the same
-                            thing, and it is the sentence that earns the rest. */}
-                        <p className="m-0 mt-item max-w-[48ch] border-l-2 border-line pl-5 font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
-                          <span className="text-ink/70">Not for: </span>
-                          {m.notFor}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+          {/* A numbered row, not a card: these ARE a sequence, and five cards
+              side by side read as five options to choose between. */}
+          <ol className="m-0 list-none border-t border-line p-0">
+            {PRICING.process.map((p, i) => (
+              <li key={p.num} className="border-b border-line">
+                <Rise
+                  delay={Math.min(i, 4) * 0.05}
+                  className="grid items-baseline gap-x-8 gap-y-2 py-6 sm:gap-x-10 sm:py-7 md:grid-cols-[52px_minmax(0,0.8fr)_minmax(0,1.5fr)] lg:py-8"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent"
+                  >
+                    {p.num}
+                  </span>
+                  <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
+                    {p.title}
+                  </h3>
+                  <p className="m-0 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.75] text-ink/60">
+                    {p.body}
+                  </p>
                 </Rise>
               </li>
             ))}
@@ -192,59 +298,21 @@ export default function Pricing() {
         </Shell>
       </Section>
 
-      {/* ── 04 How to get a number ────────────────────────────────── */}
-      <Section id="process" labelledBy="process-title">
-        <Shell>
-          <Marker label="Getting a quote" />
-          <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
-            <Lines as="h2" id="process-title" lines={['Four steps', 'to a real number.']} />
-            <Rise delay={0.12}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
-                No charge for any of it, and no follow-up sequence afterwards. If the scope says
-                you do not need the work, that is the end of it.
-              </p>
-            </Rise>
-          </div>
-
-          <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 lg:grid-cols-4">
-            {PRICING.process.map((p, i) => (
-              <Rise key={p.num} as="li" delay={i * 0.06} className="bg-[var(--bg)] p-card">
-                <p
-                  aria-hidden="true"
-                  className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                >
-                  {p.num}
-                </p>
-                <h3 className="m-0 mt-item font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
-                  {p.title}
-                </h3>
-                <p className="m-0 mt-tight font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
-                  {p.body}
-                </p>
-              </Rise>
-            ))}
-          </ol>
-        </Shell>
-      </Section>
-
-      {/* ── 05 FAQ ────────────────────────────────────────────────── */}
+      {/* ── 06 Questions ──────────────────────────────────────────── */}
       <Section id="questions" labelledBy="questions-title">
         <Shell>
           <Marker label="Questions" />
           <div className="mb-grid">
             <Lines as="h2" id="questions-title" lines={['Straight', 'answers.']} />
           </div>
-          <dl className="m-0 border-t border-line">
+
+          <dl className="m-0 grid gap-card p-0 lg:grid-cols-2">
             {PRICING.faqs.map((f, i) => (
-              <Rise
-                key={f.q}
-                delay={Math.min(i, 5) * 0.04}
-                className="grid gap-x-12 gap-y-tight border-b border-line py-item lg:grid-cols-[1fr_1.4fr]"
-              >
-                <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.25] tracking-[-0.02em]">
+              <Rise key={f.q} delay={Math.min(i, 5) * 0.04} className="yr-panel">
+                <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,22px)] font-semibold leading-[1.25] tracking-[-0.02em]">
                   {f.q}
                 </dt>
-                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                <dd className="m-0 mt-item max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
                   {f.a}
                 </dd>
               </Rise>
@@ -253,15 +321,14 @@ export default function Pricing() {
         </Shell>
       </Section>
 
-      {/* ── 06 CTA ────────────────────────────────────────────────── */}
+      {/* ── 07 Closing ask ────────────────────────────────────────── */}
       <Section id="quote" labelledBy="quote-title">
         <Shell>
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-2">
-            <Lines as="h2" id="quote-title" lines={PRICING.finalHeadline} />
+            <Lines as="h2" id="quote-title" lines={PRICING.closing.headline} />
             <Rise delay={0.14}>
               <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/60">
-                Tell me the platform, the problem and what you have already been quoted. You get a
-                written scope and a figure, and no charge for either.
+                {PRICING.closing.body}
               </p>
               <div className="mt-block flex flex-wrap gap-3 sm:gap-4">
                 <ContactButton variant="primary">{PRICING.cta}</ContactButton>
