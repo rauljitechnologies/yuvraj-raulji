@@ -7,6 +7,7 @@ import { PRICING, type Tier } from '../../lib/pricing';
 import { pricingSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
+import { HeroBrief } from '../../components/chrome/hero-brief';
 
 /**
  * /pricing/
@@ -166,7 +167,37 @@ function Head({
 export default function Pricing() {
   return (
     <Page schema={pricingSchema(crumbs)}>
-      <PageHero eyebrow={PRICING.eyebrow} lines={PRICING.h1} lede={PRICING.lede} crumbs={crumbs}>
+      <PageHero
+        eyebrow={PRICING.eyebrow}
+        lines={PRICING.h1}
+        lede={PRICING.lede}
+        crumbs={crumbs}
+        /* The three floors, in the hero.
+
+           The page states every rate in full further down; this answers the
+           only question a reader arrives with, which is roughly "what does
+           the cheapest version of this cost". Read from the same arrays the
+           sections print, so a rate cannot be restated in one place and go
+           stale in the other. */
+        aside={
+          <HeroBrief
+            label="Where it starts"
+            note="USD"
+            body={
+              <p className="m-0">
+                Three structures, not three tiers. The one that fits is the one that matches how
+                your work arrives, and <b>the first conversation costs nothing</b>.
+              </p>
+            }
+            tiles={[
+              { label: 'Hourly', value: `${PRICING.hourly.tiers[0].display} / hr`, accent: true },
+              { label: 'Monthly', value: PRICING.monthly.tiers[0].display },
+              { label: 'Project', value: `From ${PRICING.projects.tiers[0].display}` },
+              { label: 'Minimum', value: '6 months', accent: true },
+            ]}
+          />
+        }
+      >
         <ContactButton variant="primary">{PRICING.cta}</ContactButton>
         <Btn href="#hourly" variant="ghost">
           See the rates

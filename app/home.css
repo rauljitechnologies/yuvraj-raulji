@@ -1771,3 +1771,65 @@ a:focus-visible .yr-frame::after {
   content: '';
   pointer-events: none;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE HERO'S SECOND COLUMN
+   ══════════════════════════════════════════════════════════════════════════
+
+   `PageHero` was one column inside a two-column shell, so the right 40% of
+   the first screen was empty ivory on all twenty templates that use it. The
+   homepage has never done that — its hero fills that half with the portrait
+   panel and three credential cards — and the design the owner supplied for
+   /hire/, /pricing/, /how-we-work/, /resume/ and /certifications/ puts a
+   card there on all five.
+
+   Two columns only from 1024 up. Below that the aside stacks under the
+   calls to action, which is the order it should be read in anyway: the
+   headline, the lede, the ask, then the supporting detail.
+
+   `align-items: start` so a short card does not stretch to the height of a
+   three-line headline, and `0.82fr` rather than `1fr` because the left
+   column carries an 80px headline and the right carries 15px body copy —
+   equal columns would make the card the loudest thing in the hero. */
+.yr-hero-grid {
+  display: grid;
+  gap: clamp(32px, 4vw, 56px);
+}
+
+@media (min-width: 1024px) {
+  .yr-hero-grid {
+    /* 60/40, which is the supplied design's split measured off its own
+       markup. It was 55/45, and the headline paid for the difference: at
+       1440 "Hire Yuvraj Raulji. Your Technology Partner." went from two
+       lines to four. */
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.74fr);
+    align-items: start;
+  }
+}
+
+/* ── The headline takes the design's size, where the design's layout is ──
+
+   The supplied design sets its H1 at 62px. This site's `--fs-h1` ceilings
+   at 80, which is the right size for a headline with the full shell to
+   itself and the wrong one beside a card: 80px over a 790px column wraps
+   a four-word line into three.
+
+   62px, then, and only inside `.yr-hero-grid`. The other 86 pages have no
+   aside and keep the 80 they were drawn at, so this is the design's size
+   in the design's layout rather than a new global scale.
+
+   The floor stays at the token's: under 1024 there is no second column,
+   the headline has the whole shell again, and the clamp below 40px was
+   never the problem. */
+.yr-hero-grid .yr-display--1 {
+  font-size: clamp(var(--fs-h1-floor, 40px), 5.4vw, 62px);
+}
+
+/* The card itself is `.yr-panel`, passed in by the page. This only handles
+   the one thing the slot owns: on the wide layout it lifts to sit level
+   with the headline rather than with the breadcrumb above it. */
+@media (min-width: 1024px) {
+  .yr-hero-aside {
+    margin-top: clamp(8px, 1.4vw, 22px);
+  }
+}

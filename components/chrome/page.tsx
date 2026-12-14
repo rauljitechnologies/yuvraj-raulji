@@ -143,6 +143,7 @@ export function PageHero({
   lede,
   crumbs,
   children,
+  aside,
 }: {
   /**
    * A status chip above the headline. Opt-in and currently used by one
@@ -162,6 +163,28 @@ export function PageHero({
   crumbs: Crumb[];
   /** Calls to action, rendered under the lede. */
   children?: ReactNode;
+  /**
+   * A card beside the headline, filling the right half of the hero.
+   *
+   * ── Why the slot exists ───────────────────────────────────────────────
+   *
+   * This hero was one column in a two-column shell, so on every one of the
+   * twenty templates using it the right 40% of the first screen was empty
+   * ivory. The homepage does not do that: its hero puts the portrait panel
+   * and three floating credential cards there, and the design the owner
+   * supplied for /hire/, /pricing/, /how-we-work/, /resume/ and
+   * /certifications/ puts a card there on all five.
+   *
+   * A slot rather than a fixed shape, because what belongs there is
+   * different on each page: an executive brief on /hire/, the three
+   * commercial structures on /pricing/, the credential on
+   * /certifications/. A component that tried to be all of those would take
+   * nine props and still be wrong on the fourth page.
+   *
+   * Pages that pass nothing are unchanged: with no aside the shell stays a
+   * single column and the measure of the lede is what it always was.
+   */
+  aside?: ReactNode;
 }) {
   return (
     <section
@@ -170,6 +193,10 @@ export function PageHero({
     >
       <Shell>
         <Breadcrumbs crumbs={crumbs} />
+        {/* `.yr-hero-grid` is a no-op without an aside: it only becomes two
+            columns from 1024 up, and only when the second child exists. */}
+        <div className={aside ? 'yr-hero-grid' : undefined}>
+          <div>
 
         {/* The homepage's hero eyebrow, to the pixel: a red hairline dash and
             the line set in the mono face. It used to be a red dot and 0.8rem of
@@ -246,6 +273,14 @@ export function PageHero({
             {children}
           </Eager>
         ) : null}
+          </div>
+
+          {aside ? (
+            <Eager delay={0.34} className="yr-hero-aside">
+              {aside}
+            </Eager>
+          ) : null}
+        </div>
       </Shell>
     </section>
   );

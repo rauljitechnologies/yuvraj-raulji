@@ -8,6 +8,8 @@ import {
 import { brandHowWeWorkSchema, HOW_WE_WORK_DESCRIPTION } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
+import { HeroBrief } from '../../components/chrome/hero-brief';
+import { LOCATION, MARKETS, TIMEZONE } from '../../lib/identity';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -83,6 +85,22 @@ export default function HowWeWork() {
         lines={['How the work', { text: 'is bought.', accent: true }]}
         lede="Seven engagement shapes, the practical facts of working across time zones, and one point of accountability instead of an account layer."
         crumbs={crumbs}
+        /* The practical facts, in the hero rather than three sections down.
+           Time zone is the first objection a remote engagement meets, and
+           answering it before the models are weighed is the whole reason
+           the section below exists at all. */
+        aside={
+          <HeroBrief
+            label="The practical facts"
+            note={`${MARKETS.length} markets`}
+            tiles={[
+              { label: 'Based in', value: LOCATION.split(',')[0] },
+              { label: 'Time zone', value: TIMEZONE, accent: true },
+              { label: 'Markets', value: MARKETS.slice(0, 3).join(' · ') },
+              { label: 'Account layer', value: 'None', accent: true },
+            ]}
+          />
+        }
       />
       <EngagementModels />
       <RemoteCollaboration />

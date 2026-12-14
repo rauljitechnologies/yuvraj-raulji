@@ -9,6 +9,7 @@ import { hireSchema, type Crumb } from '../../lib/schema';
 import { OG_HIRE, SITE_URL } from '../../lib/site';
 import { TECHNOLOGIES_BY_SLUG, techHref } from '../../lib/technology';
 import '../home.css';
+import { HeroBrief } from '../../components/chrome/hero-brief';
 
 /**
  * /hire/
@@ -116,6 +117,30 @@ export default function Hire() {
         lines={accentLastLine(HIRE.h1)}
         lede={HIRE.lede}
         crumbs={crumbs}
+        /* The executive brief. Four figures a buyer can take in before
+           deciding whether to read the page, and every one of them is
+           already on the site: the two scale figures are CAREER_STATS, and
+           the two outcome figures are the 2020 era's `metrics` in
+           lib/brand.ts, which the /about/ timeline prints. */
+        aside={
+          <HeroBrief
+            label="Direct answer"
+            note="IST · GMT+5:30"
+            body={
+              <p className="m-0">
+                One senior practitioner from the first platform decision through production code
+                and post-launch measurement, with <b>no agency layer and no handover</b> between
+                the person who scopes the work and the person who builds it.
+              </p>
+            }
+            tiles={[
+              { label: 'Catalogue scale', value: '500K+ SKUs' },
+              { label: 'Traffic served', value: '1M+ monthly', accent: true },
+              { label: 'B2B automation', value: '90% automated' },
+              { label: 'Speed gains', value: '60% faster', accent: true },
+            ]}
+          />
+        }
       >
         <ContactButton>{HIRE.cta}</ContactButton>
         <Btn href="#models" variant="ghost">
