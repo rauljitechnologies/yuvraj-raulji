@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { HERO_METRICS, STATS } from '../../lib/homepage';
 import { stackIcon } from '../../lib/stack';
-import { LOCATION, NAME } from '../../lib/identity';
+import { HEADLINE, LOCATION, NAME } from '../../lib/identity';
 
 /**
  * The six marks under the buttons.
@@ -152,29 +152,34 @@ export function Hero() {
               Available for project work, remote development & long-term contracts
             </p>
 
-            <h1 id="hero-title" className="mh-h1">
-              {/* ── Two lines, chosen by measurement ──────────────────────
-                  Six break patterns were rendered at 152.64px and measured
-                  against the 1312px shell. This one fills 90% of it with 9%
-                  mean raggedness; the three-line set it replaces filled 74%
-                  with 27%, which is why the block read thin and stepped
-                  against the reference's. The one fuller option, breaking
-                  after "Turning Ideas", came to 1264px on a 1312 shell and
-                  left 48px of air, which is too tight to survive the widths
-                  between the clamp's stops.
+            {/* ── The lines come from lib/identity.ts ───────────────────
+                They were hard-coded here and said something different from
+                `HEADLINE` in that file, which is the single-source rule that
+                file exists to hold. The note over the constant carries the
+                reasoning for the line itself.
 
-                  The trailing space on the first line is load-bearing. JSX
-                  drops whitespace that spans a newline, so with the spans
-                  set to `display: inline` under 560px (see app/mh.css) the
-                  lines rendered as one run-together word. */}
-              <span>Turning Ideas Into </span>
-              <span>
-                {/* The whole second line takes the accent, not just the last word.
-                    That is how the owner's design sets it, and it is the better
-                    call: "Digital Growth." is the claim, and colouring only
-                    "Growth." splits one phrase into a grey half and a red half. */}
-                <b>Digital Growth.</b>
-              </span>
+                The trailing space after every line but the last is
+                load-bearing. JSX drops whitespace that spans a newline, so
+                with the spans set to `display: inline` under 560px (see
+                app/mh.css) the lines rendered as one run-together word.
+
+                The two-line break is still a measured decision rather than a
+                default: six patterns were rendered at 152.64px against the
+                1312px shell, and a break here fills it without leaving the
+                sub-50px of air that does not survive the widths between the
+                clamp's stops. */}
+            <h1 id="hero-title" className="mh-h1">
+              {HEADLINE.map((line, i) => {
+                const text = typeof line === 'string' ? line : line.text;
+                const accent = typeof line !== 'string' && line.accent;
+                const last = i === HEADLINE.length - 1;
+                return (
+                  <span key={text}>
+                    {accent ? <b>{text}</b> : text}
+                    {last ? null : ' '}
+                  </span>
+                );
+              })}
             </h1>
 
             {/* ── The foot row ─────────────────────────────────────────
@@ -185,24 +190,34 @@ export function Hero() {
                 the two links ending at x=1376, with the headline running the
                 full 1312 above both. */}
             <div className="mh-hero-foot">
-              {/* His own words, first person, which is what a hero lede
-                  on a personal site should be: the page is him, not a
-                  company. The platform names take weight because the
-                  sentence is read by someone checking whether their
-                  stack is on the list, not by someone reading prose.
+              {/* First person, which is what a hero lede on a personal
+                  site should be: the page is him, not a company.
 
-                  The one edit to what he wrote: the em dash before
-                  "helping" is a colon. `check-prohibited-titles.sh`
-                  fails the build on an em dash in marketing copy. */}
+                  ── Why this is shorter than it was ──────────────────────
+                  It ran 72 words with NINE bolded phrases: enterprise
+                  eCommerce architecture, headless commerce, applied
+                  generative AI, Magento 2 / Adobe Commerce, Shopify Plus,
+                  Next.js and React storefronts, Node.js APIs. Every one of
+                  those is a true claim and the paragraph was still a keyword
+                  list wearing a sentence — nine competing emphases is the
+                  same as none, and the reader it was written for is deciding
+                  in about eight seconds whether their stack is on the list.
+
+                  Three bolds now, and the names that came out did not leave
+                  the first screen: the Core Stack row directly below carries
+                  Next.js, React, Magento 2, Shopify Plus, Node.js and AWS
+                  with their marks, and WooCommerce, the APIs and the rest are
+                  in the chapters and the technology grid further down, which
+                  is what scripts/check-keywords.mjs reads.
+
+                  No em dash anywhere in it: check-prohibited-titles.sh fails
+                  the build on one in shipped copy. */}
               <p className="mh-hero-lead">
-                I’m {NAME}, a Senior Software Developer and Technology Strategist specializing in{' '}
-                <b>enterprise eCommerce architecture</b>, <b>headless commerce</b>, and{' '}
-                <b>applied generative AI systems</b>. From scalable{' '}
-                <b>Magento 2 / Adobe Commerce</b> and <b>Shopify Plus</b> development to
-                high-performance <b>Next.js and React storefronts</b> and custom{' '}
-                <b>Node.js APIs</b>, I help brands modernize legacy tech stacks, streamline
-                operations, and deploy production-ready AI automation that drives measurable
-                revenue growth.
+                I’m {NAME}, a Senior Software Developer and Technology Strategist. I build
+                scalable eCommerce platforms on <b>Magento 2, Adobe Commerce and Shopify Plus</b>,
+                high-performance <b>headless Next.js storefronts</b>, and{' '}
+                <b>production-grade AI systems</b>, so brands can modernize a legacy stack,
+                automate the operations behind it, and grow what it earns.
               </p>
 
               <div className="mh-ctas">

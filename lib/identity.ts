@@ -175,21 +175,55 @@ export const EXPERTISE_LINE = [
 
 /**
  * The homepage H1, held as lines because each authored break does its own
- * typographic work and reveals in its own mask. `Lines` joins them for the
- * accessible name, so a screen reader hears one heading.
+ * typographic work. The hero renders these two spans; the accent flag puts
+ * the second one in the brand crimson.
  *
- * The accent flag puts the second half in the red. It falls on "& Powerful
- * Digital Experiences" rather than on the commerce half because the commerce
- * half is the established record and this half is the wider claim the page is
- * making. Both halves are the brief's own words, in section 3.
+ * ── Why this line, and why it is read from here ──────────────────────────
+ *
+ * This constant and the hero disagreed for several releases. This file said
+ * "Building Scalable eCommerce Experiences That Drive Business Growth." and
+ * nothing rendered it; components/homepage-sections/hero.tsx hard-coded
+ * "Turning Ideas Into Digital Growth." and that is what shipped. A positioning
+ * string written into one component is exactly the fifth account of one person
+ * this whole file exists to prevent, so the hero reads this now and the
+ * divergence cannot come back.
+ *
+ * The line itself is the owner's, specified in the homepage brief. It is also
+ * the better of the two for the one job an H1 has to do besides reading well:
+ * "Turning Ideas Into Digital Growth" contains no term a business types.
+ * "Digital Commerce" is a category with search behind it, "Growth" is the
+ * outcome, and the sentence still carries the claim rather than a keyword run.
+ *
+ * The accent falls on the whole second line, not on the last word. "That
+ * Drives Growth." is one phrase and colouring half of it splits it into a grey
+ * half and a red half; that reasoning is the hero's own and it is kept.
  */
 export const HEADLINE = [
-  'Building Scalable eCommerce Experiences',
-  { text: 'That Drive Business Growth.', accent: true },
+  'Building Digital Commerce',
+  { text: 'That Drives Growth.', accent: true },
 ] as const;
 
 /** The same headline as one string, for a <title>, an OG card or a meta tag. */
-export const HEADLINE_FLAT = 'Building Scalable eCommerce Experiences That Drive Business Growth.';
+export const HEADLINE_FLAT = 'Building Digital Commerce That Drives Growth.';
+
+/**
+ * The role, as a buyer searches for it, for the homepage <title> only.
+ *
+ * `ROLE_LINE` above is the occupation and four page titles carry it. It is
+ * correct and it is also the one thing a <title> cannot afford to be on the
+ * page that has to rank for the discipline: "Yuvraj Raulji | Senior Software
+ * Developer" spent 41 of its ~60 characters without naming eCommerce, AI or a
+ * framework, so the homepage's title described a job rather than an offer.
+ *
+ * Three terms, chosen so none of them is another page's primary keyword in
+ * lib/content-map.ts: the eleven platform hubs own "<platform> consultant" and
+ * the three pillars own "ecommerce consulting", none of which is "developer".
+ * Magento and Shopify are deliberately absent for the same reason, and because
+ * the hubs rank for them already.
+ *
+ * 33 characters, which leaves the name room in front of it.
+ */
+export const ROLE_SEARCH = 'eCommerce, AI & Next.js Developer';
 
 /**
  * The professional introduction, in the first person.

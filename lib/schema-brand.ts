@@ -62,8 +62,25 @@ const PERSON_IMAGE = `${SITE_URL}/assets/yuvraj-raulji.jpg`;
  * the comment claimed otherwise; the last clause is shorter now and says the
  * same thing.
  */
+/**
+ * ── Why it no longer opens with the job title ────────────────────────────
+ *
+ * It read "Senior Software Developer and Technology Consultant, 9+ years
+ * across ...", which spent the first 52 characters of a snippet restating
+ * what the <title> beside it already says, and never used the word
+ * "eCommerce" at all. On the homepage of an eCommerce practice, that word
+ * missing from both the title and the description was the single clearest
+ * gap in the page's search markup.
+ *
+ * So it leads with what is built, keeps the figure and the four platforms
+ * that qualify a visitor, and keeps the engagement clause last, where it was.
+ * The role is not lost: the <title>, the H1's lede and the Person node all
+ * carry it.
+ *
+ * 159 characters, inside the SERP limit.
+ */
 export const HOME_DESCRIPTION =
-  'Senior Software Developer and Technology Consultant, 9+ years across Magento 2, Adobe Commerce, Shopify, Next.js and AI. Available for remote project work.';
+  'eCommerce platforms, headless Next.js storefronts and applied AI. 9+ years across Magento 2, Adobe Commerce, Shopify Plus and WooCommerce. Remote project work.';
 
 /* "from the first Magento role in 2016" described a career start the CV does
    not support: the record in lib/career.ts begins in 2018. */
@@ -118,16 +135,18 @@ export function brandHomeSchema() {
     /*
      * FAQPage, over the SIX questions the FaqContact section renders.
      *
-     * It was `faqNode('/', FAQS)` — all fourteen — against a section that
-     * showed all fourteen. The section shows six now, and the node has to
+     * It was `faqNode('/', FAQS)`, the whole array, against a section that
+     * showed the whole array. The section shows six now, and the node has to
      * follow: FAQPage markup describing questions that are not visible text
      * on the page it is attached to is a structured-data violation and a
      * manual-action risk.
      *
      * `HOME_FAQ_COUNT` is the one constant the section, this node and
      * /faq/'s own FAQPage node all slice against, so the homepage's six and
-     * /faq/'s eight partition the array exactly: no question is claimed by
-     * two pages, and none is claimed by neither.
+     * the rest partition the array exactly: no question is claimed by two
+     * pages, and none is claimed by neither. Which six the homepage gets is
+     * the array's ORDER, and the note over `FAQS` in lib/homepage.ts says why
+     * those six and not the six that were there.
      */
     faqNode('/', FAQS.slice(0, HOME_FAQ_COUNT)),
     /*

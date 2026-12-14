@@ -18,7 +18,7 @@ import { FinalCta } from '../components/homepage-sections/closing';
 import { JsonLd } from '../components/json-ld';
 import { brandHomeSchema, HOME_DESCRIPTION } from '../lib/schema-brand';
 import { OG_IMAGE, SITE_URL } from '../lib/site';
-import { ROLE_LINE } from '../lib/identity';
+import { ROLE_SEARCH } from '../lib/identity';
 
 /**
  * The title names what is on offer, because that is the query.
@@ -34,9 +34,23 @@ import { ROLE_LINE } from '../lib/identity';
  * title, heading and markup is the fastest way to stop a search engine
  * resolving an entity confidently, and that was the state of this file twice.
  *
- * 45 characters.
+ * ── Why it is `ROLE_SEARCH` here and `ROLE_LINE` everywhere else ─────
+ *
+ * It was the name joined to `ROLE_LINE`, which is 41 characters of a ~60
+ * character budget and names no discipline: a homepage whose entire subject
+ * is eCommerce, AI and Next.js had none of those three words in the one
+ * element a search result renders largest. /about/, /contact/ and
+ * /experience/ still take `ROLE_LINE`, because on those pages the occupation
+ * IS the subject.
+ *
+ * The three terms in `ROLE_SEARCH` were picked against lib/content-map.ts so
+ * none of them is another page's primary keyword; the note over the constant
+ * has that reasoning. The name still leads, because `yuvraj raulji` is this
+ * page's own primary keyword and a navigational query is most of its traffic.
+ *
+ * 49 characters.
  */
-const title = `Yuvraj Raulji | ${ROLE_LINE}`;
+const title = `Yuvraj Raulji | ${ROLE_SEARCH}`;
 
 export const metadata: Metadata = {
   title,
@@ -149,8 +163,8 @@ export const metadata: Metadata = {
  * Nothing was deleted. The content is in lib/ and never moved; what moved is
  * which page reads it. Capabilities and the ecosystem are on /expertise/, the
  * AI tracks on /ai/, the nine reasons and the certification on /about/,
- * engagement models on /how-we-work/, FAQs 7 to 14 on /faq/, and the contact
- * form on /contact/. Each slice is taken against a named constant or the
+ * engagement models on /how-we-work/, the FAQs past HOME_FAQ_COUNT on /faq/,
+ * and the contact form on /contact/. Each slice is taken against a named constant or the
  * array's own order — `HOME_FAQ_COUNT`, `WRITING`, `PROJECTS` — never a magic
  * number, so the two halves cannot overlap or leave a gap.
  *
