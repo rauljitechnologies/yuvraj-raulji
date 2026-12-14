@@ -2447,6 +2447,13 @@
   transform: rotate(45deg);
 }
 
+/* `flex: none` so the label keeps one line and the parenthetical takes
+   whatever is left. Both were shrinkable flex items and both wrapped. */
+.yr-more summary b {
+  flex: none;
+  font-weight: inherit;
+}
+
 .yr-more summary span {
   opacity: 0.55;
   letter-spacing: 0.06em;
@@ -2461,6 +2468,10 @@
 @media (width <= 560px) {
   .yr-more summary {
     flex-wrap: wrap;
+  }
+
+  .yr-more summary b {
+    flex: 0 1 auto;
   }
 
   .yr-more summary span {

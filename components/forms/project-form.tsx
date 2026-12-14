@@ -4,8 +4,10 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { track } from '../../lib/analytics';
 import {
+  BUDGET_OPTIONS,
   GOAL_OPTIONS,
   PROJECT_EMPTY,
+  TIMELINE_OPTIONS,
   fieldErrors,
   projectSchema,
   projectToLead,
@@ -16,6 +18,7 @@ import { CONTACT } from '../../lib/contact';
 import {
   FormResult,
   Honeypot,
+  SelectField,
   TextArea,
   TextField,
   type Tone,
@@ -486,6 +489,92 @@ export function ProjectForm({
           onChange={set('message')}
           error={errors.message}
         />
+
+        {/* ── The optional half ────────────────────────────────────────
+            Four fields that were wired end to end and asked for by
+            nothing.
+
+            `projectSchema` in lib/forms.ts has validated all four since
+            the brief named them, `projectToLead` has mapped them,
+            `submitLead` has posted them, the sheet has had a column for
+            each, and `scoreLead_` in google-apps-script/Code.gs scores on
+            them. The CSS below, `.yr-more` in app/globals.css, is headed
+            "the optional half" and was written for exactly this block.
+            Every layer existed except the one that asks, so every
+            successful enquiry arrived with four empty columns and the
+            lead API reported it UNSCORED. The note on `budget` in
+            lib/lead.ts says so in as many words.
+
+            ── Why a disclosure and not four more fields ───────────────
+            The brief is explicit that optional fields stay optional and
+            that friction is not to be added. A collapsed <details> costs
+            a reader who does not want it exactly one line of height and
+            no decision; it costs a reader who does want it one click.
+            Four always-visible selects under a required textarea is the
+            form that made these fields disappear in the first place.
+
+            It sits BELOW the message, so the order of the step is
+            still: who you are, what you need, and then the context that
+            makes the reply specific rather than a rate.
+
+            Nothing here is required and nothing here can block a
+            submission: `advance` and `submit` validate against the same
+            schema, and all four are `.optional()` in it. */}
+        <details className="yr-more">
+          {/* The label is its own element so it can be `flex: none`. As a
+              bare text node it was a flex item with a shrinkable basis and
+              broke over two lines at 1440 beside a parenthetical doing the
+              same, which is three lines of chrome over a control that is
+              one line of chrome's worth of value. */}
+          <summary>
+            <b>Add budget and timeline</b>
+            <span>(optional, and it makes the reply specific)</span>
+          </summary>
+
+          <div className="yr-fg yr-fg-2 mt-6">
+            <TextField
+              name="company"
+              label="Company"
+              tone={tone}
+              autoComplete="organization"
+              placeholder="Northfield Supply Co."
+              value={f.company ?? ''}
+              onChange={set('company')}
+              error={errors.company}
+            />
+            <TextField
+              name="country"
+              label="Country"
+              tone={tone}
+              autoComplete="country-name"
+              placeholder="United Kingdom"
+              hint="Only so I can answer inside your working day."
+              value={f.country ?? ''}
+              onChange={set('country')}
+              error={errors.country}
+            />
+            <SelectField
+              name="budget"
+              label="Budget"
+              tone={tone}
+              options={BUDGET_OPTIONS}
+              placeholder="Select a range"
+              value={f.budget ?? ''}
+              onChange={set('budget')}
+              error={errors.budget}
+            />
+            <SelectField
+              name="timeline"
+              label="Timeline"
+              tone={tone}
+              options={TIMELINE_OPTIONS}
+              placeholder="Select a timeline"
+              value={f.timeline ?? ''}
+              onChange={set('timeline')}
+              error={errors.timeline}
+            />
+          </div>
+        </details>
       </div>
 
       {/* ── The controls ─────────────────────────────────────────────────
