@@ -1833,3 +1833,274 @@ a:focus-visible .yr-frame::after {
     margin-top: clamp(8px, 1.4vw, 22px);
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE STEP CARD
+   ══════════════════════════════════════════════════════════════════════════
+
+   The card every section in the supplied /hire/ /pricing/ /how-we-work/
+   /resume/ /certifications/ design is built from: a mono pill, a heading, a
+   paragraph, and a mono footnote on the floor of the card.
+
+   Shape and type are the design's. Colour is the site's, which is what the
+   owner asked for: the pill is `--accent-soft` under `--accent-bright`
+   rather than the design's pink, and the inverted tone is `--ink` rather
+   than its near-black. Nothing here writes a hex.
+
+   See components/chrome/step-card.tsx for what the three tones MEAN. They
+   are not decorative: in every row the design draws, exactly one card is
+   marked and exactly one is inverted, and always at the same two points in
+   the argument.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.yr-step-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: clamp(22px, 2.4vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition:
+    border-color 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+/* The one the reader should stop on. A crimson edge and a filled pill,
+   which is the design's treatment for "most common" and for the step that
+   carries the scope boundary. No fill on the card itself: a tinted card
+   beside three white ones reads as a different KIND of thing, and this is
+   the same kind with more weight. */
+.yr-step-card--marked {
+  border-color: rgb(var(--accent-rgb) / 0.55);
+  box-shadow: var(--shadow-lift);
+}
+
+.yr-step-card--marked .yr-step-badge {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The end of the sequence. Same move, same reasoning, as `.yr-tl-live` on
+   the /about/ timeline: the role tokens are re-declared so every
+   descendant inverts together and no rule below has to know. */
+.yr-step-card--inverted {
+  --text: var(--off-white);
+  /* `--text-rgb` as well as `--text`, and this is the whole bug class.
+     Tailwind compiles `text-ink/65` to `rgb(var(--text-rgb) / 0.65)`, so
+     a tone that re-declares only `--text` inverts every heading and leaves
+     every alpha-modified body paragraph painting near-black on near-black.
+     Step 05's paragraph was invisible until this line existed. The same
+     pairing is why the token block in app/globals.css declares a channel
+     duplicate for every colour an alpha modifier is taken against. */
+  --text-rgb: var(--off-white-rgb);
+  --text-muted: var(--ink-muted);
+  --text-faint: rgb(var(--off-white-rgb) / 0.58);
+  --border: rgb(var(--off-white-rgb) / 0.16);
+  --accent-bright: var(--primary-bright);
+
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--text);
+}
+
+.yr-step-card--inverted .yr-step-badge {
+  background: rgb(var(--off-white-rgb) / 0.1);
+  color: var(--off-white);
+}
+
+/* ── The pill ─────────────────────────────────────────────────────────── */
+.yr-step-badge {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.yr-step-note {
+  margin: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── The footnote ────────────────────────────────────────────────────────
+   The one promise the card makes, in mono so it does not read as another
+   sentence of the paragraph above it. `padding-top` rather than a margin
+   so a card with a short paragraph still has air before it. */
+.yr-step-foot {
+  margin: 0;
+  padding-top: clamp(18px, 2vw, 26px);
+  color: var(--accent-bright);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+/* On the inverted card the design turns this green, which is the same
+   signal the availability chip and the timeline's live node already carry
+   on this site: a status, not an accent.
+
+   Not the #12C08A those two use. The note over `.yr-avail` in app/about.css
+   measured that one at 2.3:1 on ivory and mixes it toward the ink to pass;
+   the problem here is the other direction and the same size of label, so it
+   takes the opened-up green instead. 10.9:1 on the charcoal. */
+.yr-step-foot--live {
+  color: #4ade8a;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE SPEC LIST
+   ══════════════════════════════════════════════════════════════════════════
+
+   The inset the design puts inside its model cards to carry the commercial
+   terms: `Commercial Basis: Single fixed fee agreed upfront`. The term is
+   mono and accented, the value is body copy, and the whole block sits on a
+   tint so it reads as terms rather than as more prose.
+
+   `--bg` rather than a tint of the accent: inside a white card the page's
+   own ivory IS the tint, and it inverts correctly inside a dark card
+   without a second rule. */
+.yr-spec {
+  display: grid;
+  gap: 8px;
+  margin: clamp(16px, 1.8vw, 22px) 0 0;
+  padding: clamp(16px, 1.8vw, 20px);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--r-card) - 4px);
+  background: var(--bg);
+}
+
+.yr-spec > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.yr-spec dt {
+  margin: 0;
+  color: var(--accent-bright);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.yr-spec dd {
+  margin: 0;
+  flex: 1 1 14ch;
+  color: var(--text-muted);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE CREDENTIAL PANEL
+   ══════════════════════════════════════════════════════════════════════════
+
+   /certifications/. The supplied design draws the headline credential as one
+   large near-black card holding the whole claim: a status pill, the name at
+   display size, the body, the issuer line, and the syllabus beside it as a
+   grid of module tiles.
+
+   It earns the inversion in a way a decorative dark band would not. This is
+   the one verifiable artefact on the page and the page is named after it;
+   everything else on /certifications/ is a list referring back to it.
+
+   Same token-re-declaration as `.yr-step-card--inverted`, plus `--surface`,
+   because the tiles inside paint on it and a white tile inside a charcoal
+   card is a hole rather than a tile. */
+.yr-cred {
+  --text: var(--off-white);
+  --text-rgb: var(--off-white-rgb);
+  --text-muted: var(--ink-muted);
+  --text-faint: rgb(var(--off-white-rgb) / 0.58);
+  --border: rgb(var(--off-white-rgb) / 0.16);
+  --surface: var(--ink-elevated);
+  --accent-bright: var(--primary-bright);
+
+  padding: clamp(24px, 3.4vw, 52px);
+  border-radius: var(--r-2xl);
+  background: var(--ink);
+  color: var(--text);
+}
+
+/* The status pill. Green and not crimson, for the reason the availability
+   chip gives: this says a thing is COMPLETE, which is a status. */
+.yr-cred-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 7px 15px;
+  border: 1px solid rgb(74 222 138 / 28%);
+  border-radius: 999px;
+  background: rgb(74 222 138 / 10%);
+  color: #4ade8a;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.yr-cred-pill::before {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: currentcolor;
+  content: '';
+}
+
+/* The module tiles. A number in mono over a name, on a lifted surface. */
+.yr-cred-mod {
+  padding: clamp(14px, 1.6vw, 18px);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--r-card) - 2px);
+  background: var(--surface);
+}
+
+/* ── The small tile ──────────────────────────────────────────────────────
+   A date, a name, a sub-line. The supplied design uses it for the
+   education and credential column on /resume/, where the most recent
+   credential is the inverted one — the same "this is the current one"
+   signal the step cards and the /about/ timeline both make.
+
+   Separate from `.yr-step-card` because the shape is genuinely different:
+   no pill, no footnote, and the mono line comes FIRST. A `size` prop on
+   the step card would have been one component drawing two things. */
+.yr-tile {
+  padding: clamp(14px, 1.6vw, 18px);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--r-card) - 2px);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.yr-tile--invert {
+  --text: var(--off-white);
+  --text-rgb: var(--off-white-rgb);
+  --text-muted: var(--ink-muted);
+  --accent-bright: var(--primary-bright);
+
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--text);
+}

@@ -19,6 +19,7 @@ import {
 import { REMOTE } from '../lib/remote';
 import { Button, Card, Container, Eyebrow, Section, SectionHeading } from './ui';
 import { Rv, RvGroup, RvItem } from './homepage-sections/rv';
+import { StepCard } from './chrome/step-card';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -494,22 +495,25 @@ export function EngagementModels() {
             900px of empty ivory after it, seven times. A card sized to its
             own content says the same thing and lets the seven be compared
             at a glance, which is what a list of shapes is for. */}
+        {/* The supplied design's card: a mono pill carrying the ordinal, the
+            name as the heading, and the last card inverted.
+
+            The inversion is not decoration here either. Seven is the
+            ongoing one, and the design reserves its dark card for exactly
+            that position in every row it draws — the thing that does not
+            end. Same reasoning as the live entry on the /about/ timeline. */}
         <RvGroup
           as="ol"
-          className="m-0 mt-12 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3"
+          className="m-0 mt-12 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3"
           each={0.04}
         >
           {ENGAGEMENT_MODELS.map((model, i) => (
-            <RvItem key={model} as="li" className="h-full">
-              <Card className="!p-6 justify-center">
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-eyebrow font-medium text-accent"
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="mt-3 font-heading text-h3 font-medium text-ink">{model}</span>
-              </Card>
+            <RvItem key={model} as="li" className="flex">
+              <StepCard
+                badge={String(i + 1).padStart(2, '0')}
+                title={model}
+                tone={i === ENGAGEMENT_MODELS.length - 1 ? 'inverted' : 'default'}
+              />
             </RvItem>
           ))}
         </RvGroup>
@@ -662,17 +666,19 @@ export function TechnologyPartner() {
             </div>
           </div>
 
-          <RvGroup as="ul" className="m-0 grid list-none gap-3 p-0" each={0.06}>
-            {points.map((point) => (
-              <RvItem key={point.label} as="li" className="h-full">
-                <Card className="!p-6">
-                  <p className="m-0 font-mono text-eyebrow font-medium uppercase text-accent-bright">
-                    {point.label}
-                  </p>
-                  <p className="m-0 mt-2 max-w-measure font-body text-small text-ink-secondary">
-                    {point.note}
-                  </p>
-                </Card>
+          {/* Three cards, the last inverted. The label moves into the pill
+              and the note becomes the body, which is the shape the supplied
+              design draws this exact block in. */}
+          <RvGroup as="ul" className="m-0 grid list-none gap-6 p-0" each={0.06}>
+            {points.map((point, i) => (
+              <RvItem key={point.label} as="li" className="flex">
+                <StepCard
+                  badge={String(i + 1).padStart(2, '0')}
+                  title={point.label}
+                  tone={i === points.length - 1 ? 'inverted' : 'default'}
+                >
+                  <p className="m-0 max-w-measure">{point.note}</p>
+                </StepCard>
               </RvItem>
             ))}
           </RvGroup>

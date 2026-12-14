@@ -10,6 +10,7 @@ import { OG_HIRE, SITE_URL } from '../../lib/site';
 import { TECHNOLOGIES_BY_SLUG, techHref } from '../../lib/technology';
 import '../home.css';
 import { HeroBrief } from '../../components/chrome/hero-brief';
+import { StepCard } from '../../components/chrome/step-card';
 
 /**
  * /hire/
@@ -212,45 +213,44 @@ export default function Hire() {
             lines={['Three ways', 'to work together.']}
             lede="Which one fits comes out of the first conversation. Choosing it in advance is how people end up buying a build when they needed a decision."
           />
-          <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 lg:grid-cols-3">
+          {/* The supplied design draws this exact section as three pill-
+              badged cards with the last one inverted, and that is what this
+              is now.
+
+              ── The one thing NOT taken from it ────────────────────────
+
+              Its middle card carries a crimson rule and a "MOST COMMON"
+              tag. There is no record of which of these three is most
+              common, and a coloured edge is a claim whether or not a word
+              is printed next to it, so no card is marked here. The
+              inversion stays, because that one is not a claim: 03 is the
+              ongoing arrangement, and every dark card on this site marks
+              the thing that does not end. */}
+          <ol className="m-0 grid list-none gap-card p-0 lg:grid-cols-3">
             {HIRE.models.map((m, i) => (
-              <li key={m.num} className="bg-[var(--bg)]">
-                <Rise
-                  delay={Math.min(i, 3) * 0.07}
-                  className="flex h-full flex-col p-6 sm:p-8 lg:p-10"
+              <Rise key={m.num} as="li" delay={Math.min(i, 3) * 0.07} className="flex">
+                <StepCard
+                  badge={m.num}
+                  title={m.name}
+                  tone={i === HIRE.models.length - 1 ? 'inverted' : 'default'}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                  >
-                    {m.num}
-                  </span>
-                  <h3 className="m-0 mt-6 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em]">
-                    {m.name}
-                  </h3>
-                  <p className="m-0 mt-3 max-w-[40ch] font-manrope text-[16px] font-light leading-[1.5] text-ink/75">
-                    {m.summary}
-                  </p>
-                  <p className={`m-0 mt-5 max-w-[46ch] ${BODY}`}>{m.body}</p>
-                  <div className="mt-auto pt-7">
-                    <p className={`${LABEL} mb-3 block`}>Fits when</p>
-                    <ul className="m-0 list-none border-t border-line p-0">
-                      {m.fitsWhen.map((f) => (
-                        <li
-                          key={f}
-                          className="flex gap-3 border-b border-line py-3 font-manrope text-[15px] font-light leading-[1.55] text-ink/60"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-[10px] h-px w-2.5 shrink-0 bg-accent/60"
-                          />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Rise>
-              </li>
+                  <p className="m-0 max-w-[40ch] font-medium text-ink/85">{m.summary}</p>
+                  <p className="m-0 mt-item max-w-[46ch]">{m.body}</p>
+
+                  <p className={`${LABEL} mt-grid mb-3 block`}>Fits when</p>
+                  <ul className="m-0 grid list-none gap-2.5 p-0">
+                    {m.fitsWhen.map((f) => (
+                      <li key={f} className="flex gap-3 text-[15px] leading-[1.55]">
+                        <span
+                          aria-hidden="true"
+                          className="mt-[10px] h-px w-2.5 shrink-0 bg-accent/60"
+                        />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </StepCard>
+              </Rise>
             ))}
           </ol>
         </Shell>

@@ -88,11 +88,15 @@ export default function Certifications() {
         }
       />
 
-      {/* ── The headline credential ────────────────────────────────── */}
+      {/* ── The headline credential ──────────────────────────────────
+          One inverted panel holding the whole claim, which is how the
+          supplied design draws it. It earns the inversion: this is the
+          one verifiable artefact on the page, the page is named after
+          it, and everything below is a list referring back to it. */}
       <Section id="generative-ai" labelledBy="generative-ai-title">
         <Shell>
           <Marker label="Most recent" />
-          <div className="grid gap-x-12 gap-y-grid lg:grid-cols-[1fr_1.15fr]">
+          <div className="yr-cred grid items-start gap-x-12 gap-y-grid lg:grid-cols-[1fr_1.15fr]">
             {/* The certificate. Artwork when there is artwork, type when there
                 is not, and the typographic version is drawn to be looked at
                 rather than to apologise for a missing file. */}
@@ -131,6 +135,14 @@ export default function Certifications() {
             </Rise>
 
             <div>
+              {/* The status pill the design puts above the name. Green
+                  because it reports a state (completed), which is the same
+                  distinction the availability chip is drawn on. */}
+              <Rise>
+                <p className="yr-cred-pill mb-item">
+                  Flagship credential · {f.completed}
+                </p>
+              </Rise>
               <Lines
                 as="h2"
                 id="generative-ai-title"
@@ -142,15 +154,30 @@ export default function Certifications() {
                 </p>
               </Rise>
 
+              {/* Module tiles, not hairline rows. The design counts the
+                  syllabus out as numbered tiles, which is the right shape
+                  for it: these five are a set a reader scans, not a
+                  sequence they read in order.
+
+                  `numberWord` is not used and the count is not written: the
+                  label reads the array's own length, so a sixth module
+                  added to `CERTS.feature.topics` cannot leave this heading
+                  claiming five. */}
               <Rise delay={0.24} className="mt-grid">
-                <p className={LABEL}>What it covers</p>
-                <dl className="m-0 mt-tight border-t border-line">
-                  {f.topics.map((t) => (
-                    <div key={t.name} className="border-b border-line py-5">
-                      <dt className="m-0 font-manrope text-[17px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink">
+                <p className={LABEL}>{f.topics.length} certified core modules</p>
+                <dl className="m-0 mt-tight grid gap-2.5 sm:grid-cols-2">
+                  {f.topics.map((t, i) => (
+                    <div key={t.name} className="yr-cred-mod">
+                      <p
+                        aria-hidden="true"
+                        className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.14em] text-accent-bright"
+                      >
+                        Module {String(i + 1).padStart(2, '0')}
+                      </p>
+                      <dt className="m-0 mt-2.5 font-manrope text-[16px] font-bold leading-[1.25] tracking-[-0.01em] text-ink">
                         {t.name}
                       </dt>
-                      <dd className="m-0 mt-2 max-w-[56ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                      <dd className="m-0 mt-2 font-manrope text-[14px] font-light leading-[1.6] text-ink-muted">
                         {t.body}
                       </dd>
                     </div>

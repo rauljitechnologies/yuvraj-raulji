@@ -324,25 +324,42 @@ export default function Resume() {
             </Rise>
 
             <Rise delay={0.14}>
+              {/* Tiles, not hairline rows, and the date leads. The supplied
+                  design draws this column as a stack of small cards with
+                  the period in mono above the qualification, which is also
+                  the order a reader scans a credential in. */}
               <p className={LABEL}>Education</p>
-              <dl className="m-0 mt-tight border-t border-line">
+              <dl className="m-0 mt-tight grid gap-2.5">
                 {RESUME.education.map((e) => (
-                  <div key={e.qualification} className="border-b border-line py-4">
-                    <dt className="m-0 font-manrope text-[16px] font-light leading-[1.5] text-ink/75">
-                      {e.qualification}
-                    </dt>
-                    <dd className="m-0 mt-1.5 font-mono text-eyebrow uppercase leading-none tracking-[0.16em] text-ink-muted">
+                  <div key={e.qualification} className="yr-tile">
+                    <dd className="m-0 font-mono text-eyebrow uppercase leading-none tracking-[0.14em] text-accent-bright">
                       {e.period}
                     </dd>
+                    <dt className="m-0 mt-2.5 font-manrope text-[16px] font-bold leading-[1.3] tracking-[-0.01em] text-ink">
+                      {e.qualification}
+                    </dt>
                   </div>
                 ))}
               </dl>
 
+              {/* The first entry is inverted. `RESUME.certifications` is
+                  newest first, so that is the most recent credential and
+                  the design reserves its dark tile for exactly that. Keyed
+                  off the index rather than the name, so a newer
+                  certification added to the array takes the treatment
+                  without this file being touched. */}
               <p className={`${LABEL} mt-grid`}>Certifications</p>
-              <dl className="m-0 mt-tight border-t border-line">
-                {RESUME.certifications.map((c) => (
-                  <div key={`${c.name}-${c.issuer}`} className="border-b border-line py-4">
-                    <dt className="m-0 font-manrope text-[16px] font-light leading-[1.5] text-ink/75">
+              <dl className="m-0 mt-tight grid gap-2.5">
+                {RESUME.certifications.map((c, i) => (
+                  <div
+                    key={`${c.name}-${c.issuer}`}
+                    className={`yr-tile ${i === 0 ? 'yr-tile--invert' : ''}`}
+                  >
+                    <dd className="m-0 font-mono text-eyebrow uppercase leading-none tracking-[0.14em] text-accent-bright">
+                      {c.issuer}
+                      {c.date ? ` · ${c.date}` : ''}
+                    </dd>
+                    <dt className="m-0 mt-2.5 font-manrope text-[16px] font-bold leading-[1.3] tracking-[-0.01em] text-ink">
                       {/* Only a URL that is on the record becomes a link.
                           lib/site.ts holds an empty string where there is no
                           verification page, and inventing one is exactly the
@@ -360,10 +377,6 @@ export default function Resume() {
                         c.name
                       )}
                     </dt>
-                    <dd className="m-0 mt-1.5 font-mono text-eyebrow uppercase leading-none tracking-[0.16em] text-ink-muted">
-                      {c.issuer}
-                      {c.date ? ` | ${c.date}` : ''}
-                    </dd>
                   </div>
                 ))}
               </dl>

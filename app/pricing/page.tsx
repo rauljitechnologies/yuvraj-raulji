@@ -8,6 +8,7 @@ import { pricingSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
 import { HeroBrief } from '../../components/chrome/hero-brief';
+import { StepCard } from '../../components/chrome/step-card';
 
 /**
  * /pricing/
@@ -70,6 +71,25 @@ export const metadata: Metadata = {
 
 const LABEL =
   'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
+
+/**
+ * The one promise each step makes, on the floor of its card.
+ *
+ * The supplied design puts a mono line there — "Response within 1 business
+ * day", "Crystal-clear scope boundary", "Zero vendor lock-in" — and it is
+ * the part of that card that is actually load-bearing: the heading says
+ * what the step is called and this says what the reader gets out of it.
+ *
+ * Keyed by `num` rather than positionally so adding a sixth step to
+ * `PRICING.process` cannot silently shift every footnote by one.
+ */
+const STEP_FOOT: Record<string, string> = {
+  '01': 'Reply within one business day',
+  '02': 'Thirty minutes, no charge',
+  '03': 'Written scope, exclusions named',
+  '04': 'Trading continues throughout',
+  '05': 'Measured against the business number',
+};
 
 /**
  * One priced card.
@@ -301,29 +321,34 @@ export default function Pricing() {
             </Rise>
           </div>
 
-          {/* A numbered row, not a card: these ARE a sequence, and five cards
-              side by side read as five options to choose between. */}
-          <ol className="m-0 list-none border-t border-line p-0">
-            {PRICING.process.map((p, i) => (
-              <li key={p.num} className="border-b border-line">
-                <Rise
-                  delay={Math.min(i, 4) * 0.05}
-                  className="grid items-baseline gap-x-8 gap-y-2 py-6 sm:gap-x-10 sm:py-7 md:grid-cols-[52px_minmax(0,0.8fr)_minmax(0,1.5fr)] lg:py-8"
+          {/* The supplied design draws this exact section as a row of
+              pill-badged cards, with the step that fixes the scope marked
+              and the step where the work ships inverted. Same five steps,
+              same tones, our colour.
+
+              A hairline row was the previous answer and the argument for it
+              was that a sequence should not read as a menu. The badge is
+              what resolves that: "Step 03" on the card is the ordinal the
+              row used to carry in its left margin, so the order is still
+              stated even though the cards sit side by side. */}
+          <ol className="m-0 grid list-none gap-card p-0 sm:grid-cols-2 xl:grid-cols-3">
+            {PRICING.process.map((step, i) => (
+              <Rise key={step.num} as="li" delay={Math.min(i, 4) * 0.05} className="flex">
+                <StepCard
+                  badge={`Step ${step.num}`}
+                  title={step.title}
+                  tone={
+                    i === PRICING.process.length - 1
+                      ? 'inverted'
+                      : step.num === '03'
+                        ? 'marked'
+                        : 'default'
+                  }
+                  foot={STEP_FOOT[step.num]}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent"
-                  >
-                    {p.num}
-                  </span>
-                  <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
-                    {p.title}
-                  </h3>
-                  <p className="m-0 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.75] text-ink/60">
-                    {p.body}
-                  </p>
-                </Rise>
-              </li>
+                  <p className="m-0">{step.body}</p>
+                </StepCard>
+              </Rise>
             ))}
           </ol>
         </Shell>
