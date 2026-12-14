@@ -168,33 +168,46 @@ function ClientWall({ items }: { items: readonly Client[] }) {
  */
 function TechExpertise() {
   return (
-    <div className="mh-tech">
+    /* ── A <section> with an h2, not a <div> with an h3 ──────────────────
+       It was a <div> holding an h3, nested inside the clients <section>
+       whose h2 is "Brands delivered for". That produced two defects a
+       reader never sees and a parser always does.
+
+       The first is TOPICAL. The outline said the seven technology groups
+       were a sub-topic of the brands wall. They are not: who the work was
+       for and what it was built with are two sibling claims that happen to
+       share a band, and an outline is the one description of a page an
+       answer engine reads literally.
+
+       The second is a SKIPPED LEVEL. The groups sat at h4 under an h3
+       under an h2, so "eCommerce Platforms" and the six beside it were a
+       level deeper than anything else on the page at the same importance.
+       They are h3 now, one step under this h2, and nothing is skipped.
+
+       The earlier note here argued this had to stay an h3 because demoting
+       it to a <p> orphaned the six beneath it. That was right about the
+       orphaning and wrong about the remedy: the fix for a block that owns
+       six sub-headings is to promote the block, not to keep it a rung
+       below the section it is not part of.
+
+       `mh-kick` is unchanged, so it is the same 12px mono rule-flanked
+       label it has always been. The level is what it IS; the class is what
+       it LOOKS like, and nothing in app/mh.css selects it by tag. */
+    <section className="mh-tech" aria-labelledby="tech-h">
       <div className="mh-tech-head">
         <span aria-hidden="true" className="mh-rule" />
-        {/* An h3, and it stays one.
-
-            It was demoted to a <p> on the reasoning that applied to 34
-            labels on the interior routes: a 12px mono uppercase run is an
-            eyebrow, and `Marker` says an eyebrow is not a level in the
-            outline. That reasoning does not reach this one, and Lighthouse
-            said so — heading-order went to 98 on the homepage.
-
-            The difference is what sits under it. "Best for" sits over a
-            value inside a card and has nothing beneath it; this names a
-            block containing six sub-headings, so removing it left those
-            six orphaned at h4 under an h2. It is a section title set
-            small, which is a decision about how a title looks, not
-            evidence that it is not one. */}
-        <h3 className="mh-kick">Technology expertise</h3>
+        <h2 id="tech-h" className="mh-kick">
+          Technology expertise
+        </h2>
         <span aria-hidden="true" className="mh-rule" />
       </div>
 
       <div className="mh-tech-grid yr-rv-group">
         {STACK_GROUPS.map((g) => (
           <section key={g.group} className="mh-tech-group mh-spot yr-rv" aria-labelledby={`tg-${g.group}`}>
-            <h4 id={`tg-${g.group}`} className="mh-tech-name">
+            <h3 id={`tg-${g.group}`} className="mh-tech-name">
               {g.group}
-            </h4>
+            </h3>
             <ul className="mh-tech-items">
               {g.items.map((t) => (
                 <li key={t.label} className="mh-tech-item">
@@ -220,7 +233,7 @@ function TechExpertise() {
           </section>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -229,10 +242,11 @@ export function Clients() {
     <section id="clients" className="mh-cl yr-rv" aria-labelledby="cl-h">
       <div className="mh-cl-head">
         <span aria-hidden="true" className="mh-rule" />
-        {/* An h2, for the same reason as the kick above: it is this
-            section's title, and it is the level the "Technology
-            expertise" h3 after it hangs from. Demoting it broke the chain
-            from the hero's h1 down to the technology group names. */}
+        {/* An h2: it is this section's title. "Technology expertise"
+            below is now its own <section> at the same level rather than a
+            rung beneath this one — see the note on `TechExpertise` — so
+            this h2 owns the brands wall and its qualifier, and nothing
+            else. Demoting it still breaks the chain from the hero's h1. */}
         <h2 id="cl-h" className="mh-kick">
           {CLIENTS_LABEL}
         </h2>
@@ -620,7 +634,26 @@ export function SelectedWork() {
                 <span className="mh-wk-body">
                   <span className="mh-wk-k">{p.industry}</span>
                   <b>{p.name}</b>
-                  <span className="mh-wk-stack">{p.stack}</span>
+                  {/* ── The foot: the stack, and the part played ────────
+                      `role` has been in `PROJECTS` since the data was
+                      written and no version of this section has ever
+                      rendered it. It is the field that keeps the card
+                      honest: "Magento 2 · Next.js · Varnish" under a
+                      project name reads as "I built this", and three of
+                      the six were delivery-team work. The brands wall two
+                      sections up already carries that qualifier in
+                      `CLIENTS_NOTE`; this puts it on the individual claim
+                      rather than only on the aggregate one.
+
+                      It is also the thing a buyer is actually scanning
+                      for. "Architecture direction" and "Commerce build"
+                      are different engagements, and which one a project
+                      was is more useful than the third item in its
+                      stack. */}
+                  <span className="mh-wk-stack">
+                    <span>{p.stack}</span>
+                    <i>{p.role}</i>
+                  </span>
                 </span>
               </Link>
             </li>

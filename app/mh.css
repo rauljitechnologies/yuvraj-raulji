@@ -1779,6 +1779,37 @@
   }
 }
 
+/* ── And under 700 they come off the face ──────────────────────────
+   The rule above is what creates this problem rather than a separate
+   one: tucking the cards inside the frame is right at 1024 and wrong
+   on a phone, where the frame IS the column and the portrait fills it.
+   Measured at 375: `--a` at `top: 17%` landed across the eyes and
+   `--b` at `top: 49%` across the mouth, so the one photograph on the
+   page was unreadable at the width most of the traffic arrives on.
+
+   The composition is kept, not abandoned: both cards still float over
+   the frame and still hang off opposite edges. They move to the two
+   ends of it instead of its middle, `--a` over the hair above the
+   face and `--b` over the chest below it, clear of the dock at the
+   foot. The eyes, which are the whole reason a portrait is here, are
+   between them and uncovered.
+
+   `object-position: 50% 14%` on the image is what fixes where the
+   face sits, so these two offsets hold at every phone width rather
+   than only at the one they were measured on. */
+@media (width <= 700px) {
+  .mh-hero-card--a {
+    top: 3%;
+    left: 3%;
+  }
+
+  .mh-hero-card--b {
+    top: auto;
+    right: 3%;
+    bottom: 21%;
+  }
+}
+
 /* ── Core expertise ─────────────────────────────────────────────
    One wrapping row: a label, then six marks with their names. The
    marks are 16px because that is the size the files are drawn to
@@ -3284,14 +3315,43 @@
 
 /* A hairline above the stack rather than a gap: it is the card's own
    rule, and it is what keeps the last line from reading as a third
-   sentence of the title. */
+   sentence of the title.
+
+   Two lines on it now, the stack and the part played, stacked rather
+   than set at the two edges of one row. Measured both ways: side by
+   side, "Magento 2 · Next.js · Varnish" plus "Architecture + delivery"
+   is about 372px of content in a 368px card at the shell width, so the
+   first card wrapped to two lines while the two beside it stayed on one.
+   The body is anchored to the foot of the plate, so a card one line
+   taller pushes its own title up, and three titles that no longer share
+   a baseline is the thing a reader sees before any of the words.
+
+   A column is always two lines, so every card in the rail is the same
+   height of text and the titles line up across it. */
 .mh-wk-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
   margin-top: 5px;
   padding-top: 12px;
   border-top: 1px solid rgb(255 255 255 / 20%);
   color: rgb(255 255 255 / 78%);
   font-size: 14px;
   line-height: 1.45;
+}
+
+/* The contribution, in the card's mono at the eyebrow size, one step
+   quieter than the stack above it. Not uppercase: the values are
+   written in sentence case in lib/homepage.ts, and tracking out
+   "ARCHITECTURE + DELIVERY" costs about 40px the card does not have. */
+.mh-wk-stack i {
+  flex: none;
+  color: rgb(255 255 255 / 64%);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 0.02em;
 }
 
 /* The arrows and the way out of the section, on one line under the
