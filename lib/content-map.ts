@@ -555,7 +555,7 @@ export const CONTENT_MAP: readonly ContentMapRow[] = [
     searchIntent: 'Informational. Removing the last objections before making contact.',
     audience: 'A buyer about to write, checking for a reason not to.',
     purpose:
-      'Carry FAQs 7 to 14, which the homepage no longer shows, with their own FAQPage node over exactly those eight so neither page claims a question it does not display.',
+      'Carry the questions past HOME_FAQ_COUNT, which the homepage no longer shows, with their own FAQPage node over exactly those so neither page claims a question it does not display.',
     entities: ['Yuvraj Raulji', 'Magento 2', 'Shopify', 'Next.js'],
   },
   ...FROM_SERVICES,

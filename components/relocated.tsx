@@ -43,7 +43,7 @@ import { Rv, RvGroup, RvItem } from './homepage-sections/rv';
  *   EngagementModels        /how-we-work/   the 7 shapes an engagement takes
  *   RemoteCollaboration     /how-we-work/   location, time zone, markets
  *   TechnologyPartner       /how-we-work/   the agency alternative
- *   RemainingFaqs           /faq/           FAQs 7 to 14
+ *   RemainingFaqs           /faq/           the FAQs past HOME_FAQ_COUNT
  *
  * ── Every one of them is rebuilt, not pasted ─────────────────────────────
  *
@@ -687,7 +687,7 @@ export function TechnologyPartner() {
    ══════════════════════════════════════════════════════════════════════════ */
 
 /**
- * FAQs 7 to 14.
+ * The FAQs past `HOME_FAQ_COUNT`.
  *
  * ── The slice, and why it is a constant ─────────────────────────────────
  *

@@ -429,81 +429,120 @@ export type QaBlock = { no: string; q: string; a: string };
  * FAQPage markup describing questions that are not visible on the page it is
  * attached to is a structured-data violation, and the two slices have to
  * partition the array exactly or a question is either claimed by two pages
- * or by none. One constant is what makes all three move together; the array
- * itself, all fourteen questions, is untouched.
+ * or by none. One constant is what makes all three move together, whatever
+ * the array's length is: it holds sixteen questions now and the slice did not
+ * have to change when it did.
  */
 export const HOME_FAQ_COUNT = 6;
 
+/**
+ * ── The order IS the slice, and the slice is the homepage's six ──────────
+ *
+ * The first six were: specialisms, AI work, platforms, how AI is changing
+ * eCommerce, what AI search is, when to consider AI automation. FOUR of the
+ * six homepage questions were definitions of AI concepts.
+ *
+ * Those are good answers and the wrong six for this position. The homepage
+ * FAQ is the last block before the ask, and the objections a reader has at
+ * that point are about the engagement rather than about a category: does he
+ * work on my platform, does he do the frontend framework we standardised on,
+ * will he work with us remotely, does the relationship continue after launch,
+ * and how do I start. The AI definitions did not leave the site; they moved
+ * down the array, which is to say onto /faq/, where somebody researching the
+ * category is the reader.
+ *
+ * Two questions are new and three were already here in another position.
+ * Nothing was duplicated to fill the slot: "How does a business start a
+ * project" is the question that stood at 14 as "How can someone work with
+ * Yuvraj Raulji", moved rather than copied, because the same answer under two
+ * headings on two pages is the cannibalisation this file's slice exists to
+ * prevent.
+ *
+ * `no` is a literal rather than an index so the two consumers can render it
+ * without arithmetic, which means a reorder has to renumber. They run 01 to
+ * 16 in array order and the slice is still the only thing that decides which
+ * page gets which.
+ */
 export const FAQS: readonly QaBlock[] = [
   {
     no: '01',
     q: 'What does Yuvraj Raulji specialize in?',
-    a: 'AI, eCommerce and digital transformation. The practical work spans commerce platforms, the APIs behind mobile apps, performance and cloud architecture, and AI systems such as agents, retrieval and automation.',
+    a: 'eCommerce development, modern web applications and applied AI. The practical work spans commerce platforms and their architecture, the APIs behind storefronts and mobile apps, performance and cloud infrastructure, and AI systems such as agents, retrieval and automation.',
   },
   {
     no: '02',
-    q: 'What kind of AI work does Yuvraj Raulji explore?',
-    a: 'LLM applications, agents with a deliberate tool boundary, retrieval augmented generation, MCP-based integrations, AI search, catalogue enrichment and process automation, with evaluation and human review around anything consequential.',
-  },
-  {
-    no: '03',
     q: 'Which eCommerce platforms does Yuvraj Raulji work with?',
     a: 'Magento 2 and Adobe Commerce, Shopify and Shopify Plus, WooCommerce on WordPress, and headless storefronts built over REST and GraphQL APIs.',
   },
   {
+    no: '03',
+    q: 'Does Yuvraj Raulji build Next.js and React applications?',
+    a: 'Yes. Next.js and React are the storefront layer on the headless builds here, sitting over Magento 2, Adobe Commerce or Shopify through their REST and GraphQL APIs, and they are also used for standalone web applications on a Node.js backend. The work covers rendering strategy, Core Web Vitals on real devices and the API layer underneath, not the component library alone.',
+  },
+  {
     no: '04',
+    q: 'What generative AI applications does Yuvraj Raulji build?',
+    a: 'LLM applications, agents with a deliberate tool boundary, retrieval augmented generation, MCP-based integrations, AI search, catalogue enrichment and process automation, with evaluation and human review around anything consequential.',
+  },
+  {
+    no: '05',
+    q: 'Does Yuvraj Raulji take on remote projects and long-term contracts?',
+    a: 'Yes. The work is remote by default, from Vadodara in India, for clients in the US, the UK, the EU, the UAE and India. Engagements run from a single audit or a fixed-scope build through to ongoing development over months, and support after launch can continue on a retained basis.',
+  },
+  {
+    no: '06',
+    q: 'How does a business start a project with Yuvraj Raulji?',
+    a: 'Send a short note through the form at the foot of this page, or by email to toyuvrajraulji@gmail.com, naming the platform you are on and the problem you are hitting. The platform read and the first estimate of what the work would take cost nothing, and a reply usually arrives inside one working day, IST.',
+  },
+  {
+    no: '07',
     q: 'How is AI changing eCommerce?',
     a: 'Four layers move first: discovery, where search interprets intent instead of matching keywords; merchandising, where recommendations use behaviour and catalogue context; catalogue operations, where enrichment is drafted by a model and reviewed by a person; and support, where grounded answers resolve order and product questions.',
   },
   {
-    no: '05',
+    no: '08',
     q: 'What is AI search?',
     a: 'AI search interprets intent rather than matching keywords. A full sentence, such as a gift request under a budget for a specific occasion, can return products, categories or guidance, because the query is read as a goal instead of a string.',
   },
   {
-    no: '06',
+    no: '09',
     q: 'When should a business consider AI automation?',
     a: 'When the process is repetitive and already documented, the data behind it is reliable, the cost of a mistake is measurable, and a person can review the output. Automating an undefined process only makes the confusion faster.',
   },
   {
-    no: '07',
+    no: '10',
     q: 'What is eCommerce consulting?',
     a: 'eCommerce consulting is independent advice on the commerce decisions a business cannot easily reverse: which platform to be on, what the architecture has to carry, where performance and conversion are actually being lost, and which of those to fix first. It is judgement about trade-offs rather than the delivery of a fixed package.',
   },
   {
-    no: '08',
+    no: '11',
     q: 'What is AI commerce?',
     a: 'AI commerce uses artificial intelligence across product discovery, search, recommendations, catalogue enrichment, customer support and purchasing workflows to create more relevant digital shopping experiences.',
   },
   {
-    no: '09',
+    no: '12',
     q: 'What is headless commerce?',
     a: 'Headless commerce separates the customer-facing frontend from the commerce backend through APIs, so a business can build a custom experience while keeping the underlying commerce platform.',
   },
   {
-    no: '10',
+    no: '13',
     q: 'Can an existing store be audited for technical SEO and conversion?',
     a: 'Yes, and it is the most common starting point. An audit covers crawlability and indexation, Core Web Vitals on real devices, checkout and search behaviour, analytics you can trust, and the architecture underneath all four. The output is a prioritised list of what is costing the most, not a list of everything that could be improved.',
   },
   {
-    no: '11',
+    no: '14',
     q: 'What is the difference between Shopify and Magento?',
     a: 'Shopify is hosted and favours speed of launch and operational simplicity, which suits D2C brands with a focused catalogue. Magento 2 and Adobe Commerce are open architectures that carry complex catalogues, multi-store setups, B2B pricing and approval rules, at the cost of more engineering ownership.',
   },
   {
-    no: '12',
+    no: '15',
     q: 'How does Yuvraj Raulji approach digital transformation?',
     a: 'Understand the business, map the process, choose technology against that process, build it, then measure. The technology decision comes fourth, not first.',
   },
   {
-    no: '13',
+    no: '16',
     q: 'What does a 30-minute consultation cover?',
     a: 'The constraint you are actually hitting, the architecture or platform decision behind it, what AI should and should not touch in your operation, and the next practical step.',
-  },
-  {
-    no: '14',
-    q: 'How can someone work with Yuvraj Raulji?',
-    a: 'Start a conversation by email at toyuvrajraulji@gmail.com, or book a 30-minute consultation. Replies usually arrive within 24 hours on IST business days.',
   },
 ];
 
