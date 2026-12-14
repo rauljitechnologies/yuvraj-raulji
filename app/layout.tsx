@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Inter, Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { UIProvider } from '../components/ui-context';
 import { GA_MEASUREMENT_ID, SITE_URL } from '../lib/site';
@@ -133,24 +133,45 @@ import './mh.css';
    reference to the character. The faces did not, and a static 600 and
    a variable axis interpolated to 600 are not required to rasterise
    identically. Omitting `weight` is what asks for the variable file. */
-const geist = Geist({
+/* ── The three faces, which are the owner's design's three faces ─────────
+   The /hire/ /pricing/ /how-we-work/ /resume/ /certifications/ design he
+   supplied loads exactly these:
+
+     Plus Jakarta Sans  600/700/800   every heading
+     Inter              400/500/600   every sentence and field
+     JetBrains Mono     400/500/600   eyebrows, labels and tags
+
+   The site was running Geist for the first two and Geist Mono for the
+   third. Two of those three were already a near match in metrics and one
+   was not: Geist Mono is narrower than JetBrains Mono, and the eyebrows
+   are uppercase and tracked, so that one swap moves real width around.
+   See the overflow note in the commit.
+
+   This is the change the role-named variables were built for. The note
+   further up this file says repointing them is "one line to reverse", and
+   it is still true: these three calls are the only place the site names a
+   font file, and 400+ `font-manrope` and `font-display` call sites across
+   89 routes resolve through globals.css without being touched.
+
+   No `weight` on the first two, deliberately, for the reason the previous
+   note gave: listing weights makes next/font fetch a STATIC cut per weight
+   and register them as separate faces. Omitting it asks for the single
+   variable file, which covers the whole range in one request. */
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-display-src',
 });
 
-const geistBody = Geist({
+const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-body-src',
 });
 
-const geistMono = Geist_Mono({
+const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
-  /* Two cuts, as the reference loads: 400 for the smaller labels and 500
-     for the eyebrows the guideline sets at that weight. */
-  weight: ['400', '500'],
   variable: '--font-mono-src',
 });
 
@@ -200,7 +221,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geist.variable} ${geistBody.variable} ${geistMono.variable} ${instrument.variable}`}
+      className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} ${instrument.variable}`}
     >
       <body className="bg-ground text-ink font-body overflow-x-hidden">
         {/* The GTM noscript iframe stood here. It went with the container.

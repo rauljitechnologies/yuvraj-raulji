@@ -62,7 +62,12 @@
        nothing broke when Plus Jakarta Sans, Geist and Geist Mono went,
        and the reason `font-manrope` on 356 call sites is telling the
        truth again rather than resolving to something else. */
-    --font-heading: var(--font-display-src), Manrope, system-ui, sans-serif;
+    /* The fallback stacks name the face each variable now actually loads,
+       rather than the face it loaded two generations ago. `--font-heading`
+       fell back to Manrope while the variable resolved to Geist; it is
+       Plus Jakarta Sans in both halves now, so a render before the webfont
+       arrives is the same shape as the one after it. */
+    --font-heading: var(--font-display-src), 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-body: var(--font-body-src), Inter, system-ui, -apple-system, sans-serif;
     --font-mono: var(--font-mono-src), 'JetBrains Mono', ui-monospace, monospace;
 
