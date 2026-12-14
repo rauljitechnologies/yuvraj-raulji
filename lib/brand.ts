@@ -487,6 +487,22 @@ export interface Era {
   /** Three or four words of context beside the year. Dates, stack, scale. */
   note: string;
   body: string;
+  /**
+   * The measured outcomes of that era, two or three words each.
+   *
+   * Only two of the seven carry any, and that is the point: an era with a
+   * number against it is an era where something was measured, and drawing an
+   * empty row under the other five would turn the absence into a design
+   * problem rather than leaving it as a fact. Nothing here is a new claim —
+   * every figure is already stated in the `body` above it, lifted out so the
+   * timeline can be scanned for evidence as well as read for narrative.
+   *
+   * The supplied /about/ design puts these under the later entries as pills.
+   * They are set as mono tags here rather than as pills, because the page
+   * already has one pill — the availability chip — and a second kind of pill
+   * that is not a status would make the first one mean less.
+   */
+  metrics?: readonly string[];
 }
 
 export const EVOLUTION_INTRO = {
@@ -547,6 +563,7 @@ export const ERAS: Era[] = [
     note: 'AWS · Varnish · Redis',
     body:
       'Headless frontends over REST and GraphQL, and high-traffic B2B commerce: 90% of order and quote processing automated, page load times cut by 60% through Varnish, Redis, full-page cache and database tuning.',
+    metrics: ['90% of quotes and orders automated', '60% faster page loads'],
   },
   {
     year: '2023',
@@ -556,6 +573,10 @@ export const ERAS: Era[] = [
     note: '12+ multi-store platforms',
     body:
       'Architecture direction across 12+ multi-store Magento 2 platforms carrying 500K+ SKUs and 1M+ monthly users, with five-level approval workflows for development, B2B orders, quotes and vendor management. The work stopped being code and became process.',
+    /* Not '12+ multi-store platforms', which is the `note` four lines above
+       it in the same row: a tag that repeats the label beside it is a tag
+       that says nothing. */
+    metrics: ['500K+ SKUs', '1M+ monthly users', 'Five-level approval workflows'],
   },
   {
     year: 'Now',

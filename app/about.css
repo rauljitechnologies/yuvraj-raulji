@@ -33,6 +33,10 @@
  *   in at once. The filter earns its place on /expertise/, where twelve
  *   guides are compared rather than read in order.
  *
+ * Two more of the design's devices arrived afterwards and are at the foot
+ * of this file: the outcome tags under the two eras that have measured
+ * results, and the inversion of the entry that is still happening.
+ *
  * Classes are `yr-` prefixed; geometry and colour come from the tokens in
  * app/home.css and app/globals.css, so nothing here declares a hex.
  */
@@ -234,4 +238,102 @@
   .yr-avail i {
     animation: none;
   }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   WHAT THE SUPPLIED DESIGN WAS RIGHT ABOUT
+   ══════════════════════════════════════════════════════════════════════════
+
+   Two of its timeline devices are kept. The era filter above it is still
+   not, for the reason in the header note.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── The outcome tags ────────────────────────────────────────────────────
+   `Era.metrics`, under the two entries that have measured results against
+   them. Until now those results were a clause in the middle of a paragraph;
+   lifted out, the timeline can be scanned for evidence as well as read for
+   narrative, and the two eras that have numbers look different from the
+   five that do not — which is the honest shape of a career rather than a
+   flattened one.
+
+   Mono, because every other short factual label in this column is mono:
+   `.yr-tl-shift`, `.yr-tl-note` and the section markers. Not pills. The
+   page carries exactly one pill, the availability chip, and a pill that is
+   not a status would cost the one that is. */
+.yr-tl-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yr-tl-metrics > li {
+  padding: 6px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  color: var(--text-muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+
+/* ── The live entry ──────────────────────────────────────────────────────
+   The design draws "Now" as a black card in a light column, and it is right
+   that the entry still happening should not look like the six that have
+   finished. A 7px green node was the only thing saying so.
+
+   The inversion re-declares the scope's role tokens rather than painting a
+   dark card and then recolouring six descendants: `--text`, `--text-muted`
+   and `--text-faint` are what the year, the shift, the note, the heading
+   and the paragraph already read. It is the move `.yr-paper` makes for a
+   whole section, at the scale of one row.
+
+   `--accent-bright` goes back to the bright red with it. On the ivory scope
+   that token points at `--primary-deep`, which is 2.95:1 on charcoal and
+   therefore illegal even for a figure, where 3:1 is the floor. The dark
+   scope's own value is 5.79:1. One rule, two directions, same as the token
+   block in app/globals.css explains.
+
+   It is set on the ROW and not on the <li>: the node on the spine is drawn
+   by `.yr-tl > li::before` with a 4px ring punched in `var(--bg)`, so
+   overriding `--bg` on the li would paint that ring charcoal and leave a
+   dark notch sitting on the ivory ground beside the panel. */
+.yr-tl-live {
+  border-top-color: transparent;
+}
+
+.yr-tl-live .yr-tl-row {
+  --text: var(--off-white);
+  --text-muted: var(--ink-muted);
+  --text-faint: rgb(var(--off-white-rgb) / 0.58);
+  --border: var(--ink-line);
+  --accent-bright: var(--primary-bright);
+
+  padding: clamp(22px, 2.6vw, 32px) clamp(20px, 2.4vw, 32px);
+  background: var(--ink);
+  color: var(--text);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE FOCUS ROWS
+   ══════════════════════════════════════════════════════════════════════════
+
+   Seven subjects, each linking to the page that carries it at length. The
+   heading IS the link, so the accessible name of the link is the subject;
+   what it must not do is draw seven permanent underlines at h3 size down
+   the section. Quiet at rest, underlined on hover and on focus. */
+.yr-focus-a {
+  text-decoration: none;
+}
+
+.yr-focus-a:hover,
+.yr-focus-a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-bright);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }

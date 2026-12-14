@@ -133,14 +133,73 @@ export const FOCUS_INTRO = {
     'Seven subjects, and they are one subject: what happens to a commerce operation when intelligent systems stop being a feature and start being infrastructure.',
 } as const;
 
-export const FOCUS: readonly string[] = [
-  'AI agents',
-  'LLMs',
-  'AI search',
-  'AI commerce',
-  'Headless commerce',
-  'Business automation',
-  'Digital transformation',
+/**
+ * A focus area: the subject, what the hands-on work in it actually is, and
+ * the page that carries it at length.
+ *
+ * ── Why these are no longer seven bare words ──────────────────────────────
+ *
+ * They were: `readonly string[]`, rendered as seven bordered tags. Seven
+ * two-word labels under a heading saying what the work is pointed at tell a
+ * reader nothing they could not have guessed from the rest of the page, and
+ * "AI agents" on its own is a category, not a position. The supplied /about/
+ * design noticed the same gap and answered it with a tab strip: click a
+ * subject, read a sentence about it in a panel below.
+ *
+ * A panel is the wrong answer here for the reason the era filter was: it
+ * hides six of seven short lines behind a control, and it needs JavaScript to
+ * show a reader something the page could simply have printed. So all seven
+ * sentences are printed, and the subject links to the page that goes deeper.
+ * That also gives this section the thing it was missing as a row of tags —
+ * seven internal links out of the page whose job is to introduce the person
+ * to the subjects he works in.
+ *
+ * `body` restates what each of those pages already argues; nothing here is a
+ * claim the site does not carry elsewhere. `href` is a real indexed route,
+ * and `npm run check:links` fails the build if one of them stops being one.
+ */
+export interface FocusArea {
+  label: string;
+  body: string;
+  href: string;
+}
+
+export const FOCUS: readonly FocusArea[] = [
+  {
+    label: 'AI agents',
+    body: 'Tool-calling agents with a schema they cannot leave and a person on the approval step. Catalogue enrichment, quote parsing, exception triage.',
+    href: '/ai-automation/',
+  },
+  {
+    label: 'LLMs',
+    body: 'Where a model is genuinely the right component and where it is an expensive way to write a rule. The second case is the more common one.',
+    href: '/services/generative-ai/',
+  },
+  {
+    label: 'AI search',
+    body: 'Making a catalogue legible to the engines that now answer on its behalf, and to the shopper who no longer types keywords.',
+    href: '/ai-search/',
+  },
+  {
+    label: 'AI commerce',
+    body: 'Retrieval grounded in live catalogue and policy data, so the answer a shopper is given is one the business would stand behind.',
+    href: '/ai-commerce/',
+  },
+  {
+    label: 'Headless commerce',
+    body: 'Decoupling the storefront when the monolith is the thing capping mobile performance, and not before: it is an architecture, not an upgrade.',
+    href: '/headless-commerce/',
+  },
+  {
+    label: 'Business automation',
+    body: 'The operational work that absorbs people who should be doing something else. Usually a process problem first and an AI problem second.',
+    href: '/services/workflow-automation/',
+  },
+  {
+    label: 'Digital transformation',
+    body: 'The part that is not software: who decides, what gets measured, and which step everyone has quietly been working around.',
+    href: '/digital-transformation/',
+  },
 ];
 
 /* ═══════════════════════════════════════════════════════════════

@@ -172,6 +172,25 @@ export function Opening() {
    control earns its place on /expertise/, where twelve guides are compared
    rather than read in sequence.
 
+   ── What the design was right about, and what it is now ──────────────
+
+   Two of its devices are kept, because both carry something the timeline
+   could not say on its own.
+
+   THE OUTCOME TAGS under 2020 and 2023. Those two eras are the only ones
+   with measured results against them, and until now those results were a
+   clause in the middle of a paragraph. Lifted out they can be scanned,
+   and the two eras that have evidence look different from the five that
+   do not — which is the honest shape of a career rather than a flattened
+   one. `Era.metrics`; nothing in them is a new claim.
+
+   THE LAST ENTRY INVERTED. The design draws "Now" as a black card in a
+   light column, and it is right that the live entry should not look like
+   the six that are finished. The green node already said so at 7px. The
+   entry is on the page's near-black ground now, which is the band
+   language the rest of the site alternates in rather than a card style
+   invented for one row.
+
    Layout in app/about.css.
    ═══════════════════════════════════════════════════════════════ */
 
@@ -190,7 +209,13 @@ export function Journey() {
 
         <ol className="yr-tl">
           {JOURNEY.eras.map((era, i) => (
-            <li key={era.year}>
+            <li
+              key={era.year}
+              /* The live entry, inverted. Last rather than `era.year === 'Now'`
+                 so the rule is "the one still happening" and not "the one
+                 called Now", which is what the green node already keys on. */
+              className={i === JOURNEY.eras.length - 1 ? 'yr-tl-live' : undefined}
+            >
               <Rise delay={Math.min(i, 5) * 0.05} className="yr-tl-row">
                 <div className="yr-tl-when">
                   {/* A <p>, not a heading: the year labels the entry whose
@@ -206,6 +231,16 @@ export function Journey() {
                 <div className="yr-tl-what">
                   <h3>{era.title}</h3>
                   <p>{era.body}</p>
+                  {/* Only two eras have these. A <ul> rather than a row of
+                      spans: it is a list of outcomes, and a reader on a
+                      screen reader should hear it counted. */}
+                  {era.metrics ? (
+                    <ul className="yr-tl-metrics">
+                      {era.metrics.map((m) => (
+                        <li key={m}>{m}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
               </Rise>
             </li>
@@ -276,6 +311,24 @@ export function Beliefs() {
 
 /* ═══════════════════════════════════════════════════════════════
    CURRENT FOCUS
+
+   Seven subjects, each with the sentence saying what the hands-on work in it
+   actually is, each linking to the page that carries it at length.
+
+   It was seven bordered tags and nothing else: "AI agents", "LLMs", "AI
+   search". Seven categories under a heading that says the work is pointed at
+   them is a list a reader could have written themselves, and it was the one
+   section on this page that asserted something without evidencing it.
+
+   The supplied design answers the same gap with a tab strip — click a
+   subject, read one sentence in a panel. That hides six of seven short lines
+   behind a control and needs JavaScript to reveal text the page could have
+   printed. So all seven are printed, as the method's numbered rows are, and
+   the subject is the link. See the note in lib/about.ts.
+
+   The same hairline-ruled row as `Process` below, because the two sections
+   are the same shape: a short left-hand label and the reasoning across from
+   it. Two devices for one shape would be one too many.
    ═══════════════════════════════════════════════════════════════ */
 
 export function Focus() {
@@ -284,24 +337,36 @@ export function Focus() {
       <Shell>
         <Marker label="Current focus" />
 
-        <div className="mb-head flex flex-wrap items-end justify-between gap-8">
+        <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
           <Lines as="h2" id="focus-title" lines={FOCUS_INTRO.headline} />
           <Rise delay={0.18}>
             <p className={SUPPORT}>{FOCUS_INTRO.body}</p>
           </Rise>
         </div>
 
-        <Rise delay={0.22}>
-          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-            {FOCUS.map((f) => (
-              <li key={f}>
-                <span className="inline-flex items-center border border-line px-4 py-3 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.16em] text-ink/60 transition-colors duration-300 hover:border-accent hover:text-ink">
-                  {f}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Rise>
+        <ul className="m-0 list-none border-t border-line p-0">
+          {FOCUS.map((f, i) => (
+            <li key={f.label} className="border-b border-line">
+              <Rise
+                delay={Math.min(i, 4) * 0.05}
+                className="grid items-baseline gap-x-8 gap-y-2 py-6 sm:gap-x-10 sm:py-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] lg:py-8"
+              >
+                {/* An h3, not a span: each of these names a subject the
+                    paragraph beside it describes, which is what a heading is.
+                    The link is on the heading rather than beside it so the
+                    accessible name of the link is the subject. */}
+                <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
+                  <InlineLink href={f.href} className="yr-focus-a">
+                    {f.label}
+                  </InlineLink>
+                </h3>
+                <p className="m-0 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.75] text-ink/60">
+                  {f.body}
+                </p>
+              </Rise>
+            </li>
+          ))}
+        </ul>
       </Shell>
     </Section>
   );
