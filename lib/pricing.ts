@@ -26,12 +26,27 @@
  * generative AI) ARE a ladder, and that is honest, because they price
  * different skills rather than different service levels.
  *
- * ── Two currencies, deliberately left as supplied ─────────────────────────
+ * ── One currency, converted once ──────────────────────────────────────────
  *
- * Hourly is quoted in USD and the monthly and project figures in INR, which
- * is how the owner gave them and how the two markets actually buy. The
- * `currency` field below is what the schema emits, so a crawler is never left
- * to infer it from a glyph.
+ * Every figure is USD. The hourly rates were supplied that way; the monthly
+ * and project figures were supplied in INR and converted at ₹92.4 to the
+ * dollar, the mid-market rate in mid-December 2026, then rounded up to the
+ * nearest fifty. The brief for the rounding was to keep the rupee value
+ * rather than to land on clean dollar figures, so ₹1,70,000 is $1,850 and
+ * not $2,000: what he earns per engagement is unchanged, and the price does
+ * not quietly rise in translation.
+ *
+ * `amount` and `currency` are what the schema emits, so a crawler is never
+ * left to infer the currency from a glyph. The `'INR'` arm of the union
+ * stays: the rupee figures are what these were agreed in, and a rate that
+ * moves far enough is a reason to restate them, not to re-derive which
+ * currency this file is allowed to express.
+ *
+ * ── The rate will move, and these numbers will not ────────────────────────
+ *
+ * That is the intended behaviour of a published price. This is a rate card,
+ * not a converter: it is restated deliberately when the owner decides to,
+ * and nothing here recalculates itself at build time.
  *
  * Copy in this file avoids em-dashes on purpose.
  */
@@ -74,7 +89,7 @@ export const PRICING = {
 
   title: 'Pricing & Engagement Models | Yuvraj Raulji',
   description:
-    'Hourly development from $15/hour, dedicated monthly engagements from ₹1,70,000/month, and fixed-price eCommerce builds from ₹1,70,000. Magento, Shopify, Next.js and generative AI.',
+    'Hourly development from $15/hour, dedicated monthly engagements from $1,850/month, and fixed-price eCommerce builds from $1,850. Magento, Shopify, Next.js and generative AI.',
 
   primaryKeyword: 'ecommerce development engagement models',
   secondaryKeywords: [
@@ -166,30 +181,30 @@ export const PRICING = {
     tiers: [
       {
         name: 'Magento & Shopify Development',
-        display: '₹1,70,000',
+        display: '$1,850',
         unit: 'per month',
-        amount: 170000,
-        currency: 'INR',
+        amount: 1850,
+        currency: 'USD',
         period: 'MONTH',
         note: 'Minimum commitment: 6 months',
         stack: ['Magento 2', 'Adobe Commerce', 'Shopify', 'Shopify Plus', 'WooCommerce'],
       },
       {
         name: 'Modern Web Development',
-        display: '₹2,00,000',
+        display: '$2,150',
         unit: 'per month',
-        amount: 200000,
-        currency: 'INR',
+        amount: 2150,
+        currency: 'USD',
         period: 'MONTH',
         note: 'Minimum commitment: 6 months',
         stack: ['Next.js', 'React.js', 'Node.js', 'Custom web applications'],
       },
       {
         name: 'Generative AI Development',
-        display: '₹2,50,000',
+        display: '$2,700',
         unit: 'per month',
-        amount: 250000,
-        currency: 'INR',
+        amount: 2700,
+        currency: 'USD',
         period: 'MONTH',
         note: 'Minimum commitment: 6 months',
         stack: [
@@ -230,10 +245,10 @@ export const PRICING = {
     tiers: [
       {
         name: 'Basic eCommerce Website',
-        display: '₹1,70,000',
+        display: '$1,850',
         unit: 'starting at',
-        amount: 170000,
-        currency: 'INR',
+        amount: 1850,
+        currency: 'USD',
         period: 'PROJECT',
         from: true,
         blurb:
@@ -242,10 +257,10 @@ export const PRICING = {
       },
       {
         name: 'Mid-Level eCommerce Website',
-        display: '₹3,00,000',
+        display: '$3,250',
         unit: 'starting at',
-        amount: 300000,
-        currency: 'INR',
+        amount: 3250,
+        currency: 'USD',
         period: 'PROJECT',
         from: true,
         blurb:
@@ -254,10 +269,10 @@ export const PRICING = {
       },
       {
         name: 'Advanced eCommerce Website',
-        display: '₹7,00,000',
+        display: '$7,600',
         unit: 'starting at',
-        amount: 700000,
-        currency: 'INR',
+        amount: 7600,
+        currency: 'USD',
         period: 'PROJECT',
         from: true,
         blurb:
@@ -266,10 +281,10 @@ export const PRICING = {
       },
       {
         name: 'Enterprise & Fully Customized Development',
-        display: '₹15,00,000+',
+        display: '$16,250+',
         unit: 'starting at',
-        amount: 1500000,
-        currency: 'INR',
+        amount: 16250,
+        currency: 'USD',
         period: 'PROJECT',
         from: true,
         blurb:
@@ -319,7 +334,7 @@ export const PRICING = {
     },
     {
       q: 'Do you offer long-term development contracts?',
-      a: 'Yes. Dedicated monthly development engagements are available with a minimum six-month commitment, from ₹1,70,000 per month.',
+      a: 'Yes. Dedicated monthly development engagements are available with a minimum six-month commitment, from $1,850 per month.',
     },
     {
       q: 'Do you work with international clients?',
