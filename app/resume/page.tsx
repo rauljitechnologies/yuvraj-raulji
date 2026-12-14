@@ -189,14 +189,19 @@ export default function Resume() {
             <Lines as="h2" id="career-title" lines={['Role by role,', 'with the employer named.']} />
           </div>
 
-          <ol className="m-0 list-none p-0">
+          {/* Cards, not hairline rows. Each role was a rule with the dates
+              alone in a 180px column; four of them stacked read as one
+              column of text with an empty margin beside it. A role is the
+              unit a reader compares, so it is a card, and the rules that
+              used to divide them come off: the card edge is the division. */}
+          <ol className="m-0 grid list-none gap-card p-0">
             {RESUME.career.map((r, i) => (
-              <li key={`${r.org}-${r.period}`}>
+              <li key={`${r.org}-${r.period}`} className="flex">
                 <Rise
                   delay={Math.min(i, 3) * 0.05}
-                  className="grid gap-x-10 gap-y-2 md:grid-cols-[180px_minmax(0,1fr)]"
+                  className="yr-panel grid w-full gap-x-10 gap-y-3 md:grid-cols-[170px_minmax(0,1fr)]"
                 >
-                  <div className="md:pt-7">
+                  <div>
                     <p className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.16em] text-accent-bright">
                       {r.period}
                     </p>
@@ -212,7 +217,7 @@ export default function Resume() {
                     ) : null}
                   </div>
 
-                  <div className="border-t border-line pb-grid pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-7">
+                  <div>
                     <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.02em]">
                       {r.title}
                     </h3>

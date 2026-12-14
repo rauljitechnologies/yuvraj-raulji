@@ -487,18 +487,29 @@ export function EngagementModels() {
           How the work
         </SectionHeading>
 
-        <RvGroup as="ol" className="m-0 mt-12 list-none border-t border-line p-0" each={0.04}>
+        {/* A grid of cards, not seven full-width rules.
+
+            Each of these rows was one short name and an ordinal, drawn
+            across the whole shell: at 1440 that is a four-word label with
+            900px of empty ivory after it, seven times. A card sized to its
+            own content says the same thing and lets the seven be compared
+            at a glance, which is what a list of shapes is for. */}
+        <RvGroup
+          as="ol"
+          className="m-0 mt-12 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3"
+          each={0.04}
+        >
           {ENGAGEMENT_MODELS.map((model, i) => (
-            <RvItem key={model} as="li" className="border-b border-line">
-              <span className="flex items-baseline gap-6 py-6">
+            <RvItem key={model} as="li" className="h-full">
+              <Card className="!p-6 justify-center">
                 <span
                   aria-hidden="true"
                   className="font-mono text-eyebrow font-medium text-accent"
                 >
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="font-heading text-h3 font-medium text-ink">{model}</span>
-              </span>
+                <span className="mt-3 font-heading text-h3 font-medium text-ink">{model}</span>
+              </Card>
             </RvItem>
           ))}
         </RvGroup>
@@ -569,9 +580,17 @@ export function RemoteCollaboration() {
 
           <div>
             <Eyebrow className="mb-6">The practical facts</Eyebrow>
-            <dl className="m-0 grid gap-x-12 gap-y-6 sm:grid-cols-2">
+            {/* Four cards rather than four hairlines floating in a column.
+                A label and a value is normally the one thing that should
+                STAY a hairline row — but these four are not a row, they are
+                a 2x2 block of facts with nothing around them, and on a page
+                of cards they read as something that failed to load. */}
+            <dl className="m-0 grid gap-3 sm:grid-cols-2">
               {facts.map((fact) => (
-                <div key={fact.label} className="border-t border-line pt-4">
+                <div
+                  key={fact.label}
+                  className="rounded border border-line bg-surface p-6"
+                >
                   <dt className="font-mono text-eyebrow font-medium uppercase text-ink-muted">
                     {fact.label}
                   </dt>
@@ -643,15 +662,17 @@ export function TechnologyPartner() {
             </div>
           </div>
 
-          <RvGroup as="ul" className="m-0 list-none p-0" each={0.06}>
+          <RvGroup as="ul" className="m-0 grid list-none gap-3 p-0" each={0.06}>
             {points.map((point) => (
-              <RvItem key={point.label} as="li" className="border-t border-line py-6 last:border-b">
-                <p className="m-0 font-mono text-eyebrow font-medium uppercase text-accent-bright">
-                  {point.label}
-                </p>
-                <p className="m-0 mt-2 max-w-measure font-body text-small text-ink-secondary">
-                  {point.note}
-                </p>
+              <RvItem key={point.label} as="li" className="h-full">
+                <Card className="!p-6">
+                  <p className="m-0 font-mono text-eyebrow font-medium uppercase text-accent-bright">
+                    {point.label}
+                  </p>
+                  <p className="m-0 mt-2 max-w-measure font-body text-small text-ink-secondary">
+                    {point.note}
+                  </p>
+                </Card>
               </RvItem>
             ))}
           </RvGroup>
@@ -704,11 +725,19 @@ export function RemainingFaqs() {
           Everything else asked
         </SectionHeading>
 
-        <RvGroup as="ul" className="m-0 mt-12 list-none p-0" each={0.03}>
+        {/* Cards, not hairline rows. The homepage's own FAQ made this call
+            first and the note above `.mh-fq-r` in app/mh.css argues it: on a
+            page built out of lifted cards, a stack of bare rules reads as an
+            unstyled list rather than as a deliberate change of texture. The
+            same was true of this page against the rest of the site.
+
+            `.yr-ac` carries the card and the open state; the padding stays
+            here because it belongs to this row's type, not to the shape. */}
+        <RvGroup as="ul" className="m-0 mt-12 grid list-none gap-3 p-0" each={0.03}>
           {shown.map((item) => (
-            <RvItem key={item.no} as="li" className="border-t border-line last:border-b">
-              <details className="group">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+            <RvItem key={item.no} as="li">
+              <details className="yr-ac group">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 px-6 py-6 [&::-webkit-details-marker]:hidden sm:px-8">
                   <h3 className="m-0 font-heading text-h3 font-bold text-ink transition-colors duration-200 group-hover:text-accent-bright">
                     {item.q}
                   </h3>
@@ -720,7 +749,7 @@ export function RemainingFaqs() {
                     <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-current transition-transform duration-200 group-open:scale-y-0" />
                   </span>
                 </summary>
-                <p className="m-0 max-w-measure pb-6 font-body text-body text-ink-secondary">
+                <p className="m-0 max-w-measure px-6 pb-6 font-body text-body text-ink-secondary sm:px-8">
                   {item.a}
                 </p>
               </details>

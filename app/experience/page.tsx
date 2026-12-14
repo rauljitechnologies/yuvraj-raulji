@@ -157,11 +157,7 @@ export default function ExperiencePage() {
                   <p className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.18em] text-accent-bright md:pt-8 lg:pt-9">
                     {t.year}
                   </p>
-                  <div className="relative border-t border-line pb-8 pt-6 sm:pb-10 sm:pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-8 lg:pl-10 lg:pt-9">
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-0 top-[38px] hidden h-[7px] w-[7px] -translate-x-1/2 bg-accent md:block"
-                    />
+                  <div>
                     <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.02em]">
                       <span className="sr-only">{t.year}: </span>
                       {t.title}
@@ -196,14 +192,19 @@ export default function ExperiencePage() {
             </Rise>
           </div>
 
-          <ol className="m-0 list-none p-0">
+          {/* Cards, for the reason the same list on /resume/ is: a role is
+              the unit a reader compares, and four of them as hairline rows
+              with the dates alone in a 190px column read as one column of
+              text with an empty margin. The node that used to sit on the
+              dividing rule goes with it — there is no rule to sit on. */}
+          <ol className="m-0 grid list-none gap-card p-0">
             {EXPERIENCE.map((r, i) => (
-              <li key={`${r.org}-${r.period}`}>
+              <li key={`${r.org}-${r.period}`} className="flex">
                 <Rise
                   delay={Math.min(i, 3) * 0.05}
-                  className="grid gap-x-8 gap-y-2 md:grid-cols-[150px_minmax(0,1fr)] lg:gap-x-10 lg:grid-cols-[190px_minmax(0,1fr)]"
+                  className="yr-panel grid w-full gap-x-8 gap-y-3 md:grid-cols-[150px_minmax(0,1fr)] lg:gap-x-10 lg:grid-cols-[190px_minmax(0,1fr)]"
                 >
-                  <div className="md:pt-8 lg:pt-9">
+                  <div>
                     <p className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.18em] text-accent-bright">
                       {r.period}
                     </p>
@@ -214,11 +215,7 @@ export default function ExperiencePage() {
                     ) : null}
                   </div>
 
-                  <div className="relative border-t border-line pb-8 pt-6 sm:pb-10 sm:pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-8 lg:pl-10 lg:pt-9">
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-0 top-[38px] hidden h-[7px] w-[7px] -translate-x-1/2 bg-accent md:block"
-                    />
+                  <div>
                     <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.02em]">
                       {r.title}
                     </h3>

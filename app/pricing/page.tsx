@@ -111,31 +111,36 @@ export default function Pricing() {
             <Lines as="h2" id="models-title" lines={['Five shapes,', 'not five tiers.']} />
           </div>
 
-          <ol className="m-0 list-none p-0">
-            {PRICING.models.map((m, i) => (
-              <li key={m.name}>
-                <Rise
-                  delay={Math.min(i, 4) * 0.05}
-                  className="grid gap-x-10 gap-y-4 border-t border-line py-grid md:grid-cols-[180px_minmax(0,1fr)]"
-                >
-                  <div>
-                    <p
-                      aria-hidden="true"
-                      className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                    >
-                      {m.num}
-                    </p>
-                  </div>
+          {/* Cards, not hairline rows.
 
+              Each of these was a rule across the page with the ordinal alone
+              in a 180px column and four hundred words to the right of it, so
+              five engagement models read as one undifferentiated column of
+              text with 180px of empty ivory running down its left edge. They
+              are the units a reader compares, which is what a card is for,
+              and `.yr-panel` is the homepage's card. The ordinal moves onto
+              the heading's baseline, which is where it was always pointing. */}
+          <ol className="m-0 grid list-none gap-card p-0">
+            {PRICING.models.map((m, i) => (
+              <li key={m.name} className="flex">
+                <Rise delay={Math.min(i, 4) * 0.05} className="yr-panel w-full">
                   <div>
-                    <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
-                      {m.name}
-                    </h3>
+                    <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+                      <p
+                        aria-hidden="true"
+                        className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
+                      >
+                        {m.num}
+                      </p>
+                      <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
+                        {m.name}
+                      </h3>
+                    </div>
                     <p className="m-0 mt-3 max-w-[58ch] font-manrope text-[18px] font-light leading-[1.6] text-accent-bright">
                       {m.shape}
                     </p>
 
-                    <div className="mt-grid grid gap-x-10 gap-y-item lg:grid-cols-2">
+                    <div className="mt-card grid gap-x-10 gap-y-item lg:grid-cols-2">
                       <div>
                         <p className={LABEL}>Best for</p>
                         <p className="m-0 mt-tight max-w-[48ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">

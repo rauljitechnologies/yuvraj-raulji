@@ -1623,9 +1623,15 @@ a:focus-visible .yr-frame::after {
   box-shadow: var(--shadow-lift);
 }
 
+/* `.border-line` with a surface is the shared `Card` component and the
+   handful of standalone panels written the same way. They are top-level
+   cards, so they take the resting shadow with the radius; nothing nested
+   is written this way (the inner panel on /expertise/ is `.yr-note`, and
+   the one on a technology page is its own class). */
 .yr-page .bg-surface.border-line,
 .yr-page .bg-surface.border-ink\/10 {
   border-radius: var(--r-card);
+  box-shadow: var(--shadow);
 }
 
 /* ── The filter control ──────────────────────────────────────────────────
@@ -1636,4 +1642,71 @@ a:focus-visible .yr-frame::after {
    documented above `.yr-filter`. */
 .yr-filter {
   border-radius: 999px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE INTERIOR PANEL, AND THE ACCORDION CARD
+   ══════════════════════════════════════════════════════════════════════════
+
+   Two classes, for the content the grid rule above cannot reach because it
+   is not in a grid: a long block that is one of a vertical stack (an
+   engagement model, a role in the employment record) and a question that
+   opens.
+
+   They exist because six routes — /pricing/, /how-we-work/, /resume/,
+   /experience/, /contact/ and /faq/ — were built almost entirely out of
+   HAIRLINE ROWS: a mono ordinal in a 180px column with nothing else in it,
+   a rule across the top, and the content to the right. On a site whose
+   every other block is now a lifted white card, a stack of those reads as
+   an unstyled list.
+
+   The homepage made this exact call for its own FAQ, and the note above
+   `.mh-fq-r` in app/mh.css states it: "Cards, not hairline rows. Every
+   other block on this page is a card with a hairline and a radius now, and
+   six bare rows in the middle of them read as an unstyled list rather than
+   as a deliberate change of texture." The same sentence was true of these
+   six pages against the rest of the site.
+
+   What is NOT converted, and deliberately: a hairline row is still the
+   right device where the row is a LABEL AND A VALUE rather than a block of
+   content — the technology-expertise rows on the homepage are hairline
+   rows and should stay that way. The test is whether the row would survive
+   being read on its own. An engagement model would; "Frontend Development:
+   Next.js, React, TypeScript" would not.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.yr-page .yr-panel {
+  padding: clamp(22px, 2.4vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* ── The accordion card ──────────────────────────────────────────────────
+   `.mh-fq-r details`, with this scope's tokens in place of the homepage's.
+   The open row takes the page's GROUND rather than the card's, one step
+   away from the ones still shut around it: the accent border alone was
+   doing that job on the homepage and the note there says a hairline is not
+   much of a signal at arm's length. The shadow goes with it, because a card
+   that is open is no longer one of the stack. */
+.yr-page .yr-ac {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition:
+    border-color 0.24s var(--ease-out),
+    background-color 0.24s var(--ease-out),
+    box-shadow 0.24s var(--ease-out);
+}
+
+.yr-page .yr-ac:hover {
+  border-color: rgb(var(--accent-rgb) / 0.34);
+}
+
+.yr-page .yr-ac[open] {
+  border-color: rgb(var(--accent-rgb) / 0.34);
+  background: var(--bg);
+  box-shadow: none;
 }
