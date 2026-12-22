@@ -60,7 +60,7 @@ export default function WorkPage() {
       <PageHero
         eyebrow="Selected work"
         lines={['Digital commerce,', 'technology and', { text: 'transformation.', accent: true }]}
-        lede="Six builds around real business problems. Read them as case studies in technology and business thinking: the interesting part of every one of these was the decision made before any code was written."
+        lede="Six projects, with the business problem, what I built and the decisions behind each one."
         crumbs={crumbs}
       >
         <Btn href="#cases">See the six</Btn>

@@ -72,14 +72,14 @@ export const GUIDES: readonly GuideCard[] = [
     group: 'commerce' as GuideGroup,
     categoryLabel: 'Commerce Platform',
     summary:
-      'Hosted commerce with Checkout Extensibility, Shopify Functions, and an unmatched ecosystem for consumer D2C velocity.',
+      'A hosted platform that is quick to launch and easy to run, with a large choice of apps.',
     thinkTwice:
-      'Deep B2B contract pricing, complex multi-warehouse ERP rules, or custom checkout logic beyond Shopify Functions boundaries.',
+      'You have complex B2B prices, several warehouses with their own rules, or a checkout that Shopify cannot support.',
     questions: [
-      'A fully hosted SaaS commerce platform (including Shopify Plus) built around Liquid templates, Storefront/Admin APIs, Checkout Extensibility, and Shopify Functions.',
-      'Consumer D2C brands in fashion, nutrition, and horticulture that prioritize launch speed, reliable peak-traffic hosting, and low infrastructure overhead.',
-      'Think twice when your business relies on customer-specific B2B price matrices, intricate multi-warehouse split-fulfillment rules, or deep database-level customizations that force fragile third-party app workarounds.',
-      'AI extends Shopify through semantic storefront search, automated catalogue attribute enrichment via Admin API, and grounded customer support assistants trained on live order and policy data.',
+      'A hosted eCommerce platform. Shopify looks after servers, security and checkout, and you customise the theme and add apps.',
+      'D2C brands that want to launch quickly, handle busy days and avoid running servers.',
+      'If each customer has their own prices, stock is split across warehouses in complex ways, or you need deep changes to the system, you may end up with too many apps.',
+      'AI can improve search, draft product details and answer customer questions from your order and policy data.',
     ],
   },
   {
@@ -88,14 +88,14 @@ export const GUIDES: readonly GuideCard[] = [
     group: 'commerce' as GuideGroup,
     categoryLabel: 'Enterprise Commerce',
     summary:
-      'Open-source and Adobe Commerce platform built for deep B2B pricing, multi-store hierarchies, and full architectural ownership.',
+      'A platform you host yourself, with strong support for B2B, several stores and large catalogues.',
     thinkTwice:
-      'Small catalogues under 500 SKUs, tight budgets without dedicated DevOps/AWS ownership, or teams needing a store live in three weeks.',
+      'You have a small catalogue, a tight budget with nobody to look after servers, or only three weeks to launch.',
     questions: [
-      'An extensible PHP/MySQL enterprise commerce framework (Magento 2 & Adobe Commerce) supporting Multi-Source Inventory (MSI), GraphQL, B2B company accounts, and multi-website setups.',
-      'High-SKU catalogues (50K–500K+ SKUs), B2B procurement portals, multi-currency regional stores, and operations requiring deep ERP/OMS integration.',
-      'Think twice when you have a lean team without ongoing technical ownership, a straightforward D2C product line, or a timeline where infrastructure setup would delay revenue.',
-      'AI extends Magento via natural-language B2B specification search, automated ERP/PDF quote parsing into cart line items, and intelligent catalogue attribute normalization.',
+      'An eCommerce platform that you host and can change freely. Adobe sells a commercial version called Adobe Commerce.',
+      'Large catalogues, B2B ordering, several regional stores and businesses that depend on an ERP.',
+      'If you have a small team, simple products or a short deadline, Magento is more than you need.',
+      'AI can improve product search, read quote requests and tidy up product details.',
     ],
   },
   {
@@ -104,14 +104,14 @@ export const GUIDES: readonly GuideCard[] = [
     group: 'commerce' as GuideGroup,
     categoryLabel: 'Content + Commerce',
     summary:
-      'Flexible WordPress commerce plugin where editorial storytelling and content marketing sit directly alongside product checkout.',
+      'A shop inside WordPress, so your content and products live in one place.',
     thinkTwice:
-      'High-concurrency flash sales, large multi-attribute catalogues, or real-time bi-directional ERP inventory synchronization.',
+      'You run big flash sales, have a very large catalogue or need live stock updates with an ERP.',
     questions: [
-      'An open-source commerce layer running inside WordPress, giving full control over content, templates, and checkout hooks on your own hosting.',
-      'Content-led brands, niche publications, digital products, and focused catalogues where SEO content drives discovery and order volume is predictable.',
-      'Think twice when SKU counts climb into the tens of thousands, flash drops create concurrent database write contention, or complex tax/warehouse rules demand enterprise middleware.',
-      'AI extends WooCommerce through automated content-to-product internal linking, structured schema generation for AI search, and conversational product finders.',
+      'A free plugin that adds a shop to WordPress. You choose the hosting and control the content, templates and checkout.',
+      'Brands that sell through content, publishers, digital products and smaller catalogues.',
+      'With tens of thousands of products, heavy flash sales or complex tax and warehouse rules, another platform will be easier to run.',
+      'AI can suggest links between articles and products, prepare structured data and help customers find the right product.',
     ],
   },
   {
@@ -120,46 +120,46 @@ export const GUIDES: readonly GuideCard[] = [
     group: 'headless' as GuideGroup,
     categoryLabel: 'Editorial CMS',
     summary:
-      'Mature content management system ideal for editorial publishing, B2B marketing sites, and structured content hubs.',
+      'A content system for publishing, marketing sites and large libraries of articles.',
     thinkTwice:
-      'Complex transactional web applications, heavy real-time user dashboards, or unmaintained plugin stacks exposed without security patching.',
+      'You need a complex web application or live dashboards, or nobody will keep the plugins updated.',
     questions: [
-      'A PHP-based content management system with custom post types, block editing, and REST/GraphQL endpoints capable of powering standalone sites or headless content layers.',
-      'Marketing teams, B2B service firms, and content-heavy brands that need fast editorial workflows without developer bottlenecks for every page.',
-      'Think twice when treated as an application framework by stacking thirty unvetted plugins, or when used as the primary engine for complex transactional commerce.',
-      'AI extends WordPress with automated schema/entity markup for GEO & AEO visibility, editorial brief validation, and RAG-powered knowledge search across long-form archives.',
+      'A content management system with custom content types and a block editor. It can run a whole website or supply content to another frontend.',
+      'Marketing teams, service businesses and publishers who want to publish without a developer.',
+      'It becomes hard to maintain when dozens of plugins turn it into an application, or when it has to run a large, complex store.',
+      'AI can help with structured data, content checks and search across a large archive.',
     ],
   },
   {
     slug: 'headless-commerce',
     name: 'Headless Commerce',
     group: 'headless' as GuideGroup,
-    categoryLabel: 'Decoupled Architecture',
+    categoryLabel: 'Separate Storefront',
     summary:
-      'Separating the frontend presentation layer (Next.js) from backend commerce engines (Magento 2, Shopify Plus) via APIs.',
+      'The storefront is separate from the eCommerce platform and connects to it through an API.',
     thinkTwice:
-      'Teams without dedicated frontend developers: going headless doubles your codebase and breaks plug-and-play storefront apps.',
+      'You have no frontend developers. You will have two systems to maintain, and many storefront apps stop working.',
     questions: [
-      'An API-first architecture where a custom React/Next.js frontend communicates with one or more commerce, CMS, search, and ERP backends over GraphQL or REST.',
-      'Multi-region or multi-channel brands combining complex backend rules with sub-second frontend UX, custom configurators, or unified B2B/D2C portals.',
-      'Think twice when a well-tuned native Shopify or Magento theme already meets your UX and Core Web Vitals goals. Headless adds permanent deployment and integration cost.',
-      'AI extends headless architectures cleanly because unified API gateways allow AI search, personalized merchandising, and RAG assistants to read live stock and pricing in real time.',
+      'A storefront, often built in Next.js, that gets its products, content and search from other systems through APIs.',
+      'Brands with several regions or channels, product configurators, or B2B and retail in one place.',
+      'If a good theme already meets your needs, headless adds cost without much benefit.',
+      'AI search and assistants can use the same API as the storefront, with live stock and prices.',
     ],
   },
   {
     slug: 'ai-commerce',
     name: 'AI Commerce',
     group: 'ai' as GuideGroup,
-    categoryLabel: 'Applied Storefront AI',
+    categoryLabel: 'AI for Online Stores',
     summary:
-      'Practical AI embedded into product discovery, guided selling, and post-purchase support, grounded strictly in live catalogue data.',
+      'AI for search, product advice and customer support, using your own product data.',
     thinkTwice:
-      'Unverified chatbots bolted onto messy product data: bad attributes simply produce confident, wrong product recommendations.',
+      'Your product data is incomplete. AI will give confident answers that are wrong.',
     questions: [
-      'The integration of embeddings, grounded LLMs, and intent-aware workflows directly into storefront discovery, bundle building, and customer operations.',
-      'Stores with technical compatibility rules, large catalogues, or high pre-purchase question volume where shoppers need guided help choosing the right SKU.',
-      'Think twice when your underlying product attributes, stock feeds, and return policies are inconsistent. Clean catalogue modelling must come before AI layers.',
-      'AI is the core layer here: combining vector embeddings with deterministic inventory and pricing checks so every recommendation is in stock and accurate.',
+      'Using AI in an online store to help customers find products and to reduce manual work.',
+      'Stores with large catalogues, products that must fit together, or many questions before a purchase.',
+      'If your product details, stock or policies are inconsistent, fix those first.',
+      'AI is the main part here. It works best together with fixed checks on stock and price.',
     ],
   },
   {
@@ -168,14 +168,14 @@ export const GUIDES: readonly GuideCard[] = [
     group: 'ai' as GuideGroup,
     categoryLabel: 'GEO · AEO · AXO',
     summary:
-      'Optimizing on-site search for buyer intent and structuring external catalogue entities so AI engines cite your store accurately.',
+      'Better search on your store, and content that AI tools can read and quote correctly.',
     thinkTwice:
-      'Expecting keyword stuffing or generic AI-written blog spam to win citations in ChatGPT, Perplexity, or Google AI Overviews.',
+      'You expect keyword stuffing or generic AI articles to get you mentioned in ChatGPT, Perplexity or Google AI Overviews.',
     questions: [
-      'Dual-sided search architecture: intent-aware on-site discovery (hybrid vector + keyword search) paired with Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), and AI Search Optimization (AXO).',
-      'Brands losing organic discovery to zero-click AI answers, or stores whose internal search fails whenever shoppers type problem-based queries instead of exact SKU names.',
-      'Think twice when basic technical SEO (crawl budget, canonical hygiene, index control, and real-device Core Web Vitals) is still broken.',
-      'AI powers semantic query understanding on-site while structured Schema.org graphs and fact-dense product pages make your catalogue machine-readable for external answer engines.',
+      'Two things: search on your site that understands meaning, and content that AI assistants can read. The second is often called GEO or AEO.',
+      'Brands losing visits to AI answers, and stores where customers describe what they need and find nothing.',
+      'If basic SEO is broken, such as crawling, canonicals or page speed, fix that first.',
+      'AI understands the search on your site, while clear product pages and structured data help AI tools outside it.',
     ],
   },
   {
@@ -184,14 +184,14 @@ export const GUIDES: readonly GuideCard[] = [
     group: 'ai' as GuideGroup,
     categoryLabel: 'RAG · MCP · n8n',
     summary:
-      'Documented, reviewable workflows using n8n, RAG, and MCP to eliminate repetitive manual operations without black-box risk.',
+      'Workflows that take over repeated tasks, with a person checking the important steps.',
     thinkTwice:
-      'Unstructured, ambiguous human judgment tasks or autonomous workflows lacking human approval gates and audit trails.',
+      'The task needs human judgement, or nobody would review what the system does.',
     questions: [
-      'Deterministic orchestration pipelines (n8n, webhooks, MCP connectors) paired with Retrieval-Augmented Generation (RAG) and strict schema validation.',
-      'Operations teams spending hours manually processing B2B PDF quotes, normalizing supplier spreadsheets, triaging support tickets, or syncing ERP exceptions.',
-      'Think twice when the underlying business process is undocumented or changes every week: automating chaos only produces faster exceptions.',
-      'AI handles unstructured extraction and classification while n8n enforces deterministic routing, confidence thresholds, and human-in-the-loop review.',
+      'Workflows with fixed rules, often built in n8n, with AI for the steps that involve reading or sorting text.',
+      'Teams that process quotes, tidy supplier files, sort support tickets or fix ERP differences by hand.',
+      'If the process is not written down or changes every week, settle that first.',
+      'AI reads and sorts the input. The workflow follows fixed rules and sends uncertain cases to a person.',
     ],
   },
   {
@@ -201,30 +201,30 @@ export const GUIDES: readonly GuideCard[] = [
     group: 'ai' as GuideGroup,
     categoryLabel: 'Applied Language Models',
     summary:
-      'Language models pointed at the problems that are genuinely language problems, with an evaluation harness around them so an output can be checked rather than trusted.',
+      'AI for work with text, tested with real examples and checked by a person.',
     thinkTwice:
-      'Work that needs the same answer every time, or a process nobody has written down: a model is the wrong tool for both of those.',
+      'You need exactly the same answer every time, or nobody has written the process down.',
     questions: [
-      'Large language models, embeddings, retrieval and prompt design, applied through an evaluation harness and a human review step. Certified with IBM and AcceleratorX in November 2026.',
-      'Teams sitting on text work that scales badly: thousands of product descriptions, supplier documents read by hand, or support questions whose answers are already written down somewhere nobody can find.',
-      'Think twice when the task needs a deterministic answer, when the source data is inconsistent, or when nobody can say what a good output looks like. Without that last one there is nothing to evaluate against, and an unevaluated model is a confident guess.',
-      'AI is the subject here rather than the extension. What extends it is the engineering around it: retrieval that grounds an answer in live data, schema validation on the way out, and an approval step wherever the output writes to something.',
+      'AI models that read and write text, combined with your own data, testing and human review. I completed a certification with IBM and AcceleratorX in November 2026.',
+      'Teams with a lot of text work: thousands of product descriptions, supplier documents, or support questions that are already answered somewhere.',
+      'If the source data is unreliable, or nobody can say what a good answer looks like, you cannot test it.',
+      'AI is the main part here. It also needs live data, checks on the output and approval before anything is saved.',
     ],
   },
   {
     slug: 'digital-transformation',
     name: 'Digital Transformation',
     group: 'growth' as GuideGroup,
-    categoryLabel: 'Sequenced Modernization',
+    categoryLabel: 'Step-by-Step Change',
     summary:
-      'Replacing disconnected spreadsheets, legacy ERPs, and manual handoffs in sequenced phases where each step pays for the next.',
+      'Replacing spreadsheets, old systems and manual steps in stages that are useful one by one.',
     thinkTwice:
-      'Big-bang multi-year "rip and replace" programs that freeze business improvements for eighteen months before delivering value.',
+      'You plan to replace everything at once and wait a year or more for any benefit.',
     questions: [
-      'A phased architectural roadmap connecting commerce storefronts, ERP/OMS, CRM, warehouse workflows, and analytics into one coherent operating model.',
-      'Established manufacturers, B2B distributors, and scaling retail brands whose revenue has outgrown manual reconciliation and siloed legacy software.',
-      'Think twice when stakeholders want new software without changing broken internal ownership or data governance habits.',
-      'AI accelerates legacy modernization by mapping unstructured historical records, automating document ingestion, and bridging data gaps between older ERPs and modern APIs.',
+      'A step-by-step plan to connect your store, ERP, CRM, warehouse and reports.',
+      'Manufacturers, distributors and retailers who have outgrown spreadsheets and old software.',
+      'New software will not help if nobody owns the process or the data.',
+      'AI can help match old records, read documents and connect older systems with newer ones.',
     ],
   },
   {
@@ -233,14 +233,14 @@ export const GUIDES: readonly GuideCard[] = [
     group: 'headless' as GuideGroup,
     categoryLabel: 'React Framework',
     summary:
-      'Production React framework with granular per-route rendering (Static, ISR, SSR) built for speed, SEO, and edge caching.',
+      'A React framework that lets you choose how each page loads, with good support for speed and SEO.',
     thinkTwice:
-      'Simple brochure sites or basic stores where a static site or native Shopify theme achieves the same speed with zero Node.js runtime.',
+      'You need a simple website or a basic store. A static site or a normal theme will do the job.',
     questions: [
-      'A full-stack React framework enabling Static Site Generation, Incremental Static Regeneration (ISR), Server-Side Rendering (SSR), and edge middleware.',
-      'Headless commerce storefronts, B2B customer portals, and custom web applications requiring strong SEO, fast TTFB, and interactive UI state.',
-      'Think twice when teams ignore caching boundaries and force dynamic SSR on every route, turning a fast framework into a slow, expensive origin server.',
-      'AI extends Next.js applications via streaming server actions, semantic search interfaces, and personalized dynamic components backed by edge caching.',
+      'A framework for building websites and applications with React. Pages can be built in advance, refreshed on a schedule or created for each visitor.',
+      'Headless storefronts, customer portals and web applications that need good SEO and speed.',
+      'If every page is created for every visitor, it becomes slow and expensive to run.',
+      'AI search and personalised content can be added while the main page stays cached.',
     ],
   },
   {
@@ -249,14 +249,14 @@ export const GUIDES: readonly GuideCard[] = [
     group: 'growth' as GuideGroup,
     categoryLabel: 'Product & Funnel Analytics',
     summary:
-      'Event-based behavioral analytics that answers how real users progress, hesitate, and convert across multi-step journeys.',
+      'Shows what people do step by step, and where they leave.',
     thinkTwice:
-      'Installing tracking before defining an event taxonomy: collecting fifty noisy auto-events creates dashboards nobody trusts.',
+      'You have not agreed which events to track. Dozens of automatic events give you reports nobody trusts.',
     questions: [
-      'An event-driven product and funnel analytics platform focused on user cohorts, retention curves, step-by-step conversion drop-offs, and behavioral experiments.',
-      'eCommerce and SaaS teams that need to diagnose exact checkout friction, subscription retention, or search-to-purchase conversion beyond surface pageviews.',
-      'Think twice when you do not have someone owning a clean dataLayer contract or when basic GA4 revenue attribution is still broken.',
-      'AI extends Mixpanel workflows by surfacing cohort anomalies, correlating search query patterns with downstream retention, and accelerating funnel diagnostics.',
+      'An analytics tool that follows events and users over time, so you can see who comes back and where people stop.',
+      'Stores and software businesses that want to understand checkout, subscriptions or search in detail.',
+      'If nobody looks after the tracking, or your GA4 revenue is wrong, fix that first.',
+      'AI can point out unusual changes and patterns, so you find problems faster.',
     ],
   },
 ];
@@ -303,54 +303,54 @@ export const FIT_SCENARIOS: readonly FitScenario[] = [
     tag: 'Enterprise B2B',
     recTitle: 'Magento 2 / Adobe Commerce + Redis & Elasticsearch',
     recWhy:
-      'Built natively for customer-specific contract pricing, multi-warehouse MSI stock rules, and deep ERP/B2B approval workflows without fighting platform caps.',
-    avoidBadge: 'Avoid Replatform Trap',
+      'It supports customer prices, several warehouses, approvals and ERP connections without many extra apps.',
+    avoidBadge: 'Avoid workarounds',
     avoidTitle: 'Standard Shopify or Custom Headless From Scratch',
     avoidWhy:
-      'Forcing complex B2B price matrices and custom quote approvals into SaaS app workarounds creates fragile middleware debt and unpredictable monthly fees.',
+      'You would need many apps or a lot of custom code to handle B2B prices and quotes.',
   },
   {
     label: 'Fast D2C launch · <500 SKUs',
     tag: 'D2C Speed',
-    recTitle: 'Shopify / Shopify Plus + Checkout Extensibility',
+    recTitle: 'Shopify or Shopify Plus',
     recWhy:
-      'Gets a high-converting consumer storefront live fast with hosted PCI compliance, reliable flash-sale scaling, and clean Shopify Functions for discounts.',
-    avoidBadge: 'Avoid Over-Building',
-    avoidTitle: 'Magento 2 or Decoupled Next.js Headless',
+      'You can launch quickly, and Shopify looks after hosting, card security and busy days.',
+    avoidBadge: 'Avoid over-building',
+    avoidTitle: 'Magento 2 or a headless storefront',
     avoidWhy:
-      'Maintaining dedicated AWS servers, Varnish caches, and two separate codebases when standard Shopify checkout fits your model burns budget without lifting conversion.',
+      'You would pay for servers and extra code that a small catalogue does not need.',
   },
   {
     label: 'Slow storefront theme',
     tag: 'Performance & CWV',
-    recTitle: 'Theme & Cache Architecture Audit (Varnish / ISR / Liquid)',
+    recTitle: 'A check of your theme and caching',
     recWhy:
-      'Most slow storefronts suffer from third-party script bloat, unindexed queries, and missing full-page cache rules, all fixable in weeks without replatforming.',
-    avoidBadge: 'Avoid Premature Rewrite',
-    avoidTitle: 'Rip-and-Replace Headless Migration',
+      'Most slow stores have too many scripts, slow queries or poor caching. These can be fixed without changing platform.',
+    avoidBadge: 'Avoid a rebuild',
+    avoidTitle: 'Moving to headless for speed',
     avoidWhy:
-      'Rebuilding the frontend in React/Next.js while keeping the same slow backend APIs simply moves the bottleneck and doubles maintenance overhead.',
+      'If the server is slow, a new frontend will still wait for it, and you will have two systems to maintain.',
   },
   {
     label: 'PDF quotes & catalogue AI',
     tag: 'Operations & AI',
-    recTitle: 'Grounded RAG + Deterministic n8n Workflows',
+    recTitle: 'Document reading with fixed n8n workflows',
     recWhy:
-      'Extracts structured fields from supplier PDFs and policy documents with strict schema validation, human review checkpoints, and audit logs.',
-    avoidBadge: 'Avoid Hallucination Risk',
-    avoidTitle: 'Unbounded Autonomous AI Agents on Live Orders',
+      'AI reads the PDF, the workflow checks the result and a person approves it. Every step is logged.',
+    avoidBadge: 'Avoid costly mistakes',
+    avoidTitle: 'AI agents acting alone on live orders',
     avoidWhy:
-      'Giving an LLM direct write access to live ERP pricing or customer refunds without deterministic guardrails introduces silent data corruption.',
+      'Without checks, a wrong price or refund goes straight into your ERP.',
   },
   {
     label: 'Content-led brand',
     tag: 'Editorial + Light Shop',
-    recTitle: 'WordPress + WooCommerce (or Lean Shopify Buy Layer)',
+    recTitle: 'WordPress with WooCommerce, or a small Shopify shop',
     recWhy:
-      'When editorial publishing, SEO content hubs, and storytelling drive 80% of traffic for a focused product catalogue, WordPress keeps content workflows effortless.',
-    avoidBadge: 'Avoid Catalog Strain',
-    avoidTitle: 'WooCommerce for 100K+ SKUs & Complex ERP Sync',
+      'Content brings in your visitors, and WordPress makes publishing easy while the shop stays simple.',
+    avoidBadge: 'Avoid outgrowing it',
+    avoidTitle: 'WooCommerce for 100K+ SKUs with complex ERP sync',
     avoidWhy:
-      'Post-meta table bloat under heavy concurrent checkouts and multi-warehouse ERP updates makes WooCommerce brittle at enterprise scale.',
+      'Very large catalogues and constant stock updates make WooCommerce hard to keep fast.',
   },
 ];

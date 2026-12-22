@@ -163,9 +163,9 @@ export const EXPERTISE_HUB = {
     { text: 'each one is wrong for.', accent: true },
   ] as const,
   lede:
-    'Anyone can publish a service list. The useful half is knowing when not to reach for something, so every page below carries the case against itself alongside the case for it.',
+    'Each page below explains what a technology is good at and when you should choose something else.',
   body:
-    'Every page below answers the same four questions about one technology: what it is, who it suits, where it stops, and how AI extends it. They overlap on purpose, because a replatforming decision is an architecture question before it is a Magento question, and an AI project is usually a process question before it is a model question.',
+    'Every page answers the same four questions: what it is, who it suits, where it stops and how AI can help. The topics overlap, because choosing a platform also means thinking about your process and your data.',
 } as const;
 
 /* ═══════════════════════════════════════════════════════════════
@@ -186,59 +186,59 @@ export const PILLARS: Pillar[] = [
       'Independent eCommerce consulting: platform selection, build versus buy, phasing and technical due diligence, from nine years of Magento and Shopify builds.',
     eyebrow: 'eCommerce consulting',
     lede:
-      'Most of the expensive mistakes in commerce are made in the first three weeks, before anyone writes code. Platform chosen before the sales process is understood, integrations scoped as an afterthought, a migration sequenced so the riskiest work lands in peak season.',
+      'The early decisions in an eCommerce project are the most expensive ones to change. I help you choose the platform, plan the integrations and put the work in the right order before anyone starts building.',
     what: [
-      'Consulting here means the decisions above the build: which platform, built or bought, in what order, at what total cost, and what has to be true before any of it starts. It is deliberately separable from delivery. I have sat on both sides of that line for nine years, and the advice is more useful when it is not also a quote.',
-      'The work usually starts as a technical due diligence. What is actually running, what it costs to change, where the data model is fighting the business, and which of the current problems are platform problems as opposed to process problems wearing a platform costume. That distinction decides almost everything that follows.',
-      'The output is a plan a business can act on without me: a target architecture, a sequence, the integration boundaries, and an honest account of what each phase risks. Delivery can then run through my own practice or through an existing team, and the plan does not change either way.',
+      'Consulting covers the decisions before the build: which platform, what to build or buy, in what order and at what total cost. It is separate from the build itself, so you can take the advice and use any team you like.',
+      'I usually start by checking what you have: how it works, what it costs to change and where it holds you back. Some problems come from the platform and some from the process around it, and they need different solutions.',
+      'You get a written plan: how the new setup should look, what to do first, how the systems connect and the risks at each stage. I can carry it out, or your own team can.',
     ],
     problems: [
       {
-        symptom: 'Nobody can agree which platform to move to',
-        body: 'The debate is being held in the wrong order. Platform choice is downstream of how the business sells, approves, prices and fulfils. Establish those four and the shortlist usually resolves to one, occasionally two.',
+        symptom: 'Nobody agrees on the platform',
+        body: 'Start with how you sell, approve, price and deliver. Once those are clear, there are usually only one or two good options left.',
       },
       {
-        symptom: 'Growth has outrun the architecture',
-        body: 'Catalogue size, order volume or storefront count has passed what the current setup was designed for. Everything still works, and every change now costs three times what it used to. That is the signal, and it arrives long before anything breaks.',
+        symptom: 'You have outgrown your setup',
+        body: 'You have more products, orders or stores than it was planned for. Everything still works, but each change costs far more than it used to.',
       },
       {
-        symptom: 'A build quote arrived and nobody can evaluate it',
-        body: 'Technical due diligence on a proposal: is the scope right, is the sequence safe, is the integration count realistic, and what is missing that will surface as a change request in month four.',
+        symptom: 'You have a quote you cannot check',
+        body: 'I look at the scope, the order of work, the integrations and what is missing, so you do not find out through extra invoices later.',
       },
       {
-        symptom: 'The roadmap and the stack disagree',
-        body: 'The commercial plan assumes capabilities the platform does not have, or the platform is carrying capacity the business will never use. Both are expensive; the second one is quieter.',
+        symptom: 'Your plans and your platform do not match',
+        body: 'You plan to do things the platform cannot support, or you pay for features you will never use.',
       },
     ],
     signals: [
-      'A replatforming is being discussed and no one has written down the cutover plan',
-      'Two vendors are proposing different platforms and both sound convincing',
-      'Change requests cost more than the original build did',
-      'The same integration keeps breaking and nobody owns the boundary',
-      'A capability the roadmap depends on has no home in the current stack',
+      'You are talking about a new platform and nobody has planned the switch',
+      'Two vendors suggest different platforms and both sound right',
+      'Changes cost more than the original build',
+      'The same integration keeps breaking and nobody is responsible for it',
+      'Your plans depend on something your platform cannot do',
     ],
     wrong:
-      'If the decision is already made and funded, and the constraint is delivery capacity rather than direction, consulting is an expensive way to buy hands. Hire the build instead.',
+      'If you have already decided and have the budget, you need someone to build it. Consulting would only add cost.',
     approach: [
       {
         num: '01',
-        title: 'Read the system before the brief',
-        body: 'Catalogue shape, order flow, approval chains, integration map, hosting, cache layers, analytics. What the system is doing is usually different from what everyone believes it is doing, and the gap between those two is where the budget goes.',
+        title: 'Look at what you have',
+        body: 'Products, orders, approvals, integrations, hosting, caching and analytics. How a system works is often different from what people expect.',
       },
       {
         num: '02',
-        title: 'Separate platform problems from process problems',
-        body: 'A slow approval chain is not a Magento problem. A checkout losing people at the shipping step is rarely a theme problem. Naming this correctly saves more money than any technology choice on the list.',
+        title: 'Separate platform and process',
+        body: 'A slow approval may have nothing to do with Magento, and people may leave the checkout because of the delivery cost. Finding the real cause saves the most money.',
       },
       {
         num: '03',
-        title: 'Choose against constraints, not features',
-        body: 'Every platform demos well. The question is which constraints you can live inside for three years: quote-driven pricing, multi-level approval, multi-store catalogue, per-market tax and fulfilment, and what each of those costs to bolt on when the platform did not ship with it.',
+        title: 'Compare the limits',
+        body: 'Every platform looks good in a demo. I compare what each one cannot do, such as quotes, approvals, several stores or local taxes, and what it costs to add.',
       },
       {
         num: '04',
-        title: 'Sequence so trading continues',
-        body: 'The risk in a migration is not the build, it is the cutover. URLs, redirects, order history, integrations, and the week either side. Sequenced properly, the store keeps trading throughout, and I have run migrations on that basis.',
+        title: 'Plan the order of work',
+        body: 'The switch is the risky part: URLs, redirects, order history and integrations. I plan it so that your store keeps trading, and I have run migrations this way.',
       },
     ],
     stack: ['Platform selection', 'Technical due diligence', 'Integration design', 'Phasing', 'Total cost modelling'],
@@ -250,7 +250,7 @@ export const PILLARS: Pillar[] = [
         label: 'the technical audit, if the problem needs diagnosing first',
         note: 'A fixed-scope review with a written, prioritised output.',
       },
-      { href: '/digital-transformation/', label: 'digital transformation and legacy replatforming', note: 'When the answer is a programme rather than a project.' },
+      { href: '/digital-transformation/', label: 'digital transformation and legacy replatforming', note: 'When you need more than one project.' },
       { href: '/magento/', label: 'Magento 2 and Adobe Commerce consulting', note: 'Where the shortlist lands for multi-store and B2B.' },
       {
         href: '/magento/consulting/',
@@ -262,15 +262,15 @@ export const PILLARS: Pillar[] = [
     faqs: [
       {
         q: 'Do you consult without doing the build?',
-        a: 'Yes, and it is often the better arrangement. The advice is worth more when it is not also a quote. Where delivery is wanted afterwards it runs through my own practice, and the plan does not change depending on who executes it.',
+        a: 'Yes, and it often works well. If you want me to do the build afterwards, I can. The plan stays the same whoever does the work.',
       },
       {
         q: 'What does a technical due diligence cover?',
-        a: 'The running system rather than the documentation: catalogue and data model, order and approval flow, integration boundaries, hosting and cache layers, measurement, and the change cost of the areas the roadmap depends on. The output names which current problems are platform problems and which are process problems.',
+        a: 'Your products and data, how orders and approvals work, integrations, hosting, caching, analytics, and what it costs to change the parts you plan to develop. You learn which problems come from the platform and which come from the process.',
       },
       {
         q: 'Can you assess a proposal from another agency?',
-        a: 'Yes. Scope completeness, sequencing risk, integration count, and what is missing that will arrive later as a change request. This is one of the shortest and most useful engagements on the list.',
+        a: 'Yes. I check whether the scope is complete, whether the order of work is safe, how many integrations there are and what is missing. It is a short and useful piece of work.',
       },
     ],
   },
@@ -299,79 +299,79 @@ export const PILLARS: Pillar[] = [
     cta: 'Discuss ongoing ownership',
     label: 'Website Management',
     num: '02',
-    h1: ['Someone has to own', { text: 'the whole estate.', accent: true }],
+    h1: ['Website management for', { text: 'all of your sites.', accent: true }],
     title: 'Website Management Services | Yuvraj Raulji',
     description:
       'Ongoing technical ownership across a web estate: release discipline, patch cadence, monitoring, hosting and the decisions nobody currently makes.',
     eyebrow: 'Ongoing ownership',
     lede:
-      'Most website problems are not technical failures. They are ownership failures: nobody decides when to update, nobody watches the thing that fails quietly, and the person who knows how to deploy is on holiday. Management is the arrangement that makes those decisions somebody\'s job before they become an incident.',
+      'Many website problems happen because nobody is responsible. Updates are not planned, faults go unnoticed, and the one person who can release a change is on holiday. I take over that responsibility, or help your team to.',
     what: [
-      'Website management is continuous technical ownership of a site or an estate of sites: keeping versions current, applying security releases on a cadence rather than on alarm, monitoring the parts that fail without announcing themselves, holding a deployment path more than one person can run, and making the small architectural decisions that otherwise wait until they are expensive.',
-      'It is not a ticket queue, and the difference matters commercially. A support arrangement answers what has already broken. Management is the work that reduces how often that happens, which is why a good engagement should make its own ticket volume fall rather than justify itself by how many tickets it closes.',
-      'The goal is to hand it back. Documentation, runbooks and enough transfer that an internal team can hold it. An arrangement that quietly makes itself indispensable has become a commercial arrangement rather than a technical one.',
+      'Website management means looking after your site, or several sites, all year. That includes updates, security, monitoring, releases and the small technical decisions that get expensive when they wait.',
+      'It is different from support. Support fixes things after they break. Management reduces how often they break, so you should need less support over time.',
+      'I document everything, so your own team can take over when you want.',
     ],
     problems: [
       {
-        symptom: 'Only one person can deploy',
+        symptom: 'Only one person can release changes',
         body:
-          'Releases wait on an individual and their holiday is a business risk. It also means the deployment path is undocumented, so the first time anyone else runs it will be during an incident.',
+          'Everything waits when they are away. The steps are usually not written down, so someone else has to work them out in an emergency.',
       },
       {
-        symptom: 'Updates are deferred because the last one broke something',
+        symptom: 'Updates are put off',
         body:
-          'The gap grows, each update gets larger, and the security exposure compounds. Eventually the update is a project, which is exactly what deferring was meant to avoid.',
+          'The last one broke something, so nobody wants to try again. The gap grows, and security holes stay open.',
       },
       {
-        symptom: 'Problems are reported by customers first',
+        symptom: 'Customers report problems first',
         body:
-          'A failed cron, a stalled queue, a form that stopped delivering. Uptime monitoring says the homepage answered, which was never the risk. By the time support hears about it the recovery includes an apology.',
+          'A scheduled job stops or a form no longer sends. The homepage still loads, so the monitoring says everything is fine.',
       },
       {
-        symptom: 'Nobody owns the estate, only the pieces',
+        symptom: 'Nobody looks after the whole picture',
         body:
-          'A marketing site on one stack, a store on another, a landing page somebody built for a campaign. Each has an owner and the whole has none, so anything that spans them is nobody\'s job.',
+          'The website, the store and an old campaign page each belong to someone different. Problems between them belong to nobody.',
       },
     ],
     signals: [
-      'More than one site or stack, and no single technical owner',
-      'A deployment that depends on one person being available',
-      'Security releases applied late, in batches, or not at all',
-      'Backups that exist and have never been restored',
-      'Recurring incidents that each get fixed and never get prevented',
+      'You have several sites and nobody responsible for all of them',
+      'Releases depend on one person',
+      'Security updates are late or missed',
+      'You have backups and nobody has ever restored one',
+      'The same problems keep coming back',
     ],
     wrong:
-      'This is the wrong engagement when everything runs on one platform and the work is genuinely that platform\'s upkeep. A single Magento store needs a patch cadence and a rehearsal environment, not an estate-level arrangement, and the platform maintenance pages describe that better and cost less. It is also wrong where there is an internal team that already has the discipline and simply needs capacity, which is a hiring question rather than a consulting one.',
+      'If you have one site on one platform, choose the maintenance page for that platform, because it costs less. If your team already works well and only needs more people, hiring is the better answer.',
     approach: [
       {
         num: '01',
-        title: 'Establish what exists',
+        title: 'List everything',
         body:
-          'Every site, stack, host, domain and certificate, who holds each one, and where the knowledge lives. On an inherited estate this alone is usually the first accurate picture anyone has had.',
+          'Every site, host, domain and certificate, who looks after it and who knows how it works.',
       },
       {
         num: '02',
-        title: 'Make releases repeatable',
+        title: 'Make releases safe',
         body:
-          'A deployment path more than one person can run, with the same steps in staging and production. Removing the single point of failure is normally the highest-value week of the whole arrangement.',
+          'A release process that several people can run, with the same steps for testing and live.',
       },
       {
         num: '03',
-        title: 'Set a cadence',
+        title: 'Set a schedule',
         body:
-          'Security releases promptly, everything else on a schedule agreed in advance rather than when something forces it. Cadence is what keeps each update small enough that nobody is tempted to defer it.',
+          'Security updates go in quickly and everything else follows a plan, so each update stays small.',
       },
       {
         num: '04',
-        title: 'Monitor what actually fails',
+        title: 'Watch the parts that fail',
         body:
-          'Queues, crons, integration boundaries, form delivery, certificate expiry and error rates, alerting a person rather than a log file. Then backups, restored on a schedule to prove they work.',
+          'Queues, scheduled jobs, integrations, forms, certificates and errors, with alerts to a person. Backups are restored as a test.',
       },
       {
         num: '05',
-        title: 'Hand it back',
+        title: 'Hand it over',
         body:
-          'Runbooks, documentation and transfer. The measure of the engagement is whether the internal team could hold it without you, not whether they still need you.',
+          'Your team gets documentation and training, and can run everything without me.',
       },
     ],
     stack: [
@@ -390,8 +390,8 @@ export const PILLARS: Pillar[] = [
     related: [
       {
         href: '/expertise/ecommerce-management/',
-        label: 'eCommerce management, for the store rather than the stack',
-        note: 'Catalogue, merchandising and trading operations, which is a different job and a different buyer.',
+        label: 'eCommerce management, for the day-to-day running of a store',
+        note: 'Products, prices, stock and reports.',
       },
       {
         href: '/magento/maintenance/',
@@ -411,34 +411,34 @@ export const PILLARS: Pillar[] = [
       {
         href: '/expertise/ecommerce-consulting/',
         label: 'eCommerce consulting, when the recurring problem is structural',
-        note: 'Some maintenance load is a symptom of the architecture rather than a workload.',
+        note: 'Sometimes the same problems return because of how the systems were built.',
       },
       {
         href: '/hire/',
         label: 'How engagements work, including the ongoing shape',
-        note: 'What retained ownership actually looks like, and what it deliberately is not.',
+        note: 'What a monthly arrangement includes.',
       },
     ],
     faqs: [
       {
         q: 'What is the difference between website management and support?',
-        a: 'Support is reactive and answers what has already broken. Management is the work that reduces how often that happens: patching, release discipline, monitoring and the ownership decisions nobody is currently making. Buying only support is why some estates have a monthly invoice and a monthly incident.',
+        a: 'Support fixes what has already broken. Management means updates, monitoring and safe releases, so that fewer things break.',
       },
       {
         q: 'We only have one website. Do we need this?',
-        a: 'Probably not. One site on one platform is better served by that platform\'s own maintenance arrangement, which is narrower and cheaper. This page is for an estate where more than one thing runs, or where the technical decisions span the sites and nobody currently owns them.',
+        a: 'Probably not. The maintenance page for your platform is a better fit and costs less. This is for businesses with several sites, or decisions that affect all of them.',
       },
       {
         q: 'Is managed hosting the same thing?',
-        a: 'No. Managed hosting covers the server, and often core updates and backups, which is a genuine foundation. It does not own your plugin or extension list, test an update against your checkout, notice that a form stopped delivering, or decide when to upgrade. Those are the failures that actually cost money.',
+        a: 'No. Managed hosting looks after the server, and often updates and backups. It does not manage your plugins, test your checkout or notice that a form has stopped sending.',
       },
       {
         q: 'Do you replace our developers?',
-        a: 'No, and an arrangement that tried to would be the wrong one. Where there is an internal team, what is usually missing is the routine rather than the capability: a cadence, a staging step, a restore test and an owner for the list. That can be set up and handed over.',
+        a: 'No. If you have a team, they may only need a routine: an update schedule, a test copy, a backup test and someone responsible for the list. I can set that up and hand it over.',
       },
       {
         q: 'How do we know it is working?',
-        a: 'Incident count and severity fall, updates stop being events, and a release does not depend on one person being reachable. If the engagement is measured by tickets closed rather than by incidents that did not happen, it is being measured backwards.',
+        a: 'You have fewer problems, updates feel normal, and a release does not depend on one person.',
       },
     ],
   },
@@ -462,79 +462,79 @@ export const PILLARS: Pillar[] = [
     cta: 'Discuss store operations',
     label: 'eCommerce Management',
     num: '03',
-    h1: ['A store is an operation,', { text: 'not a project that ended.', accent: true }],
+    h1: ['eCommerce management', { text: 'for a store that runs well.', accent: true }],
     title: 'eCommerce Management Services | Yuvraj Raulji',
     description:
       'Running an online store as an operation: catalogue and merchandising, pricing and promotions, order and stock accuracy, reporting and the trading rhythm.',
     eyebrow: 'Store operations',
     lede:
-      'Most stores are launched and then run by whoever has time. Catalogue quality drifts, promotions are set up by hand under deadline, stock accuracy is maintained by someone checking twice, and the reporting nobody trusts gets ignored. eCommerce management is treating the store as a trading operation with a rhythm, rather than as a project that finished.',
+      'After launch, many stores are run by whoever has time. Product data gets untidy, offers are set up by hand and stock is checked twice. I help you set up a routine that keeps the store in order.',
     what: [
-      'eCommerce management is the ongoing work of running a store commercially: keeping the catalogue accurate and merchandisable, setting up pricing and promotions without breaking the rules underneath them, keeping stock and order data honest across the systems that touch it, and producing reporting a decision can be made on.',
-      'It sits above the platform and below the marketing. It is not campaign management and it is not technical upkeep. It is the layer where a decision to run a promotion becomes correct product data, working price rules, accurate stock and an order flow that does not need a person to intervene.',
-      'On most stores the largest available gain here is removing manual correction. A team that checks stock twice, re-keys orders, or fixes attribute data by hand is spending its week on work the system should be doing, and that cost never appears as a line item because it is somebody\'s job.',
+      'eCommerce management is the regular work of running an online store: keeping products correct, setting up prices and offers, keeping stock and orders accurate, and producing reports you can use.',
+      'It is not marketing and it is not technical maintenance. If you decide to run an offer, this work makes sure that the products, prices and stock are right when it starts.',
+      'For most stores, the biggest saving comes from removing manual corrections. If someone checks stock twice or types orders again every week, the system should be doing that work.',
     ],
     problems: [
       {
-        symptom: 'The catalogue is accurate only where someone recently looked',
+        symptom: 'Product data is untidy',
         body:
-          'Attributes are incomplete, categories overlap, and the same product exists twice under different names. Filters return the wrong things, search fails on products you stock, and nobody trusts a report broken down by category.',
+          'Details are missing, categories overlap and some products exist twice. Filters and search give the wrong results.',
       },
       {
-        symptom: 'Promotions are built by hand every time',
+        symptom: 'Offers are set up by hand',
         body:
-          'Each campaign is a set of manual price changes made under deadline, and each one is a chance to publish the wrong price. The rollback is equally manual, which is why some promotions quietly run for longer than intended.',
+          'Someone changes prices under pressure and has to change them back. Mistakes happen, and some offers run too long.',
       },
       {
-        symptom: 'Stock is checked twice because it is not trusted',
+        symptom: 'Nobody trusts the stock numbers',
         body:
-          'Oversells, cancellations and a support routine built around distrust of the platform. The manual check has become the process and its cost is invisible, because nobody logs it as a ticket.',
+          'After a few oversells, your team checks everything by hand. It has become part of the job and nobody counts the hours.',
       },
       {
-        symptom: 'The reporting is ignored',
+        symptom: 'Nobody uses the reports',
         body:
-          'Numbers from the platform, the analytics tool and the accounting system disagree, so meetings argue about the data rather than deciding anything. The usual outcome is that all three get ignored and decisions are made on instinct.',
+          'The store, GA4 and your accounts show different numbers, so people decide by feeling.',
       },
     ],
     signals: [
-      'Merchandising changes wait on a developer',
-      'A person re-keys orders or corrects stock as part of their week',
-      'Promotions are set up manually and rolled back manually',
-      'Product data quality varies by whoever added the product',
-      'Two systems report different revenue and nobody has reconciled them',
+      'Small product changes wait for a developer',
+      'Someone types orders again or corrects stock every week',
+      'Offers are started and stopped by hand',
+      'The quality of product data depends on who added it',
+      'Two systems show different revenue and nobody knows why',
     ],
     wrong:
-      'This is the wrong engagement while the store is still being built, or while the platform itself is the constraint. A catalogue that cannot be merchandised because the attribute model is wrong needs the data model fixed first, and no amount of operational rhythm compensates for a platform the business has genuinely outgrown. It is also wrong for a business that wants campaigns run: that is marketing, and it is a different discipline with different people.',
+      'If your store is still being built, or the platform is holding you back, solve that first. If you need someone to run campaigns, you need a marketing specialist.',
     approach: [
       {
         num: '01',
-        title: 'Read the trading week',
+        title: 'Look at a normal week',
         body:
-          'What actually happens, who does it, and how long it takes. The manual corrections are the interesting part, because they are invisible in every system and they are usually the largest single cost.',
+          'What your team does, who does it and how long it takes, especially corrections made by hand.',
       },
       {
         num: '02',
-        title: 'Fix the catalogue foundation',
+        title: 'Tidy the product data',
         body:
-          'Attribute completeness, category structure, naming and duplicates. Everything downstream, filtering, search, reporting and recommendations, is a function of this, and it is the step most often skipped in favour of the visible ones.',
+          'Missing details, categories, names and duplicates. Search, filters and reports all depend on this.',
       },
       {
         num: '03',
-        title: 'Make pricing and promotions rule-based',
+        title: 'Set up prices and offers as rules',
         body:
-          'Expressed as rules in the platform with a start, an end and a rollback, rather than as manual edits. The point is not speed, it is that a promotion cannot outlive its intended window by accident.',
+          'Each offer has a start and an end date in the platform, so it stops by itself.',
       },
       {
         num: '04',
-        title: 'Make the data honest',
+        title: 'Make the numbers match',
         body:
-          'One source of truth per field across the platform, the ERP and the fulfilment system, with reconciliation on a schedule so drift is found by a job rather than by a customer.',
+          'We agree which system is right for each number, and a regular check shows any differences.',
       },
       {
         num: '05',
-        title: 'Set a rhythm and hand it over',
+        title: 'Set a routine',
         body:
-          'A weekly and monthly operating cadence, the few reports worth reading, and documentation the team can run without you. A store that needs an external party present to trade has not been improved.',
+          'Weekly and monthly tasks, a few useful reports and documentation, so your team can run it without me.',
       },
     ],
     stack: [
@@ -552,55 +552,55 @@ export const PILLARS: Pillar[] = [
     related: [
       {
         href: '/expertise/website-management/',
-        label: 'Website management, for the stack rather than the store',
-        note: 'Releases, patching, monitoring and hosting, which is a different job and a different owner.',
+        label: 'Website management, for the technical side',
+        note: 'Releases, updates, monitoring and hosting.',
       },
       {
         href: '/expertise/ecommerce-consulting/',
         label: 'eCommerce consulting, when the platform itself is the constraint',
-        note: 'Operational rhythm cannot compensate for a platform the business has outgrown.',
+        note: 'When the platform itself is holding you back.',
       },
       {
         href: '/ai-commerce/',
         label: 'AI for catalogue enrichment and operations',
-        note: 'Where catalogue work stops being something a person does by hand.',
+        note: 'How AI can help with product data, with a person checking.',
       },
       {
         href: '/mixpanel/',
-        label: 'Mixpanel, for reporting a decision can be made on',
-        note: 'The tracking plan behind numbers a meeting will actually act on.',
+        label: 'Mixpanel, for reports you can use',
+        note: 'Agreed events and numbers your team can trust.',
       },
       {
         href: '/magento/integrations/',
-        label: 'Magento integration boundaries, where stock accuracy is decided',
-        note: 'A source of truth per field is what stops the manual correction rota.',
+        label: 'Magento integrations, for accurate stock',
+        note: 'Agreeing which system owns each number.',
       },
       {
         href: '/shopify/optimization/',
-        label: 'Shopify store optimisation, on the commercial side',
-        note: 'Where merchandising and conversion work meet.',
+        label: 'Shopify store optimisation, for speed and sales',
+        note: 'Faster pages and a better checkout.',
       },
     ],
     faqs: [
       {
         q: 'What is eCommerce management?',
-        a: 'It is the ongoing commercial operation of a store: catalogue and merchandising quality, pricing and promotion rules, stock and order accuracy, and reporting that supports a decision. It sits above the platform and below marketing, and it is the layer where a commercial decision becomes correct data and working rules.',
+        a: 'It is the regular work of running a store: product data, prices, offers, stock, orders and reports. It sits between marketing and the technical side.',
       },
       {
         q: 'How is this different from website management?',
-        a: 'Website management is the stack: releases, patching, monitoring, hosting. This is the trading operation: what is in the catalogue, what it costs, whether the stock number is true and whether the reporting can be trusted. Different work, different owner, and usually a different person asking for it.',
+        a: 'Website management covers the technical side: releases, updates, monitoring and hosting. eCommerce management covers what is in the store: products, prices, stock and reports.',
       },
       {
         q: 'Is this the same as running our marketing?',
-        a: 'No. Campaigns, channels and creative are marketing. This is the operation the campaigns land on: if a promotion is set up by hand and the stock figure is wrong, the campaign spends money to expose that. The two work together and they are not the same discipline.',
+        a: 'No. Marketing brings people to your store. This work makes sure the products, prices and stock are right when they arrive.',
       },
       {
         q: 'Where does this usually start?',
-        a: 'With the manual corrections. Whatever a person is doing by hand every week, re-keying orders, checking stock twice, fixing attributes, is both the clearest cost and the fastest thing to remove. It is also the work nobody has ever counted, because it is somebody\'s job rather than a line item.',
+        a: 'With the work your team does by hand each week, such as typing orders again or checking stock twice. It is usually the easiest cost to remove.',
       },
       {
         q: 'Do you need access to our platform?',
-        a: 'For the assessment, read access to the catalogue, orders and reporting is enough. Anything that changes pricing, stock or customer data is agreed explicitly and made through the platform\'s own rules rather than by direct edits, so every change is reversible and visible to your team.',
+        a: 'To begin with, I only need to read products, orders and reports. If prices, stock or customer data need to change, we agree it first, and your team can see every change.',
       },
     ],
   },

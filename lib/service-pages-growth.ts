@@ -72,7 +72,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       { name: 'Crawl and index control', body: 'Robots rules, noindex and canonicals each doing one job. Blocking a URL in robots.txt also stops a crawler seeing its noindex, which is one of the most common ways the two are combined wrongly.' },
       { name: 'Rendering that does not depend on the client', body: 'Titles, copy, links and structured data present in the served HTML, through static generation or server rendering.' },
-      { name: 'Redirect and migration mapping', body: 'Old URLs matched to their closest real equivalent in one hop, with the exceptions listed rather than sent to the homepage.' },
+      { name: 'Redirect and migration mapping', body: 'Old URLs matched to their closest real equivalent in one hop, with a list of pages that have no match.' },
       { name: 'Structured data generated from the page', body: 'JSON-LD built from the same data the template renders, so the markup cannot claim something the reader does not see.' },
       { name: 'Checks in the build', body: 'Broken links, missing sitemap entries and duplicate targets fail the build. This site is built that way: a route without a sitemap entry fails its build.' },
     ],
@@ -96,7 +96,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
     ],
     related: [
       { href: '/services/performance-optimization/', label: 'Core Web Vitals and performance work', note: 'The speed half of a technical audit, measured on real devices.' },
-      { href: '/services/geo-aeo-optimization/', label: 'GEO and AEO, for answers rather than links', note: 'What changes once an AI system reads the page instead of a person.' },
+      { href: '/services/geo-aeo-optimization/', label: 'GEO and AEO, for AI answers', note: 'What changes once an AI system reads the page instead of a person.' },
       { href: '/insights/magento2-seo-technical-audit/', label: 'The Magento 2 SEO audit, step by step', note: 'The same order of diagnosis applied to one platform.' },
       { href: '/work/manufacturing/', label: 'An engineering manufacturer’s site, rebuilt for discovery', note: 'A build where technical SEO was part of the brief.' },
       { href: '/ecommerce-audit/', label: 'The eCommerce technical audit', note: 'A fixed piece of work if you want the diagnosis first.' },
@@ -153,7 +153,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
       { symptom: 'Discontinued products all redirect to the homepage.', impact: 'Search engines tend to treat that as a missing page, and the shopper lands nowhere useful.' },
     ],
     solutions: [
-      { name: 'Faceted navigation rules', body: 'Which filters become landing pages, which stay usable for shoppers but invisible to crawlers, and how that is enforced in the template rather than patched with canonicals.' },
+      { name: 'Faceted navigation rules', body: 'Which filters become landing pages, which stay usable for shoppers but invisible to crawlers, and how the template takes care of it.' },
       { name: 'Category architecture', body: 'Depth, naming and cross-links based on how customers describe the range, with copy that helps a decision instead of padding the foot of the page.' },
       { name: 'Product data and schema', body: 'Price, availability, identifiers and variants in Product markup, generated from the catalogue so it stays true when stock changes.' },
       { name: 'Lifecycle handling', body: 'Written rules for new, seasonal, out-of-stock and retired products, so the outcome does not depend on who happens to delete one.' },
@@ -175,7 +175,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
       { q: 'Is Magento or Shopify better for SEO?', a: 'Neither wins outright. Magento gives full control of URLs and filters, which also makes it easy to create a very large number of duplicates. Shopify fixes much of the URL structure for you, which removes some problems and some options. How the store is set up matters more than which one you choose.' },
       { q: 'Should every product have a unique description?', a: 'Start with the products and categories that carry revenue. Identical manufacturer copy gives a search engine no reason to choose your page, but rewriting ten thousand descriptions is rarely the best first spend.' },
       { q: 'Should I delete out-of-stock product pages?', a: 'Not if the product is coming back. Keep the page live, mark it out of stock and offer alternatives. For a product that is gone for good, redirect to a genuine replacement or let the URL return 404 or 410.' },
-      { q: 'Does adding text to category pages help?', a: 'Only when it helps someone choose. A short guide to sizing, materials or compatibility earns its place. A block of keywords under the products does not.' },
+      { q: 'Does adding text to category pages help?', a: 'Only when it helps someone choose. A short guide to sizing, materials or compatibility is useful. A block of keywords under the products does not.' },
     ],
     related: [
       { href: '/services/conversion-rate-optimization/', label: 'Conversion work on the pages that already get traffic', note: 'Often the cheaper first move when rankings are fine and orders are not.' },
@@ -406,7 +406,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
     ],
     process: [
       { num: '01', title: 'Group queries by intent', body: 'Learn, compare, buy or find. Branded traffic is set aside because it flatters every average.' },
-      { num: '02', title: 'Compare with the results', body: 'What format dominates, what the top pages answer, and which of that you can genuinely do better.' },
+      { num: '02', title: 'Compare with the results', body: 'What format dominates, what the top pages answer, and what you can do better.' },
       { num: '03', title: 'Rebuild the few that matter', body: 'Usually a small number of pages carry most of the missed value, so the work starts and sometimes ends there.' },
       { num: '04', title: 'Judge by outcome', body: 'I track enquiries and orders from organic visits. Time on page can go up simply because people are lost.' },
     ],

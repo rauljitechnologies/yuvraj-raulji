@@ -397,14 +397,14 @@ const SHOPIFY: Technology = {
     { name: 'Commerce platform', detail: 'Catalogue, pricing, cart and the hosted checkout Shopify does not hand over.', tech: ['Shopify', 'Shopify Plus', 'Checkout extensions'] },
     { name: 'APIs and events', detail: 'How everything else talks to the platform, and how the platform tells everything else what happened.', tech: ['Storefront API', 'Admin API', 'Webhooks', 'Shopify Flow'] },
     { name: 'Business systems', detail: 'The systems that were there before the store and will outlast it.', tech: ['ERP', 'CRM', 'Payments', 'Fulfilment'] },
-    { name: 'Data', detail: 'Commerce events defined deliberately rather than inherited from a template.', tech: ['GA4', 'GTM', 'Server-side events'] },
+    { name: 'Data', detail: 'Tracking events defined for your store.', tech: ['GA4', 'GTM', 'Server-side events'] },
     { name: 'AI', detail: 'Sits on the catalogue and the search layer, reading through the same APIs.', tech: ['Semantic search', 'Enrichment pipeline', 'Recommendations'] },
   ],
 
   fit: {
     goodFit: [
       'Speed to market matters more than platform flexibility',
-      'A brand-owned catalogue rather than a marketplace assortment',
+      'You sell your own products',
       'Checkout reliability and PCI scope you would rather not own',
       'A team that will merchandise the store themselves after launch',
       'A merchandising cadence measured in days, not quarters',
@@ -412,7 +412,7 @@ const SHOPIFY: Technology = {
     thinkTwice: [
       'Quote-driven pricing, negotiated terms or multi-level approvals',
       'A catalogue whose structure needs custom entity modelling',
-      'Multi-store operations with genuinely different catalogues and rules',
+      'Several stores with very different catalogues and rules',
       'Integration requirements that need control over the checkout server side',
       'A cost model where platform fees on volume outweigh the operating saving',
     ],
@@ -717,15 +717,15 @@ const AI_SEARCH: Technology = {
   architecture: [
     { name: 'Customer', detail: 'Typing in their own language, on your site or in an assistant that answers before it links.', tech: ['On-site search', 'AI assistants'] },
     { name: 'Query layer', detail: 'Understanding the query before deciding what to retrieve.', tech: ['Intent classification', 'Query parsing'] },
-    { name: 'Retrieval', detail: 'Meaning and exactness, blended rather than chosen between.', tech: ['Vector index', 'Keyword index', 'Hybrid ranking'] },
+    { name: 'Retrieval', detail: 'Search by meaning and by exact words, together.', tech: ['Vector index', 'Keyword index', 'Hybrid ranking'] },
     { name: 'Content and catalogue', detail: 'The source of truth. Everything above is a projection of this, and inherits its gaps.', tech: ['Product data', 'Attributes', 'Editorial content'] },
-    { name: 'Structure', detail: 'What makes the same content legible to a machine that is answering rather than listing.', tech: ['Schema.org', 'llms.txt', 'Semantic HTML'] },
+    { name: 'Structure', detail: 'Helps AI tools read and quote your content.', tech: ['Schema.org', 'llms.txt', 'Semantic HTML'] },
     { name: 'Measurement', detail: 'The numbers that decide whether any of it worked.', tech: ['Searches with no results', 'Search conversion', 'Citation checks'] },
   ],
 
   fit: {
     goodFit: [
-      'A catalogue large enough that customers search rather than browse',
+      'A catalogue large enough that customers use search',
       'Search logs full of queries that return nothing',
       'Content that earns its traffic by explaining something',
       'Product data good enough to be worth retrieving',
@@ -733,7 +733,7 @@ const AI_SEARCH: Technology = {
     ],
     thinkTwice: [
       'A catalogue of a few dozen products, where good navigation beats any search engine',
-      'Product data so thin that retrieval would surface the gaps rather than fix them',
+      'Product data that is too thin for better search to help',
       'An expectation that GEO controls what an AI system says about you',
       'No baseline measurement, which makes the result unarguable in both directions',
       'A business hoping this replaces the technical SEO it has not done',
@@ -773,7 +773,7 @@ const AI_SEARCH: Technology = {
       body:
         'Search and content work for an engineering manufacturer, on a site built for discovery and enquiries.',
       context:
-        'From the engineering manufacturer build on the work record. It came from technical SEO, site structure and content, before any AI retrieval was involved, and it is quoted here as what search work produced rather than as an AI result.',
+        'From the engineering manufacturer project. It came from technical SEO, site structure and content, and not from AI.',
     },
     {
       label: 'Searches with no results',
@@ -846,7 +846,7 @@ const AI_SEARCH: Technology = {
     {
       href: '/services/generative-ai/',
       label: 'Generative AI integration, against the platform you are keeping',
-      note: 'Retrieval-grounded answers and semantic search, scoped to where they earn their place.',
+      note: 'AI search and assistants that answer from your own data.',
     },
     { href: '/ai-commerce/', label: 'AI commerce', note: 'Search alongside catalogue, ranking and operations.' },
     { href: '/ai-automation/', label: 'AI automation', note: 'Agents, retrieval and the workflows behind the catalogue.' },
@@ -1029,8 +1029,8 @@ const MAGENTO: Technology = {
     { name: 'Application', detail: 'The catalogue, pricing, workflow and approval model. This is what you are paying for.', tech: ['Magento 2', 'Adobe Commerce', 'Custom modules', 'PHP'] },
     { name: 'APIs', detail: 'How the front end and every other system reach the platform.', tech: ['GraphQL', 'REST', 'Message queues'] },
     { name: 'Cache and search', detail: 'Designed with the build, not added when the site gets slow.', tech: ['Varnish', 'Redis', 'Full-page cache', 'Elasticsearch / OpenSearch'] },
-    { name: 'Business systems', detail: 'The systems of record, behind an explicit contract rather than point-to-point scripts.', tech: ['ERP', 'PIM', 'CRM', 'OMS', 'Payments'] },
-    { name: 'Infrastructure', detail: 'Reproducible production environments rather than a server somebody configured once.', tech: ['AWS EC2', 'RDS', 'S3', 'Nginx', 'Auto-scaling'] },
+    { name: 'Business systems', detail: 'Your ERP and other systems, connected with clear rules.', tech: ['ERP', 'PIM', 'CRM', 'OMS', 'Payments'] },
+    { name: 'Infrastructure', detail: 'Hosting that can be rebuilt from its settings.', tech: ['AWS EC2', 'RDS', 'S3', 'Nginx', 'Auto-scaling'] },
     { name: 'AI', detail: 'Reads and writes through the same APIs, respecting the price and permission scope.', tech: ['Enrichment pipeline', 'Semantic search', 'Workflow automation'] },
   ],
 
@@ -1173,7 +1173,7 @@ const MAGENTO: Technology = {
     {
       href: '/services/magento-development/',
       label: 'Magento 2 development, once the platform question is settled',
-      note: 'Custom modules, multi-store architecture and B2B workflows, built rather than advised on.',
+      note: 'Custom modules, multi-store setups and B2B workflows.',
     },
     {
       href: '/services/adobe-commerce-development/',
@@ -1352,7 +1352,7 @@ const WOOCOMMERCE: Technology = {
   ],
 
   architecture: [
-    { name: 'Customer', detail: 'Usually arriving on an article rather than a product page, which is the whole point.', tech: ['Browser', 'Organic search'] },
+    { name: 'Customer', detail: 'Many arrive on an article first.', tech: ['Browser', 'Organic search'] },
     { name: 'Presentation', detail: 'A bespoke theme, with product and editorial templates designed as one system.', tech: ['WordPress theme', 'Block editor', 'PHP templates'] },
     { name: 'Application', detail: 'WordPress as the host, WooCommerce as the commerce layer inside it.', tech: ['WordPress', 'WooCommerce', 'Custom plugins'] },
     { name: 'Data', detail: 'Products, orders and content in the same database, which is the convenience and the ceiling.', tech: ['MySQL', 'Custom post types', 'WooCommerce tables'] },
@@ -1364,10 +1364,10 @@ const WOOCOMMERCE: Technology = {
   fit: {
     goodFit: [
       'Content is the growth channel and commerce follows it',
-      'A catalogue in the hundreds rather than the hundreds of thousands',
+      'A catalogue of hundreds of products',
       'Straightforward pricing without contract or approval logic',
       'A team already comfortable in WordPress',
-      'One system for pages and products is genuinely worth something',
+      'You want pages and products in one system',
     ],
     thinkTwice: [
       'Variant complexity, multi-currency or B2B pricing rules',
@@ -1654,11 +1654,11 @@ const WORDPRESS: Technology = {
   architecture: [
     { name: 'Reader', detail: 'Usually arriving from organic search onto a single page, not the homepage.', tech: ['Browser', 'Organic search', 'AI answer engines'] },
     { name: 'Presentation', detail: 'A bespoke theme built from patterns an editor can compose with.', tech: ['WordPress theme', 'Block editor', 'Block patterns'] },
-    { name: 'Application', detail: 'WordPress itself, plus only the plugins that earn their place.', tech: ['WordPress', 'Custom plugins', 'PHP'] },
+    { name: 'Application', detail: 'WordPress and only the plugins you need.', tech: ['WordPress', 'Custom plugins', 'PHP'] },
     { name: 'Content model', detail: 'The part that decides whether the site has a shape or a pile of pages.', tech: ['Custom post types', 'Taxonomies', 'Structured fields'] },
-    { name: 'Delivery', detail: 'Caching at the server rather than inside PHP, with an image pipeline in front.', tech: ['Nginx', 'Page cache', 'Object cache', 'CDN'] },
+    { name: 'Delivery', detail: 'Caching on the server, with optimised images.', tech: ['Nginx', 'Page cache', 'Object cache', 'CDN'] },
     { name: 'Infrastructure', detail: 'Provisioned for the workload and rebuildable from configuration.', tech: ['AWS EC2', 'RDS', 'S3', 'Backups'] },
-    { name: 'Structure', detail: 'What makes the same content legible to a machine that answers rather than lists.', tech: ['Schema.org', 'llms.txt', 'Semantic HTML'] },
+    { name: 'Structure', detail: 'Helps AI tools read and quote your content.', tech: ['Schema.org', 'llms.txt', 'Semantic HTML'] },
   ],
 
   fit: {
@@ -1670,9 +1670,9 @@ const WORDPRESS: Technology = {
       'A budget where platform licence cost matters',
     ],
     thinkTwice: [
-      'Commerce is the business rather than a section of the site',
+      'Selling is the main purpose of your site',
       'Nobody will own updates, backups and the security posture',
-      'The requirement is really an application rather than a site',
+      'You need an application more than a website',
       'Complex user accounts, permissions or transactional workflow',
       'A team that wants a page builder and no content model',
     ],
@@ -1694,7 +1694,7 @@ const WORDPRESS: Technology = {
       'A well-planned WordPress site is cheap to run and gives your editors a lot of control. The same site built up from plugins over three years is slower and harder to maintain. The difference is in the planning.',
     links: [
       { href: '/woocommerce/', label: 'WooCommerce, when the store becomes part of the job' },
-      { href: '/shopify/', label: 'Shopify, when selling is the business rather than a section' },
+      { href: '/shopify/', label: 'Shopify, when selling is your main business' },
       { href: '/ai-search/', label: 'AI search and GEO for a content library' },
     ],
   },
@@ -1775,7 +1775,7 @@ const WORDPRESS: Technology = {
     {
       href: '/services/custom-module-development/',
       label: 'Plugins written against the documented extension points',
-      note: 'So an upgrade is a Tuesday rather than a project.',
+      note: 'So upgrades become routine.',
     },
     {
       href: '/services/ecommerce-maintenance/',
@@ -1784,7 +1784,7 @@ const WORDPRESS: Technology = {
     },
     { href: '/woocommerce/', label: 'WooCommerce', note: 'When the content site needs to sell.' },
     { href: '/ai-search/', label: 'AI search and GEO', note: 'Being cited when the answer arrives before the link.' },
-    { href: '/shopify/', label: 'Shopify', note: 'If selling is the business rather than a section of the site.' },
+    { href: '/shopify/', label: 'Shopify', note: 'If selling is your main business.' },
     { href: '/headless-commerce/', label: 'Headless commerce', note: 'Next.js in front, WordPress behind.' },
     { href: '/ai-automation/', label: 'AI automation', note: 'Editorial and operational workflow.' },
     { href: '/digital-transformation/', label: 'Digital transformation', note: 'When the website is one part of a larger stack.' },
@@ -1945,11 +1945,11 @@ const HEADLESS: Technology = {
   architecture: [
     { name: 'Customer', detail: 'Web, app, kiosk or marketplace, all consuming the same catalogue and pricing.', tech: ['Browser', 'Native app', 'Feeds'] },
     { name: 'Front end', detail: 'Its own application with its own release cycle. This independence is the entire product.', tech: ['Next.js', 'React', 'Design system'] },
-    { name: 'Rendering and cache', detail: 'Static, incremental or server rendered per route, with invalidation designed rather than discovered.', tech: ['ISR', 'Edge cache', 'CDN'] },
+    { name: 'Rendering and cache', detail: 'Each page is built in advance, refreshed or created per visitor, with clear cache rules.', tech: ['ISR', 'Edge cache', 'CDN'] },
     { name: 'API layer', detail: 'The contract. Where it is ambiguous, bugs appear under load.', tech: ['GraphQL', 'Storefront API', 'REST', 'BFF'] },
     { name: 'Commerce platform', detail: 'Still owns catalogue, pricing, cart and orders. Headless does not remove it.', tech: ['Magento', 'Shopify', 'PWA Studio', 'Hydrogen'] },
-    { name: 'Composable services', detail: 'Content, search and payments as peers rather than nested inside the platform.', tech: ['Headless CMS', 'Search service', 'Payments'] },
-    { name: 'AI', detail: 'Another consumer of the same API boundary, which is why it is cheaper to add here.', tech: ['Retrieval', 'Recommendations', 'Edge personalisation'] },
+    { name: 'Composable services', detail: 'Content, search and payments as separate services.', tech: ['Headless CMS', 'Search service', 'Payments'] },
+    { name: 'AI', detail: 'Uses the same API, so it is easier to add.', tech: ['Retrieval', 'Recommendations', 'Edge personalisation'] },
   ],
 
   fit: {
@@ -2566,9 +2566,9 @@ const AI_AUTOMATION: Technology = {
   architecture: [
     { name: 'Trigger', detail: 'What starts the process: an order, a document, a schedule, a threshold.', tech: ['Webhooks', 'Queues', 'Schedulers'] },
     { name: 'Orchestration', detail: 'The workflow itself, where the sequence and the branching live.', tech: ['n8n', 'Workflow engine', 'State machine'] },
-    { name: 'Reasoning', detail: 'Used only where the input is genuinely unstructured. Most steps skip this tier.', tech: ['LLM APIs', 'Classification', 'Extraction'] },
+    { name: 'Reasoning', detail: 'Used only where the input has no fixed format. Most steps do not need it.', tech: ['LLM APIs', 'Classification', 'Extraction'] },
     { name: 'Retrieval', detail: 'Grounding answers in real documents, with provenance attached.', tech: ['Vector index', 'RAG', 'Citations'] },
-    { name: 'Tools', detail: 'What the automation is permitted to do, enumerated rather than implied.', tech: ['MCP', 'Platform APIs', 'Scoped credentials'] },
+    { name: 'Tools', detail: 'A clear list of what the automation may do.', tech: ['MCP', 'Platform APIs', 'Scoped credentials'] },
     { name: 'Checkpoint', detail: 'Where a person approves before anything commits. Designed in, never added later.', tech: ['Review queue', 'Approval model'] },
     { name: 'Systems of record', detail: 'The platforms that hold the truth after the process finishes.', tech: ['ERP', 'CRM', 'Commerce platform'] },
   ],
@@ -2582,7 +2582,7 @@ const AI_AUTOMATION: Technology = {
       'A measurable baseline: hours, cycle time, error rate',
     ],
     thinkTwice: [
-      'A process that should be removed rather than automated',
+      'A process you no longer need',
       'Judgement required on every instance',
       'No appetite for a human checkpoint on financial actions',
       'Low volume, where a checklist outperforms a pipeline',
@@ -2623,7 +2623,7 @@ const AI_AUTOMATION: Technology = {
       body:
         'Five-level approvals for development, B2B orders, quotes and vendor management, using fixed rules.',
       context:
-        'From a high-traffic B2B commerce platform on Magento 2. This was deterministic workflow automation with no model involved. It appears on an AI automation page because it is the honest benchmark: this is what the simpler technology achieved, and it is the bar anything more complicated has to clear.',
+        'From a busy B2B platform on Magento 2. It used fixed rules and no AI, which shows how much simple automation can do.',
     },
     {
       metric: '40%',
@@ -2873,12 +2873,12 @@ const DIGITAL_TRANSFORMATION: Technology = {
   ],
 
   architecture: [
-    { name: 'Current state', detail: 'Measured rather than described: what it costs to run and what it blocks.', tech: ['Cost-to-run analysis', 'Incident data', 'Change logs'] },
-    { name: 'Process', detail: 'Redesigned first, because the architecture should serve the process rather than preserve it.', tech: ['Workflow model', 'Approval chains', 'Roles'] },
+    { name: 'Current state', detail: 'What it costs to run and what it holds back.', tech: ['Cost-to-run analysis', 'Incident data', 'Change logs'] },
+    { name: 'Process', detail: 'Improved first, so the new system fits the way you want to work.', tech: ['Workflow model', 'Approval chains', 'Roles'] },
     { name: 'Boundaries', detail: 'Explicit contracts between systems, with the system of record named per field.', tech: ['API contracts', 'Versioning', 'Event streams'] },
     { name: 'Target platform', detail: 'Chosen against the constraints, not the feature list.', tech: ['Commerce platform', 'ERP', 'CMS'] },
     { name: 'Migration', detail: 'Phased by risk, rehearsed, and reversible for as long as possible.', tech: ['Data mapping', 'Redirect mapping', 'Rollback plan'] },
-    { name: 'Infrastructure', detail: 'Reproducible from configuration rather than assembled by hand.', tech: ['AWS', 'Containers', 'CI pipelines'] },
+    { name: 'Infrastructure', detail: 'Set up so it can be rebuilt easily.', tech: ['AWS', 'Containers', 'CI pipelines'] },
     { name: 'Operations', detail: 'What the business is left running once the programme ends.', tech: ['Monitoring', 'Automation', 'Documentation'] },
   ],
 
@@ -3466,7 +3466,7 @@ const NEXTJS: Technology = {
 
   fit: {
     goodFit: [
-      'Front-end work genuinely blocked behind commerce releases',
+      'Storefront work keeps waiting for platform releases',
       'One commerce backend serving more than one channel',
       'An experience the platform theme cannot express',
       'A team that will own rendering and caching afterwards',
@@ -3518,7 +3518,7 @@ const NEXTJS: Technology = {
       label: 'This site runs on Next.js',
       body:
         'yuvrajraulji.com is a static Next.js site with its own fonts, sized images and pages built in advance. It is my own site and not a client project.',
-      context: 'Verifiable directly, rather than reported.',
+      context: 'You can check it yourself.',
     },
   ],
   outcomesNote:

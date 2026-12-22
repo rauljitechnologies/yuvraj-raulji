@@ -146,7 +146,7 @@ export default function Certifications() {
               <Lines
                 as="h2"
                 id="generative-ai-title"
-                lines={['Generative AI,', 'applied rather than admired.']}
+                lines={['Generative AI,', 'in practice.']}
               />
               <Rise delay={0.16}>
                 <p className="m-0 mt-head max-w-[58ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
@@ -202,7 +202,7 @@ export default function Certifications() {
         <Shell>
           <Marker label="The full record" />
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
-            <Lines as="h2" id="all-title" lines={['Everything', 'on the record.']} />
+            <Lines as="h2" id="all-title" lines={['All', 'certifications.']} />
             <Rise delay={0.12}>
               <p className="m-0 max-w-[54ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                 {CERTS.verificationNote}
@@ -252,7 +252,7 @@ export default function Certifications() {
         <Shell>
           <Marker label="Questions" />
           <div className="mb-grid">
-            <Lines as="h2" id="questions-title" lines={['Straight', 'answers.']} />
+            <Lines as="h2" id="questions-title" lines={['Questions about', 'certifications.']} />
           </div>
           <dl className="m-0 border-t border-line">
             {CERTS.faqs.map((q, i) => (

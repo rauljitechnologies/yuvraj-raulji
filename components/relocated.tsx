@@ -145,7 +145,7 @@ export function OperationsProblems() {
       <Container>
         <SectionHeading
           id="operations-title"
-          eyebrow="Where automation earns its place"
+          eyebrow="Where automation helps"
           emphasis="a model."
           intro="Three problems that look like software problems and are usually process problems wearing"
         >
@@ -265,7 +265,7 @@ export function WhyWorkWithMe() {
           id="why-me-title"
           eyebrow="Why work with me"
           emphasis="behind the position."
-          intro="Nine reasons, each with the specific thing behind it rather than the claim on its own."
+          intro="Nine reasons, with the facts behind each one."
         >
           The reasons
         </SectionHeading>

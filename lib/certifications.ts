@@ -41,7 +41,7 @@ export const CERTS = {
   eyebrow: 'Verified credentials',
   h1: ['Certifications', { text: '& continuing study.', accent: true }],
   lede:
-    'The credential record, newest first. The Generative AI certification completed in November 2026 is the most recent, and it is the one that changed what I build rather than only what I know.',
+    'My certifications, newest first. The latest is in Generative AI, completed in November 2026.',
 
   title: 'Certifications | Yuvraj Raulji, Generative AI & Magento',
   description:
@@ -79,28 +79,28 @@ export const CERTS = {
     name: 'Generative AI Certification',
     completed: 'Completed November 2026',
     body:
-      'A structured programme across the applied end of generative AI: how large language models behave, how to ground them in your own data, how to write prompts that hold up in production, and how to put the result into a workflow that runs without a person in the loop.',
+      'A structured programme on using generative AI in practice: how language models work, how to connect them to your own data, how to write reliable prompts and how to build them into a workflow.',
     /** The syllabus, which is what makes the credential legible. */
     topics: [
       {
         name: 'Generative AI',
-        body: 'Model families, what each is good at, and where a generative approach is the wrong tool.',
+        body: 'The main types of model, what each is good at and when not to use one.',
       },
       {
         name: 'LLM concepts',
-        body: 'Context windows, tokenisation, temperature and the failure modes that follow from each.',
+        body: 'Context windows, tokens, temperature and the mistakes each can cause.',
       },
       {
         name: 'Retrieval-augmented generation',
-        body: 'Grounding a model in a private corpus: chunking, embeddings, retrieval quality and citation.',
+        body: 'Letting a model answer from your own documents and show its sources.',
       },
       {
         name: 'Prompt engineering',
-        body: 'Structuring instructions so output is consistent enough to depend on rather than merely impressive once.',
+        body: 'Writing instructions that give consistent results.',
       },
       {
         name: 'AI workflow automation',
-        body: 'Wiring models into real operational flows with n8n, including the human review step.',
+        body: 'Connecting models to real tasks with n8n, with a person checking the result.',
       },
     ],
     /**
@@ -108,7 +108,7 @@ export const CERTS = {
      * November 2026, so it cannot be credited for work that predates it.
      */
     applied:
-      'The certification is recent, so the honest statement is that it formalised and extended work already underway rather than started it: catalogue content generation, support and sales assistants grounded in a product catalogue, and automation of the operational steps around a commerce platform.',
+      'The certification is recent and builds on work I had already started: product content, assistants that use a product catalogue, and automating repeated tasks around a store.',
   },
 
   /** The full record, newest first, straight from lib/site.ts. */
@@ -123,12 +123,12 @@ export const CERTS = {
    * page shows a link only where one exists.
    */
   verificationNote:
-    'Where a credential has a public verification page, the entry links to it. Where it does not, there is no link rather than a dead one. Originals are available on request.',
+    'If a certificate has a public verification page, you will find the link here. For the others, I can send the original on request.',
 
   faqs: [
     {
       q: 'What does the IBM and AcceleratorX Generative AI certification cover?',
-      a: 'Five areas: generative AI and model selection, LLM concepts including context and tokenisation, retrieval-augmented generation for grounding a model in private data, prompt engineering for consistent production output, and AI workflow automation. It is applied rather than theoretical.',
+      a: 'Five areas: generative AI and choosing models, how language models work, retrieval-augmented generation (RAG), prompt engineering and AI workflow automation. The focus is on practical use.',
     },
     {
       q: 'When was it completed?',
@@ -136,7 +136,7 @@ export const CERTS = {
     },
     {
       q: 'Can I verify these credentials?',
-      a: 'The Coursera entries carry public verification links and those are on this page. The others do not have a public verification page, so no link is shown for them; I can send the original documents on request.',
+      a: 'The Coursera certificates have public verification links on this page. The others do not have one, so I can send you the original documents.',
     },
   ],
 } as const;

@@ -90,7 +90,7 @@ export default function RemoteWork() {
         <Shell>
           <Marker label="How it works" />
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.4fr]">
-            <Lines as="h2" id="how-title" lines={['Remote, and', 'actually practised.']} />
+            <Lines as="h2" id="how-title" lines={['How remote work', 'runs with me.']} />
             <Rise delay={0.12}>
               <p className="m-0 flex items-center gap-3.5">
                 <span
@@ -114,7 +114,7 @@ export default function RemoteWork() {
         <Shell>
           <Marker label="The practical half" />
           <div className="mb-grid">
-            <Lines as="h2" id="logistics-title" lines={['Answered upfront,', 'so it costs no email.']} />
+            <Lines as="h2" id="logistics-title" lines={['Time zone, tools', 'and languages.']} />
           </div>
 
           <dl className="m-0 grid gap-x-12 border-t border-line sm:grid-cols-2">
@@ -143,8 +143,7 @@ export default function RemoteWork() {
             <Lines as="h2" id="engagement-title" lines={['Seven ways', 'to work together.']} />
             <Rise delay={0.12}>
               <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                You do not have to pick one. Describe the work and I will tell you which fits,
-                including when the cheapest option is the right one.
+                You do not have to choose now. Tell me about the work and I will suggest the one that fits.
               </p>
               <div className="mt-item">
                 <Btn href="/pricing/" variant="ghost">
@@ -251,11 +250,10 @@ export default function RemoteWork() {
         <Shell>
           <Marker label="Starting a project" />
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
-            <Lines as="h2" id="start-title" lines={['Four steps,', 'no charge for any.']} />
+            <Lines as="h2" id="start-title" lines={['Four steps', 'to get started.']} />
             <Rise delay={0.12}>
               <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                No follow-up sequence afterwards either. If the scope says you do not need the
-                work, that is the end of it.
+                The call and the written scope are free, and you will not get a series of follow-up emails.
               </p>
             </Rise>
           </div>
@@ -305,7 +303,7 @@ export default function RemoteWork() {
       {/* ── 07 Not a fit ─────────────────────────────────────────── */}
       <Section id="not-a-fit" labelledBy="not-a-fit-title">
         <Shell>
-          <Marker label="Where I am not the answer" />
+          <Marker label="Not a good fit" />
           <div className="grid gap-x-12 gap-y-grid lg:grid-cols-[1fr_1.25fr]">
             <Lines as="h2" id="not-a-fit-title" lines={['What I am', 'not right for.']} />
             <ul className="m-0 grid list-none gap-item p-0">
@@ -327,7 +325,7 @@ export default function RemoteWork() {
         <Shell>
           <Marker label="Questions" />
           <div className="mb-grid">
-            <Lines as="h2" id="questions-title" lines={['Straight', 'answers.']} />
+            <Lines as="h2" id="questions-title" lines={['Questions about', 'remote work.']} />
           </div>
 
           {/* Open text, not an accordion. The FAQPage markup is only
@@ -358,8 +356,7 @@ export default function RemoteWork() {
             <Lines as="h2" id="contact-title" lines={REMOTE.finalHeadline} />
             <Rise delay={0.14}>
               <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                Describe what you are building or fixing and you get a written scope and a figure,
-                usually within a few days of a short call.
+                Tell me what you want to build or fix. You get a written scope and a price, usually within a few days of a short call.
               </p>
               <div className="mt-block flex flex-wrap gap-3 sm:gap-4">
                 <Btn href="/contact/" variant="primary">

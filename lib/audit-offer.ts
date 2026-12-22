@@ -40,10 +40,10 @@ export interface AuditItem {
 }
 
 export const AUDIT = {
-  eyebrow: 'Diagnostic engagement',
-  h1: ['eCommerce Technical Audit', 'what is wrong, in writing.'],
+  eyebrow: 'Technical audit',
+  h1: ['eCommerce Technical Audit', 'with a clear plan to fix it.'],
   lede:
-    'A fixed-scope technical review of a live store, delivered as a written document with findings ordered by what they are costing you. It is deliberately a small piece of work, it ends with a recommendation rather than a proposal, and the recommendation is occasionally that you do not need the project you were about to commission.',
+    'I check your live store and give you a written report, with the most important problems first. The scope is fixed, and the report ends with a recommendation. Sometimes that is to do nothing, or something smaller than you had planned.',
   cta: 'Request an audit',
   title: 'eCommerce Technical Audit | Yuvraj Raulji',
   description:
@@ -76,114 +76,114 @@ export const AUDIT = {
   quickAnswer: {
     question: 'What does an eCommerce technical audit include?',
     answer:
-      'A review of the parts of a store that decide whether it performs: the platform architecture and data model, page and checkout performance on real devices, the checkout and search journeys, the integrations that carry orders and stock, the analytics you are making decisions from, and crawlability and indexation. The output is a written document listing what is wrong, what it is plausibly costing, and what to do in what order. It is not a proposal, and about a third of the findings are usually things a business can fix without hiring anyone.',
+      'An eCommerce technical audit checks the parts of your store that affect sales: the platform and product data, speed on real devices, checkout and search, integrations, analytics, and how well search engines can read your site. You get a written report that shows what is wrong, why it matters and what to fix first. Some of the fixes are usually simple enough for your own team.',
     bestFor: [
-      'Revenue flat while traffic is not',
-      'A replatforming proposal you cannot independently evaluate',
-      'A store nobody has technically owned for a while',
+      'You have traffic but sales are flat',
+      'You have a proposal for a new platform and cannot check it',
+      'Nobody has looked after the technical side for a while',
     ],
   },
 
   covers: [
     {
-      title: 'Architecture and data model',
+      title: 'Platform and product data',
       body:
-        'Whether the catalogue, attribute and store structure matches how the business actually trades, and where it will stop scaling.',
+        'Whether your catalogue, attributes and stores are set up for the way you sell, and what may cause trouble as you grow.',
     },
     {
-      title: 'Performance, on field data',
+      title: 'Speed for real visitors',
       body:
-        'Core Web Vitals from real devices rather than a lab score, the caching layers, and the front-end weight accumulated over years of additions.',
+        'Core Web Vitals from real devices, caching, and scripts that have been added over the years.',
     },
     {
-      title: 'Checkout and conversion path',
+      title: 'Checkout',
       body:
-        'Where people leave, which steps are doing damage, and which of the usual suspects are actually the problem on this store rather than in general.',
+        'Where people leave and what is causing it on your store.',
     },
     {
       title: 'Integrations',
       body:
-        'ERP, PIM, CRM, OMS and fulfilment: what the source of truth is per field, what fails silently, and what nobody is reconciling.',
+        'ERP, PIM, CRM and delivery systems: which one owns each field, what fails without anyone noticing, and what nobody checks.',
     },
     {
-      title: 'Analytics you can trust',
+      title: 'Analytics',
       body:
-        'Whether the numbers being used to make decisions are correct. Double counting, missing conversions and untracked steps are common and quietly expensive.',
+        'Whether your numbers are right. Double counting and missing sales are common.',
     },
     {
-      title: 'Crawlability, indexation and structure',
+      title: 'SEO structure',
       body:
-        'Whether search engines can read the catalogue, and whether the URL, canonical and structured data decisions are working or fighting each other.',
+        'Whether search engines can read your catalogue, and whether URLs, canonicals and structured data are set up correctly.',
     },
   ] as readonly AuditItem[],
 
   deliverables: [
     {
-      title: 'A written findings document',
+      title: 'A written report',
       body:
-        'Every finding with its current state, why it matters commercially, and a specific recommendation. Written to be read by the person who owns the P&L and actioned by a technical team.',
+        'Each problem, why it matters to your business and what to do about it. It is written for business owners and for the technical team.',
     },
     {
-      title: 'A priority order',
+      title: 'A priority list',
       body:
-        'Ranked by the combination of business impact and effort, so the list can be worked from the top rather than argued about.',
+        'Sorted by how much each fix helps and how much work it takes, so you can start at the top.',
     },
     {
-      title: 'A walkthrough conversation',
+      title: 'A call to go through it',
       body:
-        'A call to go through it, challenge it and decide what happens next. Bring whoever will do the work.',
+        'Ask questions and decide what happens next. Bring the people who will do the work.',
     },
     {
-      title: 'An honest verdict on the platform',
+      title: 'A clear view of your platform',
       body:
-        'Including when the platform is fine and the problem is elsewhere, which is a common and unwelcome finding.',
+        'Whether it suits you, including when the platform is fine and the problem is somewhere else.',
     },
   ] as readonly AuditItem[],
 
   notFor: [
     {
-      title: 'A store that has not launched',
+      title: 'Your store is not live yet',
       body:
-        'There is nothing to measure. That conversation is an architecture review before the build, which is a different and cheaper piece of work.',
+        'There is nothing to measure yet. A review of the plan before you build is a different job and costs less.',
     },
     {
-      title: 'A business that has already decided',
+      title: 'You have already decided',
       body:
-        'If the platform decision is made and the budget is committed, an audit is a formality. Spend the money on the delivery instead.',
+        'If the platform and budget are agreed, spend the money on the project.',
     },
     {
-      title: 'Anyone wanting a number to justify a decision',
+      title: 'You want proof for a decision',
       body:
-        'The findings go where the evidence goes. If the honest answer contradicts the plan, that is what the document will say.',
+        'The report says what I find, even if it does not match your plan.',
     },
   ] as readonly AuditItem[],
 
   faqs: [
     {
       q: 'What does an eCommerce technical audit include?',
-      a: 'Architecture and data model, performance on real device data, the checkout and search journeys, the integrations carrying orders and stock, the analytics behind your decisions, and crawlability and indexation. The output is a written, prioritised document rather than a call.',
+      a: 'The platform and product data, speed on real devices, checkout and search, integrations, analytics and SEO structure. You get a written report with the most important problems first.',
     },
     {
       q: 'How is this different from a free consultation?',
-      a: 'A consultation is a conversation and produces an opinion. An audit is a piece of work and produces a document you keep, which your team can action whether or not anything else follows. It also ends with a recommendation rather than a proposal.',
+      a: 'A consultation is a conversation. An audit is a piece of work, and you keep the report. Your team can use it whether or not we work together afterwards.',
     },
     {
       q: 'What access do you need?',
-      a: 'Read access to the platform admin and analytics, and a conversation with whoever knows the integrations. Nothing is changed on the store during an audit.',
+      a: 'Read access to your store admin and analytics, and a talk with someone who knows your integrations. I do not change anything on your store during an audit.',
     },
     {
       q: 'Will this turn into a sales pitch?',
-      a: 'The document ends with what to do, not with what to buy. A reasonable proportion of findings are usually things an in-house team can fix without hiring anyone, and those are marked as such.',
+      a: 'No. The report tells you what to do, and it marks the fixes your own team can handle.',
     },
     {
       q: 'Which platforms can be audited?',
-      a: 'Magento 2 and Adobe Commerce, Shopify and Shopify Plus, WooCommerce, and headless storefronts. The commerce questions are largely the same across them; the mechanics differ.',
+      a: 'Magento 2, Adobe Commerce, Shopify, Shopify Plus, WooCommerce and headless storefronts.',
     },
     {
       q: 'What if the audit finds nothing serious?',
-      a: 'That is a valid and useful outcome, and it gets written up as plainly as any other. Knowing the platform is sound redirects the conversation to where the problem actually is, which is usually merchandising, acquisition or pricing.',
+      a: 'Then I tell you so in the report. It is useful to know, because you can look for the problem in your products, marketing or prices.',
     },
   ] as readonly AuditFaq[],
 
-  finalHeadline: ['Know what is wrong', 'before you spend on fixing it.'],
+  finalHeadline: ['Find the problem', 'before you pay to fix it.'],
 } as const;

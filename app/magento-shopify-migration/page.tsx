@@ -157,21 +157,21 @@ export default function MagentoShopifyMigration() {
       <SignalSection
         id="to-shopify"
         marker="Toward Shopify"
-        lines={['Three signals that', 'the move would pay.']}
+        lines={['Three signs that', 'Shopify fits better.']}
         items={MIGRATION.toShopify}
       />
 
       <SignalSection
         id="to-magento"
         marker="Toward Magento"
-        lines={['And three that point', 'the other way.']}
+        lines={['Three signs that', 'Magento fits better.']}
         items={MIGRATION.toMagento}
       />
 
       <SignalSection
         id="stay"
         marker="Neither"
-        lines={['Three reasons to migrate', 'that are not reasons.']}
+        lines={['Three problems a move', 'will not fix.']}
         items={MIGRATION.stayPut}
       />
 
@@ -182,7 +182,7 @@ export default function MagentoShopifyMigration() {
             <Lines
               as="h2"
               id="transfers-title"
-              lines={['Six things transfer,', 'and none of them cleanly.']}
+              lines={['What moves,', 'and what needs care.']}
             />
           </div>
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
@@ -200,7 +200,7 @@ export default function MagentoShopifyMigration() {
             <Lines
               as="h2"
               id="process-title"
-              lines={['Six steps, and the first one', 'can end the project.']}
+              lines={['Six steps from', 'decision to launch.']}
             />
           </div>
           <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
@@ -231,13 +231,12 @@ export default function MagentoShopifyMigration() {
             <Lines
               as="h2"
               id="boundary-title"
-              lines={['This page is the decision.', 'The delivery is next door.']}
+              lines={['Read more about', 'each platform.']}
             />
           </div>
           <Rise>
             <p className={`m-0 max-w-[62ch] ${BODY}`}>
-              Once the direction is settled, the work itself is written up per platform rather than
-              per pairing, because the mechanics differ far more than the decision does.
+              When you know which way to go, these pages explain the work on each platform.
             </p>
           </Rise>
           <Rise delay={0.12} className="mt-block flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-10">
@@ -281,9 +280,7 @@ export default function MagentoShopifyMigration() {
           />
           <Rise delay={0.16} className="mt-block max-w-[62ch]">
             <p className={`m-0 ${BODY}`}>
-              Bring the symptom driving the conversation and what it is costing. Thirty minutes is
-              usually enough to say whether the platform is the problem, and that answer is
-              occasionally that it is not.
+              Tell me what is going wrong and what it costs you. A 30-minute call is usually enough to see whether the platform is the problem.
             </p>
           </Rise>
           <Rise delay={0.24} className="mt-block flex flex-wrap gap-3 sm:gap-4">

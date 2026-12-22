@@ -122,7 +122,7 @@ export default function EcommerceAudit() {
         <Shell>
           <Marker label="What it covers" />
           <div className="mb-head">
-            <Lines as="h2" id="covers-title" lines={['Six areas, and the one', 'nobody expects.']} />
+            <Lines as="h2" id="covers-title" lines={['Six areas', 'I check.']} />
           </div>
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
             {AUDIT.covers.map((c) => (
@@ -131,8 +131,7 @@ export default function EcommerceAudit() {
           </ul>
           <Rise delay={0.2} className="mt-block">
             <p className={`m-0 max-w-[62ch] ${BODY}`}>
-              The unexpected one is analytics. A surprising number of stores are being steered by
-              numbers that are wrong, and every decision made from them inherits the error.
+              Analytics is on the list because wrong numbers lead to wrong decisions.
             </p>
           </Rise>
         </Shell>
@@ -143,7 +142,7 @@ export default function EcommerceAudit() {
         <Shell>
           <Marker label="What arrives" />
           <div className="mb-head">
-            <Lines as="h2" id="deliverables-title" lines={['A document you keep,', 'not a conversation you had.']} />
+            <Lines as="h2" id="deliverables-title" lines={['What you get', 'at the end.']} />
           </div>
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
             {AUDIT.deliverables.map((d) => (
@@ -157,7 +156,7 @@ export default function EcommerceAudit() {
         <Shell>
           <Marker label="When not to" />
           <div className="mb-head">
-            <Lines as="h2" id="not-title" lines={['Three times this', 'is the wrong purchase.']} />
+            <Lines as="h2" id="not-title" lines={['When you do not', 'need an audit.']} />
           </div>
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
             {AUDIT.notFor.map((n) => (
@@ -180,7 +179,7 @@ export default function EcommerceAudit() {
         <Shell>
           <Marker label="Straight answers" />
           <div className="mb-head">
-            <Lines as="h2" id="faq-title" lines={['What people ask', 'before commissioning one.']} />
+            <Lines as="h2" id="faq-title" lines={['Questions about', 'the audit.']} />
           </div>
           <dl className="m-0 grid gap-px border border-line bg-line md:grid-cols-2">
             {AUDIT.faqs.map((f) => (
@@ -205,8 +204,7 @@ export default function EcommerceAudit() {
           />
           <Rise delay={0.16} className="mt-block max-w-[62ch]">
             <p className={`m-0 ${BODY}`}>
-              Send the store URL, the platform and the symptom that prompted this. I will say
-              whether an audit is the right thing before either of us scopes one.
+              Send me your store’s address, the platform and what is worrying you. I will tell you whether an audit is the right step.
             </p>
           </Rise>
           <Rise delay={0.24} className="mt-block flex flex-wrap gap-3 sm:gap-4">

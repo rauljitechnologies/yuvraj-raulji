@@ -161,7 +161,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
           /work/ intro says the six are for. */}
       <Section id="approach" labelledBy="approach-title">
         <Shell>
-          <Head label="The approach" id="approach-title" lines={['The decision', 'inside it.']} />
+          <Head label="The approach" id="approach-title" lines={['What we', 'decided.']} />
           <Rise>
             <p className={`m-0 max-w-[70ch] ${BODY}`}>{study.approach}</p>
           </Rise>
@@ -197,7 +197,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {study.role ? (
         <Section id="role" labelledBy="role-title">
           <Shell>
-            <Head label="My role" id="role-title" lines={['What was', 'mine.']} />
+            <Head label="My role" id="role-title" lines={['What I', 'did.']} />
             <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
               {study.role}
             </p>
@@ -208,7 +208,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {study.implementation?.length ? (
         <Section id="implementation" labelledBy="implementation-title">
           <Shell>
-            <Head label="Implementation" id="implementation-title" lines={['The calls,', 'and what they cost.']} />
+            <Head label="Implementation" id="implementation-title" lines={['Decisions and', 'their trade-offs.']} />
             <ul className="m-0 grid list-none gap-2.5 p-0">
               {study.implementation.map((x) => (
                 <li
@@ -245,24 +245,20 @@ export function CasePage({ study }: { study: CaseStudy }) {
           reason it is credible there. */}
       <Section id="outcome" labelledBy="outcome-title">
         <Shell>
-          <Head label="Outcome" id="outcome-title" lines={['What changed,', 'and what is not claimed.']} />
+          <Head label="Outcome" id="outcome-title" lines={['What', 'changed.']} />
           {study.outcome ? (
             <Rise>
               <p className="m-0 font-manrope text-[clamp(26px,3vw,42px)] font-semibold leading-[1.1] tracking-[-0.03em] text-accent-bright">
                 {study.outcome}
               </p>
               <p className={`m-0 mt-6 max-w-[62ch] ${BODY}`}>
-                This is the one engagement of the six with a published measured result, which is
-                why it is the only one showing a number.
+                These figures were measured on this project.
               </p>
             </Rise>
           ) : (
             <Rise>
               <p className={`m-0 max-w-[68ch] ${BODY}`}>
-                No measured result is published for this build. One of the six has one, and it is
-                the only one that shows a figure. The rest say what was built and stop there,
-                which is less impressive and considerably more useful than five plausible
-                percentages.
+                There is no published figure for this project, so this page describes what was built.
               </p>
             </Rise>
           )}
@@ -274,7 +270,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
           guessed from the technology tags. */}
       <Section id="related" labelledBy="related-title">
         <Shell>
-          <Head label="Related" id="related-title" lines={['The thinking', 'behind it.']} />
+          <Head label="Related" id="related-title" lines={['Related', 'reading.']} />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
             {study.related.map((r, i) => (
               <li key={r.href} className="bg-[var(--bg)]">
@@ -318,7 +314,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {/* ── 09 The other builds ─────────────────────────────────── */}
       <Section id="more" labelledBy="more-title">
         <Shell>
-          <Head label="More work" id="more-title" lines={['The other', 'builds.']} />
+          <Head label="More work" id="more-title" lines={['Other', 'projects.']} />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
             {others.map((c, i) => (
               <li key={c.id} className="bg-[var(--bg)]">
@@ -343,13 +339,11 @@ export function CasePage({ study }: { study: CaseStudy }) {
           <Lines
             as="h2"
             id="next-title"
-            lines={accentLastLine(['Have a problem', 'shaped like this one?'])}
+            lines={accentLastLine(['Have a', 'similar problem?'])}
           />
           <Rise delay={0.16} className="mt-block max-w-[62ch]">
             <p className={`m-0 ${BODY}`}>
-              Describe what is in front of you and what it is costing. Thirty minutes is usually
-              enough to name the decision underneath it, and that conversation occasionally ends
-              with me saying you do not need the project.
+              Tell me about the problem and what it costs you. A 30-minute call is usually enough to find the next step, and I will tell you if you do not need a project.
             </p>
             {/* A case study is read by someone checking whether their own problem
                 has been solved before, which is the closest thing on this site to

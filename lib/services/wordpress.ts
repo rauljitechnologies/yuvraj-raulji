@@ -72,7 +72,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       body:
         'This page is about your website: content, templates, plugins and hosting. If your question is about products or checkout, see WooCommerce consulting.',
       href: '/woocommerce/consulting/',
-      label: 'WooCommerce consulting, for the store rather than the site',
+      label: 'WooCommerce consulting, for your store',
     },
 
     problems: [
@@ -200,7 +200,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/woocommerce/consulting/',
-        label: 'WooCommerce consulting, for the store rather than the site',
+        label: 'WooCommerce consulting, for your store',
         note: 'Catalogue, checkout and the commerce plugin layer.',
       },
       {
@@ -226,7 +226,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       {
         href: '/services/custom-module-development/',
         label: 'Plugins built against the documented extension points',
-        note: 'The difference between an upgrade that is a Tuesday and one that is a project.',
+        note: 'Regular updates that stay small.',
       },
     ],
     finalHeadline: ['Rebuild, or fix', 'what is already there?'],
@@ -418,7 +418,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       {
         href: '/insights/magento2-seo-technical-audit/',
         label: 'The technical SEO audit framework, applied to a move',
-        note: 'Redirects, canonicals and crawl budget, checked rather than assumed.',
+        note: 'Redirects, canonicals and crawling.',
       },
       {
         href: '/insights/aws-magento2-server-setup/',
@@ -630,7 +630,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       {
         href: '/services/performance-optimization/',
         label: 'Performance optimisation as its own engagement',
-        note: 'Server response, queries, cache hit rate and third-party scripts, measured rather than guessed.',
+        note: 'Server response, database, caching and scripts.',
       },
     ],
     finalHeadline: ['Is your site fast,', 'or just cached?'],
@@ -822,7 +822,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       {
         href: '/wordpress/maintenance/',
         label: 'WordPress maintenance, and monitoring the integration',
-        note: 'A connector nobody watches fails quietly by design.',
+        note: 'Integrations need monitoring too.',
       },
       {
         href: '/magento/integrations/',

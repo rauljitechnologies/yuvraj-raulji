@@ -198,8 +198,7 @@ export default function ContactPage() {
                 are required and that is enough for a useful first reply.
               </p>
               <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                Nothing here is sold on. Messages go to one inbox, they are read by me, and an
-                enquiry that turns out to be a bad fit gets told so rather than quoted for.
+                Nothing here is sold on. Messages go to one inbox, they are read by me, and I will tell you if I am not the right person.
               </p>
               <p className="m-0 max-w-[42ch] font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
                 No price is quoted from a form. The pricing page explains the engagement models

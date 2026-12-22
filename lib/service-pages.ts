@@ -282,7 +282,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         'This page is about building. If you are still choosing a platform, or want an opinion on someone else’s proposal, start with consulting. It costs less.',
       link: {
         href: '/magento/consulting/',
-        label: 'Magento consulting, for a decision rather than a build',
+        label: 'Magento consulting, for advice before you build',
       },
     },
     challenges: [
@@ -452,7 +452,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         'This page is about building on Shopify. If you are moving to Shopify from another platform, see the migration page.',
       link: {
         href: '/shopify/migration/',
-        label: 'Shopify migration, for replatforming rather than building',
+        label: 'Shopify migration, for moving to Shopify',
       },
     },
     challenges: [
@@ -739,7 +739,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         href: '/work/manufacturing/',
         label: 'A manufacturer platform on the record',
-        note: 'The tooling around a site that had to serve engineers rather than shoppers.',
+        note: 'A website built for engineers.',
       },
       {
         href: '/headless-commerce/',
@@ -796,7 +796,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         'This page is about building a headless storefront. If you have not decided yet, look at the architecture page first.',
       link: {
         href: '/headless-commerce/architecture/',
-        label: 'Headless architecture, for the decision rather than the build',
+        label: 'Headless architecture, for the planning',
       },
     },
     challenges: [
@@ -905,7 +905,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         href: '/headless-commerce/optimization/',
         label: 'Storefront performance on a decoupled build already live',
-        note: 'Cache hit rate, rendering tiers and bundle budgets, measured rather than assumed.',
+        note: 'Caching, page loading and JavaScript size.',
       },
       {
         href: '/work/fashion-d2c/',
@@ -1094,7 +1094,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         href: '/services/performance-optimization/',
         label: 'Scale planning, checked against a store carrying it',
-        note: 'What the architecture has to survive, measured rather than estimated.',
+        note: 'How your current store performs under load.',
       },
       {
         href: '/ecommerce-audit/',
@@ -1157,7 +1157,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         'This page is about adding AI to a platform you are keeping. My certification is from November 2026, and I have no published AI project with a measured result yet. If you are building or replacing the platform, plan the AI work as part of that project.',
       link: {
         href: '/services/ai-ecommerce-development/',
-        label: 'AI designed into a commerce build, rather than added to one',
+        label: 'AI eCommerce development, for a new store',
       },
     },
     challenges: [
@@ -1295,7 +1295,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
     ],
 
-    finalHeadline: ['An AI idea that needs', 'an honest second opinion?'],
+    finalHeadline: ['An AI idea that needs', 'a second opinion?'],
   },
 
   /* ── 7. API integration ─────────────────────────────────────── */
@@ -1833,7 +1833,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
          estate looks like once it is bought. */
       {
         href: '/expertise/website-management/',
-        label: 'Website management as a discipline rather than a retainer',
+        label: 'Website management for several sites',
         note: 'The pillar above this page: owning the estate instead of patching it.',
       },
     ],
@@ -2547,7 +2547,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         href: '/services/api-integration/',
         label: 'The APIs the application renders from',
-        note: 'Failure behaviour defined rather than discovered.',
+        note: 'What happens when something fails.',
       },
     ],
 
@@ -3267,7 +3267,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         href: '/insights/ai-ecommerce-revenue-2026/',
         label: 'Which AI features actually return something',
-        note: 'Written out, with the honest list of the ones that do not.',
+        note: 'With a list of what you do not need.',
       },
       {
         href: '/certifications/',

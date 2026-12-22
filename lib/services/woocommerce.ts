@@ -78,7 +78,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       body:
         'This page is about your store: products, checkout, orders and plugins. For the website around it, such as content, editing and hosting, see WordPress consulting.',
       href: '/wordpress/consulting/',
-      label: 'WordPress consulting, for the site rather than the store',
+      label: 'WordPress consulting, for your website',
     },
 
     problems: [
@@ -205,7 +205,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/wordpress/consulting/',
-        label: 'WordPress consulting, for the site rather than the store',
+        label: 'WordPress consulting, for your website',
         note: 'Content model, templates and the stack the store runs inside.',
       },
       {
@@ -412,7 +412,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       {
         href: '/woocommerce/consulting/',
         label: 'Deciding whether to leave WooCommerce in the first place',
-        note: 'Replatforming deserves evidence rather than exasperation.',
+        note: 'Check the reasons before you move.',
       },
       {
         href: '/shopify/migration/',
@@ -422,7 +422,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       {
         href: '/magento/migration/',
         label: 'Magento migration, when the complexity is real',
-        note: 'For pricing, approvals and multi-store, rather than simplicity.',
+        note: 'For complex pricing, approvals and several stores.',
       },
       {
         href: '/insights/magento2-seo-technical-audit/',
@@ -628,7 +628,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       {
         href: '/woocommerce/consulting/',
         label: 'WooCommerce consulting, if speed is a symptom of something bigger',
-        note: 'Sometimes the store has genuinely outgrown the plugin layer.',
+        note: 'For stores that have outgrown their plugins.',
       },
       {
         href: '/services/performance-optimization/',
@@ -681,7 +681,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       body:
         'This page is about store data: products, stock, prices, orders, customers and invoices. For forms, enquiries and other website data, see WordPress integrations.',
       href: '/wordpress/integrations/',
-      label: 'WordPress API integration, for the site rather than the store',
+      label: 'WordPress API integration, for your website',
     },
 
     problems: [
@@ -808,7 +808,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/wordpress/integrations/',
-        label: 'WordPress API integration, for the site rather than the store',
+        label: 'WordPress API integration, for your website',
         note: 'Forms, content APIs and enquiry data, which are not commerce.',
       },
       {
@@ -829,7 +829,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       {
         href: '/digital-transformation/',
         label: 'Modernising legacy stacks into API-first systems',
-        note: 'The same boundary argument across the business rather than one store.',
+        note: 'Connecting systems across the whole business.',
       },
       {
         href: '/services/api-integration/',
@@ -1019,7 +1019,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/woocommerce/integrations/',
-        label: 'WooCommerce integrations, and the boundary that fails quietly',
+        label: 'WooCommerce integrations, and how to monitor them',
         note: 'The part of the stack most worth monitoring.',
       },
       {

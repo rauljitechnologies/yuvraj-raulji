@@ -210,11 +210,11 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         href: '/insights/shopify-plus-vs-magento2-2026/',
         label: 'Shopify Plus against Magento 2, written out in full',
-        note: 'TCO, customisation depth and B2B, compared rather than asserted.',
+        note: 'Cost, customisation and B2B compared.',
       },
       {
         href: '/services/shopify-development/',
-        label: 'Shopify development, for the build rather than the opinion',
+        label: 'Shopify development, for the build',
         note: 'Theme architecture, private apps and app consolidation, once the direction is agreed.',
       },
       {
@@ -402,17 +402,17 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         href: '/shopify/consulting/',
         label: 'Testing whether Shopify is the right destination at all',
-        note: 'Worth doing before committing to the move rather than after.',
+        note: 'Best done before you decide to move.',
       },
       {
         href: '/magento/migration/',
         label: 'Magento migration, for a move in the opposite direction',
-        note: 'When the complexity turns out to be real rather than inherited.',
+        note: 'When your business needs the extra control.',
       },
       {
         href: '/woocommerce/migration/',
         label: 'WooCommerce migrations, the most common source platform',
-        note: 'Where the store outgrew the plugin layer rather than the platform.',
+        note: 'For stores that have outgrown their plugins.',
       },
       {
         href: '/shopify/optimization/',
@@ -422,7 +422,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         href: '/insights/magento2-seo-technical-audit/',
         label: 'The technical SEO audit framework, applied to a replatform',
-        note: 'Redirects, canonicals and crawl budget, which is the half that fails quietly.',
+        note: 'Redirects, canonicals and crawling.',
       },
       {
         href: '/services/shopify-development/',
@@ -809,12 +809,12 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         href: '/shopify/maintenance/',
         label: 'Shopify maintenance, and monitoring the boundary',
-        note: 'An integration nobody watches fails quietly by design.',
+        note: 'Integrations need monitoring too.',
       },
       {
         href: '/digital-transformation/',
         label: 'Modernising legacy stacks into API-first systems',
-        note: 'The same argument, applied across the business rather than one store.',
+        note: 'Connecting systems across the whole business.',
       },
       {
         href: '/headless-commerce/',
@@ -824,7 +824,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         href: '/services/api-integration/',
         label: 'API development and integration, as its own engagement',
-        note: 'The failure behaviour defined rather than discovered: retries, duplicates and null fields.',
+        note: 'What happens after a failure: retries, duplicates and empty fields.',
       },
     ],
     finalHeadline: ['Which system is right', 'when they disagree?'],
@@ -1005,7 +1005,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/shopify/integrations/',
-        label: 'Shopify integrations, and the boundary that fails quietly',
+        label: 'Shopify integrations, and how to monitor them',
         note: 'The part of the stack most worth monitoring.',
       },
       {
@@ -1021,7 +1021,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         href: '/expertise/ecommerce-consulting/',
         label: 'eCommerce consulting, when the recurring problem is structural',
-        note: 'Some maintenance load is a symptom rather than a workload.',
+        note: 'Sometimes the same problems return for a deeper reason.',
       },
       {
         href: '/services/ecommerce-maintenance/',

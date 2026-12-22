@@ -185,9 +185,7 @@ export default function ExperiencePage() {
             <Lines as="h2" id="roles-title" lines={['Role by role,', 'as it happened.']} />
             <Rise delay={0.18}>
               <p className="m-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                Two entries share one employer. They are listed separately rather than merged
-                under a promotion, because which work was done in which seat is the thing an
-                interviewer asks about.
+                Two entries share one employer. They are listed separately because the work in each role was different.
               </p>
             </Rise>
           </div>

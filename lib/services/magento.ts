@@ -402,7 +402,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       {
         href: '/magento/consulting/',
         label: 'Deciding whether Magento is the right platform at all',
-        note: 'Worth reading before committing to the move rather than after.',
+        note: 'Read this before you decide to move.',
       },
       {
         href: '/shopify/',
@@ -417,7 +417,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       {
         href: '/insights/magento2-seo-technical-audit/',
         label: 'The Magento 2 technical SEO audit framework, written out',
-        note: 'Redirects, canonicals and crawl budget, which is the half of a migration that fails quietly.',
+        note: 'Redirects, canonicals and crawling during a migration.',
       },
       {
         href: '/services/magento-development/',
@@ -626,7 +626,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       {
         href: '/headless-commerce/',
         label: 'Headless commerce, and when decoupling actually pays',
-        note: 'Sometimes the honest answer to a theme that will not survive the upgrade.',
+        note: 'An option when your theme will not survive the upgrade.',
       },
       {
         href: '/services/custom-module-development/',
@@ -834,7 +834,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       {
         href: '/services/performance-optimization/',
         label: 'Performance optimisation as its own engagement',
-        note: 'The same work on any platform, and it starts with measurement rather than a checklist.',
+        note: 'The same work on any platform, starting with measurement.',
       },
     ],
     finalHeadline: ['Where is your store', 'actually losing time?'],
@@ -1022,7 +1022,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       {
         href: '/magento/integrations/',
         label: 'Magento ERP and CRM integration boundaries',
-        note: 'The boundary that fails quietly, and so needs monitoring most.',
+        note: 'Connections to other systems, and how to monitor them.',
       },
       {
         href: '/wordpress/',
@@ -1408,7 +1408,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       {
         href: '/digital-transformation/',
         label: 'Modernising legacy stacks into API-first systems',
-        note: 'The same boundary argument, applied across the business rather than one platform.',
+        note: 'Connecting systems across the whole business.',
       },
       {
         href: '/magento/migration/',
@@ -1418,7 +1418,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       {
         href: '/magento/maintenance/',
         label: 'Magento support and maintenance, and boundary monitoring',
-        note: 'An integration that is not monitored fails quietly by design.',
+        note: 'Integrations need monitoring too.',
       },
       {
         href: '/headless-commerce/',

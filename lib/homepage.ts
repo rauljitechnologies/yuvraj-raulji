@@ -220,7 +220,7 @@ export const WHY_WORK_WITH_ME: readonly Reason[] = [
   {
     num: '01',
     name: '9+ years of practical development experience',
-    body: 'Continuous professional engineering since 2018, across four employers, on commerce platforms rather than on tutorials. The record is on the experience page with the employers named.',
+    body: 'Professional work since 2018 for four employers, on live eCommerce platforms. The experience page lists them.',
   },
   {
     num: '02',
@@ -250,7 +250,7 @@ export const WHY_WORK_WITH_ME: readonly Reason[] = [
   {
     num: '07',
     name: 'Flexible project engagement',
-    body: 'Fixed scope, hourly, retainer, contract or long-term. The shape follows the work rather than the work being bent to fit one commercial model.',
+    body: 'Fixed scope, hourly, retainer, contract or long-term. You choose what suits the work.',
   },
   {
     num: '08',
@@ -502,7 +502,7 @@ export const FAQS: readonly QaBlock[] = [
   {
     no: '08',
     q: 'What is AI search?',
-    a: 'AI search interprets intent rather than matching keywords. A full sentence, such as a gift request under a budget for a specific occasion, can return products, categories or guidance, because the query is read as a goal instead of a string.',
+    a: 'AI search looks at what a person means, as well as the words they use. A full sentence, such as a gift request under a budget for a specific occasion, can return products, categories or guidance, because the search understands what the person is looking for.',
   },
   {
     no: '09',
@@ -512,7 +512,7 @@ export const FAQS: readonly QaBlock[] = [
   {
     no: '10',
     q: 'What is eCommerce consulting?',
-    a: 'eCommerce consulting is independent advice on the commerce decisions a business cannot easily reverse: which platform to be on, what the architecture has to carry, where performance and conversion are actually being lost, and which of those to fix first. It is judgement about trade-offs rather than the delivery of a fixed package.',
+    a: 'eCommerce consulting is independent advice on the commerce decisions a business cannot easily reverse: which platform to be on, what the architecture has to carry, where performance and conversion are actually being lost, and which of those to fix first. You get advice for your situation and not a fixed package.',
   },
   {
     no: '11',
@@ -639,7 +639,7 @@ export const CAPABILITIES: readonly Capability[] = [
   {
     no: '01',
     name: 'eCommerce strategy',
-    body: 'The decision before the build. Which platform the business should be on, what the architecture has to carry, and what a migration is genuinely worth.',
+    body: 'Advice before you build: which platform suits you, how to plan it and whether a migration is worth it.',
     items: [
       'Platform strategy',
       'Commerce architecture',
@@ -665,7 +665,7 @@ export const CAPABILITIES: readonly Capability[] = [
   {
     no: '03',
     name: 'Growth and experience',
-    body: 'What happens after the platform is right. Speed, search, checkout and measurement, which is where revenue is quietly won or lost.',
+    body: 'Improving a store you already have: speed, search, checkout and tracking.',
     items: [
       'Conversion optimization',
       'Technical SEO',
@@ -680,7 +680,7 @@ export const CAPABILITIES: readonly Capability[] = [
   {
     no: '04',
     name: 'AI and automation',
-    body: 'Where AI earns its place in an operation, and where it does not. The useful question is which process it should touch, not which model to use.',
+    body: 'Where AI can help your business and where it cannot. We start with the process and choose the tools afterwards.',
     items: [
       'AI search',
       'AI agents',

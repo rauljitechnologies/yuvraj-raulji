@@ -51,9 +51,9 @@ export interface MigrationStep {
 export const MIGRATION = {
   slug: 'magento-shopify-migration',
   eyebrow: 'Magento | Shopify | Migration',
-  h1: ['Magento to Shopify,', 'and the case for staying put.'],
+  h1: ['Magento to Shopify,', 'and when to stay.'],
   lede:
-    'Both platforms are capable, and most of the arguments made for moving between them are really arguments about cost, staffing or a catalogue that has outgrown its data model. This is the decision logic, in both directions, and the situations where the honest answer is that the platform is not the problem.',
+    'Many businesses think about moving because of cost, staffing or a slow site. Sometimes a new platform solves that, and sometimes the platform is not the problem. This page covers both directions and when to stay where you are.',
   cta: 'Discuss a replatforming decision',
   title: 'Magento to Shopify Migration | Yuvraj Raulji',
   description:
@@ -89,48 +89,48 @@ export const MIGRATION = {
   quickAnswer: {
     question: 'When should a business migrate from Magento to Shopify?',
     answer:
-      'When the cost of running Magento has stopped buying anything the business uses. That usually shows up in three places at once: the catalogue and checkout no longer need behaviour Shopify cannot express, the team maintaining the platform has become hard to staff or retain, and the release cycle is slow enough that merchandising decisions wait on technical ones. If all three are true the move usually pays. If the reason is only hosting cost, or only a slow site, the platform is rarely the problem and a migration is an expensive way to avoid diagnosing it.',
+      'Move from Magento to Shopify when you no longer use what makes Magento expensive. There are usually three signs: your catalogue and checkout would work on Shopify, it is hard to find or keep Magento developers, and store changes wait for technical releases. If all three are true, a move usually makes sense. If the only problem is hosting cost or a slow site, find the cause first, because the platform may be fine.',
     bestFor: [
-      'A catalogue whose complexity has shrunk rather than grown',
-      'A team without a dedicated platform specialist',
-      'A business trading in a few markets, not dozens of tax and locale combinations',
+      'Your catalogue is simpler than it used to be',
+      'You have no Magento specialist in your team',
+      'You sell in a few markets, and not in dozens of tax and language combinations',
     ],
   },
 
   /* Both directions, because a page that only argues one way is a sales page. */
   toShopify: [
     {
-      title: 'The customisation has quietly gone unused',
+      title: 'You no longer use the custom features',
       body:
-        'Magento earns its cost through behaviour a hosted platform cannot express: negotiated pricing, approval chains, deep attribute inheritance, per-store catalogues. If the modules delivering that were removed two roadmaps ago and nobody noticed, the business is paying for an open architecture it no longer opens.',
+        'Magento is worth its cost for agreed prices, approvals, complex attributes and different catalogues per store. If you stopped using these, you are paying for more than you need.',
     },
     {
-      title: 'The platform has become a staffing problem',
+      title: 'Magento developers are hard to find',
       body:
-        'Magento needs someone who knows Magento. When that person leaves, and the replacement is a contractor who bills to relearn the codebase every quarter, the real cost of the platform is not the hosting. Shopify moves that burden onto the vendor, which is worth something specific and worth nothing at all if the reason for Magento was never staffing.',
+        'When your specialist leaves, each new person needs time to learn the store, and you pay for it. Shopify looks after much more of the platform for you.',
     },
     {
-      title: 'Merchandising is waiting on releases',
+      title: 'Store changes wait for releases',
       body:
-        'If changing a promotion, a template or a collection needs a deployment, the trading team is running at the technical team’s cadence. That gap is the most common reason a business outgrows its own platform, and it is the one Shopify closes most decisively.',
+        'If a new promotion or collection needs a developer, your sales team is always waiting. On Shopify they can do most of this themselves.',
     },
   ] as readonly MigrationSignal[],
 
   toMagento: [
     {
-      title: 'B2B buying that a consumer checkout cannot model',
+      title: 'Your B2B process does not fit a normal checkout',
       body:
-        'A request, a quote, an approval chain and a budget holder is not a cart with a discount on it. Shopify can be extended toward it, and past a certain depth the extensions become the system, at which point an open platform is cheaper to own than a hosted one being argued with.',
+        'Requests, quotes, approvals and budgets are more than a cart with a discount. Shopify can be extended for some of this. When most of your process runs in extensions, Magento is often cheaper to own.',
     },
     {
-      title: 'Catalogue size that has become an architecture problem',
+      title: 'Your catalogue is too complex',
       body:
-        'Wide multi-category catalogues, deep attribute inheritance and per-store overrides are where catalogue size stops being a number and starts being a data model. Magento was built around that model, and rebuilding it on top of a platform that was not is a long way to arrive somewhere Magento already is.',
+        'Wide catalogues with many attributes and different settings per store are what Magento was built for. Rebuilding that on another platform takes a lot of work.',
     },
     {
-      title: 'Locale and tax combinations that multiply',
+      title: 'You sell in many markets',
       body:
-        'A handful of markets is a configuration. Dozens of tax, currency, language and catalogue combinations is a multi-store architecture, and that is a distinction worth drawing before choosing the platform rather than after.',
+        'A few markets are easy on either platform. With dozens of taxes, currencies, languages and catalogues, you need a proper multi-store setup. Check this before you choose.',
     },
   ] as readonly MigrationSignal[],
 
@@ -139,17 +139,17 @@ export const MIGRATION = {
     {
       title: 'The site is slow',
       body:
-        'Slow is a symptom, and on Magento it is usually a caching problem before it is a front-end one. Varnish, full-page cache, the index and image pipeline account for most of it. Replatforming to fix speed replaces a diagnosable problem with a project, and a badly built Shopify theme carrying twenty apps is not fast either.',
+        'On Magento, a slow site is usually a caching problem, and it can be fixed without moving. A Shopify store with a heavy theme and twenty apps can be slow too.',
     },
     {
       title: 'Hosting costs too much',
       body:
-        'Infrastructure is usually a small fraction of the total cost of a platform, and the licence and app subscriptions on the other side are not zero. If the sum has not been done properly on both sides, cost is a feeling rather than a reason.',
+        'Hosting is usually a small part of the total cost, and Shopify has licence and app fees of its own. Add up both sides before you decide.',
     },
     {
       title: 'The current agency is not working out',
       body:
-        'That is a supplier problem wearing a platform problem’s clothes. Changing platform to change who works on it is the most expensive way to end a relationship, and the new platform inherits every process that made the old one difficult.',
+        'Then change the agency. Changing the platform costs much more, and the same problems can follow you.',
     },
   ] as readonly MigrationSignal[],
 
@@ -158,106 +158,106 @@ export const MIGRATION = {
     {
       title: 'Catalogue',
       body:
-        'Products, variants, media and categories transfer with mapping work. Attribute inheritance, per-store overrides and complex configurables do not have a one-to-one equivalent and are where the estimate is actually decided.',
+        'Products, variants, images and categories move with some planning. Complex attributes, settings per store and configurable products have no exact match, and they decide most of the cost.',
     },
     {
       title: 'Customers',
       body:
-        'Accounts and addresses transfer. Passwords do not: hashes are not portable between platforms, so every customer resets on first login, and how that is communicated matters more to retention than the migration itself.',
+        'Accounts and addresses move. Passwords do not, so every customer sets a new one at their first login. Tell them in advance.',
     },
     {
       title: 'Orders',
       body:
-        'Order history transfers as records for reference and reporting. It does not transfer as live, actionable orders, so returns and service against historical orders need a decision before cutover rather than after the first one arrives.',
+        'Past orders move as records you can look up. You cannot process them as live orders, so decide how you will handle returns on old orders before the switch.',
     },
     {
       title: 'URLs and rankings',
       body:
-        'The single highest-risk item, and the one most often left to the end. Every indexed URL needs a mapped destination and a 301. Product, category, CMS and paginated URLs all use different patterns on the two platforms, so the map is built from a crawl of what is actually indexed rather than from the sitemap.',
+        'This is the biggest risk. Every page in Google needs a redirect to its new address, and the two platforms use different URL patterns. I build the list from the pages Google knows, because the sitemap is often incomplete.',
     },
     {
-      title: 'Content and SEO metadata',
+      title: 'Content and SEO data',
       body:
-        'Titles, descriptions, canonical intent and structured data are content, not configuration, and they are the cheapest thing to lose silently in a rebuild.',
+        'Titles, descriptions, canonicals and structured data are easy to lose in a rebuild, so they are on the checklist from the start.',
     },
     {
       title: 'Integrations',
       body:
-        'ERP, PIM, OMS, 3PL and marketing systems each need the source of truth named per field before anything is rebuilt. This is where migrations overrun, because the integration surface is usually larger than anyone has written down.',
+        'Your ERP, PIM, delivery and marketing tools all need connecting again. First we agree which system owns each field. Migrations often run late here because nobody has a full list.',
     },
   ] as readonly MigrationSignal[],
 
   steps: [
     {
       num: '01',
-      title: 'Decide whether to move at all',
+      title: 'Decide whether to move',
       body:
-        'A short piece of work against the current platform: what it is actually costing, what behaviour is genuinely in use, and whether the symptom driving the conversation is a platform problem. This occasionally ends with a recommendation not to migrate, which is a cheaper outcome than discovering it midway.',
+        'I look at what your platform costs, what you use and what the real problem is. Sometimes the answer is to stay.',
     },
     {
       num: '02',
-      title: 'Map the data and the integration surface',
+      title: 'List the data and integrations',
       body:
-        'Every entity, every field, every system that reads or writes it, and the source of truth for each. The gaps between the two data models are the scope, and they are found here or they are found during cutover.',
+        'Every type of data, every system that uses it and which one is right. The differences between the platforms decide the scope.',
     },
     {
       num: '03',
-      title: 'Build the redirect map from a real crawl',
+      title: 'Plan the redirects',
       body:
-        'Crawl what search engines have actually indexed, not what the sitemap claims. Map every URL to a destination, decide what is deliberately retired, and treat anything unmapped as a defect rather than an acceptable loss.',
+        'I check which pages Google has indexed and give each one a new address, or decide to retire it.',
     },
     {
       num: '04',
-      title: 'Rebuild, rather than port, the front end',
+      title: 'Build the new storefront',
       body:
-        'Templates do not transfer between Liquid and Magento theming. That is an opportunity rather than a cost: it is the one point where checkout, product page and search behaviour can be improved against measured data instead of inherited.',
+        'Themes do not move between the platforms, so this part is built new. It is a good time to improve the product pages, checkout and search.',
     },
     {
       num: '05',
-      title: 'Reconcile before cutover, not after',
+      title: 'Check the data before the switch',
       body:
-        'Counts and totals on both sides: products, variants, customers, orders, and every integration exercised end to end against real records. Reconciliation before the switch is cheap; after it, it is done while trading.',
+        'We compare products, customers and orders on both sides and test every integration with real records.',
     },
     {
       num: '06',
-      title: 'Cut over, then watch the right things',
+      title: 'Switch and watch',
       body:
-        'Redirect coverage, crawl errors, index coverage, checkout completion and integration failures, watched daily for the first weeks. A migration is not finished at launch. It is finished when the numbers on the other side are boring.',
+        'After launch we check redirects, crawl errors, checkout and integrations every day for the first weeks.',
     },
   ] as readonly MigrationStep[],
 
   faqs: [
     {
       q: 'When should a business migrate from Magento to Shopify?',
-      a: 'When the cost of running Magento has stopped buying anything the business uses: the catalogue and checkout no longer need behaviour Shopify cannot express, the platform has become hard to staff, and merchandising is waiting on release cycles. If only one of those is true, the platform is usually not the problem.',
+      a: 'When you no longer use what Magento offers: your catalogue and checkout would work on Shopify, Magento developers are hard to find, and store changes wait for releases. If only one of these is true, the platform is probably not the problem.',
     },
     {
       q: 'When is moving from Shopify to Magento the right direction?',
-      a: 'When B2B buying, catalogue depth or locale and tax complexity have grown past what the hosted platform models, and the extensions bridging the gap have become the system. At that point an open architecture is cheaper to own than a hosted one being argued with.',
+      a: 'When B2B, a complex catalogue or many markets have outgrown Shopify, and extensions now run most of your process.',
     },
     {
       q: 'Will a migration lose search rankings?',
-      a: 'It can, and the cause is almost always an incomplete redirect map rather than the platform change itself. Every indexed URL needs a mapped destination and a 301, built from a crawl of what is actually indexed. Rankings typically move for a period after any replatforming even when the mapping is complete.',
+      a: 'It can, usually because some redirects are missing. Every indexed page needs a redirect to its new address. Rankings often move for a while after any migration, even a good one.',
     },
     {
       q: 'Does order history transfer between Magento and Shopify?',
-      a: 'Orders transfer as records for reference and reporting, not as live actionable orders. How returns and customer service against historical orders will work is a decision to make before cutover.',
+      a: 'Yes, as records you can look up. They are not live orders, so decide before the switch how you will handle returns on them.',
     },
     {
       q: 'Do customers have to reset their passwords?',
-      a: 'Yes. Password hashes are not portable between platforms, so accounts and addresses transfer but credentials do not. Communicating that well matters more to retention than the migration mechanics.',
+      a: 'Yes. Accounts and addresses move, but passwords cannot be transferred. Tell your customers before the switch.',
     },
     {
       q: 'How long does a Magento to Shopify migration take?',
-      a: 'It is decided by the integration surface and the catalogue data model rather than by the platform, so an honest estimate follows the mapping work in step two rather than preceding it. Any timeline quoted before the integrations are written down is a guess.',
+      a: 'It depends mostly on your integrations and product data. I can give you an estimate after listing them in step two.',
     },
     {
       q: 'Is Shopify Plus cheaper than Adobe Commerce?',
-      a: 'Usually on infrastructure and specialist staffing, and not always in total. Licence, apps and transaction costs are not zero, and a business using Magento behaviour it genuinely needs can pay more to reproduce it on Shopify than it paid to keep it.',
+      a: 'Hosting and developers usually cost less. Licence, app and transaction fees can make up the difference, especially if you need to rebuild Magento features on Shopify. Compare the totals.',
     },
     {
       q: 'Can a migration happen without going offline?',
-      a: 'Yes. The new platform is built and reconciled alongside the live one, and the switch is a DNS and redirect change made against a rehearsed plan with a written rollback rather than a launch event.',
+      a: 'Yes. The new store is built and checked while the old one keeps selling. The switch follows a rehearsed plan, with written steps for going back.',
     },
   ] as readonly MigrationFaq[],
 

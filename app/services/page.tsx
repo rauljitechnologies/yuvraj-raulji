@@ -305,8 +305,7 @@ export default function Services() {
             <Lines as="h2" id="start-title" lines={SERVICES.finalHeadline} />
             <Rise delay={0.14}>
               <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                Describe the symptom rather than the solution. Working out which service it is, is
-                part of the first reply rather than a separate purchase.
+                Tell me what is going wrong. I will tell you which service fits in my first reply.
               </p>
               <div className="mt-block flex flex-wrap gap-3 sm:gap-4">
                 <ContactButton variant="primary">{SERVICES.cta}</ContactButton>

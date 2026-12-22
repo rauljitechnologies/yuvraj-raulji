@@ -59,7 +59,7 @@ export const REMOTE = {
   eyebrow: 'Remote collaboration',
   h1: ['Working with clients', { text: 'worldwide.', accent: true }],
   lede:
-    'I collaborate remotely with businesses, agencies, startups and eCommerce brands across different time zones. Nine years of it, mostly with stakeholders I have never met in person, which is the only real test of whether a remote arrangement works.',
+    'I work remotely with businesses, agencies, startups and eCommerce brands in different time zones. I have done this for nine years, often with people I have never met in person.',
   cta: 'Discuss Your Project',
 
   title: 'Remote eCommerce Development | Yuvraj Raulji',
@@ -104,51 +104,51 @@ export const REMOTE = {
    */
   quickAnswer: {
     question: 'How does working remotely with Yuvraj Raulji actually work?',
-    answer: `Directly, and with one person rather than an account manager. I work from ${LOCATION} on ${TIMEZONE}, which overlaps the full European and Gulf working day, the UK afternoon and the US East Coast morning. Engagements run as freelance projects, fixed-scope development, hourly work, a monthly retainer, contract development, a long-term collaboration or ongoing maintenance and support. ${AVAILABILITY}`,
+    answer: `You work directly with me. I work from ${LOCATION} on ${TIMEZONE}, which overlaps the full European and Gulf working day, the UK afternoon and the US East Coast morning. Engagements run as freelance projects, fixed-scope development, hourly work, a monthly retainer, contract development, a long-term collaboration or ongoing maintenance and support. ${AVAILABILITY}`,
   },
 
   engagementModels: [
     {
       num: '01',
       name: 'Freelance Projects',
-      shape: 'A defined piece of work, start to finish.',
-      bestFor: 'A build, a feature or a fix you can describe, where you want it done and handed over.',
+      shape: 'One piece of work, from start to finish.',
+      bestFor: 'A build, a feature or a fix that you can describe.',
     },
     {
       num: '02',
       name: 'Fixed-Scope Development',
-      shape: 'A written scope, a fixed number, an end date.',
-      bestFor: 'Work with a budget to protect, where the scope is clear enough to price properly.',
+      shape: 'A written scope, a fixed price and an end date.',
+      bestFor: 'Work with a clear scope and a set budget.',
     },
     {
       num: '03',
       name: 'Hourly Development',
-      shape: 'Time, bought in blocks, against whatever comes up.',
-      bestFor: 'A backlog of small changes, or work nobody can scope yet because the problem is not diagnosed.',
+      shape: 'You pay for the time you use.',
+      bestFor: 'Small changes, or a problem nobody has found the cause of yet.',
     },
     {
       num: '04',
       name: 'Monthly Retainer',
-      shape: 'Reserved capacity each month, with priority response.',
-      bestFor: 'A live platform that needs someone to own it rather than someone to call in an emergency.',
+      shape: 'Time reserved for you each month, with priority replies.',
+      bestFor: 'A live platform that needs regular care.',
     },
     {
       num: '05',
       name: 'Contract Development',
-      shape: 'Inside your team, for a fixed term.',
-      bestFor: 'A team that needs commerce or full-stack depth for a release, a gap or a capability to build.',
+      shape: 'I join your team for a fixed term.',
+      bestFor: 'A team that needs eCommerce or full-stack skills for a release or a gap.',
     },
     {
       num: '06',
       name: 'Long-Term Remote Collaboration',
-      shape: 'An ongoing relationship rather than a sequence of projects.',
-      bestFor: 'A business whose platform is the business, with a roadmap rather than a to-do list.',
+      shape: 'We keep working together as your plans develop.',
+      bestFor: 'A business that depends on its platform and has a long list of plans for it.',
     },
     {
       num: '07',
       name: 'Ongoing Maintenance & Support',
-      shape: 'Patching, upgrades, monitoring and the occasional thing that breaks.',
-      bestFor: 'A platform that works and needs to keep working, without a developer on payroll.',
+      shape: 'Updates, upgrades, monitoring and fixes.',
+      bestFor: 'A platform that works well and needs to stay that way, without hiring a developer.',
     },
   ] as readonly EngagementModel[],
 
@@ -172,13 +172,13 @@ export const REMOTE = {
     {
       label: 'Communication',
       value: 'Email, WhatsApp, Slack, Teams, or whatever your team already uses',
-      note: 'I join your tools rather than asking you to join mine.',
+      note: 'I use the tools you already have.',
     },
     { label: 'Working with clients in', value: MARKETS.join(', ') },
     {
       label: 'Reply time',
       value: 'Within 24 hours on IST business days',
-      note: 'Usually faster. This is the commitment rather than the average.',
+      note: 'Usually faster.',
     },
     { label: 'Languages', value: 'English (professional), Hindi, Gujarati' },
   ] as readonly RemoteFact[],
@@ -191,22 +191,22 @@ export const REMOTE = {
     {
       num: '01',
       title: 'Tell me what you need',
-      body: 'A few paragraphs is enough. The platform, the problem, and anything you have already tried or been quoted.',
+      body: 'A few lines are enough: your platform, the problem and what you have already tried.',
     },
     {
       num: '02',
-      title: 'A short call, or a written reply',
-      body: 'Whichever is faster for the question. Usually within 24 hours, and the call is 30 minutes rather than an hour of discovery.',
+      title: 'A short call or a written reply',
+      body: 'Whichever answers your question faster. I usually reply within 24 hours, and a call takes about 30 minutes.',
     },
     {
       num: '03',
-      title: 'A written scope and a figure',
-      body: 'What the work is, what it is not, and what it costs. Usually within a few days. No charge for it.',
+      title: 'A written scope and price',
+      body: 'What the work includes, what it does not and what it costs. It usually takes a few days and it is free.',
     },
     {
       num: '04',
-      title: 'We start, in your tools',
-      body: 'Your repository, your board, your review cycle. Work lands in slices you can see running rather than one drop at the end.',
+      title: 'We start, using your tools',
+      body: 'Your repository, your task board and your review process. You see working parts as we go.',
     },
   ],
 
@@ -218,10 +218,10 @@ export const REMOTE = {
    * after two calls.
    */
   notAFit: [
-    'Work that needs a team of five starting Monday. I am one person and I will say so rather than subcontracting it out.',
-    'Design-led projects where the deliverable is the visual identity. I build well against a design; I do not create brand systems.',
-    'Projects where the budget is fixed before the scope is known. That ends badly for both of us and I would rather scope it first.',
-    'Anything requiring on-site presence as a condition. I work remotely and travel occasionally, not the other way round.',
+    'You need a team of five on Monday. I am one person and I do not subcontract.',
+    'You need a brand identity. I build from a design and do not create brands.',
+    'The budget is fixed before anyone knows the scope. I would like to agree the scope first.',
+    'You need someone on site. I work remotely and travel only occasionally.',
   ],
 
   /** Open text on the page, which is the only condition the FAQPage markup is legitimate under. */
@@ -236,19 +236,19 @@ export const REMOTE = {
     },
     {
       q: 'How do we communicate during a project?',
-      a: 'Whatever your team already uses: email, WhatsApp, Slack, Teams. I join your tools rather than asking you to adopt mine, and work goes through your repository and your board so you can see progress without asking for a status update.',
+      a: 'With whatever your team uses: email, WhatsApp, Slack or Teams. The work goes through your repository and task board, so you can see progress at any time.',
     },
     {
       q: 'What is the smallest project you take on?',
-      a: 'There is no formal minimum. A performance diagnosis, one integration or a version upgrade is a perfectly good engagement and several of them are the most useful work there is. If something is too small to be worth a contract, I will tell you and point you at how to do it yourself.',
+      a: 'There is no minimum. A speed check, one integration or an upgrade is fine. If your job is very small, I may be able to tell you how to do it yourself.',
     },
     {
       q: 'Can you work inside our existing team and codebase?',
-      a: 'Yes. That is contract development: your repository, your board, your review cycle and your definition of done, for an agreed term. It is the arrangement most of the last few years have run under.',
+      a: 'Yes. I work in your repository, with your tasks and your review process, for an agreed term. Most of my recent work has been like this.',
     },
     {
       q: 'What happens after a project finishes?',
-      a: 'Handover documentation written for your team, a defined period where fixes are mine, and the option of a maintenance arrangement if the platform needs someone to keep owning it. None of that is compulsory and the project is finished whether or not you take it.',
+      a: 'You get documentation for your team and an agreed period when I fix anything that comes from my work. You can also choose monthly maintenance, but you do not have to.',
     },
     {
       q: 'How do I start?',

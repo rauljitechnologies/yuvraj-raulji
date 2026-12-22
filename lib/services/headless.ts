@@ -53,7 +53,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       bestFor: [
         'Front-end changes blocked behind commerce releases',
         'Several channels consuming the same commerce data',
-        'An experience the theme layer genuinely cannot express',
+        'A storefront your theme cannot support',
         'Deciding against a headless proposal already on the table',
       ],
     },
@@ -428,7 +428,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       {
         href: '/services/ecommerce-architecture/',
         label: 'Architecture as its own engagement, deliverable included',
-        note: 'A document rather than a running system: options, cost to run, and failure modes.',
+        note: 'A written plan: options, running costs and what can fail.',
       },
     ],
     finalHeadline: ['What renders where,', 'and when?'],
@@ -625,7 +625,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       {
         href: '/insights/magento2-seo-technical-audit/',
         label: 'The technical SEO audit framework, applied per template',
-        note: 'Canonicals, structured data and internal linking, checked rather than assumed.',
+        note: 'Canonicals, structured data and internal links.',
       },
       {
         href: '/services/headless-commerce/',

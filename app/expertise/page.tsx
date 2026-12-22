@@ -74,17 +74,17 @@ const STEPS: readonly { k: string; title: string; body: string }[] = [
   {
     k: '01',
     title: 'Bring the problem',
-    body: 'The store URL, the slow workflow, the replatforming question, or the integration that keeps breaking.',
+    body: 'Your store’s address, a slow process, a platform question or an integration that keeps breaking.',
   },
   {
     k: '02',
-    title: 'We name the decision',
-    body: 'Whether the root of it is platform fit, data sync, search architecture or an undocumented process.',
+    title: 'We find the cause',
+    body: 'It may be the platform, the data, the search or a process nobody has written down.',
   },
   {
     k: '03',
-    title: 'You leave with a step',
-    body: 'One sequenced next action, whether it is built together or handed to a team you already have.',
+    title: 'You get a next step',
+    body: 'One clear action, which we can do together or your own team can take on.',
   },
 ];
 
@@ -245,8 +245,7 @@ export default function ExpertiseHub() {
             />
             <Rv delay={0.18}>
               <p className="m-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                What the work in each category actually consists of, which platforms it is done
-                on, and where it sits in the record.
+                What each category includes, which platforms it covers and where I have done it.
               </p>
             </Rv>
           </div>
@@ -319,7 +318,7 @@ export default function ExpertiseHub() {
               id="guides-title"
               lines={[
                 `${NumberWord(GUIDE_COUNT)} technologies.`,
-                `${NumberWord(GUIDE_COUNT)} honest limits.`,
+                `${NumberWord(GUIDE_COUNT)} limits to know.`,
               ]}
             />
             <Rv delay={0.18}>
@@ -355,12 +354,11 @@ export default function ExpertiseHub() {
             <Lines
               as="h2"
               id="advisory-title"
-              lines={['Decisions before code.', 'Ownership after launch.']}
+              lines={['Help before, during', 'and after the build.']}
             />
             <Rv delay={0.18}>
               <p className="m-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                Three shapes of engagement for a team that needs one accountable owner rather
-                than a handoff between vendors.
+                Three ways to work with one person who is responsible from start to finish.
               </p>
             </Rv>
           </div>
@@ -378,7 +376,7 @@ export default function ExpertiseHub() {
                       already distinct. The line that stood here was a single
                       string reused for all three. */}
                   <h3>
-                    <Link href={pillarHref(p.slug)}>{p.h1.join(' ')}</Link>
+                    <Link href={pillarHref(p.slug)}>{p.h1.map((line) => (typeof line === 'string' ? line : line.text)).join(' ')}</Link>
                   </h3>
 
                   <p>{p.lede}</p>
@@ -432,11 +430,10 @@ export default function ExpertiseHub() {
             <div className="yr-xnext theme-ink">
               <span className="yr-xk">Next step</span>
 
-              <h2 id="next-title">Have a system that has outgrown the decision behind it?</h2>
+              <h2 id="next-title">Is your platform holding you back?</h2>
 
               <p>
-                Thirty minutes is usually enough to separate a platform limit from an
-                integration bottleneck, and to decide which of the two has to change first.
+                A 30-minute call is usually enough to find out what is slowing you down and what to change first.
               </p>
 
               <ul className="yr-xsteps">

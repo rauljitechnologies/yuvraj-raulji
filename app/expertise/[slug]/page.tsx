@@ -162,7 +162,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
           one of them runs short. */}
       <Section id="what" labelledBy="what-title">
         <Shell>
-          <Head label="What it means" id="what-title" lines={['What this', 'actually is.']} />
+          <Head label="What it means" id="what-title" lines={['What it', 'includes.']} />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
             {pillar.what.map((para, i) => (
               <li key={para.slice(0, 24)} className="bg-[var(--bg)]">
@@ -188,7 +188,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
             label="Problems solved"
             id="problems-title"
             lines={['What I get', 'called about.']}
-            lede="The symptom as the person with the problem describes it, then what is usually underneath it."
+            lede="What people tell me, and what is usually behind it."
           />
           <ul className="m-0 list-none border-t border-line p-0">
             {pillar.problems.map((p, i) => (
@@ -223,7 +223,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
           <Head
             label="When it applies"
             id="signals-title"
-            lines={['When a business', 'has reached this.']}
+            lines={['Signs that you', 'may need it.']}
           />
           <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
             <Rise>
@@ -252,9 +252,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
               </div>
               <p className={`m-0 mt-6 max-w-[46ch] ${BODY}`}>
                 Every{' '}
-                <InlineLink href="/expertise/">technology page on this site</InlineLink> carries
-                one of these. A consultant who recommends everything for everyone is a vendor
-                with a wider catalogue.
+                <InlineLink href="/expertise/">technology page on this site</InlineLink> also says when to choose something else.
               </p>
             </Rise>
           </div>
@@ -306,7 +304,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
               label="Related work"
               id="cases-title"
               lines={['Where this', 'has been built.']}
-              lede="The builds where this practice area shows up, with the decision inside each one."
+              lede="Projects where I have done this kind of work."
             />
             <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {cases.map((w, i) => (
@@ -371,7 +369,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       {posts.length ? (
         <Section id="reading" labelledBy="reading-title">
           <Shell>
-            <Head label="Related writing" id="reading-title" lines={['The reasoning,', 'written out.']} />
+            <Head label="Related writing" id="reading-title" lines={['Articles on', 'this topic.']} />
             <ul className="m-0 list-none border-t border-line p-0">
               {posts.map((p, i) => (
                 <li key={p.slug} className="border-b border-line">
@@ -407,8 +405,8 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
           <Head
             label="Related expertise"
             id="related-title"
-            lines={['What this', 'sits next to.']}
-            lede="These overlap on purpose. A platform decision is an architecture question first, and an AI project is usually a process question first."
+            lines={['Related', 'pages.']}
+            lede="These topics often come up together."
           />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
             {pillar.related.map((r, i) => (
@@ -434,7 +432,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       {/* ── Questions ─────────────────────────────────────────────── */}
       <Section id="questions" labelledBy="pillar-faq-title">
         <Shell>
-          <Head label="Questions" id="pillar-faq-title" lines={['Straight', 'answers.']} />
+          <Head label="Questions" id="pillar-faq-title" lines={['Common', 'questions.']} />
           {/* Open text, not an accordion. These are the passages an AI answer
               would quote, and FAQPage markup has to correspond to text a
               visitor can actually see. lib/schema.ts builds that markup from

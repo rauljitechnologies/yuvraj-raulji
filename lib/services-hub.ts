@@ -63,7 +63,7 @@ export const SERVICES = {
   eyebrow: 'What I build, and what I fix',
   h1: ['Services.'],
   lede:
-    'Enterprise eCommerce engineering, full-stack development and AI integration. Four kinds of work, routed to the platform pages that cover each one in depth.',
+    'eCommerce development, custom applications, integrations and AI. There are four groups below, and each one links to pages with more detail.',
   cta: 'Discuss a project',
 
   title: 'Services | Magento, Shopify, Full Stack & AI Engineering',
@@ -101,15 +101,15 @@ export const SERVICES = {
   quickAnswer: {
     question: 'What services does Yuvraj Raulji offer?',
     answer:
-      'Enterprise eCommerce development and architecture on Magento 2 and Adobe Commerce, Shopify and Shopify Plus, WooCommerce and WordPress; headless and composable commerce on Next.js and React over GraphQL; full-stack application development on Node.js and TypeScript; API, ERP and CRM integration; and Generative AI integration including retrieval-augmented assistants and workflow automation. Engagements run as hourly consulting, fixed-scope projects, monthly retainers, contract engineering or a long-term partnership.',
+      'I build and improve online stores on Magento 2, Adobe Commerce, Shopify, Shopify Plus, WooCommerce and WordPress. I also build headless storefronts with Next.js and React, custom applications, connections to ERP and CRM systems, and AI features such as assistants and workflow automation. You can work with me by the hour, on a fixed project, on a monthly retainer or as part of your team.',
   },
 
   groups: [
     {
       num: '01',
-      name: 'Enterprise eCommerce platforms',
+      name: 'Online store platforms',
       body:
-        'Building, migrating and running commerce platforms at a size where catalogue, caching and indexing stop being settings and become architecture. Multi-store, B2B and B2C, with the integrations behind them.',
+        'Building, moving and looking after online stores, including large catalogues, several stores, B2B and the systems behind them.',
       platforms: ['magento', 'shopify', 'woocommerce', 'wordpress'],
       capabilities: [
         'Magento 2 and Adobe Commerce development',
@@ -124,9 +124,9 @@ export const SERVICES = {
     },
     {
       num: '02',
-      name: 'Headless and composable commerce',
+      name: 'Headless commerce',
       body:
-        'Decoupling the storefront from the platform, where that is the right answer. A Next.js or React frontend over a commerce backend via GraphQL, with the trade-offs named before the decision rather than after it.',
+        'A separate storefront in Next.js or React, connected to your platform through an API. I explain the extra work and cost before you decide.',
       platforms: ['headless-commerce', 'nextjs'],
       capabilities: [
         'Headless storefront architecture',
@@ -139,9 +139,9 @@ export const SERVICES = {
     },
     {
       num: '03',
-      name: 'Full stack and integration',
+      name: 'Custom applications and integrations',
       body:
-        'The application and systems work around a commerce platform: the services it talks to, the data that moves between them, and the custom product the platform cannot be.',
+        'Applications your platform cannot provide, and connections between your store and your other systems.',
       platforms: ['nextjs', 'mixpanel'],
       capabilities: [
         'Full-stack development on Next.js, React and Node.js',
@@ -154,9 +154,9 @@ export const SERVICES = {
     },
     {
       num: '04',
-      name: 'Generative AI and automation',
+      name: 'AI and automation',
       body:
-        'Putting language models to work on commerce problems that are actually language problems: catalogue content, support, search and the operational steps nobody should be doing by hand.',
+        'AI for product content, search and support, and workflows that take over repeated tasks.',
       platforms: ['ai-commerce', 'ai-automation', 'ai-search'],
       capabilities: [
         'Generative AI integration',
@@ -175,28 +175,28 @@ export const SERVICES = {
    * query.
    */
   engagement:
-    'Work runs as hourly technical consulting, fixed-scope development, a monthly retainer, contract engineering or a long-term development partnership. The pricing page has what is inside each one and how to get a real number against a real scope.',
+    'You can work with me by the hour, on a fixed project, on a monthly retainer, as part of your team or over the long term. The pricing page shows the rates.',
 
   faqs: [
     {
       q: 'Which platforms do you work with?',
-      a: 'Magento 2 and Adobe Commerce, Shopify and Shopify Plus, WooCommerce and WordPress, and custom headless storefronts on Next.js and React over GraphQL. For infrastructure, AWS with EC2, RDS and S3, behind Varnish and Redis.',
+      a: 'Magento 2, Adobe Commerce, Shopify, Shopify Plus, WooCommerce, WordPress and headless storefronts with Next.js and React. For hosting I use AWS, with Varnish and Redis for caching.',
     },
     {
       q: 'Do you take on a single service, or only full projects?',
-      a: 'Either. A performance diagnosis, a version upgrade or one integration is a perfectly good engagement, and several of them are the most useful work there is. Each platform page lists the individual services under it.',
+      a: 'Either. A speed check, an upgrade or a single integration is fine. Each platform page lists the services.',
     },
     {
       q: 'Can you work as part of our existing engineering team?',
-      a: 'Yes, as contract engineering: inside your repository, your board and your review cycle, for a fixed term. The pricing page covers how that is structured.',
+      a: 'Yes. I work in your repository, with your tasks and review process, for a fixed term. The pricing page has the details.',
     },
     {
       q: 'Do you do AI work that is not eCommerce?',
-      a: 'The AI work is strongest where it sits next to a commerce problem, because that is where the domain knowledge is. A generative AI integration on a product that is not a store is still well within scope; a pure research engagement is not what this is.',
+      a: 'Yes, if it is part of a product or a business process. eCommerce is where I can help most. I do not take on pure research projects.',
     },
     {
       q: 'What if I do not know which service I need?',
-      a: 'That is the normal case and it is what the first conversation is for. Describe the symptom rather than the solution and the diagnosis is part of the reply, not a separate purchase.',
+      a: 'That is normal. Tell me what is going wrong, and I will tell you which service fits in my first reply.',
     },
   ],
 

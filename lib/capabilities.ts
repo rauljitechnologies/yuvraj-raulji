@@ -68,7 +68,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
     group: 'Magento & Adobe Commerce',
     icon: 'magento',
     description:
-      'Building inside the platform rather than around it: modules written through the plugin and preference system so an upgrade does not become a project, multi-store structures where shared logic is genuinely shared, and B2B account hierarchies with the approval chains a real procurement process needs.',
+      'Custom modules that survive upgrades, several stores on one platform, and B2B accounts with approval steps.',
     items: [
       'Magento 2',
       'Adobe Commerce',
@@ -87,7 +87,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
     group: 'Shopify & Shopify Plus',
     icon: 'shopify',
     description:
-      'Theme architecture structured so a merchandiser can work without a developer, private and custom apps on the Admin and Storefront APIs, and checkout extensibility through the supported extension points rather than through script injection that breaks on the next platform update.',
+      'Themes your team can edit, custom apps, and checkout changes that keep working when Shopify updates.',
     items: [
       'Shopify',
       'Shopify Plus',
@@ -106,7 +106,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
     group: 'Frontend',
     icon: 'web',
     description:
-      'Rendering strategy chosen per route against what the data actually does, rather than one strategy applied everywhere. Static for a catalogue, incremental for what changes, server-rendered for what is personal, with Core Web Vitals treated as an acceptance criterion carrying a number.',
+      'Storefronts and web applications. For each page I choose how it loads, and I set Core Web Vitals targets at the start.',
     items: [
       'Next.js',
       'React.js',
@@ -122,7 +122,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
     group: 'Backend',
     icon: 'architecture',
     description:
-      'The services behind a storefront and the contracts between them. API design that is versioned, documented and authenticated properly, built for the consumers that exist rather than every consumer that might.',
+      'APIs and services behind the storefront, with documentation, security and clear versions.',
     items: ['PHP', 'Node.js', 'GraphQL', 'REST APIs', 'MySQL', 'PostgreSQL', 'MongoDB'],
     evidence:
       '90% of B2B order and quote processing automated, cutting approval cycle time by 40%.',
@@ -132,7 +132,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
     group: 'Infrastructure & DevOps',
     icon: 'server',
     description:
-      'Where a commerce platform stops being code and starts being a running system. Caching layers, search, queues and the release process, with the part that matters written down so a deploy is not something only one person can do.',
+      'Hosting, caching, search, queues and releases, with written steps so that more than one person can run them.',
     items: [
       'AWS',
       'EC2',
@@ -155,7 +155,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
     group: 'Generative AI',
     icon: 'generative',
     description:
-      'Applied to the problems that are genuinely language problems: catalogue content at a scale no copywriter can match, assistants grounded in your own product data rather than in a model’s memory, and the operational steps that are really text moving between systems. Certified with IBM and AcceleratorX in November 2026.',
+      'Product content, assistants that answer from your own data, and automation of repeated text work. Certified with IBM and AcceleratorX in November 2026.',
     items: [
       'Generative AI',
       'LLMs',
@@ -175,7 +175,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
     group: 'Measurement',
     icon: 'analytics',
     description:
-      'Instrumenting what the business needs to decide with, rather than what is easy to collect. Event schemas defined before the dashboard, so two departments stop disagreeing about what a conversion is.',
+      'Tracking for the numbers you need, with each event defined before the reports are built.',
     items: ['GA4', 'Google Tag Manager', 'dataLayer', 'MoEngage', 'WebEngage', 'Technical SEO'],
     href: '/mixpanel/',
   },
