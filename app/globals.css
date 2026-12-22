@@ -682,12 +682,12 @@
      never triggers layout. */
   :root[data-rv='on'] .yr-rv:not(.yr-in) {
     opacity: 0;
-    transform: translateY(12px);
+    transform: var(--rv-from, translateY(12px));
   }
   :root[data-rv='on'] .yr-rv {
     transition:
-      opacity 0.4s var(--ease-out),
-      transform 0.4s var(--ease-out);
+      opacity var(--rv-dur, 0.4s) var(--ease-out),
+      transform var(--rv-dur, 0.4s) var(--ease-out);
     transition-delay: var(--rv-delay, 0s);
   }
 

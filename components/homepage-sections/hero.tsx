@@ -364,7 +364,13 @@ export function Hero() {
           <ul className="mh-hero-figs">
             {HERO_METRICS.map((m) => (
               <li key={m.label} className={m.accent ? 'is-accent' : undefined}>
-                <span className={m.count ? 'mh-hero-fig-v mh-count' : 'mh-hero-fig-v'}>
+                {/* The count-up script can rewrite this text before React
+                    hydrates. Unsuppressed, that mismatch made React throw the
+                    server HTML away and render the page again. */}
+                <span
+                  suppressHydrationWarning
+                  className={m.count ? 'mh-hero-fig-v mh-count' : 'mh-hero-fig-v'}
+                >
                   {m.value}
                 </span>
                 <span className="mh-hero-fig-l">{m.label}</span>

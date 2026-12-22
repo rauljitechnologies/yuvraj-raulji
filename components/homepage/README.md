@@ -132,10 +132,9 @@ with, is now met and closed.
 
 ## Motion
 
-There is no WebGL, no scroll library and no canvas here. The only scroll-linked
-value on the page is the hero parallax offset; everything else is an
-`IntersectionObserver` firing once (`Rise`, `Lines`, `InView` in `motion.tsx`) or
-plain CSS. Every animated element has a reduced-motion path, and the looping
+There is no animation library, no WebGL and no canvas here. Reveals (`Rise` and
+`Lines` in `motion.tsx`, `Reveal` in `ui/reveal.tsx`) are one CSS transition,
+`.yr-rv` in `app/globals.css`, triggered by the raw script in `app/layout.tsx`. Every animated element has a reduced-motion path, and the looping
 decorations are switched off outright under `prefers-reduced-motion`.
 
 The credibility figures are plain text, not counters. A number that animates up

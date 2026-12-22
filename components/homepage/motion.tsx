@@ -1,37 +1,18 @@
-'use client';
-
-import { motion, useReducedMotion } from 'motion/react';
-import { useState, type ReactNode } from 'react';
-import { EASE_OUT, viewportOnce } from '../../lib/motion';
+import type { CSSProperties, ReactNode } from 'react';
 
 /**
- * Motion used by the homepage and by every interior page's body. Transform and
- * opacity only, every component reduced-motion aware.
+ * The headline and the fade-and-rise used by every interior page.
  *
- * Reduced motion changes the DURATION and never the end state. The server
- * cannot know the preference, so it always serialises the full `initial`
- * transform; a reduced branch that animated only opacity left that transform
- * in place, and every heading here stayed parked below its own clip mask for
- * exactly the readers who had asked for less movement.
+ * Both are the site's one reveal, `.yr-rv` in app/globals.css, driven by the
+ * raw script in app/layout.tsx. They were Motion components, which cost 41 KB
+ * of gzipped JavaScript on every route including the homepage, and made every
+ * section that used one a client component. See the note at the top of
+ * components/ui/reveal.tsx, which made the same move first.
  *
- * There is no scroll hijacking anywhere: nothing here reads the wheel, and the
- * only scroll-linked value is the hero parallax offset. The rest is
- * `whileInView`, which is an IntersectionObserver.
- *
- * ── The `yr-rv` marker ────────────────────────────────────────────────────
- *
- * Every animated element here carries it. Motion serialises its `initial`
- * state into the server render, so a reveal ships as `opacity:0` and is
- * cleared after hydration; with scripting off it is never cleared and the
- * content stays invisible.
- *
- * The marker gives the `<noscript>` block one selector to switch all of it
- * back on. It was only on the wrappers in components/homepage-sections/rv.tsx,
- * which the homepage uses, so the homepage degraded correctly and the other 86
- * routes did not: measured against the exported HTML with JavaScript disabled,
- * a service page had 56 invisible content elements and /about/ had 45. The
- * marker is now on these three too, and `Page` renders the same `<noscript>`
- * the homepage does. See NO_SCRIPT_REVEAL_CSS.
+ * What differs per element is carried in custom properties: `--rv-from` is
+ * where it starts, `--rv-dur` how long it takes, `--rv-delay` when. Content is
+ * visible by default and only hidden once the script has armed the reveal, so
+ * a missing bundle or reduced motion both leave a complete, static page.
  */
 
 /**
@@ -83,9 +64,9 @@ export function Lines({
    *
    * ── Why this exists ──────────────────────────────────────────────────────
    *
-   * Motion serialises its `initial` state into the server render, so a heading
-   * arrives in the exported HTML as `opacity:0` and is only cleared once the
-   * bundle has downloaded, hydrated, and an IntersectionObserver has fired.
+   * When this was a Motion component a heading arrived in the exported HTML as
+   * `opacity:0` and was only cleared once the bundle had downloaded, hydrated,
+   * and an IntersectionObserver had fired.
    * Below the fold that is exactly right, because the reader has to scroll to
    * reach it.
    *
@@ -110,8 +91,6 @@ export function Lines({
    */
   instant?: boolean;
 }) {
-  const reduced = useReducedMotion();
-
   /* A section heading turns on its last line, in the serif: the homepage's
      "Selected work." A headline that marks its own accent keeps it, and a
      one-line heading has nothing to turn. */
@@ -165,17 +144,16 @@ export function Lines({
         const strong = i >= (strongFrom ?? lines.length - 1);
         return (
           <span key={text} aria-hidden="true" className="yr-linemask">
-            <motion.span
+            <span
               className={`yr-rv block ${strong ? 'yr-display__strong' : 'yr-display__soft'} ${
                 accent ? 'yr-display__accent' : ''
               }`}
-              initial={{ y: '105%', opacity: 0 }}
-              whileInView={{ y: '0%', opacity: 1 }}
-              viewport={viewportOnce}
-              transition={
-                reduced
-                  ? { duration: 0.01 }
-                  : { duration: 0.85, ease: EASE_OUT, delay: delay + i * 0.09 }
+              style={
+                {
+                  '--rv-from': 'translateY(105%)',
+                  '--rv-dur': '0.85s',
+                  '--rv-delay': `${delay + i * 0.09}s`,
+                } as CSSProperties
               }
             >
               {/*
@@ -191,7 +169,7 @@ export function Lines({
                 lines for them.
               */}
               {text}{' '}
-            </motion.span>
+            </span>
           </span>
         );
       })}
@@ -203,81 +181,27 @@ export function Lines({
 export function Rise({
   children,
   delay = 0,
-  y = 22,
   className = '',
-  as = 'div',
+  as: Tag = 'div',
 }: {
   children: ReactNode;
+  /** Seconds. */
   delay?: number;
-  y?: number;
   className?: string;
   as?: 'div' | 'li' | 'p' | 'span';
 }) {
-  const reduced = useReducedMotion();
-  const M = motion[as];
-
   return (
-    <M
+    <Tag
       className={`yr-rv ${className}`}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={reduced ? { duration: 0.01 } : { duration: 0.62, ease: EASE_OUT, delay }}
+      style={
+        {
+          '--rv-from': 'translateY(22px)',
+          '--rv-dur': '0.62s',
+          ...(delay ? { '--rv-delay': `${delay}s` } : null),
+        } as CSSProperties
+      }
     >
       {children}
-    </M>
-  );
-}
-
-/**
- * A horizontal hairline that draws itself in. Used to separate the parts of a
- * section without adding another border that is simply there on load.
- */
-export function DrawRule({ className = '', delay = 0 }: { className?: string; delay?: number }) {
-  const reduced = useReducedMotion();
-
-  return (
-    <motion.span
-      aria-hidden="true"
-      className={`yr-rv block h-px w-full origin-left bg-[var(--rule)] ${className}`}
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={viewportOnce}
-      transition={reduced ? { duration: 0.01 } : { duration: 1, ease: EASE_OUT, delay }}
-    />
-  );
-}
-
-/**
- * Adds a class the first time the element enters the viewport, and never
- * removes it. The CSS keyframe animations in app/home.css hang off that class,
- * which is how a diagram that lives 4000px down the page draws itself when it
- * is reached rather than while it is still out of sight.
- *
- * `onViewportEnter` is the same IntersectionObserver `whileInView` uses, so
- * this costs one observer and no scroll listener.
- */
-export function InView({
-  children,
-  className = '',
-  activeClassName,
-  as = 'div',
-}: {
-  children: ReactNode;
-  className?: string;
-  activeClassName: string;
-  as?: 'div' | 'li' | 'span';
-}) {
-  const [seen, setSeen] = useState(false);
-  const M = motion[as];
-
-  return (
-    <M
-      className={`${className} ${seen ? activeClassName : ''}`}
-      viewport={viewportOnce}
-      onViewportEnter={() => setSeen(true)}
-    >
-      {children}
-    </M>
+    </Tag>
   );
 }
