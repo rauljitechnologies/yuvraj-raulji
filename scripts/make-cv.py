@@ -330,7 +330,7 @@ def render(ident: dict, rec: dict) -> str:
     <dl>{education}</dl>
   </section>
 
-  <section>
+  <section style="break-inside: avoid">
     <h2>Certifications</h2>
     <dl>{certs}</dl>
   </section>
