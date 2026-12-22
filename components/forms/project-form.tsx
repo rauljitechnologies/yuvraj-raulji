@@ -75,9 +75,9 @@ type Step = 1 | 2;
 const STEPS: readonly { no: Step; badge: string; head: string; sub: string }[] = [
   {
     no: 1,
-    badge: 'Chapter',
-    head: 'Which chapter matches your priority right now?',
-    sub: 'One click. It is the answer that routes the enquiry, and everything after it is shorter.',
+    badge: 'Your project',
+    head: 'What do you need help with?',
+    sub: 'Choose the closest match. You can explain the details next.',
   },
   {
     no: 2,
@@ -105,7 +105,7 @@ export function ProjectForm({
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<LeadResult | null>(null);
-  /** 1 = the chapter. 2 = the platform and how you want to work. 3 = you. */
+  /** 1 = what you need help with. 2 = your details. */
   const [step, setStep] = useState<Step>(1);
   /** `form_start` fires once per mount, on the first keystroke or choice. */
   const started = useRef(false);
@@ -394,7 +394,7 @@ export function ProjectForm({
           "Platform Build" is noise. */}
       <div hidden={step !== 1} className={step === 1 ? 'flex flex-col gap-7' : undefined}>
         <fieldset className="yr-goals" aria-describedby={errors.service ? 'service-error' : undefined}>
-          <legend className="sr-only">What do you need?</legend>
+          <legend className="sr-only">What do you need help with?</legend>
           {GOAL_OPTIONS.map((g) => (
             <label key={g.title} className="yr-goal">
               <input
