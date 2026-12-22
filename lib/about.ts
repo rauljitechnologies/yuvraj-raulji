@@ -39,7 +39,7 @@ export const ABOUT_HERO = {
    * hands-on delivery from the nine reasons on the homepage.
    */
   lede:
-    'I’m Yuvraj Raulji, a Technology Partner and Technology Strategist who still writes the code. This is the long version: how nine years of commerce work got here, what I have come to believe about it, and how I go about it now.',
+    'I’m Yuvraj Raulji, a Technology Partner and Technology Strategist and I still write code every day. I have spent nine years building and fixing online stores. This page covers how I got here, what I have learned and how I work.',
   /**
    * The second paragraph, which is where the record goes. Every figure is from
    * the employment history in lib/career.ts: the start year, the platforms
@@ -102,7 +102,7 @@ export const ABOUT_ENTITY = {
 export const JOURNEY = {
   headline: ['The', 'journey.'] as const,
   body:
-    'Web, then commerce, then Magento, then Shopify, then headless, then transformation, then AI. Read down the left-hand column and it looks like a technology list. It is not: each move was forced by a problem the previous way of working could not hold.',
+    'Web, then commerce, then Magento, then Shopify, then headless, then transformation, then AI. Each step came from a problem I could not solve well with what I knew at the time.',
   eras: ERAS,
 } as const;
 
@@ -130,31 +130,31 @@ export const BELIEFS: Belief[] = [
     num: '01',
     claim: 'Technology should create leverage.',
     because:
-      'If a system does not make a decision better, an experience stronger or an operation faster, it is an expense with a roadmap attached. Novelty is not a business case.',
+      'A new system should help you decide better, serve customers better or work faster. If it does none of those, I would not spend money on it.',
   },
   {
     num: '02',
     claim: 'Business strategy comes before technology selection.',
     because:
-      'Platform debates are almost always architecture debates in disguise, and architecture debates are almost always business-model debates in disguise. Start at the end you can actually answer.',
+      'Before comparing platforms, I want to know how you sell, who you sell to and what you plan to change. The right platform is usually clear after that.',
   },
   {
     num: '03',
     claim: 'Customer experience is a competitive advantage.',
     because:
-      'Features get copied within a quarter. The accumulated quality of a journey (how fast, how clear, how little it asks) does not, because it is a hundred small decisions rather than one big one.',
+      'Competitors can copy a feature quickly. A store that is fast, clear and easy to buy from takes many small decisions, and that is much harder to copy.',
   },
   {
     num: '04',
     claim: 'AI should solve real problems.',
     because:
-      'Automating a process nobody has fixed gets you the same bad outcome faster, and at higher cost. Most AI briefs I see are process briefs that have not been recognised yet.',
+      'If a process is broken, automating it only makes the mistakes happen faster. I look at the process first and add AI where it helps.',
   },
   {
     num: '05',
     claim: 'Continuous learning is not optional.',
     because:
-      'The technology I work in has changed roughly every three years and there is no reason to expect the next three to be gentler. The only durable skill is being able to tell a shift from a fashion.',
+      'The technology I work in has changed roughly every three years and I expect that to continue. I keep studying so I can tell you which changes matter to your business and which you can ignore.',
   },
 ];
 
@@ -165,7 +165,7 @@ export const BELIEFS: Belief[] = [
 export const FOCUS_INTRO = {
   headline: ["What I'm", 'focused on.'] as const,
   body:
-    'Seven subjects, and they are one subject: what happens to a commerce operation when intelligent systems stop being a feature and start being infrastructure.',
+    'These are the areas I am working on and studying most at the moment.',
 } as const;
 
 /**
@@ -202,37 +202,37 @@ export interface FocusArea {
 export const FOCUS: readonly FocusArea[] = [
   {
     label: 'AI agents',
-    body: 'Tool-calling agents with a schema they cannot leave and a person on the approval step. Catalogue enrichment, quote parsing, exception triage.',
+    body: 'Agents that handle product data, quotes and order problems within fixed limits, with a person approving the important steps.',
     href: '/ai-automation/',
   },
   {
     label: 'LLMs',
-    body: 'Where a model is genuinely the right component and where it is an expensive way to write a rule. The second case is the more common one.',
+    body: 'Working out when a language model is the right tool and when a simple rule does the job for less.',
     href: '/services/generative-ai/',
   },
   {
     label: 'AI search',
-    body: 'Making a catalogue legible to the engines that now answer on its behalf, and to the shopper who no longer types keywords.',
+    body: 'Helping AI assistants, and shoppers who search in full sentences, understand what a store sells.',
     href: '/ai-search/',
   },
   {
     label: 'AI commerce',
-    body: 'Retrieval grounded in live catalogue and policy data, so the answer a shopper is given is one the business would stand behind.',
+    body: 'Assistants that answer from your current catalogue and policies, so shoppers get correct information.',
     href: '/ai-commerce/',
   },
   {
     label: 'Headless commerce',
-    body: 'Decoupling the storefront when the monolith is the thing capping mobile performance, and not before: it is an architecture, not an upgrade.',
+    body: 'Separating the storefront from the platform when the platform is what is holding back speed on mobile.',
     href: '/headless-commerce/',
   },
   {
     label: 'Business automation',
-    body: 'The operational work that absorbs people who should be doing something else. Usually a process problem first and an AI problem second.',
+    body: 'Taking repetitive work off your team so they can spend time on customers.',
     href: '/services/workflow-automation/',
   },
   {
     label: 'Digital transformation',
-    body: 'The part that is not software: who decides, what gets measured, and which step everyone has quietly been working around.',
+    body: 'The people side of change: who decides, what gets measured and which steps no longer work.',
     href: '/digital-transformation/',
   },
 ];
@@ -255,7 +255,7 @@ export interface Step {
 export const PROCESS_INTRO = {
   headline: ['How', 'I think.'] as const,
   body:
-    'Five steps, and the order is the entire content. Almost every technology project that fails ran them backwards: it chose the platform first, then went looking for the business case that justified it.',
+    'I follow these five steps in this order. Many failed projects I have seen chose the platform first and looked for the reason afterwards.',
 } as const;
 
 export const PROCESS: Step[] = [
@@ -264,35 +264,35 @@ export const PROCESS: Step[] = [
     verb: 'Understand',
     object: 'the business',
     body:
-      'What makes money, what costs money, and which of the two the current system is actually optimised for. This is usually where the real brief turns out to be different from the stated one.',
+      'Where you make money, where you lose it and what you want to change. The real problem is often different from the one in the brief.',
   },
   {
     num: '02',
     verb: 'Map',
     object: 'the system',
     body:
-      'The process as it runs, not as it is documented. Where the manual work sits, where the data goes stale, and which step everyone quietly works around.',
+      'How the work gets done today, including the manual steps, the outdated data and the workarounds.',
   },
   {
     num: '03',
     verb: 'Choose',
     object: 'the technology',
     body:
-      'Now, and not before. The right platform is the one whose complexity matches the problem: for a small single-store catalogue, that answer is frequently the cheaper one.',
+      'I recommend the simplest platform that can do the job. For a small store, that is often the cheaper one.',
   },
   {
     num: '04',
     verb: 'Build',
     object: 'intelligently',
     body:
-      'Sequenced so trading continues throughout. In a replatforming the risk is never the build, it is the cutover: URLs, redirects, order history, integrations and the week either side.',
+      'You keep selling while the work goes on. For a platform move, I take most care over the switch itself: URLs, redirects, order history and integrations.',
   },
   {
     num: '05',
     verb: 'Measure',
     object: 'the outcome',
     body:
-      'Against the business number from step one, not against a lab score. A green Lighthouse result on a page that still loses the customer at checkout has measured the wrong thing.',
+      'We go back to the business number from step one. A good speed score means little if customers still leave at checkout.',
   },
 ];
 
@@ -311,19 +311,19 @@ export const PROCESS: Step[] = [
 export const PERSONAL = {
   headline: ['Beyond', 'the work.'] as const,
   body:
-    'Based in Vadodara, Gujarat. Most of what I know came from building something badly first, which is a slower curriculum than a course and a considerably more durable one.',
+    'Based in Vadodara, Gujarat. A lot of what I know came from building something, getting it wrong and building it again.',
   facets: [
     {
       label: 'Reading',
-      body: 'Primary documentation over summaries. Model cards, platform release notes and the occasional paper, because a second-hand account of a technical change is usually a confident version of a wrong one.',
+      body: 'Mostly official documentation, release notes and the occasional research paper. I prefer to read the original source.',
     },
     {
       label: 'Building',
-      body: 'Small things, to find out whether an idea survives contact with an API. Most do not, and that is the useful result.',
+      body: 'Small test projects, to see whether an idea works before I suggest it to anyone.',
     },
     {
       label: 'Writing',
-      body: 'Long-form, on the subjects above. Writing is how I find out whether I actually understand a position or merely agree with it.',
+      body: 'Long articles on the subjects above. Writing something down shows me whether I understand it.',
     },
   ] as const,
 } as const;

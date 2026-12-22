@@ -1,17 +1,23 @@
-import { Fragment } from 'react';
 import Link from 'next/link';
 import { Page, PageHero } from '../chrome/page';
+import {
+  AccordionBand,
+  AnswerPanel,
+  Compare,
+  FaqBand,
+  ReadNext,
+  StepRail,
+  WorkCards,
+} from '../chrome/home-sections';
 import { MarketsNote } from '../chrome/markets-note';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines, Rise, type DisplayLine } from '../homepage/motion';
 import { Btn, InlineLink, Marker, Section, Shell, Tag } from '../homepage/primitives';
-import { WORK_ITEMS } from '../../lib/home';
 import { POSTS } from '../../lib/posts';
 import { technologySchema, type Crumb } from '../../lib/schema';
 import { techHref, type Technology } from '../../lib/technology';
 import { serviceHref, servicesFor } from '../../lib/platform-services';
 import { hireFor } from '../../lib/hire';
-import { coverSrcSet } from '../../lib/images';
 
 /**
  * The technology landing page. One component, nine pages.
@@ -37,24 +43,15 @@ import { coverSrcSet } from '../../lib/images';
  * rule anywhere, and there should not be one. If a section needs a colour it
  * takes a token, which is what lets the whole page change ground by one prop.
  *
- * Section order:
+ * Section order. The comparison, AI rows, process, work cards and FAQ are the
+ * homepage's sections, from components/chrome/home-sections.tsx:
  *
- *   01 Hero            the H1, the lede, two calls to action
- *   02 Quick answer    the extractable definition
- *   02b Services      the spokes, on the platforms that have them
- *   12b Hire          how to engage, per platform, above the generic FAQ
- *   03 Problems        symptom, cost, then what the technology does
- *   04 Approach        the five stages, same five on every page
- *   05 Capabilities    grouped, not a wall of service cards
- *   06 AI              the signature section
- *   07 Architecture    the diagram
- *   08 Fit             good fit against think twice, same weight
- *   09 Comparison      how it reads against the alternatives
- *   10 Work            real builds only
- *   11 Outcomes        verified figures, with their context attached
- *   12 FAQ             open text, because the schema has to match it
- *   13 Related         the other pages worth a click
- *   14 Final CTA       the closing question
+ *   Hero, with the extractable definition beside it
+ *   Problems against what can be done
+ *   Services (platforms that have them), capabilities, fit, comparison
+ *   Architecture, AI applications, process
+ *   Work (real builds only), outcomes, FAQ, hiring
+ *   The ask, with related pages and articles
  *
  * ── Headings ───────────────────────────────────────────────────────────────
  *
@@ -140,12 +137,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
     { name: tech.label, href: techHref(tech.slug) },
   ];
 
-  /* Cross-links resolve from ids rather than being duplicated, so a case study
-     renamed in lib/home.ts is renamed on every technology page at once. An id
-     with no match is dropped rather than rendered as a broken row. */
-  const cases = tech.cases
-    .map((id) => WORK_ITEMS.find((w) => w.id === id))
-    .filter((w): w is (typeof WORK_ITEMS)[number] => Boolean(w));
+  const hasCases = tech.cases.length > 0;
 
   const posts = tech.posts
     .map((s) => (POSTS[s] ? { slug: s, ...POSTS[s] } : null))
@@ -166,6 +158,9 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
         lines={accentLastLine(tech.h1)}
         lede={tech.lede}
         crumbs={crumbs}
+        aside={
+          <AnswerPanel question={`What is ${tech.name}?`} answer={tech.quickAnswer.answer} />
+        }
       >
         <ContactButton>{tech.cta}</ContactButton>
         {/*
@@ -181,7 +176,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
           Where there is no case study for the platform, the button goes to
           /work/ instead, which is a real page with the six builds on it.
         */}
-        {cases.length ? (
+        {hasCases ? (
           <Btn href="#work" variant="ghost">
             View relevant work
           </Btn>
@@ -192,36 +187,15 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
         )}
       </PageHero>
 
-      {/* ── 02 Quick answer ─────────────────────────────────────────
-          The passage an AI system quotes. It is written to stand alone, which
-          is why it names the technology instead of saying "the platform", and
-          why it is one paragraph rather than four. */}
-      <Section id="what" labelledBy="what-title">
-        <Shell>
-          <Head label="Quick answer" id="what-title" lines={['What is', `${tech.name}?`]} />
-          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-            <Rise>
-              <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-normal leading-[1.5] tracking-[-0.02em] text-ink/85">
-                {tech.quickAnswer.answer}
-              </p>
-            </Rise>
-            <Rise delay={0.12}>
-              <p className={LABEL}>Best suited for</p>
-              <ul className="m-0 mt-6 list-none border-t border-line p-0">
-                {tech.quickAnswer.bestFor.map((b) => (
-                  <li
-                    key={b}
-                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-normal leading-[1.65] text-ink-secondary"
-                  >
-                    <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/60" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </Rise>
-          </div>
-        </Shell>
-      </Section>
+      {/* ── 02 Problems, and what the technology does about each ──── */}
+      <Compare
+        kicker={tech.label}
+        lines={[`Where ${tech.name}`, 'helps.']}
+        before={tech.problems.map((p) => ({ title: p.symptom, body: p.body }))}
+        after={tech.problems.map((p) => ({ body: p.opportunity }))}
+        beforeTag="The problem"
+        afterTag="What can be done"
+      />
 
       {/* ── 02b Services ────────────────────────────────────────────
           The spokes, on the platforms that have them, and nothing at all on
@@ -262,107 +236,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
         </Section>
       ) : null}
 
-      {/* ── 03 Business problems ────────────────────────────────────
-          Three columns: the symptom as the reader would say it, why it costs
-          something, and only then what the technology does about it. Leading
-          with the capability is what turns a landing page into a brochure. */}
-      <Section id="problems" labelledBy="problems-title">
-        <Shell>
-          <Head
-            label="Business problems"
-            id="problems-title"
-            lines={['What are you', 'trying to solve?']}
-            lede="The symptom as the person with the problem describes it, what it is costing, and where the technology actually helps."
-          />
-          <ul className="m-0 list-none border-t border-line p-0">
-            {tech.problems.map((p, i) => (
-              <li key={p.symptom} className="border-b border-line">
-                <Rise
-                  delay={Math.min(i, 3) * 0.06}
-                  className="grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 lg:grid-cols-[52px_minmax(0,0.9fr)_minmax(0,1.2fr)_minmax(0,1.2fr)] lg:py-12"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="m-0 max-w-[24ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
-                    {p.symptom}
-                  </h3>
-                  <p className={`m-0 max-w-[52ch] ${BODY}`}>{p.body}</p>
-                  <div>
-                    <p className={`${LABEL} mb-3 block text-accent-bright`}>Opportunity</p>
-                    <p className="m-0 max-w-[52ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                      {p.opportunity}
-                    </p>
-                  </div>
-                </Rise>
-              </li>
-            ))}
-          </ul>
-        </Shell>
-      </Section>
-
-      {/* ── 04 Approach ─────────────────────────────────────────────
-          The same five stages on every technology page, because the method
-          genuinely is the same one. Only the bodies change. */}
-      <Section id="approach" labelledBy="approach-title">
-        <Shell>
-          <Head
-            label="Approach"
-            id="approach-title"
-            lines={['The technology is only', 'part of the answer.']}
-            lede="Five stages, in this order, on every engagement. Skipping the first one is the most expensive habit in this industry."
-          />
-          <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
-            {tech.approach.map((stage, i) => (
-              <li key={stage.num} className="bg-[var(--bg)]">
-                <Rise
-                  delay={Math.min(i, 3) * 0.07}
-                  className="flex h-full flex-col p-6 sm:p-8 lg:p-10"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium text-accent-bright"
-                  >
-                    {stage.num}
-                  </span>
-                  <h3 className="m-0 mt-6 font-manrope text-h3 font-semibold uppercase leading-[1.15] tracking-[-0.02em]">
-                    {stage.title}
-                  </h3>
-                  {/*
-                    Separated by a middot, not by a gap.
-
-                    These four are set in uppercase mono at 0.14em tracking,
-                    where a 12px gap is barely wider than the space between two
-                    letters. Read on a phone, where the row wraps, "Business
-                    model Customers Products Operations" ran together as one
-                    string and stopped being a list of four things. The dot is
-                    the same separator the homepage marquee uses, and it is
-                    aria-hidden because the spans are already discrete to a
-                    screen reader.
-                  */}
-                  <p className="m-0 mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 font-mono text-eyebrow uppercase tracking-[0.14em] text-ink-muted">
-                    {stage.covers.map((c, i) => (
-                      <Fragment key={c}>
-                        {i > 0 ? (
-                          <span aria-hidden="true" className="text-accent-bright/70">
-                            &middot;
-                          </span>
-                        ) : null}
-                        <span>{c}</span>
-                      </Fragment>
-                    ))}
-                  </p>
-                  <p className={`m-0 mt-6 max-w-[52ch] ${BODY}`}>{stage.body}</p>
-                </Rise>
-              </li>
-            ))}
-          </ol>
-        </Shell>
-      </Section>
-
       {/* ── 05 Capabilities ─────────────────────────────────────────
           Grouped by what they are for. Twenty flat service cards is the
           format this deliberately is not. */}
@@ -398,104 +271,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
               </li>
             ))}
           </ul>
-        </Shell>
-      </Section>
-
-      {/* ── 06 AI ───────────────────────────────────────────────────
-          The signature section. Five fields per application, and the last two
-          are the ones that make it worth reading: where a human still checks,
-          and what it does not do. An entry that cannot fill those two does not
-          belong on the page. */}
-      <Section id="ai" labelledBy="ai-title">
-        <Shell>
-          <Head
-            label="AI and technology"
-            id="ai-title"
-            lines={['Where AI meets', `${tech.name}.`]}
-            lede="What each application does, how it works, where the value is, where a person still reviews it, and what it will not do."
-          />
-          <ul className="m-0 list-none border-t border-line p-0">
-            {tech.ai.map((a, i) => (
-              <li key={a.title} className="border-b border-line">
-                <Rise
-                  delay={Math.min(i, 3) * 0.06}
-                  className="grid gap-x-10 gap-y-6 py-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:py-14"
-                >
-                  <div>
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className="m-0 mt-5 max-w-[20ch] font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
-                      {a.title}
-                    </h3>
-                  </div>
-                  <dl className="m-0 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-                    {[
-                      ['What it does', a.what],
-                      ['How it works', a.how],
-                      ['Where the value is', a.value],
-                      ['Where a human reviews', a.human],
-                    ].map(([term, def]) => (
-                      <div key={term}>
-                        <dt className={LABEL}>{term}</dt>
-                        <dd className={`m-0 mt-3 max-w-[52ch] ${BODY}`}>{def}</dd>
-                      </div>
-                    ))}
-                    <div className="sm:col-span-2">
-                      <dt className={`${LABEL} text-accent-bright`}>What it will not do</dt>
-                      <dd className="m-0 mt-3 max-w-[74ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                        {a.limit}
-                      </dd>
-                    </div>
-                  </dl>
-                </Rise>
-              </li>
-            ))}
-          </ul>
-        </Shell>
-      </Section>
-
-      {/* ── 07 Architecture ─────────────────────────────────────────
-          A stack read top to bottom, drawn with rules and type rather than as
-          an image, so it is selectable, translatable, indexable and legible on
-          a phone. An <ol> because the order is the whole content. */}
-      <Section id="architecture" labelledBy="architecture-title">
-        <Shell>
-          <Head
-            label="Architecture"
-            id="architecture-title"
-            lines={['Under the', 'technology.']}
-            lede="How the pieces sit together, top to bottom. Only technologies actually used appear here."
-          />
-          <ol className="m-0 list-none border-t border-line p-0">
-            {tech.architecture.map((layer, i) => (
-              <li key={layer.name} className="border-b border-line">
-                <Rise
-                  delay={Math.min(i, 4) * 0.05}
-                  className="grid items-baseline gap-x-8 gap-y-3 py-6 sm:gap-x-10 lg:grid-cols-[52px_minmax(0,0.7fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:py-8"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="m-0 font-manrope text-h4 font-semibold uppercase leading-[1.2] tracking-[-0.02em]">
-                    {layer.name}
-                  </h3>
-                  <p className={`m-0 max-w-[52ch] ${BODY}`}>{layer.detail}</p>
-                  <p className="m-0 flex flex-wrap gap-2">
-                    {layer.tech.map((t) => (
-                      <Tag key={t}>{t}</Tag>
-                    ))}
-                  </p>
-                </Rise>
-              </li>
-            ))}
-          </ol>
         </Shell>
       </Section>
 
@@ -617,80 +392,94 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
         </Shell>
       </Section>
 
-      {/* ── 10 Relevant work ────────────────────────────────────────
-          Only builds genuinely relevant to this page, resolved by id. If the
-          record has nothing relevant, the section does not render rather than
-          being filled with something adjacent. */}
-      {cases.length ? (
-        <Section id="work" labelledBy="work-title">
-          <Shell>
-            <Head
-              label="Relevant work"
-              id="work-title"
-              lines={['Real work.', 'Real systems.']}
-              lede={tech.casesNote}
-            />
-            <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-              {cases.map((w, i) => (
-                <li key={w.id} className="flex">
-                  <Rise
-                    delay={Math.min(i, 3) * 0.07}
-                    className="group relative flex w-full flex-col border border-ink/15 bg-surface transition-[transform,border-color] duration-300 hover:-translate-y-2 hover:border-accent/60 motion-reduce:hover:translate-y-0"
+      {/* ── 07 Architecture ─────────────────────────────────────────
+          A stack read top to bottom, drawn with rules and type rather than as
+          an image, so it is selectable, translatable, indexable and legible on
+          a phone. An <ol> because the order is the whole content. */}
+      <Section id="architecture" labelledBy="architecture-title">
+        <Shell>
+          <Head
+            label="Architecture"
+            id="architecture-title"
+            lines={['Under the', 'technology.']}
+            lede="How the pieces sit together, top to bottom. Only technologies actually used appear here."
+          />
+          <ol className="m-0 list-none border-t border-line p-0">
+            {tech.architecture.map((layer, i) => (
+              <li key={layer.name} className="border-b border-line">
+                <Rise
+                  delay={Math.min(i, 4) * 0.05}
+                  className="grid items-baseline gap-x-8 gap-y-3 py-6 sm:gap-x-10 lg:grid-cols-[52px_minmax(0,0.7fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:py-8"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden border-b border-ink/10 bg-surface">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={w.img}
-                        /* `sizes` is inert without this, so every phone pulled the
-                           full 1920px cover. See lib/images.ts. */
-                        srcSet={coverSrcSet(w.img)}
-                        alt={w.alt}
-                        width={w.imgW}
-                        height={w.imgH}
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="absolute inset-0 h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:grayscale-0 motion-reduce:group-hover:scale-100"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col p-6">
-                      <span className={`${LABEL} text-accent-bright`}>{w.category}</span>
-                      <h3 className="m-0 mt-4 font-manrope text-h4 font-semibold leading-[1.15] tracking-[-0.02em]">
-                        <a
-                          /* `w.href` is the case study's own page now, not the
-                             /work/ index with a fragment. */
-                          href={w.href}
-                          className="transition-colors duration-200 after:absolute after:inset-0 after:content-[''] group-hover:text-accent-bright"
-                        >
-                          {w.name}
-                        </a>
-                      </h3>
-                      <p className="m-0 mt-4 font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
-                        {w.summary}
-                      </p>
-                      <p className="m-0 mt-6 flex flex-wrap gap-2">
-                        {w.stack.map((s) => (
-                          <Tag key={s}>{s}</Tag>
-                        ))}
-                      </p>
-                      {w.outcome ? (
-                        <p className="m-0 mt-auto pt-6 font-manrope text-[15px] font-semibold leading-[1.5] text-accent-bright">
-                          {w.outcome}
-                        </p>
-                      ) : null}
-                    </div>
-                  </Rise>
-                </li>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="m-0 font-manrope text-h4 font-semibold uppercase leading-[1.2] tracking-[-0.02em]">
+                    {layer.name}
+                  </h3>
+                  <p className={`m-0 max-w-[52ch] ${BODY}`}>{layer.detail}</p>
+                  <p className="m-0 flex flex-wrap gap-2">
+                    {layer.tech.map((t) => (
+                      <Tag key={t}>{t}</Tag>
+                    ))}
+                  </p>
+                </Rise>
+              </li>
+            ))}
+          </ol>
+        </Shell>
+      </Section>
+
+      {/* ── 06 AI ───────────────────────────────────────────────────
+          One row per application, opened on demand. Every entry still says
+          where a person checks the output and what it will not do; one that
+          cannot fill those two does not belong on the page. */}
+      <AccordionBand
+        id="ai"
+        kicker="AI"
+        lines={
+          tech.slug.startsWith('ai-')
+            ? ['Practical ways', 'to use it.']
+            : ['Using AI with', `${tech.name}.`]
+        }
+        lede="Open one to see how it works, where a person checks it, and what it will not do."
+        items={tech.ai.map((a) => ({
+          title: a.title,
+          body: (
+            <dl className="m-0 grid gap-5 px-6 pb-6">
+              {[
+                ['What it does', a.what],
+                ['How it works', a.how],
+                ['Where the value is', a.value],
+                ['Where a person checks it', a.human],
+                ['What it will not do', a.limit],
+              ].map(([term, def]) => (
+                <div key={term}>
+                  <dt className={LABEL}>{term}</dt>
+                  <dd className="m-0 mt-2 max-w-[66ch] font-body text-[16px] leading-[1.65] text-ink-secondary">
+                    {def}
+                  </dd>
+                </div>
               ))}
-            </ul>
-            <Rise delay={0.3} className="mt-tail">
-              <InlineLink href="/work/" lead>
-                All selected work across Magento, Shopify and headless commerce
-              </InlineLink>
-            </Rise>
-          </Shell>
-        </Section>
-      ) : null}
+            </dl>
+          ),
+        }))}
+      />
+
+      {/* ── 08 Process, on the homepage's rail ────────────────────── */}
+      <StepRail
+        lines={['How I run', `${tech.name} work.`]}
+        steps={tech.approach.map((s) => ({
+          title: s.title.charAt(0) + s.title.slice(1).toLowerCase(),
+          body: s.body,
+        }))}
+      />
+
+      {/* ── 09 Related builds ─────────────────────────────────────── */}
+      <WorkCards ids={tech.cases} note={tech.casesNote} />
 
       {/* ── 11 Business outcomes ────────────────────────────────────
           A figure only appears here when it is in the verified record, and it
@@ -741,36 +530,8 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
         </Shell>
       </Section>
 
-      {/* ── 12 FAQ ──────────────────────────────────────────────────
-          Open text, not an accordion. These are the passages an AI answer
-          would quote, and FAQPage markup has to correspond to text a visitor
-          can actually see. lib/schema.ts builds that markup from this same
-          array, so the two cannot disagree. */}
-      <Section id="questions" labelledBy="faq-title">
-        <Shell>
-          <Head label="FAQ" id="faq-title" lines={['Frequently asked', 'questions.']} />
-          <dl className="m-0 border-t border-line">
-            {tech.faqs.map((f, i) => (
-              <Rise
-                key={f.q}
-                delay={Math.min(i, 3) * 0.05}
-                className="border-b border-line grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[44px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[52px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
-              >
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <dt className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
-                  {f.q}
-                </dt>
-                <dd className={`m-0 max-w-[66ch] ${BODY}`}>{f.a}</dd>
-              </Rise>
-            ))}
-          </dl>
-        </Shell>
-      </Section>
+      {/* ── 11 FAQ ────────────────────────────────────────────────── */}
+      <FaqBand about={tech.name} faqs={tech.faqs} />
 
       {/* ── 12b Hire ────────────────────────────────────────────────
           "Hire a <platform> developer" is a real query and the site had no
@@ -818,36 +579,32 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
         </Section>
       ) : null}
 
-      {/* ── 13 Related, and the writing behind it ───────────────────
-          Contextual links with the anchor text written for each pairing. A
-          block of technology names would be a keyword list wearing a nav. */}
-      <Section id="related" labelledBy="related-title">
+      {/* ── The ask, with the next places to read beside it ───────── */}
+      <Section id="next" labelledBy="next-title">
         <Shell>
-          <Head
-            label="Related"
-            id="related-title"
-            lines={['Keep', 'exploring.']}
-            lede="These overlap on purpose. A platform decision is an architecture question first, and an AI project is usually a process question first."
-          />
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
-            {tech.related.map((r, i) => (
-              <li key={r.href} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
-                    <InlineLink href={r.href} lead>
-                      {r.label}
-                    </InlineLink>
-                  </h3>
-                  {r.note ? (
-                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
-                      {r.note}
-                    </p>
-                  ) : null}
-                </Rise>
-              </li>
-            ))}
-          </ul>
-
+          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
+            <div>
+              <Lines as="h2" id="next-title" lines={accentLastLine(tech.finalHeadline)} />
+              <p className={`m-0 mt-6 max-w-[52ch] ${BODY}`}>
+                Tell me what is happening and what you already run. We work out together whether
+                this is the right piece of work, and if you do not need the project I will say so.
+              </p>
+              <p className={`m-0 mt-5 max-w-[52ch] ${BODY}`}>
+                If you want the current state checked and written down first, start with an{' '}
+                <InlineLink href="/ecommerce-audit/">eCommerce technical audit</InlineLink>. If you are
+                an agency carrying this for a client,{' '}
+                <InlineLink href="/agencies/">there is a partnership model</InlineLink>.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
+                <ContactButton>{tech.cta}</ContactButton>
+                <Btn href="/work/" variant="ghost">
+                  View relevant work
+                </Btn>
+              </div>
+              <MarketsNote />
+            </div>
+            <ReadNext links={tech.related} />
+          </div>
           {posts.length ? (
             <Rise delay={0.24} className="mt-tail border-t border-line pt-8">
               <p className={LABEL}>The reasoning, written out</p>
@@ -871,44 +628,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
               </ul>
             </Rise>
           ) : null}
-        </Shell>
-      </Section>
-
-      {/* ── 14 Final CTA ────────────────────────────────────────────
-          Back on black, and the closing question is the page's own rather than
-          a generic one. The footer's call to action sits below this on every
-          route; this one carries the technology's wording. */}
-      <Section id="next" labelledBy="next-title" tall>
-        <Shell>
-          <Marker label="Next step" />
-          <Lines as="h2" id="next-title" lines={accentLastLine(tech.finalHeadline)} />
-          <Rise delay={0.16} className="mt-block max-w-[62ch]">
-            <p className={`m-0 ${BODY}`}>
-              Let us look at your business model, the systems you already run and where you are
-              trying to get to, before choosing the technology. That conversation is usually
-              shorter than people expect, and it occasionally ends with me saying you do not need
-              the project.
-            </p>
-            {/* Two defined routes out of an otherwise open-ended ask: the
-                diagnostic for an end client, and the partnership for an agency
-                reading the same page. Both existed as pages long before
-                anything on this site linked to them. */}
-            <p className={`m-0 mt-5 ${BODY}`}>
-              If the platform is already live and the question is what it is costing you, an{' '}
-              <InlineLink href="/ecommerce-audit/">eCommerce technical audit</InlineLink> answers
-              that in writing. If you are an agency carrying this for a client,{' '}
-              <InlineLink href="/agencies/">there is a partnership model</InlineLink>.
-            </p>
-          </Rise>
-          <Rise delay={0.24} className="mt-block flex flex-wrap gap-3 sm:gap-4">
-            <ContactButton>{tech.cta}</ContactButton>
-            <Btn href="/work/" variant="ghost">
-              View relevant work
-            </Btn>
-          </Rise>
-          <Rise delay={0.3}>
-            <MarketsNote />
-          </Rise>
         </Shell>
       </Section>
     </Page>

@@ -240,7 +240,7 @@ const SHOPIFY: Technology = {
   eyebrow: 'Yuvraj Raulji | Shopify',
   h1: ['Shopify commerce', 'built for growth.'],
   lede:
-    'Shopify takes the expensive parts of commerce off your hands: PCI scope, checkout reliability, uptime, platform upgrades. What is left is the work that actually moves the number, which is theme architecture, the checkout, the app list and the way this particular catalogue gets browsed. AI belongs in that list now, on search and product data long before it belongs on a chat widget.',
+    'Shopify looks after payments security, uptime and platform upgrades for you. That leaves the parts that affect your sales: the theme, the checkout, the apps you run and how easily people find your products. I can help with all of those.',
   cta: 'Discuss your Shopify project',
   title: 'Shopify and Shopify Plus Consultant | Yuvraj Raulji',
   description:
@@ -570,7 +570,7 @@ const AI_SEARCH: Technology = {
   eyebrow: 'Yuvraj Raulji | AI Search',
   h1: ['The next search', 'experience is', 'conversational.'],
   lede:
-    'Search is changing in two places at once. On your own site, customers type in their own language and a keyword index hands them nothing. In front of your site, an answer engine now reads the page and states a conclusion, and the click that used to follow the ranking sometimes never happens. Both are the same problem: whether a machine can understand what you sell.',
+    'Search has changed in two places. Shoppers on your site describe what they want in their own words, and keyword search often returns nothing. Outside your site, AI assistants read your pages and answer for you. I work on both, so people and machines can understand what you sell.',
   cta: 'Discuss an AI search opportunity',
   title: 'AI Search Consultant for eCommerce | Yuvraj Raulji',
   description:
@@ -872,7 +872,7 @@ const MAGENTO: Technology = {
   eyebrow: 'Yuvraj Raulji | Magento',
   h1: ['Magento commerce built', 'for complexity and scale.'],
   lede:
-    'Magento earns its cost in one situation: when the catalogue, the pricing logic or the approval structure is genuinely complicated, and that complication is the business rather than an accident of how the last system was built. Nine years on it, most of that on the awkward end. It is also the platform I most often tell people not to buy.',
+    'Magento is worth its cost when your catalogue, pricing or approval process is complicated and has to stay that way. I have worked on it for nine years, mostly on large and difficult stores. I also tell plenty of people they do not need it.',
   cta: 'Discuss your Magento architecture',
   title: 'Magento 2 and Adobe Commerce Consultant | Yuvraj Raulji',
   description:
@@ -1215,7 +1215,7 @@ const WOOCOMMERCE: Technology = {
   eyebrow: 'Yuvraj Raulji | WooCommerce',
   h1: ['WooCommerce built around', 'content and commerce.'],
   lede:
-    'WooCommerce is commerce inside WordPress, which means the content system is the host and the store is the guest. That is an advantage when the business sells through explanation, editorial and search, and a liability when it grows into catalogue and workflow complexity the plugin layer was never designed to carry.',
+    'WooCommerce adds a store to a WordPress site. It suits businesses that sell through articles, guides and search traffic. It gets harder to manage once the catalogue or the ordering process becomes complex, and I will tell you if you are near that point.',
   cta: 'Discuss your WooCommerce project',
   title: 'WooCommerce Consultant and Support | Yuvraj Raulji',
   description:
@@ -1515,7 +1515,7 @@ const WORDPRESS: Technology = {
   eyebrow: 'Yuvraj Raulji | WordPress',
   h1: ['WordPress experiences built', 'for content and performance.'],
   lede:
-    'WordPress is the most underestimated system in this list, mostly because it is so easy to start badly. Built deliberately, with a real content model and a caching strategy, it runs marketing sites and publishing operations at a cost no other platform matches. Built by accumulation, it becomes forty plugins and a security incident.',
+    'WordPress is easy to start and easy to get wrong. With a proper content structure and good caching it is a fast, affordable way to run a marketing site or publication. Left to grow without a plan, it ends up with forty plugins and security problems.',
   cta: 'Discuss your WordPress project',
   title: 'WordPress Consultant and Performance | Yuvraj Raulji',
   description:
@@ -1806,7 +1806,7 @@ const HEADLESS: Technology = {
   eyebrow: 'Yuvraj Raulji | Headless Commerce',
   h1: ['Headless commerce built', 'around customer experience.'],
   lede:
-    'Headless is sold as a performance upgrade. It is really an organisational one: it decouples the storefront from the commerce release cycle so the front end stops waiting on back-end deployments. If that is not your bottleneck, it will not pay, and most stores asking for it want a faster theme instead.',
+    'Headless commerce separates your storefront from your commerce platform, so you can change one without waiting for the other. It is useful when that wait is slowing you down. If you mainly want a faster store, a better theme often costs less.',
   cta: 'Discuss your commerce architecture',
   title: 'Headless Commerce Consultant | Yuvraj Raulji',
   description:
@@ -2105,7 +2105,7 @@ const AI_COMMERCE: Technology = {
   eyebrow: 'Yuvraj Raulji | AI Commerce',
   h1: ['AI is changing how', 'people discover and buy.'],
   lede:
-    'Most companies asking about AI have a process problem, not an AI problem. Automating a process nobody has fixed gets you the same bad outcome, faster and at higher cost. The applications that hold up in commerce are unglamorous and specific: catalogue enrichment, retrieval-based search, ranking fed by real behaviour, and operations automation.',
+    'AI commerce works best on specific jobs: improving product data, helping search understand what people mean, ranking products by real behaviour and taking repetitive work off your team. If the process underneath is broken, we fix that first.',
   cta: 'Discuss an AI opportunity',
   title: 'AI for eCommerce: Search and Operations | Yuvraj Raulji',
   description:
@@ -2419,7 +2419,7 @@ const AI_AUTOMATION: Technology = {
   eyebrow: 'Yuvraj Raulji | AI Automation',
   h1: ['Turn repetitive processes', 'into intelligent workflows.'],
   lede:
-    'Automation earns its money on work that is high in volume and low in judgement. The mistake is reaching for a model first: most of what businesses want automated is deterministic, and the parts that genuinely need language understanding are narrower than the pitch suggests. Fix the process, automate what remains, and put a person where it matters.',
+    'Automation pays off on work your team does many times a day without much thought. A lot of it needs clear rules and no AI at all. I look at the process first, automate the parts that make sense, and keep a person where a decision matters.',
   cta: 'Discuss your automation challenge',
   title: 'AI Automation Consultant for Commerce | Yuvraj Raulji',
   description:
@@ -2736,7 +2736,7 @@ const DIGITAL_TRANSFORMATION: Technology = {
   eyebrow: 'Yuvraj Raulji | Digital Transformation',
   h1: ['Modernize the systems', 'behind your business.'],
   lede:
-    'The phrase usually arrives attached to a two-year programme and a slide deck. The version worth paying for is narrower: replace the parts of the stack that are actively costing money, in an order that lets the business keep trading, and stop. What makes these programmes fail is almost never the technology, it is the sequencing.',
+    'Digital transformation does not have to be a two-year programme. I help you replace the systems that are costing you money, one at a time and in a sensible order, while the business keeps trading.',
   cta: 'Discuss a transformation plan',
   title: 'Digital Transformation Consultant | Yuvraj Raulji',
   description:
@@ -3067,9 +3067,9 @@ const MIXPANEL: Technology = {
   label: 'Mixpanel',
   name: 'Mixpanel',
   eyebrow: 'Yuvraj Raulji | Mixpanel',
-  h1: ['Mixpanel answers product questions.', 'Most implementations cannot.'],
+  h1: ['Mixpanel answers product questions.', 'Most setups cannot.'],
   lede:
-    'Mixpanel is only as good as its tracking plan, and most implementations do not have one. Events get added by whoever needed a number that week, properties drift, and within a year nobody trusts a funnel enough to act on it. The work worth paying for is the naming, the schema and the governance, not the installation.',
+    'Mixpanel is useful when everyone agrees what each event means. Without a plan, events get added as people need them, names stop matching, and within a year nobody trusts the reports. I set up the plan, the naming and the tracking so the numbers stay reliable.',
   cta: 'Discuss a Mixpanel implementation',
   title: 'Mixpanel Consultant | Yuvraj Raulji',
   description:
@@ -3339,7 +3339,7 @@ const NEXTJS: Technology = {
   eyebrow: 'Yuvraj Raulji | Next.js',
   h1: ['The framework is the easy part.', 'The rendering model is not.'],
   lede:
-    'Next.js is the default way to build a decoupled storefront in React, and choosing it settles far less than people expect. What decides whether the result is fast is the rendering tier each template sits in, what invalidates the cache, and how much the GraphQL boundary is asked to return. Teams that get those three right succeed on any framework. Teams that do not are slower than the theme they replaced.',
+    'Next.js is a popular way to build a separate storefront in React. How fast it turns out depends on how each page is rendered, when the cache is refreshed and how much data each page asks for. I plan those three things before the build starts.',
   cta: 'Discuss a Next.js storefront',
   title: 'Next.js Consultant for Commerce Storefronts | Yuvraj Raulji',
   description:

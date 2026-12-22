@@ -2880,6 +2880,7 @@
    they were and the type did not move with them: four rows of 14px
    notes across a 660px panel is a lot of ground held by the smallest
    text on the page. */
+.mh-pb-col li h3,
 .mh-pb-col li strong {
   display: block;
   margin-bottom: 4px;

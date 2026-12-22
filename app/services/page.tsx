@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Page, PageHero } from '../../components/chrome/page';
 import { CapabilityAreas } from '../../components/relocated';
+import { FaqBand } from '../../components/chrome/home-sections';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
 import { Btn, Marker, Section, Shell, Tag } from '../../components/homepage/primitives';
@@ -295,30 +296,7 @@ export default function Services() {
       </Section>
 
       {/* ── 06 FAQ ───────────────────────────────────────────────── */}
-      <Section id="questions" labelledBy="questions-title">
-        <Shell>
-          <Marker label="Questions" />
-          <div className="mb-grid">
-            <Lines as="h2" id="questions-title" lines={['Straight', 'answers.']} />
-          </div>
-          <dl className="m-0 border-t border-line">
-            {SERVICES.faqs.map((f, i) => (
-              <Rise
-                key={f.q}
-                delay={Math.min(i, 4) * 0.04}
-                className="grid gap-x-12 gap-y-tight border-b border-line py-item lg:grid-cols-[1fr_1.4fr]"
-              >
-                <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.25] tracking-[-0.02em]">
-                  {f.q}
-                </dt>
-                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                  {f.a}
-                </dd>
-              </Rise>
-            ))}
-          </dl>
-        </Shell>
-      </Section>
+      <FaqBand about="my services" faqs={SERVICES.faqs} />
 
       {/* ── 07 CTA ───────────────────────────────────────────────── */}
       <Section id="start" labelledBy="start-title">

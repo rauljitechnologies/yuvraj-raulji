@@ -52,12 +52,20 @@ import { useEffect, useRef, useState } from 'react';
  * opacity.
  */
 export type ChapterData = {
-  name: string;
+  /** The short label after the number. Optional: a step has only its title. */
+  name?: string;
   title: string;
   body: readonly (string | { text: string; href: string })[];
 };
 
-export function StoryRail({ chapters }: { chapters: readonly ChapterData[] }) {
+export function StoryRail({
+  chapters,
+  unit = 'Chapter',
+}: {
+  chapters: readonly ChapterData[];
+  /** What one stop on the rail is called. Service pages number steps. */
+  unit?: string;
+}) {
   const ref = useRef<HTMLOListElement | null>(null);
   /* `null` means "no chapter has been chosen yet", which is the state the
      server renders and the state a reduced-motion reader stays in. It is not
@@ -102,9 +110,10 @@ export function StoryRail({ chapters }: { chapters: readonly ChapterData[] }) {
       }
     >
       {chapters.map((chapter, k) => (
-        <li key={chapter.name} data-on={active === null || active === k}>
+        <li key={chapter.title} data-on={active === null || active === k}>
           <span className="mh-chapter">
-            Chapter {k + 1} · {chapter.name}
+            {unit} {k + 1}
+            {chapter.name ? ` · ${chapter.name}` : null}
           </span>
           <h3>{chapter.title}</h3>
           <p>

@@ -25,19 +25,19 @@ export const PARTNER = {
   audience: 'Owners and heads of eCommerce without senior technical judgement in the room.',
   purpose: 'Define the role, compare the alternatives fairly, and route a ready reader to /hire/ or /contact/.',
   entities: ['Yuvraj Raulji', 'Technology Partner', 'Technology Strategist', 'eCommerce', 'Platform strategy'],
-  h1: ['Someone technical', 'on your side', { text: 'of the table.', accent: true }],
+  h1: ['A senior technical', 'person on', { text: 'your side.', accent: true }],
   lede:
-    'A technology partner for eCommerce businesses that have suppliers, platforms and plenty of advice, and nobody senior whose only job is to get the decision right and see it built.',
+    'I work as a technology partner for eCommerce businesses that have agencies, platforms and plenty of advice, but no senior technical person of their own to check the decisions and see the work through.',
   definition: {
     question: 'What is a technology partner?',
     answer:
-      'A technology partner is a senior technical person who takes responsibility for decisions and not only for tasks. They help choose platforms, review what suppliers propose, plan the order of work and stay to build or oversee it. For an eCommerce business it fills the gap between a developer who waits for instructions and a full-time technology hire.',
+      'A technology partner is a senior technical person who takes responsibility for your technical decisions as well as the build. They help choose platforms, review what suppliers propose, plan the order of work and stay to build or oversee it. For an eCommerce business it fills the gap between a developer who waits for instructions and a full-time technology hire.',
   },
   duties: [
-    { name: 'Before you commit', body: 'Reading the proposal, the contract and the architecture before you sign. Changing a platform decision is cheap on paper and expensive in month six.' },
+    { name: 'Before you commit', body: 'Reading the proposal, the contract and the architecture before you sign. It is much cheaper to change a platform decision now than six months into the build.' },
     { name: 'While it is built', body: 'Writing the difficult parts, reviewing the rest, and keeping the work in an order that lets you stop at any point with something usable.' },
     { name: 'When suppliers disagree', body: 'The agency says it is the host, the host says it is the ERP. Someone has to read the logs and say which, without a stake in the answer.' },
-    { name: 'After launch', body: 'Deciding what to fix, what to leave alone and what to switch off. A good quarter sometimes ends with less software than it began.' },
+    { name: 'After launch', body: 'Deciding what to fix, what to leave alone and what to switch off. Sometimes the best result is running fewer tools than before.' },
   ],
   compare: {
     columns: ['', 'Technology partner', 'Agency', 'Freelance developer', 'Full-time hire'],
@@ -66,5 +66,5 @@ export const PARTNER = {
     { q: 'Can you work with our existing agency or team?', a: 'Yes, and it is common. I can review their proposals and code, take the parts they do not cover, or set the direction while they deliver. It works best when they are told why I am there.' },
     { q: 'How do we start?', a: 'With a 30-minute conversation about the decision in front of you. If I am not the right person I will say so, and usually suggest what would be.' },
   ],
-  finalHeadline: ['A decision you would rather', 'not make alone?'],
+  finalHeadline: ['Have a technical', 'decision to make?'],
 } as const;
