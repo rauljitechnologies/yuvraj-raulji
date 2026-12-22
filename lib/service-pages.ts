@@ -211,46 +211,6 @@ export interface ServicePage {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   THE SHARED DELIVERY PROCESS
-
-   Most of the build services run the same way and a handful do not.
-   Rather than copy near-identical arrays, the common one is defined
-   once and the services that genuinely differ (architecture, AI,
-   integration, maintenance, performance and automation) author
-   their own. This is the one place duplication is avoided by
-   sharing rather than by rewriting, because the process really is
-   the same.
-   ═══════════════════════════════════════════════════════════════ */
-
-const BUILD_PROCESS: readonly ServiceStep[] = [
-  {
-    num: '01',
-    title: 'Scope, in writing',
-    body: 'What the work is, and what it explicitly is not. The second half is the one that protects both of us, and it is written before anything is quoted.',
-  },
-  {
-    num: '02',
-    title: 'Architecture before code',
-    body: 'The data model, the integration points and the failure modes, agreed on paper. Most of the expensive mistakes in commerce are made here and discovered six weeks later.',
-  },
-  {
-    num: '03',
-    title: 'Build in reviewable slices',
-    body: 'Work lands in increments you can see running, not in one drop at the end. You find out early if something is going the wrong way, which is when it is still cheap.',
-  },
-  {
-    num: '04',
-    title: 'Test against the real thing',
-    body: 'Production-shaped data, production-shaped traffic. A checkout that works on twelve test products tells you nothing about one carrying a hundred thousand.',
-  },
-  {
-    num: '05',
-    title: 'Deploy, document, hand over',
-    body: 'Release process written down, documentation aimed at your team rather than at me, and a defined window afterwards where fixes are mine.',
-  },
-];
-
-/* ═══════════════════════════════════════════════════════════════
    THE SEVENTEEN
 
    Ten shipped first. Six more were added to close the gap against
@@ -309,9 +269,9 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     purpose: 'Own the Magento development query, show the depth behind it, and route an advisory reader to the consulting page instead.',
     entities: ['Magento 2', 'Adobe Commerce', 'Yuvraj Raulji', 'B2B Commerce', 'Multi-store'],
     quickAnswer: {
-      question: 'What does Magento 2 development actually involve?',
+      question: 'What does Magento 2 development involve?',
       answer:
-        'Custom module development against the platform rather than around it, multi-store and multi-currency architecture, B2B quote and approval workflows, integration with ERP, CRM, payment and logistics systems, and the caching, indexing and database work that keeps a large catalogue fast. On the record: 12+ multi-store Magento 2 platforms carrying 500K+ SKUs and 1M+ monthly users, with site speed improved by 60% through Varnish, Redis, full-page cache, CDN and database tuning, and 90% of B2B order and quote processing automated.',
+        'Magento 2 development covers custom modules, multi-store and multi-currency setups, B2B quotes and approvals, connections to ERP, CRM, payment and delivery systems, and the caching and database work that keeps a large catalogue fast. I have worked on 12+ multi-store Magento 2 platforms with 500K+ SKUs and 1M+ monthly users. On that work, site speed improved by 60% and 90% of B2B order and quote processing was automated.',
     },
     overview: [
       'Magento works well out of the box until the business grows. The catalogue gets too big for the default indexing, a second store is added, or a customer needs an approval step before ordering. From then on you need someone who knows how the platform works inside.',
@@ -371,7 +331,33 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { group: 'Performance', items: ['Varnish', 'Redis', 'Elasticsearch', 'RabbitMQ', 'Cloudflare'] },
       { group: 'Infrastructure', items: ['AWS EC2', 'RDS', 'S3', 'Docker', 'Jenkins', 'GitLab CI'] },
     ],
-    process: BUILD_PROCESS,
+    process: [
+      {
+        num: '01',
+        title: 'Look at the store you have',
+        body: 'I go through the code, the extensions, the server and the catalogue, and tell you what is in good shape and what is not.',
+      },
+      {
+        num: '02',
+        title: 'Agree the scope',
+        body: 'You get a written list of what is included and what is not, with a price. We settle the data model and the integrations at this point too.',
+      },
+      {
+        num: '03',
+        title: 'Build in small releases',
+        body: 'You see working pieces on a staging site as they are finished, so a wrong turn is caught in days.',
+      },
+      {
+        num: '04',
+        title: 'Test with your catalogue',
+        body: 'Checkout, search and category pages are tested with your full product data, because twelve sample products prove very little.',
+      },
+      {
+        num: '05',
+        title: 'Launch and hand over',
+        body: 'Your team gets the documentation and the release steps, and there is an agreed period afterwards when I fix anything that comes from my work.',
+      },
+    ],
     cases: ['b2b-procurement', 'marketplace', 'manufacturing'],
     faqs: [
       {
@@ -455,7 +441,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What does Shopify development cover beyond installing a theme?',
       answer:
-        'Custom theme architecture in Liquid with sections and blocks structured so a merchandiser can work without a developer, private and custom apps built on the Admin and Storefront APIs, checkout extensibility and Shopify Functions on Plus, app consolidation to remove the script-tag tax several installed apps impose on page speed, and integration with ERP, PIM and fulfilment systems. The distinction that matters: configuration is what the theme editor does, and engineering is everything the theme editor cannot.',
+        'Custom Shopify development covers what the theme editor cannot do. That includes custom themes your team can edit without a developer, private apps, replacing overlapping apps that slow the store down, and connections to ERP, PIM and fulfilment systems. On Shopify Plus it also includes changes to the checkout.',
     },
     overview: [
       'Shopify lets a brand launch quickly and run without a developer, and for many stores that is enough. You need development help when you want something the theme or the app store does not offer.',
@@ -515,7 +501,33 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { group: 'Frontend', items: ['JavaScript', 'TypeScript', 'Hydrogen', 'Next.js'] },
       { group: 'Integration', items: ['ERP connectors', '3PL', 'Payment gateways', 'Klaviyo'] },
     ],
-    process: BUILD_PROCESS,
+    process: [
+      {
+        num: '01',
+        title: 'Review the theme and apps',
+        body: 'I check what each app does, what it costs, and how much it slows the store down.',
+      },
+      {
+        num: '02',
+        title: 'Decide what to build',
+        body: 'Some needs are met by a setting, some by an app and some by custom code. We agree which is which, with a written price.',
+      },
+      {
+        num: '03',
+        title: 'Work on a copy of the theme',
+        body: 'Changes are made on an unpublished theme, so your live store keeps selling while you review them.',
+      },
+      {
+        num: '04',
+        title: 'Try it as your team would',
+        body: 'Someone from your team builds a page with the new sections before launch. If they get stuck, I change the sections.',
+      },
+      {
+        num: '05',
+        title: 'Publish and hand over',
+        body: 'Your team gets the documentation and the release steps, and there is an agreed period afterwards when I fix anything that comes from my work.',
+      },
+    ],
     cases: ['plant-store', 'sports-nutrition', 'fashion-d2c'],
     faqs: [
       {
@@ -597,7 +609,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What kind of full stack work is this?',
       answer:
-        'Applications built on Next.js, React and TypeScript with Node.js services behind them, over REST and GraphQL: customer and dealer portals, internal operations tools, reporting dashboards, and custom products that sit alongside a commerce platform rather than inside it. The useful difference from a general web agency is that these almost always have to agree with a store, an ERP or both, and the integration is usually where the project actually lives.',
+        'Customer and dealer portals, internal tools, reporting dashboards and custom applications, built with Next.js, React, TypeScript and Node.js. Most of them have to work with a store, an ERP or both, so connecting those systems is a large part of the job.',
     },
     overview: [
       'A lot of eCommerce work happens outside the store: the portal your dealers log in to, the tool your operations team uses to correct orders, the dashboard you check on Monday morning. A commerce platform is not made for those jobs.',
@@ -657,7 +669,33 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Elasticsearch'] },
       { group: 'Infrastructure', items: ['AWS', 'Vercel', 'Docker', 'GitLab CI', 'Jenkins'] },
     ],
-    process: BUILD_PROCESS,
+    process: [
+      {
+        num: '01',
+        title: 'Sit with the people who use it',
+        body: 'I want to see the spreadsheet, the inbox and the workarounds before I suggest any screens.',
+      },
+      {
+        num: '02',
+        title: 'Plan the data first',
+        body: 'We agree which system holds each piece of information, and what the application may read or change.',
+      },
+      {
+        num: '03',
+        title: 'Build one complete task',
+        body: 'The first release does one job from start to finish, so people can use it and tell us what is missing.',
+      },
+      {
+        num: '04',
+        title: 'Test logins, limits and failures',
+        body: 'I check who can see what, and what users see when the store or the ERP is not responding.',
+      },
+      {
+        num: '05',
+        title: 'Move people across',
+        body: 'The old process stays available until the new one has proved itself. Your team gets the documentation and the release steps, and there is an agreed period afterwards when I fix anything that comes from my work.',
+      },
+    ],
     cases: ['b2b-procurement', 'manufacturing'],
     faqs: [
       {
@@ -747,7 +785,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'When is headless commerce the right choice?',
       answer:
-        'When one of four things is true: the frontend has performance requirements the platform theme cannot meet, the same catalogue has to serve several channels, the design genuinely cannot be expressed in the platform templating, or the organisation needs frontend and backend to release independently. When none of those is true, headless adds a build to maintain, a rendering layer to debug and a hosting bill, in exchange for architecture diagrams. A well-tuned Liquid theme or Magento frontend beats a badly built headless storefront on every metric a business cares about.',
+        'Headless makes sense when your theme cannot reach the speed you need, when one catalogue has to serve several channels, when the design is not possible in the platform’s templates, or when the frontend and backend teams need to release separately. If none of these applies, a well-built theme is cheaper to run and usually just as good for customers.',
     },
     overview: [
       'Going headless means your storefront becomes a separate application that talks to the commerce platform through an API. For some stores that is the right move. For many others, a faster theme gives most of the benefit for much less money.',
@@ -807,7 +845,33 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { group: 'Delivery', items: ['Vercel', 'Cloudflare', 'ISR', 'Edge caching'] },
       { group: 'Measurement', items: ['Core Web Vitals', 'Lighthouse', 'GA4', 'Real user monitoring'] },
     ],
-    process: BUILD_PROCESS,
+    process: [
+      {
+        num: '01',
+        title: 'Check that you need it',
+        body: 'We compare a headless build with a faster theme, including what each costs to run every month.',
+      },
+      {
+        num: '02',
+        title: 'Choose how pages load',
+        body: 'Product, category, cart and account pages each need a different approach. I write down which one and why.',
+      },
+      {
+        num: '03',
+        title: 'Build one type of page first',
+        body: 'Usually the product page. We measure it on real phones before building the rest.',
+      },
+      {
+        num: '04',
+        title: 'Move over in stages',
+        body: 'Where the risk calls for it, the new pages go live a few at a time while the old storefront keeps working.',
+      },
+      {
+        num: '05',
+        title: 'Watch it and hand over',
+        body: 'Your team gets the documentation and the release steps, and there is an agreed period afterwards when I fix anything that comes from my work.',
+      },
+    ],
     cases: ['fashion-d2c'],
     faqs: [
       {
@@ -891,7 +955,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What does an eCommerce architecture engagement produce?',
       answer:
-        'A written document: the decision, the options considered, what each would cost to build and to run, the failure modes of each, and a recommendation with the reasoning attached so it can be argued with. Typically covering platform selection, how the commerce platform and the surrounding systems divide responsibility, where product and customer data is owned, the integration pattern between systems, and what the architecture does at three times current volume. The deliverable is the reasoning, not a diagram.',
+        'You get a written document. It covers the options, what each would cost to build and run, where each could fail, and which one I recommend and why. It usually includes the platform, which system owns product and customer data, how the systems connect, and what happens at three times your current volume.',
     },
     overview: [
       'Many expensive problems come from a quick decision made two years earlier. The platform was chosen after a good sales demo. Two systems were connected directly because it was faster. The data was set up for one warehouse, and now there are three.',
@@ -1082,7 +1146,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What generative AI work is worth doing on a commerce platform?',
       answer:
-        'The problems that are genuinely language problems: generating and translating catalogue content at a scale no copywriter can match, answering customer questions from your own product data rather than from a model\'s memory, semantic search that understands a description instead of matching keywords, and absorbing the operational steps that are really text moving between systems. The ones not worth doing are the ones where a model is being asked to be a database, a pricing engine or a decision-maker, which is most of what gets proposed.',
+        'Work that is mostly about language: writing and translating product content, answering customer questions from your own data, search that understands a description, and sorting or summarising text that moves between systems. A language model should not be used as a database, a pricing engine or the final decision-maker.',
     },
     overview: [
       'AI projects in commerce often go wrong when a language model is given the wrong job. It should not be guessing stock levels, working out prices or making decisions that someone has to audit later.',
@@ -1090,7 +1154,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     boundary: {
       body:
-        'This is build work against a platform you are keeping, and the certification is from November 2026, so the honest statement is that it formalised and extended work already underway rather than started it. There is no published AI engagement with a measured outcome on this site. Where the platform itself is being built or replatformed, the AI work belongs inside that project rather than after it.',
+        'This is AI work on a platform you are keeping. My certification is from November 2026, and there is no published AI project with a measured outcome on this site yet. If the platform itself is being built or replaced, plan the AI work as part of that project.',
       link: {
         href: '/services/ai-ecommerce-development/',
         label: 'AI designed into a commerce build, rather than added to one',
@@ -1260,9 +1324,9 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     purpose: 'Own the API integration query, and make the case that failure handling is the actual deliverable.',
     entities: ['API Integration', 'REST', 'GraphQL', 'ERP Integration', 'Webhooks', 'Yuvraj Raulji'],
     quickAnswer: {
-      question: 'What does a commerce API integration actually have to get right?',
+      question: 'What does a commerce API integration have to get right?',
       answer:
-        'Not the happy path, which is a day of work. What takes the time and determines whether the integration survives is the rest: what happens when the other system is down, what happens when the same message arrives twice, what happens when a field is null that has never been null before, and how anyone finds out that any of it happened. An integration without retries, idempotency and observable failure is not finished, it is merely working for now.',
+        'Sending data from one system to another is the quick part. Most of the time goes into what happens when a system is down, when the same message arrives twice, or when a field is empty for the first time, and into making sure someone finds out. An integration needs retries, protection against duplicates and clear alerts before it is ready.',
     },
     overview: [
       'An integration can look fine at launch and go wrong quietly. Three months later someone notices the stock numbers have been drifting since a timeout that nobody saw.',
@@ -1441,7 +1505,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What does end-to-end eCommerce website development involve?',
       answer:
-        'Choosing the platform against what the business actually needs rather than what is popular, designing the catalogue and data model, building the storefront and checkout, integrating the systems behind it (payment, shipping, ERP, accounting), migrating existing products and customers where there are any, and launching with the release process documented. The platform decision is the part that matters most and the part most often made quickest: it sets the cost of everything afterwards.',
+        'Choosing the platform, planning the catalogue, building the storefront and checkout, connecting payment, shipping, ERP and accounting, moving existing products and customers, and launching with documentation. The platform choice matters most, because it affects the cost of everything after it.',
     },
     overview: [
       'The platform choice matters more than anything that comes after it. Businesses often take the one a vendor presented well, or the one their last developer knew, and pay for it later in features they cannot have.',
@@ -1505,7 +1569,33 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { group: 'Integration', items: ['Payment gateways', 'Shipping & 3PL', 'ERP', 'Accounting', 'PIM'] },
       { group: 'Launch', items: ['AWS', 'Cloudflare', 'Redirect mapping', 'Core Web Vitals'] },
     ],
-    process: BUILD_PROCESS,
+    process: [
+      {
+        num: '01',
+        title: 'Choose the platform',
+        body: 'We compare two or three options against your catalogue, your budget and the way you sell. You get my recommendation in writing.',
+      },
+      {
+        num: '02',
+        title: 'Plan products and categories',
+        body: 'Attributes, variants and pricing are planned before the design, because they are the hardest thing to change later.',
+      },
+      {
+        num: '03',
+        title: 'Build the store',
+        body: 'You follow progress on a staging site and give feedback as each part is ready.',
+      },
+      {
+        num: '04',
+        title: 'Connect and import',
+        body: 'Payments, shipping, tax and accounting are connected. Existing products, customers and URLs are moved across and checked.',
+      },
+      {
+        num: '05',
+        title: 'Launch and hand over',
+        body: 'Your team gets the documentation and the release steps, and there is an agreed period afterwards when I fix anything that comes from my work.',
+      },
+    ],
     cases: ['plant-store', 'sports-nutrition', 'marketplace'],
     faqs: [
       {
@@ -1598,9 +1688,9 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     purpose: 'Own the maintenance query, and make the case that unowned platforms fail predictably.',
     entities: ['Website Maintenance', 'eCommerce Support', 'Magento 2', 'Shopify', 'Security Patching'],
     quickAnswer: {
-      question: 'What does eCommerce website maintenance actually cover?',
+      question: 'What does eCommerce website maintenance cover?',
       answer:
-        'Security patching on the platform and its extensions, version upgrades, dependency and certificate renewals, uptime and error monitoring, database and cache health, backup verification that actually restores, performance tuning as the catalogue grows, and incident response during agreed hours. Plus the small changes that accumulate: a payment method, a shipping rule, a template fix. Typically a reserved block of hours each month rather than an hourly call-out, because the work that prevents incidents is the work that gets skipped when it is billed by the emergency.',
+        'Security patches, version upgrades, certificate renewals, uptime and error monitoring, database and cache checks, tested backups, and help during agreed hours when something breaks. It also covers small changes such as a payment method, a shipping rule or a template fix. It is usually set up as a reserved block of hours each month.',
     },
     overview: [
       'Every store needs regular care. Security updates come out, payment providers change their APIs, certificates expire and catalogues outgrow their settings. Many businesses also have backups that nobody has ever tried to restore.',
@@ -1777,9 +1867,9 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     purpose: 'Own the performance query, and establish that diagnosis precedes optimisation.',
     entities: ['Core Web Vitals', 'Performance Optimization', 'Magento 2', 'Shopify', 'Varnish', 'Redis'],
     quickAnswer: {
-      question: 'How do you actually make an eCommerce store faster?',
+      question: 'How do you make an eCommerce store faster?',
       answer:
-        'By measuring first. Server response, database queries, cache hit rates, index freshness, third-party scripts, image delivery and render-blocking resources are all candidates, and on any given store one or two of them dominate while the rest are noise. The work is finding which, fixing those, and measuring again. On the record: site speed improved by 60% through Varnish, Redis, full-page cache, CDN and database tuning. The checklist approach, applying every known optimisation, usually moves the number a little and costs a lot.',
+        'By measuring first. The cause can be the server, the database, the cache, the search index, outside scripts or images, and in most stores one or two of these cause most of the delay. I find those, fix them and measure again. On one Magento platform, site speed improved by 60% through Varnish, Redis, full-page cache, a CDN and database tuning.',
     },
     overview: [
       'By the time I see a slow store, people have usually tried a few things already: compressed images, a CDN, a caching extension. The numbers hardly moved because the cause was somewhere else.',
@@ -1787,7 +1877,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     boundary: {
       body:
-        'This is diagnosis and fixing. If the storefront architecture itself is the ceiling, the honest answer is sometimes a decoupled frontend rather than more tuning, and that is a bigger decision.',
+        'This is diagnosis and fixing. If the storefront itself is what limits the speed, a separate frontend may be the better answer, and that is a bigger decision.',
       link: {
         href: '/services/headless-commerce/',
         label: 'Headless commerce, and when the theme layer is the actual limit',
@@ -1963,7 +2053,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'How is Adobe Commerce development different from Magento Open Source?',
       answer:
-        'The architecture is the same and the surface is not. Adobe Commerce adds company accounts, shared catalogues, requisition lists and multi-level purchase approvals for B2B, customer segments and targeted rules, Page Builder, content staging and preview, and on the Cloud tier a managed Fastly, New Relic and deployment pipeline. Development work therefore splits in two: building correctly inside those modules instead of rebuilding them, and configuring the infrastructure the licence already provides. Most of the waste on Adobe Commerce projects is custom code that duplicates a feature the business is already paying for.',
+        'Adobe Commerce is Magento with extra licensed features: company accounts, shared catalogues, requisition lists and purchase approvals for B2B, customer segments, Page Builder and content staging. The Cloud version adds managed hosting with Fastly and New Relic. Development means building with those features, so you do not pay twice for custom code that does the same thing.',
     },
     overview: [
       'Adobe Commerce has a large yearly licence fee, so I first check which of the paid features you use. Quite often about half are switched off, and a custom module is doing the same job less well.',
@@ -2028,7 +2118,33 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { group: 'Language & data', items: ['PHP', 'MySQL', 'GraphQL', 'REST APIs'] },
       { group: 'Performance', items: ['Varnish', 'Redis', 'Elasticsearch', 'RabbitMQ'] },
     ],
-    process: BUILD_PROCESS,
+    process: [
+      {
+        num: '01',
+        title: 'Check what you already pay for',
+        body: 'I list the licensed features you use, the ones you do not, and any custom code that repeats them.',
+      },
+      {
+        num: '02',
+        title: 'Match it to your buyers',
+        body: 'We walk through a real order from one of your business customers and see where the B2B module fits.',
+      },
+      {
+        num: '03',
+        title: 'Configure first, then extend',
+        body: 'Built-in features come first. Custom code is only for what is left.',
+      },
+      {
+        num: '04',
+        title: 'Test on staging',
+        body: 'Pricing, approvals and permissions are tested with real account types before release.',
+      },
+      {
+        num: '05',
+        title: 'Release through the pipeline',
+        body: 'Your team gets the documentation and the release steps, and there is an agreed period afterwards when I fix anything that comes from my work.',
+      },
+    ],
     cases: ['b2b-procurement', 'marketplace'],
     faqs: [
       {
@@ -2112,7 +2228,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What can you build on Shopify Plus that you cannot build on Shopify?',
       answer:
-        'Checkout itself. Plus is the tier where checkout stops being fixed: checkout UI extensions add content and fields to the real checkout, and Shopify Functions replace discount, delivery, payment and cart logic server side. It also carries B2B company accounts with catalogues and payment terms, up to nine expansion stores under one contract, Shopify Flow for operational automation, and higher API limits. Everything else, custom themes, private apps, Storefront API work and systems integration, runs perfectly well on standard Shopify, which is why the upgrade decision should be made against that list rather than against revenue.',
+        'Mainly the checkout. On Plus you can add content and fields to the checkout, and use Shopify Functions for discount, delivery, payment and cart rules. Plus also includes B2B company accounts, up to nine expansion stores, Shopify Flow and higher API limits. Custom themes, private apps and most integrations work on standard Shopify, so you do not need to upgrade for those.',
     },
     overview: [
       'Before you upgrade, or if you are already paying for Plus, write down what your store cannot do today. Then we check which of those things Plus solves. Often the main one is the checkout.',
@@ -2177,7 +2293,33 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { group: 'APIs', items: ['Storefront API', 'Admin API', 'GraphQL', 'Webhooks'] },
       { group: 'Frontend', items: ['Liquid', 'TypeScript', 'Hydrogen', 'Next.js'] },
     ],
-    process: BUILD_PROCESS,
+    process: [
+      {
+        num: '01',
+        title: 'List what the store cannot do',
+        body: 'We check each item against what Plus offers, so you know whether the upgrade is worth it.',
+      },
+      {
+        num: '02',
+        title: 'Document the current checkout',
+        body: 'Any existing Scripts and customisations are written down first, because often nobody remembers what they all do.',
+      },
+      {
+        num: '03',
+        title: 'Rebuild on supported tools',
+        body: 'Discounts, delivery and payment rules move to Functions, and checkout changes move to UI extensions.',
+      },
+      {
+        num: '04',
+        title: 'Test real orders',
+        body: 'Different countries, discount codes, business accounts and payment methods all go through a test checkout.',
+      },
+      {
+        num: '05',
+        title: 'Switch over at a quiet time',
+        body: 'Your team gets the documentation and the release steps, and there is an agreed period afterwards when I fix anything that comes from my work.',
+      },
+    ],
     cases: ['plant-store', 'fashion-d2c', 'sports-nutrition'],
     faqs: [
       {
@@ -2260,7 +2402,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What does Next.js development involve beyond writing React?',
       answer:
-        'Deciding where each page renders and why. Static generation, incremental revalidation, server rendering and client rendering each carry a different cost in latency, infrastructure and cache behaviour, and a Next.js application is largely the sum of those decisions. Around that sits the data layer, server components and server actions where they belong, caching and revalidation rules that match how the content actually changes, TypeScript across the boundary so the API contract is enforced rather than remembered, and a performance budget held during the build instead of audited after it.',
+        'Deciding how each page is rendered, loading data on the server where possible, setting cache rules that match how often your content changes, and using TypeScript so API changes are caught before release. It also means agreeing speed targets at the start and checking them during the build.',
     },
     overview: [
       'In Next.js, each page can be prepared in advance, built on request or rendered in the browser. Choosing the wrong option is the most common problem I find in existing projects, and it is expensive to change later. I decide it page by page at the start.',
@@ -2325,7 +2467,33 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { group: 'Styling', items: ['Tailwind CSS', 'CSS Modules', 'Design tokens'] },
       { group: 'Data & delivery', items: ['GraphQL', 'REST APIs', 'Vercel', 'Cloudflare', 'Node.js'] },
     ],
-    process: BUILD_PROCESS,
+    process: [
+      {
+        num: '01',
+        title: 'List the pages and their data',
+        body: 'For each page: where the data comes from, how often it changes, and whether it differs by visitor.',
+      },
+      {
+        num: '02',
+        title: 'Choose how each page renders',
+        body: 'I write the choice down with the reason, so the next developer can follow it.',
+      },
+      {
+        num: '03',
+        title: 'Build with a speed limit',
+        body: 'We set Core Web Vitals targets at the start and check them during the build.',
+      },
+      {
+        num: '04',
+        title: 'Test on real devices',
+        body: 'Slower phones and keyboard use are part of testing, along with the usual browsers.',
+      },
+      {
+        num: '05',
+        title: 'Deploy and hand over',
+        body: 'Your team gets the documentation and the release steps, and there is an agreed period afterwards when I fix anything that comes from my work.',
+      },
+    ],
     cases: ['fashion-d2c', 'manufacturing'],
     faqs: [
       {
@@ -2413,7 +2581,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What makes a custom module safe to upgrade?',
       answer:
-        'Using the extension points the platform documents, and nothing else. On Magento 2 that means plugins, observers, preferences used sparingly, dependency injection as intended, declarative schema for database changes and no core overrides at all. On Shopify it means the Admin and Storefront APIs with webhooks and rate limiting handled, rather than script injection into a theme. On WordPress it means hooks and filters rather than edits to a parent theme. The practical test is the same everywhere: a minor version upgrade should not require touching your code, and if it does, the module was written around the platform instead of through it.',
+        'By using only the extension points the platform documents. On Magento 2 that means plugins, observers and dependency injection, with no core overrides. On Shopify it means the Admin and Storefront APIs. On WordPress it means hooks and filters. If a small version upgrade forces you to change the module, it was built the wrong way.',
     },
     overview: [
       'You find an extension that does eighty percent of what you need. The other twenty percent is the part that makes your business different. That is when a custom module makes sense.',
@@ -2422,7 +2590,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     boundary: {
       body:
-        'A module is sometimes the wrong answer, and the cheapest version of this conversation establishes that first. If the platform already does it, or an existing extension does it well, the honest recommendation is to configure rather than build.',
+        'Sometimes you do not need a module. If the platform or a good extension already does the job, I will recommend setting that up instead.',
       link: {
         href: '/services/magento-development/',
         label: 'Magento development, for the wider build around it',
@@ -2478,7 +2646,33 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { group: 'WordPress', items: ['Hooks', 'Filters', 'WooCommerce', 'REST API'] },
       { group: 'Quality', items: ['PHPUnit', 'Static analysis', 'Git', 'CI pipelines'] },
     ],
-    process: BUILD_PROCESS,
+    process: [
+      {
+        num: '01',
+        title: 'Check whether you need one',
+        body: 'If the platform or a good extension already does the job, I will suggest that and save you the build.',
+      },
+      {
+        num: '02',
+        title: 'Write down what it should do',
+        body: 'Including the unusual cases, because those are where modules tend to go wrong.',
+      },
+      {
+        num: '03',
+        title: 'Build on supported extension points',
+        body: 'No changes to core files, so the platform can still be upgraded.',
+      },
+      {
+        num: '04',
+        title: 'Test what you depend on',
+        body: 'The tests cover the behaviour your business relies on, so the next upgrade shows quickly if anything has changed.',
+      },
+      {
+        num: '05',
+        title: 'Release and document',
+        body: 'Your team gets the documentation and the release steps, and there is an agreed period afterwards when I fix anything that comes from my work.',
+      },
+    ],
     cases: ['b2b-procurement', 'marketplace'],
     faqs: [
       {
@@ -2562,7 +2756,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What makes an eCommerce ERP integration reliable?',
       answer:
-        'Deciding three things before any code: which system owns each field, what happens when the other one is unavailable, and how a disagreement is detected. Ownership stops two systems writing the same value and overwriting each other. A queue with retries and backoff turns an ERP outage into a delay rather than a lost order. Scheduled reconciliation catches the drift that inevitably accumulates anyway, and reports it instead of waiting for a customer to find it. Most failing integrations fail on those three questions rather than on the API, which is why rewriting the connector rarely fixes them.',
+        'Decide three things before writing code: which system owns each field, what happens when the other system is offline, and how you will notice when they disagree. A queue with retries turns an ERP outage into a short delay. A scheduled comparison finds differences before your customers do.',
     },
     overview: [
       'The first question is who owns what. If the ERP owns stock and the store owns product descriptions, there is no conflict. When nobody has decided, each system overwrites the other and nobody knows which number is right.',
@@ -2737,7 +2931,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'When is a process ready to automate?',
       answer:
-        'When four things are true: it is repetitive, it is already documented or can be written down in an afternoon, the data it runs on is reliable, and the cost of a mistake is known. Automating a process that fails any of those makes it faster and more confusing rather than better, which is the most common way these projects disappoint. The second rule is where the person goes: anything with a financial, legal or customer-facing consequence keeps a review step, and the automation is judged on how much work it removes before that step rather than on removing the step itself. On the record: 90% of B2B order and quote processing automated on a Magento platform.',
+        'When the process is repeated often, can be written down, runs on reliable data, and you know what a mistake would cost. Anything that affects money, contracts or customers should keep a person checking it. On one Magento B2B platform, 90% of order and quote processing was automated this way.',
     },
     overview: [
       'Most growing businesses have work that exists only because two systems do not talk to each other. Someone copies orders into a spreadsheet, types in a supplier list, or builds the same report every Monday.',
@@ -2929,7 +3123,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What does an eCommerce platform need before AI features can work on it?',
       answer:
-        'Four things, and none of them is the model. Product attributes structured well enough that generated copy has something to say. A search layer that can be replaced with a semantic one without rebuilding the category pages. An event record of what customers searched for, saw and skipped. And an integration boundary where an automated step can be added with a human checkpoint in front of it. A store with those four can take AI features one at a time. A store without them needs the data work first, and that is the part most AI proposals leave out of the estimate.',
+        'Detailed product attributes, a search layer that can be replaced later, a record of what customers search for and view, and safe points where an automated step can be added with a person checking it. A store with these can add AI features one at a time. A store without them needs the data work first.',
     },
     overview: [
       'When an AI feature disappoints in a store, the cause is often the data behind it. The assistant makes up an answer because it cannot see the catalogue. Product descriptions sound empty because each product has three attributes. Recommendations are poor because nobody recorded what customers did.',
