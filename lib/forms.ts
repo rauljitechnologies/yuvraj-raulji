@@ -27,7 +27,11 @@
  * which is the only place that knows about both shapes.
  */
 
-import { z } from 'zod';
+/* `zod/mini`, imported as a namespace so the bundler can drop what is unused.
+   The same rules on the full build shipped 97 KB of gzipped JavaScript to
+   every page with a form, the homepage included. Mini carries no default
+   messages, so every rule here states its own. */
+import * as z from 'zod/mini';
 import type { LeadFields } from './lead';
 
 /* ═══════════════════════════════════════════════════════════════
@@ -43,34 +47,44 @@ import type { LeadFields } from './lead';
  * spec rejects real addresses, and a rejected real address on an enquiry form
  * costs a project to save nothing.
  */
-const email = z
-  .string()
-  .trim()
-  .min(1, 'An email address is needed so I can reply.')
-  /* `z.email()`, not the deprecated `z.string().email()`: this project is on
-     Zod 4, where the string-method form still works but is on its way out. */
-  .pipe(z.email('That does not look like an email address.'));
+const email = z.pipe(
+  z.string().check(z.trim(), z.minLength(1, 'An email address is needed so I can reply.')),
+  z.email('That does not look like an email address.'),
+);
 
 const name = z
   .string()
-  .trim()
-  .min(2, 'A name, so I know who I am replying to.')
-  .max(120, 'That is longer than a name needs to be.');
+  .check(
+    z.trim(),
+    z.minLength(2, 'A name, so I know who I am replying to.'),
+    z.maxLength(120, 'That is longer than a name needs to be.'),
+  );
 
 const message = z
   .string()
-  .trim()
-  .min(20, 'A sentence or two about what you have in mind.')
-  .max(5000, 'That is past the limit. Send the detail in the reply instead.');
+  .check(
+    z.trim(),
+    z.minLength(20, 'A sentence or two about what you have in mind.'),
+    z.maxLength(5000, 'That is past the limit. Send the detail in the reply instead.'),
+  );
+
+/** Free text with a ceiling. Empty passes: the field is optional. */
+const optionalText = (max: number) =>
+  z.optional(
+    z.string().check(z.trim(), z.maxLength(max, `Keep this under ${max} characters.`)),
+  );
+
+/** One of a published list, or nothing. */
+const optionalChoice = (options: readonly string[], error: string) =>
+  z.optional(
+    z.string().check(z.trim(), z.refine((v) => v === '' || options.includes(v), error)),
+  );
 
 /* `looseUrl` stood here, normalising a missing scheme so a reader could type
    "example.com". It served the recruiter form's job-description URL and the
    project form's website field; the first is deleted and the second is now a
    free-text "company or website", which must accept a company name and so
    cannot be validated as a URL. Removed rather than left unused. */
-
-/* `optionalText` went with it: the only remaining optional text fields declare
-   their own limits inline, because the limits differ. */
 
 /**
  * The honeypot.
@@ -89,7 +103,7 @@ const message = z
  * So the schema lets it through and `submitLead` swallows it. Verified: a
  * payload with `hp` set parses successfully and never reaches the endpoint.
  */
-const honeypot = z.string().optional().or(z.literal(''));
+const honeypot = z.optional(z.string());
 
 /* ═══════════════════════════════════════════════════════════════
    THE OPTION SETS ARE GONE TOO
@@ -327,21 +341,21 @@ export const projectSchema = z.object({
    * from the message often enough to be worth guessing. A required select
    * costs one click, which is the cheapest required field on the form.
    */
-  service: z
-    .string()
-    .trim()
-    .min(1, 'Choose what this is about.')
+  service: z.string().check(
+    z.trim(),
+    z.minLength(1, 'Choose what this is about.'),
     /* Either list. The form shows the four goals; SERVICE_OPTIONS stays
        accepted so a value from the older fourteen-item version, or from
        another surface, does not fail validation. */
-    .refine(
+    z.refine(
       (v) =>
         (SERVICE_OPTIONS as readonly string[]).includes(v) ||
         GOAL_OPTIONS.some((g) => g.title === v),
       'Choose one of the listed options.',
     ),
+  ),
   /** Company name, separate from the website now that the brief asks for both. */
-  company: z.string().trim().max(200).optional().or(z.literal('')),
+  company: optionalText(200),
   /**
    * The store URL.
    *
@@ -349,52 +363,21 @@ export const projectSchema = z.object({
    * and `new URL()` rejects it, so a strict check would reject the most
    * common correct answer. The normaliser tidies what looks like a domain.
    */
-  website: z.string().trim().max(300).optional().or(z.literal('')),
+  website: optionalText(300),
   /** Country, for time-zone overlap and for knowing which market replied. */
-  country: z.string().trim().max(80).optional().or(z.literal('')),
+  country: optionalText(80),
   message,
   /** Budget, now a band rather than free text. "Not sure yet" is in the list. */
-  budget: z
-    .string()
-    .trim()
-    .refine((v) => v === '' || (BUDGET_OPTIONS as readonly string[]).includes(v), 'Choose one of the listed ranges.')
-    .optional()
-    .or(z.literal('')),
-  timeline: z
-    .string()
-    .trim()
-    .refine((v) => v === '' || (TIMELINE_OPTIONS as readonly string[]).includes(v), 'Choose one of the listed timelines.')
-    .optional()
-    .or(z.literal('')),
+  budget: optionalChoice(BUDGET_OPTIONS, 'Choose one of the listed ranges.'),
+  timeline: optionalChoice(TIMELINE_OPTIONS, 'Choose one of the listed timelines.'),
   /* The four the brief adds. All optional, all validated against their list
      where they have one, so a hand-posted body cannot write junk into a
      column the sheet is going to read. */
-  engagement: z
-    .string()
-    .trim()
-    .refine(
-      (v) => v === '' || (ENGAGEMENT_OPTIONS as readonly string[]).includes(v),
-      'Choose one of the listed engagement types.',
-    )
-    .optional()
-    .or(z.literal('')),
+  engagement: optionalChoice(ENGAGEMENT_OPTIONS, 'Choose one of the listed engagement types.'),
   /** Free text, because the set of platforms a business can be on is not closed. */
-  platform: z.string().trim().max(120).optional().or(z.literal('')),
-  stage: z
-    .string()
-    .trim()
-    .refine((v) => v === '' || (STAGE_OPTIONS as readonly string[]).includes(v), 'Choose one of the listed stages.')
-    .optional()
-    .or(z.literal('')),
-  businessType: z
-    .string()
-    .trim()
-    .refine(
-      (v) => v === '' || (BUSINESS_TYPE_OPTIONS as readonly string[]).includes(v),
-      'Choose one of the listed business types.',
-    )
-    .optional()
-    .or(z.literal('')),
+  platform: optionalText(120),
+  stage: optionalChoice(STAGE_OPTIONS, 'Choose one of the listed stages.'),
+  businessType: optionalChoice(BUSINESS_TYPE_OPTIONS, 'Choose one of the listed business types.'),
   hp: honeypot,
 });
 
@@ -493,7 +476,7 @@ function withContext(d: ProjectData): string {
  * renders from. Only the first issue per field is kept: showing a reader two
  * complaints about one input at once is noise.
  */
-export function fieldErrors(err: z.ZodError): Record<string, string> {
+export function fieldErrors(err: z.core.$ZodError): Record<string, string> {
   const out: Record<string, string> = {};
   for (const issue of err.issues) {
     const key = String(issue.path[0] ?? '');

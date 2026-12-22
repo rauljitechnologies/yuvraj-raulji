@@ -153,7 +153,7 @@ export function ProjectForm({
     track('form_start', { form: 'project', form_location: source });
   };
 
-  const set = (k: keyof ProjectInput) => (v: string) => {
+  const set = (k: keyof ProjectInput, v: string) => {
     begin();
     const next = { ...f, [k]: v };
     setF(next);
@@ -331,7 +331,7 @@ export function ProjectForm({
 
   return (
     <form ref={formRef} onSubmit={submit} noValidate id={id} className="yr-form relative flex flex-col gap-7">
-      <Honeypot value={f.hp ?? ''} onChange={set('hp')} />
+      <Honeypot value={f.hp ?? ''} onChange={(v) => set('hp', v)} />
 
       {/* ── The progress indicator ───────────────────────────────────────
           Three named badges with a hairline between them, which is the
@@ -405,7 +405,7 @@ export function ProjectForm({
                 name="service"
                 value={g.title}
                 checked={f.service === g.title}
-                onChange={() => set('service')(g.title)}
+                onChange={() => set('service', g.title)}
                 className="sr-only peer"
               />
               <span className="yr-goal-box">
@@ -450,7 +450,7 @@ export function ProjectForm({
             autoComplete="name"
             placeholder="Rohan Mehta"
             value={f.name}
-            onChange={set('name')}
+            onChange={(v) => set('name', v)}
             error={errors.name}
           />
           <TextField
@@ -462,7 +462,7 @@ export function ProjectForm({
             autoComplete="email"
             placeholder="rohan@company.com"
             value={f.email}
-            onChange={set('email')}
+            onChange={(v) => set('email', v)}
             error={errors.email}
           />
           <TextField
@@ -473,7 +473,7 @@ export function ProjectForm({
             placeholder="https://yourstore.com"
             hint="A store URL tells me the platform and the scale before I read a word."
             value={f.website ?? ''}
-            onChange={set('website')}
+            onChange={(v) => set('website', v)}
             error={errors.website}
           />
         </div>
@@ -486,7 +486,7 @@ export function ProjectForm({
           rows={4}
           placeholder="Share a brief note on your platform, catalog size, or bottlenecks."
           value={f.message}
-          onChange={set('message')}
+          onChange={(v) => set('message', v)}
           error={errors.message}
         />
 
@@ -539,7 +539,7 @@ export function ProjectForm({
               autoComplete="organization"
               placeholder="Northfield Supply Co."
               value={f.company ?? ''}
-              onChange={set('company')}
+              onChange={(v) => set('company', v)}
               error={errors.company}
             />
             <TextField
@@ -550,7 +550,7 @@ export function ProjectForm({
               placeholder="United Kingdom"
               hint="Only so I can answer inside your working day."
               value={f.country ?? ''}
-              onChange={set('country')}
+              onChange={(v) => set('country', v)}
               error={errors.country}
             />
             <SelectField
@@ -560,7 +560,7 @@ export function ProjectForm({
               options={BUDGET_OPTIONS}
               placeholder="Select a range"
               value={f.budget ?? ''}
-              onChange={set('budget')}
+              onChange={(v) => set('budget', v)}
               error={errors.budget}
             />
             <SelectField
@@ -570,7 +570,7 @@ export function ProjectForm({
               options={TIMELINE_OPTIONS}
               placeholder="Select a timeline"
               value={f.timeline ?? ''}
-              onChange={set('timeline')}
+              onChange={(v) => set('timeline', v)}
               error={errors.timeline}
             />
           </div>
