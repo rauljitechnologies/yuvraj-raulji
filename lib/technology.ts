@@ -261,37 +261,37 @@ const SHOPIFY: Technology = {
     {
       symptom: 'Traffic is fine, conversion is not',
       body:
-        'The money leaves at the checkout, and almost never because of price. Every field is a question the customer has to agree to answer, and most carts are lost to hesitation rather than cost.',
+        'Most people leave at the checkout. Extra fields, a forced login or an unclear step is often enough to lose them.',
       opportunity:
-        'Shopify owns the checkout, which means the work is field count, guest flow, address handling and payment order rather than a rebuild. On Shopify Plus that extends to checkout extensions and branded one-page flows.',
+        'We shorten the form, improve guest checkout and address entry, and check the order of payment options. Shopify Plus allows more changes, such as checkout extensions.',
     },
     {
-      symptom: 'The theme has become unmaintainable',
+      symptom: 'Nobody can change the theme safely',
       body:
-        'Six years of edits layered onto a purchased theme, with no section model and no way to change anything without changing everything. Every merchandising request becomes a developer ticket.',
+        'Years of edits sit on top of a purchased theme, so every small request goes to a developer.',
       opportunity:
-        'A Shopify section and block architecture puts the store back in the hands of the people running it. This is a theme architecture job, not a redesign, and it is the difference between a store that keeps moving after launch and one that freezes.',
+        'With proper sections and blocks, your team can make everyday changes without a developer.',
     },
     {
       symptom: 'The app bill is bigger than the development budget',
       body:
-        'Twenty apps, four of them doing the same job, three of them injecting script into every page. The subscription cost is visible. The page weight and the coupling are not, until Core Web Vitals move.',
+        'Several apps do the same job and some load scripts on every page. You pay in fees and in speed.',
       opportunity:
-        'Auditing the Shopify app list as a dependency graph, with what each one costs in subscription, in script weight and in lock-in. Several are usually replaceable with fifty lines of Liquid.',
+        'I check what each app costs in money, page weight and lock-in. Some can be replaced with a little Liquid code.',
     },
     {
-      symptom: 'On-site search returns nothing on products you stock',
+      symptom: 'Search finds nothing for products you stock',
       body:
-        'Customers search in their own language, not in your product titles. A no-result page is a customer who was ready to buy and left, and it is the least monitored screen on most stores.',
+        'Customers use their own words, which may not match your product titles. They see an empty page and leave.',
       opportunity:
-        'Semantic search over the Shopify catalogue, which understands intent rather than matching strings. This is the AI application with the clearest number attached on a D2C store: no-result rate, and conversion on sessions that used search.',
+        'AI search matches meaning as well as words. We measure it by how many searches return nothing.',
     },
     {
-      symptom: 'The brand has outgrown the storefront',
+      symptom: 'The brand has outgrown the store',
       body:
-        'International expansion, wholesale, or a product configurator the theme cannot express. Growth stops being a marketing question and becomes an architecture one.',
+        'You want to sell abroad, sell wholesale or offer a configurator, and the theme cannot do it.',
       opportunity:
-        'Some of this is Shopify Plus, some of it is a headless front end on the Storefront API, and some of it is a signal to leave the platform. Those are three different answers and they cost three different amounts.',
+        'The answer may be Shopify Plus, a headless storefront or another platform. The costs are very different, so we compare them first.',
     },
   ],
 
@@ -301,35 +301,35 @@ const SHOPIFY: Technology = {
       title: 'Understand',
       covers: ['Business model', 'Customers', 'Products', 'Operations'],
       body:
-        'How the business makes money, who is buying, how the catalogue is actually browsed, and what happens after the order. Most Shopify briefs arrive as a design request and turn out to be a merchandising or an operations problem, which is a much cheaper thing to fix.',
+        'How you make money, who buys, how they browse, and what happens after an order. Many design requests turn out to be about products or operations, which is cheaper to fix.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Systems', 'Integrations', 'Customer journey'],
       body:
-        'The section and block model the theme will be built on, the app list treated as a dependency graph, and the integration boundary to ERP, CRM, fulfilment and analytics. Decided before the first template, because retrofitting a section model into a live theme is most of a rebuild.',
+        'Theme sections, the app list, and connections to your ERP, CRM, delivery and analytics. It is easier to plan these before the first template.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Technology', 'Experience', 'Functionality'],
       body:
-        'Liquid, the Storefront API where the front end needs its own roadmap, and checkout work kept inside what Shopify actually supports. Product pages built for the specific way this catalogue is browsed rather than for a template preview.',
+        'Liquid themes, the Storefront API where it is needed, and checkout changes that Shopify supports. Product pages are built around how your customers browse.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Performance', 'CRO', 'SEO', 'Customer experience'],
       body:
-        'The checkout first, because it is the highest-leverage surface on the store and the one most often left at its defaults. Then script weight, Core Web Vitals on real devices, collection and product URL structure, and GA4 commerce events with a deliberate dataLayer so the conversion conversation is about what happened.',
+        'Checkout first, then scripts, Core Web Vitals, collection pages and GA4 tracking.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Semantic search over the catalogue, product data enrichment with a human review step, and operations automation across orders and fulfilment. Added once the store converts, never as the thing that is supposed to make it convert.',
+        'AI search, better product data and automated order tasks. These come after the store is already selling well.',
     },
   ],
 
@@ -352,42 +352,42 @@ const SHOPIFY: Technology = {
     },
     {
       group: 'AI',
-      items: ['Semantic product search', 'Recommendations', 'Catalogue enrichment', 'Support deflection', 'Operations automation'],
+      items: ['Semantic product search', 'Recommendations', 'Better product data', 'Answering common questions', 'Operations automation'],
     },
   ],
 
   ai: [
     {
       title: 'Semantic product search',
-      what: 'On-site search that understands what a customer means rather than matching the words they typed against product titles.',
-      how: 'Product titles, descriptions and attributes are turned into vector embeddings and queried by meaning, with the keyword index kept underneath for exact matches like SKUs and brand names. The two are blended, not replaced.',
-      value: 'The no-result rate and the conversion rate on sessions that used search. Both are measurable before the work starts, which is why this is the AI application worth doing first on a Shopify store.',
-      human: 'Someone reads the top failing queries every month. Ranking that looks right in a test set and wrong on the real catalogue is common, and only the merchandiser can see it.',
-      limit: 'It cannot sell a product the catalogue describes badly. If the product data is thin, semantic search surfaces the thinness faster rather than fixing it.',
+      what: 'Search that understands what a customer means, even if the words do not match your product titles.',
+      how: 'Product text is compared by meaning. Normal keyword search stays in place for SKUs and brand names.',
+      value: 'You can measure searches with no results and sales from search, before and after.',
+      human: 'Someone checks the failed searches every month.',
+      limit: 'It cannot make up for poor product data.',
     },
     {
-      title: 'Catalogue enrichment',
-      what: 'Generating the attributes, descriptions and structured data a large catalogue needs and nobody has the staff to write.',
-      how: 'A pipeline reads existing product data, supplier feeds and images, drafts the missing fields against a fixed schema, and writes back through the Shopify Admin API in reviewed batches.',
-      value: 'Coverage. A catalogue where every product has real attributes filters better, ranks better and converts better, and none of that is possible while half the fields are empty.',
-      human: 'Review before publish, always. The failure mode is a confident, fluent, wrong specification, and on a product page that is a returns problem and a trust problem.',
-      limit: 'It does not know your products. It works from what it is given, so a supplier feed with wrong dimensions produces enriched wrong dimensions.',
+      title: 'Better product data',
+      what: 'Drafts the descriptions and attributes that your team has no time to write.',
+      how: 'It reads your product data, supplier files and images, and prepares the missing fields in batches through the Admin API.',
+      value: 'More complete products, which helps filters, search and product pages.',
+      human: 'A person approves everything before it goes live.',
+      limit: 'It does not know your products. If the supplier file is wrong, the draft will be wrong too.',
     },
     {
       title: 'Recommendations',
-      what: 'Product suggestions driven by behaviour and context rather than by a static related-products list.',
-      how: 'Session behaviour, purchase history and catalogue relationships feed a ranking model that decides what to show on the product page, in the cart and in email.',
-      value: 'Average order value and the share of sessions that view more than one product. On a catalogue with genuine breadth this pays. On a catalogue of forty products it does not.',
-      human: 'Merchandising rules stay on top of the model: margin, stock, and the products the business needs to move this month.',
-      limit: 'It needs traffic and history. A store doing modest volume will not produce a model better than a well-chosen manual list, and paying for one is common.',
+      what: 'Product suggestions based on what people view and buy.',
+      how: 'It uses browsing, past orders and product links to choose what to show on product pages, in the cart and in emails.',
+      value: 'Average order value, and how many visitors look at more than one product.',
+      human: 'You stay in control of margin, stock and which products to promote.',
+      limit: 'It needs enough traffic and products. A small store will do as well with a list chosen by hand.',
     },
     {
-      title: 'Support deflection',
-      what: 'Answering pre-purchase and post-purchase questions from the store content and the order record.',
-      how: 'Retrieval over policies, product data and order status, with the model restricted to what it can retrieve rather than left to generate freely.',
-      value: 'Contact volume on questions that are answerable from data the business already holds, which on most stores is where and when.',
-      human: 'Anything touching a refund, an exception or a commitment goes to a person. That is a design decision, not a limitation to be engineered away later.',
-      limit: 'It should not quote price, stock or delivery promises it cannot verify at that moment. A confidently wrong delivery date costs more than the ticket it saved.',
+      title: 'Answering common questions',
+      what: 'Answers questions before and after a purchase, using your store content and order data.',
+      how: 'It looks up your policies, products and order status, and answers only from what it finds.',
+      value: 'Fewer messages about things like delivery and order status.',
+      human: 'Refunds, exceptions and promises go to a person.',
+      limit: 'It should not state a price, stock level or delivery date that it cannot check at that moment.',
     },
   ],
 
@@ -431,7 +431,7 @@ const SHOPIFY: Technology = {
       { criterion: 'AI opportunity', cells: ['Search and catalogue', 'Search, catalogue, operations', 'Search and content'] },
     ],
     note:
-      'None of these rows says better. They say different, and which difference matters depends on whether the constraint on your business is time, complexity or content. A business that picks Magento for flexibility it never uses has bought an operating cost, and a business that picks Shopify with quote-driven pricing on the roadmap has bought a migration.',
+      'The right choice depends on what limits your business: time, complexity or content. If you will never use Magento’s flexibility, you will pay for it anyway. If you expect to sell through quotes, check that Shopify can handle them before you choose it.',
     links: [
       { href: '/magento/', label: 'Magento for quote-driven, multi-store and catalogue complexity' },
       { href: '/woocommerce/', label: 'WooCommerce for content-led commerce inside WordPress' },
@@ -442,28 +442,28 @@ const SHOPIFY: Technology = {
   cases: ['plant-store', 'sports-nutrition'],
   posts: ['shopify-plus-vs-magento2-2026', 'shopify-headless-nextjs-guide', 'cro-double-conversion'],
   casesNote:
-    'Two Shopify builds from the record, described by what was built rather than by the brand name. Both are D2C catalogues where the checkout and the product page carried the result.',
+    'Two D2C stores where the product page and checkout mattered most.',
 
   outcomes: [
     {
       label: 'Checkout completion',
       body:
-        'Field count, guest flow and payment order are the levers, and on Shopify they are available without a platform rebuild. On the plant store this meant OTP login and a GoKwik one-page checkout, built for an Indian D2C audience buying live plants.',
+        'Fewer fields, a good guest checkout and the right payment order. For the plant store, this meant OTP login and a GoKwik one-page checkout for customers in India.',
     },
     {
-      label: 'Merchandising speed',
+      label: 'Faster store changes',
       body:
-        'A section and block architecture moves routine change from a developer ticket to a person in the business. The measurable version of this is how many store changes ship in a month without a deployment.',
+        'With sections and blocks, your team can make routine changes. You can measure it by how many go live each month without a developer.',
     },
     {
       label: 'Page weight and Core Web Vitals',
       body:
-        'App consolidation is usually the largest single win available on an established Shopify store, because every app that injects script is paying rent on every page load.',
+        'Removing apps that load scripts is often the biggest speed gain on an older store.',
     },
     {
-      label: 'Search recovery',
+      label: 'Searches that find something',
       body:
-        'The no-result rate is the cheapest number to improve on most stores and the least monitored. It is also the one AI application on Shopify with a number attached before the work starts.',
+        'The share of searches with no results is easy to measure and often ignored.',
     },
   ],
   outcomesNote:
@@ -472,47 +472,47 @@ const SHOPIFY: Technology = {
   faqs: [
     {
       q: 'What is Shopify?',
-      a: 'Shopify is a hosted commerce platform that runs the storefront, catalogue, cart and checkout as a managed service. The business rents the infrastructure, the PCI scope and the platform upgrades rather than owning them, and pays for that in platform fees and in the customisation limits that come with a hosted checkout.',
+      a: 'Shopify is a hosted eCommerce platform. It runs your storefront, products, cart and checkout, and looks after servers, security and updates. In return you pay platform fees and accept some limits on customisation.',
     },
     {
       q: 'Who is Shopify best suited for?',
-      a: 'Brands selling their own catalogue that need to be trading quickly and do not want to run a platform team. D2C, retail moving online, and multi-channel sellers. The common thread is that the complexity of the business sits in merchandising and marketing rather than in pricing rules and approval chains.',
+      a: 'Brands that sell their own products, want to start quickly and do not want to run servers. It suits D2C, retailers moving online and businesses that sell on several channels.',
     },
     {
       q: 'Is Shopify suitable for a growing commerce business?',
-      a: 'Yes, and that is the case for it. Shopify absorbs the scaling problems that would otherwise become engineering projects: traffic peaks, checkout reliability, PCI scope, platform upgrades. The point to reconsider is not a revenue threshold, it is the first requirement the platform cannot express.',
+      a: 'Yes. Shopify handles traffic peaks, checkout, card security and updates as you grow. Think again when you need something it cannot do, whatever your revenue is.',
     },
     {
       q: 'Can Shopify integrate with ERP and CRM systems?',
-      a: 'Yes, through the Admin API and webhooks, and this is normal rather than exotic. What matters is the boundary: which system owns the customer record, which owns stock, and what happens when they disagree. Integrations fail on that question far more often than on the API.',
+      a: 'Yes, through the Admin API and webhooks. First decide which system owns customers and stock, and what happens when they disagree. Most problems come from skipping that step.',
     },
     {
       q: 'Can Shopify support headless commerce?',
-      a: 'Yes, through the Storefront API, with Hydrogen or a Next.js front end. It is worth doing when the front end genuinely needs its own release cycle or a rendering model the theme cannot give you. It is not worth doing to make the site faster, which is usually a theme and app-weight problem wearing a headless costume.',
+      a: 'Yes, through the Storefront API with Hydrogen or Next.js. It makes sense if your storefront needs its own release schedule. If you only want a faster site, fixing the theme and apps usually costs less.',
     },
     {
       q: 'Can AI be integrated with Shopify?',
-      a: 'Yes, and the applications that hold up are semantic search over the catalogue, product data enrichment with human review, and behaviour-driven recommendations. Each has a number attached before the work starts. A chat widget on the storefront is the most requested and the least valuable of the group.',
+      a: 'Yes. The most useful options are AI search, product data drafted by AI and checked by a person, and product recommendations. Chat widgets are requested most often and usually help least.',
     },
     {
       q: 'How can Shopify improve eCommerce conversion?',
-      a: 'By fixing the checkout first, then the product page, then search. Field count and guest flow beat design changes almost every time, and on-site search failure is the most common invisible loss on a store with a real catalogue.',
+      a: 'Start with the checkout, then the product page, then search. Fewer fields and a good guest checkout usually do more than a new design.',
     },
     {
       q: 'When should a business migrate to Shopify?',
-      a: 'When the current platform is costing more in maintenance, hosting and developer time than the flexibility it provides is worth. That is a spreadsheet, not a feeling. The risk in the move is the cutover: URLs, redirects, order history and the integrations either side.',
+      a: 'When your current platform costs more to run than its flexibility is worth to you. The main risk is the switch itself: URLs, redirects, order history and integrations.',
     },
     {
       q: 'Shopify or Magento: which is better?',
-      a: 'Neither, in the abstract. Shopify wins on time to market and operating cost. Magento wins on catalogue complexity, quote-driven pricing, multi-store and B2B workflow. The honest test is whether your pricing and approval rules can be expressed inside a hosted checkout, and if they cannot, the comparison is already settled.',
+      a: 'It depends on your business. Shopify is quicker to launch and cheaper to run. Magento handles complicated catalogues, quotes, multiple stores and B2B better. Check whether your pricing and approval rules work in a hosted checkout.',
     },
     {
       q: 'How should Shopify performance be optimised?',
-      a: 'Start with the app list, because third-party script is the largest controllable weight on most stores. Then image handling, theme JavaScript and the number of blocking requests before first render. Measure on a real mid-range phone on a real network, not on a laptop on office wifi.',
+      a: 'Start with the apps, because their scripts are often the heaviest part. Then look at images and theme code. Test on an ordinary phone with a normal connection.',
     },
     {
       q: 'Do you work on Shopify Plus?',
-      a: 'Yes. Plus earns its cost when there is a specific checkout customisation, a multi-store organisation or an API volume requirement behind it. Crossing a revenue number is not on its own a reason to upgrade, and it is sold as though it is.',
+      a: 'Yes. Plus is worth paying for if you need checkout changes, several stores or higher API limits. Reaching a certain revenue is not a reason by itself.',
     },
   ],
 
@@ -589,32 +589,32 @@ const AI_SEARCH: Technology = {
 
   problems: [
     {
-      symptom: 'Customers search and get nothing back',
+      symptom: 'Customers search and find nothing',
       body:
-        'A no-result page is a customer who arrived ready to buy and left. On most catalogues it is a meaningful share of search sessions, and it is the least monitored screen on the site because nobody reports on it.',
+        'They came ready to buy, saw an empty page and left. Few stores track how often this happens.',
       opportunity:
-        'Retrieval-based search that matches meaning, with the keyword index kept underneath for SKUs and exact model numbers. The measurable version is the no-result rate before and after.',
+        'AI search matches meaning, and keyword search stays for SKUs and model numbers. We compare the number of empty results before and after.',
     },
     {
-      symptom: 'AI answers describe the business incorrectly',
+      symptom: 'AI answers describe your business wrongly',
       body:
-        'Language models increasingly sit between a buyer and a brand. Whether they can state what you sell, to whom, and on what terms is now a content structure and structured data problem rather than a public relations one.',
+        'People ask AI assistants what you sell and on what terms, and the answer may be incorrect.',
       opportunity:
-        'Clear definitions, direct answers, schema that matches the visible page, and an author with a verifiable record. AI systems reward pages that answer a question in one passage, which is also what makes a page useful to a person.',
+        'Clear definitions, direct answers, schema that matches the page and a named author all help these tools read your site.',
     },
     {
-      symptom: 'Rankings hold but traffic falls',
+      symptom: 'Rankings hold but visits fall',
       body:
-        'The position is the same and the click is not. When the answer is stated above the results, the informational half of a content strategy stops converting to sessions even though nothing on the site got worse.',
+        'You still rank in the same place, but people get their answer from the results page and do not click.',
       opportunity:
-        'Shifting the content that exists to earn the citation rather than the click, and moving conversion weight onto the queries where a person still needs a page. This is a measurement change before it is a content change.',
+        'We help your content get quoted in those answers, and put more effort into searches where people still need to visit a page.',
     },
     {
-      symptom: 'Search relevance is a synonym list nobody maintains',
+      symptom: 'Search depends on a list of synonyms',
       body:
-        'Every new product category means another set of hand-written synonyms, and the list rots. The team ends up maintaining a dictionary instead of a catalogue.',
+        'Each new category needs more words added by hand, and nobody keeps the list up to date.',
       opportunity:
-        'Embeddings replace most of that maintenance, because meaning does not need to be enumerated. The synonym list shrinks to genuine business vocabulary rather than every phrasing a customer might use.',
+        'AI search understands most of these words already, so the list becomes much shorter.',
     },
   ],
 
@@ -624,35 +624,35 @@ const AI_SEARCH: Technology = {
       title: 'Understand',
       covers: ['Business model', 'Customers', 'Products', 'Operations'],
       body:
-        'Read the search logs first. They are the most honest document any business owns: what customers actually call your products, what they expect you to stock, and where they gave up. This costs nothing and usually changes the brief.',
+        'I read your search logs first. They show what customers call your products and where they gave up.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Systems', 'Integrations', 'Customer journey'],
       body:
-        'Decide what is retrieved and from where. Which fields carry meaning, which need to stay exact, where the vector index lives, and how it stays in step with a catalogue that changes daily. An index that drifts from the catalogue is worse than the keyword search it replaced.',
+        'Which fields to search by meaning, which to match exactly, and how the index stays up to date with your catalogue.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Technology', 'Experience', 'Functionality'],
       body:
-        'Embeddings over the catalogue, hybrid ranking that keeps exact matching for SKUs and model numbers, and the answer surfaces themselves. Off-site, the content structure and schema that let an answer engine read a page correctly.',
+        'Search by meaning combined with exact matching for SKUs. On your public pages, clear content and schema for AI tools.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Performance', 'CRO', 'SEO', 'Customer experience'],
       body:
-        'Review the top failing queries every month, because ranking that tests well and behaves badly on a live catalogue is normal. On the GEO side, check what the answer engines actually say about the business, and treat a wrong answer as a content defect with an owner.',
+        'We review failed searches every month, check what AI tools say about you, and correct the content behind any wrong answer.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Catalogue enrichment feeding the index, so search improves because the product data improved. Then ranking informed by real behaviour. In that order, because personalising a bad index personalises the wrong results.',
+        'Better product data first, then ranking based on what customers do.',
     },
   ],
 
@@ -675,42 +675,42 @@ const AI_SEARCH: Technology = {
     },
     {
       group: 'Measurement',
-      items: ['No-result rate', 'Search-session conversion', 'Query coverage', 'AI answer accuracy'],
+      items: ['Searches with no results', 'Sales from search', 'Query coverage', 'AI answer accuracy'],
     },
   ],
 
   ai: [
     {
-      title: 'Semantic retrieval',
-      what: 'Search that ranks by what a query means rather than by which words it shares with the product record.',
-      how: 'Product and content text is encoded as vector embeddings; a query is encoded the same way and matched by distance. The keyword index stays underneath and wins on exact identifiers, so a SKU search still behaves like a SKU search.',
-      value: 'No-result rate and conversion on sessions that used search. Both exist before the project starts, which is what makes this worth funding rather than piloting.',
-      human: 'A merchandiser reads the failing queries monthly. Relevance is a business opinion at the edges, and the model does not hold one.',
-      limit: 'It cannot rescue thin product data. Embeddings of an empty description are an accurate representation of nothing.',
+      title: 'Search by meaning',
+      what: 'Ranks results by what the customer means, as well as the words they use.',
+      how: 'Products and searches are compared by meaning. Keyword search still handles exact codes, so a SKU search works as before.',
+      value: 'Fewer searches with no results and more sales from search.',
+      human: 'Someone checks the failed searches every month.',
+      limit: 'It cannot make up for poor product data.',
     },
     {
-      title: 'Query understanding',
-      what: 'Classifying what a customer is trying to do: find a specific item, compare options, or check whether you stock a category at all.',
-      how: 'Intent classification over the query stream, mapped onto different result layouts. A comparison query and a known-item query should not return the same page.',
-      value: 'Fewer sessions that end on a result page nobody engaged with, and a clearer picture of which categories customers expect and you do not carry.',
-      human: 'The category gaps this exposes are a buying decision, not a search decision. It surfaces them and stops.',
-      limit: 'Classification is confident on common queries and unreliable on the long tail, which is exactly where the interesting queries are.',
+      title: 'Understanding the search',
+      what: 'Works out whether a customer wants one item, is comparing options, or is checking if you stock something.',
+      how: 'Each type of search gets a result page that suits it.',
+      value: 'Fewer dead ends, and a clearer view of what customers expect you to sell.',
+      human: 'You decide whether to stock the missing products.',
+      limit: 'It works well for common searches and less well for unusual ones.',
     },
     {
       title: 'Generative Engine Optimization',
-      what: 'Making content that an AI answer engine can read, understand and cite without misrepresenting the business.',
-      how: 'Direct answers near the top of a section, definitions that stand alone when extracted, schema that matches the visible text, a named author with a verifiable record, and llms.txt describing what the site is.',
-      value: 'Being cited correctly when the answer arrives before the link. On this site that is why every FAQ is open text rather than an accordion, and why the structured data is built from the same array the page renders.',
-      human: 'Someone has to read what the answer engines currently say about the business. There is no dashboard that will do this honestly yet.',
-      limit: 'None of it is a ranking control. It makes a page easier to understand and quote, and it cannot make a system cite you. Anyone selling guaranteed AI visibility is selling something they do not have.',
+      what: 'Makes your content easier for AI tools to read, understand and quote.',
+      how: 'Direct answers, clear definitions, schema that matches the page, a named author and an llms.txt file.',
+      value: 'You are more likely to be described correctly when people ask an AI tool.',
+      human: 'Someone checks what those tools say about your business.',
+      limit: 'It cannot force an AI tool to mention you, and nobody can guarantee that.',
     },
     {
-      title: 'Catalogue enrichment for search',
-      what: 'Filling in the attributes and descriptions that both the index and the customer need.',
-      how: 'A pipeline drafts missing fields against a fixed schema from existing data, feeds and images, and writes back in reviewed batches.',
-      value: 'Coverage, and search quality as a downstream effect. This is usually the cheapest way to improve search results without touching the search engine at all.',
-      human: 'Review before publish. A fluent, confident, wrong specification on a product page is a returns problem.',
-      limit: 'It works from what it is given. Wrong source data becomes enriched wrong data, at scale and faster.',
+      title: 'Better product data for search',
+      what: 'Fills in the attributes and descriptions that search depends on.',
+      how: 'It drafts missing fields from your data, supplier files and images, in batches for review.',
+      value: 'Often the cheapest way to improve search, because the search engine itself stays the same.',
+      human: 'A person approves everything before it goes live.',
+      limit: 'If the source data is wrong, the draft will be wrong too.',
     },
   ],
 
@@ -720,7 +720,7 @@ const AI_SEARCH: Technology = {
     { name: 'Retrieval', detail: 'Meaning and exactness, blended rather than chosen between.', tech: ['Vector index', 'Keyword index', 'Hybrid ranking'] },
     { name: 'Content and catalogue', detail: 'The source of truth. Everything above is a projection of this, and inherits its gaps.', tech: ['Product data', 'Attributes', 'Editorial content'] },
     { name: 'Structure', detail: 'What makes the same content legible to a machine that is answering rather than listing.', tech: ['Schema.org', 'llms.txt', 'Semantic HTML'] },
-    { name: 'Measurement', detail: 'The numbers that decide whether any of it worked.', tech: ['No-result rate', 'Search conversion', 'Citation checks'] },
+    { name: 'Measurement', detail: 'The numbers that decide whether any of it worked.', tech: ['Searches with no results', 'Search conversion', 'Citation checks'] },
   ],
 
   fit: {
@@ -753,7 +753,7 @@ const AI_SEARCH: Technology = {
       { criterion: 'Fails by', cells: ['Confident wrong ranking', 'Returning nothing', 'Slow, visible decline'] },
     ],
     note:
-      'These are layers, not rivals. Nearly every working implementation is hybrid: embeddings for meaning, the keyword index for identifiers, and technical SEO underneath both because a page an engine cannot crawl is a page no model will ever cite. Replacing keyword search outright is the most common way this goes wrong.',
+      'These work together. Most good systems use AI for meaning, keywords for exact codes, and technical SEO so that pages can be found at all.',
     links: [
       { href: '/ai-commerce/', label: 'AI commerce, where search sits alongside catalogue and operations' },
       { href: '/ai-automation/', label: 'AI automation for the processes behind the catalogue' },
@@ -764,31 +764,31 @@ const AI_SEARCH: Technology = {
   cases: ['manufacturing', 'b2b-procurement'],
   posts: ['magento2-seo-technical-audit', 'ai-ecommerce-revenue-2026'],
   casesNote:
-    'Search and discovery work from the record, and it is technical SEO and catalogue work rather than AI search. That distinction is deliberate: there is no delivered AI search engagement with a published measurement yet, and this section will not borrow one.',
+    'Search and catalogue work based on technical SEO. I do not have an AI search project with a published result yet.',
 
   outcomes: [
     {
       metric: '3x traffic growth and 45% better engagement',
-      label: 'Discovery on an engineering brand platform',
+      label: 'A site built to be found',
       body:
-        'Search and content work on a manufacturer platform built for discovery and enquiry rather than for transactions.',
+        'Search and content work for an engineering manufacturer, on a site built for discovery and enquiries.',
       context:
         'From the engineering manufacturer build on the work record. It came from technical SEO, site structure and content, before any AI retrieval was involved, and it is quoted here as what search work produced rather than as an AI result.',
     },
     {
-      label: 'No-result rate',
+      label: 'Searches with no results',
       body:
-        'The most improvable number in on-site search and the least reported. Every no-result session is a customer who told you what they wanted in their own words and got nothing back.',
+        'Each one is a customer who told you what they wanted. It is a useful number to track and to reduce.',
     },
     {
-      label: 'Search-session conversion',
+      label: 'Sales from search',
       body:
-        'Customers who use search convert at a different rate to customers who browse. Separating the two is usually the moment a business starts taking its search seriously.',
+        'People who search behave differently from people who browse, so measure them separately.',
     },
     {
-      label: 'Answer accuracy',
+      label: 'Correct AI answers',
       body:
-        'Whether an AI assistant can state correctly what the business sells and to whom. It is checkable by hand today, and treating a wrong answer as a content defect with an owner is most of GEO in practice.',
+        'Whether an AI assistant can say what you sell and to whom. You can check this by hand today.',
     },
   ],
   outcomesNote:
@@ -797,43 +797,43 @@ const AI_SEARCH: Technology = {
   faqs: [
     {
       q: 'What is AI search?',
-      a: 'Search that ranks results by the meaning of a query rather than by word overlap with the indexed text. It is built on vector embeddings and retrieval, usually blended with a keyword index so exact identifiers still behave correctly. In practice it means a customer can describe what they want in their own words and still find it.',
+      a: 'AI search ranks results by what a query means, as well as the words in it. Customers can describe what they want in their own words and still find it. It is usually combined with keyword search, so SKUs and product codes still match exactly.',
     },
     {
       q: 'What is Generative Engine Optimization?',
-      a: 'GEO is the practice of structuring content so AI answer engines can read it, understand it and cite it correctly. It overlaps heavily with good technical SEO and clear writing: direct answers, definitions that survive being extracted from the page, schema that matches the visible text, and a named author with a record behind them.',
+      a: 'Generative Engine Optimization (GEO) means making your content easy for AI tools to read, understand and quote correctly. In practice that is direct answers, clear definitions, schema that matches the page, and a named author with real experience.',
     },
     {
       q: 'Is GEO different from SEO?',
-      a: 'It is a shift of emphasis rather than a separate discipline. SEO optimises to be ranked in a list; GEO optimises to be understood and quoted in an answer. The technical foundation is the same, and a site that cannot be crawled or whose structured data contradicts its page will not be cited by anything.',
+      a: 'They overlap a lot. SEO helps you rank in a list of results. GEO helps you get quoted in an AI answer. Both need a site that can be crawled and structured data that matches the page.',
     },
     {
       q: 'Can you guarantee visibility in AI Overviews or ChatGPT?',
-      a: 'No, and neither can anyone else. There is no submission, no ranking control and no published mechanism. What can be done is to make the site easy to read, accurate in its structured data, and clearly attributable to a real person with a record. Anyone selling a guarantee is selling something they do not have.',
+      a: 'No, and nobody else can. There is no way to submit your site or control the result. I can make your site easy to read, accurate and clearly linked to a real business.',
     },
     {
       q: 'How does semantic search actually work?',
-      a: 'Text is converted into vectors that place similar meanings near each other. A query is converted the same way, and the nearest items are retrieved. Because the comparison is on meaning rather than characters, a query the catalogue has never seen phrased that way still matches, which is the part a synonym list cannot do.',
+      a: 'Text is turned into numbers that place similar meanings close together. A search is converted in the same way and matched with the closest products. That is why it can find a product when the words are different.',
     },
     {
       q: 'Will AI search replace keyword search?',
-      a: 'No, and implementations that try tend to regress. Keyword matching is better at exact identifiers, model numbers and brand names, where a customer is being precise on purpose. Nearly every working system is hybrid, with meaning and exactness blended and the balance tuned against real queries.',
+      a: 'No. Keyword search is better for product codes, model numbers and brand names. Most good systems use both and adjust the balance with real searches.',
     },
     {
       q: 'What does AI search cost to run?',
-      a: 'Embedding a catalogue is inexpensive and one-off; keeping the index in step with a catalogue that changes daily is the ongoing cost, along with the review time to check what is failing. Budgeting for the build and not for the maintenance is the usual mistake.',
+      a: 'Setting it up for your catalogue is fairly cheap. The continuing cost is keeping it up to date as products change and reviewing failed searches.',
     },
     {
       q: 'How do I measure whether AI search worked?',
-      a: 'Three numbers, all of which exist before you start: the share of searches that return nothing, the conversion rate of sessions that used search, and the share of the query stream that returns something a person then engaged with. If those are not being recorded today, record them for a month before changing anything.',
+      a: 'Track three numbers: searches with no results, sales from visitors who searched, and how many searches lead to a click. If you do not record them yet, do that for a month before you change anything.',
     },
     {
       q: 'Does my site need llms.txt?',
-      a: 'It is cheap and it is honest, so this site publishes one. It is a plain description of what the site is and what it covers, at /llms.txt. It is not yet a standard anyone is obliged to read, and it should be treated as a courtesy rather than as an optimisation with a return attached.',
+      a: 'It is cheap to add, and this site has one at /llms.txt. It is a plain description of your site for AI tools. Those tools do not have to read it, so do not expect results from it alone.',
     },
     {
       q: 'Do you have an AI search case study?',
-      a: 'Not with a published measurement, and I would rather say that here than dress up adjacent work as one. The search and content record is real, including 3x traffic growth on an engineering manufacturer platform, and it came from technical SEO rather than from AI retrieval. The AI layer is where this practice is going, not where its published results already are.',
+      a: 'Not one with a published result. My search work includes 3x traffic growth for an engineering manufacturer, which came from technical SEO. I will publish an AI search project when I have results to share.',
     },
   ],
 
@@ -893,37 +893,37 @@ const MAGENTO: Technology = {
     {
       symptom: 'The store is slow and nobody can say why',
       body:
-        'Time to first byte climbing, Core Web Vitals failing on real devices while the lab score looks fine. On Magento the cause is almost always below the front end: cache invalidation, a query plan, or an index doing a full scan.',
+        'Pages take longer to start loading, and real visitors have a slow time even when tests look fine. The cause is usually the cache or the database.',
       opportunity:
-        'Magento performance is a caching and query problem before it is a front-end one. Varnish, Redis, full-page cache, CDN and database tuning cut page load times by 60% on a high-traffic B2B platform, and none of that touched the theme.',
+        'Varnish, Redis, full-page cache, a CDN and database work cut page load times by 60% on a busy B2B platform, with no theme changes.',
     },
     {
-      symptom: 'Every B2B order needs a human, twice',
+      symptom: 'B2B orders need too many people',
       body:
-        'Quotes, negotiated pricing and approval chains run through email and a spreadsheet. The cost is not the software, it is the people waiting for each other.',
+        'Quotes, special prices and approvals go through email and spreadsheets, and everyone waits.',
       opportunity:
-        'Magento models approvals as a data structure rather than a plugin. Five-level chains covering development, B2B orders, quotes and vendor management took 90% of order and quote processing off people and cut approval cycle time by 40%.',
+        'I built five-level approvals into Magento for development, B2B orders, quotes and vendor management. That automated 90% of order and quote processing and cut approval time by 40%.',
     },
     {
-      symptom: 'Multi-store has become multi-copy',
+      symptom: 'Each new store is another copy',
       body:
-        'Each storefront diverging until a change has to be made four times. Every new market makes the next one more expensive.',
+        'The stores have drifted apart, so one change has to be made four times.',
       opportunity:
-        'The fix is in the store and website scope model and the attribute set design, and it is much cheaper before the fourth store than after it. This is the decision Magento exists to give you.',
+        'Good website, store and attribute settings let stores share what they have in common. It costs less to do this early.',
     },
     {
-      symptom: 'Search cannot find the catalogue',
+      symptom: 'Search engines struggle with your catalogue',
       body:
-        'Crawl budget spent on faceted URLs, thin category pages, and product data structured so neither a crawler nor a language model can make sense of it.',
+        'Filter pages use up crawling, category pages are thin and product data is hard to read.',
       opportunity:
-        'Layered navigation and canonical strategy at the Magento configuration level, plus catalogue structure that makes the same product data usable by search, by on-site filtering and by AI retrieval.',
+        'We set rules for filter pages and canonicals, and organise product data so that search engines, filters and AI tools can use it.',
     },
     {
-      symptom: 'The ERP integration is the whole roadmap',
+      symptom: 'The ERP connection takes all your time',
       body:
-        'Stock, price and order sync built as point-to-point scripts rather than a boundary. Every schema change on either side becomes an outage.',
+        'Separate scripts sync stock, prices and orders, and a change on either side breaks them.',
       opportunity:
-        'An explicit integration contract over the Magento API, with the system of record named for each field. Boring, and it is the difference between a roadmap and a maintenance rota.',
+        'We agree which system owns each field and build one clear connection through the Magento API.',
     },
   ],
 
@@ -933,35 +933,35 @@ const MAGENTO: Technology = {
       title: 'Understand',
       covers: ['Business model', 'Customers', 'Products', 'Operations'],
       body:
-        'What the pricing rules genuinely are, who approves what, and which system is the source of truth for stock and price. On Magento this is not discovery theatre: these answers become the data model, and the data model is the part that cannot be changed later.',
+        'Your real pricing rules, who approves what, and which system is right for stock and price. The data model is built from these answers.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Systems', 'Integrations', 'Customer journey'],
       body:
-        'Attribute sets, store and website scope, price scope and inventory sources, decided before the theme. These are close to irreversible once real data is in, and they are most often set by whoever configured the first storefront in a hurry.',
+        'Attribute sets, store setup, price scope and inventory. We settle these before the theme, because they are hard to change once the store has data.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Technology', 'Experience', 'Functionality'],
       body:
-        'Custom modules rather than accumulated extensions, workflow modelled explicitly, and the cache layer built with the build rather than added when the site gets slow. Cache invalidation is designed at the same time, because that is the half that breaks.',
+        'Custom modules where you need them, approval steps, and caching planned from the start.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Performance', 'CRO', 'SEO', 'Customer experience'],
       body:
-        'Core Web Vitals from field data rather than a lab score, checkout flow, and the technical SEO that catalogue-scale Magento specifically needs: faceted URL handling, canonical strategy and crawl budget.',
+        'Core Web Vitals from real visitors, checkout, and the SEO work that large catalogues need, such as filter pages and canonicals.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Catalogue enrichment where the SKU count is past what people can maintain, semantic search over that catalogue, and operations automation across quotes, approvals and reconciliation. Magento is where most of this gets wired in, because it is where the rules already live.',
+        'Better product data, AI search and automated quotes and approvals, all using the rules already in Magento.',
     },
   ],
 
@@ -984,42 +984,42 @@ const MAGENTO: Technology = {
     },
     {
       group: 'AI',
-      items: ['Catalogue enrichment', 'Semantic search', 'Operations automation', 'Data reconciliation'],
+      items: ['Catalogue enrichment', 'Semantic search', 'Less manual work', 'Finding differences between systems'],
     },
   ],
 
   ai: [
     {
-      title: 'Catalogue enrichment at scale',
-      what: 'Generating the attributes, descriptions and structured data a 500K SKU catalogue needs and no team can write by hand.',
-      how: 'A pipeline reads existing product data, supplier feeds and images, drafts missing fields against the attribute set, and writes back through the Magento API in reviewed batches.',
-      value: 'Attribute coverage, which is what layered navigation, search relevance and category page quality all depend on. On a catalogue this size it is the difference between filters that work and filters that are decorative.',
-      human: 'Review before publish, and spot checks by category afterwards. Enrichment that is 98% right across 500,000 products is still ten thousand wrong product pages.',
-      limit: 'It cannot correct a supplier feed. Wrong source dimensions become enriched wrong dimensions, faster and in more places.',
+      title: 'Product data at scale',
+      what: 'Drafts attributes, descriptions and structured data for a catalogue too large to write by hand.',
+      how: 'It reads your product data, supplier files and images, and prepares the missing fields in batches through the Magento API.',
+      value: 'More complete attributes, which filters, search and category pages all depend on.',
+      human: 'A person approves each batch and checks samples afterwards. At 500,000 products, even 98% accuracy leaves ten thousand wrong pages.',
+      limit: 'It cannot fix a wrong supplier file. The mistake is copied to more places.',
     },
     {
-      title: 'Semantic search over the catalogue',
-      what: 'On-site search that understands what a customer means rather than matching their words against product titles.',
-      how: 'Embeddings over product text and attributes, blended with the existing keyword index so SKUs and part numbers still match exactly. On Magento this sits alongside the search engine rather than replacing it.',
-      value: 'No-result rate and conversion on search sessions. On a large catalogue this is where the money is, because a customer who searches has already decided to buy something.',
-      human: 'A merchandiser reviews the failing queries monthly, and the category gaps they expose are a buying decision rather than a search one.',
-      limit: 'It amplifies the catalogue it is given. Thin product data produces confident, thin results.',
+      title: 'Search that understands meaning',
+      what: 'Finds products even when the customer’s words do not match your titles.',
+      how: 'Product text and attributes are compared by meaning, next to your current search, so SKUs and part numbers still match exactly.',
+      value: 'Fewer searches with no results and more sales from search.',
+      human: 'Someone reviews failed searches every month. Some of them show products you may want to stock.',
+      limit: 'It cannot make up for poor product data.',
     },
     {
-      title: 'Operations automation',
-      what: 'Taking repetitive work out of quotes, approvals, catalogue QA and data reconciliation.',
-      how: 'Workflow automation wired into the Magento API and the approval model, with retrieval where a step needs to read policy or contract terms rather than follow a fixed rule.',
-      value: 'Hours off the rota and cycle time on approvals. On a B2B platform this route took 90% of order and quote processing off people and cut approval cycle time by 40%, and the first version of it was deterministic rather than generative.',
-      human: 'Anything touching price, credit or a customer commitment keeps a named approver. The automation prepares the decision; it does not make it.',
-      limit: 'It cannot fix a process that should not exist. Automating an unnecessary approval step makes it permanent, which is why the process redesign comes first.',
+      title: 'Less manual work',
+      what: 'Takes repeated steps out of quotes, approvals and product checks.',
+      how: 'Workflows connect to the Magento API and your approval steps. AI is used only where a step has to read a document.',
+      value: 'On a B2B platform, 90% of order and quote processing was automated and approvals became 40% faster. That used fixed rules and no AI.',
+      human: 'A named person still approves prices, credit and promises to customers.',
+      limit: 'It cannot fix a step you do not need. Remove that step first.',
     },
     {
-      title: 'Data reconciliation',
-      what: 'Finding where Magento, the ERP and the PIM disagree, before a customer does.',
-      how: 'Scheduled comparison across the integration boundary, with the differences classified rather than dumped into a report nobody reads.',
-      value: 'Fewer oversells, fewer price disputes, and integration bugs found while they are still small. This is unglamorous and it is the highest-return automation on most B2B platforms.',
-      human: 'Someone decides what the correct value is. The system says the two sides disagree; it does not know which one is right.',
-      limit: 'It reports, it does not repair. Automatic correction across a system boundary is how a small discrepancy becomes a large one.',
+      title: 'Finding differences between systems',
+      what: 'Shows where Magento, the ERP and the PIM disagree, before a customer notices.',
+      how: 'A scheduled check compares them and sorts the differences by type.',
+      value: 'Fewer oversells and price disputes, and problems found while they are small.',
+      human: 'A person decides which value is right.',
+      limit: 'It reports differences and does not correct them.',
     },
   ],
 
@@ -1064,7 +1064,7 @@ const MAGENTO: Technology = {
       { criterion: 'AI opportunity', cells: ['Search, catalogue, operations', 'Search and catalogue', 'Search and content'] },
     ],
     note:
-      'Magento wins the rows that matter only if your business is actually in them. A single-store brand with two hundred SKUs pays for this platform twice, once to build it and again every month to keep it running, and that business belongs on Shopify. The test is whether your pricing and approval rules can be expressed inside a hosted checkout.',
+      'Magento makes sense if you need the things it is better at. A single store with two hundred products will cost less to build and run on Shopify. Check whether your pricing and approval rules work in a hosted checkout.',
     links: [
       { href: '/shopify/', label: 'Shopify, if speed to market is the binding constraint' },
       { href: '/woocommerce/', label: 'WooCommerce for content-led commerce at a smaller scale' },
@@ -1081,14 +1081,14 @@ const MAGENTO: Technology = {
     'shopify-plus-vs-magento2-2026',
   ],
   casesNote:
-    'The two builds where Magento was doing the work it is actually for: catalogue scale, and a B2B workflow that could not be expressed anywhere else.',
+    'Two builds that needed what Magento does well: a large catalogue and B2B approvals.',
 
   outcomes: [
     {
       metric: '60%',
       label: 'Cut in page load times',
       body:
-        'Performance work on a high-traffic B2B commerce platform, where the bottleneck was below the front end rather than in it.',
+        'On a busy B2B platform, where the delay came from the server and database.',
       context:
         'Achieved through Varnish, Redis, full-page cache, CDN and database tuning on Magento 2 at multi-store scale. It is a caching and query result, not a theme result, and it is the figure this site quotes most often because it is the best measured.',
     },
@@ -1096,7 +1096,7 @@ const MAGENTO: Technology = {
       metric: '90%',
       label: 'Of B2B order and quote processing automated',
       body:
-        'Approval chains modelled as a data structure rather than assembled from extensions, covering development, B2B orders, quotes and vendor management.',
+        'Approval steps for development, B2B orders, quotes and vendor management, built into the platform.',
       context:
         'From the same B2B commerce platform. Approval cycle time fell by 40% alongside it. The automation was deterministic workflow, not AI, which is worth saying plainly.',
     },
@@ -1104,14 +1104,14 @@ const MAGENTO: Technology = {
       metric: '500K+',
       label: 'SKUs under management',
       body:
-        'The point where catalogue size stops being a number and starts being an architecture problem: indexing time, attribute design and search relevance all become planning constraints.',
+        'With this many products, indexing, attributes and search all need careful planning.',
       context:
         'Across 12+ multi-store Magento 2 platforms serving 1M+ monthly users, led end to end.',
     },
     {
-      label: 'Operating cost',
+      label: 'Running cost',
       body:
-        'The figure nobody puts on a slide. Magento is worth its maintenance, hosting and upgrade burden only when the complexity it handles is real, and measuring that ratio honestly is the most useful thing a platform review produces.',
+        'Magento is worth its hosting and maintenance only if you need what it does. A platform review checks that.',
     },
   ],
   outcomesNote:
@@ -1120,51 +1120,51 @@ const MAGENTO: Technology = {
   faqs: [
     {
       q: 'What is Magento?',
-      a: 'Magento is a self-hosted commerce platform, sold commercially by Adobe as Adobe Commerce. It gives you the catalogue data model, pricing rules and workflow layer directly, which is why it suits complex B2B and multi-store commerce and why it costs more to run than a hosted platform.',
+      a: 'Magento is an eCommerce platform that you host yourself. Adobe sells a commercial version called Adobe Commerce. It gives you a lot of control over products, pricing and workflows, which suits B2B and multi-store businesses, and it costs more to run than a hosted platform.',
     },
     {
       q: 'When is Magento the right choice?',
-      a: 'When the catalogue, the pricing logic or the approval structure is genuinely complicated and that complication is the business. More than one storefront, pricing that varies by contract, an approval step between cart and order, or an ERP that owns price and stock. Any one of those is a real reason; none of them being present is a real reason not to.',
+      a: 'When your catalogue, pricing or approvals are complicated. Common signs are several stores, prices by contract, approval before an order, or an ERP that controls stock and price. If none of these apply, a simpler platform is probably better.',
     },
     {
       q: 'Is Magento suitable for B2B commerce?',
-      a: 'It is the strongest case for it. Quotes, negotiated pricing, company accounts and multi-level approvals are modelled in the platform rather than bolted on. Five-level approval chains across development, B2B orders, quotes and vendor management is the shape of work this platform is built for.',
+      a: 'Yes, B2B is one of its strengths. It can handle quotes, agreed prices, company accounts and approvals. I have built five-level approval chains for development, B2B orders, quotes and vendor management.',
     },
     {
       q: 'Can Magento support multi-store commerce?',
-      a: 'Yes, and the store and website scope model is one of the main reasons to choose it. The caution is that scope and attribute set decisions are close to irreversible once real data is in, so they need deciding before the first storefront rather than before the fourth.',
+      a: 'Yes, and it is one of the main reasons to choose it. Plan the store setup and attributes before the first store opens, because they are hard to change later.',
     },
     {
       q: 'How much Magento experience is behind this?',
-      a: 'Magento work since 2018 and Magento 2 specifically across three commerce teams since then. Most recently 12+ multi-store Magento 2 platforms carrying 500K+ SKUs and 1M+ monthly users, first as a senior developer and since 2023 as team lead setting architecture direction.',
+      a: 'I have worked with Magento since 2018, across three commerce teams. Most recently that covers 12+ multi-store Magento 2 platforms with 500K+ SKUs and 1M+ monthly users, first as a senior developer and since 2023 as team lead.',
     },
     {
       q: 'Is Adobe Commerce different from Magento 2 for this work?',
-      a: 'Architecturally they are the same platform. The difference is what arrives without being built: B2B modules, staging and preview, and a commercial support contract. Whether that is worth the licence depends on whether you would otherwise build those pieces, which is a due diligence question rather than a preference.',
+      a: 'They are the same platform underneath. Adobe Commerce adds B2B features, staging and preview, and Adobe support. It is worth the licence if you would otherwise have to build those features.',
     },
     {
       q: 'Can Magento integrate with ERP and CRM systems?',
-      a: 'Yes, over GraphQL, REST and message queues. The integration succeeds or fails on the contract rather than the protocol: which system owns each field, what happens when they disagree, and how a schema change on either side is versioned. Point-to-point scripts are what turn every change into an outage.',
+      a: 'Yes, through GraphQL, REST and message queues. Agree first which system owns each field and what happens when they disagree. That matters more than the technology.',
     },
     {
       q: 'Can Magento support headless architecture?',
-      a: 'Yes, through GraphQL, with PWA Studio or a custom Next.js front end. It is worth doing when the front end needs its own release cycle. It is not a performance fix on its own, and on Magento the performance answer is usually the cache layer.',
+      a: 'Yes, through GraphQL with PWA Studio or a Next.js storefront. It makes sense if your storefront needs its own release schedule. If you only want more speed, start with caching.',
     },
     {
       q: 'How can AI be integrated with Magento?',
-      a: 'Catalogue enrichment with human review, semantic search over the catalogue, and operations automation across quotes, approvals and reconciliation. All three read and write through the Magento APIs so they respect the price scope and permission model, which is what separates them from a demo.',
+      a: 'It can draft product data for a person to approve, improve search, and help with quotes, approvals and data checks. All of it works through the Magento APIs, so your price and permission rules still apply.',
     },
     {
       q: 'How can Magento performance be improved?',
-      a: 'Start below the front end. Cache invalidation, query plans and indexing account for most Magento slowness, and Varnish, Redis, full-page cache, CDN and database tuning are where the 60% improvement on the B2B platform came from. Measure with field data from real devices, not a lab score.',
+      a: 'Start with caching, slow queries and indexing, because they cause most Magento slowness. Varnish, Redis, full-page cache, a CDN and database work gave a 60% improvement on a B2B platform.',
     },
     {
       q: 'Magento or Shopify: which is better?',
-      a: 'Neither in the abstract. Magento wins on catalogue complexity, quote-driven pricing, multi-store and B2B workflow. Shopify wins on time to market and operating cost. If your pricing and approval rules fit inside a hosted checkout, the comparison is already settled and the answer is Shopify.',
+      a: 'It depends on your business. Magento is better for complicated catalogues, quotes, multiple stores and B2B. Shopify is quicker to launch and cheaper to run. If your rules work in a hosted checkout, choose Shopify.',
     },
     {
       q: 'When should a business consider migrating away from Magento?',
-      a: 'When the flexibility is no longer being used. If the store is single-site, the pricing is uniform and nobody approves anything, the platform is charging maintenance and hosting for capability the business does not exercise. That is a spreadsheet exercise, and it is worth doing honestly.',
+      a: 'When you no longer use its flexibility. If you have one store, simple prices and no approvals, you may be paying for more than you need. Compare the yearly costs before deciding.',
     },
   ],
 
@@ -1236,30 +1236,30 @@ const WOOCOMMERCE: Technology = {
     {
       symptom: 'The site is slow and the plugin list is long',
       body:
-        'Thirty plugins, each loading its own scripts and styles on every page, several duplicating each other. WooCommerce sites degrade through accumulation rather than through any single decision.',
+        'Each plugin loads its own files on every page and some do the same job. The site slows down a little with each one.',
       opportunity:
-        'A plugin audit treated as a dependency graph, then object caching, a page cache that understands cart and session, and an image pipeline. This is the most reliable performance work available on a WooCommerce site.',
+        'We remove the plugins you do not need, then set up caching that works with the cart, and fix the images.',
     },
     {
-      symptom: 'Checkout is a default nobody has looked at',
+      symptom: 'Nobody has looked at the checkout',
       body:
-        'The stock checkout with three plugins layered on it, more fields than the business needs and no measurement of where people stop.',
+        'It is the standard form with a few plugins added, more fields than you need and no record of where people leave.',
       opportunity:
-        'Checkout and catalogue customisation is core WooCommerce work: field logic, guest flow, payment order and the specific step the funnel drops at, instrumented properly rather than guessed.',
+        'We cut fields, improve guest checkout and payment order, and track each step.',
     },
     {
-      symptom: 'A plugin is now the business logic',
+      symptom: 'A plugin runs part of your business',
       body:
-        'Pricing rules, subscriptions or shipping logic living inside a third-party plugin that is unmaintained, unreadable and impossible to change safely.',
+        'Pricing, subscriptions or shipping rules depend on a plugin that is no longer supported.',
       opportunity:
-        'Custom plugin development so the rules that are specific to the business are code you own, versioned and testable, rather than a setting screen in someone else abandoned project.',
+        'A custom plugin puts those rules in code that you own and can change.',
     },
     {
       symptom: 'The store has outgrown WordPress',
       body:
-        'Variant explosion, multi-currency, or B2B pricing that the plugin layer can only fake. The symptom is that every new requirement needs another plugin.',
+        'You have many variations, several currencies or B2B prices, and each new need means another plugin.',
       opportunity:
-        'This is the honest moment to compare against Shopify or Magento rather than to buy another extension. Knowing where the ceiling is means you can plan the move instead of discovering it in peak season.',
+        'This is a good time to compare Shopify and Magento, while you can still plan the move calmly.',
     },
   ],
 
@@ -1269,35 +1269,35 @@ const WOOCOMMERCE: Technology = {
       title: 'Understand',
       covers: ['Business model', 'Customers', 'Products', 'Operations'],
       body:
-        'Whether the content or the catalogue is really the engine. On WooCommerce that answer decides everything else, because a store that earns its traffic through writing is architected very differently from one that earns it through range.',
+        'Whether people come for your content or your products. A store that grows through articles is built differently from one that grows through its range.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Systems', 'Integrations', 'Customer journey'],
       body:
-        'Which behaviour belongs in a theme, which in a custom plugin, and which should not be in WordPress at all. Plus the plugin list as a dependency graph rather than a shopping list, decided before the build rather than audited after it.',
+        'What belongs in the theme, what belongs in a custom plugin, and which plugins you need. We decide this before the build.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Technology', 'Experience', 'Functionality'],
       body:
-        'Bespoke themes and custom plugin development, with checkout and catalogue customisation written as code rather than assembled from settings screens. Business-specific logic belongs in a plugin you own.',
+        'Custom themes and plugins, with product and checkout changes written as code you own.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Performance', 'CRO', 'SEO', 'Customer experience'],
       body:
-        'Object and page caching that understands cart and session state, an image pipeline, script consolidation, and the hardening these stacks usually arrive without. WooCommerce SEO has its own traps: permalink structure, pagination and product category behaviour.',
+        'Caching that works with the cart, images, scripts, security, and SEO details such as permalinks and category pages.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Content and product data workflows first, because on WooCommerce the content is the asset. Then search, then the honest conversation about whether the next requirement is still a WordPress requirement.',
+        'Content and product data first, then search. After that we check whether WordPress is still the right home for the next step.',
     },
   ],
 
@@ -1326,28 +1326,28 @@ const WOOCOMMERCE: Technology = {
 
   ai: [
     {
-      title: 'Product and content enrichment',
-      what: 'Drafting the product descriptions, attributes and metadata a content-led store needs across a growing catalogue.',
-      how: 'A pipeline reads existing product data and editorial context, drafts missing fields against a fixed schema, and writes back through the WooCommerce REST API in reviewed batches.',
-      value: 'Coverage and consistency, which on a WooCommerce store feed both search visibility and the on-site filtering customers use.',
-      human: 'An editor reviews before publish. On a content-led brand the writing is part of the product, so this is drafting assistance rather than publication.',
-      limit: 'It will produce competent, generic copy unless it is given the brand voice and real product knowledge. On a store that sells through explanation, generic is the failure mode that matters.',
+      title: 'Product and content drafts',
+      what: 'Drafts descriptions, attributes and metadata for a growing catalogue.',
+      how: 'It reads your product data and articles, and prepares the missing fields in batches through the WooCommerce REST API.',
+      value: 'More complete and consistent products, which helps search and filters.',
+      human: 'An editor approves everything before it goes live.',
+      limit: 'Without your brand voice and product knowledge, the text will be generic.',
     },
     {
       title: 'On-site search',
-      what: 'Search that understands intent across both products and articles, which is the specific thing WooCommerce sites need and rarely have.',
-      how: 'Embeddings over product and editorial content together, blended with the keyword index. The point is that a WooCommerce site has two content types answering the same question.',
-      value: 'No-result rate, and the share of sessions that move from an article to a product. On a content-led store that second number is the funnel.',
-      human: 'Someone reads the failing queries. On a small catalogue the answer is often a product the business should stock, not a ranking change.',
-      limit: 'Below a few hundred products, good navigation and category structure will outperform any search engine. Buying retrieval for a small catalogue is a common waste.',
+      what: 'Search that covers both products and articles.',
+      how: 'Both are compared by meaning, next to normal keyword search.',
+      value: 'Fewer searches with no results, and more readers who go from an article to a product.',
+      human: 'Someone reads the failed searches. Sometimes the answer is a product you should stock.',
+      limit: 'With fewer than a few hundred products, good menus and categories usually work better.',
     },
     {
-      title: 'Content operations',
-      what: 'Reducing the repetitive work in publishing: metadata, structured data, internal linking suggestions, and content gap analysis.',
-      how: 'Analysis over the existing library and the search console data, proposing rather than publishing.',
-      value: 'Editorial throughput on a team where writing is the growth channel and everything around the writing is overhead.',
-      human: 'Every suggestion is a suggestion. The editorial judgement about what is worth publishing is the part that is not automatable and not worth trying to automate.',
-      limit: 'It cannot generate the expertise. A content-led brand that publishes generated articles loses the exact advantage that made WooCommerce the right platform.',
+      title: 'Publishing tasks',
+      what: 'Helps with metadata, structured data, internal links and finding missing topics.',
+      how: 'It looks at your articles and Search Console data and makes suggestions.',
+      value: 'Your writers spend more time writing.',
+      human: 'An editor decides on every suggestion.',
+      limit: 'It cannot replace your expertise, and that is why people read your site.',
     },
   ],
 
@@ -1391,7 +1391,7 @@ const WOOCOMMERCE: Technology = {
       { criterion: 'AI opportunity', cells: ['Search and content', 'Search and catalogue', 'Search, catalogue, operations'] },
     ],
     note:
-      'WooCommerce wins one row decisively and it is often the row that matters: nothing else puts editorial and commerce in the same system as cleanly. The trap is treating that advantage as general. When catalogue or pricing complexity arrives, the plugin layer can imitate a platform feature but it cannot become one, and the imitation is what eventually costs the migration.',
+      'WooCommerce is the best option here for keeping content and products in one system. It is less suited to large catalogues and complicated prices, because each extra need becomes another plugin.',
     links: [
       { href: '/wordpress/', label: 'WordPress itself, when commerce is not the point' },
       { href: '/shopify/', label: 'Shopify when the catalogue outgrows the plugin layer' },
@@ -1407,22 +1407,22 @@ const WOOCOMMERCE: Technology = {
     {
       label: 'Page weight and plugin count',
       body:
-        'The most reliable improvement available on an established WooCommerce site. Plugins accumulate, each one loading assets on every page, and consolidating them usually pays for itself in both licence cost and load time.',
+        'Fewer plugins means lower licence costs and faster pages.',
     },
     {
       label: 'Checkout completion',
       body:
-        'Field logic, guest flow and payment order, measured rather than assumed. WooCommerce gives you full control of the checkout, which means there is no platform limit to hide behind.',
+        'WooCommerce gives you full control of the checkout, so fields, guest checkout and payment order can all be improved.',
     },
     {
-      label: 'Content to product conversion',
+      label: 'Readers who become buyers',
       body:
-        'The number that tells you whether the content-led model is working: the share of readers who reach a product page. On a WooCommerce store this is the funnel, and it is usually unmeasured.',
+        'How many readers go on to a product page. For a content-led store this number matters a lot, and few stores track it.',
     },
     {
-      label: 'Security posture',
+      label: 'Security',
       body:
-        'Hardening and update discipline, which these stacks generally arrive without. On WordPress the attack surface is the plugin list, so the security work and the performance work are the same audit.',
+        'Regular updates and fewer plugins. Reducing plugins helps speed and security together.',
     },
   ],
   outcomesNote:
@@ -1431,43 +1431,43 @@ const WOOCOMMERCE: Technology = {
   faqs: [
     {
       q: 'What is WooCommerce?',
-      a: 'WooCommerce is an open-source commerce plugin for WordPress. It adds products, cart, checkout and orders to a WordPress site, so commerce runs inside the content system rather than alongside it. It is free to install, and the real cost is hosting, plugins and the engineering time the stack needs to stay fast and secure.',
+      a: 'WooCommerce is a free, open-source plugin that adds a shop to WordPress. You get products, a cart, checkout and orders inside your website. The real costs are hosting, plugins and the work to keep it fast and secure.',
     },
     {
       q: 'Who is WooCommerce best suited for?',
-      a: 'Businesses whose commerce follows their content. Publishers with products, brands that earn traffic by explaining something, and smaller catalogues with straightforward pricing. If editorial and merchandising are done by the same people, having one system for both is a genuine advantage.',
+      a: 'Businesses that sell through content: publishers with products, brands that teach their customers, and smaller catalogues with simple prices. It works well when the same people manage articles and products.',
     },
     {
       q: 'Is WooCommerce good for SEO?',
-      a: 'The WordPress side is excellent for it, which is most of why the platform is chosen. The commerce side has its own traps: permalink structure, product category and tag behaviour, pagination, and faceted URLs generated by filter plugins. Those are configuration decisions rather than platform limits, and they are worth making deliberately.',
+      a: 'Yes. WordPress is strong for SEO. On the store side, take care with permalinks, categories, tags, pagination and filter URLs. These are settings you can get right.',
     },
     {
       q: 'How do I make WooCommerce faster?',
-      a: 'Start with the plugin list, because it is almost always the cause. Then object caching, a page cache that correctly excludes cart and checkout, an image pipeline, and script consolidation. Measure on a real mid-range phone rather than on a desktop connection.',
+      a: 'Start with the plugins, because they are usually the cause. Then add object caching, page caching that leaves out the cart and checkout, and better images. Test on an ordinary phone.',
     },
     {
       q: 'Can WooCommerce handle a large catalogue?',
-      a: 'It can be made to, and the question is whether it should be. Product and variant data in the WordPress schema gets expensive at scale, and the work to keep it fast eventually costs more than a platform built for catalogue size. The signal is that every new requirement needs another plugin.',
+      a: 'It can, with work. As the catalogue grows, keeping it fast costs more, and at some point another platform is cheaper. A warning sign is needing a new plugin for every request.',
     },
     {
       q: 'Can WooCommerce integrate with ERP and CRM systems?',
-      a: 'Yes, through the REST API and webhooks. The same rule applies as anywhere else: name the system of record for each field before writing any code. Most WooCommerce integration pain comes from two systems both believing they own stock.',
+      a: 'Yes, through the REST API and webhooks. Decide first which system owns each field. Most problems come from two systems both changing stock.',
     },
     {
       q: 'Should business logic live in a plugin?',
-      a: 'Logic specific to your business should live in a custom plugin that you own and can version, not in a third-party extension chosen for a settings screen. The most expensive WooCommerce problems are pricing or shipping rules trapped inside an unmaintained plugin.',
+      a: 'Rules that are specific to your business should be in a custom plugin that you own. If they sit in someone else’s plugin and it is abandoned, you have an expensive problem.',
     },
     {
       q: 'Can AI be integrated with WooCommerce?',
-      a: 'Yes, and the useful applications are product and content enrichment with editorial review, and on-site search that spans articles and products together. That second one is specific to WooCommerce: the site has two content types answering the same customer question, and most search implementations only look at one.',
+      a: 'Yes. It can draft product and content details for an editor to approve, and power a search that covers both articles and products. That suits WooCommerce, because customers look for answers in both.',
     },
     {
       q: 'WooCommerce or Shopify?',
-      a: 'WooCommerce if content is the growth channel and you want one system for pages and products. Shopify if commerce is the business and you would rather not own hosting, security and uptime. The deciding question is which of the two, content or catalogue, the business actually runs on.',
+      a: 'Choose WooCommerce if content brings in your customers and you want pages and products in one place. Choose Shopify if selling is the main thing and you do not want to manage hosting and security.',
     },
     {
       q: 'When should a business move off WooCommerce?',
-      a: 'When the plugin layer is imitating a platform feature rather than extending one: multi-currency, contract pricing, complex variants, or approval workflow. Imitation works until it does not, and it usually stops working in the quarter you can least afford it.',
+      a: 'When plugins are standing in for things a platform should do, such as several currencies, contract prices, many variations or approvals. Plan the move before a busy season.',
     },
   ],
 
@@ -1534,32 +1534,32 @@ const WORDPRESS: Technology = {
 
   problems: [
     {
-      symptom: 'The site is a plugin graveyard',
+      symptom: 'Too many plugins',
       body:
-        'Forty plugins, half of them installed for one feature that is no longer used, each one an update obligation and an attack surface. This is how most WordPress sites arrive rather than how any of them were designed.',
+        'Some were installed for a feature nobody uses now. Each one needs updates and adds a security risk.',
       opportunity:
-        'A plugin audit that ends in custom code for the handful of things the business actually needs. Fewer dependencies is simultaneously the performance fix and the security fix.',
+        'We keep what you need and replace a few with custom code. That helps speed and security together.',
     },
     {
-      symptom: 'Editors cannot build a page without a developer',
+      symptom: 'Editors need a developer for every page',
       body:
-        'Either the theme is too rigid and every layout is a ticket, or a page builder has been installed and every page is now a unique snowflake nobody can maintain.',
+        'The theme is too strict, or a page builder has made every page different.',
       opportunity:
-        'A real content model: custom post types, structured fields and block patterns, so editors compose from components that were designed rather than from a blank canvas.',
+        'Post types, fields and block patterns let editors build pages from ready-made parts.',
     },
     {
-      symptom: 'It is slow, and caching plugins have not fixed it',
+      symptom: 'It is slow, even with a caching plugin',
       body:
-        'Time to first byte on an uncached page measured in seconds, because the caching layer is a plugin sitting on top of a hosting arrangement that was never sized for the site.',
+        'The first response takes seconds because the hosting does not match the site.',
       opportunity:
-        'Object caching, a page cache at the server rather than in PHP, an image pipeline and a CDN, on infrastructure provisioned for the workload. AWS with EC2, RDS and S3 behind Nginx is the reproducible version of this.',
+        'Caching on the server, object caching, image handling and a CDN, on hosting sized for your site. I use AWS with Nginx for this.',
     },
     {
-      symptom: 'The site is a security liability',
+      symptom: 'The site is not secure',
       body:
-        'Unpatched plugins, no update discipline, no separation between the editing surface and the public one. On WordPress the attack surface is the plugin list, and it grows quietly.',
+        'Plugins are out of date and nobody looks after updates.',
       opportunity:
-        'Hardening as part of the build rather than after the incident: reduced plugin surface, controlled update path, least-privilege roles, and infrastructure that can be rebuilt from configuration.',
+        'We reduce the plugins, control updates, limit user permissions and make the server easy to rebuild.',
     },
   ],
 
@@ -1569,35 +1569,35 @@ const WORDPRESS: Technology = {
       title: 'Understand',
       covers: ['Business model', 'Customers', 'Products', 'Operations'],
       body:
-        'Who publishes, how often, and what they are blocked by today. WordPress projects succeed or fail on whether the people writing can work without help, and that is a workflow question rather than a design one.',
+        'Who publishes, how often, and what stops them today. The site works if your writers can use it without help.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Systems', 'Integrations', 'Customer journey'],
       body:
-        'The content model first: custom post types, taxonomies and structured fields, so the site has a shape rather than a pile of pages. Then the plugin list as a deliberate dependency set, and where WordPress hands off to another system.',
+        'Post types, categories and fields first, then the plugins and any connection to other systems.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Technology', 'Experience', 'Functionality'],
       body:
-        'A bespoke theme built from block patterns editors can actually compose with, and custom plugins for the behaviour that is specific to this business. Anything business-critical is code you own rather than a settings screen.',
+        'A custom theme with block patterns your editors can use, and custom plugins for anything specific to your business.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Performance', 'CRO', 'SEO', 'Customer experience'],
       body:
-        'Server-level page caching, object caching, image pipeline and CDN, plus the technical SEO WordPress makes easy to get wrong: permalink structure, pagination, archive handling and structured data. Measured with field data from real devices.',
+        'Server caching, object caching, images and a CDN, plus SEO details such as permalinks, archives and structured data.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Editorial workflow automation, structured data that makes the library legible to search and to AI answer engines, and content operations that raise throughput without lowering the standard. The writing itself stays human, which on a publishing business is the asset.',
+        'Easier publishing steps and structured data that search engines and AI tools can read. Your people still do the writing.',
     },
   ],
 
@@ -1620,34 +1620,34 @@ const WORDPRESS: Technology = {
     },
     {
       group: 'Search and AI',
-      items: ['Technical SEO', 'Structured data', 'Content operations', 'On-site search', 'AI answer readiness'],
+      items: ['Technical SEO', 'Structured data', 'Publishing tasks', 'On-site search', 'AI answer readiness'],
     },
   ],
 
   ai: [
     {
-      title: 'Content operations',
-      what: 'Taking the overhead off publishing: metadata, structured data, internal link suggestions and content gap analysis.',
-      how: 'Analysis across the existing library and search performance data, producing proposals for an editor rather than published output.',
-      value: 'Editorial throughput. On a publishing business the constraint is rarely writing ability, it is everything that surrounds each piece.',
-      human: 'Every proposal is reviewed. What is worth publishing is the editorial judgement that makes the site worth reading, and automating it removes the reason anyone visits.',
-      limit: 'It cannot supply expertise or first-hand experience. A site that publishes generated articles trades its only durable advantage for volume.',
+      title: 'Publishing tasks',
+      what: 'Helps with metadata, structured data, internal links and finding missing topics.',
+      how: 'It looks at your articles and search data and makes suggestions for an editor.',
+      value: 'Your writers spend less time on the tasks around each article.',
+      human: 'An editor reviews every suggestion and decides what to publish.',
+      limit: 'It has no first-hand experience, so it cannot replace your writers.',
     },
     {
-      title: 'Structuring for AI answers',
-      what: 'Making the library legible to systems that answer questions rather than list links.',
-      how: 'Direct answers near the top of each section, definitions that survive extraction, schema that matches the visible page, a named author with a verifiable record, and llms.txt.',
-      value: 'Being cited correctly when the answer arrives before the click. For a content-led business this is the shift that most changes the traffic model.',
-      human: 'Someone reads what the answer engines currently say about the business and treats a wrong answer as a content defect with an owner.',
-      limit: 'It is not a ranking control and no one can guarantee an AI citation. It makes a page easier to understand and quote, and that is the whole of it.',
+      title: 'Content that AI tools can read',
+      what: 'Makes your pages easier for AI assistants to understand and quote.',
+      how: 'Direct answers near the top, clear definitions, schema that matches the page, a named author and an llms.txt file.',
+      value: 'You are more likely to be described correctly when people ask an AI tool.',
+      human: 'Someone checks what AI tools say about you and corrects the content behind a wrong answer.',
+      limit: 'Nobody can guarantee that an AI tool will mention you.',
     },
     {
       title: 'On-site search',
-      what: 'Search across a large content library that understands what a reader is asking rather than which words they used.',
-      how: 'Embeddings over post content and structured fields, blended with the keyword index for titles and exact terms.',
-      value: 'Whether a large archive is usable. Most WordPress sites past a few hundred posts have a library nobody can navigate, including the people who wrote it.',
-      human: 'The failing queries tell you what the library is missing, and that is an editorial plan rather than a search fix.',
-      limit: 'It surfaces what exists. If the archive does not answer the question, better retrieval only proves that faster.',
+      what: 'Search for a large library that understands the question as well as the words.',
+      how: 'Articles are compared by meaning, next to keyword search for titles and exact terms.',
+      value: 'Readers can find older articles that are hard to reach today.',
+      human: 'Failed searches show you what to write next.',
+      limit: 'It finds only what you have already published.',
     },
   ],
 
@@ -1691,7 +1691,7 @@ const WORDPRESS: Technology = {
       { criterion: 'AI opportunity', cells: ['Content and search', 'Content, search, product data', 'Search and catalogue'] },
     ],
     note:
-      'The useful comparison for WordPress is not against commerce platforms, it is against the version of itself you would get by accumulation. A deliberate WordPress build with a real content model and server-level caching outperforms most hosted alternatives on cost and editorial control. The same site assembled from plugins over three years underperforms all of them.',
+      'A well-planned WordPress site is cheap to run and gives your editors a lot of control. The same site built up from plugins over three years is slower and harder to maintain. The difference is in the planning.',
     links: [
       { href: '/woocommerce/', label: 'WooCommerce, when the store becomes part of the job' },
       { href: '/shopify/', label: 'Shopify, when selling is the business rather than a section' },
@@ -1705,24 +1705,24 @@ const WORDPRESS: Technology = {
 
   outcomes: [
     {
-      label: 'Publishing throughput',
+      label: 'Pages published without a developer',
       body:
-        'How many pages the team ships without a developer. It is the number a WordPress project should be judged on, and a content model is what moves it.',
+        'A good measure of whether a WordPress site is working for your team.',
     },
     {
       label: 'Time to first byte',
       body:
-        'The number caching plugins claim to fix and mostly do not, because the fix is at the server and in the hosting rather than in PHP.',
+        'How fast the server responds. It is fixed on the server and in the hosting, more than in a plugin.',
     },
     {
-      label: 'Dependency count',
+      label: 'Number of plugins',
       body:
-        'Plugins are simultaneously the performance cost, the security surface and the upgrade burden. Reducing the count improves all three at once, which is rare enough to be worth naming.',
+        'Fewer plugins means a faster site, less risk and easier updates.',
     },
     {
-      label: 'Answer accuracy',
+      label: 'Correct AI answers',
       body:
-        'Whether an AI assistant can state correctly what the business does, from the content the business has published. For a publishing operation this is becoming the visibility metric that matters.',
+        'Whether an AI assistant can describe your business correctly from what you have published.',
     },
   ],
   outcomesNote:
@@ -1731,43 +1731,43 @@ const WORDPRESS: Technology = {
   faqs: [
     {
       q: 'What is WordPress used for?',
-      a: 'Publishing. Marketing sites, editorial operations, documentation and brand platforms where the people writing need to ship without a developer. It is a content management system first, and everything else it does is an extension of that.',
+      a: 'Publishing. It runs marketing sites, blogs, documentation and brand sites where writers need to publish without a developer.',
     },
     {
       q: 'Is WordPress good for business websites?',
-      a: 'Yes, when it is built deliberately. A real content model, a bespoke theme, a small and intentional plugin set and server-level caching produce a site that is cheap to run and easy to publish on. The bad reputation comes from sites assembled by accumulation, which is a process problem rather than a platform one.',
+      a: 'Yes, if it is planned well. A clear content structure, a custom theme, a few good plugins and server caching give you a site that is cheap to run and easy to update.',
     },
     {
       q: 'Can WordPress handle commerce?',
-      a: 'Through WooCommerce, yes, and that is a separate decision with its own ceiling. WordPress on its own manages content. If the business is primarily selling rather than primarily publishing, the platform question should start from the commerce requirements instead.',
+      a: 'Yes, with WooCommerce. If selling is the main purpose of your site, compare eCommerce platforms first.',
     },
     {
       q: 'Why is my WordPress site slow?',
-      a: 'Almost always the plugin list and the hosting, in that order. Each plugin loads its own assets on every page, and a caching plugin cannot fix an uncached time to first byte caused by undersized infrastructure. The fix is fewer dependencies, caching at the server, an image pipeline and a CDN.',
+      a: 'Usually the plugins, then the hosting. Plugins load files on every page, and a caching plugin cannot fix a slow server. Use fewer plugins, server caching, better images and a CDN.',
     },
     {
       q: 'How do you make WordPress secure?',
-      a: 'Reduce the plugin surface, control the update path, apply least-privilege roles, and run infrastructure that can be rebuilt from configuration rather than restored from memory. On WordPress the attack surface is the dependency list, so the security audit and the performance audit are the same piece of work.',
+      a: 'Use fewer plugins, keep them updated, give each user only the access they need, and use hosting that can be rebuilt easily. Most risk on WordPress comes from plugins.',
     },
     {
       q: 'Should I use a page builder?',
-      a: 'Usually not. A page builder trades a content model for short-term flexibility, and the bill arrives as pages nobody can maintain and markup nobody can optimise. Block patterns designed for the site give editors real freedom inside a system that still has a shape.',
+      a: 'Usually not for a larger site. Pages become hard to maintain and slow to load. Block patterns made for your site give editors freedom and keep things consistent.',
     },
     {
       q: 'Is WordPress good for SEO?',
-      a: 'It is one of the best platforms for it, provided the structure is deliberate. Permalinks, archive and pagination behaviour, canonical handling and structured data are all easy to get wrong by default and straightforward to get right on purpose.',
+      a: 'Yes, it is one of the best platforms for SEO. Set up permalinks, archives, pagination, canonicals and structured data with care, because the defaults are not always right.',
     },
     {
       q: 'Can WordPress run headless?',
-      a: 'Yes, through the REST API with a Next.js front end. It is worth doing when the front end genuinely needs its own release cycle or rendering model. It also costs you the WordPress preview and editing experience, which on a publishing site is a real loss rather than a footnote.',
+      a: 'Yes, through the REST API with a Next.js frontend. It makes sense if the frontend needs its own release schedule. You lose some of the WordPress preview and editing experience, which matters on a publishing site.',
     },
     {
       q: 'Can AI help with a WordPress site?',
-      a: 'For content operations, structured data and on-site search, yes. For writing the content, only as drafting assistance with editorial review. A publishing business that generates its articles has traded the expertise that made it worth reading for volume that anyone can produce.',
+      a: 'Yes, for publishing tasks, structured data and search. For writing, use it only for drafts that an editor reviews. Your own expertise is what readers come for.',
     },
     {
       q: 'Do you handle WordPress hosting?',
-      a: 'Yes. Production environments on AWS with EC2, RDS and S3 behind Nginx, built to be reproducible rather than configured once by hand. The same infrastructure practice covers Magento and WooCommerce.',
+      a: 'Yes. I set up production hosting on AWS with EC2, RDS, S3 and Nginx, in a way that can be rebuilt. I do the same for Magento and WooCommerce.',
     },
   ],
 
@@ -1825,32 +1825,32 @@ const HEADLESS: Technology = {
 
   problems: [
     {
-      symptom: 'Front-end work is queued behind platform releases',
+      symptom: 'Storefront work waits for platform releases',
       body:
-        'A copy change waits three weeks for a deployment window. This is the problem headless actually solves, and it is an organisational symptom rather than a technical one.',
+        'A text change waits weeks for a release. This is the problem headless solves best.',
       opportunity:
-        'Decoupling gives the storefront its own pipeline. The measurable version is how often front-end work waits on a platform release today, and for how long, which is worth counting before committing to anything.',
+        'A separate storefront has its own releases. Count how often you wait today before you decide.',
     },
     {
-      symptom: 'The storefront has to serve more than the store',
+      symptom: 'The storefront is only one of your channels',
       body:
-        'Web, app, kiosk and marketplace feed all needing the same catalogue and pricing, each currently getting its own partial copy.',
+        'Your website, app and marketplace feed all need the same products and prices, and each has its own copy.',
       opportunity:
-        'At that point the API boundary already exists in practice, and headless makes it explicit rather than inventing it. This is the case where decoupling is close to free, because you were paying for it informally.',
+        'One API can serve them all. If you already keep several copies, headless may add little extra work.',
     },
     {
-      symptom: 'Performance has hit the template ceiling',
+      symptom: 'The theme cannot get any faster',
       body:
-        'Server-rendered platform templates carrying a decade of accumulated front-end, where every improvement fights the one before it.',
+        'Years of frontend code make each improvement harder than the last.',
       opportunity:
-        'Sometimes the answer is a theme rebuild rather than a decoupling, and it is worth being honest about which. When it genuinely is the ceiling, rendering and caching decided per route is what lifts it.',
+        'Sometimes a new theme is enough. If the theme really is the limit, a separate storefront lets you choose how each page loads.',
     },
     {
-      symptom: 'The content stack and the commerce stack are fighting',
+      symptom: 'Content and products live in separate systems',
       body:
-        'Editorial in one system, catalogue in another, and every landing page a negotiation between them.',
+        'Every campaign page needs work in both.',
       opportunity:
-        'Composable puts them side by side behind one front end rather than nesting one inside the other, so a campaign page stops being a platform deployment.',
+        'One storefront can show both, so a campaign page no longer needs a platform release.',
     },
   ],
 
@@ -1860,35 +1860,35 @@ const HEADLESS: Technology = {
       title: 'Understand',
       covers: ['Business model', 'Customers', 'Products', 'Operations'],
       body:
-        'Establish whether the bottleneck is real. How often does front-end work actually wait on a platform release, and for how long. If that number is small, the project is a theme rebuild and should be scoped and priced as one.',
+        'How often storefront work waits for a platform release, and for how long. If it is rare, a new theme is probably the better project.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Systems', 'Integrations', 'Customer journey'],
       body:
-        'Draw the API boundary deliberately: what the storefront owns, what the platform owns, and where cart and session state live. Every ambiguity here becomes a bug that only appears under load, which is the worst time to find it.',
+        'What the storefront handles, what the platform handles, and where the cart lives. Clear answers here prevent bugs later.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Technology', 'Experience', 'Functionality'],
       body:
-        'Next.js against GraphQL or a Storefront API, with rendering decided per route: static, incremental or server rendered, and the cache invalidation path written down. On a commerce site that is the architecture, not a configuration detail.',
+        'Next.js with GraphQL or the Storefront API. For each page we decide how it loads and when its cache is refreshed.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Performance', 'CRO', 'SEO', 'Customer experience'],
       body:
-        'SEO parity as a launch gate. URLs, canonical handling, structured data, pagination and faceted navigation carried across before cutover, not after. A headless launch that resets the URL structure is the most expensive way to redesign a site.',
+        'URLs, canonicals, structured data, pagination and filters are checked before launch, so you do not lose search traffic.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Edge caching and personalisation at the front end, and search that reads from the same API layer. Decoupling makes AI retrieval easier to add, because the boundary it needs already exists and is documented.',
+        'Caching and personalisation close to the visitor, and search through the same API.',
     },
   ],
 
@@ -1917,28 +1917,28 @@ const HEADLESS: Technology = {
 
   ai: [
     {
-      title: 'Retrieval at the API layer',
-      what: 'Semantic search and recommendations served through the same boundary the storefront already uses.',
-      how: 'A retrieval service reads catalogue and content through the existing API, returns ranked results, and the front end renders them like any other data source.',
-      value: 'Decoupled architectures make this cheaper to add than monolithic ones, because the integration point is documented and versioned rather than improvised.',
-      human: 'Merchandising rules stay in front of the model, and someone reviews the failing queries.',
-      limit: 'It does not make the catalogue better. Retrieval quality is bounded by product data quality, and that lives behind the API rather than in front of it.',
+      title: 'Search and recommendations through the API',
+      what: 'AI search and product suggestions that use the same API as your storefront.',
+      how: 'A service reads your products and content, and returns ranked results for the storefront to show.',
+      value: 'It is easier to add here, because the connection already exists and is documented.',
+      human: 'Your product rules come first, and someone reviews failed searches.',
+      limit: 'Results are only as good as your product data.',
     },
     {
-      title: 'Edge personalisation',
-      what: 'Varying what a visitor sees based on context, at the CDN rather than after the page has loaded.',
-      how: 'Segment decisions resolved at the edge with the cached shell, so personalisation does not force every request to the origin.',
-      value: 'Relevance without giving up the cache, which is the trade that usually kills personalisation on a commerce site.',
-      human: 'Someone owns the segment definitions, because a badly drawn segment is worse than no personalisation at all.',
-      limit: 'It cannot personalise what it does not know, and inferring identity from behaviour is the part that goes wrong most visibly in front of customers.',
+      title: 'Personalised pages',
+      what: 'Shows different content to different visitors without slowing the page.',
+      how: 'The choice is made at the CDN, so pages can stay cached.',
+      value: 'More relevant pages that still load quickly.',
+      human: 'Someone looks after the visitor groups, because a badly chosen group is worse than none.',
+      limit: 'It can guess wrong about who a visitor is, and customers notice.',
     },
     {
-      title: 'Content and catalogue assembly',
-      what: 'Drafting the merchandising content a decoupled front end needs across many landing pages and collections.',
-      how: 'Generation against the schema the front end consumes, written into the CMS as drafts rather than published directly.',
-      value: 'Throughput on campaign and collection pages, which is where composable stacks generate the most manual work.',
-      human: 'Editorial review before publish, every time. The point of composable is that content ships fast, and that is exactly why an unreviewed pipeline is dangerous here.',
-      limit: 'It will produce plausible merchandising copy with no knowledge of what is in stock or on promotion unless it is given that data explicitly.',
+      title: 'Drafts for campaign pages',
+      what: 'Drafts text for landing pages and collections.',
+      how: 'It writes to the fields your storefront uses and saves them in the CMS as drafts.',
+      value: 'Campaign pages take less manual work.',
+      human: 'An editor approves every page.',
+      limit: 'It does not know what is in stock or on offer unless you give it that data.',
     },
   ],
 
@@ -1982,7 +1982,7 @@ const HEADLESS: Technology = {
       { criterion: 'AI opportunity', cells: ['Cheapest to add', 'Possible', 'Possible'] },
     ],
     note:
-      'The comparison that matters is against a theme rebuild, not against doing nothing. A rebuild reaches most of the performance ceiling in a fraction of the time and adds no permanent operating cost. Headless is worth the difference only when the coupling between front end and platform is genuinely costing you delivery time, and that is a number you can measure before deciding.',
+      'Compare headless with a new theme before you decide. A new theme gives you most of the speed in less time and adds no second system. Headless is worth the extra cost if waiting for platform releases is slowing you down.',
     links: [
       { href: '/magento/', label: 'Magento as the commerce layer, over GraphQL and PWA Studio' },
       { href: '/shopify/', label: 'Shopify as the commerce layer, over the Storefront API' },
@@ -1993,28 +1993,28 @@ const HEADLESS: Technology = {
   cases: ['fashion-d2c', 'b2b-procurement'],
   posts: ['shopify-headless-nextjs-guide', 'magento2-pwa-studio-headless', 'aws-magento2-server-setup'],
   casesNote:
-    'A headless storefront and a custom B2B platform, both built over REST and GraphQL boundaries rather than inside a platform theme.',
+    'A headless storefront and a custom B2B platform, both connected through APIs.',
 
   outcomes: [
     {
-      label: 'Front-end release cadence',
+      label: 'Faster storefront releases',
       body:
-        'The number the project exists to change: how often the storefront can ship without waiting for a platform deployment. Measure it before, or the result is unarguable afterwards.',
+        'How often you can publish without waiting for the platform. Measure it before you start, so you can compare.',
     },
     {
       label: 'Core Web Vitals',
       body:
-        'Headless makes a fast site possible rather than making a site fast. The gain comes from rendering and caching decisions, and those decisions are what to hold the project to.',
+        'Headless makes a fast site possible. The speed comes from how pages are built and cached.',
     },
     {
-      label: 'SEO parity at cutover',
+      label: 'SEO unchanged at launch',
       body:
-        'The most valuable outcome of a headless launch is that nothing happens: URLs, canonicals, structured data and pagination survive intact. It is invisible when done well and catastrophic when skipped.',
+        'URLs, canonicals, structured data and pagination carry across, so search traffic is protected.',
     },
     {
-      label: 'Second-pipeline cost',
+      label: 'A second system to run',
       body:
-        'The honest counterweight. A build pipeline, a hosting surface and a caching strategy, owned permanently. Projects that budget this as a launch cost rather than an operating one are the ones that regret the architecture.',
+        'You will have another release process, hosting and caching to look after. Plan for it as a running cost.',
     },
   ],
   outcomesNote:
@@ -2023,43 +2023,43 @@ const HEADLESS: Technology = {
   faqs: [
     {
       q: 'What is headless commerce?',
-      a: 'An architecture where the storefront is a separate application from the commerce platform, talking to it over an API. The platform keeps catalogue, pricing, cart and orders; the front end owns presentation, rendering and its own release cycle. Composable extends the same idea to content, search and payments as independent services.',
+      a: 'In headless commerce, the storefront is separate from the eCommerce platform and connects to it through an API. The platform keeps products, prices, cart and orders. The storefront controls how everything looks and loads. Composable commerce does the same with content, search and payments.',
     },
     {
       q: 'Does headless make a store faster?',
-      a: 'It makes a fast store possible, which is not the same thing. A headless build with an unconsidered rendering strategy is comfortably slower than a well-tuned platform theme. The speed comes from caching and rendering decisions, and most of those are available to you without decoupling at all.',
+      a: 'It can, but not by itself. Speed comes from caching and how pages are built, and a good theme can do that too. A headless store without a caching plan can be slower than a well-made theme.',
     },
     {
       q: 'When is headless commerce worth it?',
-      a: 'When front-end work is genuinely queued behind platform releases, or when more than one channel consumes the same catalogue. Both are measurable before you commit. If neither is true, headless buys an extra deployment surface, an extra failure mode and very little else.',
+      a: 'When storefront work keeps waiting for platform releases, or when several channels use the same catalogue. You can measure both before you decide. If neither applies, you mostly gain a second system to maintain.',
     },
     {
       q: 'Headless on Magento or on Shopify?',
-      a: 'Both work. Magento with PWA Studio or a custom GraphQL front end suits complex catalogues and B2B rules; Shopify with the Storefront API or Hydrogen suits brand-owned D2C. Choose the commerce layer on the commerce requirements first, then decouple, never the other way round.',
+      a: 'Both work. Magento suits complicated catalogues and B2B. Shopify with the Storefront API or Hydrogen suits D2C brands. Choose the platform for your business first, then decide about headless.',
     },
     {
       q: 'What does headless cost to run?',
-      a: 'A second build and deploy pipeline, a hosting surface with its own scaling behaviour, and someone who owns the caching strategy. Budget for it permanently rather than as a launch cost, because it does not go away after go-live.',
+      a: 'You pay for a second release process, separate hosting and someone to look after caching. These costs continue after launch, so include them in your yearly budget.',
     },
     {
       q: 'What is the SEO risk in going headless?',
-      a: 'The cutover. URLs, redirects, canonical handling, structured data, pagination and faceted navigation all have to carry across before launch rather than after it. Treat parity as a launch gate: if it is not verified, the launch waits.',
+      a: 'The launch itself. URLs, redirects, canonicals, structured data, pagination and filters must all carry across. Check them before launch, and wait if something is missing.',
     },
     {
       q: 'Is composable the same as headless?',
-      a: 'Headless separates the front end from the commerce platform. Composable goes further and treats content, search, payments and commerce as independent services assembled behind one front end. Composable is a superset, and it multiplies both the flexibility and the number of contracts you now own.',
+      a: 'Not quite. Headless separates the storefront from the platform. Composable also splits content, search and payments into separate services. It gives you more choice and more connections to manage.',
     },
     {
       q: 'Can we go headless incrementally?',
-      a: 'Yes, and it is usually the right sequencing. Take one route or one template at a time behind the same domain, with the platform still serving the rest. That keeps each step independently valuable and stops the project becoming a single cutover with no way back.',
+      a: 'Yes, and it is usually the better way. Move one page type at a time on the same domain while the old storefront serves the rest. You can stop or go back at any step.',
     },
     {
       q: 'How does AI fit into a headless architecture?',
-      a: 'It becomes another consumer of the API boundary that already exists, which is why retrieval and recommendations are cheaper to add on a decoupled stack. The integration point is documented and versioned instead of improvised, and that is most of the work on a monolith.',
+      a: 'It uses the same API as your storefront, so search and recommendations are easier to add than on a traditional store.',
     },
     {
       q: 'Should we go headless just to use Next.js?',
-      a: 'No. Enjoying the framework is a real thing, and it is not an architecture decision. If the team wants a modern front-end toolchain and there is no release coupling to solve, a theme rebuild with a proper build pipeline gets most of the benefit without the permanent second system.',
+      a: 'No. If your team wants modern tools but releases are not holding you back, a new theme with a proper build process gives you most of the benefit without a second system.',
     },
   ],
 
@@ -2124,32 +2124,32 @@ const AI_COMMERCE: Technology = {
 
   problems: [
     {
-      symptom: 'The operation runs on manual work',
+      symptom: 'Too much is done by hand',
       body:
-        'Quotes, approvals, catalogue QA and data reconciliation absorbing people who should be doing something else. The cost is capacity rather than payroll.',
+        'People spend their day on quotes, approvals, product checks and comparing data.',
       opportunity:
-        'This is where automation pays, provided the process underneath is worth keeping. On a B2B commerce platform this route took 90% of order and quote processing off people and cut approval cycle time by 40%, and the first version was deterministic workflow rather than AI.',
+        'On a B2B platform, 90% of order and quote processing was automated and approvals became 40% faster. It used fixed rules and no AI.',
     },
     {
-      symptom: 'On-site search does not understand the catalogue',
+      symptom: 'Search does not understand your customers',
       body:
-        'Customers searching in language the keyword index has never seen, and leaving with no results on products you actually stock.',
+        'They use words that are not in your product titles and find nothing, even when you stock the item.',
       opportunity:
-        'Retrieval and semantic ranking fix this in a way another synonym list will not, because meaning does not have to be enumerated in advance.',
+        'AI search compares meaning, so you do not need to list every possible word.',
     },
     {
-      symptom: 'Product data is too thin to rank or convert',
+      symptom: 'Product data is too thin',
       body:
-        'Tens of thousands of SKUs with supplier descriptions and no attributes. Filters do not work, search does not work, and the category pages have nothing to say.',
+        'You have thousands of products with supplier text and no attributes, so filters and search work badly.',
       opportunity:
-        'Enrichment at that scale is either an AI pipeline with human review or it does not happen at all. Coverage is the metric, and it is countable from day one.',
+        'AI can draft the missing details and a person approves them. You can count the progress from the first day.',
     },
     {
-      symptom: 'AI answers describe the business incorrectly',
+      symptom: 'AI tools describe your business wrongly',
       body:
-        'Language models increasingly sit between a buyer and a brand, and what they say is now part of how the business is perceived.',
+        'People ask AI assistants before they visit your site, and the answer may be out of date or incorrect.',
       opportunity:
-        'Content structure and structured data that let an answer engine read the business correctly. This is a publishing and markup problem rather than a model problem.',
+        'Clear content and structured data help these tools read your site correctly.',
     },
   ],
 
@@ -2159,35 +2159,35 @@ const AI_COMMERCE: Technology = {
       title: 'Understand',
       covers: ['Business model', 'Customers', 'Products', 'Operations'],
       body:
-        'Fix the process first, on paper. Map the current steps and remove the ones that exist because of a system limitation nobody has revisited. Most of the saving is here, and it costs nothing.',
+        'We map the process and remove steps you no longer need. This costs nothing and often saves the most.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Systems', 'Integrations', 'Customer journey'],
       body:
-        'Choose applications with a measurable edge and attach the number before starting: coverage, no-result rate, conversion on search sessions, hours off the rota. An AI project without a baseline cannot be judged, which is convenient for the vendor and nobody else.',
+        'We choose tasks with a clear result and write down today’s number first, such as searches with no results or hours spent.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Technology', 'Experience', 'Functionality'],
       body:
-        'Wire it into the real system: the live catalogue, the pricing rules and the permission model, through the platform APIs. An integration that runs beside the platform rather than inside it drifts within a quarter.',
+        'It connects to your live catalogue, prices and permissions through the platform’s APIs.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Performance', 'CRO', 'SEO', 'Customer experience'],
       body:
-        'Keep a human checkpoint wherever the output touches price, stock or a customer commitment, and review the failure cases on a schedule. Agentic systems that plan and execute need this more than generative ones, not less.',
+        'A person approves anything that affects price, stock or a promise to a customer, and we review mistakes regularly.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Extend from the application that worked to the one next to it, in the same order every time: data quality, then retrieval, then ranking, then personalisation. Reversing that order personalises bad data, which is worse than doing nothing.',
+        'Then we move to the next task: product data first, then search, then ranking, then personalisation.',
     },
   ],
 
@@ -2216,36 +2216,36 @@ const AI_COMMERCE: Technology = {
 
   ai: [
     {
-      title: 'Catalogue enrichment',
-      what: 'Generating the attributes, descriptions and structured data a large catalogue needs and nobody has the staff to write.',
-      how: 'A pipeline reads existing product data, supplier feeds and images, drafts missing fields against a fixed schema, and writes back through the platform API in reviewed batches.',
-      value: 'Coverage. Filters, search relevance and category page quality all depend on attributes existing, and none of them can be fixed while half the fields are empty.',
-      human: 'Review before publish. The failure mode is a confident, fluent, wrong specification, which on a product page is a returns problem and a trust problem.',
-      limit: 'It does not know your products. It works from what it is given, so a supplier feed with wrong dimensions produces enriched wrong dimensions at scale.',
+      title: 'Better product data',
+      what: 'Drafts the attributes and descriptions that your team has no time to write.',
+      how: 'It reads your product data, supplier files and images, and prepares the missing fields in batches through your platform’s API.',
+      value: 'More complete products, which helps filters, search and category pages.',
+      human: 'A person approves everything before it goes live.',
+      limit: 'It does not know your products. If the supplier file is wrong, the draft will be wrong too.',
     },
     {
-      title: 'Retrieval-based search',
-      what: 'Search that understands intent rather than matching strings against product titles.',
-      how: 'Embeddings over product text and attributes, queried by meaning, with the keyword index kept underneath for SKUs and exact identifiers. The two are blended rather than swapped.',
-      value: 'No-result rate and conversion on search sessions, both of which exist before the project starts. This is the application to fund first on almost any catalogue.',
-      human: 'A merchandiser reads the top failing queries monthly. Relevance is a business opinion at the edges and the model does not hold one.',
-      limit: 'It cannot sell a product the catalogue describes badly. Retrieval surfaces thin data faster; it does not repair it.',
+      title: 'Search that understands meaning',
+      what: 'Finds products even when the customer’s words do not match your titles.',
+      how: 'Product text is compared by meaning. Keyword search stays for SKUs and exact names.',
+      value: 'Fewer searches with no results and more sales from search. For most catalogues it is a good place to start.',
+      human: 'Someone checks the failed searches every month.',
+      limit: 'It cannot make up for poor product data.',
     },
     {
-      title: 'Operations automation',
-      what: 'Taking repetitive work out of quotes, approvals, catalogue QA and reconciliation.',
-      how: 'Workflow automation wired into the platform APIs and the approval model, with retrieval added only where a step must read policy or contract terms rather than follow a fixed rule.',
-      value: 'Hours off the rota and cycle time on approvals. The measured version of this on a B2B platform was 90% of order and quote processing automated and a 40% cut in approval cycle time.',
-      human: 'Anything touching price, credit or a customer commitment keeps a named approver. The system prepares the decision, it does not make it.',
-      limit: 'It cannot fix a process that should not exist. Automating an unnecessary approval makes it permanent and much harder to remove later.',
+      title: 'Less manual work',
+      what: 'Takes repeated steps out of quotes, approvals and product checks.',
+      how: 'Workflows connect to your platform and approval steps. AI is used only where a step has to read a document.',
+      value: 'On a B2B platform, 90% of order and quote processing was automated and approvals became 40% faster.',
+      human: 'A named person still approves prices, credit and promises to customers.',
+      limit: 'It cannot fix a step you do not need. Remove that step first.',
     },
     {
-      title: 'Agents, where they are actually warranted',
-      what: 'Systems that plan across several steps and call tools, rather than answering a single question.',
-      how: 'Explicit scope, defined tool access, a bounded set of actions, and a review step before anything commits. Most requests described as agents are better served by deterministic workflow.',
-      value: 'Genuine multi-step tasks where the sequence varies by case: exception handling, supplier data with inconsistent shapes, reconciliation that needs judgement about which side is right.',
-      human: 'A checkpoint before any action that touches money, stock or a customer. This is a design requirement, not a phase-one compromise to be removed later.',
-      limit: 'Reliability falls as the number of steps rises. An agent that is 95% reliable per step is roughly 60% reliable across ten, and commerce operations notice the difference.',
+      title: 'AI agents, where they fit',
+      what: 'Systems that carry out several steps and use other tools.',
+      how: 'They get a clear task, a fixed list of tools and a review before anything is final.',
+      value: 'Useful when the steps change each time, such as unusual orders or messy supplier files.',
+      human: 'A person approves anything that affects money, stock or a customer.',
+      limit: 'Errors add up. If each step is right 95% of the time, ten steps are right only about 60% of the time.',
     },
   ],
 
@@ -2289,7 +2289,7 @@ const AI_COMMERCE: Technology = {
       { criterion: 'Right first choice for', cells: ['Enrichment, search', 'Approvals, routing', 'Low volume'] },
     ],
     note:
-      'Most commerce automation should start deterministic and only reach for a model where the input is genuinely unstructured. The 90% automation figure on the B2B platform came from workflow and approval modelling, not from AI, and saying so is the point: choosing the more impressive technology when the simpler one fits is how these projects end up expensive and unreliable at the same time.',
+      'Start with fixed rules, and use AI only where the input varies too much for them. The 90% automation on the B2B platform came from workflows and approvals, with no AI.',
     links: [
       { href: '/ai-search/', label: 'AI search and GEO, the discovery half of this' },
       { href: '/ai-automation/', label: 'AI automation for the operational half' },
@@ -2304,31 +2304,31 @@ const AI_COMMERCE: Technology = {
   cases: ['b2b-procurement', 'marketplace'],
   posts: ['ai-ecommerce-revenue-2026', 'magento2-seo-technical-audit'],
   casesNote:
-    'The automation and integration record this practice is built on. Both are workflow and catalogue engagements rather than AI deployments, and they are on this page because they are the honest foundation for it.',
+    'Automation and catalogue projects. They used fixed rules and integrations, and they are not AI projects.',
 
   outcomes: [
     {
       metric: '90%',
       label: 'Of B2B order and quote processing automated',
       body:
-        'Approval chains and quote handling modelled explicitly, taking the repetitive half of the process off people entirely.',
+        'Approval steps and quotes built into the platform, using fixed rules and no AI.',
       context:
         'From a high-traffic B2B commerce platform on Magento 2, with a 40% cut in approval cycle time alongside it. This was deterministic workflow automation, not AI. It is quoted here because it is the record this practice stands on, and mislabelling it would be exactly the thing this page argues against.',
     },
     {
-      label: 'Attribute coverage',
+      label: 'Complete product data',
       body:
-        'The metric for enrichment, and the one everything downstream depends on. Countable before the project starts and countable every week afterwards.',
+        'How many products have the attributes they need. You can count it before and during the work.',
     },
     {
-      label: 'No-result rate',
+      label: 'Searches with no results',
       body:
-        'The clearest measure of whether retrieval improved discovery. Every no-result session is a customer who described what they wanted and got nothing back.',
+        'A clear measure of whether search has improved.',
     },
     {
-      label: 'Hours off the rota',
+      label: 'Hours saved',
       body:
-        'The plainest business case for operations automation, and the one that survives contact with a finance review. Cycle time is the second number.',
+        'The simplest business case for automation. The time an approval takes is the second number to watch.',
     },
   ],
   outcomesNote:
@@ -2337,43 +2337,43 @@ const AI_COMMERCE: Technology = {
   faqs: [
     {
       q: 'What is AI commerce?',
-      a: 'The application of machine learning and language models to commerce operations: enriching catalogue data, understanding search intent, ranking products, and automating repetitive operational work. It is a set of specific applications with measurable outcomes, not a layer you add to a store.',
+      a: 'AI commerce means using AI in an online store: improving product data, understanding searches, choosing which products to show and reducing manual work. Each use is a separate project with its own result to measure.',
     },
     {
       q: 'What is the most reliable AI use case in eCommerce today?',
-      a: 'Catalogue enrichment with human review, and retrieval-based on-site search. Both have a number attached before you start, both fail visibly rather than silently, and neither requires the customer to trust the model directly.',
+      a: 'Product data that a person approves, and AI search. You can measure both, mistakes are easy to see, and your customers do not have to trust the AI directly.',
     },
     {
       q: 'Where should a business start with AI in commerce?',
-      a: 'With the process, on paper, before any technology. Map the steps, remove the ones that exist because of a system limitation nobody revisited, and then look at what is left. A surprising amount of the available saving is in that first pass and costs nothing.',
+      a: 'With the process on paper. List the steps and remove the ones nobody needs. You may find a good part of the saving before you use any technology.',
     },
     {
       q: 'Do you build AI agents for eCommerce?',
-      a: 'Where the task genuinely needs planning across multiple steps, and with explicit scope, defined tool access and a human checkpoint before anything touches price, stock or a customer commitment. Most requests described as agents are better served by deterministic workflow, and I will usually say so.',
+      a: 'Yes, when a task has several steps that change from case to case. The agent gets clear limits, and a person approves anything that affects price, stock or a customer. Most requests can be solved with a simpler workflow, and I will tell you if yours is one of them.',
     },
     {
       q: 'Will AI replace on-site search as we know it?',
-      a: 'It will change the ranking, not remove the requirement. Working implementations are hybrid: embeddings for meaning, keyword matching for identifiers like SKUs and part numbers. Replacing keyword search outright is the most common way these projects regress.',
+      a: 'It will improve it. The best results combine AI for meaning with keyword search for SKUs and part numbers. Removing keyword search often makes results worse.',
     },
     {
       q: 'How do you measure whether an AI project worked?',
-      a: 'By choosing the number before starting. Attribute coverage for enrichment, no-result rate and search-session conversion for retrieval, hours and cycle time for operations. If none of those is being recorded today, record them for a month first.',
+      a: 'Choose the number before you start: complete attributes for product data, searches with no results for search, and hours or approval time for operations. If you do not track it yet, record it for a month first.',
     },
     {
       q: 'Is a chat widget worth adding to a store?',
-      a: 'It is the most requested and the least valuable AI feature on most stores. It can genuinely deflect where-is-my-order questions if it is wired to real order data. It cannot be trusted to quote price, stock or delivery, and a confidently wrong delivery date costs more than the ticket it saved.',
+      a: 'Usually not as a first step. It can answer order status questions if it is connected to real order data. It should not state prices, stock or delivery dates that it cannot check.',
     },
     {
       q: 'What does AI cost to run in commerce?',
-      a: 'Per-call model cost is usually the smaller half. The larger half is keeping indexes in step with a catalogue that changes daily and the human review time that makes the output safe to publish. Projects budgeted only for the build are the ones abandoned in month four.',
+      a: 'The AI model is usually the smaller cost. Keeping data up to date and having a person review the output cost more. Budget for both every month.',
     },
     {
       q: 'Does AI commerce work on any platform?',
-      a: 'It works wherever there is a real API and a real permission model to respect. Magento, Shopify and custom platforms all qualify. What matters is that the integration runs inside the platform rules rather than beside them, because anything running beside them drifts within a quarter.',
+      a: 'It works on any platform with a good API and proper permissions, including Magento, Shopify and custom systems. It should connect through the platform, so that your rules still apply.',
     },
     {
       q: 'Is there an AI case study with published results?',
-      a: 'Not yet. The automation and integration record behind this practice is real and documented in the experience timeline, but no AI engagement on the list has a published measured outcome. Writing one up before it exists would be the fastest way to lose the argument this page is trying to make.',
+      a: 'Not yet. My automation and integration work is listed on this site, but I have no AI project with a published result. I will add one when there is one to show.',
     },
   ],
 
@@ -2438,32 +2438,32 @@ const AI_AUTOMATION: Technology = {
 
   problems: [
     {
-      symptom: 'People are the integration between two systems',
+      symptom: 'People copy data between two systems',
       body:
-        'Someone exports from one system, reformats it, and pastes it into another. It works, it is invisible in any budget, and it consumes a person indefinitely.',
+        'Someone exports a file, changes the format and pastes it into another system, every day.',
       opportunity:
-        'This is the highest-return automation available in most businesses and it rarely needs a model. A workflow with an explicit contract on both sides replaces the person, and the person moves to work that needs judgement.',
+        'A simple workflow can do this, usually without AI. It is often the best place to start.',
     },
     {
       symptom: 'Approvals run through email',
       body:
-        'Quotes and authorisations chased through inboxes, with no record of who approved what or how long it took. The cost is cycle time, and cycle time is the thing customers actually feel.',
+        'Quotes and approvals go through inboxes, with no record of who approved what or how long it took.',
       opportunity:
-        'Modelling the approval chain explicitly. On a B2B commerce platform, five-level chains covering development, orders, quotes and vendor management took 90% of order and quote processing off people and cut approval cycle time by 40%.',
+        'On a B2B platform, five-level approvals automated 90% of order and quote processing and cut approval time by 40%.',
     },
     {
-      symptom: 'The knowledge is in people, and they are the bottleneck',
+      symptom: 'Only a few people know the answers',
       body:
-        'Policy, contract terms and product knowledge held in documents nobody can search and heads that are in meetings.',
+        'Policies, contracts and product details are in documents nobody can search, so everyone asks the same people.',
       opportunity:
-        'Retrieval over the real documents, answering with citations rather than from memory. This is where language models genuinely earn their place, because the input is unstructured and the output is a reference rather than an action.',
+        'AI can search your documents and answer with a link to the source.',
     },
     {
-      symptom: 'Every exception becomes a person',
+      symptom: 'Every exception needs a person',
       body:
-        'The happy path is automated and everything else lands on a human, so volume growth still means headcount growth.',
+        'Normal cases are automated and everything else still needs someone, so more orders means more staff.',
       opportunity:
-        'This is the narrow case where agents are warranted: multi-step handling where the sequence varies per case. With explicit scope, defined tool access and a checkpoint before anything commits.',
+        'An AI agent can help here, with clear limits and a person approving the final step.',
     },
   ],
 
@@ -2473,35 +2473,35 @@ const AI_AUTOMATION: Technology = {
       title: 'Understand',
       covers: ['Business model', 'Customers', 'Products', 'Operations'],
       body:
-        'Map the process as it is actually performed, not as it is documented. Count the volume and the time per instance. This step regularly ends the project early by revealing that the work should simply stop, which is the cheapest possible outcome.',
+        'We map how the work is done today, how often, and how long it takes. Sometimes the best answer is to stop doing it.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Systems', 'Integrations', 'Customer journey'],
       body:
-        'Decide what is deterministic and what genuinely needs a model, then design the human checkpoints before anything else. Where the output touches money, stock or a customer commitment, the checkpoint is part of the architecture rather than a phase-two addition.',
+        'Which steps follow fixed rules, which need AI, and where a person must approve.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Technology', 'Experience', 'Functionality'],
       body:
-        'Workflow tooling for the deterministic majority, retrieval where the input is unstructured, and agents only where the sequence genuinely varies. Wired into the real systems through their APIs and permission models rather than running alongside them.',
+        'Fixed workflows for most of it, document search where needed, and agents only where the steps change each time. It all connects to your real systems.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Performance', 'CRO', 'SEO', 'Customer experience'],
       body:
-        'Review the failure cases on a schedule, not on complaint. Track how often the checkpoint catches something, because that number is the honest measure of how much trust the automation has earned.',
+        'We review mistakes on a schedule and track how often the human check finds a problem.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Extend to the adjacent process only after the first one has run unattended for a quarter. Automation that is expanded before it is stable compounds its own errors, and in operations those errors reach customers.',
+        'We move to the next process after the first has run without problems for a quarter.',
     },
   ],
 
@@ -2512,7 +2512,7 @@ const AI_AUTOMATION: Technology = {
     },
     {
       group: 'Language models',
-      items: ['Document extraction', 'Classification', 'Drafting with review', 'Summarisation'],
+      items: ['Reading documents', 'Classification', 'Drafting with review', 'Summarisation'],
     },
     {
       group: 'Retrieval',
@@ -2530,36 +2530,36 @@ const AI_AUTOMATION: Technology = {
 
   ai: [
     {
-      title: 'Retrieval over company knowledge',
-      what: 'Answering internal questions from the documents the business already has, with a reference back to the source.',
-      how: 'Documents are chunked and embedded, a question retrieves the relevant passages, and the model answers from those passages rather than from training. The citation is the deliverable as much as the answer.',
-      value: 'Time recovered from the people who currently are the knowledge base, and consistency in what the organisation tells itself.',
-      human: 'Whoever owns the source document owns the answer. When the retrieval is wrong, the fix is usually the document rather than the model.',
-      limit: 'It cannot answer what is not written down, and it will answer anyway unless it is built to say it does not know. That behaviour has to be engineered and tested.',
+      title: 'Answers from your documents',
+      what: 'Answers your team’s questions from the documents you already have, with a link to the source.',
+      how: 'It finds the relevant passages and answers only from those.',
+      value: 'Less time spent asking the same few people, and more consistent answers.',
+      human: 'The person who owns a document keeps it correct.',
+      limit: 'It has to be built and tested to say “I do not know” when the answer is not there.',
     },
     {
-      title: 'Document extraction',
-      what: 'Turning unstructured inbound documents, such as supplier data and purchase orders, into structured records.',
-      how: 'A model reads the document, populates a fixed schema, and the result goes into a review queue where confidence is low.',
-      value: 'This is the classic case where models beat rules. Twenty suppliers with twenty formats defeat a parser and are unremarkable for an extraction pipeline.',
-      human: 'Low-confidence extractions go to a person by design, and the confidence threshold is tuned against real cost rather than set at a default.',
-      limit: 'It is confidently wrong on edge cases that look ordinary. Without a review queue the errors are invisible until they are expensive.',
+      title: 'Reading documents',
+      what: 'Turns supplier files and purchase orders into structured data.',
+      how: 'AI reads the document, fills in fixed fields and sends uncertain ones for review.',
+      value: 'Works well when twenty suppliers send twenty different formats.',
+      human: 'A person checks anything the system is unsure about.',
+      limit: 'It can be wrong about a document that looks normal, so the review step matters.',
     },
     {
-      title: 'Agents with scoped tools',
-      what: 'Multi-step handling where the sequence varies by case rather than following a fixed path.',
-      how: 'An explicit tool list, a bounded set of actions, a step budget, and a checkpoint before anything commits. MCP is one way to define that tool boundary cleanly.',
-      value: 'Exception handling, which is where automation projects usually stop and headcount usually starts.',
-      human: 'A person approves any action touching money, stock or a customer commitment. This is a permanent design constraint, not a launch precaution.',
-      limit: 'Reliability compounds downward. A step that is 95% reliable is about 60% reliable across ten of them, and operations notice long before that.',
+      title: 'Agents with clear limits',
+      what: 'Handles work with several steps that change from case to case.',
+      how: 'It gets a fixed list of tools, a limit on steps and a check before anything is final. MCP is one way to set this up.',
+      value: 'Useful for exceptions, where most automation stops.',
+      human: 'A person approves anything that affects money, stock or a customer.',
+      limit: 'Errors add up. If each step is 95% right, ten steps are right only about 60% of the time.',
     },
     {
-      title: 'Deterministic workflow, which is usually the answer',
-      what: 'Rules, routing and approvals implemented as software, with no model involved at all.',
-      how: 'Workflow tooling wired into the platform and business systems through their APIs, with the approval model expressed as data.',
-      value: 'The 90% automation of B2B order and quote processing came from exactly this, alongside a 40% cut in approval cycle time. No model was involved, and none was needed.',
-      human: 'Exceptions route to a named person rather than to a queue nobody owns.',
-      limit: 'It cannot handle genuinely unstructured input. That is the boundary where a model starts to earn its place, and it is further out than most proposals assume.',
+      title: 'Fixed workflows, usually the right answer',
+      what: 'Rules, routing and approvals, with no AI.',
+      how: 'They connect to your platform and business systems through their APIs.',
+      value: 'This is how 90% of B2B order and quote processing was automated, with approvals 40% faster.',
+      human: 'Exceptions go to a named person.',
+      limit: 'They cannot handle input that has no fixed format. That is where AI helps.',
     },
   ],
 
@@ -2603,7 +2603,7 @@ const AI_AUTOMATION: Technology = {
       { criterion: 'Try this first', cells: ['Almost always', 'When rules fail', 'Rarely, and last'] },
     ],
     note:
-      'Read this table left to right and stop at the first column that fits. The industry sells it right to left. The measured 90% automation figure on this site came from the leftmost column, and the projects that disappoint are almost always the ones that started at the right.',
+      'Read the table from left to right and stop at the first option that fits. The 90% automation on this site came from the first column.',
     links: [
       { href: '/ai-commerce/', label: 'AI commerce, where this applies to catalogue and search' },
       { href: '/digital-transformation/', label: 'digital transformation, the process work that comes first' },
@@ -2614,14 +2614,14 @@ const AI_AUTOMATION: Technology = {
   cases: ['b2b-procurement', 'manufacturing'],
   posts: ['ai-ecommerce-revenue-2026', 'aws-magento2-server-setup'],
   casesNote:
-    'Automation and integration work from the record. The B2B platform is where the approval and quote automation was built, and it was workflow engineering rather than AI.',
+    'Automation and integration projects. The B2B platform is where the approvals and quotes were automated, using fixed rules.',
 
   outcomes: [
     {
       metric: '90%',
       label: 'Of order and quote processing automated',
       body:
-        'Five-level approval chains covering development, B2B orders, quotes and vendor management, modelled as a data structure rather than assembled from extensions.',
+        'Five-level approvals for development, B2B orders, quotes and vendor management, using fixed rules.',
       context:
         'From a high-traffic B2B commerce platform on Magento 2. This was deterministic workflow automation with no model involved. It appears on an AI automation page because it is the honest benchmark: this is what the simpler technology achieved, and it is the bar anything more complicated has to clear.',
     },
@@ -2629,21 +2629,21 @@ const AI_AUTOMATION: Technology = {
       metric: '40%',
       label: 'Cut in approval cycle time',
       body:
-        'The number customers and colleagues actually feel, as distinct from the volume of work removed.',
+        'The time people wait for an approval, which your team and customers both notice.',
       context: 'Measured on the same B2B platform, alongside the automation figure above.',
     },
     {
       metric: '30%',
       label: 'Cut in development cycle time',
       body:
-        'From introducing structured workflows and approval processes to the delivery process itself, rather than to the commerce operation.',
+        'This came from clear workflows and approval steps in the development process.',
       context:
         'Recorded as part of the same period of work. It required no new platform, which is the part worth noticing.',
     },
     {
-      label: 'Checkpoint catch rate',
+      label: 'Mistakes caught by the human check',
       body:
-        'How often the human review step finds something wrong. It is the honest measure of how much trust an automation has earned, and it belongs on the dashboard from day one.',
+        'This shows how far you can trust the automation, so track it from the first day.',
     },
   ],
   outcomesNote:
@@ -2652,47 +2652,47 @@ const AI_AUTOMATION: Technology = {
   faqs: [
     {
       q: 'What is AI automation?',
-      a: 'Using language models and workflow tooling to handle processes that were previously manual. In practice it spans three things: deterministic workflow, retrieval over documents, and agents that plan across steps and call tools. Most useful implementations are mostly the first and a little of the second.',
+      a: 'AI automation uses AI and workflow tools to do work that people did by hand. It covers three things: workflows with fixed rules, searching your documents for answers, and agents that carry out several steps. Most businesses need mainly the first.',
     },
     {
       q: 'What should be automated first?',
-      a: 'The process where a person is acting as the integration between two systems. It is high volume, it is invisible in every budget, it needs no model, and it is usually the single highest return available. Start there rather than with the most interesting technology.',
+      a: 'Start where someone copies data between two systems. It happens often, usually needs no AI and gives a quick return.',
     },
     {
       q: 'Do I need AI, or just automation?',
-      a: 'Usually just automation. A model earns its place when the input is genuinely unstructured: documents in twenty formats, free-text queries, mixed supplier data. If the input has a shape, rules will be cheaper, faster, exactly predictable and far easier to debug at two in the morning.',
+      a: 'Usually just automation. AI helps when the input varies, such as documents in many formats or free text. If the input always looks the same, fixed rules are cheaper, faster and easier to fix.',
     },
     {
       q: 'What is RAG?',
-      a: 'Retrieval-augmented generation: the model answers from documents retrieved at question time rather than from what it memorised in training. It is the right pattern for company knowledge because the answer can cite its source and the source can be corrected without retraining anything.',
+      a: 'RAG (retrieval-augmented generation) means the AI looks up your documents before it answers. It can show its source, and you can correct an answer by correcting the document.',
     },
     {
       q: 'What is MCP?',
-      a: 'The Model Context Protocol, a standard way to give a model access to a defined set of tools and data sources. Its value in automation is the boundary: the tool list is explicit and enumerable, which is exactly what you want when deciding what an automated system is permitted to do.',
+      a: 'MCP (Model Context Protocol) is a standard way to give an AI model access to certain tools and data. You can see exactly what it is allowed to use.',
     },
     {
       q: 'When are AI agents actually the right choice?',
-      a: 'When the sequence of steps genuinely varies per case and cannot be expressed as branching logic. Exception handling is the honest example. If you can draw the flowchart, build the flowchart, because it will be cheaper and it will not surprise you.',
+      a: 'When the steps change from case to case, such as handling exceptions. If you can draw the process as a flowchart, build a normal workflow, because it will be cheaper and more predictable.',
     },
     {
       q: 'How reliable are agents in production?',
-      a: 'Less reliable than the demo, and the maths is not intuitive. Reliability compounds across steps, so 95% per step is roughly 60% across ten. That is why scope, step budgets and a checkpoint before committing are structural requirements rather than caution.',
+      a: 'Less reliable than a demo suggests. If each step is right 95% of the time, ten steps in a row are right only about 60% of the time. That is why agents need limits and a human check.',
     },
     {
       q: 'Where should a human stay in the loop?',
-      a: 'Anywhere the output touches money, stock, credit or a customer commitment. Design the checkpoint in from the start, because a review step added after an incident is much harder to place well than one that was there from the beginning.',
+      a: 'Wherever the result affects money, stock, credit or a promise to a customer. Plan that check from the start.',
     },
     {
       q: 'How do I measure whether automation worked?',
-      a: 'Hours removed, cycle time, error rate and checkpoint catch rate. Record all four before starting. Automation projects without a baseline are impossible to defend in a budget review and impossible to improve.',
+      a: 'Track hours saved, time per case, errors, and how often the human check finds a mistake. Record the first three before you start, so you have something to compare with.',
     },
     {
       q: 'What does this cost to run?',
-      a: 'Per-call model cost is usually the smaller half. The larger half is index freshness, review time and the engineering to keep integrations working as the systems either side change. Budget it as an operating cost rather than a project cost.',
+      a: 'The AI model is usually the smaller cost. Keeping data up to date, reviewing output and maintaining the connections cost more. Treat it as a monthly running cost.',
     },
     {
       q: 'Can you automate a process that is not documented?',
-      a: 'You can, and it is the most common way these projects go wrong. Undocumented processes contain steps nobody can justify, and automating them makes them permanent. Mapping first is not bureaucracy, it is where most of the saving turns out to be.',
+      a: 'It is better to map it first. Otherwise you may automate steps that nobody needs, and they become harder to remove. Mapping often finds much of the saving.',
     },
   ],
 
@@ -2755,32 +2755,32 @@ const DIGITAL_TRANSFORMATION: Technology = {
 
   problems: [
     {
-      symptom: 'A replatforming nobody wants to start',
+      symptom: 'Nobody wants to start the platform move',
       body:
-        'The risk is not the build, it is the cutover: URLs, redirects, order history, integrations and the week either side. So the decision is deferred, and the cost of the old system compounds quietly.',
+        'People worry about the switch: URLs, redirects, order history and integrations. So it is delayed, and the old system keeps costing more.',
       opportunity:
-        'Sequenced properly, trading continues throughout and the decision stops being all-or-nothing. Each phase is independently valuable and independently deferrable, which is what makes it approvable.',
+        'In stages, you keep trading and approve one step at a time. Each step is useful even if you stop there.',
     },
     {
-      symptom: 'The legacy stack is a full-time job',
+      symptom: 'The old system takes all your time',
       body:
-        'Most engineering capacity spent keeping the current system running, so nothing on the roadmap moves. The business is paying for a team it cannot deploy.',
+        'Your developers spend most of their time keeping it running, so new work does not move.',
       opportunity:
-        'That ratio is the business case and it is usually easy to measure: maintenance hours, change cost, incident frequency and the roadmap items blocked. It is nearly always stronger than the case on the slide.',
+        'Add up the maintenance hours, cost of changes and delayed projects. That is usually a strong business case.',
     },
     {
-      symptom: 'Every system is integrated with every other system',
+      symptom: 'Every system is connected to every other',
       body:
-        'Point-to-point connections built one at a time until any schema change on either side is an outage. Nobody can say what depends on what.',
+        'Connections were added one at a time, and a change in one place breaks another.',
       opportunity:
-        'Service contracts and explicit boundaries, introduced incrementally rather than in a rewrite. The next change becomes a version rather than an incident.',
+        'We define clear connections between systems and replace the old ones step by step.',
     },
     {
-      symptom: 'The process was designed around a system nobody uses',
+      symptom: 'Your process was built for an old system',
       body:
-        'Approval steps and manual reconciliation that exist because of a limitation removed years ago, still being performed daily.',
+        'People still do approvals and checks that were needed for software you no longer use.',
       opportunity:
-        'Remove those before automating anything. Automating an unnecessary step makes it permanent, and this is where the cheapest return in the entire programme sits.',
+        'Remove those steps before you automate anything. It is the cheapest improvement you can make.',
     },
   ],
 
@@ -2790,35 +2790,35 @@ const DIGITAL_TRANSFORMATION: Technology = {
       title: 'Understand',
       covers: ['Business model', 'Customers', 'Products', 'Operations'],
       body:
-        'Measure what the current stack costs to run: maintenance hours, change cost, incident frequency, and the roadmap items blocked by it. This is the business case, and it is nearly always more persuasive than the strategic version.',
+        'What your current system costs: maintenance hours, changes, problems and delayed projects.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Systems', 'Integrations', 'Customer journey'],
       body:
-        'Redesign the process before the system, then draw the integration boundaries the redesigned process needs. Service contracts rather than point-to-point scripts, with the system of record named for every field.',
+        'We improve the process first, then decide which systems you need, how they connect and which one owns each piece of data.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Technology', 'Experience', 'Functionality'],
       body:
-        'Phase by risk, not by convenience. The riskiest cutover gets the calmest trading week and the most rehearsal, nothing critical lands in peak season, and each phase is independently valuable in case the next one is deferred.',
+        'The riskiest step gets the most rehearsal and a quiet week. Nothing important goes live in your busy season.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Performance', 'CRO', 'SEO', 'Customer experience'],
       body:
-        'Carry SEO, order history and integration behaviour across intact. Most of the visible damage from a transformation programme happens at cutover, and almost all of it is preventable with mapping and rehearsal.',
+        'SEO, order history and integrations are carried across and checked. Most visible problems happen at the switch, and preparation prevents them.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Automate what remains once the process is worth keeping. Introducing structured workflows and approval processes cut development cycle time by 30% on its own, before any AI entered the picture.',
+        'We automate what is left. On an earlier project, clear workflows and approval steps alone cut development time by 30%.',
     },
   ],
 
@@ -2847,28 +2847,28 @@ const DIGITAL_TRANSFORMATION: Technology = {
 
   ai: [
     {
-      title: 'Process discovery from system data',
-      what: 'Establishing what a process actually does, from the records systems already keep, rather than from what people remember.',
-      how: 'Analysis over order, approval and change logs to reconstruct the real path, including the steps that are skipped and the ones that always stall.',
-      value: 'It replaces weeks of interviews with evidence, and it consistently finds steps nobody defends once they are visible.',
-      human: 'The business decides which steps to remove. The analysis says what happens; it has no view on what should.',
-      limit: 'It only sees what is logged. Work done in email and spreadsheets is invisible to it, and that is often where the worst of it lives.',
+      title: 'Finding out how a process works',
+      what: 'Uses the records in your systems to show what happens in practice.',
+      how: 'It reads order, approval and change logs, and shows which steps are skipped and where work gets stuck.',
+      value: 'You get facts to work with, and some steps turn out not to be needed.',
+      human: 'You decide which steps to remove.',
+      limit: 'It sees only what is recorded. Work done in email and spreadsheets does not show up.',
     },
     {
-      title: 'Migration data mapping',
-      what: 'Matching fields between an old system and a new one, including the ones with no obvious counterpart.',
-      how: 'A model proposes mappings from schemas and sample data, flags low-confidence matches, and a person confirms every one before anything runs.',
-      value: 'Migration mapping is slow, high-volume and error-prone, which is exactly the profile that suits assisted drafting.',
-      human: 'Every mapping is confirmed. An unreviewed field mapping is how order history quietly becomes wrong for a decade.',
-      limit: 'It cannot know business meaning. Two fields with the same name and different semantics look identical to it and will be mapped together.',
+      title: 'Matching data between old and new systems',
+      what: 'Suggests which field in the old system belongs to which field in the new one.',
+      how: 'AI compares both systems with sample data and marks the matches it is not sure about.',
+      value: 'It saves time on a slow and repetitive job.',
+      human: 'A person confirms every match before any data moves.',
+      limit: 'It does not know your business. Two fields with the same name can mean different things.',
     },
     {
-      title: 'Post-migration reconciliation',
-      what: 'Checking that what arrived in the new system matches what left the old one.',
-      how: 'Automated comparison across both sides, with differences classified by type and severity rather than dumped into a spreadsheet.',
-      value: 'It compresses the riskiest week of the programme. Finding a discrepancy on day one instead of month three is the difference between a fix and an incident.',
-      human: 'Someone decides which side is correct. The comparison reports the disagreement; it does not resolve it.',
-      limit: 'It reports rather than repairs. Automatic correction across a migration boundary is how one bad record becomes a bad dataset.',
+      title: 'Checking data after the move',
+      what: 'Compares the new system with the old one.',
+      how: 'An automatic check sorts the differences by type and importance.',
+      value: 'Problems are found in the first days, when they are easier to fix.',
+      human: 'A person decides which side is right.',
+      limit: 'It reports differences and does not correct them.',
     },
   ],
 
@@ -2912,7 +2912,7 @@ const DIGITAL_TRANSFORMATION: Technology = {
       { criterion: 'Executive attention', cells: ['Sustained', 'Concentrated', 'Minimal'] },
     ],
     note:
-      'These are not competing philosophies, they are different-sized answers to different-sized problems, and the expensive mistake is conflating the first two. Replatforming changes the system; transformation changes how the business operates, and the highest-return part of it often needs no new platform at all. If the stack is broadly fine, the third column is the honest recommendation.',
+      'These suit problems of different sizes. A new platform changes your software, while transformation changes how you work and may not need a new platform. If your systems are mostly fine, choose the third column.',
     links: [
       { href: '/magento/', label: 'Magento, a common target for complex commerce' },
       { href: '/headless-commerce/', label: 'headless commerce, a common target for the front end' },
@@ -2923,14 +2923,14 @@ const DIGITAL_TRANSFORMATION: Technology = {
   cases: ['b2b-procurement', 'manufacturing', 'marketplace'],
   posts: ['shopify-plus-vs-magento2-2026', 'aws-magento2-server-setup', 'ai-ecommerce-revenue-2026'],
   casesNote:
-    'Three builds where the work was as much about process and sequencing as about the platform underneath it.',
+    'Three projects where the process and the order of work mattered as much as the platform.',
 
   outcomes: [
     {
       metric: '30%',
       label: 'Cut in development cycle time',
       body:
-        'From introducing structured workflows and approval processes into the delivery process itself.',
+        'This came from clear workflows and approval steps in the development process.',
       context:
         'Recorded during the same period as the B2B commerce work. It required no new platform, which is the argument this page is making in a single number.',
     },
@@ -2938,19 +2938,19 @@ const DIGITAL_TRANSFORMATION: Technology = {
       metric: '90%',
       label: 'Of B2B order and quote processing automated',
       body:
-        'Five-level approval chains modelled explicitly across development, B2B orders, quotes and vendor management.',
+        'Five-level approvals for development, B2B orders, quotes and vendor management.',
       context:
         'From a high-traffic B2B commerce platform on Magento 2, with a 40% reduction in approval cycle time alongside it. Process redesign and workflow modelling, not a replatforming.',
     },
     {
-      label: 'Cost to run',
+      label: 'Running cost',
       body:
-        'Maintenance hours, change cost and incident frequency. The programme should move all three, and if it cannot be shown to have moved them, it did not work.',
+        'Maintenance hours, cost of changes and number of problems. All three should go down.',
     },
     {
-      label: 'Continuity through cutover',
+      label: 'Business as usual during the switch',
       body:
-        'The outcome nobody celebrates: the business kept trading, order history survived, and search visibility was unchanged the week after. It is the hardest part to do and the easiest to take for granted.',
+        'You keep trading, your order history is safe and your search traffic is protected.',
     },
   ],
   outcomesNote:
@@ -2959,43 +2959,43 @@ const DIGITAL_TRANSFORMATION: Technology = {
   faqs: [
     {
       q: 'What is digital transformation?',
-      a: 'Changing how a business operates using technology. In commerce that usually means redesigning processes built around old limitations, moving a legacy stack onto an API-first footing, and drawing integration boundaries so systems stop breaking each other. It is broader than a platform project and often includes no new platform.',
+      a: 'Digital transformation means changing how your business works with the help of technology. In eCommerce this often means improving old processes, updating old systems and connecting them properly. It does not always need a new platform.',
     },
     {
       q: 'Is digital transformation the same as replatforming?',
-      a: 'No, and conflating them is the common expensive mistake. Replatforming changes the system. Transformation changes how the business operates, and the highest-return part of it frequently needs no new platform at all.',
+      a: 'No. Moving platform changes your software. Digital transformation changes how you work, and some of the best improvements need no new platform.',
     },
     {
       q: 'How long does a transformation programme take?',
-      a: 'Phase it so that question stops mattering. Each phase should be independently valuable and independently deferrable, which means the programme can stop after any of them without leaving the business worse off. Programmes that only pay at the end are the ones cancelled at month nine.',
+      a: 'It depends on the scope, so I plan it in stages. Each stage should be useful by itself, which means you can pause after any of them.',
     },
     {
       q: 'Can the business keep trading during a migration?',
-      a: 'Yes, and it should. The risk sits in the cutover rather than the build, so the work is URL and redirect mapping, order history, integration switchover and rehearsal. Migrations run on that basis are what most of my replatforming experience consists of.',
+      a: 'Yes. The risk is in the final switch, so we prepare URLs, redirects, order history and integrations, and rehearse before it.',
     },
     {
       q: 'Where should a transformation programme start?',
-      a: 'By measuring what the current stack costs to run: maintenance hours, change cost, incident frequency and blocked roadmap items. That measurement is the business case, and it is almost always more convincing than the strategic narrative it replaces.',
+      a: 'Work out what your current systems cost you: maintenance hours, cost of changes, problems and delayed projects. That gives you the business case.',
     },
     {
       q: 'What makes these programmes fail?',
-      a: 'Sequencing, almost never technology. Cutovers scheduled by convenience rather than risk, integrations discovered late, and a phase whose success depends on a phase that has not started. Getting the order right is the actual deliverable.',
+      a: 'Usually the order of the work. A risky step lands at a busy time, an integration is found late, or one stage depends on another that has not started.',
     },
     {
       q: 'Do we need to replace the ERP?',
-      a: 'Usually not, and it is the most expensive assumption in most proposals. The ERP is generally the system of record and the problem is the integration boundary around it. Fixing the boundary is a fraction of the cost and carries a fraction of the risk.',
+      a: 'Usually not. The problem is often how other systems connect to it. Fixing those connections costs much less and carries less risk.',
     },
     {
       q: 'How does AI fit into digital transformation?',
-      a: 'After the process work, not before it. Automating a process nobody has fixed makes the wrong process permanent. Once the steps are worth keeping, retrieval, extraction and workflow automation are where the remaining capacity is recovered.',
+      a: 'After the process is fixed. Automating a bad process makes it permanent. Once the steps are right, AI and workflows can take over some of the manual work.',
     },
     {
       q: 'What if the current system works?',
-      a: 'Then leave it alone. If the constraint is commercial rather than technical, a transformation programme is an expensive way to avoid a marketing decision. Modernise the part that is costing money and stop there.',
+      a: 'Leave it alone. Improve only the part that is costing you money. If the real problem is sales or marketing, new systems will not solve it.',
     },
     {
       q: 'Who needs to be involved from the business?',
-      a: 'An executive sponsor who will hold the sequencing when it slips, and the people who actually perform the processes being redesigned. Programmes designed only with managers reliably discover the real process during the first cutover, which is the worst possible moment.',
+      a: 'A senior person who can protect the plan, and the people who do the work every day. They know the steps that managers may not see.',
     },
   ],
 
@@ -3090,30 +3090,30 @@ const MIXPANEL: Technology = {
     {
       symptom: 'Two tools give two different numbers',
       body:
-        'Mixpanel and GA4 disagree on the same funnel, so meetings become arguments about instrumentation rather than decisions about the product. Nobody wins that argument, and the usual outcome is that both are ignored.',
+        'Mixpanel and GA4 disagree, so meetings are spent arguing about the data.',
       opportunity:
-        'The two are measuring different things by design, session-based against event-based, and the fix is deciding which question each tool owns and reconciling the definitions once, in writing.',
+        'They count different things: GA4 has its own rules, and Mixpanel follows events and users. We decide which tool answers which question and write it down.',
     },
     {
-      symptom: 'Event names were never agreed',
+      symptom: 'Event names do not match',
       body:
-        'Checkout Started, checkout_started and Started Checkout all exist, from three different releases. Every report has to know which is current, so the knowledge lives in one person rather than in the schema.',
+        'Checkout Started, checkout_started and Started Checkout all exist, and only one person knows which is current.',
       opportunity:
-        'A tracking plan with a naming convention, a property schema and a review step before a new event ships. Unglamorous, and it is the whole difference between analytics and a data landfill.',
+        'A tracking plan with clear names, agreed properties and a check before new events are added.',
     },
     {
-      symptom: 'Identity is broken across sign-in',
+      symptom: 'One person is counted twice',
       body:
-        'A person is one user before they log in and another afterwards, so acquisition and retention both understate. This is the single most common Mixpanel implementation error and it is invisible in the charts.',
+        'A visitor becomes a different user after signing in, so your acquisition and retention numbers are wrong.',
       opportunity:
-        'Identity resolution set up deliberately, with aliasing and identity merge handled at the point of sign-in and sign-up rather than left to defaults.',
+        'We set up user identity properly at sign-up and sign-in.',
     },
     {
-      symptom: 'Nobody knows what an event is supposed to mean',
+      symptom: 'Nobody knows what an event means',
       body:
-        'Properties were added ad hoc, some events fire twice, and a few fire on render rather than on action. The reports are precise and wrong, which is worse than obviously broken.',
+        'Some events fire twice, and some fire when a page loads and not when someone clicks.',
       opportunity:
-        'An audit against the live implementation: what fires, when, with what properties, and which of it contradicts the plan. The output is a list ordered by how much each error distorts a decision.',
+        'I check what fires, when and with what data, and list the errors that affect your decisions most.',
     },
   ],
 
@@ -3123,35 +3123,35 @@ const MIXPANEL: Technology = {
       title: 'Understand',
       covers: ['Decisions', 'Questions', 'Owners', 'Current tools'],
       body:
-        'Which decisions the data is supposed to inform, and who makes them. An analytics implementation designed without that produces a lot of events and no answers, which is the normal failure here.',
+        'Which decisions you want the data to help with, and who makes them.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Tracking plan', 'Event schema', 'Identity', 'Governance'],
       body:
-        'Event names, properties, types and the identity model, written down before anything is instrumented. This is the deliverable that outlives the engagement, and the one most implementations skip.',
+        'Event names, properties and user identity, written down before any tracking is added.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Instrumentation', 'Server and client', 'QA', 'Backfill'],
       body:
-        'Implemented against the plan, with server-side events where a client-side one would be blocked or unreliable, and each event verified against its definition rather than against whether it appeared.',
+        'Tracking is added from the plan, on the server where browsers may block it, and every event is checked.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Funnels', 'Retention', 'Cohorts', 'Dashboards'],
       body:
-        'The reports the questions actually need, kept few. A workspace with forty dashboards has the same problem as no dashboards, because nobody knows which one is authoritative.',
+        'A small set of reports that answer your questions. Too many dashboards are as confusing as none.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Governance', 'Warehouse', 'Handover', 'Review cadence'],
       body:
-        'A review step for new events, a route into the warehouse where one exists, and enough documentation that the team can add an event correctly without asking. The goal is to hand it back.',
+        'A check for new events, a link to your data warehouse if you have one, and documentation for your team.',
     },
   ],
 
@@ -3176,12 +3176,12 @@ const MIXPANEL: Technology = {
 
   ai: [
     {
-      title: 'Finding the events nobody trusts',
-      what: 'Reviewing a large event catalogue for names, properties and volumes that contradict the tracking plan.',
-      how: 'The event schema and recent volumes are compared against the documented plan, and the differences are classified rather than listed, so the output is ordered by how much each one distorts a decision.',
-      value: 'On a workspace with hundreds of events this is the difference between an audit that finishes and one that gets abandoned halfway.',
-      human: 'Every proposed change is reviewed before anything is renamed or deprecated, because an event rename breaks historical reporting.',
-      limit: 'It cannot tell you what an event was meant to mean. Where the intent was never written down, the answer comes from the person who added it, or the event gets redefined deliberately.',
+      title: 'Checking your events',
+      what: 'Reviews a long list of events for names and data that do not match your plan.',
+      how: 'It compares your events with the tracking plan and sorts the differences by how much they matter.',
+      value: 'A large workspace can be checked in a reasonable time.',
+      human: 'A person approves every change, because renaming an event breaks old reports.',
+      limit: 'It cannot know what an event was meant to mean if nobody wrote it down.',
     },
   ],
 
@@ -3219,7 +3219,7 @@ const MIXPANEL: Technology = {
       { criterion: 'Cost shape', cells: ['Scales with events', 'Free at most volumes', 'Scales with contacts and messages'] },
     ],
     note:
-      'These are not competing products so much as different jobs, and most stacks end up with more than one. The mistake is buying a second tool to answer a question the first one already answers.',
+      'These tools do different jobs and many businesses use more than one. Before you buy another, check whether one you already have can answer the question.',
     /* WebEngage and MoEngage are the natural third column here and neither page
        exists yet, so they are named in the table and not linked. A link to an
        unbuilt page is the mistake the platform-service model already guards
@@ -3234,19 +3234,19 @@ const MIXPANEL: Technology = {
 
   cases: ['b2b-procurement', 'marketplace'],
   casesNote:
-    'Two platforms where the measurable behaviour was an internal workflow rather than a storefront funnel, which is the case Mixpanel handles better than a session-based tool.',
+    'Two platforms where the important activity was an internal process with several steps.',
   posts: ['cro-double-conversion', 'ai-ecommerce-revenue-2026'],
 
   outcomes: [
     {
-      label: 'Numbers a meeting can act on',
+      label: 'Numbers your team agrees on',
       body:
-        'The deliverable is not a dashboard. It is that one set of definitions exists, everyone reads the same funnel the same way, and a disagreement is about the product rather than about the instrumentation.',
+        'Everyone reads the same report in the same way, so meetings are about the product.',
     },
     {
-      label: 'A tracking plan that outlives the engagement',
+      label: 'A tracking plan you can keep',
       body:
-        'Event names, properties, identity rules and a review step, written down. Without it a workspace degrades to the same state within about a year, whoever implemented it.',
+        'Names, properties and rules in writing, so your data stays tidy after I leave.',
     },
   ],
   outcomesNote:
@@ -3255,23 +3255,23 @@ const MIXPANEL: Technology = {
   faqs: [
     {
       q: 'Do we need Mixpanel if we already have GA4?',
-      a: 'Often not. GA4 answers acquisition and traffic well and costs nothing at most volumes. Mixpanel earns its place when the question is behavioural over time: does this cohort come back, where exactly does this multi-step flow break, what do the people who convert do differently. If nobody is asking those questions yet, a second tool adds cost and another set of numbers to disagree with.',
+      a: 'Often not. GA4 covers traffic and where visitors come from, and it is free for most businesses. Mixpanel helps when you want to follow behaviour over time: who comes back, and where people leave a process. If nobody asks those questions yet, wait.',
     },
     {
       q: 'What is a tracking plan, and why does it matter so much?',
-      a: 'It is the document that defines every event, its properties, their types and when it fires, plus who approves a change. It matters because analytics degrades by accretion: events get added under deadline, names drift, and after a year nobody can say which of three similar events is authoritative. The plan is the only thing that prevents that, and it is what most implementations skip.',
+      a: 'A tracking plan lists every event, its properties, when it fires and who can change it. Without one, names drift and after a year nobody knows which event is right.',
     },
     {
       q: 'Our Mixpanel data is not trusted. Where do you start?',
-      a: 'With an audit against the live implementation rather than a rebuild. What fires, when, with what properties, and which of it contradicts what people believe. The output is ordered by how much each error distorts an actual decision, because a wrong event nobody reports on is not worth the migration risk of renaming it.',
+      a: 'I start by checking what you already have: which events fire, when and with what data. Then I list the errors by how much they affect your decisions, and we fix the important ones first.',
     },
     {
       q: 'Should events be sent from the browser or the server?',
-      a: 'Both, with the split decided by cost of loss. Anything commercially significant, purchases, refunds, subscription changes, belongs server-side where ad blockers and privacy modes cannot drop it. Interaction detail that only needs to be directionally right can stay client-side.',
+      a: 'Both. Purchases, refunds and subscription changes should come from the server, because browsers can block tracking. Clicks and smaller actions can come from the browser.',
     },
     {
       q: 'How does Mixpanel relate to WebEngage or MoEngage?',
-      a: 'Mixpanel reports behaviour; engagement platforms act on it. They overlap in that both consume events, and the common mistake is buying an engagement platform for its analytics or Mixpanel for messaging. Decide which tool owns which job before either is implemented, because the integration between them is straightforward and the ownership question is not.',
+      a: 'Mixpanel shows what people do. WebEngage and MoEngage send them messages. They share some features, so decide which tool does which job before you set up either.',
     },
   ],
 
@@ -3360,30 +3360,30 @@ const NEXTJS: Technology = {
     {
       symptom: 'The Next.js build is slower than the theme it replaced',
       body:
-        'The central promise of the project is visibly unmet, and every future front-end investment is now under suspicion. It is the most common way a headless rebuild loses its budget.',
+        'You paid for speed and did not get it.',
       opportunity:
-        'Almost always too much rendering per request. Moving templates into a cached tier that revalidates on commerce events is configuration rather than a rewrite, and it is where the recoverable time is.',
+        'Usually too many pages are built for every visitor. Caching more of them is often a settings change, with no rebuild.',
     },
     {
-      symptom: 'Nobody can say what is cached, or for how long',
+      symptom: 'Nobody knows what is cached',
       body:
-        'Stale prices and stock, and a team afraid to touch caching in case something breaks. Cache behaviour nobody can reason about becomes cache behaviour nobody changes.',
+        'Old prices and stock appear, and the team is afraid to change anything.',
       opportunity:
-        'Invalidation driven by webhooks on price, stock and publish, so the rule is legible: this event clears these pages. Time-based revalidation is a guess, and on a catalogue it is wrong in both directions at once.',
+        'We refresh pages when a price, stock level or article changes, so the rule is easy to understand.',
     },
     {
-      symptom: 'GraphQL returns far more than the page shows',
+      symptom: 'Pages ask for too much data',
       body:
-        'Paid for twice, by the storefront waiting and the commerce platform working. It is invisible in the browser, which is why it survives so long.',
+        'GraphQL returns far more than the page shows, so both the storefront and the platform do extra work.',
       opportunity:
-        'A boundary designed around what each template renders rather than mirroring the platform schema. Fixing it improves the storefront and the backend in the same change.',
+        'Each page asks only for what it needs, which speeds up both.',
     },
     {
-      symptom: 'Rankings moved after the rebuild, and the URLs did not',
+      symptom: 'Rankings dropped after the rebuild',
       body:
-        'Canonical tags, internal linking, heading structure and structured data are all regenerated by the new templates, so markup changes even when the address does not. It is easy to miss because nothing looks broken.',
+        'The URLs stayed the same, but canonicals, links, headings or structured data changed.',
       opportunity:
-        'A deliberate diff of the rendered markup against the template it replaced, per template, before the traffic moves.',
+        'We compare the new page with the old one before it goes live.',
     },
   ],
 
@@ -3393,35 +3393,35 @@ const NEXTJS: Technology = {
       title: 'Understand',
       covers: ['Bottleneck', 'Channels', 'Team', 'Roadmap'],
       body:
-        'What is actually being waited on, and whether a decoupled front end is the answer to it. This step ends some projects, and that is a cheaper outcome than the alternative.',
+        'What is slow or delayed today, and whether a separate frontend would fix it. Sometimes it would not, and I will say so.',
     },
     {
       num: '02',
       title: 'Architect',
       covers: ['Rendering tiers', 'Invalidation', 'API boundary', 'Preview'],
       body:
-        'Static, cached and revalidated, or per request, chosen per template rather than site wide. Then the events that invalidate each tier and the query shape each template needs. Everything downstream inherits this.',
+        'How each page loads, what refreshes its cache and what data it needs.',
     },
     {
       num: '03',
       title: 'Build',
       covers: ['Templates', 'Cart and checkout', 'Search', 'Analytics'],
       body:
-        'Including everything third party that lived in the old theme: consent, reviews, on-site search, personalisation and A/B tooling. The forgotten ones are found by marketing after launch.',
+        'The storefront, plus everything that lived in the old theme: consent, reviews, search, personalisation and A/B testing.',
     },
     {
       num: '04',
       title: 'Optimize',
       covers: ['Core Web Vitals', 'Bundle budgets', 'Images', 'Cache hit rate'],
       body:
-        'Field data by template, cache hit rate on a dashboard, and route-level bundle budgets enforced in the pipeline. A budget nobody enforces is a preference.',
+        'Real visitor data by page type, cache use, and a JavaScript limit checked on every release.',
     },
     {
       num: '05',
       title: 'Scale',
       covers: ['Failure modes', 'Multi-channel', 'Handover', 'Release cadence'],
       body:
-        'A timeout and a fallback for every third-party call, so the storefront loses a widget rather than a page, and enough documentation that the team can add a template without asking.',
+        'Each third-party service gets a time limit and a fallback. Your team gets documentation, so they can add pages themselves.',
     },
   ],
 
@@ -3446,12 +3446,12 @@ const NEXTJS: Technology = {
 
   ai: [
     {
-      title: 'Semantic search over the catalogue',
-      what: 'On-site search that reads a query as a goal rather than matching it against product titles.',
-      how: 'Embeddings over product text and attributes, queried from the storefront and blended with the keyword index so SKUs and part numbers still match exactly. In a decoupled front end this sits behind the same API boundary as everything else.',
-      value: 'No-result rate and conversion on search sessions, which is where customers who have already decided to buy go missing.',
-      human: 'A merchandiser reviews the failing queries. The gaps they expose are usually a buying decision rather than a search one.',
-      limit: 'It amplifies the catalogue it is given. Thin product data produces confident, thin results, whatever the front end is built in.',
+      title: 'Search by meaning',
+      what: 'Finds products even when the customer’s words do not match your titles.',
+      how: 'Product text is compared by meaning, next to keyword search for SKUs and part numbers. It uses the same API as the storefront.',
+      value: 'Fewer searches with no results and more sales from search.',
+      human: 'Someone reviews failed searches. Some of them show products you may want to stock.',
+      limit: 'It cannot make up for poor product data.',
     },
   ],
 
@@ -3489,7 +3489,7 @@ const NEXTJS: Technology = {
       { criterion: 'Staffing', cells: ['React, widely available', 'Platform specialists', 'React plus Shopify specifics'] },
     ],
     note:
-      'A well-built theme beats a badly configured decoupled storefront comfortably, and most stores asking for this want the theme fixed. The comparison only starts once the release cycle is genuinely the constraint.',
+      'A well-made theme is faster than a badly set up Next.js storefront, and many stores only need a better theme. Consider Next.js when platform releases are holding you back.',
     links: [
       { href: '/headless-commerce/consulting/', label: 'Testing whether decoupling would pay at all' },
       { href: '/shopify/optimization/', label: 'Shopify store optimisation, the cheaper answer most of the time' },
@@ -3499,25 +3499,25 @@ const NEXTJS: Technology = {
 
   cases: ['fashion-d2c', 'b2b-procurement'],
   casesNote:
-    'A headless storefront and a custom B2B platform, both built over an API boundary rather than inside a platform theme.',
+    'A headless storefront and a custom B2B platform, both connected through APIs.',
   posts: ['shopify-headless-nextjs-guide', 'magento2-pwa-studio-headless', 'cro-double-conversion'],
 
   outcomes: [
     {
-      label: 'A storefront that does what it was built for',
+      label: 'The speed you built it for',
       body:
-        'When a decoupled front end underperforms the theme it replaced, the project has not delivered its central argument. Moving templates into the right rendering tier is usually what closes that gap, and it is rarely a rewrite.',
+        'Better caching usually closes the gap with the old theme, without a rewrite.',
     },
     {
-      label: 'A cache anyone on the team can explain',
+      label: 'Your team understands the cache',
       body:
-        'The durable result is not a score. It is that a new engineer can say what is cached, for how long, and what invalidates it, which is the property that lets the storefront keep changing safely.',
+        'A new developer can see what is cached, for how long and what refreshes it.',
     },
     {
       metric: 'This site',
-      label: 'Built on Next.js, and measurable',
+      label: 'This site runs on Next.js',
       body:
-        'yuvrajraulji.com is a Next.js static export: no render-blocking third-party CSS, self-hosted fonts, dimensioned and lazy-loaded images, and every page pre-rendered. It is not a client engagement and it is not offered as one, but it is the one Next.js build on this site anyone can open the source of.',
+        'yuvrajraulji.com is a static Next.js site with its own fonts, sized images and pages built in advance. It is my own site and not a client project.',
       context: 'Verifiable directly, rather than reported.',
     },
   ],
@@ -3527,23 +3527,23 @@ const NEXTJS: Technology = {
   faqs: [
     {
       q: 'Does Next.js make a storefront faster?',
-      a: 'Not on its own. Speed comes from the rendering and caching strategy, and a Next.js storefront that renders every request against a slow GraphQL query is slower than the theme it replaced. What Next.js gives you is the choice: which templates are built ahead of time, which are cached and revalidated on a commerce event, and which genuinely need to render per request.',
+      a: 'Not by itself. Speed depends on how pages are built and cached. Next.js lets you choose for each page: built in advance, cached and refreshed, or created per visitor. A Next.js storefront without caching can be slower than your old theme.',
     },
     {
       q: 'Next.js or Hydrogen for a Shopify storefront?',
-      a: 'Hydrogen is closer to Shopify\'s own primitives and Oxygen hosting; Next.js is more general, easier to staff for, and suits builds that also serve non-commerce content. The decision is usually about the team you will have in two years rather than the framework\'s features today.',
+      a: 'Hydrogen fits closely with Shopify and its Oxygen hosting. Next.js is more general, works well with other content and is easier to hire for. Think about who will look after it in two years.',
     },
     {
       q: 'Can Next.js work with Magento or WooCommerce?',
-      a: 'Yes. Magento exposes GraphQL and WooCommerce a REST API, and the rendering rules are the same in all three cases. What differs is how much work the boundary has to do: a Magento catalogue with deep attribute structure needs more deliberate query design than a small WooCommerce store.',
+      a: 'Yes. Magento provides GraphQL and WooCommerce a REST API. A large Magento catalogue with many attributes needs more careful queries than a small WooCommerce store.',
     },
     {
       q: 'What does a Next.js storefront cost to own after launch?',
-      a: 'A rendering strategy, cache invalidation, content preview, a deployment pipeline and someone accountable for the front end being up. None of that appears in a build estimate and all of it is permanent, which is why the ownership cost matters more than the project cost when deciding.',
+      a: 'You need to run caching, previews, releases and support for as long as you have the storefront. These costs are often missing from a build quote, so ask about them early.',
     },
     {
       q: 'Is SEO harder on a Next.js storefront?',
-      a: 'It is not harder, it is less automatic. The platform theme generated canonicals, internal linking and structured data for you; now your templates do. The risk is a rebuild that keeps the URLs and quietly changes the markup, so each moved template needs an explicit diff against the one it replaced rather than an assumption of parity.',
+      a: 'It needs more care. A platform theme creates canonicals, links and structured data for you. With Next.js, your templates do it, so compare each new page with the old one before launch.',
     },
   ],
 

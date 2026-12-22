@@ -1,60 +1,61 @@
-<h2>Why Checkout Is Your Biggest Revenue Lever</h2>
-<p>The average e-commerce cart abandonment rate is 70–75%. For <a href="/magento/">Magento 2 stores</a>, a poorly configured checkout is often the single largest revenue leak, and it is entirely fixable. In this guide I walk through the exact optimizations I've applied across 20+ Magento 2 stores that consistently deliver a 35–45% reduction in checkout abandonment.</p>
-<blockquote><p>A 1% improvement in checkout conversion on a ₹1 crore/month store is ₹1 lakh in additional monthly revenue, with zero new traffic needed.</p></blockquote>
-<h2>Step 1: Enable & Configure One-Page Checkout</h2>
-<p>Magento 2 ships with a two-step checkout by default. While it's cleaner than Magento 1, it still has friction. The most impactful first move:</p>
+<h2>Why your checkout deserves attention</h2>
+<p>Around 70% of online shopping carts are abandoned, according to the <a href="https://baymard.com/lists/cart-abandonment-rate" rel="noopener">Baymard Institute</a>. Some of those people were only looking. Others wanted to buy and gave up because the checkout was slow, long or confusing, and you can do something about those.</p>
+<p>This guide covers the changes I would check first on a <a href="/magento/">Magento 2 store</a>. Test each one on your own store, because the effect depends on your customers.</p>
+<h2>Step 1: Simplify the layout</h2>
+<p>Magento 2 has a two-step checkout: shipping, then review and payment. It works, but many stores can make it shorter.</p>
 <ul>
-  <li>Switch to a single-page layout: all steps visible without a page reload</li>
-  <li>Use <code>Amasty One Step Checkout</code> or <code>IWD Agency Checkout</code> for production-grade implementations</li>
-  <li>Remove the "Review & Payments" heading: users don't need to be told what they're doing</li>
-  <li>Disable the Order Summary accordion: keep it open on desktop by default</li>
+  <li>Consider a one-page checkout, where customers see everything at once. Several extensions offer this.</li>
+  <li>Before you install one, check that it supports your payment methods and your Magento version</li>
+  <li>Keep the order summary visible on desktop</li>
+  <li>Use clear headings, so that customers know what is left to do</li>
 </ul>
-<h2>Step 2: Guest Checkout as the Default Path</h2>
-<p>Forcing account creation before purchase is the single biggest conversion killer in Magento 2. The fix is two-part:</p>
+<h2>Step 2: Make guest checkout easy</h2>
+<p>Many people leave if they have to create an account first.</p>
 <ul>
-  <li>In Admin → Stores → Configuration → Sales → Checkout → Guest Checkout: set to <strong>Enabled</strong></li>
-  <li>On the checkout page, make "Continue as Guest" the primary button: larger, higher contrast than the Login option</li>
-  <li>After the order, prompt for account creation with a single click (password auto-set from email)</li>
+  <li>In the admin, go to Stores → Configuration → Sales → Checkout → Checkout Options and allow guest checkout</li>
+  <li>Make “Continue as guest” at least as easy to see as the login button</li>
+  <li>Offer an account after the order, when the customer has already entered their details</li>
 </ul>
-<h3>Account Creation Prompt Copy</h3>
-<p>Replace the default "Create an Account" with: <strong>"Save your details for faster checkout next time. Takes 2 seconds."</strong> This framing consistently outperforms the default copy by 20–30% in opt-in rate.</p>
-<h2>Step 3: Address Autocomplete</h2>
-<p>Manual address entry is the biggest friction point on mobile. Implement Google Places Autocomplete on the address fields:</p>
+<h3>What to say when you offer an account</h3>
+<p>Explain the benefit in one line, for example: <strong>“Save your details for a faster checkout next time.”</strong> Let customers choose their own password through a secure link.</p>
+<h2>Step 3: Help with the address</h2>
+<p>Typing a full address on a phone is slow and leads to mistakes. An address lookup, such as Google Places, fills in most of it.</p>
 <ul>
-  <li>Use the <code>mageplaza/module-google-address-suggestion</code> module or custom JS integration</li>
-  <li>Enable for both shipping and billing address fields</li>
-  <li>Form completion time drops by ~40%: significant impact on mobile conversion</li>
+  <li>Use it for shipping and billing addresses</li>
+  <li>Always allow customers to type the address themselves</li>
+  <li>Check that it works well in the countries you sell to</li>
 </ul>
-<h2>Step 4: Payment UX Optimization</h2>
-<p>The payment step has the highest abandonment rate of any checkout step. Critical fixes:</p>
+<h2>Step 4: Make payment clear</h2>
 <ul>
-  <li><strong>Show all payment options immediately</strong>: don't hide them behind an accordion</li>
-  <li><strong>Order payment methods by popularity</strong>: UPI/Razorpay first for India markets, card second, COD last</li>
-  <li><strong>Inline card validation</strong>: real-time feedback as user types card number, not on submit</li>
-  <li><strong>Remove "Place Order" dead zone</strong>: the button should be visible without scrolling on mobile</li>
-  <li><strong>Sticky CTA on mobile</strong>: fix the "Place Order" button to the bottom of the viewport</li>
+  <li><strong>Show every payment option</strong> without extra clicks</li>
+  <li><strong>Put the most popular first.</strong> In India this is often UPI. Your own order data will tell you.</li>
+  <li><strong>Check card details as people type,</strong> so they do not find out about a mistake at the end</li>
+  <li><strong>Keep the “Place Order” button easy to find on a phone,</strong> for example fixed to the bottom of the screen</li>
 </ul>
-<h2>Step 5: Trust Signals at the Right Moment</h2>
-<p>Place trust signals directly adjacent to the payment button, not in the footer or header:</p>
+<h2>Step 5: Answer last-minute worries</h2>
+<p>People look for reassurance just before they pay. Put it next to the payment button, where they will see it.</p>
 <ul>
-  <li>SSL padlock icon + "Secure Checkout" text immediately above the Place Order button</li>
-  <li>Return policy summary (e.g. "Easy 30-day returns") near the order total</li>
-  <li>Payment logos (Visa, Mastercard, Razorpay, UPI) as small icons under the button</li>
+  <li>Your return policy in a few words</li>
+  <li>The delivery cost and expected date</li>
+  <li>The payment methods you accept</li>
+  <li>A way to contact you</li>
 </ul>
-<h2>Step 6: Mobile-First Form Design</h2>
+<p>Say only what is true for your store. A guarantee you do not offer will cost you more later.</p>
+<h2>Step 6: Design the form for phones</h2>
 <ul>
-  <li>Minimum input height: 48px: prevents accidental taps on small screens</li>
-  <li>Set correct <code>inputmode</code> attributes, such as <code>inputmode="numeric"</code> for phone/pincode/card fields</li>
-  <li>Use <code>autocomplete</code> attributes, such as <code>autocomplete="email"</code>, <code>autocomplete="tel"</code>, etc. for browser autofill</li>
-  <li>Error messages inline below the field, not in a banner at the top</li>
-  <li>Remove all non-essential fields: every extra field costs ~10% conversion</li>
+  <li>Make fields large enough to tap, around 48px high</li>
+  <li>Use the right keyboard, such as <code>inputmode="numeric"</code> for a postcode made of numbers</li>
+  <li>Add <code>autocomplete</code> attributes, such as <code>autocomplete="email"</code> and <code>autocomplete="tel"</code>, so the browser can fill them in</li>
+  <li>Show an error next to the field it belongs to</li>
+  <li>Remove every field you do not need</li>
 </ul>
-<h2>Measuring the Impact</h2>
-<p>Checkout is also where server response cost is most expensive, because the order has already been won and is waiting, so it is worth reading alongside <a href="/magento/performance/">Magento 2 performance and Core Web Vitals work</a>. Track these GA4 events to quantify the improvement:</p>
+<h2>Measure the result</h2>
+<p>Record your numbers before you change anything. In GA4, follow these steps:</p>
 <ul>
-  <li><code>begin_checkout</code> → <code>add_shipping_info</code> → <code>add_payment_info</code> → <code>purchase</code> funnel</li>
-  <li>Checkout abandonment by device (mobile vs desktop)</li>
-  <li>Step-by-step drop-off rates</li>
+  <li><code>begin_checkout</code> → <code>add_shipping_info</code> → <code>add_payment_info</code> → <code>purchase</code></li>
+  <li>Compare phones with desktop</li>
+  <li>Find the step where most people leave, and start there</li>
 </ul>
+<p>Check the speed as well. A slow server hurts most at checkout, because these customers are ready to buy. See <a href="/magento/performance/">Magento 2 performance and Core Web Vitals</a> for that part.</p>
 <hr>
-<p>The list above is the general case. Which of these are actually the problem on your store, rather than in general, is what an <a href="/ecommerce-audit/">eCommerce technical audit</a> establishes, and the checkout is one of the six areas it covers. If the checkout is slow rather than badly designed, that is a <a href="/magento/performance/">Magento performance</a> problem instead, and the fix list is a different one. If you want an experienced person to run the audit and implement the improvements, <a href="/hire/">work with Yuvraj Raulji directly</a>.</p>
+<p>This list is general. To find out what is wrong on your own store, start with an <a href="/ecommerce-audit/">eCommerce technical audit</a>, which includes the checkout. If the checkout is slow, see <a href="/magento/performance/">Magento performance</a>. If you want one person to check it and make the changes, <a href="/hire/">work with Yuvraj Raulji directly</a>.</p>

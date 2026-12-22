@@ -84,7 +84,7 @@ export const PRICING = {
   eyebrow: 'Pricing and engagement',
   h1: ['Flexible development.', 'Clear pricing.', { text: 'Built around your goals.', accent: true }],
   lede:
-    'Whether you need dedicated development support, a long-term technology partner or a completely customized eCommerce platform, choose an engagement model that works for your business. Hourly development, dedicated monthly engagements and fixed-price project development.',
+    'Choose hourly work, a monthly arrangement or a fixed-price project. The rates are below, and you get a written quote before anything starts.',
   cta: 'Discuss your project',
 
   title: 'Pricing & Engagement Models | Yuvraj Raulji',
@@ -115,9 +115,9 @@ export const PRICING = {
   hourly: {
     num: '01',
     label: 'Hourly development',
-    heading: ['Flexible', 'development support.'],
+    heading: ['Pay by', 'the hour.'],
     body:
-      'Ideal for businesses that need expert development on specific tasks, ongoing improvements or short-term technical requirements.',
+      'For single tasks, small improvements and short technical jobs.',
     tiers: [
       {
         name: 'Magento & eCommerce Development',
@@ -175,9 +175,9 @@ export const PRICING = {
   monthly: {
     num: '02',
     label: 'Dedicated monthly development',
-    heading: ['A long-term', 'technology partnership.'],
+    heading: ['Work with me', 'every month.'],
     body:
-      'Get consistent development capacity, structured delivery and ongoing technical support through a dedicated monthly engagement.',
+      'For steady development over a longer period, with a plan for each week.',
     tiers: [
       {
         name: 'Magento & Shopify Development',
@@ -221,12 +221,12 @@ export const PRICING = {
     includesLabel: 'Every dedicated engagement includes',
     includes: [
       'Up to 40 working hours per week',
-      'Dedicated development capacity',
-      'Weekly task planning',
-      'Progress updates',
-      'Technical implementation',
+      'Time reserved for your work',
+      'A plan for each week',
+      'Regular updates on progress',
+      'Technical planning and building',
       'Development and testing',
-      'Ongoing project collaboration',
+      'Working closely with your team',
     ],
   },
 
@@ -239,9 +239,9 @@ export const PRICING = {
   projects: {
     num: '03',
     label: 'Complete eCommerce website development',
-    heading: ['Build a platform', 'that grows with you.'],
+    heading: ['A complete', 'online store.'],
     body:
-      'Four starting points, from a first store to a fully customized commerce ecosystem. Every figure is a starting point rather than a quote.',
+      'Four starting points, from a first store to a large custom platform. These are starting prices, and your quote depends on the work.',
     tiers: [
       {
         name: 'Basic eCommerce Website',
@@ -252,7 +252,7 @@ export const PRICING = {
         period: 'PROJECT',
         from: true,
         blurb:
-          'For businesses looking to establish their online store with essential eCommerce functionality.',
+          'For a business opening its first online store, with the essential features.',
         stack: [],
       },
       {
@@ -264,7 +264,7 @@ export const PRICING = {
         period: 'PROJECT',
         from: true,
         blurb:
-          'For growing businesses requiring customized storefronts, integrations and advanced store functionality.',
+          'For a growing business that needs a custom storefront, integrations and more advanced features.',
         stack: [],
       },
       {
@@ -276,7 +276,7 @@ export const PRICING = {
         period: 'PROJECT',
         from: true,
         blurb:
-          'For established businesses requiring advanced architecture, customized workflows and scalable eCommerce solutions.',
+          'For an established business that needs custom workflows and room to grow.',
         stack: [],
       },
       {
@@ -288,12 +288,12 @@ export const PRICING = {
         period: 'PROJECT',
         from: true,
         blurb:
-          'For complex digital commerce ecosystems, headless platforms, enterprise integrations and fully customized business solutions.',
+          'For complex projects: headless storefronts, large integrations and fully custom systems.',
         stack: [],
       },
     ] as readonly Tier[],
     footnote:
-      'Final project pricing depends on business requirements, technical complexity, integrations and project scope.',
+      'The final price depends on your requirements, the integrations and the size of the project.',
   },
 
   /* ═══════════════════════════════════════════════════════════════
@@ -303,54 +303,54 @@ export const PRICING = {
     {
       num: '01',
       title: 'Discovery',
-      body: 'Understand your business, requirements, technical environment and objectives.',
+      body: 'We talk about your business, what you need and what you use today.',
     },
     {
       num: '02',
       title: 'Planning',
-      body: 'Define the scope, architecture, deliverables, timeline and engagement model.',
+      body: 'We agree the scope, the deliverables, the timeline and how we will work.',
     },
     {
       num: '03',
       title: 'Development',
-      body: 'Build, integrate and implement the agreed solution.',
+      body: 'I build what we agreed and connect it to your other systems.',
     },
     {
       num: '04',
       title: 'Testing and delivery',
-      body: 'Validate functionality, performance, responsiveness and technical quality.',
+      body: 'I test features, speed and different screen sizes before it goes live.',
     },
     {
       num: '05',
       title: 'Ongoing support',
-      body: 'Provide continued development and optimization according to the agreed engagement.',
+      body: 'I continue to improve and support it, if that is part of our agreement.',
     },
   ],
 
   faqs: [
     {
       q: 'Can I hire you on an hourly basis?',
-      a: 'Yes. Hourly development is available for specific tasks, enhancements, integrations and technical support, from $15 per hour for commerce work.',
+      a: 'Yes. It suits single tasks, improvements, integrations and technical support. eCommerce work starts at $15 per hour.',
     },
     {
       q: 'Do you offer long-term development contracts?',
-      a: 'Yes. Dedicated monthly development engagements are available with a minimum six-month commitment, from $1,850 per month.',
+      a: 'Yes. Monthly work starts at $1,850 per month, with a minimum of six months.',
     },
     {
       q: 'Do you work with international clients?',
-      a: 'Yes. Remote collaboration is available for businesses and agencies across different locations, and has been the default for nine years.',
+      a: 'Yes. I work remotely with businesses and agencies in different countries, and have done so for nine years.',
     },
     {
       q: 'Can you develop a fully customized eCommerce website?',
-      a: 'Yes. Projects range from standard eCommerce implementations to complex enterprise platforms and custom digital commerce ecosystems.',
+      a: 'Yes, from a standard online store to a large custom platform.',
     },
     {
       q: 'Are the listed prices final?',
-      a: 'Hourly and monthly rates are based on the stated engagement model. Fixed-price projects are estimated after reviewing the requirements and technical scope, so the figures above are starting points rather than quotes.',
+      a: 'Hourly and monthly rates are as listed. Project prices are starting points, and you get an exact figure after I review what you need.',
     },
     {
       q: 'Are hosting, third-party licenses and external services included?',
-      a: 'These are evaluated separately and included in the proposal only when specifically agreed.',
+      a: 'No, unless we agree it in the proposal. Hosting, licences and other services are normally paid separately.',
     },
     {
       q: 'How do I get an actual number?',
@@ -361,6 +361,6 @@ export const PRICING = {
   closing: {
     headline: ["Let's discuss", { text: 'your project.', accent: true }],
     body:
-      "Have a project in mind or need ongoing development support? Share your requirements and I'll help identify the right engagement model for your business.",
+      'Tell me what you need, and I will help you choose the arrangement that suits your business.',
   },
 } as const;

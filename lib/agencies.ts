@@ -42,7 +42,7 @@ export const AGENCIES = {
   eyebrow: 'For agencies and studios',
   h1: ['Technical commerce partner.', 'Your client stays yours.'],
   lede:
-    'Agencies win commerce work that needs Magento, headless or integration depth they cannot justify employing full time. This is that depth, working behind your brand, under your project management, with a written commitment never to approach the client directly.',
+    'You have won a project that needs Magento, headless or integration skills your team does not have. I do that part under your brand, with your project manager, and I agree in writing not to approach your client.',
   cta: 'Discuss a project you have won',
   title: 'Technical Commerce Partner for Agencies | Yuvraj Raulji',
   description:
@@ -74,11 +74,11 @@ export const AGENCIES = {
   quickAnswer: {
     question: 'What does a technical commerce partner do for an agency?',
     answer:
-      'They take the part of a commerce project an agency cannot staff, and they do it behind the agency’s brand. The agency keeps the client relationship, the commercial terms and the project management. The partner supplies platform depth: architecture decisions, migrations, integrations, performance work and the technical judgement that stops a fixed-price project going wrong halfway through.',
+      'A technical commerce partner does the part of an eCommerce project that your team cannot staff, under your brand. You keep the client, the contract and the project management. I take care of the technical side: planning, migrations, integrations and performance.',
     bestFor: [
-      'A project already won, with a technical shape nobody in-house has done before',
-      'A client whose platform is not the one your team knows',
-      'A build that needs an architecture decision before anyone writes code',
+      'A project you have won that nobody in your team has done before',
+      'A client on a platform your team does not know',
+      'A build that needs technical planning before anyone writes code',
     ],
   },
 
@@ -87,124 +87,124 @@ export const AGENCIES = {
     {
       title: 'I do not contact your client',
       body:
-        'Not during the project, not after it, not for anything. Communication runs through you unless you specifically put me in a room, and if a client approaches me directly I tell you and route it back.',
+        'Not during the project and not after it. Everything goes through you, unless you invite me to a call. If your client contacts me directly, I tell you and send them back to you.',
     },
     {
       title: 'I do not pitch competing services',
       body:
-        'Your client is not a lead. Nothing I do on your project becomes an opportunity to sell around you, including the ongoing work that follows it, which is yours to quote.',
+        'I do not sell to your client. Any further work is yours to quote.',
     },
     {
       title: 'I work under your brand',
       body:
-        'Your process, your project management, your client-facing documents. If you want me on a call I will introduce myself however you have positioned the engagement.',
+        'I use your process, your project management and your documents. On a call, I introduce myself the way you want.',
     },
     {
-      title: 'You get the reasoning, not just the output',
+      title: 'I explain the decisions',
       body:
-        'Every decision written up in language you can put in front of a client, so your team owns the explanation afterwards rather than depending on me to give it.',
+        'I write them in plain language that you can share with your client, so your team can answer questions without me.',
     },
   ] as readonly AgencyItem[],
 
   takesOn: [
     {
-      title: 'The architecture decision before the build',
+      title: 'Technical planning before the build',
       body:
-        'Whether the thing the client asked for is the thing they need, what the data model has to carry, and where the integration boundaries sit. This is the cheapest hour in the project and the one most often skipped.',
+        'What the client needs, how the data should be organised and how the systems connect. Settling this early is much cheaper than changing it later.',
     },
     {
-      title: 'Migrations and replatforming',
+      title: 'Migrations',
       body:
-        'Between Magento, Shopify and WooCommerce in any direction: catalogue mapping, the redirect map built from a real crawl, order and customer transfer, and a cutover with a written rollback.',
+        'Between Magento, Shopify and WooCommerce, in any direction. That includes products, customers, orders, redirects and a written plan for going back.',
     },
     {
-      title: 'Integrations that have to be reliable',
+      title: 'Integrations',
       body:
-        'ERP, PIM, CRM, OMS and fulfilment. A source of truth named per field, queues and retries, reconciliation, and failure that is visible rather than silent.',
+        'ERP, PIM, CRM, order and delivery systems, with retries, regular checks and alerts when something fails.',
     },
     {
-      title: 'Performance and Core Web Vitals',
+      title: 'Speed and Core Web Vitals',
       body:
-        'Caching layers, rendering strategy, database and index work, and the front-end weight that accumulated over three years of app installs.',
+        'Caching, database work, page loading and the scripts that apps have added over the years.',
     },
     {
-      title: 'The second opinion on a proposal',
+      title: 'A second opinion on a proposal',
       body:
-        'Sometimes the useful thing is a written view on whether a scope is deliverable at the price, before the agency commits to it. This is often the first engagement and it is deliberately small.',
+        'I check whether a scope can be delivered at the price before you commit to it. It is a small job and a good first one.',
     },
   ] as readonly AgencyItem[],
 
   notFor: [
     {
-      title: 'Overflow front-end capacity',
+      title: 'Extra hands for templates',
       body:
-        'If the work is templating and volume rather than judgement, a development studio will be cheaper and faster than I will be. That is not false modesty; it is a different job.',
+        'If you need a large volume of simple pages, a development studio will be cheaper and faster.',
     },
     {
-      title: 'Work with no technical decision in it',
+      title: 'Simple setup work',
       body:
-        'A theme install, a plugin configuration or a content build does not need this. If that is the scope, you are paying for depth you will not use.',
+        'You do not need me to install a theme, set up a plugin or add content.',
     },
     {
-      title: 'Anything requiring a team on site',
+      title: 'A team in your office',
       body:
-        'One person, remote, on your process. Where a project genuinely needs a staffed team in a room, it needs an agency and I will say so.',
+        'I am one person and I work remotely. If the project needs several people on site, I will tell you.',
     },
   ] as readonly AgencyItem[],
 
   howItWorks: [
     {
       num: '01',
-      title: 'You describe the project you have won',
+      title: 'Tell me about the project',
       body:
-        'The platform, the client’s business, what you have already committed to and where the technical uncertainty sits. A short call is usually enough.',
+        'The platform, the client’s business, what you have promised and what you are unsure about. A short call is usually enough.',
     },
     {
       num: '02',
-      title: 'I tell you whether it is a fit',
+      title: 'I tell you if I can help',
       body:
-        'Including when it is not, which happens. A wrong fit costs you more than a declined enquiry, and I would rather say so before either of us has scoped anything.',
+        'If it is not a good fit, I say so before either of us spends time on a scope.',
     },
     {
       num: '03',
-      title: 'A written scope, in your language',
+      title: 'You get a written scope',
       body:
-        'What I take on, what stays with your team, the sequence and the assumptions. Written so you can lift it into your own client document without translating it.',
+        'What I do, what your team does, the order of work and what we have assumed. You can use it in your own client documents.',
     },
     {
       num: '04',
-      title: 'Delivery behind your brand',
+      title: 'I do the work under your brand',
       body:
-        'Your process, your cadence, your tooling. Progress in whatever form your project management needs, and decisions written up as they are made rather than at the end.',
+        'I follow your process, use your tools and send updates in the form you need. Decisions are written down as we go.',
     },
   ],
 
   faqs: [
     {
       q: 'Will you approach our client directly?',
-      a: 'No, and it is a written commitment rather than an assurance. Communication runs through the agency unless you put me in a room, I do not pitch services around you during or after a project, and if a client contacts me directly I tell you and route it back to you.',
+      a: 'No, and I put that in writing. Everything goes through you, I do not sell to your client during or after the project, and if they contact me I send them back to you.',
     },
     {
       q: 'Do you work white-label, under our brand?',
-      a: 'Yes. Your process, your project management and your client-facing documents. If you want me on a client call I introduce myself however you have positioned the engagement, and if you would rather I stayed invisible that is also fine.',
+      a: 'Yes. I use your process and your documents. I can join client calls as part of your team, or stay in the background if you prefer.',
     },
     {
       q: 'Which platforms can you take on?',
-      a: 'Magento 2 and Adobe Commerce, Shopify and Shopify Plus, WooCommerce, WordPress, and headless storefronts over REST and GraphQL. The deepest work is Magento and headless architecture, which are also the two agencies most often cannot staff.',
+      a: 'Magento 2, Adobe Commerce, Shopify, Shopify Plus, WooCommerce, WordPress and headless storefronts. Magento and headless are where I have the most to offer.',
     },
     {
       q: 'What size of engagement makes sense?',
-      a: 'Anything from a written second opinion on a proposal, which is deliberately small and often the first thing, up to owning the technical side of a replatforming. Very small configuration tasks are usually not worth the overhead of bringing someone in.',
+      a: 'Anything from a second opinion on a proposal to the whole technical side of a platform move. Very small setup tasks are usually not worth bringing someone in for.',
     },
     {
       q: 'Can you join client calls?',
-      a: 'Yes, positioned however you prefer. Many agencies use this selectively for the architecture conversation, where having the person who made the decision explain it lands better than relaying it.',
+      a: 'Yes, introduced the way you prefer. It often helps to have me on the call when we explain a technical decision.',
     },
     {
       q: 'What if the project turns out to be the wrong shape?',
-      a: 'I say so early, in writing, with what I would do instead. An agency that finds out at the halfway point carries that cost with its own client, which is a far more expensive conversation than a declined engagement.',
+      a: 'I tell you early and in writing, with what I would do instead. That is much easier to handle than a problem halfway through.',
     },
   ] as readonly AgencyFaq[],
 
-  finalHeadline: ['Won something', 'you cannot staff?'],
+  finalHeadline: ['Won a project', 'you need help with?'],
 } as const;

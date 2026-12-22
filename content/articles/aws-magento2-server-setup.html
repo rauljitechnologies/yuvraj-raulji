@@ -1,5 +1,5 @@
-      <h2>The Right AWS Architecture for Magento 2</h2>
-      <p>Choosing the wrong instance type or missing a caching layer can mean the difference between a Magento 2 store that loads in 800ms versus one that times out under traffic. After deploying dozens of <a href="/magento/">Magento 2 stores</a> on AWS, this is the architecture that reliably handles production traffic.</p>
+      <h2>An AWS setup for Magento 2</h2>
+      <p>Magento 2 needs more from a server than most websites. This guide shows an AWS setup for a live <a href="/magento/">Magento 2 store</a>: servers, caching, database and deployment. Treat the sizes as starting points and adjust them after you measure your own traffic.</p>
       <h2>Phase 1: Infrastructure Stack</h2>
       <h3>Recommended AWS Services</h3>
       <ul>
@@ -7,12 +7,12 @@
         <li><strong>RDS MySQL 8.0</strong>: Managed database. Use <code>db.r6g.large</code> minimum. Enable Multi-AZ for production. Separate read replica for heavy catalog queries.</li>
         <li><strong>ElastiCache Redis</strong>: Sessions + full-page cache backend. <code>cache.r6g.large</code> with cluster mode disabled for Magento 2 compatibility.</li>
         <li><strong>S3 + CloudFront</strong>: Media storage and CDN. Use S3 for <code>pub/media</code> and CloudFront distribution for global edge caching.</li>
-        <li><strong>Elastic Load Balancer</strong>: Required for multi-node setups and SSL termination. Terminating TLS here is infrastructure work, not <a href="/magento/security/">Magento security work</a>, and the two get confused often enough to be worth separating.</li>
+        <li><strong>Elastic Load Balancer</strong>: Required for multi-node setups and SSL termination. SSL here protects the connection only. For patches and admin access, see <a href="/magento/security/">Magento security</a>.</li>
       </ul>
       <h2>Phase 2: Web Server Configuration</h2>
-      <p>Most of this section transfers directly to <a href="/wordpress/optimization/">WordPress and WooCommerce hosting</a>, where the same Nginx and PHP-FPM tuning applies to a much lighter application.</p>
+      <p>Much of this also applies to <a href="/wordpress/optimization/">WordPress and WooCommerce hosting</a>, which use the same Nginx and PHP-FPM.</p>
       <h3>Nginx + PHP-FPM Setup</h3>
-      <p>The official Magento 2 Nginx configuration is a good starting point but requires tuning for production:</p>
+      <p>Start with the Nginx configuration that comes with Magento 2, then adjust it for your server:</p>
       <pre><code># PHP-FPM pool config (/etc/php/8.2/fpm/pool.d/magento.conf)
 pm = dynamic
 pm.max_children = 50
@@ -21,7 +21,7 @@ pm.min_spare_servers = 5
 pm.max_spare_servers = 20
 pm.max_requests = 500</code></pre>
       <h3>Varnish 7.x Configuration</h3>
-      <p>Varnish provides full-page cache for Magento 2 with significant performance gains. Key configuration points:</p>
+      <p>Varnish stores full pages and serves them without starting Magento. The main settings are:</p>
       <ul>
         <li>Use Magento's built-in VCL export from <code>System → Cache Management → Varnish Configuration</code></li>
         <li>Configure <code>BACKEND_HOST</code> to point to Nginx (not public), listening on port 8080</li>
@@ -30,7 +30,7 @@ pm.max_requests = 500</code></pre>
       </ul>
       <h2>Phase 3: Redis Configuration</h2>
       <h3>Separate Redis Instances for Sessions & Cache</h3>
-      <p>Using a single Redis instance for both sessions and cache is a common mistake: cache eviction can clear session data, causing unexpected logouts. It is also one of the cheapest wins in <a href="/magento/performance/">Magento performance work</a>, because it costs nothing but configuration. Use two separate Redis databases or instances:</p>
+      <p>If sessions and cache share one Redis instance, clearing the cache can log customers out. Use two separate instances, or at least two databases. It is a simple change and part of basic <a href="/magento/performance/">Magento performance work</a>:</p>
       <pre><code># app/etc/env.php
 'session' => [
     'save' => 'redis',
@@ -54,7 +54,7 @@ pm.max_requests = 500</code></pre>
     ],
 ],</code></pre>
       <h2>Phase 4: Deployment Pipeline</h2>
-      <p>A pipeline anyone on the team can run is the difference between <a href="/magento/maintenance/">maintainable Magento</a> and a platform that waits on one person. A reliable Magento 2 deployment pipeline on AWS should include:</p>
+      <p>Your team should be able to release changes without depending on one person. That is a big part of <a href="/magento/maintenance/">Magento maintenance</a>. A good pipeline includes:</p>
       <ul>
         <li>GitHub Actions or CodePipeline triggering on merge to <code>main</code></li>
         <li>Composer install in the CI environment (not on the server)</li>
@@ -63,4 +63,4 @@ pm.max_requests = 500</code></pre>
         <li>Automated Varnish flush post-deploy via Magento CLI or AWS Lambda</li>
       </ul>
       <hr>
-      <p>Infrastructure is usually the second answer to a slow Magento store rather than the first. <a href="/magento/performance/">Magento performance work</a> covers the caching and application layers that decide whether better hardware changes anything at all. If the store is slow and nobody has established why, an <a href="/ecommerce-audit/">eCommerce technical audit</a> measures it on field data before anything gets provisioned. If you need someone to run the infrastructure setup or the performance work end to end, <a href="/hire/">hire Yuvraj Raulji</a> as your technology partner.</p>
+      <p>If your store is slow, check the caching and the application before you pay for bigger servers. <a href="/magento/performance/">Magento performance work</a> covers that part. If nobody knows the cause, an <a href="/ecommerce-audit/">eCommerce technical audit</a> will find it. If you need someone to set up the servers, you can <a href="/hire/">hire Yuvraj Raulji</a>.</p>

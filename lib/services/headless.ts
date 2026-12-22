@@ -60,64 +60,64 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page is the decision. If it has been made and the question is how the system should be shaped, that is a different conversation with different deliverables.',
+        'This page helps you decide. If you have already chosen headless and need a plan for building it, see headless architecture.',
       href: '/headless-commerce/architecture/',
       label: 'Headless architecture, for a decision already made',
     },
 
     problems: [
       {
-        symptom: 'Headless has been proposed and nobody can say why',
+        symptom: 'Someone suggested headless and nobody can say why',
         impact:
-          'The argument is that it is faster and modern. Neither is a business case, and a build committed to on that basis is discovered to be expensive at the point it is too late to stop.',
+          '“Faster” and “modern” are not enough reason to spend the money. It is better to find that out before the build.',
       },
       {
-        symptom: 'The storefront waits on the commerce release',
+        symptom: 'Storefront changes wait for platform releases',
         impact:
-          'Marketing changes queue behind platform deployments, so the front end moves at the speed of the slowest thing in the release. This is the genuine case for decoupling and it is worth confirming rather than assuming.',
+          'Marketing changes sit in a queue. This is a good reason to go headless, if it happens often enough.',
       },
       {
-        symptom: 'The last headless build was abandoned',
+        symptom: 'The last headless build stopped halfway',
         impact:
-          'Two storefronts now exist, one of them half migrated, and the team maintains both. This is the most expensive outcome available and it usually follows a decision made on the wrong grounds.',
+          'You now run two storefronts and make every change twice.',
       },
       {
-        symptom: 'Nobody has priced the ownership',
+        symptom: 'Nobody has counted the running cost',
         impact:
-          'Rendering strategy, cache invalidation, preview, a deployment pipeline and a front-end on-call are all now yours. None appears in a build estimate, and together they outlast it.',
+          'Caching, previews, deployment and support become your job, and they are often missing from the quote.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Find the actual bottleneck',
+        title: 'Find what is holding you back',
         body:
-          'What is being waited on, by whom, and how often. If front-end work is not queuing behind commerce releases, the central argument for headless does not apply to this business, whatever else is true.',
+          'Who waits, for what, and how often. If storefront work is not waiting for platform releases, the main reason for headless is missing.',
       },
       {
         num: '02',
-        title: 'Price the cheaper answers first',
+        title: 'Price the simpler options',
         body:
-          'A theme rebuild, an app audit, a caching fix or a CDN change solves the stated symptom for a fraction of the cost in a large share of cases. They deserve to be ruled out explicitly rather than skipped.',
+          'A new theme, fewer apps or better caching often solves the problem for much less.',
       },
       {
         num: '03',
-        title: 'Cost the ownership, not the build',
+        title: 'Count the running cost',
         body:
-          'Rendering, caching, preview, deployment and the people to run them. Comparing a headless build against a theme build is the wrong comparison; the difference is mostly what happens afterwards.',
+          'Hosting, caching, previews, releases and the people to look after them.',
       },
       {
         num: '04',
-        title: 'Test it against the roadmap',
+        title: 'Compare it with your plans',
         body:
-          'Headless pays over years, through release independence and multi-channel reuse. A roadmap with no second channel and no blocked release cycle will not collect that return.',
+          'Headless pays off over years if you add channels or release often. If neither is planned, it may not.',
       },
       {
         num: '05',
-        title: 'Give a straight answer',
+        title: 'Give you a clear answer',
         body:
-          'Including no, which is a frequent outcome. A recommendation against a headless build is the most valuable thing this page can produce, and it is why the advice is independent of who would deliver it.',
+          'Including no, when that is the right one.',
       },
     ],
 
@@ -142,14 +142,14 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'A decision with reasoning attached',
+        label: 'A decision you can explain',
         body:
-          'The deliverable is a recommendation you could defend to a board, including the alternatives that were ruled out and why. That is what makes it possible to stop the project later without it being a reversal.',
+          'A recommendation with reasons, and the other options we ruled out.',
       },
       {
-        label: 'Frequently, a recommendation against',
+        label: 'Often, advice not to do it',
         body:
-          'Most stores that ask for headless want a faster theme, and getting that for a fraction of the cost is a better result than a build. This is the outcome nobody selling a headless build is incentivised to reach.',
+          'Many stores want a faster theme, which costs much less than a headless build.',
       },
     ],
     outcomesNote:
@@ -158,28 +158,28 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Does headless commerce make a store faster?',
-        a: 'Not by itself. Speed comes from the rendering and caching strategy, and both are available inside a well-built theme too. A headless storefront that renders on every request with no cache is slower than the theme it replaced. Decoupling changes who controls the front end, not what physics applies to it.',
+        a: 'Not by itself. Speed comes from how pages are built and cached, and a good theme can do that too. A headless storefront without caching can be slower than the theme it replaced.',
       },
       {
         q: 'What does headless actually cost to own?',
-        a: 'A rendering strategy, cache invalidation, content preview, a deployment pipeline and someone accountable for the front end being up. None of that appears in a build estimate and all of it is permanent, which is why the ownership cost matters more than the project cost.',
+        a: 'You need to run caching, previews, deployment and support for the storefront for as long as you have it. These costs are often missing from the build quote.',
       },
       {
         q: 'When is headless clearly the right answer?',
-        a: 'When front-end work is genuinely blocked behind commerce releases, when the same commerce data has to serve several channels, or when the experience cannot be built in the theme layer at all. Those are real and they are narrower than the way headless is usually sold.',
+        a: 'When storefront work keeps waiting for platform releases, when several channels need the same product data, or when your theme cannot do what you need.',
       },
       {
         q: 'Can we go partially headless?',
-        a: 'Often, and it is under-used. Decoupling one high-value template while the rest stays in the theme captures much of the benefit at a fraction of the ownership cost, and it leaves a route back. Full decoupling should be a decision, not a default.',
+        a: 'Yes. You can move one important page type and keep the rest on the theme. It gives you much of the benefit, costs less to run, and you can go back.',
       },
       {
         q: 'We already started a headless build and it stalled. What now?',
-        a: 'Assess honestly whether the original reason still holds before deciding whether to finish it. Running two storefronts is the most expensive position available, so the answer is either to complete the move or to stop it deliberately, and either is better than maintaining both indefinitely.',
+        a: 'First check whether the original reason still applies. Then either finish it or stop it properly. Running two storefronts for a long time is the most expensive choice.',
       },
     ],
 
     cases: ['fashion-d2c', 'b2b-procurement'],
-    casesNote: 'A headless storefront and a custom B2B platform, both built over API boundaries rather than inside a platform theme.',
+    casesNote: 'A headless storefront and a custom B2B platform, both connected through APIs.',
     posts: ['shopify-headless-nextjs-guide', 'magento2-pwa-studio-headless'],
 
     related: [
@@ -267,64 +267,64 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page assumes decoupling is already decided. If it is still an open question, the honest first step is testing whether it would pay at all, because most stores asking for headless want something cheaper.',
+        'This page is for businesses that have already chosen headless. If you are not sure, start with consulting, because many stores need something simpler.',
       href: '/headless-commerce/consulting/',
       label: 'Headless consulting, for the decision itself',
     },
 
     problems: [
       {
-        symptom: 'Nobody can say what is cached and for how long',
+        symptom: 'Nobody knows what is cached',
         impact:
-          'Stale prices, stale stock, and a team afraid to change caching in case something breaks. Cache behaviour that cannot be reasoned about becomes cache behaviour nobody touches.',
+          'Old prices and stock appear, and the team is afraid to change the settings.',
       },
       {
-        symptom: 'The storefront renders everything per request',
+        symptom: 'Every page is built from scratch',
         impact:
-          'The decoupled front end is slower than the theme it replaced and costs more to run. This is the commonest way a headless build fails to deliver the thing it was sold on.',
+          'The new storefront is slower than the old theme and costs more to run.',
       },
       {
-        symptom: 'Preview and production disagree',
+        symptom: 'The preview does not match the live site',
         impact:
-          'Editors cannot trust what they see, so content goes live to be checked. The workflow degrades into publishing as testing, which is exactly the thing decoupling was supposed to improve.',
+          'Editors publish content just to see how it looks.',
       },
       {
-        symptom: 'One slow third-party call takes down the page',
+        symptom: 'One slow service holds up the page',
         impact:
-          'A reviews widget or a personalisation service has no timeout and no fallback, so the storefront inherits the availability of its least reliable dependency.',
+          'A reviews widget has no time limit, so when it is slow your store is slow too.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Decide rendering per template',
+        title: 'Choose how each page type loads',
         body:
-          'Static, cached and revalidated, or per request, chosen for each template against how often the data changes and how much staleness costs. A single site-wide answer is how storefronts end up either stale or expensive.',
+          'Built in advance, cached, or created per visitor, based on how often the data changes.',
       },
       {
         num: '02',
-        title: 'Drive invalidation from commerce events',
+        title: 'Refresh the cache when something changes',
         body:
-          'Webhooks on price, stock and publish, invalidating precisely what changed. Time-based revalidation is a guess, and it is either too slow for stock or too expensive for everything else.',
+          'A change to price, stock or content updates the pages it affects.',
       },
       {
         num: '03',
-        title: 'Design the API boundary deliberately',
+        title: 'Keep the API small',
         body:
-          'Expose what the storefront needs rather than mirroring the platform schema. Over-fetching from GraphQL is the standard performance failure in these builds, and it is a boundary design problem rather than a query tuning one.',
+          'It returns what the storefront shows. Asking for too much data is a common cause of slow headless stores.',
       },
       {
         num: '04',
-        title: 'Give preview a real path',
+        title: 'Plan previews early',
         body:
-          'Editors need to see unpublished content without bypassing the rendering model in a way that hides cache bugs until launch. Preview designed late is preview that contradicts production.',
+          'Editors can see unpublished content in the same layout as the live site.',
       },
       {
         num: '05',
-        title: 'Define every failure mode',
+        title: 'Decide what happens when a service fails',
         body:
-          'Timeouts, fallbacks and degraded states for each third-party call, decided before launch. A storefront should lose a reviews widget rather than a page.',
+          'Each one gets a time limit and a fallback, so a broken widget does not take the page down.',
       },
     ],
 
@@ -349,14 +349,14 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'A cache anyone on the team can explain',
+        label: 'Your team understands the cache',
         body:
-          'The durable outcome of architecture work is not a diagram. It is that a new engineer can say what is cached, for how long, and what invalidates it, which is the property that lets the storefront keep changing safely.',
+          'A new developer can see what is cached, for how long and what refreshes it.',
       },
       {
-        label: 'Failure that degrades instead of stopping',
+        label: 'Small failures stay small',
         body:
-          'Every third-party dependency has a timeout and a defined fallback, so the storefront survives its least reliable integration. That is a design decision, and it is only cheap before launch.',
+          'If a third-party service stops, the rest of the page still works.',
       },
     ],
     outcomesNote:
@@ -365,28 +365,28 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'What rendering strategy should a headless storefront use?',
-        a: 'Per template rather than site wide. Product and collection pages usually belong in a cached tier that revalidates on commerce events, because their data changes on a known trigger. Cart, checkout and account render per request. Marketing pages are often fully static. A single strategy applied everywhere is either stale or expensive.',
+        a: 'Choose for each page type. Product and category pages usually suit caching with a refresh when data changes. Cart, checkout and account pages are created per visitor. Marketing pages can often be built in advance.',
       },
       {
         q: 'How should cache invalidation work?',
-        a: 'Driven by webhooks from the commerce platform on price, stock and publish events, invalidating precisely the affected pages. Time-based revalidation is a guess about how often things change, and on a commerce catalogue it is wrong in both directions at once.',
+        a: 'Use webhooks from your platform, so a change to price, stock or content refreshes only the pages it affects. Refreshing on a timer means pages are either out of date or rebuilt too often.',
       },
       {
         q: 'Hydrogen or Next.js for a Shopify headless build?',
-        a: 'Hydrogen is closer to Shopify\'s own primitives and Oxygen hosting; Next.js is more general and easier to staff for, and it suits builds that also serve non-commerce content. The decision is usually about the team you will have in two years rather than about the framework\'s features today.',
+        a: 'Hydrogen fits closely with Shopify and its Oxygen hosting. Next.js is more general and it is easier to find developers for it. Think about who will look after it in two years.',
       },
       {
         q: 'Why is our GraphQL slow?',
-        a: 'Almost always over-fetching. Storefront queries that mirror the platform schema pull far more than the template renders, and the fix is designing the boundary around what the page needs rather than tuning the query afterwards. This is the single most common performance failure in headless commerce builds.',
+        a: 'Usually because queries ask for much more than the page shows. Cutting them down to what each page needs fixes most of it.',
       },
       {
         q: 'How do editors preview content in a headless build?',
-        a: 'Through a draft mode that renders the same components against unpublished data, on a path that does not silently bypass the caching model. Preview designed after launch tends to hide cache behaviour that then surfaces in production.',
+        a: 'With a draft mode that shows unpublished content in the same components as the live site. Plan it before launch, because adding it later often hides caching problems.',
       },
     ],
 
     cases: ['fashion-d2c', 'b2b-procurement'],
-    casesNote: 'A headless storefront where rendering strategy carried the result, and a B2B platform built over an explicit API boundary.',
+    casesNote: 'A headless storefront and a B2B platform, both connected through APIs.',
     posts: ['shopify-headless-nextjs-guide', 'magento2-pwa-studio-headless', 'aws-magento2-server-setup'],
 
     related: [
@@ -474,7 +474,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This is moving an existing storefront to headless. Moving between commerce platforms is a different job, and doing both at once is the combination most likely to fail, because when traffic drops nobody can say which change caused it.',
+        'This page is about moving your current storefront to headless. Changing your eCommerce platform is a separate job, and it is safer not to do both at once.',
       href: '/shopify/migration/',
       label: 'Shopify migration, for a change of commerce platform',
     },
@@ -483,55 +483,55 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'The whole storefront is scoped as one launch',
         impact:
-          'Every risk lands on the same night, and the only decision available when something goes wrong is whether to proceed anyway. Projects scoped this way stall more often than they fail outright, which is worse.',
+          'Every risk falls on one night, and if something goes wrong your only choice is whether to carry on.',
       },
       {
-        symptom: 'Two storefronts are already running',
+        symptom: 'You are running two storefronts',
         impact:
-          'A migration stopped halfway, so the team maintains both and changes have to be made twice. This is the most expensive steady state available and it rarely resolves without a deliberate decision.',
+          'The move stopped halfway, so every change is made twice.',
       },
       {
         symptom: 'Rankings dropped after the new storefront went live',
         impact:
-          'Rendering, internal linking or structured data changed in ways nobody diffed against the old templates. On a headless move the markup changes even when the URLs do not, and that is easy to miss.',
+          'Links, headings or structured data changed, and nobody compared them with the old pages.',
       },
       {
-        symptom: 'The old integrations were assumed rather than checked',
+        symptom: 'Nobody listed the old integrations',
         impact:
-          'Analytics, consent, reviews, search and personalisation all lived in the theme. Each has to be reimplemented, and the ones nobody listed are found by the marketing team after launch.',
+          'Analytics, consent, reviews and search all lived in the theme, and each has to be added again.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Inventory the theme, including what is not yours',
+        title: 'List everything in the theme',
         body:
-          'Templates, analytics, consent, reviews, search, personalisation and every embedded script. The list of third-party behaviour living in the theme is longer than anyone expects, and it is the usual source of post-launch surprises.',
+          'Page types, analytics, consent, reviews, search and every other script.',
       },
       {
         num: '02',
         title: 'Put a router in front',
         body:
-          'A proxy or edge routing layer on the same domain, so paths can be moved individually and moved back. This is the piece that makes everything else incremental, and it is worth building first.',
+          'It sends each page to the old or the new storefront, so pages can move one type at a time.',
       },
       {
         num: '03',
-        title: 'Move one template, and measure it',
+        title: 'Move one page type and measure it',
         body:
-          'Usually a content or collection template rather than the product page, so the first move is real but not revenue critical. Field performance, conversion and rankings all get compared against the template it replaced.',
+          'Usually a content or category page first. We compare speed, sales and rankings with the old version.',
       },
       {
         num: '04',
-        title: 'Hold URL and markup continuity',
+        title: 'Keep URLs and page structure the same',
         body:
-          'Same URLs where possible, and a deliberate diff of canonical tags, internal linking, headings and structured data against the old template. On a headless move the markup changes even when the address does not.',
+          'We compare canonicals, links, headings and structured data with the old page before it goes live.',
       },
       {
         num: '05',
-        title: 'Proceed template by template, with a way back',
+        title: 'Carry on, one type at a time',
         body:
-          'Each move is small enough to reverse by changing a route. The migration finishes because no single step is ever large enough to be worth stopping for.',
+          'Each step can be reversed by changing a route.',
       },
     ],
 
@@ -556,14 +556,14 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'A migration that can be stopped',
+        label: 'You can stop at any point',
         body:
-          'The most valuable property of an incremental move is that stopping is a legitimate outcome at every point. A store that has moved three templates and decided the rest are not worth it has succeeded, not failed.',
+          'If three page types are enough, you can leave the rest on the theme.',
       },
       {
-        label: 'Evidence per template, not per project',
+        label: 'Results for each step',
         body:
-          'Because each move is measured against the template it replaced, the business finds out whether headless is paying while it still has the option to change its mind.',
+          'You can see whether headless is helping while you can still change your mind.',
       },
     ],
     outcomesNote:
@@ -572,28 +572,28 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Can we migrate to headless without a big-bang launch?',
-        a: 'Yes, and it is the approach worth defaulting to. An edge router or proxy on the same domain sends chosen paths to the new storefront while the theme continues to serve everything else, so templates move one at a time and each move is reversible by changing a route.',
+        a: 'Yes. A router on your domain sends some pages to the new storefront while the theme serves the rest. Each page type moves separately and can be moved back.',
       },
       {
         q: 'Which template should move first?',
-        a: 'Usually a content or collection template rather than the product page. It is real enough to prove the rendering, caching and analytics model, and low enough in revenue that a problem is a lesson rather than an incident.',
+        a: 'Usually a content or category page. It is a real test of speed, caching and analytics, with less at stake than a product page.',
       },
       {
         q: 'Will a headless migration affect SEO if the URLs stay the same?',
-        a: 'It can, because the markup changes even when the address does not. Canonical tags, internal linking, heading structure and structured data are all regenerated by the new templates, so each moved template needs an explicit diff against the one it replaced rather than an assumption of parity.',
+        a: 'It can, because the new templates produce different code. Compare canonicals, internal links, headings and structured data with the old page before each move.',
       },
       {
         q: 'What usually gets forgotten?',
-        a: 'Everything third-party that lived in the theme: analytics and consent, reviews, on-site search, personalisation and A/B tooling. Each has to be reimplemented in the new storefront, and the ones nobody inventoried are found by the marketing team after launch.',
+        a: 'Third-party tools that lived in the theme: analytics, consent, reviews, search and A/B testing. List them before you start.',
       },
       {
         q: 'Can we change commerce platform at the same time?',
-        a: 'It is possible and it is the combination most likely to go wrong, because when traffic or conversion drops there is no way to attribute it. Sequencing the two, in either order, costs more calendar time and far less risk.',
+        a: 'You can, but it is risky. If traffic or sales fall, you will not know which change caused it. Doing one after the other takes longer and is much safer.',
       },
     ],
 
     cases: ['fashion-d2c'],
-    casesNote: 'A headless storefront built over an API boundary rather than inside a platform theme.',
+    casesNote: 'A headless storefront connected to its platform through an API.',
     posts: ['shopify-headless-nextjs-guide', 'magento2-pwa-studio-headless'],
 
     related: [
@@ -676,7 +676,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This is work on a storefront that already exists. If the rendering model was never designed, the fix is structural rather than incremental, and tuning around it will not hold.',
+        'This page is about improving a storefront you already have. If it was built without a caching plan, see headless architecture first.',
       href: '/headless-commerce/architecture/',
       label: 'Headless architecture, when the rendering model is the problem',
     },
@@ -685,55 +685,55 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'The headless build is slower than the theme it replaced',
         impact:
-          'The central promise of the project is visibly unmet, which puts every future front-end investment under suspicion. It is nearly always a rendering and caching decision rather than a framework limit.',
+          'People start to doubt the whole project. The cause is usually how pages are built and cached.',
       },
       {
-        symptom: 'Nobody measures the cache hit rate',
+        symptom: 'Nobody measures how often the cache is used',
         impact:
-          'The team optimises what it can see, which is bundle size and images, while most of the latency sits in requests that missed the cache and were built from scratch.',
+          'The team works on images and scripts while most of the delay comes from pages built from scratch.',
       },
       {
-        symptom: 'GraphQL returns far more than the page renders',
+        symptom: 'Queries ask for too much data',
         impact:
-          'Every request pays for fields nothing displays, on the storefront and on the commerce platform behind it. It is invisible in the browser and expensive at both ends.',
+          'Both the storefront and the platform do extra work, and you cannot see it in the browser.',
       },
       {
-        symptom: 'The bundle grew every sprint',
+        symptom: 'The JavaScript keeps growing',
         impact:
-          'No budget, no owner, and a date-formatting library shipped three times. Interaction latency degrades gradually enough that nobody can point at the release that caused it.',
+          'Nobody owns the total, and the same kind of library gets added more than once.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Measure the field, by template',
+        title: 'Measure real visitors',
         body:
-          'Real user data segmented by template and device, alongside cache hit rate and server response. A single site-wide score hides which template is losing the money.',
+          'By page type and device, together with server response and how often the cache is used.',
       },
       {
         num: '02',
-        title: 'Move templates into the right rendering tier',
+        title: 'Cache more pages',
         body:
-          'Anything rendering per request that could be cached and revalidated on a commerce event gets moved. This is where most of the recoverable time is and it is usually a configuration decision rather than a rewrite.',
+          'Pages built for every visitor are moved to the cache where they can be. It is usually a settings change.',
       },
       {
         num: '03',
-        title: 'Cut the query to the template',
+        title: 'Trim the queries',
         body:
-          'Query shape driven by what the page renders, not by the platform schema. Over-fetching is the standard headless performance failure and fixing it improves the storefront and the commerce backend at the same time.',
+          'Each page asks only for what it shows.',
       },
       {
         num: '04',
-        title: 'Put a budget on the bundle',
+        title: 'Set a JavaScript limit',
         body:
-          'Route-level budgets enforced in the pipeline, duplicate libraries removed, and anything that can be server-rendered kept off the client. A budget nobody enforces is a preference.',
+          'Checked automatically on every release, with duplicate libraries removed.',
       },
       {
         num: '05',
-        title: 'Then images, fonts and stability',
+        title: 'Then images and fonts',
         body:
-          'Sizing, format, preloading the LCP element and eliminating layout shift. Real, and it arrives after the response, so it belongs after the response work rather than before it.',
+          'Sizes, formats, loading order and a layout that does not jump.',
       },
     ],
 
@@ -758,14 +758,14 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'The storefront finally does what it was built for',
+        label: 'The speed you built it for',
         body:
-          'When a decoupled front end underperforms the theme it replaced, the project has not delivered its central argument. Moving templates into the right rendering tier is usually what closes that gap, and it is rarely a rewrite.',
+          'Better caching usually closes the gap with the old theme, without a rewrite.',
       },
       {
-        label: 'A budget that outlives the engagement',
+        label: 'Limits that keep it fast',
         body:
-          'Bundle budgets in the pipeline and cache hit rate on a dashboard are what stop the next six months of features quietly undoing this work. Performance without a guard rail is a one-off.',
+          'Checks on every release stop new features from slowing it down again.',
       },
     ],
     outcomesNote:
@@ -774,28 +774,28 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Why is our headless storefront slower than the old theme?',
-        a: 'Almost always because too much renders per request. A cached page served from the edge beats a theme comfortably; a page rendered on demand against a slow GraphQL query does not. The fix is moving templates into a cached tier with invalidation driven by commerce events, and it is usually configuration rather than a rewrite.',
+        a: 'Usually because too many pages are built for every visitor. Cached pages are much faster. Moving pages to the cache, and refreshing them when data changes, normally fixes it without a rebuild.',
       },
       {
         q: 'What should we measure on a headless storefront?',
-        a: 'Cache hit rate and server response first, then Core Web Vitals from field data segmented by template. Lab scores are useful for regression checks and poor for finding out where the money is going, because they do not tell you how often you missed the cache.',
+        a: 'Start with how often the cache is used and how fast the server responds. Then look at Core Web Vitals from real visitors for each page type.',
       },
       {
         q: 'How much does GraphQL over-fetching actually cost?',
-        a: 'More than it looks, because it is paid at both ends: the storefront waits longer and the commerce platform does more work per request. It is invisible in the browser, which is why it survives so long, and it is found by comparing what a query returns against what the template renders.',
+        a: 'You pay twice: the visitor waits longer and your platform does more work. To find it, compare what each query returns with what the page shows.',
       },
       {
         q: 'Is bundle size still a problem with modern frameworks?',
-        a: 'Yes, mainly for interaction latency rather than initial paint. Server components and streaming reduce how much has to ship, but nothing prevents a team adding libraries every sprint. Route-level budgets enforced in the pipeline are what actually hold the line.',
+        a: 'Yes, mostly for how quickly the page reacts to a tap. Newer frameworks help, but libraries still get added. A limit checked on every release keeps it under control.',
       },
       {
         q: 'Can this be fixed without rebuilding?',
-        a: 'Usually. Rendering tiers, query shape and bundle budgets are all changeable in place. The exception is a storefront with no coherent rendering model at all, where tuning around the structure does not hold and the fix is architectural.',
+        a: 'Usually, yes. Caching, queries and JavaScript can all be fixed in place. If the storefront was built with no caching plan at all, it may need deeper changes.',
       },
     ],
 
     cases: ['fashion-d2c'],
-    casesNote: 'A headless storefront where the rendering and caching strategy, rather than the framework, decided the result.',
+    casesNote: 'A headless storefront where caching and page loading decided the result.',
     posts: ['shopify-headless-nextjs-guide', 'magento2-pwa-studio-headless', 'cro-double-conversion'],
 
     related: [

@@ -1,8 +1,8 @@
       <h2>Why Go Headless with Shopify?</h2>
-      <p>Shopify's default Liquid themes are excellent for most stores. But as brands grow, they hit limitations: slow page transitions, rigid layout constraints, inability to share components across channels. <a href="/headless-commerce/">Going headless</a> solves this: <a href="/shopify/">Shopify</a> becomes the commerce backend (inventory, orders, payments), and Next.js becomes the frontend you fully control.</p>
-      <p>The result: 90+ Core Web Vitals, instant page transitions, and a React component library you own completely.</p>
+      <p>Shopify themes are a good choice for most stores. Some brands need more: their own design system, content from several sources, or a storefront that can be released separately. With <a href="/headless-commerce/">headless commerce</a>, <a href="/shopify/">Shopify</a> looks after products, orders and payments, and Next.js shows the storefront.</p>
+      <p>You get full control of the frontend, and you also have to maintain it. If you only want a faster store, improve the theme first.</p>
       <h2>Architecture Decision: Hydrogen 2.0 vs Custom Next.js</h2>
-      <p>This is the decision the rest of the build inherits, and it is worth taking slowly. The wider case for <a href="/nextjs/">Next.js as a commerce storefront</a>, and what it costs to own afterwards, sits alongside this. The framework choice matters less than the rendering and caching model behind it, which is the part of <a href="/headless-commerce/architecture/">headless architecture</a> that decides whether the storefront ends up faster than the theme it replaced.</p>
+      <p>Think about who will look after the storefront in two years. You can read more about <a href="/nextjs/">Next.js for eCommerce</a> and what it costs to run. Whichever you choose, caching has the biggest effect on speed, so plan it as part of your <a href="/headless-commerce/architecture/">headless architecture</a>.</p>
       <h3>Hydrogen 2.0 (Remix-based)</h3>
       <ul>
         <li>Shopify's official headless framework: built on Remix</li>
@@ -31,7 +31,7 @@ export const shopify = createStorefrontApiClient({
   publicAccessToken: process.env.SHOPIFY_STOREFRONT_TOKEN!,
 });</code></pre>
       <h2>Product Pages with ISR</h2>
-      <p>Use Incremental Static Regeneration (ISR) for product pages: they are statically generated at build time but revalidated in the background when products change. Moving templates into this tier one at a time is also the safest way to run a <a href="/headless-commerce/migration/">migration from an existing theme</a>, because each move is small enough to measure and reverse:</p>
+      <p>With Incremental Static Regeneration (ISR), product pages are built in advance and refreshed in the background. If you are moving from a theme, you can change one page type at a time. That makes a <a href="/headless-commerce/migration/">headless migration</a> easier to measure and to reverse:</p>
       <pre><code>// app/products/[handle]/page.tsx
 export const revalidate = 3600; // revalidate every hour
 
@@ -50,10 +50,10 @@ export default async function ProductPage({ params }) {
         <li>Create cart on first item add: <code>cartCreate</code> mutation</li>
         <li>Store <code>cartId</code> in a cookie, not localStorage, so it works on server components</li>
         <li>Use optimistic updates for instant UI response on add/remove</li>
-        <li>Cart drawer as a Server Component: renders cart items SSR for performance</li>
+        <li>Load the cart in the browser, because it is different for every visitor and must not be cached</li>
       </ul>
       <h2>Checkout Redirect</h2>
-      <p>Shopify headless checkout uses a redirect: the cart's <code>checkoutUrl</code> sends users to Shopify's hosted checkout. This is intentional: Shopify's checkout handles PCI compliance, payment processing, and fraud detection.</p>
+      <p>The customer pays on Shopify’s own checkout. Your cart has a <code>checkoutUrl</code> that takes them there, and Shopify handles card security, payments and fraud checks.</p>
       <p>With Shopify Plus, you can use <strong>Checkout Extensions</strong> to customize the checkout UI (add custom fields, upsells, payment method ordering) while keeping it on Shopify's infrastructure.</p>
       <h2>SEO Best Practices</h2>
       <ul>
@@ -70,11 +70,11 @@ export default async function ProductPage({ params }) {
         <li><strong>INP &lt; 200ms</strong>: keep client-side JS lean; defer analytics scripts</li>
       </ul>
       <h2>Deployment: Vercel</h2>
-      <p>Next.js + Vercel is the natural production stack. Key config:</p>
+      <p>Vercel is the simplest place to host a Next.js storefront. The main settings are:</p>
       <ul>
-        <li>Enable Edge Runtime for product and collection pages: served from 100+ global PoPs</li>
+        <li>Cache product and collection pages at the edge, so they load quickly in every region</li>
         <li>Use Vercel's Image Optimization: <code>next/image</code> serves WebP with correct sizing automatically</li>
         <li>Environment variables: store Shopify tokens in Vercel project settings, not in code</li>
       </ul>
       <hr>
-      <p><a href="/headless-commerce/consulting/">Headless commerce consulting</a> covers making the decision before the build, and <a href="/headless-commerce/architecture/">the architecture work</a> covers carrying it out. If a storefront is already live and slower than it should be, an <a href="/ecommerce-audit/">eCommerce technical audit</a> measures it on field data first. If you want one person to own the architecture decision and the delivery, <a href="/hire/">hire Yuvraj Raulji</a> as your technology partner.</p>
+      <p>If you are still deciding, start with <a href="/headless-commerce/consulting/">headless commerce consulting</a>. If you have decided, see <a href="/headless-commerce/architecture/">headless architecture</a>. If your storefront is live and slow, an <a href="/ecommerce-audit/">eCommerce technical audit</a> will show you why. You can also <a href="/hire/">hire Yuvraj Raulji</a> to plan and build it.</p>

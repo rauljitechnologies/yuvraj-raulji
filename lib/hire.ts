@@ -81,7 +81,7 @@ export const HIRE = {
   eyebrow: 'Working directly with Yuvraj Raulji',
   h1: ['Hire Yuvraj Raulji.', 'Your Technology Partner.'],
   lede:
-    'One senior technology partner, working directly with you. The person you speak to is the person doing the work. No account manager between you and the decision, no bench behind it, and no proposal for a project you do not need.',
+    'You work directly with me, one senior technology partner. The person you speak to is the person who does the work. If you do not need a project, I will tell you.',
   cta: 'Start a Conversation',
 
   title: 'Hire an eCommerce Developer and Consultant | Yuvraj Raulji',
@@ -117,14 +117,14 @@ export const HIRE = {
   quickAnswer: {
     question: 'What does working with Yuvraj Raulji as your technology partner look like?',
     answer:
-      'Directly, and with one person rather than a team. Engagements take three shapes: technology partner, where the deliverable is a decision and the reasoning behind it; project partner, a defined piece of work with a scope and an end; and ongoing technology partner, where a platform needs someone to own it. Every engagement starts with the same conversation about what is actually in front of you, and that conversation sometimes ends with a recommendation that no project is needed.',
+      'You work with one person, directly. There are three ways to do it: advice on a decision, a project with a clear scope and end, or ongoing care for your platform. Each one starts with a conversation about your problem, and sometimes that shows you do not need a project at all.',
     bestFor: [
-      'A platform or architecture decision that is hard to reverse',
-      'A commerce problem that is costing revenue and nobody has diagnosed it',
-      'Technical leadership on a build where the decision matters',
-      'A second opinion on a proposal you cannot independently evaluate',
-      'A defined piece of work that needs to be done properly the first time',
-      'A platform that needs someone to own it technically',
+      'You need to choose a platform and it will be hard to change later',
+      'Your store is losing sales and nobody has found the cause',
+      'You need someone senior to guide the technical side of a build',
+      'You want a second opinion on a proposal',
+      'You have a clear piece of work to get done',
+      'Your platform needs someone to look after it',
     ],
   },
 
@@ -137,21 +137,21 @@ export const HIRE = {
    * paragraph, which is why it is not hidden behind a euphemism.
    */
   notThis: {
-    headline: ['Not an agency.', 'Not a team.'],
+    headline: ['One person.', 'Not an agency.'],
     body:
-      'There is no bench behind this, no account manager to brief, and no delivery team to manage. If you need four people starting Monday, a managed delivery operation, or a supplier who will execute a specification without questioning it, this is the wrong place, and it is better to establish that before a call.',
+      'I work alone. If you need four people to start on Monday, or someone to build from a specification without asking questions, an agency will suit you better.',
     points: [
       {
-        title: 'Direct access, always',
-        body: 'You work with the person doing the work. There is no account manager between you and the person responsible for the outcome.',
+        title: 'You talk to me',
+        body: 'There is no account manager. The person doing the work is the person you speak to.',
       },
       {
-        title: 'Independent technology advice',
-        body: 'No platform partnership, no reseller margin. Technology recommendations based on what the business needs, not on what the supplier is positioned to deliver.',
+        title: 'Independent advice',
+        body: 'I have no platform partnerships and earn no commission, so I recommend what suits your business.',
       },
       {
-        title: 'One point of accountability',
-        body: 'One person responsible. Not a team to brief, not a rotation between phases, not a handoff when the scope changes.',
+        title: 'One person responsible',
+        body: 'The same person is responsible from the first call to the end of the work.',
       },
     ],
   },
@@ -160,40 +160,40 @@ export const HIRE = {
     {
       num: '01',
       name: 'Technology Partner',
-      summary: 'The deliverable is a decision, with the reasoning attached.',
+      summary: 'You need to make a decision.',
       body:
-        'Platform selection, architecture review, technical due diligence, or a second opinion on a proposal. Typically a short engagement producing a written account of the current state, the decisions that need making with a recommendation on each, and an order of work. On an inherited platform the current-state document is often the part with the most immediate value, because it is the first time the whole system has been described in one place.',
+        'Choosing a platform, reviewing your setup, or checking a proposal. It is usually short, and you get a written review of where you are, a recommendation on each decision and an order of work.',
       fitsWhen: [
-        'The decision is expensive and hard to reverse',
-        'Nobody internally has made this call before',
-        'You are holding a proposal you cannot evaluate',
-        'A platform was inherited and nobody can explain it',
+        'The decision is expensive and hard to change',
+        'Nobody in your team has done this before',
+        'You have a proposal you cannot check',
+        'You took over a platform nobody can explain',
       ],
     },
     {
       num: '02',
       name: 'Project Partner',
-      summary: 'A scope, a shape and an end.',
+      summary: 'You have a clear piece of work.',
       body:
-        'A migration, a performance programme, an integration boundary, an upgrade, a build. Scoped after the problem is understood rather than before, because a scope written against a symptom is how projects end up delivering the wrong thing accurately. The service pages under each platform describe what these actually look like.',
+        'A migration, an upgrade, an integration, a speed project or a new build. We agree the scope after I understand the problem, so that you pay for the right work. The service pages show what each one includes.',
       fitsWhen: [
-        'The decision is already made and the work is real',
-        'Something has to be delivered by a date',
-        'The internal team can hold it afterwards',
-        'You want the scope argued with before it is agreed',
+        'You have decided what you need',
+        'There is a date to meet',
+        'Your team can look after it afterwards',
+        'You want the scope checked before you agree to it',
       ],
     },
     {
       num: '03',
       name: 'Ongoing Technology Partner',
-      summary: 'Somebody owns the platform.',
+      summary: 'Your platform needs someone to look after it.',
       body:
-        'Patch cadence, release discipline, monitoring, and the technical ownership most platforms are missing rather than the ticket queue most retainers sell. The stated goal is to hand it back: documentation and enough transfer that the internal team can hold it. An arrangement that makes itself indispensable is a commercial arrangement rather than a technical one.',
+        'Updates, careful releases, monitoring and technical decisions, month by month. I document everything, so your team can take over whenever you want.',
       fitsWhen: [
-        'Deploys depend on one person being available',
-        'Updates are deferred because the last one broke something',
-        'Failures are reported by customers first',
-        'There is no in-house owner and no plan to hire one',
+        'Only one person can release changes',
+        'Updates are put off because the last one broke something',
+        'Customers tell you about problems first',
+        'Nobody in your company looks after the platform',
       ],
     },
   ] as readonly EngagementModel[],
@@ -201,27 +201,27 @@ export const HIRE = {
   process: [
     {
       num: '01',
-      title: 'Describe the problem',
+      title: 'Tell me the problem',
       body:
-        'Not the project. What is actually in front of you, what it is costing, and what has already been tried. The most useful first message is the one that describes a symptom rather than requests a technology.',
+        'What is happening, what it costs you and what you have tried. You do not need to know which technology you want.',
     },
     {
       num: '02',
-      title: 'A 30-minute conversation',
+      title: 'A 30-minute call',
       body:
-        'The constraint you are hitting, the decision behind it, and what would have to be true for each option to be right. Free, and it occasionally ends with a recommendation to do nothing.',
+        'We talk about the problem and your options. It is free, and sometimes the best advice is to do nothing.',
     },
     {
       num: '03',
-      title: 'A shape, in writing',
+      title: 'A written plan',
       body:
-        'Which of the three models fits, what it would cover, and what it deliberately excludes. If none of them fits, that is said rather than worked around.',
+        'Which way of working fits, what it covers and what it leaves out. If none of them fits, I will say so.',
     },
     {
       num: '04',
-      title: 'The work, with the reasoning visible',
+      title: 'The work',
       body:
-        'Decisions documented as they are made, so the thinking survives the engagement. This is what makes it possible to hand the platform back rather than leaving a dependency behind.',
+        'I write down decisions as we make them, so your team understands the platform after I leave.',
     },
   ],
 
@@ -229,53 +229,53 @@ export const HIRE = {
     {
       label: 'Direct access',
       body:
-        'You work with the person doing the work, on every call. There is no account manager and nobody else to brief on a decision.',
+        'I am on every call and I do the work. You never have to explain a decision twice.',
     },
     {
-      label: 'Senior judgement',
+      label: 'Senior experience',
       body:
-        'Nine years from the first Magento role in 2018: multi-store catalogues, B2B approval workflows, headless commerce and AI systems. The decisions that matter are made by the person who has made them before.',
+        'Nine years in development, with Magento since 2018: multi-store catalogues, B2B approvals and headless storefronts.',
     },
     {
-      label: 'One point of accountability',
+      label: 'One person responsible',
       body:
-        'One person responsible for the outcome. Not a team, not a rotation between phases, and not a handoff when the scope changes.',
+        'The same person from start to finish, including when the scope changes.',
     },
     {
       label: 'Independent',
       body:
-        'No platform partnership, no reseller margin and no incentive to recommend one technology over another. A recommendation against a project is always available.',
+        'No platform partnerships and no commission, so I can advise you against a project if that is right for you.',
     },
   ],
 
   faqs: [
     {
       q: 'When does a business need a technology partner rather than an agency?',
-      a: 'When the problem involves judgement rather than just execution. An agency is the right choice for a defined scope of work that needs a team. A technology partner is the right choice when you need someone to help decide what to build, whether to build it, and how to sequence the work. The distinction matters most on platform decisions, architecture choices, and situations where the specification itself might be wrong.',
+      a: 'When you need help deciding what to build, whether to build it or what to do first. An agency is a good choice when the scope is clear and you need a team to deliver it.',
     },
     {
       q: 'Can you do the technical work directly, not just advise?',
-      a: 'Yes, and the work often involves hands-on technical execution. What does not happen is being placed into a team as a resource against a specification somebody else wrote, because the value here is in arguing with the specification before it is built. If you need hands on a defined backlog without that argument, an agency or a contractor is a better fit.',
+      a: 'Yes. I advise and I build. I also ask questions about the specification before work starts. If you only need extra hands for a fixed task list, a contractor or an agency may suit you better.',
     },
     {
       q: 'Do you work with agencies, or only direct?',
-      a: 'Both. Agencies engage this most often for a second opinion on an architecture, a platform decision they want checked independently, or a specialist piece of Magento work. The arrangement is the same either way, and the advice does not change because of who is paying for it.',
+      a: 'Both. Agencies usually ask for a second opinion, a platform decision or specialist Magento work. My advice is the same whoever pays for it.',
     },
     {
       q: 'What does it cost?',
-      a: 'It depends on which of the three shapes fits and what the work turns out to be, so a number before the first conversation would be a guess. What can be said is that advisory engagements are short and priced as advice rather than as a deposit against a build, which is what makes a recommendation against the build possible.',
+      a: 'It depends on the work. The pricing page lists hourly, monthly and starting project rates. After a first call you get a written scope and a figure.',
     },
     {
       q: 'How quickly can you start?',
-      a: 'Ask, because it depends on what is already running. What is worth knowing is that the first conversation does not wait on availability: if the timing does not work, it is better to say so after understanding the problem than to hold the slot and find out later it was the wrong problem.',
+      a: 'It depends on what I am working on, so please ask. We can have the first call straight away, and I will tell you if the timing does not work.',
     },
     {
       q: 'Do you build the whole thing, or advise and hand over?',
-      a: 'Either, and the honest answer depends on your team. Where there is an internal team, the better outcome is usually architecture and the difficult parts, with the rest handed over. Where there is not, a defined build makes more sense. The one arrangement deliberately avoided is becoming a permanent dependency nobody planned for.',
+      a: 'Either. If you have a team, I often do the planning and the difficult parts and hand over the rest. If you do not, I can build the whole thing. In both cases you get documentation, so you do not depend on me.',
     },
     {
       q: 'What if the platform I am on is not one you work with?',
-      a: 'Then that is said in the first conversation. The platforms on this site are the ones with a real delivery record behind them, and taking work on a platform outside that would mean charging you to learn it.',
+      a: 'I will tell you in the first conversation. I work on the platforms listed on this site, because those are the ones I have real experience with.',
     },
   ] as readonly ServiceFaq[],
 
@@ -303,11 +303,11 @@ export const HIRE = {
 export const TECH_HIRE: Record<string, TechHire> = {
   magento: {
     slug: 'magento',
-    headline: ['Hire Magento expertise,', 'not Magento headcount.'],
+    headline: ['Hire a Magento', 'specialist directly.'],
     body:
-      'Magento is the platform where hiring badly costs the most, because the decisions that matter are made in the first fortnight and are close to irreversible once real data is in. What is on offer here is one person who has made those decisions on multi-store catalogues at 500K+ SKUs, working with you directly rather than a team briefed through an account layer.',
+      'The early decisions on a Magento store are hard to change once you have data in it. I have made them on multi-store platforms with 500K+ SKUs, and you work with me directly.',
     usuallyMeans:
-      'On Magento this most often starts as a performance problem or an upgrade nobody wants to run, and turns out to be a data model or an extension decision underneath.',
+      'It often starts as a slow store or a delayed upgrade. The cause is usually the product setup or an extension.',
     routes: [
       { href: '/magento/consulting/', label: 'Magento consulting, when the decision comes first' },
       { href: '/magento/performance/', label: 'Magento performance, when the store is slow and nobody knows why' },
@@ -317,11 +317,11 @@ export const TECH_HIRE: Record<string, TechHire> = {
 
   shopify: {
     slug: 'shopify',
-    headline: ['Hire Shopify judgement,', 'not another app.'],
+    headline: ['Hire a Shopify', 'specialist directly.'],
     body:
-      'Most Shopify help is a recommendation to install something. What is useful is someone with no stake in the app store telling you which of your constraints are real, which are theme decisions, and what the platform already does that you are paying a subscription to repeat. One person, working with you directly.',
+      'I have nothing to gain from the apps you install. I will tell you which problems come from the theme, which come from apps, and what Shopify already does without paying extra.',
     usuallyMeans:
-      'On Shopify this usually begins as a speed or conversion problem and resolves into an app list nobody has owned and a theme nobody wants to touch.',
+      'It often starts as a slow store or low sales. The cause is usually too many apps and a theme nobody wants to touch.',
     routes: [
       { href: '/shopify/consulting/', label: 'Shopify consulting, for the decision behind the task' },
       { href: '/shopify/optimization/', label: 'Shopify optimisation, for speed and conversion work' },
@@ -331,11 +331,11 @@ export const TECH_HIRE: Record<string, TechHire> = {
 
   woocommerce: {
     slug: 'woocommerce',
-    headline: ['Hire someone who will', 'tell you to remove things.'],
+    headline: ['Hire a WooCommerce', 'specialist directly.'],
     body:
-      'On WooCommerce the plugin stack is the architecture, so the most valuable thing an experienced person does is decide what comes out. That is the opposite of what a supplier paid to build is incentivised to say, which is the argument for engaging one independent person rather than a delivery team.',
+      'Most WooCommerce problems come from plugins. I will tell you which ones to keep, which to remove and which to replace, and then do the work.',
     usuallyMeans:
-      'On WooCommerce this usually starts with a slow checkout or a scary update, and the answer is a plugin decision rather than a rebuild.',
+      'It often starts with a slow checkout or an update nobody wants to run. The answer is usually about plugins, and seldom a rebuild.',
     routes: [
       { href: '/woocommerce/consulting/', label: 'WooCommerce consulting, including whether to stay on it' },
       { href: '/woocommerce/optimization/', label: 'WooCommerce performance, for the pages that take money' },
@@ -345,11 +345,11 @@ export const TECH_HIRE: Record<string, TechHire> = {
 
   wordpress: {
     slug: 'wordpress',
-    headline: ['Hire for the content model,', 'not the theme.'],
+    headline: ['Hire a WordPress', 'specialist directly.'],
     body:
-      'WordPress is easy to start badly, and nearly every expensive WordPress problem traces back to a content model nobody designed. Engaging one person who will spend the first week on structure rather than on visuals is what separates a site that lasts five years from one that gets rebuilt in three.',
+      'Expensive WordPress problems usually start with content that was never organised. I look at the structure first and the design after that, so the site is easier to look after.',
     usuallyMeans:
-      'On WordPress this usually arrives as a rebuild request and turns out to be a content model, a plugin cull and a caching fix, at a fraction of the cost.',
+      'It often starts as a request for a new site. Better structure, fewer plugins and proper caching may be enough, and cost much less.',
     routes: [
       { href: '/wordpress/consulting/', label: 'WordPress consulting, including rebuild against rescue' },
       { href: '/wordpress/optimization/', label: 'WordPress speed work, beyond installing a caching plugin' },
@@ -359,11 +359,11 @@ export const TECH_HIRE: Record<string, TechHire> = {
 
   'headless-commerce': {
     slug: 'headless-commerce',
-    headline: ['Hire someone who might', 'talk you out of it.'],
+    headline: ['Hire someone who will tell you', 'if you need headless.'],
     body:
-      'Most stores asking for headless want a faster theme, and almost nobody selling a headless build is in a position to say so. Engaging an independent person for this decision is worth it specifically because the recommendation against is available, and it is the outcome a large share of these conversations should reach.',
+      'Many stores that ask for headless want a faster theme. I can build either one, so I will tell you which makes sense for you.',
     usuallyMeans:
-      'On headless this usually starts as a performance brief and resolves into a question about whether your release cycle is genuinely the bottleneck.',
+      'It often starts with a slow storefront. The real question is whether platform releases are holding you back.',
     routes: [
       { href: '/headless-commerce/consulting/', label: 'Headless consulting, for whether it would pay at all' },
       { href: '/headless-commerce/architecture/', label: 'Headless architecture, once the decision is made' },
@@ -373,11 +373,11 @@ export const TECH_HIRE: Record<string, TechHire> = {
 
   'ai-commerce': {
     slug: 'ai-commerce',
-    headline: ['Hire for the boring half', 'of AI commerce.'],
+    headline: ['Hire help with', 'practical AI commerce.'],
     body:
-      'The useful AI work on a commerce platform is catalogue enrichment with human review, retrieval-based search and operations automation, wired into a platform already carrying order volume. That is unglamorous, and it is the half that survives contact with a real catalogue. No AI engagement on this record has a published measured outcome, and that is said here rather than hidden.',
+      'I work on product data, search and automation, connected to the platform you already use. I do not have an AI project with a published result yet, and I will tell you that on the first call too.',
     usuallyMeans:
-      'This usually starts as an AI request and becomes a data quality question, because a model amplifies the catalogue it is given.',
+      'It often starts as an AI idea and turns into work on product data, because AI needs good data to work with.',
     routes: [
       { href: '/ai-commerce/', label: 'AI commerce, and where it pays on a live catalogue' },
       { href: '/ai-search/', label: 'AI and semantic search, when search is the leak' },
@@ -387,11 +387,11 @@ export const TECH_HIRE: Record<string, TechHire> = {
 
   'ai-search': {
     slug: 'ai-search',
-    headline: ['Hire for search that', 'understands the question.'],
+    headline: ['Hire help with search', 'that understands customers.'],
     body:
-      'On-site search is where customers who have already decided to buy go missing, and it is the least watched surface on most stores. Engaging one person for this means the search work and the catalogue work are done by the same person, which matters because thin product data produces confident, thin results whatever the search technology.',
+      'People who use your search often know what they want. I work on the search and the product data together, because one does not work well without the other.',
     usuallyMeans:
-      'This usually starts as a search complaint and turns into a catalogue attribute problem, which is a merchandising decision rather than a search one.',
+      'It often starts as a complaint about search. The cause is usually missing product details.',
     routes: [
       { href: '/ai-search/', label: 'AI search and GEO, and what is still speculation' },
       { href: '/shopify/optimization/', label: 'Shopify optimisation, where search sessions convert hardest' },
@@ -401,11 +401,11 @@ export const TECH_HIRE: Record<string, TechHire> = {
 
   'ai-automation': {
     slug: 'ai-automation',
-    headline: ['Hire someone who asks', 'whether the process should exist.'],
+    headline: ['Hire someone who checks', 'the process first.'],
     body:
-      'Automating a process nobody has fixed gets you the same bad outcome faster. The work worth paying for starts by deciding which steps should be removed rather than automated, and that is a judgement call rather than a build. One person, with the process conversation and the implementation in the same head.',
+      'Before anything is automated, I check which steps you still need. Then I build the automation for the rest, so you do not pay to speed up work that should stop.',
     usuallyMeans:
-      'This usually starts as an automation request and begins with a process redesign, because the first version worth trusting is deterministic rather than generative.',
+      'It often starts as a request for AI. The first version usually needs only clear rules.',
     routes: [
       { href: '/ai-automation/', label: 'AI automation, and where the human checkpoints belong' },
       { href: '/magento/integrations/', label: 'Magento B2B workflow, where the approval automation was built' },
@@ -415,11 +415,11 @@ export const TECH_HIRE: Record<string, TechHire> = {
 
   nextjs: {
     slug: 'nextjs',
-    headline: ['Hire the rendering decision,', 'not the framework.'],
+    headline: ['Hire a Next.js', 'specialist directly.'],
     body:
-      'Anyone can scaffold a Next.js storefront. What decides whether it is faster than the theme it replaced is which templates are cached, what invalidates them, and how much the GraphQL boundary is asked to return. That is judgement rather than output, and it is the part worth engaging one person for.',
+      'The speed of a Next.js storefront depends on what is cached, when it refreshes and how much data each page asks for. I plan these before building.',
     usuallyMeans:
-      'On Next.js this usually starts as a rebuild request and turns into a rendering and caching conversation, because that is what actually decides the result.',
+      'It often starts as a request to rebuild. The answer is usually in how pages are built and cached.',
     routes: [
       { href: '/headless-commerce/consulting/', label: 'Testing whether decoupling would pay at all' },
       { href: '/headless-commerce/architecture/', label: 'Headless architecture, once the decision is made' },
@@ -429,11 +429,11 @@ export const TECH_HIRE: Record<string, TechHire> = {
 
   mixpanel: {
     slug: 'mixpanel',
-    headline: ['Hire the tracking plan,', 'not the installation.'],
+    headline: ['Hire help with', 'a clean Mixpanel setup.'],
     body:
-      'Mixpanel takes an afternoon to install and about a year to stop trusting. The value is in the event schema, the identity model and the governance that keeps them true, which is unglamorous work that nobody sells because it does not demo well.',
+      'Installing Mixpanel is quick. Keeping the data right takes a plan: clear event names, correct user identity and a check before anything new is added.',
     usuallyMeans:
-      'On Mixpanel this usually starts as a reporting request and becomes an audit, because the charts are only as honest as the events behind them.',
+      'It often starts as a request for a report. First we check whether the events behind it are correct.',
     routes: [
       { href: '/mixpanel/', label: 'Mixpanel consulting, implementation and audit' },
       { href: '/expertise/ecommerce-management/', label: 'Reporting a trading decision can be made on' },
@@ -443,11 +443,11 @@ export const TECH_HIRE: Record<string, TechHire> = {
 
   'digital-transformation': {
     slug: 'digital-transformation',
-    headline: ['Hire the person who', 'will sequence it.'],
+    headline: ['Hire someone to plan', 'the right order.'],
     body:
-      'Modernisation programmes fail on ordering far more often than on technology. What an experienced independent person contributes is the sequence: what has to happen first because everything else depends on it, what can wait, and what should not be built at all. That advice is only credible from someone with no delivery contract riding on the answer.',
+      'The order of work decides a lot in these projects. I help you decide what comes first, what can wait and what you do not need.',
     usuallyMeans:
-      'This usually arrives as a replatform and becomes a phasing question, because trading has to continue while the system changes underneath it.',
+      'It often starts as a new platform. The harder part is planning the stages so you can keep trading.',
     routes: [
       { href: '/digital-transformation/', label: 'Digital transformation, and how it is sequenced' },
       { href: '/expertise/ecommerce-consulting/', label: 'eCommerce consulting, for the platform decision inside it' },

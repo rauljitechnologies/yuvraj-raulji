@@ -59,31 +59,31 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page is the thinking, not the build. If the decision is already made and the work is a faster storefront or a better converting one, that is delivery and it has its own page.',
+        'This page is about advice. If you already know you need a faster store or more sales, see the optimisation page.',
       href: '/shopify/optimization/',
       label: 'Shopify store optimisation, for speed and conversion work',
     },
 
     problems: [
       {
-        symptom: 'The app bill is bigger than the development budget',
+        symptom: 'You spend more on apps than on development',
         impact:
-          'Fifteen subscriptions, several doing the same job, two of them injecting scripts into every page. The monthly cost is visible; the performance cost and the upgrade risk are not, and both are usually larger.',
+          'Several apps do the same job and some load scripts on every page, so you pay in speed as well as money.',
       },
       {
         symptom: 'Nobody can say whether Plus is worth it',
         impact:
-          'The decision gets made on revenue thresholds and sales conversations rather than on which Plus capabilities the business would actually use. Paid for and unused, it is the most expensive line item on the stack.',
+          'People decide by revenue or after a sales call. If you do not use its features, Plus is an expensive upgrade.',
       },
       {
-        symptom: 'The theme cannot take another change',
+        symptom: 'Nobody wants to touch the theme',
         impact:
-          'Four agencies have touched it, sections are duplicated, and every change carries a risk nobody can size. Teams respond by not changing it, which quietly ends merchandising as a practice.',
+          'Several agencies have worked on it and sections are duplicated, so your team stops making changes.',
       },
       {
-        symptom: 'Shopify is being blamed for a business problem',
+        symptom: 'Shopify gets the blame',
         impact:
-          'Replatforming is proposed as the answer to something the platform is not causing. It is an expensive way to discover the constraint was the catalogue data, the pricing model or the operation behind it.',
+          'Someone suggests changing platform when the real problem is product data, pricing or operations.',
       },
     ],
 
@@ -92,31 +92,31 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
         num: '01',
         title: 'Understand the business first',
         body:
-          'What is actually being sold, to whom, at what margin, and which parts of the operation the storefront is carrying. Shopify decisions look technical and are almost always commercial underneath.',
+          'What you sell, to whom, at what margin, and what the store has to handle.',
       },
       {
         num: '02',
-        title: 'Read the current stack',
+        title: 'Review the current setup',
         body:
-          'Theme, sections, apps, scripts, integrations and the checkout customisations. The app list on its own usually explains most of the performance and half the maintenance cost.',
+          'Theme, sections, apps, scripts, integrations and checkout changes. The app list often explains most of the speed problems.',
       },
       {
         num: '03',
-        title: 'Separate platform limits from build decisions',
+        title: 'Separate Shopify limits from theme problems',
         body:
-          'A surprising share of what gets described as a Shopify limitation is a theme decision or an app working around another app. Only the genuine limits should be part of a replatform argument.',
+          'Many things people call Shopify limits come from the theme or an app, and can be fixed without moving.',
       },
       {
         num: '04',
-        title: 'Test the Plus and headless questions honestly',
+        title: 'Check Plus and headless',
         body:
-          'Both get proposed for problems they do not fix. Plus is worth it for specific capabilities, and headless pays when the storefront release cycle is genuinely the bottleneck. When they are not, saying so is the job.',
+          'I compare what each one adds with what you need. If you do not need it, I say so.',
       },
       {
         num: '05',
-        title: 'Sequence what is left',
+        title: 'Put the work in order',
         body:
-          'What unblocks the rest, what can wait, and what should be removed rather than improved. The output is an order of work with the reasoning attached, not a backlog.',
+          'What to do first, what can wait and what to remove, with the reasons.',
       },
     ],
 
@@ -141,14 +141,14 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'A shorter app list, and a cheaper one',
+        label: 'Fewer apps and a smaller bill',
         body:
-          'App consolidation is usually the fastest return available on a mature Shopify store, because it removes a monthly cost, a set of injected scripts and a maintenance dependency in one decision. It is also the one nobody is incentivised to recommend.',
+          'Removing overlapping apps cuts a monthly cost and speeds up the store at the same time.',
       },
       {
-        label: 'The decision not to replatform',
+        label: 'Staying where you are',
         body:
-          'Some of these conversations end with a recommendation to stay where you are and fix something smaller. That is a legitimate result and it is cheaper than the alternative, which is why the engagement is priced as advice rather than as a deposit against a build.',
+          'Sometimes the best advice is to keep your setup and fix something smaller. That costs much less than moving.',
       },
     ],
     outcomesNote:
@@ -157,28 +157,28 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Is Shopify Plus worth the upgrade?',
-        a: 'It depends on whether you would use what it adds: checkout extensibility, scripts and functions, Launchpad, expanded API limits, multiple storefronts and B2B. A business hitting none of those is buying a support tier at a premium price. The honest test is to list the specific things you cannot do today and check how many Plus actually unlocks.',
+        a: 'It is, if you will use what it adds: checkout changes, Functions, Launchpad, higher API limits, extra stores and B2B. List what you cannot do today and count how many of those Plus solves.',
       },
       {
         q: 'How do I know if my Shopify theme should be rebuilt?',
-        a: 'The signal is not how it looks, it is whether the team has stopped changing it. When merchandising avoids the theme because nobody can size the risk of a change, the theme has already failed, and patching it costs more over a year than replacing it.',
+        a: 'When your team avoids changing it because something might break. At that point, patching it for another year usually costs more than replacing it.',
       },
       {
         q: 'Should we go headless on Shopify?',
-        a: 'Only if the storefront release cycle is genuinely your bottleneck. Headless decouples the front end from the commerce release, which is an organisational gain rather than an automatic performance one. Most stores asking for it want a faster theme, and get it for a fraction of the cost and the ongoing complexity.',
+        a: 'Only if your storefront changes are held up by platform releases. Most stores that ask for headless want a faster theme, which costs much less.',
       },
       {
         q: 'Can you review a Shopify agency proposal?',
-        a: 'Yes, and it is a common reason people get in touch. What is worth checking is rarely the price. It is whether the proposal has an opinion about the app list, whether it distinguishes platform limits from theme decisions, and what it is quietly leaving out.',
+        a: 'Yes. I check whether it covers your app list, whether it separates Shopify limits from theme problems, and what it leaves out.',
       },
       {
         q: 'When is Shopify the wrong platform?',
-        a: 'When the pricing logic, the approval structure or the catalogue complexity genuinely cannot be expressed in a hosted checkout. That is a real boundary and it is narrower than most replatforming conversations assume, so it is worth testing carefully before acting on it.',
+        a: 'When your pricing, approvals or catalogue cannot work with a hosted checkout. That is less common than people think, so test it before you decide to move.',
       },
     ],
 
     cases: ['plant-store', 'sports-nutrition'],
-    casesNote: 'Two Shopify builds from the record, both D2C catalogues where the checkout and the product page carried the result.',
+    casesNote: 'Two D2C stores on Shopify where the product page and checkout mattered most.',
     posts: ['shopify-plus-vs-magento2-2026', 'cro-double-conversion'],
 
     related: [
@@ -266,7 +266,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page is about arriving on Shopify. If you are moving in the other direction, off Shopify because the pricing or approval logic no longer fits a hosted checkout, that is a different job with a different risk profile.',
+        'This page is about moving to Shopify. If you are leaving Shopify because your pricing or approvals no longer fit, see the Magento migration page.',
       href: '/magento/migration/',
       label: 'Magento migration, for a move towards catalogue and workflow complexity',
     },
@@ -275,55 +275,55 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'The catalogue does not fit the variant model',
         impact:
-          'Shopify caps options per product and models everything through variants and metafields. A catalogue built on a richer attribute system has to be remodelled, and doing it during the import rather than before produces a store that cannot be merchandised.',
+          'Shopify limits the options per product and uses variants and metafields. If this is not planned before the import, your team ends up with products they cannot manage.',
       },
       {
-        symptom: 'URLs change shape whether you want them to or not',
+        symptom: 'Your URLs will change',
         impact:
-          'Shopify enforces its own path structure for products and collections, so every ranking URL moves. Without a complete redirect map built from real search data, the traffic loss shows up four weeks after a launch everyone called successful.',
+          'Shopify sets its own paths for products and collections. Any page without a redirect loses its search traffic a few weeks later.',
       },
       {
-        symptom: 'The customisations have nowhere to go',
+        symptom: 'Custom features have no direct home',
         impact:
-          'Logic that lived in platform code has to become an app, a Function, or be dropped. Rebuilding all of it on day one is how a migration doubles in cost, and most of it turns out not to be missed.',
+          'Each one becomes an app, a Function, or is dropped. Rebuilding everything can double the cost, and much of it is not missed.',
       },
       {
-        symptom: 'Order and customer history is treated as optional',
+        symptom: 'Order history gets left out',
         impact:
-          'Support loses the ability to answer anything about a pre-launch order, returns break, and lifetime value reporting restarts at zero. It is cheap during the migration and expensive afterwards.',
+          'Support cannot look up old orders and your customer reports start from zero. It is cheap to include now and expensive later.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Decide what does not come',
+        title: 'Decide what stays behind',
         body:
-          'The first deliverable is a list of what is deliberately being left behind, agreed before anything moves. A migration that tries to preserve everything is a rebuild of the old platform inside the new one.',
+          'We agree this list first, so you do not rebuild the old platform inside the new one.',
       },
       {
         num: '02',
         title: 'Remodel the catalogue',
         body:
-          'Products, variants, options and metafields, structured for how the business merchandises rather than mapped one to one from the source. Metafields carry what the variant model cannot, and deciding that split early keeps it coherent.',
+          'Products, variants, options and metafields, organised for how you sell.',
       },
       {
         num: '03',
-        title: 'Build the redirect map from real data',
+        title: 'Build the redirects',
         body:
-          'Every URL with traffic or links gets a destination, taken from analytics and Search Console rather than from a crawl of the old sitemap. One hop, no chains, checked before launch rather than after.',
+          'Every URL with visits or links gets a new address, using your analytics and Search Console data. We check them before launch.',
       },
       {
         num: '04',
         title: 'Move customers and orders',
         body:
-          'Accounts, addresses and historical orders, verified by reconciliation against the source. Where the old platform held subscriptions or store credit, those need an explicit decision rather than an import.',
+          'Accounts, addresses and orders, checked against the old system. Subscriptions and store credit get their own plan.',
       },
       {
         num: '05',
-        title: 'Rehearse, then cut over',
+        title: 'Rehearse, then switch',
         body:
-          'A full rehearsal on real data, with the rollback path written down. Shopify makes the launch itself simpler than most platforms, which is exactly why it gets under-rehearsed.',
+          'A full rehearsal with your real data, and written steps for going back.',
       },
     ],
 
@@ -348,14 +348,14 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'Search visibility held through the move',
+        label: 'Search traffic kept through the move',
         body:
-          'The measure of a migration is what organic traffic does in the eight weeks after launch, not whether the site went live on the planned date. That is why the redirect map is a launch blocker here rather than a follow-up task.',
+          'I look at search traffic in the eight weeks after launch. The store does not go live until the redirects are ready.',
       },
       {
-        label: 'A smaller store than the one you left',
+        label: 'A simpler store than before',
         body:
-          'The point of moving to Shopify is usually to stop operating a platform. A migration that recreates every customisation as an app has kept the operating burden and added a subscription to it.',
+          'People move to Shopify to have less to run. If every old feature comes back as an app, you lose that benefit.',
       },
     ],
     outcomesNote:
@@ -364,28 +364,28 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Will migrating to Shopify hurt our SEO?',
-        a: 'It can, and the URL structure is the reason. Shopify imposes its own paths for products and collections, so every ranking page moves. Rankings hold when the redirect map is built from actual traffic and link data before launch and kept to one hop; they fall and stay down when the map is generated from a sitemap crawl and checked afterwards.',
+        a: 'It can, because Shopify changes your product and category URLs. Rankings are protected by redirecting every page that has visits or links, straight to its new address, before launch.',
       },
       {
         q: 'How long does a Shopify migration take?',
-        a: 'The catalogue remodelling drives the timeline, and it scales with how far the source data model sits from variants and metafields rather than with product count. A flat catalogue of ten thousand products is faster than a thousand products with a rich attribute system behind them.',
+        a: 'It depends on how different your product data is from Shopify’s model. Ten thousand simple products can be quicker than a thousand with many attributes.',
       },
       {
         q: 'Can we keep our custom checkout?',
-        a: 'Not as it exists. Checkout is Shopify\'s, which is the main thing you are buying, and customisation happens through checkout extensibility and Functions on Plus rather than through code you control. That constraint is worth testing against your actual rules before committing to the move.',
+        a: 'Not in its current form. Shopify runs the checkout, and changes are made with checkout extensions and Functions on Plus. Test your rules against that before you decide to move.',
       },
       {
         q: 'Does order history transfer?',
-        a: 'Yes, and it should be treated as a requirement. Customers, addresses and historical orders come across and are verified by reconciling values rather than counting rows. Subscriptions and store credit need a specific decision, because they usually depend on an app rather than the platform.',
+        a: 'Yes. Customers, addresses and past orders move across, and I check the values against the old system. Subscriptions and store credit usually depend on an app, so they need a separate plan.',
       },
       {
         q: 'Should we move to Shopify or stay where we are?',
-        a: 'Stay if your pricing logic, approval chains or catalogue complexity genuinely cannot be expressed in a hosted checkout. Move if you are paying to operate a platform whose flexibility you are not using. That question belongs before a migration, not during one.',
+        a: 'Stay if your pricing, approvals or catalogue will not work with a hosted checkout. Move if you are paying to run a flexible platform and not using the flexibility.',
       },
     ],
 
     cases: ['plant-store', 'sports-nutrition'],
-    casesNote: 'Two D2C catalogues on Shopify, both with checkout customisation carried through apps rather than platform code.',
+    casesNote: 'Two D2C stores on Shopify, both with checkout changes made through apps.',
     posts: ['shopify-plus-vs-magento2-2026', 'magento2-seo-technical-audit'],
 
     related: [
@@ -473,64 +473,64 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page is delivery work on a store that is staying on Shopify. If the question underneath is whether the theme should be rebuilt, whether Plus is worth it, or whether to leave the platform, that is a decision rather than a task.',
+        'This page is about improving a store that stays on Shopify. If you are wondering about a new theme, Shopify Plus or another platform, start with consulting.',
       href: '/shopify/consulting/',
       label: 'Shopify consulting, for the decision behind the work',
     },
 
     problems: [
       {
-        symptom: 'Every app added a little, and now it is a lot',
+        symptom: 'Every app adds a little weight',
         impact:
-          'Each app justified its own weight and none of them own the total. Scripts run on pages that do not need them, several apps duplicate one job, and the cumulative cost lands on the pages paid traffic arrives at.',
+          'Scripts run on pages that do not need them and several apps do the same job. Your paid visitors land on the slow result.',
       },
       {
-        symptom: 'Core Web Vitals fail in the field and pass in the lab',
+        symptom: 'Tests pass but real visitors get a slow page',
         impact:
-          'The team optimises what the tool measures rather than what a customer on a mid-range phone experiences. Google ranks on the field data, and the customer leaves on it.',
+          'The team works on a test score while customers on ordinary phones are still waiting.',
       },
       {
-        symptom: 'The page paints and then jumps',
+        symptom: 'The page jumps while loading',
         impact:
-          'Banners, app widgets and lazily loaded sections shift the layout after paint. It reads as a slow, unreliable store even when the timings are respectable, and it costs most on the tap that mattered.',
+          'Banners and app widgets push things around, so people tap the wrong button.',
       },
       {
-        symptom: 'Traffic is fine and conversion is not',
+        symptom: 'You get traffic but few orders',
         impact:
-          'The spend keeps working and the store does not convert what it brings. Speed is usually part of it and rarely all of it, and treating the two as one project is why some speed engagements deliver nothing commercially.',
+          'Speed may be part of it, but rarely all of it. The product page and cart need their own look.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Measure the field, by template',
+        title: 'Measure real visitors',
         body:
-          'Real user data segmented by device and by template, because product, collection and cart pages fail in different ways. A single site-wide score hides which page is costing the money.',
+          'Data by device and page type, because product, collection and cart pages have different problems.',
       },
       {
         num: '02',
-        title: 'Audit the app and script layer first',
+        title: 'Check apps and scripts first',
         body:
-          'What each app injects, on which pages, and whether anything still uses it. On Shopify this is where most of the recoverable time is, and removal is a stronger fix than optimisation.',
+          'What each app loads, on which pages, and whether you still need it. This is often where most of the time goes.',
       },
       {
         num: '03',
-        title: 'Cut the theme back',
+        title: 'Trim the theme',
         body:
-          'Unused sections, duplicated assets, render-blocking includes and Liquid doing work in a loop that could be done once. Theme weight is the part teams assume is fixed, and it usually is not.',
+          'Unused sections, duplicate files and slow Liquid code.',
       },
       {
         num: '04',
-        title: 'Fix the visible experience',
+        title: 'Improve what people see',
         body:
-          'Image sizing and format, the critical path, and layout stability. This is the part a customer actually perceives, and on a hosted platform it is where most of the remaining gain lives.',
+          'Image sizes, loading order and a layout that does not jump.',
       },
       {
         num: '05',
-        title: 'Then work the conversion path',
+        title: 'Then work on sales',
         body:
-          'Product page, cart and checkout entry, tested rather than assumed. Speed raises the ceiling; the conversion work is what collects it.',
+          'Product page, cart and the start of checkout, with changes tested.',
       },
     ],
 
@@ -555,14 +555,14 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'A store that stops getting slower',
+        label: 'The store stays fast',
         body:
-          'The durable outcome is not a one-off score. It is an app list somebody owns, a theme small enough to reason about, and a measurement in place so the next three releases do not quietly give the gain back.',
+          'Someone looks after the app list, the theme stays small, and monitoring shows if a release slows things down.',
       },
       {
-        label: 'Conversion measured where it is decided',
+        label: 'You can see where people leave',
         body:
-          'Instrumented at the product page, the cart and the checkout entry rather than as a single site-wide rate. A site-wide number tells you something changed; it does not tell you where or what to do next.',
+          'Tracking on the product page, cart and checkout shows which step to fix.',
       },
     ],
     outcomesNote:
@@ -571,28 +571,28 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Why is my Shopify store slow?',
-        a: 'Almost always apps, theme weight and images, in that order. Shopify runs the server side, so the platform is rarely the constraint. What is left is what the store adds on top: injected scripts on every page, sections the theme no longer renders but still ships, and images served far larger than they display.',
+        a: 'Usually apps, a heavy theme and large images, in that order. Shopify looks after the servers, so the delay normally comes from what has been added to the store.',
       },
       {
         q: 'Do Shopify apps really slow the store down?',
-        a: 'Many do, and the cost is cumulative rather than per app. An app that injects a script into every page pays that cost on every page, including the ones it does nothing on. The useful audit is not which apps are slow but which are still earning their place at all.',
+        a: 'Many do, and it adds up. An app that loads a script on every page slows all of them, including pages where it does nothing. The first question is whether you still need each app.',
       },
       {
         q: 'How much of Core Web Vitals can I control on Shopify?',
-        a: 'More than most people expect. Server response is Shopify\'s, but LCP is usually a hero image you control, CLS is almost always your own layout, and the interaction delay is usually third-party JavaScript you added. The parts you cannot change are rarely the parts failing.',
+        a: 'Quite a lot. Shopify controls the server, but you control the main image, the layout and most third-party scripts, and those cause many of the failures.',
       },
       {
         q: 'Is speed or conversion work the better investment?',
-        a: 'They are sequential rather than competing. Speed raises the ceiling and conversion work collects it, so doing conversion work on a slow store means testing variants against a constraint neither variant removes. Fix the obvious speed cost first, then test.',
+        a: 'Fix speed first, then work on conversion. Testing changes on a slow store makes the results harder to read.',
       },
       {
         q: 'Will this survive our next theme update?',
-        a: 'Only if the work goes into the theme and the app list rather than into patches around them. That is why removal is preferred over optimisation here, and why the engagement ends with monitoring rather than with a report.',
+        a: 'Yes, if the work goes into the theme and app list properly. I prefer removing things to adding patches, and I leave monitoring in place.',
       },
     ],
 
     cases: ['plant-store', 'sports-nutrition'],
-    casesNote: 'Both are D2C catalogues where the product page and the checkout carried the result rather than the homepage.',
+    casesNote: 'Two D2C stores where the product page and checkout mattered more than the homepage.',
     posts: ['cro-double-conversion', 'shopify-headless-nextjs-guide'],
 
     related: [
@@ -675,57 +675,57 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     problems: [
       {
-        symptom: 'Three apps sync the same data and disagree',
+        symptom: 'Several apps sync the same data and disagree',
         impact:
-          'Each was bought to solve one problem and none owns the whole picture. Staff learn which one to trust for which field, and that knowledge lives in people rather than in the system.',
+          'Staff learn which app to trust for which number, and nobody writes it down.',
       },
       {
         symptom: 'Stock is wrong often enough that people check manually',
         impact:
-          'Oversells, cancellations and a support routine built around distrust of the store. The manual check becomes the process and its cost is never counted, because nobody logs it as a ticket.',
+          'You get oversells and cancellations, and someone checks stock by hand every day.',
       },
       {
         symptom: 'Nobody knows a sync failed until a customer says so',
         impact:
-          'Failures are silent by default, so a stalled queue looks exactly like a quiet afternoon. By the time it surfaces, the recovery includes an apology and a reconciliation.',
+          'A stuck sync looks the same as a quiet afternoon. By the time you find out, there is a customer to apologise to.',
       },
       {
-        symptom: 'API limits are hit during the busy hour',
+        symptom: 'The sync falls behind on busy days',
         impact:
-          'Sync backs up precisely when the store is busiest, because the integration was designed for the average rather than the peak. The failure lands on the day the business spent money to create.',
+          'It was built for normal traffic, so it hits Shopify’s limits during your sale.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Name the source of truth per field',
+        title: 'Decide who owns each field',
         body:
-          'Not per system. Stock may belong to the 3PL while price belongs to Shopify and customer records belong to the CRM. Writing it down settles most of the arguments the integration would otherwise cause.',
+          'Stock may belong to the warehouse, price to Shopify and customer records to the CRM. We write it down.',
       },
       {
         num: '02',
-        title: 'Write the contract',
+        title: 'Agree the rules',
         body:
-          'Fields, direction, frequency and behaviour on failure. A contract makes the integration testable, which means a change on either side gets verified rather than discovered by a customer.',
+          'Which fields move, which way, how often, and what happens after a failure.',
       },
       {
         num: '03',
-        title: 'Build one boundary, not four apps',
+        title: 'Build one connection',
         body:
-          'Webhooks and the Admin API through a single integration layer, with retries and a dead letter path. Consolidating overlapping sync apps usually pays for the work on subscriptions alone.',
+          'Webhooks and the Admin API through a single service, with retries. It can replace several paid apps.',
       },
       {
         num: '04',
-        title: 'Design for the peak, not the average',
+        title: 'Plan for your busiest day',
         body:
-          'Shopify rate limits are generous and finite. Bulk operations, queued writes and backoff belong in the design, because the integration will be tested hardest on the day it matters most.',
+          'Bulk updates and queues keep the sync within Shopify’s limits during a sale.',
       },
       {
         num: '05',
-        title: 'Reconcile, and alert on drift',
+        title: 'Compare both sides',
         body:
-          'Scheduled comparison across the boundary with differences classified rather than dumped into a report nobody opens. It reports; it does not auto-correct, because silent correction across a boundary makes a small discrepancy large.',
+          'A regular check reports differences for a person to review. It does not correct them by itself.',
       },
     ],
 
@@ -750,14 +750,14 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'One boundary instead of several apps',
+        label: 'One connection to look after',
         body:
-          'Consolidation removes a monthly cost, a set of overlapping sync behaviours and a maintenance dependency in the same decision. On a mature store it is frequently the clearest return in the whole stack.',
+          'You drop several monthly fees and the conflicts between the apps.',
       },
       {
-        label: 'Failures that announce themselves',
+        label: 'You hear about failures quickly',
         body:
-          'The measurable change is not that syncs stop failing, because they will. It is that a failure is visible in minutes rather than being discovered by a customer, which is the difference between a task and an incident.',
+          'Every sync fails sometimes. With alerts you know within minutes, before a customer tells you.',
       },
     ],
     outcomesNote:
@@ -766,28 +766,28 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Should we use an app or build a custom Shopify integration?',
-        a: 'An app is right when your process matches what it assumes and you are happy to accept its sync model. Build when the source-of-truth rules are specific to your business, when several apps are already overlapping, or when a failure needs to be visible and recoverable on your terms rather than the vendor\'s.',
+        a: 'Use an app if your process matches how it works. Build one if your rules are specific, if several apps already overlap, or if you need to see and fix failures yourself.',
       },
       {
         q: 'How do you decide which system owns a field?',
-        a: 'By asking where the value is created and who is accountable for it being right. Stock is created by the warehouse or the 3PL. Price is usually created in the ERP or in Shopify depending on how promotions run. The test is simple: when the two disagree, whose answer would you act on?',
+        a: 'I ask where the information is created and who is responsible for it. Stock usually comes from the warehouse. If two systems disagree, whose number would you act on?',
       },
       {
         q: 'What happens when the ERP is unavailable?',
-        a: 'With a queue between the systems the store keeps trading and messages deliver when the ERP returns. Without one, an ERP maintenance window becomes a commerce incident, which is the strongest argument against direct synchronous calls between them.',
+        a: 'With a queue, your store keeps selling and the orders are sent when the ERP is back. Without one, ERP maintenance can affect your store.',
       },
       {
         q: 'Do Shopify API rate limits cause real problems?',
-        a: 'They do when an integration was designed against average volume. Bulk operations, queued writes and proper backoff handle the peak, and the peak is exactly when the integration is under the most commercial pressure, so it deserves the design attention rather than the average.',
+        a: 'They can, if the sync was built for average traffic. Bulk operations, queues and sensible retry times keep it working on busy days.',
       },
       {
         q: 'Can Shopify Flow replace a custom integration?',
-        a: 'For triggering internal actions and simple routing, often yes, and it is worth trying first. It is not a substitute for a bidirectional sync with a contract, retries and reconciliation, and using it as one produces automation nobody can debug.',
+        a: 'For simple internal steps, often yes, so try it first. It is not suited to a two-way sync with an ERP, which needs retries and regular checks.',
       },
     ],
 
     cases: ['plant-store', 'b2b-procurement'],
-    casesNote: 'A Shopify D2C store with checkout and login handled through third-party services, and a custom B2B platform where the integration boundary was the whole product.',
+    casesNote: 'A Shopify store with third-party checkout and login, and a custom B2B platform built around its integrations.',
     posts: ['ai-ecommerce-revenue-2026', 'shopify-headless-nextjs-guide'],
 
     related: [
@@ -870,64 +870,64 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This is the ongoing arrangement. A one-off engagement to make the store faster or convert better is a project with an end, and it is usually the right thing to do first.',
+        'This page is about regular care. If you want the store to be faster or sell more, that is a separate project and usually a good place to start.',
       href: '/shopify/optimization/',
       label: 'Shopify store optimisation, as a piece of work with an end',
     },
 
     problems: [
       {
-        symptom: 'Theme changes wait on whoever is available',
+        symptom: 'Theme changes wait for a free developer',
         impact:
-          'Merchandising slows to the speed of the queue, and the person who eventually makes the change is rarely the person who made the last one. The theme drifts, and nobody owns the drift.',
+          'Each change is made by whoever is available, and nobody looks after the theme as a whole.',
       },
       {
         symptom: 'The app list only ever grows',
         impact:
-          'Apps are added for a campaign and never removed. Each leaves scripts, data and permissions behind, and the store carries the cost of every experiment anyone ever ran.',
+          'Apps are added for a campaign and never removed. They leave scripts and permissions behind.',
       },
       {
         symptom: 'Integrations fail silently',
         impact:
-          'A webhook stops delivering and nothing says so. Orders, stock or customer records diverge quietly, and the discovery is a reconciliation rather than an alert.',
+          'A webhook stops and nobody is told, so orders and stock slowly stop matching.',
       },
       {
-        symptom: 'Performance gains erode after every release',
+        symptom: 'Speed slips after each release',
         impact:
-          'The store was optimised once and nothing watches it, so each release gives back a little until the work has to be paid for again from the beginning.',
+          'The store was tuned once and is not being watched, so it slowly gets slower again.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Take stock of what exists',
+        title: 'Check what you have',
         body:
-          'Theme and its history, the app list with what each one still does, integrations and their failure behaviour, and who currently holds the knowledge. On most stores this is the first accurate picture anyone has had.',
+          'Theme, apps, integrations, and who knows how they work.',
       },
       {
         num: '02',
         title: 'Make theme changes routine',
         body:
-          'A working copy, a review step and a way to publish that does not depend on one person being available. Removing that dependency is usually the highest-value week of the arrangement.',
+          'A working copy, a review step and a way to publish that does not depend on one person.',
       },
       {
         num: '03',
-        title: 'Own the app list',
+        title: 'Review the apps',
         body:
-          'Reviewed on a schedule rather than when the invoice is questioned. Anything nothing uses comes out, and anything duplicating another app gets a decision rather than a coexistence.',
+          'On a schedule. Unused apps go, and duplicates get a decision.',
       },
       {
         num: '04',
-        title: 'Monitor what actually fails',
+        title: 'Watch the parts that fail',
         body:
-          'Webhook delivery, integration drift, checkout errors and Core Web Vitals in the field. Uptime monitoring reports that Shopify is up, which was never the risk.',
+          'Webhooks, sync differences, checkout errors and Core Web Vitals.',
       },
       {
         num: '05',
-        title: 'Hand it back',
+        title: 'Leave your team in control',
         body:
-          'Documentation and enough transfer that the internal team can hold it. An arrangement that makes itself indispensable is a commercial arrangement rather than a technical one.',
+          'Documentation and training, so your team can take over if you want to.',
       },
     ],
 
@@ -952,14 +952,14 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'Changes stop being projects',
+        label: 'Changes take less planning',
         body:
-          'The practical outcome is that a merchandising change takes a day rather than a planning cycle, because the release path exists and more than one person can run it.',
+          'There is a clear way to publish and more than one person can do it.',
       },
       {
-        label: 'A store that stops accumulating',
+        label: 'The store stays tidy',
         body:
-          'Apps, scripts, tags and unused sections all grow by default. The value of a scheduled review is not any single removal, it is that the total stops rising without anyone deciding it should.',
+          'Regular reviews stop apps, scripts and unused sections from piling up.',
       },
     ],
     outcomesNote:
@@ -968,28 +968,28 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Does a Shopify store need maintenance at all?',
-        a: 'The platform does not, and that is genuinely what you are buying. The theme, the app list, the integrations and the data do, and they are what break. Stores that treat Shopify\'s reliability as covering the whole stack tend to discover the gap through a silent integration failure.',
+        a: 'Shopify looks after its platform. Your theme, apps, integrations and data still need care, and those are the parts that break.',
       },
       {
         q: 'What is the difference between maintenance and a retainer for changes?',
-        a: 'Maintenance is the work that reduces how often something goes wrong: review, monitoring and release discipline. A change retainer is capacity for things you want built. Both are reasonable to buy; buying only the second is why some stores have a monthly invoice and a monthly surprise.',
+        a: 'Maintenance is reviewing, monitoring and careful releases, so fewer things go wrong. A change retainer is time for new work. Many stores need some of each.',
       },
       {
         q: 'How often should the app list be reviewed?',
-        a: 'On a schedule rather than when someone questions the invoice, because apps are added under time pressure and removed under none. A regular review is the only mechanism that reliably takes anything out.',
+        a: 'On a regular schedule. Apps are added in a hurry and nobody goes back to remove them, so a review date helps.',
       },
       {
         q: 'Do theme updates break customisation?',
-        a: 'They can, which is why customisation belongs in sections and settings rather than scattered through templates, and why a working copy exists before an update rather than after it. A theme that cannot take an update has already stopped being maintainable.',
+        a: 'They can. That is why custom work should sit in sections and settings, and why updates are tried on a copy first.',
       },
       {
         q: 'Can you work alongside our existing agency?',
-        a: 'Yes, and it is often the sensible arrangement when the agency owns design and campaigns and what is missing is the technical ownership underneath. What matters is that one party owns the app list and the release path, rather than both assuming the other does.',
+        a: 'Yes. It works well when the agency handles design and campaigns and I look after the technical side. We agree who owns the app list and releases.',
       },
     ],
 
     cases: ['plant-store', 'sports-nutrition'],
-    casesNote: 'Both are trading D2C stores where a silent checkout or login failure costs orders rather than degrading a page.',
+    casesNote: 'Two live D2C stores where a checkout or login problem means lost orders.',
     posts: ['cro-double-conversion', 'shopify-plus-vs-magento2-2026'],
 
     related: [

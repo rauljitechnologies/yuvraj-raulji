@@ -70,64 +70,64 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page is about the site: content, templates, plugins, hosting and how the whole thing is put together. If there is a store on it and the question is the catalogue, the checkout or the commerce plugin stack, that is WooCommerce rather than WordPress.',
+        'This page is about your website: content, templates, plugins and hosting. If your question is about products or checkout, see WooCommerce consulting.',
       href: '/woocommerce/consulting/',
       label: 'WooCommerce consulting, for the store rather than the site',
     },
 
     problems: [
       {
-        symptom: 'The content has no model, only pages',
+        symptom: 'Everything is a page',
         impact:
-          'Everything is a page built in an editor, so nothing can be listed, filtered, reused or moved. Every new requirement becomes a manual rebuild, and the archive gets less useful as it grows.',
+          'Nothing can be listed, filtered or reused, so each new need means building pages by hand.',
       },
       {
-        symptom: 'The page builder became the architecture',
+        symptom: 'The page builder holds everything',
         impact:
-          'Layout, content and styling are fused in the database. Redesigning means re-entering the content, and leaving the builder is priced as a full rebuild because it effectively is one.',
+          'Content, layout and styling are stored together, so a redesign means entering the content again.',
       },
       {
-        symptom: 'Forty plugins, and nobody chose them together',
+        symptom: 'Dozens of plugins that nobody planned',
         impact:
-          'Overlapping features, abandoned authors, and a combination that defines the site\'s real behaviour. Each update is a risk nobody can size, so updates get deferred and the exposure compounds.',
+          'Features overlap, some authors have gone, and updates are put off because nobody knows what will break.',
       },
       {
         symptom: 'Nobody can say whether to rebuild or rescue',
         impact:
-          'The decision is made by whoever is most frustrated. Rebuilding a site whose problem is its content model just recreates the problem with better typography.',
+          'If the content structure is the problem, a new design will leave you with the same problem.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Start from what gets published',
+        title: 'Start with what you publish',
         body:
-          'Who publishes, how often, what kinds of thing, and what has to be reusable or listable. This is the input to the content model, and it is the step that gets replaced by a design conversation.',
+          'Who writes, how often, what types of content, and what needs to be reused.',
       },
       {
         num: '02',
-        title: 'Model the content properly',
+        title: 'Organise the content',
         body:
-          'Post types, taxonomies, fields and blocks, so content is structured data rather than markup in a database. Everything that follows, templates, search, feeds, reuse, an eventual headless front end, depends on this being right.',
+          'Post types, categories, fields and blocks. Templates, search and any future redesign depend on it.',
       },
       {
         num: '03',
-        title: 'Read the plugin stack as a system',
+        title: 'Review the plugins',
         body:
-          'What is load-bearing, what overlaps, what is abandoned, and what nothing uses. On WordPress the plugin list quietly becomes the architecture, so it deserves reviewing as one.',
+          'Which you need, which overlap, which are abandoned and which nobody uses.',
       },
       {
         num: '04',
-        title: 'Decide custom against off-the-shelf',
+        title: 'Decide what to build and what to buy',
         body:
-          'Build where the requirement is specific to the organisation; buy where it is not. A bought plugin bent into an unusual shape becomes the thing that blocks every future update.',
+          'Buy for common needs. Build only what is specific to you.',
       },
       {
         num: '05',
-        title: 'Answer rebuild or rescue directly',
+        title: 'Answer rebuild or repair',
         body:
-          'With the reasoning attached. A rescue is often possible and much cheaper, and a rebuild that does not fix the content model will produce the same site again in three years.',
+          'With the reasons. A repair is often possible and costs much less.',
       },
     ],
 
@@ -152,14 +152,14 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'A content model the site can grow into',
+        label: 'Content you can reuse',
         body:
-          'Structured content is what makes a site listable, reusable, searchable and eventually headless. It is the decision with the longest reach and the one most often skipped in favour of choosing a theme.',
+          'With a clear structure you can list it, search it and redesign the site without entering it again.',
       },
       {
-        label: 'A rescue instead of a rebuild, where that is honest',
+        label: 'A repair when that is enough',
         body:
-          'Many sites described as needing a rebuild need a content model, a plugin cull and a caching fix. That is a fraction of the cost, and recommending it is the point of independent advice.',
+          'Many sites need better structure, fewer plugins and proper caching. That costs far less than a rebuild.',
       },
     ],
     outcomesNote:
@@ -168,28 +168,28 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Should we use a page builder?',
-        a: 'For a small site with one or two editors, they earn their place. For a site that has to last, they fuse layout, content and styling in the database, which means a redesign becomes a re-entry of every page. Native blocks with a designed pattern library get most of the flexibility without that trap.',
+        a: 'They are fine for a small site with one or two editors. For a larger site, they lock content and design together, so a redesign means redoing every page. Native blocks with ready-made patterns give you most of the freedom without that.',
       },
       {
         q: 'How many plugins should a WordPress site have?',
-        a: 'The count matters less than what each does and who maintains it. Thirty well-chosen plugins can be healthier than twelve where two overlap and one has been abandoned for years. The question worth asking is which could be removed today without anyone noticing.',
+        a: 'There is no fixed number. Thirty good plugins can be healthier than twelve where two overlap and one is abandoned. Ask which ones nobody would miss.',
       },
       {
         q: 'Should we rebuild or fix what we have?',
-        a: 'Fix it if the content model is sound and the problems are performance, plugins or templates, which is more often the case than agencies suggest. Rebuild when the content is trapped in a structure that cannot be restructured, because that is the one problem a rescue cannot solve.',
+        a: 'Repair it if the content is well organised and the problems are speed, plugins or templates. Rebuild if the content is stuck in a structure that cannot be changed.',
       },
       {
         q: 'Is WordPress still a serious choice?',
-        a: 'For content-led sites and publishing operations, yes, and the cost comparison is not close. Its reputation problems come from how easy it is to assemble badly rather than from its ceiling. Built deliberately it runs large publishing operations, and it can be run headless where the front end needs its own release cycle.',
+        a: 'Yes, for content sites and publishing. Its poor reputation comes from sites that were put together badly. Planned well, it can run large publications, and it can be used headless too.',
       },
       {
         q: 'Do we need custom development or will plugins do?',
-        a: 'Plugins for anything generic, custom for anything that encodes how your organisation actually works. The failure mode is buying a plugin for a specific requirement and configuring it into a shape its author never intended, which is where the update risk comes from.',
+        a: 'Use plugins for common needs and custom code for the things that are specific to your organisation. Problems start when a plugin is forced to do something it was not made for.',
       },
     ],
 
     cases: ['manufacturing'],
-    casesNote: 'A content-led brand platform built for discovery and enquiry, which is the shape of site this work applies to.',
+    casesNote: 'A content-led brand site, built to be found and to bring in enquiries.',
     posts: ['magento2-seo-technical-audit', 'cro-double-conversion'],
 
     related: [
@@ -272,7 +272,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page covers the site: files, database, content, media, hosting and domains. If there is a WooCommerce store on it, products, orders and customers need their own plan, and doing both at once is how attribution gets lost when something goes wrong.',
+        'This page is about moving your website: files, database, content, images, hosting and domain. If you also have a WooCommerce store, its orders and customers need a separate plan.',
       href: '/woocommerce/migration/',
       label: 'WooCommerce migration, for the store data',
     },
@@ -281,55 +281,55 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'The existing redirects are lost in the move',
         impact:
-          'Years of accumulated redirects live in a plugin, a server config or an htaccess file nobody inventoried. Losing them breaks links that were already working, which is damage the migration created rather than inherited.',
+          'They sit in a plugin or a server file that nobody listed, and links that used to work now break.',
       },
       {
-        symptom: 'Media paths are hardcoded in content',
+        symptom: 'Image links point to the old address',
         impact:
-          'Absolute URLs to the old domain sit inside post content and serialised options. A naive find and replace corrupts the serialised data, and the images break in places nobody checks.',
+          'A simple find-and-replace can damage stored settings, and broken images appear where nobody looks.',
       },
       {
-        symptom: 'Content arrives as markup instead of content',
+        symptom: 'Content arrives as one block of code',
         impact:
-          'Migrating from another CMS into single blobs of HTML means nothing can be listed, filtered or restructured afterwards. The archive technically moved and stopped being an asset.',
+          'It has moved, but you cannot list it, filter it or edit it properly.',
       },
       {
-        symptom: 'The move happens without a rehearsal',
+        symptom: 'Nobody rehearsed the move',
         impact:
-          'The first time the process runs is on the live site, with DNS already changing. Anything that only fails on real data fails in front of the audience.',
+          'The first attempt is on the live site, so any problem happens in front of your visitors.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Inventory what exists, including the redirects',
+        title: 'List everything, including redirects',
         body:
-          'Content, media, users, plugins, cron jobs, and every redirect already in place across plugins, htaccess and server config. The redirect layer is the part most often discovered after it is gone.',
+          'Content, images, users, plugins, scheduled tasks and every existing redirect.',
       },
       {
         num: '02',
-        title: 'Decide the content structure on arrival',
+        title: 'Decide how content will be stored',
         body:
-          'On a move from another CMS, what becomes a post type, a taxonomy, a field or a block. Content that lands as one markup blob is content that cannot be restructured later, which quietly ends its usefulness.',
+          'If you are coming from another CMS, we choose what becomes a post, a category, a field or a block.',
       },
       {
         num: '03',
-        title: 'Handle URLs and media properly',
+        title: 'Handle URLs and images safely',
         body:
-          'Serialisation-safe replacement rather than a plain find and replace, a full redirect map where paths change, and verification that media resolves from content as well as from the library.',
+          'Links are replaced without damaging stored data, redirects are added where addresses change, and images are checked inside posts.',
       },
       {
         num: '04',
         title: 'Rehearse on real data',
         body:
-          'The whole migration, end to end, on a copy of the production database, with the result checked rather than glanced at. The live run should be a repeat.',
+          'The whole move is tried on a copy of your live database and the result is checked.',
       },
       {
         num: '05',
-        title: 'Cut over with DNS planned',
+        title: 'Switch with DNS planned',
         body:
-          'TTLs lowered ahead of time, a read-only or low-traffic window agreed, and a rollback written down. The technical move is minutes; the propagation is the part people forget to plan.',
+          'DNS times are shortened in advance, we choose a quiet period, and the steps for going back are written down.',
       },
     ],
 
@@ -354,14 +354,14 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'The archive arrives usable, not just present',
+        label: 'Content you can still work with',
         body:
-          'Content that lands as structured posts with fields and taxonomies stays listable, filterable and reusable. Content that lands as markup has technically migrated and has stopped being an asset.',
+          'Posts keep their fields and categories, so you can filter, edit and reuse them.',
       },
       {
-        label: 'Links that already worked keep working',
+        label: 'Old links keep working',
         body:
-          'Preserving the redirects that were already in place is the least glamorous part of a migration and the one whose absence is most visible afterwards, because it breaks things that were not broken before.',
+          'Existing redirects move too, so people following an old link still arrive.',
       },
     ],
     outcomesNote:
@@ -370,28 +370,28 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Will moving hosts affect our search rankings?',
-        a: 'It should not, if the URLs stay the same, the existing redirects come with you and the new host is not slower. Rankings move when redirects are lost, when media stops resolving, or when the move is combined with a redesign and nobody can tell afterwards which change caused what.',
+        a: 'It should not, if URLs stay the same, redirects move with you and the new host is at least as fast. Avoid redesigning at the same time, so that you can tell what caused any change.',
       },
       {
         q: 'What is the safest way to change domain?',
-        a: 'A complete one-hop redirect map from every old URL to its new equivalent, serialisation-safe replacement of internal links and media paths, canonicals updated, both properties verified in Search Console, and the old domain kept and redirecting rather than allowed to lapse.',
+        a: 'Redirect every old URL straight to its new one, update links, images and canonicals safely, verify both domains in Search Console, and keep the old domain active.',
       },
       {
         q: 'How long does a WordPress migration take?',
-        a: 'The copy is usually hours. The timeline is set by the inventory, the redirect work and, on a move from another CMS, deciding how content maps onto post types and fields. Content mapping is nearly always the longest part and the one that gets estimated as if it were the copy.',
+        a: 'Copying usually takes hours. Listing everything, checking redirects and organising content take longer. Coming from another CMS, the content is usually the longest part.',
       },
       {
         q: 'Can we migrate without downtime?',
-        a: 'Close to it. The site can be prepared and verified on the new host before DNS changes, with TTLs lowered in advance so propagation is short. The usual practical constraint is avoiding content changes during the window rather than the site being unavailable.',
+        a: 'Almost. The site is prepared and checked on the new host before DNS changes. The main limit is that you should not edit content during the switch.',
       },
       {
         q: 'What about the store on the same site?',
-        a: 'It needs its own plan, because products, orders and customers keep changing while a site migration is prepared. Sequencing the two is safer than combining them, since a combined move makes it impossible to attribute a problem to either.',
+        a: 'It needs its own plan, because orders keep coming in while you prepare. It is safer to move the site and the store one after the other.',
       },
     ],
 
     cases: ['manufacturing'],
-    casesNote: 'A content-led platform where the archive and its discoverability were the point of the build.',
+    casesNote: 'A content-led site where it was important that people could find the content.',
     posts: ['magento2-seo-technical-audit', 'aws-magento2-server-setup'],
 
     related: [
@@ -474,7 +474,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page covers the site: caching, database, theme, assets and hosting. Cart, checkout and account pages are excluded from page caching by design and need commerce-specific work, so they belong to the store.',
+        'This page is about your website: caching, database, theme and hosting. Cart and checkout pages need different work, which is on the WooCommerce page.',
       href: '/woocommerce/optimization/',
       label: 'WooCommerce performance, for cart and checkout',
     },
@@ -483,55 +483,55 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'There is a caching plugin and the site is still slow',
         impact:
-          'Installed and largely unconfigured, so it caches the homepage for logged-out visitors and little else. The test looks fine and the actual experience does not, which delays finding the real cause.',
+          'It is often installed and never set up, so it helps only the homepage for logged-out visitors.',
       },
       {
-        symptom: 'The options table has grown for years',
+        symptom: 'The options table is crowded',
         impact:
-          'Autoloaded options are read on every single request, and plugins add to them and rarely clean up. It is invisible in every front-end tool and it is often the largest single cost on an older site.',
+          'WordPress reads part of it on every request, and old plugins leave data behind. Speed tests do not show it.',
       },
       {
         symptom: 'Every plugin loads on every page',
         impact:
-          'Assets and queries run where they do nothing. The homepage carries the cost of a form plugin, a slider, and an analytics wrapper that only matter on three pages.',
+          'A form or slider plugin used on three pages slows down all of them.',
       },
       {
-        symptom: 'The admin is slower than the site',
+        symptom: 'The admin area is slower than the site',
         impact:
-          'Editors work around it and publishing slows down. It is also a reliable signal of database and query problems that the cache is hiding from visitors but not from the people using it.',
+          'Publishing takes longer, and it is a sign of database problems that the cache hides from visitors.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Measure the field, and measure logged in',
+        title: 'Measure visitors and editors',
         body:
-          'Real user data by template, plus the experience of an editor, who never benefits from page caching. Both matter, and only one of them shows up in the tools people usually run.',
+          'Real visitor data by page type, plus how the site feels when you are logged in.',
       },
       {
         num: '02',
-        title: 'Configure caching properly',
+        title: 'Set up caching properly',
         body:
-          'Page caching for anonymous traffic and object caching so uncached requests stop recomputing the same queries. Installed is not configured, and object caching is the layer most sites are missing entirely.',
+          'Page caching for visitors and object caching for everything else. Many sites do not have the second one.',
       },
       {
         num: '03',
         title: 'Clean the database',
         body:
-          'Autoloaded options, orphaned postmeta, accumulated transients and missing indexes on a large archive. Unglamorous, invisible to front-end tools, and frequently the biggest single gain available.',
+          'Old options, leftover data, expired entries and missing indexes.',
       },
       {
         num: '04',
-        title: 'Cut what loads on every page',
+        title: 'Load less on each page',
         body:
-          'Theme assets, plugin scripts and styles restricted to where they do something. Removal beats deferral, and on most sites there is something to remove outright.',
+          'Theme and plugin files load only where they are used, and unused ones are removed.',
       },
       {
         num: '05',
         title: 'Then images, fonts and hosting',
         body:
-          'Sizing, modern formats, font loading and layout stability, and a hosting arrangement matched to the traffic. Hosting last, because moving unoptimised work to a faster server is a monthly cost rather than a fix.',
+          'Hosting comes last, because a faster server costs more every month if the site is still doing too much.',
       },
     ],
 
@@ -556,14 +556,14 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'Fast without the cache, then cached',
+        label: 'Fast for editors too',
         body:
-          'The durable result is a site that does less work per request, so caching becomes an accelerator rather than a disguise. It is also what makes the admin and logged-in experience improve, which caching alone never does.',
+          'The site does less work on each request, so the admin area improves along with the public pages.',
       },
       {
-        label: 'Core Web Vitals measured where they count',
+        label: 'Core Web Vitals from real visitors',
         body:
-          'Field data by template rather than a lab score, so the work targets the pages real visitors arrive on and the conditions they arrive under.',
+          'Measured by page type, so we work on the pages people arrive at.',
       },
     ],
     outcomesNote:
@@ -572,28 +572,28 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Why is my WordPress site still slow with a caching plugin?',
-        a: 'Because page caching only helps anonymous visitors on cacheable pages. Logged-in users, dynamic pages and everything behind the cache still do the full work, and if that work is heavy the cache is hiding the problem rather than solving it. Object caching and database cleanup are usually what is missing.',
+        a: 'Page caching helps only logged-out visitors on pages that can be stored. Logged-in users and dynamic pages still wait for the full work. Object caching and a database clean-up are usually what is missing.',
       },
       {
         q: 'What is autoloaded options bloat?',
-        a: 'WordPress loads every option marked autoload on every single request. Plugins add to that table and frequently never clean up, so an older site can be reading a large amount of unnecessary data before it renders anything. It is invisible to front-end tools and is often the single largest cost on a mature site.',
+        a: 'WordPress loads some settings on every request. Plugins add to them and often leave them behind when removed, so an old site can read a lot of unused data each time.',
       },
       {
         q: 'Will better hosting fix it?',
-        a: 'It raises the floor and does not change the work. If the site is slow because of autoload bloat, unconditional asset loading and missing object caching, faster hardware does the same work more quickly and you pay for it every month. Fix the work first, then match the host to it.',
+        a: 'It helps a little. If the site loads too many files or settings, you pay more every month for the same work. Fix that first, then choose the hosting.',
       },
       {
         q: 'How many plugins is too many for speed?',
-        a: 'What matters is how many run on a given request. A plugin that only acts on its own template costs nothing elsewhere; one that loads scripts and queries globally costs on every page. The audit worth doing is per-page, not a count.',
+        a: 'What matters is how many run on each page. A plugin that works only on its own page costs little. One that loads everywhere slows every page.',
       },
       {
         q: 'Does speed still matter for SEO?',
-        a: 'It is a ranking input and a genuine one at the slow end, but the larger effect on a content site is usually engagement: people leave slow pages before they read them. Core Web Vitals from field data is the measure worth watching, because that is what Google uses and what visitors experience.',
+        a: 'Yes, mostly when a site is very slow. The bigger effect is that people leave slow pages before reading. Watch Core Web Vitals from real visitors, because that is what Google uses.',
       },
     ],
 
     cases: ['manufacturing'],
-    casesNote: 'A content-led platform built for discovery, where page speed and technical SEO were part of the same brief.',
+    casesNote: 'A content-led site where speed and technical SEO were part of the same project.',
     posts: ['aws-magento2-server-setup', 'magento2-seo-technical-audit'],
 
     related: [
@@ -676,64 +676,64 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page covers site data: enquiries, content, users and marketing systems. If the data crossing the boundary is products, stock, orders or invoices, that is commerce and it has different failure consequences.',
+        'This page is about website data: enquiries, content, users and marketing tools. For products, stock, orders and invoices, see WooCommerce integrations.',
       href: '/woocommerce/integrations/',
       label: 'WooCommerce integrations, for commerce data',
     },
 
     problems: [
       {
-        symptom: 'Enquiries stop arriving and nothing says so',
+        symptom: 'Enquiries stop and nobody knows',
         impact:
-          'The form still shows a thank-you page, so visitors believe they made contact and the business believes demand fell. It is the most expensive silent failure on a marketing site.',
+          'The form still says thank you, so visitors think they reached you and you think demand is down.',
       },
       {
-        symptom: 'Integration calls happen during the page request',
+        symptom: 'The form waits for another system',
         impact:
-          'A slow or unavailable third-party system makes the site slow or the submission fail. The visitor pays for an availability problem that has nothing to do with them.',
+          'If the CRM is slow or offline, your visitor waits or the form fails.',
       },
       {
-        symptom: 'One connector plugin per system',
+        symptom: 'A separate plugin for each system',
         impact:
-          'Each with its own authentication, error handling and idea of what a failure is. Nobody owns the whole picture, and the debugging path differs for every one of them.',
+          'Each has its own settings and errors, so problems take longer to find.',
       },
       {
-        symptom: 'Submissions exist only in the destination',
+        symptom: 'Enquiries are not saved on your site',
         impact:
-          'If the delivery failed, the data is gone. Storing the submission locally first costs almost nothing and is the difference between a retry and a lost enquiry.',
+          'If sending fails, the enquiry is lost. Saving a copy first prevents that.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Store first, deliver second',
+        title: 'Save first, then send',
         body:
-          'Every submission is persisted locally before any external call. This single decision converts most lost-lead incidents into a replay, and it is usually missing.',
+          'Every enquiry is stored on your site before it goes anywhere else.',
       },
       {
         num: '02',
-        title: 'Move delivery off the request',
+        title: 'Send in the background',
         body:
-          'Queued or scheduled delivery so a slow CRM never slows the site and never fails a visitor. WordPress has the scheduling primitives; the common mistake is calling out inline because it is simpler.',
+          'A slow CRM no longer affects the visitor.',
       },
       {
         num: '03',
-        title: 'Define failure and retry',
+        title: 'Plan for failure',
         body:
-          'What counts as a failure, how many retries, with what backoff, and where it goes when it finally gives up. A dead letter that a person actually sees is the part that matters.',
+          'How many times to try again, how long to wait, and who is told if it still fails.',
       },
       {
         num: '04',
-        title: 'Consolidate the connectors',
+        title: 'Use one connection',
         body:
-          'One integration layer with consistent authentication, logging and error handling instead of a plugin per system. Fewer moving parts and one debugging path rather than five.',
+          'One place for logins, logs and errors, replacing several plugins.',
       },
       {
         num: '05',
-        title: 'Alert a person, not a log',
+        title: 'Tell a person',
         body:
-          'Delivery failures and a stalled queue need to reach someone who can act. An integration that logs failures nobody reads is functionally an integration with no error handling.',
+          'Alerts go to someone who can act on them.',
       },
     ],
 
@@ -758,14 +758,14 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'Enquiries that cannot silently disappear',
+        label: 'Enquiries do not disappear',
         body:
-          'Stored locally, delivered asynchronously, retried on failure and alerted when they finally fail. On a marketing site this is the highest-value reliability work available and it is rarely in scope.',
+          'They are saved, sent, tried again if needed, and someone is told if they still do not arrive.',
       },
       {
-        label: 'One integration path instead of several',
+        label: 'One place to look',
         body:
-          'Consolidating connector plugins gives one place to authenticate, one place to log and one place to debug, which is what makes a failure a task rather than an investigation.',
+          'A single connection makes problems quicker to find and fix.',
       },
     ],
     outcomesNote:
@@ -774,28 +774,28 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Why do our form submissions not always reach the CRM?',
-        a: 'Usually because the form plugin treats sending as fire and forget: it shows the visitor a thank-you page regardless of whether the CRM accepted the submission. Storing every submission locally first and delivering it asynchronously with retries turns a lost lead into a replayable one.',
+        a: 'Many form plugins send once and show a thank-you page even if the CRM did not accept it. Saving every enquiry first and trying again after a failure solves this.',
       },
       {
         q: 'Should integrations run on WP-Cron?',
-        a: 'WP-Cron is triggered by traffic, so on a quiet site scheduled work runs late or not at all. For anything that matters, trigger it from a real system cron and treat WP-Cron as a convenience rather than a guarantee.',
+        a: 'Only for jobs that can be late. WP-Cron runs when someone visits, so on a quiet site it may not run on time. Important jobs should use the server’s own scheduler.',
       },
       {
         q: 'Plugin or custom integration?',
-        a: 'A plugin is right when it covers the whole flow and your requirements match its assumptions. Build when several connectors already overlap, when the mapping is specific to your business, or when you need failures to be visible and recoverable on your terms rather than the vendor\'s.',
+        a: 'Use a plugin if it covers everything you need. Build one if several already overlap, if your fields need special handling, or if you need to see and fix failures yourself.',
       },
       {
         q: 'Is the WordPress REST API safe to expose?',
-        a: 'It is safe when you are deliberate about it: restrict what is exposed, authenticate properly, rate limit, and do not assume default endpoints are harmless. Most problems come from leaving the surface at its default rather than from the API itself.',
+        a: 'Yes, if you set it up carefully. Limit what is public, require a login where needed, and limit how often it can be called. The default settings show more than many people realise.',
       },
       {
         q: 'How do we know an integration is still working?',
-        a: 'Monitor delivery rather than errors. A drop to zero submissions looks identical to a quiet week in a log file, so the useful alert is on the absence of expected traffic, not just on failures that were recorded.',
+        a: 'Check that data is still arriving. No enquiries at all looks the same as a quiet week, so set an alert for when the normal flow stops.',
       },
     ],
 
     cases: ['manufacturing'],
-    casesNote: 'A brand platform built for discovery and enquiry, where the enquiry path is the commercial outcome.',
+    casesNote: 'A brand site where enquiries are the main result.',
     posts: ['ai-ecommerce-revenue-2026', 'magento2-seo-technical-audit'],
 
     related: [
@@ -878,7 +878,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This is the site: core, plugins, hosting, security and backups. If there is a store on it, the update routine has to include a checkout test and the commerce plugin layer needs its own owner, which is a different arrangement.',
+        'This page is about your website: WordPress, plugins, hosting, security and backups. If you also have a store, its checkout needs testing after every update, which is on the WooCommerce page.',
       href: '/woocommerce/maintenance/',
       label: 'WooCommerce maintenance, when there is a store to protect',
     },
@@ -887,55 +887,55 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'Updates are deferred because the last one broke something',
         impact:
-          'The gap grows, the exposure compounds, and the eventual update becomes a project. WordPress is scanned constantly, so a deferred security release is a decision with a real risk attached rather than a scheduling preference.',
+          'The gap grows until updating becomes a project. WordPress sites are scanned all the time, so waiting is a real risk.',
       },
       {
-        symptom: 'Backups are scheduled and have never been restored',
+        symptom: 'Backups have never been tested',
         impact:
-          'An untested backup is a belief. The test happens during the incident, and an incomplete database dump is discovered at the worst possible moment.',
+          'You find out whether they work on the day you need one.',
       },
       {
-        symptom: 'Admin access has accumulated',
+        symptom: 'Too many people have admin access',
         impact:
-          'Old accounts, shared logins, no two-factor and a default login path being scanned continuously. Most practical WordPress exposure sits here rather than in application code, and it costs almost nothing to fix.',
+          'Old accounts, shared logins and no two-factor. This is a common way in, and cheap to fix.',
       },
       {
-        symptom: 'Nobody would notice a compromise',
+        symptom: 'Nobody would notice a hack',
         impact:
-          'Injected content and spam pages can run for months, and the usual first signal is a search engine warning or a customer. By then the cleanup includes reputation as well as files.',
+          'Spam pages can sit on a site for months until Google or a customer points them out.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Establish the current position',
+        title: 'Check what you have',
         body:
-          'Versions, plugin inventory, admin accounts, hosting, backup state and whether anything is already compromised. On inherited sites this last check is worth doing before anything else.',
+          'Versions, plugins, admin accounts, hosting, backups, and any sign that the site has already been hacked.',
       },
       {
         num: '02',
-        title: 'Set an update cadence',
+        title: 'Set an update schedule',
         body:
-          'Security releases promptly, everything else on a schedule, tested on a staging copy first. Cadence is what keeps each update small enough that nobody is tempted to defer it.',
+          'Security updates quickly, everything else regularly, always on a test copy first.',
       },
       {
         num: '03',
-        title: 'Harden the obvious surface',
+        title: 'Close the easy ways in',
         body:
-          'Two-factor on every admin account, removal of accounts nobody uses, file permissions, a login path that is not the default, and disabling file editing from the dashboard. Cheap, and it removes most of the practical exposure.',
+          'Two-factor, unused accounts removed, correct file permissions, a different login address and no file editing from the dashboard.',
       },
       {
         num: '04',
-        title: 'Make backups real',
+        title: 'Test the backups',
         body:
-          'Off-site, versioned, and restored on a schedule to prove they work. A restore rehearsal is the only thing that distinguishes a backup from a scheduled task.',
+          'Kept off the server, with older copies available, and restored on a schedule to prove they work.',
       },
       {
         num: '05',
-        title: 'Monitor what actually fails',
+        title: 'Watch the site',
         body:
-          'Uptime, PHP errors, file integrity, SSL expiry and search engine warnings, alerting a person. The point is to find a problem before it is reported from outside.',
+          'Uptime, errors, changed files, SSL expiry and search engine warnings, with alerts to a person.',
       },
     ],
 
@@ -960,14 +960,14 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'The patch gap closed, and kept closed',
+        label: 'Up to date, and kept that way',
         body:
-          'The measurable outcome is the distance between the site and current releases, and whether it stays small without anyone pushing. Nearly every compromised WordPress site was running something with a patch already available.',
+          'The clearest measure is how far your site is behind the current releases.',
       },
       {
-        label: 'A backup you have actually restored',
+        label: 'A backup you know works',
         body:
-          'The value is not in having backups, which almost everyone does. It is in having restored one recently enough to know it works, which very few have.',
+          'Because it has been restored as a test.',
       },
     ],
     outcomesNote:
@@ -976,28 +976,28 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'How often should WordPress be updated?',
-        a: 'Security releases promptly, and everything else on a regular cadence tested against a staging copy. The gap is what creates the danger: a site a month behind updates easily, and a site two years behind is a project that keeps getting postponed.',
+        a: 'Security updates quickly, and the rest regularly after testing on a copy. A site one month behind is easy to update. One two years behind is a project.',
       },
       {
         q: 'How do WordPress sites actually get hacked?',
-        a: 'Overwhelmingly through known vulnerabilities in outdated plugins and themes, and through weak or excessive admin access. Targeted attacks on custom code exist and are rare by comparison, which is why update cadence and access hardening deliver more security per hour than anything else.',
+        a: 'Mostly through old plugins and themes with known problems, and through weak admin access. Attacks on custom code are much rarer. Regular updates and good access control prevent most of it.',
       },
       {
         q: 'Is managed hosting the same as maintenance?',
-        a: 'No. Managed hosting usually covers the server, core updates and backups, which is a good foundation. It does not own your plugin list, test updates against your site, or notice that something was injected into your templates.',
+        a: 'No. It usually covers the server, updates and backups. It does not manage your plugins, test updates on your site or notice changed templates.',
       },
       {
         q: 'How do we know our backups work?',
-        a: 'By restoring one, on a schedule, into a staging environment. Until a backup has been restored it is an assumption, and the failure modes, incomplete database dumps, missing uploads, are not visible from the backup log.',
+        a: 'Restore one to a test site, on a schedule. Problems such as missing uploads or an incomplete database do not show in the backup log.',
       },
       {
         q: 'What if we already have an in-house team?',
-        a: 'Then what is often missing is the routine rather than the capability: a cadence, a staging step, a restore test and an owner for the plugin list. That can be set up and handed over rather than held indefinitely.',
+        a: 'Your team may only need a routine: an update schedule, a test copy, a backup test and someone who owns the plugin list. I can set that up and hand it over.',
       },
     ],
 
     cases: ['manufacturing'],
-    casesNote: 'A brand platform where the site is the discovery and enquiry channel, so an outage is a commercial event.',
+    casesNote: 'A brand site that brings in enquiries, so time offline costs business.',
     posts: ['aws-magento2-server-setup', 'magento2-seo-technical-audit'],
 
     related: [

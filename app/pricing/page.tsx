@@ -86,9 +86,9 @@ const LABEL =
 const STEP_FOOT: Record<string, string> = {
   '01': 'Reply within one business day',
   '02': 'Thirty minutes, no charge',
-  '03': 'Written scope, exclusions named',
-  '04': 'Trading continues throughout',
-  '05': 'Measured against the business number',
+  '03': 'Built to the written scope',
+  '04': 'Checked before it goes live',
+  '05': 'Only if you need it',
 };
 
 /**
@@ -205,8 +205,8 @@ export default function Pricing() {
             note="USD"
             body={
               <p className="m-0">
-                Three structures, not three tiers. The one that fits is the one that matches how
-                your work arrives, and <b>the first conversation costs nothing</b>.
+                Pick the one that suits how you work. If you are not sure, ask me, because
+                <b>the first conversation is free</b>.
               </p>
             }
             tiles={[
@@ -311,12 +311,12 @@ export default function Pricing() {
         <Shell>
           <Marker label="How we work" />
           <div className="mb-grid flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-            <Lines as="h2" id="process-title" lines={['Five steps,', 'in that order.']} />
+            <Lines as="h2" id="process-title" lines={['How a project', 'runs.']} />
             <Rise delay={0.14}>
               <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                The same sequence on an hourly task and an enterprise build, with the depth of each
-                step scaled to the work.{' '}
-                <InlineLink href="/how-we-work/">How an engagement runs, at length</InlineLink>.
+                Small tasks and large projects follow the same steps. Smaller ones move through them
+                faster.{' '}
+                <InlineLink href="/how-we-work/">Read more about how I work</InlineLink>.
               </p>
             </Rise>
           </div>
@@ -359,7 +359,7 @@ export default function Pricing() {
         <Shell>
           <Marker label="Questions" />
           <div className="mb-grid">
-            <Lines as="h2" id="questions-title" lines={['Straight', 'answers.']} />
+            <Lines as="h2" id="questions-title" lines={['Questions about', 'pricing.']} />
           </div>
 
           <dl className="m-0 grid gap-card p-0 lg:grid-cols-2">
@@ -389,7 +389,7 @@ export default function Pricing() {
               <div className="mt-block flex flex-wrap gap-3 sm:gap-4">
                 <ContactButton variant="primary">{PRICING.cta}</ContactButton>
                 <Btn href="/services/" variant="ghost">
-                  What I actually do
+                  See my services
                 </Btn>
               </div>
             </Rise>

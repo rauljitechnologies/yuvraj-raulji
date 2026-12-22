@@ -129,9 +129,8 @@ export default function Hire() {
             note="IST · GMT+5:30"
             body={
               <p className="m-0">
-                One senior practitioner from the first platform decision through production code
-                and post-launch measurement, with <b>no agency layer and no handover</b> between
-                the person who scopes the work and the person who builds it.
+                I plan the work, build it and check the results after launch. <b>You deal with one
+                person</b> from start to finish.
               </p>
             }
             tiles={[
@@ -211,7 +210,7 @@ export default function Hire() {
             label="How to work together"
             id="models-title"
             lines={['Three ways', 'to work together.']}
-            lede="Which one fits comes out of the first conversation. Choosing it in advance is how people end up buying a build when they needed a decision."
+            lede="You do not have to choose now. We work out which one fits on the first call."
           />
           {/* The supplied design draws this exact section as three pill-
               badged cards with the last one inverted, and that is what this
@@ -262,8 +261,8 @@ export default function Hire() {
           <Head
             label="How it starts"
             id="process-title"
-            lines={['Describe the problem,', 'not the project.']}
-            lede="The most useful first message describes a symptom rather than requesting a technology, because the technology is the last decision rather than the first."
+            lines={['Start with', 'the problem.']}
+            lede="Tell me what is going wrong. We can choose the technology later."
           />
           <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-4">
             {HIRE.process.map((step, i) => (
@@ -320,8 +319,8 @@ export default function Hire() {
           <Head
             label="Platforms"
             id="platforms-title"
-            lines={['What this is', 'hired for.']}
-            lede={`${NumberWord(platforms.length)} technologies with a real delivery record behind them. Anything outside this list would mean charging you to learn it, which is said in the first conversation rather than after.`}
+            lines={['Platforms I', 'work with.']}
+            lede={`${NumberWord(platforms.length)} areas I work in. If you need something else, I will tell you on the first call.`}
           />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
             {platforms.map(({ hire, tech }, i) => (
@@ -378,9 +377,8 @@ export default function Hire() {
           <Lines as="h2" id="next-title" lines={accentLastLine(HIRE.finalHeadline)} />
           <Rise delay={0.16} className="mt-block max-w-[62ch]">
             <p className={`m-0 ${BODY}`}>
-              Send the symptom, what it is costing and what has already been tried. Thirty
-              minutes is usually enough to name the decision underneath it, and that conversation
-              occasionally ends with me saying you do not need the project.
+              Tell me what is happening, what it costs you and what you have tried. A 30-minute call is
+              usually enough to see what to do next, even if that turns out to be nothing.
             </p>
           </Rise>
           {/* The one audience /hire/ does not serve. An agency reading this page
@@ -391,16 +389,16 @@ export default function Hire() {
               produces something they keep whether or not anything follows. */}
           <Rise delay={0.18} className="mt-block">
             <p className={`m-0 max-w-[62ch] ${BODY}`}>
-              Not ready to commit to an engagement?{' '}
+              Want to start with something smaller?{' '}
               <InlineLink href="/ecommerce-audit/">Start with a technical audit</InlineLink>, which
-              is fixed in scope and ends with a document rather than a proposal.
+              has a fixed scope and gives you a written report.
             </p>
           </Rise>
           <Rise delay={0.2} className="mt-block">
             <p className={`m-0 max-w-[62ch] ${BODY}`}>
-              Working at an agency rather than buying for your own business?{' '}
-              <InlineLink href="/agencies/">There is a separate page for that</InlineLink>, because
-              the arrangement and the commitments are different.
+              Do you work at an agency?{' '}
+              <InlineLink href="/agencies/">See the page for agencies</InlineLink>, which
+              explains how I work under your brand.
             </p>
           </Rise>
           <Rise delay={0.24} className="mt-block flex flex-wrap gap-3 sm:gap-4">

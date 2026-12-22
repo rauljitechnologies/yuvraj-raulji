@@ -107,7 +107,7 @@ export default function Agencies() {
             <Lines
               as="h2"
               id="commitments-title"
-              lines={['Four commitments,', 'before anything else.']}
+              lines={['Four promises', 'to your agency.']}
             />
           </div>
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
@@ -152,7 +152,7 @@ export default function Agencies() {
         <Shell>
           <Marker label="What I take on" />
           <div className="mb-head">
-            <Lines as="h2" id="scope-title" lines={['The parts that need', 'a decision, not a pair of hands.']} />
+            <Lines as="h2" id="scope-title" lines={['The technical work', 'I can take on.']} />
           </div>
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
             {AGENCIES.takesOn.map((t) => (
@@ -166,7 +166,7 @@ export default function Agencies() {
         <Shell>
           <Marker label="What this is not" />
           <div className="mb-head">
-            <Lines as="h2" id="not-title" lines={['Three times you should', 'hire someone else.']} />
+            <Lines as="h2" id="not-title" lines={['When someone else', 'is a better choice.']} />
           </div>
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
             {AGENCIES.notFor.map((n) => (
@@ -180,7 +180,7 @@ export default function Agencies() {
         <Shell>
           <Marker label="How it works" />
           <div className="mb-head">
-            <Lines as="h2" id="process-title" lines={['Four steps, and the second', 'is sometimes a no.']} />
+            <Lines as="h2" id="process-title" lines={['Four steps from', 'first call to delivery.']} />
           </div>
           <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-4">
             {AGENCIES.howItWorks.map((s, i) => (
@@ -204,7 +204,7 @@ export default function Agencies() {
         <Shell>
           <Marker label="Platforms" />
           <div className="mb-block">
-            <Lines as="h2" id="platforms-title" lines={['The stacks, and what', 'each one is written up as.']} />
+            <Lines as="h2" id="platforms-title" lines={['Platforms I', 'work with.']} />
           </div>
           <Rise className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-10">
             {PLATFORMS.map((p) => (
@@ -245,9 +245,8 @@ export default function Agencies() {
           />
           <Rise delay={0.16} className="mt-block max-w-[62ch]">
             <p className={`m-0 ${BODY}`}>
-              Tell me the platform, what you have committed to and where the uncertainty sits. If it
-              is not a fit I will say so on the first call, which is cheaper for both of us than
-              finding out at the halfway point.
+              Tell me the platform, what you have promised your client and what you are unsure about. If I
+              am not the right person, I will say so on the first call.
             </p>
           </Rise>
           <Rise delay={0.24} className="mt-block flex flex-wrap gap-3 sm:gap-4">

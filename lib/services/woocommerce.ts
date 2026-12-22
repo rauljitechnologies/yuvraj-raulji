@@ -76,64 +76,64 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page is about the store: catalogue, checkout, orders and the commerce plugin layer. If the question is about the site around it, the content model, the editorial workflow or the hosting, that belongs to WordPress rather than to WooCommerce.',
+        'This page is about your store: products, checkout, orders and plugins. For the website around it, such as content, editing and hosting, see WordPress consulting.',
       href: '/wordpress/consulting/',
       label: 'WordPress consulting, for the site rather than the store',
     },
 
     problems: [
       {
-        symptom: 'The store is a stack of plugins nobody chose together',
+        symptom: 'Nobody planned the plugins together',
         impact:
-          'Each was added to solve one thing and none of them were evaluated as a system. Two do the same job, one is abandoned by its author, and the combination is what actually defines your store\'s behaviour.',
+          'Each solved one problem. Now two do the same job, one has been abandoned, and together they decide how your store behaves.',
       },
       {
-        symptom: 'Every plugin update is a small risk nobody can size',
+        symptom: 'Every plugin update feels risky',
         impact:
-          'Updates get deferred, which raises the security exposure and makes the eventual update larger. The team ends up choosing between two bad options monthly.',
+          'So updates are put off, which leaves security holes open and makes the next update bigger.',
       },
       {
-        symptom: 'The catalogue has outgrown the product model',
+        symptom: 'The catalogue has outgrown the setup',
         impact:
-          'Variable products with dozens of variations, attributes used as a workaround, and admin pages that time out. WooCommerce holds this for longer than people expect and not forever.',
+          'Products have dozens of variations and admin pages time out.',
       },
       {
         symptom: 'Nobody can say whether to stay or leave',
         impact:
-          'The decision is made by whoever is most frustrated on the day. Both leaving too early and staying too long are expensive, and the difference between them is a genuine assessment rather than a mood.',
+          'The decision depends on who is most frustrated that week. Leaving too early and staying too long both cost money.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Understand what is being sold',
+        title: 'Understand what you sell',
         body:
-          'Catalogue shape, pricing rules, order volume, fulfilment and how much of the business comes through content and search. WooCommerce suits some commercial models far better than others, and this is what decides it.',
+          'Products, pricing, order volume, delivery, and how much business comes from content and search.',
       },
       {
         num: '02',
-        title: 'Read the plugin stack as a system',
+        title: 'Review the plugins',
         body:
-          'What is installed, what is still maintained, what overlaps and what nothing uses. On WooCommerce the plugin list is the architecture, so reviewing it is not housekeeping.',
+          'What is installed, what is still supported, what overlaps and what nobody uses.',
       },
       {
         num: '03',
-        title: 'Test where the strain actually is',
+        title: 'Find the real problem',
         body:
-          'Admin performance, checkout behaviour, order processing and catalogue queries under real data. Symptoms attributed to WooCommerce are frequently one plugin or one unindexed query.',
+          'I test admin, checkout, orders and queries with your data. Often the cause is one plugin or one slow query.',
       },
       {
         num: '04',
-        title: 'Answer the stay-or-leave question directly',
+        title: 'Answer whether to stay or leave',
         body:
-          'Including the answer that WooCommerce is fine and something smaller is wrong. Replatforming is the most expensive available response and it deserves evidence rather than exasperation.',
+          'Sometimes WooCommerce is fine and something smaller needs fixing. Moving is the most expensive option, so it needs good reasons.',
       },
       {
         num: '05',
-        title: 'Sequence what is worth doing',
+        title: 'Put the work in order',
         body:
-          'What to remove, what to fix, what to leave alone, in an order where each step makes the next cheaper. Removal usually leads.',
+          'What to remove, what to fix and what to leave alone. Removing things usually comes first.',
       },
     ],
 
@@ -158,14 +158,14 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'A plugin list somebody has actually decided on',
+        label: 'A plugin list you chose',
         body:
-          'On WooCommerce the plugin stack is the architecture, and most stores have never had it reviewed as one. The removals alone usually change performance, security exposure and update risk together.',
+          'Removing what you do not need can help speed, security and updates together.',
       },
       {
-        label: 'A stay-or-leave answer you can defend',
+        label: 'A clear answer on staying or leaving',
         body:
-          'With the reasoning attached, so the decision survives the next frustrating week. That is the difference between a platform decision and a platform mood.',
+          'With the reasons written down, so you can explain the decision to others.',
       },
     ],
     outcomesNote:
@@ -174,23 +174,23 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'When should a business move off WooCommerce?',
-        a: 'When the commerce logic has outgrown the plugin layer rather than when the site is slow. Complex B2B pricing, approval chains, multi-store operations or a catalogue where admin operations time out are real signals. Slowness on its own is usually hosting, a plugin, or an unindexed query, and none of those is a reason to replatform.',
+        a: 'When your pricing, approvals, number of stores or catalogue has outgrown what plugins can do. A slow store is not enough reason, because that is usually hosting, one plugin or a slow query.',
       },
       {
         q: 'How many plugins is too many?',
-        a: 'The count matters less than what they do and who maintains them. Forty well-chosen plugins can be healthier than twelve where two overlap and one has been abandoned for three years. The useful question is which ones you could remove today without anyone noticing.',
+        a: 'There is no fixed number. Forty good plugins can be healthier than twelve where two overlap and one is abandoned. Start by asking which ones nobody would miss.',
       },
       {
         q: 'Is WooCommerce suitable for a large catalogue?',
-        a: 'It holds more than its reputation suggests, and the constraint usually appears in admin operations and in variation-heavy products before it appears on the storefront. Where the catalogue is large and the pricing simple it often works well; where both are complex it stops being the cheaper option.',
+        a: 'It can handle more than people think. Problems usually appear first in the admin area and with products that have many variations. Large and simple often works well. Large and complex is harder.',
       },
       {
         q: 'Should we build a custom plugin or buy one?',
-        a: 'Buy when your requirement matches what the plugin assumes. Build when the logic is specific to your business, because a bought plugin bent into an unusual shape becomes the thing that blocks every future update.',
+        a: 'Buy one if your need matches what it does. Build one if the rules are specific to your business, because a plugin forced to do something else makes updates difficult.',
       },
       {
         q: 'Can you review a WooCommerce proposal from an agency?',
-        a: 'Yes. What is worth checking is whether it has an opinion about the existing plugin stack, whether it distinguishes a WooCommerce limit from a plugin limit, and whether anything is being rebuilt that could simply be removed.',
+        a: 'Yes. I check whether it looks at your current plugins, whether it separates WooCommerce limits from plugin limits, and whether something could be removed when it proposes a rebuild.',
       },
     ],
 
@@ -277,7 +277,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page covers moving the store. Moving the site itself, hosts, domains, or a WordPress install with no commerce on it, is a different job with different risks.',
+        'This page is about moving your store. To move a website, a host or a domain, see WordPress migration.',
       href: '/wordpress/migration/',
       label: 'WordPress migration, for the site, host or domain',
     },
@@ -286,55 +286,55 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'The content archive is treated as out of scope',
         impact:
-          'Years of posts that carry the organic traffic are left behind or moved without their URLs. On a content-led store this is usually the largest asset in the business and the one nobody put in the migration plan.',
+          'Years of articles bring in your search traffic. If they are not in the plan, that traffic is at risk.',
       },
       {
-        symptom: 'Plugin logic has nowhere to go',
+        symptom: 'Plugin features have no direct home',
         impact:
-          'Pricing rules, shipping logic and checkout behaviour live in plugins, and the destination platform expresses them differently or not at all. Rebuilding all of it on day one is how the budget doubles.',
+          'Pricing, shipping and checkout rules work differently on the new platform. Rebuilding all of them can double the budget.',
       },
       {
-        symptom: 'Variations do not survive the model change',
+        symptom: 'Variations do not fit the new platform',
         impact:
-          'A variable product with many attributes maps badly onto a platform with tighter option limits. Discovered during import rather than before it, the result is a catalogue nobody can merchandise.',
+          'Products with many options may break its limits. It is better to find that out before the import.',
       },
       {
-        symptom: 'Orders and customers are moved on faith',
+        symptom: 'Nobody checks the orders and customers',
         impact:
-          'Row counts match and values do not. Support finds out first, usually on a refund, and the reconciliation costs more than the checking would have.',
+          'The number of rows matches and the values do not. Support finds out later, often during a refund.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Inventory the whole site, not just the store',
+        title: 'List the whole site',
         body:
-          'Products and orders, but also every post, page, taxonomy and media item with traffic or links. On a WooCommerce site the content and the store are one system and only one of them tends to make it into the plan.',
+          'Products and orders, plus every post, page and image with visits or links.',
       },
       {
         num: '02',
-        title: 'Decide what the plugins become',
+        title: 'Decide what replaces each plugin',
         body:
-          'For each piece of plugin logic: rebuild, replace with a platform capability, or drop. Written down before the move, this is the decision that keeps the scope honest.',
+          'Rebuild it, use a feature of the new platform, or drop it.',
       },
       {
         num: '03',
         title: 'Remodel the catalogue for the destination',
         body:
-          'Products, variations and attributes mapped into the target model, not copied. Where the destination is more constrained, the constraints get resolved before import rather than during it.',
+          'Products, variations and attributes are planned for the new platform before the import.',
       },
       {
         num: '04',
-        title: 'Preserve URLs across both halves',
+        title: 'Keep the URLs working',
         body:
-          'A redirect map covering the content archive and the catalogue, built from real traffic and link data. On these sites the blog usually holds more inbound links than the product pages do.',
+          'Redirects cover the articles as well as the products, using your real traffic and link data.',
       },
       {
         num: '05',
-        title: 'Rehearse, reconcile, cut over',
+        title: 'Rehearse, check, switch',
         body:
-          'A full rehearsal on real data, order and customer values reconciled rather than counted, and a rollback written before the window.',
+          'A full rehearsal, order and customer values compared, and written steps for going back.',
       },
     ],
 
@@ -359,14 +359,14 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'The content survives the store move',
+        label: 'Your content comes with you',
         body:
-          'On a content-led store the editorial archive usually carries more organic traffic than the catalogue does. Treating it as in scope from the start is the single decision that most changes what a migration does to the business.',
+          'Articles and guides are part of the plan from the first day.',
       },
       {
-        label: 'A smaller plugin surface on the other side',
+        label: 'Fewer plugins afterwards',
         body:
-          'A migration is the cheapest moment to decide that some logic does not come. Carried across wholesale, the stack that made the old store unmaintainable is simply reassembled on the new one.',
+          'A move is a good time to drop features you no longer use.',
       },
     ],
     outcomesNote:
@@ -375,23 +375,23 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Will we lose our blog traffic if we move the store?',
-        a: 'Only if the migration is scoped as a store move. On content-led WooCommerce sites the editorial archive typically carries a large share of the organic traffic and most of the inbound links, so it belongs in the inventory and the redirect map from the first day rather than being handled afterwards.',
+        a: 'Not if the articles are part of the migration. They need to be in the plan and the redirects from the start, because they often bring in much of the traffic and most of the links.',
       },
       {
         q: 'Can we keep WordPress and move only the store?',
-        a: 'Yes, and it is a common and sensible arrangement: WordPress continues to serve content while commerce moves to a hosted platform, joined by a headless storefront or by subdomain. It keeps the editorial asset intact and removes the plugin-layer commerce burden.',
+        a: 'Yes, and it often makes sense. WordPress keeps the content and the store moves to a hosted platform, connected through a subdomain or a headless storefront.',
       },
       {
         q: 'How do WooCommerce variable products migrate?',
-        a: 'Variations map cleanly where the destination model is at least as expressive and awkwardly where it is not, which is the usual direction of travel. The mapping decision belongs before the import, because a catalogue that technically imported but cannot be merchandised is the expensive failure here.',
+        a: 'They move easily if the new platform supports as many options, and need planning if it does not. We decide how each product type will work before importing.',
       },
       {
         q: 'What happens to our custom plugin logic?',
-        a: 'Each piece gets a decision: rebuild it, replace it with a platform capability, or drop it. Most stores find a meaningful share of it is no longer used, and a migration is the cheapest moment there will ever be to find that out.',
+        a: 'For each feature we decide whether to rebuild it, replace it or drop it. Most stores find that some of it is no longer used.',
       },
       {
         q: 'Is it safe to migrate a store that is trading?',
-        a: 'Yes, with a rehearsal on real data and a cutover window rather than a live edit. What makes it safe is that the cutover repeats something that has already worked, rather than being the first attempt.',
+        a: 'Yes. We rehearse with real data first, then switch during an agreed window while the old store is still available to go back to.',
       },
     ],
 
@@ -478,7 +478,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page is about the commerce paths: cart, checkout, account, product and the queries behind them. General site speed, page caching, hosting, templates and assets across a whole WordPress install, belongs to the site rather than the store.',
+        'This page is about the cart, checkout, account and product pages. For the speed of your whole website, see WordPress speed optimisation.',
       href: '/wordpress/optimization/',
       label: 'WordPress speed optimisation, for the site as a whole',
     },
@@ -487,55 +487,55 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'The homepage is fast and the cart is not',
         impact:
-          'Page caching covers everything except the pages that take money. The reported site speed looks healthy while the commercial pages are the slowest on the site.',
+          'Caching helps every page except the ones where people pay, so the speed report looks better than the store feels.',
       },
       {
         symptom: 'Cart fragments run on every page',
         impact:
-          'An uncached request fires on pages with no cart interaction at all, adding latency site wide to keep a counter accurate. It is one of the most common and most fixable WooCommerce performance costs.',
+          'WooCommerce checks the cart on pages that do not need it, which slows the whole site. It is common and easy to fix.',
       },
       {
-        symptom: 'The admin becomes unusable as the store grows',
+        symptom: 'The admin area gets slower as you grow',
         impact:
-          'Order screens and product lists time out, so operations moves to exports and spreadsheets. The storefront looks fine and the business is being run around the platform.',
+          'Order and product screens time out, so your team works from exports and spreadsheets.',
       },
       {
-        symptom: 'Plugins run everywhere, including where they do nothing',
+        symptom: 'Plugins load on every page',
         impact:
-          'Each loads assets and queries on every request regardless of relevance. The cumulative cost lands hardest on mobile, which is where the conversion is lost.',
+          'Including pages where they do nothing. Phones feel it most.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Measure the commerce paths separately',
+        title: 'Measure the pages that sell',
         body:
-          'Field data for cart, checkout and product templates on their own rather than a site average. A blended score hides the exact pages the money moves through.',
+          'Cart, checkout and product pages are measured separately, because a site average hides them.',
       },
       {
         num: '02',
-        title: 'Deal with the uncached paths first',
+        title: 'Fix the uncached pages first',
         body:
-          'Cart fragments limited or removed, object caching in place so uncached pages are not recomputing the same queries, and session handling checked. This is where WooCommerce specifically differs from WordPress.',
+          'Limit cart fragments, add object caching and check how sessions are handled.',
       },
       {
         num: '03',
-        title: 'Fix the database work',
+        title: 'Clean up the database',
         body:
-          'Postmeta queries, missing indexes, autoloaded options and transients accumulating in the options table. On a store of any age this is usually a larger cost than the front end.',
+          'Slow product queries, missing indexes and old options that load every time.',
       },
       {
         num: '04',
-        title: 'Cut plugin weight per page',
+        title: 'Load less on each page',
         body:
-          'Stop plugins loading assets and running queries where they do nothing. Removal beats deferral, and on WooCommerce there is normally something to remove.',
+          'Stop plugins loading where they are not used, and remove the ones you do not need.',
       },
       {
         num: '05',
-        title: 'Then the experience and the funnel',
+        title: 'Then improve the checkout',
         body:
-          'Images, layout stability and the checkout form itself. Speed raises the ceiling on the commerce pages; the form design is what collects it.',
+          'Images, layout and the checkout form itself.',
       },
     ],
 
@@ -560,14 +560,14 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'The pages that take money get measured',
+        label: 'You know how fast the cart and checkout are',
         body:
-          'Most WooCommerce stores have never seen cart and checkout performance separated from the site average. Simply measuring them properly usually changes what the team works on next.',
+          'Many stores have never measured these separately. Once you do, it is clearer what to fix.',
       },
       {
-        label: 'Less work per request, permanently',
+        label: 'Less work on every page',
         body:
-          'Removing cart fragments, unused plugin assets and recomputed queries reduces the work every request does. That is a durable change rather than a tuning setting somebody can undo.',
+          'With cart checks limited, unused files gone and queries fixed, the server does less each time.',
       },
     ],
     outcomesNote:
@@ -576,23 +576,23 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Why is my WooCommerce checkout slow when the rest of the site is fast?',
-        a: 'Because cart, checkout and account are excluded from full-page caching by design, since their content is specific to each visitor. Those pages fall back to PHP and the database on every request, so they need object caching, query work and a lighter plugin load rather than the page caching that made the rest of the site quick.',
+        a: 'Cart, checkout and account pages are different for each visitor, so they cannot be cached like the rest. They need object caching, faster queries and fewer plugins.',
       },
       {
         q: 'Should I disable WooCommerce cart fragments?',
-        a: 'Usually limit rather than disable outright. Fragments keep the cart counter live and fire an uncached request to do it, including on pages with no cart interaction. Restricting them to the pages that genuinely need a live count keeps the behaviour and removes most of the cost.',
+        a: 'Limit them to the pages that need a live cart count. That keeps the feature and removes most of the cost.',
       },
       {
         q: 'Does hosting fix WooCommerce performance?',
-        a: 'Good hosting removes a floor and does not remove the causes. If the store is slow because of cart fragments, unindexed postmeta queries or plugins loading everywhere, faster hardware makes the same work happen more quickly and the cost recurs every month.',
+        a: 'Good hosting helps, but it does not remove the cause. If cart fragments, slow queries or plugins are the problem, you pay more each month for the same work.',
       },
       {
         q: 'How many plugins can a WooCommerce store carry?',
-        a: 'It depends far more on what they do per request than on the count. A plugin that loads assets and runs queries on every page costs more than five that only act on their own templates. The audit worth running is per-page cost, not a total.',
+        a: 'It depends on what they do. One plugin that runs on every page can cost more than five that run only where they are needed.',
       },
       {
         q: 'Is a slow WooCommerce admin a sign we should replatform?',
-        a: 'Not on its own. Admin slowness is usually postmeta queries, missing indexes and an options table nobody has cleaned, all of which are fixable in place. It becomes a platform signal when the commerce logic itself has outgrown what plugins can express.',
+        a: 'Not by itself. It is usually slow queries, missing indexes or a crowded options table, and those can be fixed. Think about moving when plugins can no longer support how you sell.',
       },
     ],
 
@@ -679,7 +679,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page covers commerce data: products, stock, prices, orders, customers and invoices. Connecting WordPress itself to other systems, forms, CRM for enquiries, content APIs or membership data, is site work rather than store work.',
+        'This page is about store data: products, stock, prices, orders, customers and invoices. For forms, enquiries and other website data, see WordPress integrations.',
       href: '/wordpress/integrations/',
       label: 'WordPress API integration, for the site rather than the store',
     },
@@ -688,55 +688,55 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'Orders are re-keyed into the accounting system by hand',
         impact:
-          'It works until volume rises, then it becomes a full-time task and a source of errors nobody can trace. The cost is invisible because it is somebody\'s job rather than a line item.',
+          'It works until orders increase. Then it takes someone’s whole day and mistakes are hard to trace.',
       },
       {
         symptom: 'Several sync plugins disagree with each other',
         impact:
-          'Each was bought for one system and none owns the whole picture. Staff learn which plugin to trust for which field, and that knowledge never gets written down.',
+          'Staff learn which plugin to trust for which number, and nobody writes it down.',
       },
       {
-        symptom: 'A failed sync is silent',
+        symptom: 'Failed syncs go unnoticed',
         impact:
-          'WooCommerce webhooks fail quietly, so a stalled integration looks like a quiet afternoon. The discovery is a reconciliation, usually with a customer waiting.',
+          'A webhook stops, and it looks like a quiet afternoon until a customer asks about an order.',
       },
       {
-        symptom: 'The integration falls over during a sale',
+        symptom: 'The sync fails during a sale',
         impact:
-          'Designed for average volume, it backs up exactly when the store is busiest. The failure lands on the day the business spent money to create.',
+          'It was built for normal traffic, so it falls behind on your busiest day.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Name the source of truth per field',
+        title: 'Decide who owns each field',
         body:
-          'Not per system. Stock may belong to the warehouse, price to the ERP, customer records to the CRM. Writing it down settles most of the disputes the integration would otherwise create.',
+          'Stock may belong to the warehouse, price to the ERP and customer records to the CRM. We write it down.',
       },
       {
         num: '02',
-        title: 'Audit the plugins already syncing',
+        title: 'Check the plugins you have',
         body:
-          'What each one moves, in which direction, and whether anything still depends on it. On WooCommerce the consolidation frequently pays for the work in subscriptions alone.',
+          'What each one moves, which way, and whether you still need it.',
       },
       {
         num: '03',
-        title: 'Build one boundary you control',
+        title: 'Build one connection',
         body:
-          'The REST API and webhooks behind a single integration layer with retries and a dead letter path, rather than a plugin per system each with its own idea of failure.',
+          'The REST API and webhooks through a single service, with retries and clear errors.',
       },
       {
         num: '04',
-        title: 'Design for the peak',
+        title: 'Plan for your busiest day',
         body:
-          'Queued writes, batching and backoff, because a WooCommerce store on shared or modest hosting will feel a sync spike immediately and will feel it during the campaign.',
+          'Updates are queued and sent in batches, so a sale does not overload your server.',
       },
       {
         num: '05',
-        title: 'Reconcile, and alert on drift',
+        title: 'Compare both sides',
         body:
-          'Scheduled comparison with differences classified rather than dumped into a report. It reports; it does not auto-correct, because silent correction across a boundary turns a small discrepancy into a large one.',
+          'A regular check reports differences for a person to review. It does not correct them by itself.',
       },
     ],
 
@@ -761,14 +761,14 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'Fewer moving parts than you started with',
+        label: 'Fewer plugins to manage',
         body:
-          'Replacing several overlapping sync plugins with one boundary removes subscriptions, conflicting behaviour and a maintenance dependency in the same decision. On a plugin-first platform that is usually the clearest available return.',
+          'One connection replaces several plugins, their fees and their conflicts.',
       },
       {
-        label: 'Failures that announce themselves',
+        label: 'You hear about failures quickly',
         body:
-          'Syncs will fail. The change worth buying is that a failure is visible in minutes rather than found during a reconciliation, which is the difference between a task and an incident.',
+          'Every sync fails sometimes. With alerts you know within minutes.',
       },
     ],
     outcomesNote:
@@ -777,23 +777,23 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Should we use a WooCommerce sync plugin or build an integration?',
-        a: 'A plugin is right when your process matches what it assumes and one plugin covers the whole flow. Build when the source-of-truth rules are specific to your business, when several plugins already overlap, or when a failure needs to be visible and recoverable on your terms rather than the vendor\'s.',
+        a: 'Use a plugin if one covers your whole process. Build an integration if your rules are specific, if several plugins already overlap, or if you need to see and fix failures yourself.',
       },
       {
         q: 'Are WooCommerce webhooks reliable?',
-        a: 'They are reliable enough to build on and they fail quietly, which is the actual problem. Delivery needs monitoring, failures need a retry path, and the whole thing needs periodic reconciliation, because a webhook that stopped firing looks exactly like a period with no orders.',
+        a: 'They work, but they can fail without telling you. You need monitoring, a way to retry, and a regular check that both systems match.',
       },
       {
         q: 'How do we stop stock being wrong?',
-        a: 'Decide which system owns it, sync in one direction from that system, and reconcile on a schedule so drift is found by a job rather than by a customer. Two systems both writing stock is the usual cause, and no amount of sync frequency fixes it.',
+        a: 'Choose one system to own stock, sync from it in one direction, and compare regularly. The usual cause is two systems both writing the number.',
       },
       {
         q: 'Will an integration slow the store down?',
-        a: 'It can if writes happen inline during a request. Queued and batched processing keeps the sync off the customer\'s path, which matters more on WooCommerce than on hosted platforms because the same server is serving the storefront.',
+        a: 'It can, if it runs while a customer is waiting for a page. Queued updates avoid that. This matters more on WooCommerce because the same server runs your store.',
       },
       {
         q: 'Can AI help here?',
-        a: 'Mostly with reconciliation and data quality: finding where two systems disagree and drafting product data that arrives incomplete. It should not be making the correction, because a system that silently rewrites values across a boundary turns a small discrepancy into a large one.',
+        a: 'It can find differences between systems and draft missing product details. A person should approve any change to the data.',
       },
     ],
 
@@ -880,7 +880,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This is maintenance of the store: updates tested against checkout, the commerce plugin layer, and order and stock monitoring. General site upkeep, hosting, security hardening, WordPress core and content workflow, is the site rather than the store.',
+        'This page is about looking after your store: checkout tests, plugins, orders and stock. For hosting, security and WordPress itself, see WordPress maintenance.',
       href: '/wordpress/maintenance/',
       label: 'WordPress maintenance, for the site around the store',
     },
@@ -889,55 +889,55 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'Updates are deferred because the last one broke something',
         impact:
-          'The gap grows, each update gets larger, and the security exposure compounds. Eventually the update is a project, which is precisely what deferring was supposed to avoid.',
+          'The gap grows until updating becomes a project of its own, and security holes stay open meanwhile.',
       },
       {
         symptom: 'Nothing tests the checkout after a change',
         impact:
-          'Checkout can break silently while the storefront looks perfect, so the first signal is a customer or a quiet sales day. It is the highest-cost failure on the store and the least likely to be noticed.',
+          'The store can look fine while the checkout is broken. You find out from a customer or a quiet day.',
       },
       {
         symptom: 'The plugin list grows and never shrinks',
         impact:
-          'Plugins are added under time pressure and removed under none. The store carries the cost of every experiment anyone has run, in performance, update risk and security surface.',
+          'Plugins are added in a hurry and nobody removes them. Each one affects speed, security and updates.',
       },
       {
         symptom: 'Backups exist and have never been restored',
         impact:
-          'An untested backup is a belief rather than a control. The test happens during the incident, which is the worst possible time to find out the database dump was incomplete.',
+          'You find out whether a backup works on the day you need it, which is the worst time.',
       },
     ],
 
     approach: [
       {
         num: '01',
-        title: 'Establish the current position',
+        title: 'Check what you have',
         body:
-          'Versions, plugin inventory with what each still does, hosting arrangement, backup state and who currently holds the knowledge. On most inherited stores this is the first accurate picture anyone has had.',
+          'Versions, plugins, hosting, backups, and who knows how it all works.',
       },
       {
         num: '02',
-        title: 'Build a staging copy that matches production',
+        title: 'Make a proper test copy',
         body:
-          'Real data, real plugin set, real payment gateway in test mode. An update tested on a staging site that differs from production has not been tested.',
+          'The same data and plugins as your live store, with payments in test mode.',
       },
       {
         num: '03',
-        title: 'Make checkout testing routine',
+        title: 'Test the checkout every time',
         body:
-          'A test order through the real flow after every update, every time, including the boring ones. The whole point is that it catches the update nobody thought was risky.',
+          'A test order after every update, including the small ones.',
       },
       {
         num: '04',
-        title: 'Own the plugin list',
+        title: 'Look after the plugin list',
         body:
-          'Reviewed on a schedule, with removal as the default for anything nothing uses. On WooCommerce the plugin list is the architecture, so this is design work rather than housekeeping.',
+          'Reviewed on a schedule, and unused plugins are removed.',
       },
       {
         num: '05',
-        title: 'Monitor the commerce signals',
+        title: 'Watch the store',
         body:
-          'Orders still arriving, stock still syncing, payment gateway still responding, and backups restored on a schedule rather than assumed. Uptime monitoring reports the homepage answered, which was never the risk.',
+          'Orders arriving, stock syncing, payments working, and backups that have been test-restored.',
       },
     ],
 
@@ -962,14 +962,14 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        label: 'Updates stop being events',
+        label: 'Updates become routine',
         body:
-          'A staging copy and a checkout test turn the monthly decision from a risk assessment into a routine. That is the change that stops the version gap growing, and the version gap is what makes everything else worse.',
+          'A test copy and a test order take away most of the worry, so updates stop being put off.',
       },
       {
-        label: 'A store that stops accumulating',
+        label: 'The store stays tidy',
         body:
-          'Plugins, tables, options and scheduled tasks all grow by default. A scheduled review is the only mechanism that reliably takes anything out.',
+          'Regular reviews clear out old plugins, tables and scheduled tasks.',
       },
     ],
     outcomesNote:
@@ -978,23 +978,23 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'How often should WooCommerce and its plugins be updated?',
-        a: 'On a regular cadence rather than when something forces it, with security releases treated as urgent. The gap is what makes updates dangerous: a store two versions behind updates easily, and a store two years behind is a project. Cadence matters more than frequency.',
+        a: 'Regularly, with security updates as soon as possible. A store that is two versions behind is easy to update. One that is two years behind is a project.',
       },
       {
         q: 'Do we really need a staging site?',
-        a: 'For a store taking money, yes. Checkout can break in ways the storefront does not show, so the alternative is testing in production and finding out from a customer. Staging only helps if it matches production, including the plugin set and a gateway in test mode.',
+        a: 'Yes, if you take payments. Without one, you are testing on your customers. It should match the live store, including plugins and a payment gateway in test mode.',
       },
       {
         q: 'What should be tested after an update?',
-        a: 'A real order end to end: add to cart, checkout, payment in test mode, order confirmation, and whatever the order triggers downstream. Storefront checks tell you the theme survived, which is not the expensive question.',
+        a: 'Place a real order in test mode: add to cart, pay, check the confirmation, and check anything the order triggers, such as an email or a stock update.',
       },
       {
         q: 'Is managed WordPress hosting enough?',
-        a: 'It covers the server, and often core updates and backups. It does not own your plugin list, test your checkout, or notice that a sync stopped, and those are the WooCommerce-specific failures. Good hosting is a foundation rather than a maintenance plan.',
+        a: 'It is a good start. It covers the server and often updates and backups, but it does not test your checkout, manage your plugins or notice that a sync has stopped.',
       },
       {
         q: 'What if a plugin we depend on is abandoned?',
-        a: 'It becomes a planned replacement rather than an emergency, which is the entire argument for reviewing the list on a schedule. Found during a review it is a project with a date; found during a security advisory it is an incident.',
+        a: 'We plan a replacement. If we find it during a regular review, there is time to choose. If you find it during a security alert, it is urgent.',
       },
     ],
 

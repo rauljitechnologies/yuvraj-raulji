@@ -1,6 +1,6 @@
       <h2>Why PWA Studio for Magento 2?</h2>
-      <p>Magento 2 PWA Studio is Adobe's official <a href="/headless-commerce/">headless frontend framework</a> for Magento 2. It delivers app-like performance: instant page transitions, offline support and 90+ Lighthouse scores, while keeping <a href="/magento/">Magento 2 as the commerce engine</a> powering catalog, cart, and checkout via GraphQL.</p>
-      <p>After deploying PWA Studio storefronts for fashion, electronics, and B2B clients, here's what I've learned about doing it right in 2025.</p>
+      <p>PWA Studio is Adobe’s set of tools for building a <a href="/headless-commerce/">headless storefront</a> on Magento 2. <a href="/magento/">Magento 2</a> keeps the catalogue, cart and checkout, and the storefront reads them through GraphQL. Pages change quickly and some of them can work offline.</p>
+      <p>This guide covers the structure, the local setup, speed and hosting. Before you start, check how actively Adobe is updating PWA Studio and compare it with a Next.js storefront.</p>
       <h2>Architecture Overview</h2>
       <p>PWA Studio consists of three core packages:</p>
       <ul>
@@ -23,14 +23,14 @@ cd my-store
 # MAGENTO_BACKEND_URL=https://your-magento-store.com/
 yarn watch</code></pre>
       <h2>GraphQL Performance Optimization</h2>
-      <p>The biggest PWA Studio performance bottleneck is over-fetching from GraphQL, and the same APIs carry the traffic behind the storefront, so the shape of your <a href="/magento/integrations/">Magento integration boundary</a> shows up here too. Key strategies:</p>
+      <p>PWA Studio is often slow because pages ask GraphQL for more data than they show. The same applies to your other <a href="/magento/integrations/">Magento integrations</a>. These steps help:</p>
       <ul>
         <li><strong>Fragment colocation</strong>: each component requests only the fields it uses</li>
         <li><strong>Apollo Client cache policy</strong>: use <code>cache-first</code> for static data (categories, CMS), <code>network-only</code> for cart/account</li>
         <li><strong>Persisted queries</strong>: hash-based GET requests instead of POST for cacheable queries (CDN-cacheable)</li>
         <li><strong>Varnish ESI</strong>: cache full page HTML at the edge, invalidate on content change</li>
       </ul>
-      <h2>Achieving 90+ Lighthouse Scores</h2>
+      <h2>Making the storefront fast</h2>
       <ul>
         <li><strong>Image optimization</strong>: use Magento's image resize API (<code>/media/catalog/product/cache/</code>) with WebP format + width params</li>
         <li><strong>Code splitting</strong>: PWA Studio does this automatically per route; verify no large shared chunks</li>
@@ -59,4 +59,4 @@ module.exports = targets => {
   });
 };</code></pre>
       <hr>
-      <p>Before committing to any of this, it is worth being sure the decoupling is the thing that pays. <a href="/headless-commerce/">Headless commerce</a> sets out when it does, and the more common case where a faster theme was the actual answer. If the storefront is already live and slow, an <a href="/ecommerce-audit/">eCommerce technical audit</a> will tell you which of the two you are looking at. If you want one person to make the architecture decision and carry it through to delivery, <a href="/hire/">hire Yuvraj Raulji</a> as your technology partner.</p>
+      <p>Make sure you need headless before you build it. The <a href="/headless-commerce/">headless commerce</a> page explains when it helps and when a faster theme is enough. If your storefront is live and slow, an <a href="/ecommerce-audit/">eCommerce technical audit</a> will show you the cause. You can also <a href="/hire/">hire Yuvraj Raulji</a> to plan and build it.</p>

@@ -1,42 +1,41 @@
-      <h2>Why Magento 2 Needs a Dedicated SEO Audit</h2>
-      <p>Magento 2 is one of the most powerful e-commerce platforms available, but it comes with SEO pitfalls that are unique to its architecture. Duplicate category/product URLs, incorrect canonical tags, bloated XML sitemaps, and slow TTFB are common issues that silently destroy organic rankings for even well-designed stores.</p>
-      <p>Over 9 years of <a href="/magento/">working with Magento 2 stores</a>, I've developed a systematic audit framework that consistently uncovers the 20% of issues causing 80% of the organic traffic loss. This guide walks through every layer.</p>
+      <h2>Why Magento 2 needs its own SEO audit</h2>
+      <p>Magento 2 is a strong eCommerce platform, but its default settings can cause SEO problems. The common ones are duplicate URLs, wrong canonical tags, sitemaps with too many pages and slow server response. You may not notice them until traffic drops.</p>
+      <p>I have <a href="/magento/">worked with Magento 2 stores</a> for years, and this is the order I check things in. Start at the top, because a good title does not help a page that Google cannot index.</p>
       <h2>Phase 1: Crawlability & Indexability</h2>
       <h3>1.1 XML Sitemap Configuration</h3>
-      <p>Magento 2 generates sitemaps automatically but the defaults are often wrong. Key issues to fix:</p>
+      <p>Magento 2 creates sitemaps for you, but check these points:</p>
       <ul>
-        <li>Sitemap includes <code>?___store=</code> query parameters, which create duplicate URLs in Google Search Console</li>
-        <li>Out-of-stock products should typically be excluded from sitemaps using a custom plugin</li>
-        <li>Sitemap file size should not exceed 50MB / 50,000 URLs: split into sub-sitemaps if needed</li>
-        <li>Lastmod dates must update when product content changes: configure this in <code>Stores → Configuration → Catalog → XML Sitemap</code></li>
+        <li>Look for <code>?___store=</code> parameters in the sitemap, because they create duplicate URLs</li>
+        <li>Decide what to do with out-of-stock products. Keep them if they are coming back, and leave them out if they are gone for good.</li>
+        <li>A sitemap can have up to 50,000 URLs or 50MB. Magento can split larger ones for you.</li>
+        <li>Turn on automatic generation in <code>Stores → Configuration → Catalog → XML Sitemap</code>, so the file stays up to date</li>
       </ul>
       <h3>1.2 Robots.txt</h3>
-      <p>Magento 2 has a built-in robots.txt editor under <code>Content → Design → Configuration → Edit → HTML Head → Default Robots</code>. Critical rules to verify:</p>
+      <p>You can edit robots.txt under <code>Content → Design → Configuration</code>, in the Search Engine Robots section. These pages do not usually need to be crawled:</p>
       <pre><code>Disallow: /catalog/product/compare/
 Disallow: /checkout/
 Disallow: /customer/
-Disallow: /catalogsearch/
-Allow: /catalogsearch/result/</code></pre>
+Disallow: /catalogsearch/</code></pre>
       <h3>1.3 Canonical Tags</h3>
-      <p>The most common Magento 2 SEO mistake is incorrect canonical implementation. Products accessible via multiple category paths (<code>/category-1/product.html</code> and <code>/category-2/product.html</code>) must all canonical to the primary product URL. Set this in <code>Stores → Configuration → Catalog → Catalog → Search Engine Optimization → Use Canonical Link Meta Tag for Products</code>.</p>
-      <blockquote><p>Always audit canonical tags with Screaming Frog or a custom crawl. Do not trust that Magento's built-in settings are working correctly after <a href="/magento/upgrade/">a version upgrade</a> or custom development.</p></blockquote>
+      <p>The same product can appear under several category URLs, such as <code>/category-1/product.html</code> and <code>/category-2/product.html</code>. Each one should point to a single main URL. Turn this on in <code>Stores → Configuration → Catalog → Catalog → Search Engine Optimization → Use Canonical Link Meta Tag for Products</code>.</p>
+      <blockquote><p>Check canonical tags with a crawler such as Screaming Frog, especially after <a href="/magento/upgrade/">a version upgrade</a> or custom development.</p></blockquote>
       <h2>Phase 2: On-Page SEO Signals</h2>
       <h3>2.1 Title Tags & Meta Descriptions</h3>
-      <p>Magento 2 allows product-level meta overrides but most stores rely on the auto-generated format: <em>Product Name - Store Name</em>. For high-traffic categories, invest in manually optimised titles with primary keyword in positions 1-3. Use the <code>[store_name]</code> variable only at the end.</p>
+      <p>Many stores leave every title on the default format. Write your own titles for your most important categories and products, with the main search term near the start and your store name at the end.</p>
       <h3>2.2 Structured Data (Schema)</h3>
-      <p>Implement JSON-LD for all product pages with these schema types:</p>
+      <p>Add JSON-LD to product pages with these types:</p>
       <ul>
         <li><strong>Product</strong>: name, description, image, sku, brand</li>
         <li><strong>Offer</strong>: price, priceCurrency, availability, url</li>
-        <li><strong>AggregateRating</strong>: if reviews are enabled</li>
-        <li><strong>BreadcrumbList</strong>: critical for Magento 2 since navigation paths vary</li>
+        <li><strong>AggregateRating</strong>: only if you show real reviews on the page</li>
+        <li><strong>BreadcrumbList</strong>: the path to the product, matching the breadcrumb on the page</li>
       </ul>
       <h2>Phase 3: Core Web Vitals</h2>
       <h3>3.1 LCP (Largest Contentful Paint)</h3>
-      <p>The hero product image is almost always the LCP element on Magento 2 PDP pages, though on a large catalogue the server response usually dominates before any image does, which is why <a href="/magento/performance/">Magento speed work starts at the caching layer</a>. Common fixes: preload the LCP image in the theme's <code>default_head_blocks.xml</code>, serve WebP via Fastly or Cloudflare Image Resizing, and remove render-blocking third-party scripts from the <code>&lt;head&gt;</code>.</p>
+      <p>On product pages, the main image is often the largest element. On a large catalogue, the server response can matter more, which is why <a href="/magento/performance/">Magento speed work starts with caching</a>. Common fixes are preloading the main image, serving WebP images from a CDN and removing third-party scripts that block the page.</p>
       <h3>3.2 CLS (Cumulative Layout Shift)</h3>
-      <p>Magento 2's lazy-loaded product images and promotional banners are primary CLS culprits. Always define explicit <code>width</code> and <code>height</code> attributes on all images and reserve space for above-the-fold banners.</p>
+      <p>Images and banners that load late can push the page around. Set a <code>width</code> and <code>height</code> on every image and reserve space for banners at the top.</p>
       <h2>Phase 4: International & Multi-Store SEO</h2>
-      <p>For multi-store Magento 2 setups, hreflang implementation is critical. Each store view should declare all language/region variants. Use a custom module or Amasty SEO Suite to manage hreflang at scale across large catalogs.</p>
+      <p>If you have several countries or languages, use hreflang to tell Google which store view is for whom. Every version should list all the others and itself. Magento does not do this for you, so you need an extension or a custom module.</p>
       <hr>
-      <p>This framework is the same one applied on every Magento 2 engagement. Crawlability, indexation and structure are one of the six areas covered by an <a href="/ecommerce-audit/">eCommerce technical audit</a>, which is delivered as a written document with the findings in priority order. Where the work is the implementation rather than the diagnosis, that sits under <a href="/magento/consulting/">Magento consulting</a>. If you want both the diagnosis and someone to carry out the work, you can <a href="/hire/">work with Yuvraj Raulji directly</a> as your technology partner.</p>
+      <p>Crawling and site structure are one of the six areas in an <a href="/ecommerce-audit/">eCommerce technical audit</a>, where you get a written list of problems in order of importance. If you already know what to fix, see <a href="/magento/consulting/">Magento consulting</a>. You can also <a href="/hire/">work with Yuvraj Raulji directly</a> for both.</p>

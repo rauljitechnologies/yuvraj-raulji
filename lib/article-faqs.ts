@@ -37,23 +37,23 @@ export const ARTICLE_FAQS: Record<string, readonly ArticleFaq[]> = {
   'magento2-seo-technical-audit': [
     {
       q: 'What does a Magento 2 SEO audit actually check?',
-      a: 'Four things, in this order: whether the store can be crawled and indexed at all, whether the pages that are indexed send the right signals, whether they load well enough to keep the ranking they earn, and whether multi-store and international setups are telling search engines the truth about which page serves which audience. The order matters, because a title tag on a page that is not indexed changes nothing.',
+      a: 'It checks four things in order: whether Google can crawl and index your pages, whether those pages send the right signals, how fast they load, and whether your store views and languages are set up correctly.',
     },
     {
       q: 'Why does Magento 2 need a different SEO audit from any other site?',
-      a: 'Because most of what goes wrong is generated rather than written. Layered navigation multiplies one category into thousands of filtered URLs, the default sitemap and canonical settings disagree with each other on several of them, and store views duplicate the catalogue once per view. None of that is visible in the content: it is produced by the platform configuration, which is where the audit has to look.',
+      a: 'Because many Magento SEO problems come from the platform settings and not from your content. Filters can turn one category into thousands of URLs, products can appear under several addresses, and each store view can repeat the whole catalogue.',
     },
     {
       q: 'Which Magento 2 SEO problems are the most common?',
-      a: 'Filtered catalogue URLs being crawled and indexed at scale, canonical tags pointing at the wrong variant of a product, an XML sitemap that lists URLs the robots file blocks, missing or invalid Product and Breadcrumb structured data, and category pages whose largest element is an image the theme loads late. The first one is usually the expensive one, because it spends the crawl budget the rest of the catalogue needs.',
+      a: 'Filter pages that Google crawls and indexes, wrong canonical tags, sitemaps that list blocked pages, missing structured data, and slow main images on category pages. Filter pages are often the most serious, because they take crawling away from your real pages.',
     },
     {
       q: 'Do I need an SEO extension for Magento 2?',
-      a: 'Usually not for the problems in this guide. Sitemaps, canonicals, robots rules, meta templates and structured data are all platform configuration, and an extension that rewrites them adds a second opinion about the same settings. Extensions earn their place for bulk editing and for rules a merchandiser needs to change without a developer. Buying one to fix a crawl problem is paying for a symptom.',
+      a: 'Usually not for the problems in this guide, because sitemaps, canonicals and robots rules are Magento settings. An extension helps if you need hreflang, or if your team wants to edit many pages at once.',
     },
     {
       q: 'How is a technical SEO audit different from a site audit?',
-      a: 'A site audit answers how the store is doing. A technical audit answers why, and it is only worth commissioning when you intend to act on it. This guide is the framework I use; what it cannot tell you is which of these is true on your store, which is what looking at the store is for.',
+      a: 'A general site audit tells you how your site is doing. A technical audit tells you why, and what to fix first. This guide gives you the steps, and an audit applies them to your store.',
     },
   ],
 };
