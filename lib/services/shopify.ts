@@ -28,7 +28,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Shopify consulting',
     h1: ['Shopify advice from', 'outside the app store.'],
     lede:
-      'Most Shopify advice is a recommendation to install something. The useful conversation is the opposite one: what the platform already does that you are paying an app to repeat, which of your constraints are real and which are theme decisions, and whether the thing you are about to build should be built at all.',
+      'Before you install another app or pay for Plus, it helps to know what Shopify already does for you. I look at your apps, theme and plans, and tell you what to keep, what to change and what not to build.',
     cta: 'Discuss a Shopify decision',
     title: 'Shopify Consulting Services | Yuvraj Raulji',
     description:
@@ -48,7 +48,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does a Shopify consultant actually do?',
       answer:
-        'Shopify consulting is independent advice on the decisions a Shopify business cannot easily undo: whether to move to Shopify Plus, whether the theme should be extended or rebuilt, which apps are earning their subscription and which are duplicating platform behaviour, where the catalogue and merchandising model is fighting the platform, and whether Shopify is still the right home for the business at all. It is judgement about trade-offs rather than implementation, and the value is usually in what it stops you building.',
+        'Shopify consulting is independent advice on decisions that are expensive to reverse: whether to move to Shopify Plus, whether to extend or rebuild the theme, which apps are worth paying for, how to organise the catalogue, and whether Shopify is still the right platform for you.',
       bestFor: [
         'Deciding whether Shopify Plus is worth the step up',
         'An app bill that has outgrown the development budget',
@@ -152,7 +152,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No percentage is quoted on this page. The measured figures published on this site came out of Magento work at B2B scale and belong to that platform; there is no Shopify engagement on the record with a published measurement, and borrowing one would be dishonest.',
+      'There is no percentage on this page. The measured results on this site come from Magento projects, and I do not have a Shopify project with a published measurement.',
 
     faqs: [
       {
@@ -234,7 +234,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Shopify migration',
     h1: ['Move onto Shopify', 'and keep your rankings.'],
     lede:
-      'Moving onto Shopify is mostly a simplification, and simplification is where things get lost. The catalogue has to fit a variant model that is deliberately less expressive than what you are leaving, the URLs change shape whether you like it or not, and the customisations you are proud of may have no home. Deciding what does not come is the work.',
+      'Shopify is simpler than most platforms you might be leaving, so some things will not fit. Your catalogue has to match its variant model, your URLs will change, and some custom features may not be worth rebuilding. We decide that before anything moves.',
     cta: 'Discuss a Shopify migration',
     title: 'Shopify Migration Services | Yuvraj Raulji',
     description:
@@ -255,7 +255,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What is involved in migrating to Shopify?',
       answer:
-        'A Shopify migration moves a trading store from Magento, WooCommerce or a legacy platform onto Shopify or Shopify Plus. The technical transfer of products, customers and orders is the routine part. The work that decides the outcome is mapping a catalogue into Shopify variants and metafields when the source model was more expressive, building a complete redirect map because Shopify imposes its own URL structure, and deciding honestly which customisations do not come across rather than rebuilding them as apps on day one.',
+        'A Shopify migration moves a live store from Magento, WooCommerce or an older platform to Shopify or Shopify Plus. Moving products, customers and orders is routine. The harder parts are fitting a detailed catalogue into variants and metafields, redirecting every old URL because Shopify uses its own structure, and choosing which custom features to leave behind.',
       bestFor: [
         'Leaving a self-hosted platform you no longer want to operate',
         'Consolidating several storefronts onto Shopify Markets',
@@ -359,7 +359,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No before-and-after traffic figure is published here. The migrations I have worked on belong to the businesses that ran them, and a percentage without the starting position attached would not tell you anything transferable.',
+      'I do not publish traffic figures from migrations, because they belong to the businesses I did the work for.',
 
     faqs: [
       {
@@ -441,7 +441,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Shopify optimisation',
     h1: ['Shopify is fast until', 'you make it slow.'],
     lede:
-      'Shopify hands you a fast platform and then lets you spend that speed. Almost every slow Shopify store is slow for the same reasons: apps injecting scripts on every page, a theme carrying sections it no longer uses, and images shipped at the size they were uploaded. All three are recoverable, and none of them is a platform limitation.',
+      'Shopify itself is fast. Stores slow down because of apps that load scripts on every page, old theme sections and oversized images. All three can be fixed without leaving the platform.',
     cta: 'Discuss Shopify optimisation',
     title: 'Shopify Store Optimization | Yuvraj Raulji',
     description:
@@ -462,7 +462,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'How do you make a Shopify store faster?',
       answer:
-        'On Shopify the server side is not yours to tune, so speed work is almost entirely about what the store adds on top of the platform. In order of usual impact: remove or consolidate apps that inject scripts into every page, cut the theme back to the sections it actually renders, serve images at the size they are displayed in modern formats, defer third-party tags that do not need to run before paint, and fix the layout shifts that make a fast page feel slow. Conversion work then sits on top of that, because a faster page raises the ceiling rather than the number on its own.',
+        'You cannot tune Shopify’s servers, so speed work is about what your store adds. I remove or combine apps that load scripts everywhere, cut unused theme code, serve images at the right size, delay tags that can wait, and fix content that jumps while loading. Once the pages are quick, we work on the product page, cart and checkout.',
       bestFor: [
         'Core Web Vitals failing in field data',
         'A store that got slower with every app added',
@@ -566,7 +566,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No percentage is published here. The measured speed and conversion figures on this site came from Magento work at B2B scale and belong to that platform, and a Shopify store that has never had an app audit has far more headroom than one that has, so a single number would mislead in both directions.',
+      'There is no percentage here. The speed figure on this site comes from Magento work, and what a Shopify store can gain depends on how many apps and scripts it carries today.',
 
     faqs: [
       {
@@ -643,7 +643,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Shopify integrations',
     h1: ['Connect Shopify without', 'buying four more apps.'],
     lede:
-      'Most Shopify integration problems are bought rather than built: an app per system, each with its own sync logic, none of them agreeing on which side is right. The alternative is unglamorous and much cheaper to live with, which is naming the source of truth per field and building one boundary you can test.',
+      'Many Shopify stores have a separate sync app for each system, and the apps do not agree with each other. I replace that with one connection, after we decide which system is right for each piece of data.',
     cta: 'Discuss a Shopify integration',
     title: 'Shopify Integration Services | Yuvraj Raulji',
     description:
@@ -664,7 +664,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'How does Shopify integrate with an ERP or a 3PL?',
       answer:
-        'Shopify integrates through its Admin API, Storefront API and webhooks, usually with a queue or middleware between it and the other system so neither has to be available for the other to keep working. The connection itself is straightforward. What makes an integration reliable is the contract: for every field, which system is the source of truth, how often it syncs, what happens when a message fails, and how the two sides are reconciled when they drift. Buying an app per system skips that decision, which is why stores with five sync apps still correct data by hand.',
+        'Shopify connects to other systems through its Admin API, Storefront API and webhooks, usually with a queue in between. The connection is the simple part. You also need to agree which system owns each field, how often it syncs, what happens after a failure, and how differences are found. Stores with several sync apps often still correct data by hand because nobody made those decisions.',
       bestFor: [
         'ERP or accounting as the system of record',
         '3PL and fulfilment across multiple locations',
@@ -761,7 +761,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The automation figures published on this site, 90% of B2B order and quote processing and 40% off approval cycle time, came from a Magento B2B procurement platform and belong to that page. There is no Shopify integration on the record with a published measurement.',
+      'The automation figures on this site, 90% of B2B order and quote processing and 40% off approval time, come from a Magento B2B platform. I do not have a Shopify integration with a published measurement.',
 
     faqs: [
       {
@@ -838,7 +838,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Shopify maintenance',
     h1: ['Shopify runs itself.', 'Your store does not.'],
     lede:
-      'Shopify handles the platform: uptime, PCI, upgrades, the parts that used to keep people awake. What it does not handle is your theme, your app list, your integrations and your data quality, and those are what actually break. Maintenance here is ownership of the layer Shopify deliberately left to you.',
+      'Shopify looks after hosting, payments security and platform updates. Your theme, apps, integrations and product data are still yours to look after, and that is where things usually break. I take care of that part.',
     cta: 'Discuss ongoing Shopify support',
     title: 'Shopify Store Maintenance | Yuvraj Raulji',
     description:
@@ -859,7 +859,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does Shopify maintenance actually cover?',
       answer:
-        'Shopify maintains the platform, so store maintenance is everything above it: keeping the theme releasable rather than frozen, owning the app list so it does not grow by accretion, monitoring integrations and webhooks that fail silently, watching performance so an optimisation does not erode, and keeping product and customer data clean enough that the marketing and merchandising built on it can be trusted. It is deliberately unexciting, and the measure of it is how rarely anything becomes an incident.',
+        'Shopify maintains the platform, and store maintenance covers everything on top of it: keeping the theme safe to change, reviewing apps so they do not pile up, watching integrations and webhooks that can fail without warning, checking speed after each release, and keeping product and customer data clean.',
       bestFor: [
         'A store where theme changes wait on whoever is free',
         'App lists nobody has reviewed in a year',
@@ -963,7 +963,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No uptime or response-time commitment is published here. Uptime is Shopify\'s and it is not mine to claim, and response times are contractual terms that depend on the cover agreed rather than a number on a page.',
+      'I do not publish an uptime or response-time promise here. Uptime is Shopify’s responsibility, and response times are agreed in the contract.',
 
     faqs: [
       {

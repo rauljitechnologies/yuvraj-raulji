@@ -306,23 +306,23 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Custom modules that survive upgrades',
-        body: 'Built against the plugin and preference system, with dependency injection used as intended. The test is simple and it is applied: a minor version upgrade should not require touching your code.',
+        body: 'Built with plugins and dependency injection, the way Magento recommends. A small version upgrade should not force changes to your code.',
       },
       {
         name: 'Multi-store and multi-currency architecture',
-        body: 'Website, store and store view structured so shared logic is shared and the differences are configuration rather than forks. Localisation, tax and pricing handled per market.',
+        body: 'One setup for shared settings, with separate languages, taxes and prices for each market where you need them.',
       },
       {
         name: 'B2B quote and approval workflows',
-        body: 'Company accounts, role-based permissions and multi-level approvals. Five-level approval chains covering development, orders, quotes and vendor management are on the record.',
+        body: 'Company accounts, user permissions and approval steps. I have built five-level approval chains for development, orders, quotes and vendor management.',
       },
       {
         name: 'Performance engineering',
-        body: 'Varnish, Redis, full-page cache, Elasticsearch tuning, database indexing and query work, measured before and after rather than asserted.',
+        body: 'Varnish, Redis, full-page cache, Elasticsearch and database work, measured before and after.',
       },
       {
         name: 'Integration with the systems behind the store',
-        body: 'ERP, CRM, payment gateways, logistics and PIM, over REST and GraphQL, with the retry and reconciliation behaviour defined rather than assumed.',
+        body: 'ERP, CRM, payment, delivery and PIM systems, connected through REST or GraphQL, with retries when something fails.',
       },
     ],
     technologies: [
@@ -476,23 +476,23 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Theme architecture a merchandiser can use',
-        body: 'Sections and blocks structured so layout changes are configuration rather than code. The test is whether your team can build a landing page without opening a ticket.',
+        body: 'Your team can change layouts and build landing pages without opening a ticket.',
       },
       {
         name: 'Private and custom apps',
-        body: 'Built on the Admin and Storefront APIs, deployed under your own account, with the webhook and rate-limit handling that keeps them reliable rather than mostly reliable.',
+        body: 'Built on Shopify’s Admin and Storefront APIs and deployed under your own account.',
       },
       {
         name: 'Storefront behaviour the theme cannot express',
-        body: 'Cart logic, bundling, subscriptions and product configurators built into the storefront properly. Checkout itself is only customisable on Plus, which is a different tier and has its own page.',
+        body: 'Cart rules, bundles, subscriptions and product configurators. Changing the checkout itself needs Shopify Plus, which has its own page.',
       },
       {
         name: 'App consolidation',
-        body: 'Audit what each installed app actually does, replace the overlapping ones with purpose-built code where that is cheaper over two years, and measure the page weight before and after.',
+        body: 'I check what each app does, replace overlapping ones with custom code where that costs less over two years, and measure page weight before and after.',
       },
       {
         name: 'Systems integration',
-        body: 'ERP, PIM, 3PL and subscription platforms, with reconciliation defined rather than hoped for.',
+        body: 'ERP, PIM, delivery and subscription platforms, with regular checks that both sides agree.',
       },
     ],
     technologies: [
@@ -644,23 +644,23 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Customer and dealer portals',
-        body: 'Authentication, account hierarchy, order history, reordering and invoice access, reading from the commerce platform and the ERP rather than keeping a third copy of the truth.',
+        body: 'Customers log in to see orders, reorder and download invoices. The data comes straight from your store and ERP.',
       },
       {
         name: 'Internal operations tools',
-        body: 'The things the team currently does in spreadsheets, with permissions, an audit trail and validation that stops the mistakes the spreadsheet allowed.',
+        body: 'The jobs your team does in spreadsheets today, with permissions, a history of changes and checks that catch mistakes.',
       },
       {
         name: 'Dashboards and reporting',
-        body: 'Numbers pulled from the systems that own them, on a schedule or live, with the definition of each metric written down so two departments stop disagreeing about revenue.',
+        body: 'Numbers taken from the systems that own them, with each one clearly defined so two departments do not argue about revenue.',
       },
       {
         name: 'API layers and integration services',
-        body: 'A service that sits between systems and owns the translation, with retries, idempotency and observable failure, rather than a cron job nobody is watching.',
+        body: 'A service between your systems that passes data across, tries again after a failure and tells someone when it cannot.',
       },
       {
         name: 'Rendering strategy that fits the content',
-        body: 'Static, incremental or server-rendered chosen per route against what the data actually does, because the wrong choice is either a stale page or an unnecessary server bill.',
+        body: 'Each page is built in advance, refreshed on a schedule or created on request, depending on how often its data changes.',
       },
     ],
     technologies: [
@@ -820,23 +820,23 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'The decision, before the build',
-        body: 'Which of the four justifications applies to you, what it is currently costing, and what the headless version would cost to run. Sometimes the output is a recommendation not to.',
+        body: 'We check whether you need it, what the current setup is costing you, and what a headless one would cost to run. Sometimes I advise against it.',
       },
       {
         name: 'Storefront architecture',
-        body: 'Next.js over the Storefront API or GraphQL, with routing, caching and revalidation designed against how your catalogue actually changes rather than copied from a template.',
+        body: 'Next.js connected through the Storefront API or GraphQL, with caching planned around how often your catalogue changes.',
       },
       {
         name: 'Rendering strategy per route',
-        body: 'Static for the catalogue, incremental for what changes, server-rendered for what is personal. A single strategy applied to every route is the most common reason headless builds disappoint.',
+        body: 'Catalogue pages are built in advance, changing content is refreshed, and personal pages are created per visitor.',
       },
       {
         name: 'Progressive migration',
-        body: 'Route by route where the risk profile demands it, so the old storefront keeps trading while the new one takes over in pieces.',
+        body: 'Pages move across in stages where the risk calls for it, while the old storefront keeps selling.',
       },
       {
         name: 'Core Web Vitals as an acceptance criterion',
-        body: 'Measured on real devices and real network conditions, written into the scope as a number rather than an aspiration.',
+        body: 'Speed targets are written into the scope as numbers and measured on real devices.',
       },
     ],
     technologies: [
@@ -990,27 +990,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Platform selection with the reasoning written down',
-        body: 'Requirements against candidates, cost to build and to run, and an explicit statement of what each option would be bad at. A recommendation you can argue with is worth more than one you have to trust.',
+        body: 'Your requirements against each option, the cost to build and run it, and what each one is bad at.',
       },
       {
         name: 'System and data ownership design',
-        body: 'Which system owns product, price, stock and customer, and what the others are allowed to assume. Most integration pain is really an ownership question nobody answered.',
+        body: 'Which system owns products, prices, stock and customers, and what the others can do with that data.',
       },
       {
         name: 'Integration architecture',
-        body: 'Event-driven, queued or synchronous, chosen per flow against what the business actually tolerates when one side is down.',
+        body: 'For each connection, we decide whether it should be instant, queued or scheduled, based on what happens when one side is down.',
       },
       {
         name: 'Multi-store and multi-market structure',
-        body: 'Designed so the second brand, market or currency is configuration and content rather than a fork.',
+        body: 'Set up so that a second brand, market or currency does not mean building again.',
       },
       {
         name: 'Scale and failure planning',
-        body: 'Where the system breaks first, what it does when it breaks, and what it costs to move that ceiling. Answered with numbers.',
+        body: 'What breaks first as you grow, what happens then, and what it costs to raise the limit.',
       },
       {
         name: 'Technical due diligence',
-        body: 'An independent read on a codebase, a proposal or an estimate, for a buyer who cannot evaluate it internally.',
+        body: 'An independent opinion on a codebase, a proposal or a quote, if nobody in your team can check it.',
       },
     ],
     technologies: [
@@ -1181,23 +1181,23 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Retrieval-augmented generation over your catalogue',
-        body: 'Chunking, embeddings and retrieval tuned against your product data, so answers come from your catalogue and cite it. This is the difference between a useful assistant and the one that had to be switched off.',
+        body: 'The assistant searches your product data and answers from it, with a link to the source.',
       },
       {
         name: 'Catalogue content at scale',
-        body: 'Descriptions, attributes and translations generated against your tone and your attribute data, with a review queue rather than direct publication.',
+        body: 'Descriptions, attributes and translations in your tone, waiting in a queue for someone to approve.',
       },
       {
         name: 'Semantic search and discovery',
-        body: 'Search that handles a description rather than a keyword, measured against the queries currently returning nothing.',
+        body: 'Shoppers can describe what they want. We measure it on the searches that return nothing today.',
       },
       {
         name: 'Workflow automation with n8n',
-        body: 'The operational steps that are text moving between systems, automated with the human checkpoint kept wherever a wrong answer costs something.',
+        body: 'Repetitive text work between systems, with a person checking anything that would be costly to get wrong.',
       },
       {
         name: 'Evaluation before rollout',
-        body: 'A held-out set and a measured pass rate before anything reaches a customer. An AI feature with no evaluation is a feature nobody can defend when it is wrong.',
+        body: 'We test the feature on real questions with known answers before any customer sees it.',
       },
     ],
     technologies: [
@@ -1209,28 +1209,28 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     process: [
       {
         num: '01',
-        title: 'Is this a language problem?',
-        body: 'The cheapest step and the one that saves the most. If the task needs to be exact, auditable or arithmetic, a model is the wrong tool and the engagement should say so.',
+        title: 'Check that AI fits',
+        body: 'If the task needs exact numbers or a fixed rule, ordinary software is better, and I will say so.',
       },
       {
         num: '02',
-        title: 'Ground it in your data',
-        body: 'Retrieval against your catalogue, your documentation, your policies. An ungrounded model answers from training, which is where invented answers come from.',
+        title: 'Connect your data',
+        body: 'The model answers from your catalogue, documents and policies, which prevents most made-up answers.',
       },
       {
         num: '03',
-        title: 'Build an evaluation set first',
-        body: 'Real questions with known good answers, before the feature is built. Without it there is no way to tell improvement from a change of mood.',
+        title: 'Prepare test questions',
+        body: 'We collect real questions and the right answers before building, so we can tell whether changes help.',
       },
       {
         num: '04',
-        title: 'Ship behind a review step',
-        body: 'Customer-facing output goes through a human until the measured pass rate justifies removing them. The checkpoint comes out on evidence, not on schedule.',
+        title: 'Launch with a reviewer',
+        body: 'A person checks customer-facing answers until the test results show it is safe to reduce that.',
       },
       {
         num: '05',
-        title: 'Measure in production',
-        body: 'What it answered, what it refused, what a person corrected. An AI feature nobody is measuring quietly degrades.',
+        title: 'Keep measuring',
+        body: 'We track what it answered, what it refused and what your team had to correct.',
       },
     ],
     cases: [],
@@ -1361,27 +1361,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Ownership defined before anything is written',
-        body: 'Which system is authoritative for product, price, stock, customer and order. Most integration bugs are really two systems both believing they own a field.',
+        body: 'We agree which system is right for product, price, stock, customer and order data.',
       },
       {
         name: 'Idempotent, retryable message handling',
-        body: 'Every operation safe to repeat, every message traceable, with queues where the volume or the failure cost justifies them.',
+        body: 'Sending the same message twice does no harm, and every message can be traced.',
       },
       {
         name: 'Observable failure',
-        body: 'Failures that alert rather than accumulate, with enough context to act on and a replay path that does not involve a database console.',
+        body: 'You get an alert with enough detail to act on, and failed messages can be sent again without touching the database.',
       },
       {
         name: 'REST and GraphQL API design',
-        body: 'Versioned, documented and authenticated properly, built for the consumers that exist rather than for every consumer that might.',
+        body: 'Documented, secure APIs built for the systems that will use them.',
       },
       {
         name: 'ERP, CRM, payment and logistics connectors',
-        body: 'The systems commerce platforms actually have to talk to, including the ones with documentation written in 2011.',
+        body: 'The systems your store has to work with, including older ones with poor documentation.',
       },
       {
         name: 'Rescuing an integration nobody owns',
-        body: 'Read it, document it, make it observable, then change it. In that order, because changing an undocumented integration in the order path is how a bad week starts.',
+        body: 'I read it, document it and add alerts before changing anything, because your orders depend on it.',
       },
     ],
     technologies: [
@@ -1394,27 +1394,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         num: '01',
         title: 'Map what exists',
-        body: 'Every system, every flow, and which of them anyone is currently watching. This map almost never exists and is frequently the most useful part of the engagement.',
+        body: 'Every system, every connection, and who is watching each one. Many businesses have never had this list.',
       },
       {
         num: '02',
-        title: 'Agree ownership',
-        body: 'One authoritative system per field, written down. Disagreements surface here, on paper, rather than in production at volume.',
+        title: 'Agree who owns what',
+        body: 'One system is in charge of each field. It is easier to settle disagreements on paper than in a live store.',
       },
       {
         num: '03',
-        title: 'Design the failure behaviour',
-        body: 'What happens on timeout, on duplicate, on malformed data, on the other side being down for an hour. Before the happy path is built, not after.',
+        title: 'Plan for failure',
+        body: 'We decide what happens after a timeout, a duplicate, bad data or an hour of downtime.',
       },
       {
         num: '04',
-        title: 'Build, with the logging first',
-        body: 'Observability goes in as the integration is written. Added afterwards it is always thinner than it should be.',
+        title: 'Build with logging',
+        body: 'Logs and alerts go in from the first day, so problems can be found quickly.',
       },
       {
         num: '05',
-        title: 'Run it in parallel',
-        body: 'Alongside the existing process where one exists, comparing outputs, until the comparison is boring. Then switch.',
+        title: 'Run both side by side',
+        body: 'Where there is an existing process, the new one runs next to it until the results match. Then we switch.',
       },
     ],
     cases: ['b2b-procurement', 'manufacturing', 'marketplace'],
@@ -1540,27 +1540,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Platform selection, with the reasoning written down',
-        body: 'Requirements against candidates, what each costs to build and to run, and what each would be bad at. A recommendation you can argue with is worth more than one you have to trust.',
+        body: 'What each option costs to build and run, and what each one is bad at, in a document you can keep.',
       },
       {
         name: 'Catalogue and data modelling',
-        body: 'Attributes, variants, categories and pricing structured for how the business actually sells. Getting this wrong is the single most expensive thing to fix later.',
+        body: 'Attributes, variants, categories and pricing set up for the way you sell. This is the most expensive part to fix later.',
       },
       {
         name: 'Storefront and checkout build',
-        body: 'Built against your design, responsive, and measured on Core Web Vitals rather than assumed to be fast.',
+        body: 'Built to your design, works on every screen size, and tested for Core Web Vitals.',
       },
       {
         name: 'Systems integration',
-        body: 'Payment, shipping, tax, accounting and ERP, with the failure behaviour defined rather than discovered in production.',
+        body: 'Payments, shipping, tax, accounting and ERP, with a plan for when one of them fails.',
       },
       {
         name: 'Migration of what exists',
-        body: 'Products, customers, orders and URLs, with redirects mapped so the SEO you have already paid for survives the move.',
+        body: 'Products, customers, orders and URLs, with redirects so you keep the search traffic you have.',
       },
       {
         name: 'Launch and handover',
-        body: 'Release process written down, documentation aimed at your team, and a defined window afterwards where fixes are mine.',
+        body: 'Written release steps, documentation for your team, and an agreed period when I fix anything from my work.',
       },
     ],
     technologies: [
@@ -1725,27 +1725,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Security patching and upgrades',
-        body: 'Platform and extension patches applied on a schedule and tested before they reach production, with the version position reported rather than assumed.',
+        body: 'Patches are applied on a schedule and tested before they go live. You always know which version you are on.',
       },
       {
         name: 'Monitoring that reaches a person',
-        body: 'Uptime, error rates and the key transactional flows, alerting to somebody rather than accumulating in a dashboard nobody opens.',
+        body: 'Uptime, errors and checkout are watched, and a person gets the alert.',
       },
       {
         name: 'Backup verification',
-        body: 'Restores tested, not just backups taken. An untested backup is a belief rather than a safeguard, and this is where that gets found out safely.',
+        body: 'Backups are restored as a test, so you know they work before you need one.',
       },
       {
         name: 'Performance as the catalogue grows',
-        body: 'Cache, index and query health reviewed as the data changes, because the configuration that was right at 5,000 products is not right at 200,000.',
+        body: 'Settings that suited 5,000 products may not suit 200,000, so cache and index health are reviewed as you grow.',
       },
       {
         name: 'The small changes',
-        body: 'Payment methods, shipping rules, template fixes and content structure, inside the monthly allocation rather than quoted individually.',
+        body: 'Payment methods, shipping rules and template fixes come out of your monthly hours, with no separate quote.',
       },
       {
         name: 'Incident response',
-        body: 'Priority access during agreed hours, from someone who already knows the system rather than someone reading it for the first time under pressure.',
+        body: 'Priority help during agreed hours from someone who already knows your store.',
       },
     ],
     technologies: [
@@ -1757,23 +1757,23 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     process: [
       {
         num: '01',
-        title: 'Audit what you have',
-        body: 'Version position, patch status, extension inventory, monitoring, backups and deployment process. The output is a list, and often the first useful document the platform has ever had.',
+        title: 'Check what you have',
+        body: 'Versions, patches, extensions, monitoring, backups and how releases are done, all in one list.',
       },
       {
         num: '02',
         title: 'Fix what is urgent',
-        body: 'Security patches and anything actively broken, before any routine work starts. This is usually the first month.',
+        body: 'Security patches and anything broken come first. This usually takes the first month.',
       },
       {
         num: '03',
-        title: 'Put the routine in place',
-        body: 'Patch schedule, monitoring, backup verification and a documented release process, so the preventable half stops being incidents.',
+        title: 'Set the routine',
+        body: 'A patch schedule, monitoring, backup tests and written release steps.',
       },
       {
         num: '04',
-        title: 'Run it, and report monthly',
-        body: 'A written summary of what changed, what was patched, what broke and where the hours went. Rolling monthly, cancellable with notice.',
+        title: 'Work and report monthly',
+        body: 'You get a summary of what changed, what broke and where the hours went. You can cancel with notice.',
       },
     ],
     cases: ['manufacturing', 'b2b-procurement'],
@@ -1904,27 +1904,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Measurement before anything else',
-        body: 'Server timing, query profiling, cache hit rates, index state and real-user Core Web Vitals. The deliverable of this step is knowing which two things matter.',
+        body: 'Server times, slow queries, cache use, index state and Core Web Vitals from real visitors.',
       },
       {
         name: 'Backend and database',
-        body: 'Query profiling, missing indexes, N+1 patterns and the queries that only become a problem at your data volume.',
+        body: 'Slow queries, missing indexes and requests that only become a problem with your amount of data.',
       },
       {
         name: 'Caching architecture',
-        body: 'Full-page cache, Varnish, Redis and the invalidation rules, because a cache that is correct but never hit is a cache that does nothing.',
+        body: 'Full-page cache, Varnish and Redis, including the rules for when each is cleared.',
       },
       {
         name: 'Search and indexing',
-        body: 'Elasticsearch configuration and reindex strategy, which is where large-catalogue stores usually lose their category pages.',
+        body: 'Elasticsearch settings and reindexing, a common cause of slow category pages on large stores.',
       },
       {
         name: 'Frontend delivery',
-        body: 'Render-blocking resources, image formats and sizing, font loading, and the third-party scripts nobody has audited since they were added.',
+        body: 'Scripts, images, fonts and third-party tags that delay the page.',
       },
       {
         name: 'Measured again, and written down',
-        body: 'Before and after on the same conditions, so the improvement is a number rather than an impression. This is the part that makes the next decision easier.',
+        body: 'The same test before and after, so you can see what changed.',
       },
     ],
     technologies: [
@@ -1936,28 +1936,28 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     process: [
       {
         num: '01',
-        title: 'Measure the real thing',
-        body: 'Production conditions, production data, real devices and real networks. A local profile of a store with twelve test products tells you nothing about one with two hundred thousand.',
+        title: 'Measure the live store',
+        body: 'Real devices, real data and real visitors. A copy with twelve products will not show the problem.',
       },
       {
         num: '02',
-        title: 'Find the two that matter',
-        body: 'Rank the candidates by how much time each actually accounts for. On most stores one or two dominate and the rest are rounding errors.',
+        title: 'Find the main causes',
+        body: 'I rank them by how much time each one costs. One or two usually account for most of it.',
       },
       {
         num: '03',
-        title: 'Fix those, in order',
-        body: 'Largest first, measured after each. Changing six things at once means not knowing which one worked, which matters the next time something slows down.',
+        title: 'Fix one at a time',
+        body: 'The biggest comes first, and I measure after each fix so we know what worked.',
       },
       {
         num: '04',
-        title: 'Report the before and after',
-        body: 'Same conditions, same measurement, written down. A performance engagement with no number at the end is indistinguishable from one that did nothing.',
+        title: 'Show you the difference',
+        body: 'A before-and-after report under the same conditions.',
       },
       {
         num: '05',
-        title: 'Leave the monitoring behind',
-        body: 'So the next regression is visible when it happens rather than when someone notices months later.',
+        title: 'Leave monitoring in place',
+        body: 'If the store slows down again, you find out straight away.',
       },
     ],
     cases: ['marketplace', 'b2b-procurement', 'fashion-d2c'],
@@ -2089,27 +2089,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'B2B built on the native module',
-        body: 'Company accounts, company users and roles, shared catalogues, requisition lists and multi-level approval rules configured and extended through the module rather than beside it. Five-level approval chains covering orders, quotes and vendor management are on the record.',
+        body: 'Company accounts, roles, shared catalogues, requisition lists and approval rules, using the built-in module. I have built five-level approval chains for orders, quotes and vendor management.',
       },
       {
         name: 'Customer segments and targeted rules',
-        body: 'Segments driven by real attributes and order history, wired into cart price rules, targeted content and related product rules, so merchandising stops needing a deployment.',
+        body: 'Groups based on real customer data and order history, linked to prices, content and related products, so your team can run offers without a developer.',
       },
       {
         name: 'Page Builder that the theme supports',
-        body: 'Content types the theme actually renders, with the layout constraints built in. The test is whether a marketer can ship a landing page without a developer and without breaking the grid.',
+        body: 'Content blocks that work with your theme, so marketing can build a page without breaking the layout.',
       },
       {
         name: 'Staging, preview and scheduled updates',
-        body: 'Campaign content, pricing and rules scheduled ahead and previewed before they run, which is the feature most often left unconfigured and the one that removes the most midnight deployments.',
+        body: 'Prices, content and offers set up in advance and previewed, so nobody has to publish at midnight.',
       },
       {
         name: 'Commerce Cloud configuration',
-        body: 'Fastly VCL and cache policy, the three-environment branching model, deployment hooks and New Relic alerting, treated as part of the product rather than as someone else is hosting.',
+        body: 'Fastly caching, separate environments, deployment and New Relic alerts, set up for your store.',
       },
       {
         name: 'Licence audit before any custom build',
-        body: 'What the platform already does, what is genuinely missing, and what should be deleted because a native feature covers it. This is routinely the cheapest deliverable of an engagement.',
+        body: 'What the platform already does, what is missing, and which custom code you can remove. This is often the cheapest useful thing I do.',
       },
     ],
     technologies: [
@@ -2264,27 +2264,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Checkout UI extensions',
-        body: 'Content, fields, upsells and validation inside the real checkout, at the supported extension points, so a Shopify release does not take the checkout down with it.',
+        body: 'Extra content, fields and offers in the real checkout, using supported extensions that keep working after Shopify updates.',
       },
       {
         name: 'Shopify Functions',
-        body: 'Discount, delivery, payment and cart transform logic running server side, including migration of existing Scripts logic with the behaviour documented on the way through.',
+        body: 'Discount, delivery, payment and cart rules, including moving your old Scripts across and documenting them.',
       },
       {
         name: 'B2B on Plus',
-        body: 'Company accounts, locations, catalogues with account-specific pricing and payment terms on the same store as D2C, which removes the second storefront and the reconciliation behind it.',
+        body: 'Business customers get their own prices and payment terms in the same store as your retail customers.',
       },
       {
         name: 'Expansion stores and Markets',
-        body: 'Per-market storefronts with shared operations, currency and duty handled by Markets, and a content model that does not fork per region.',
+        body: 'A storefront for each market, with currency and duty handled by Markets and shared operations behind them.',
       },
       {
         name: 'Flow and Launchpad automation',
-        body: 'Operational workflows, tagging, fraud and fulfilment rules, and scheduled launches, built so the operations team owns them afterwards rather than me.',
+        body: 'Order tagging, fraud checks, fulfilment rules and scheduled launches that your team can manage.',
       },
       {
         name: 'Headless over the Storefront API',
-        body: 'Hydrogen or Next.js against the Storefront API where the storefront genuinely needs it, which is less often than it is proposed and is covered honestly on the headless page.',
+        body: 'Hydrogen or Next.js where the storefront needs it. Many Plus stores do not, and the headless page explains why.',
       },
     ],
     technologies: [
@@ -2438,27 +2438,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Rendering strategy, per route, written down',
-        body: 'Static, incremental, server rendered or client rendered, chosen against how the content changes and who it changes for. The document is short and it is the thing that keeps the application coherent as it grows.',
+        body: 'A short document that says how each page is built and why, so the project stays consistent as it grows.',
       },
       {
         name: 'App Router architecture',
-        body: 'Layouts, route groups, loading and error boundaries, and a server and client boundary drawn where data actually lives rather than where the first component happened to need state.',
+        body: 'Layouts, loading states and error pages, with as little code as possible sent to the browser.',
       },
       {
         name: 'Commerce storefronts over a headless backend',
-        body: 'Next.js against Shopify Storefront API, Magento GraphQL or a custom commerce API, with the cart, the catalogue and the checkout handoff each treated as a separate problem.',
+        body: 'Next.js with the Shopify Storefront API, Magento GraphQL or your own API, including cart, catalogue and checkout.',
       },
       {
         name: 'TypeScript across the boundary',
-        body: 'Generated types from the schema where there is one, strict mode on, and the API contract enforced by the compiler instead of by a changelog nobody reads.',
+        body: 'If the API changes, the build fails in development before your customers see a problem.',
       },
       {
         name: 'Performance as a budget',
-        body: 'Core Web Vitals targets agreed at the start, measured on every build, and treated as a blocker rather than as a report. Images, fonts and third-party scripts are where it is usually lost.',
+        body: 'Core Web Vitals targets are agreed at the start and checked in every build.',
       },
       {
         name: 'Accessibility built in',
-        body: 'Semantic structure, focus management on route changes, and keyboard paths through anything interactive. Retrofitting this is several times the cost of doing it as you go.',
+        body: 'Clear structure, focus handling and full keyboard use, included from the start because adding them later costs more.',
       },
     ],
     technologies: [
@@ -2617,27 +2617,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Magento 2 modules on the supported surface',
-        body: 'Plugins, observers, dependency injection, declarative schema and service contracts. Preferences only where no plugin point exists, and core overrides never. The result upgrades cleanly because it never reached into anything that moves.',
+        body: 'Plugins, observers and dependency injection, with no changes to Magento’s core files.',
       },
       {
         name: 'Shopify private and custom apps',
-        body: 'Admin and Storefront API applications deployed under your account, with webhook verification, idempotency and rate-limit backoff handled, rather than a theme snippet pretending to be an integration.',
+        body: 'Apps deployed under your account, with verified webhooks and handling for Shopify’s rate limits.',
       },
       {
         name: 'WordPress and WooCommerce plugins',
-        body: 'Hooks and filters, correct capability checks, nonces and sanitisation on everything that touches input, and no edits to a theme that will be updated.',
+        body: 'Hooks and filters, proper permission checks and safe handling of anything a user types in.',
       },
       {
         name: 'Rescuing an existing module',
-        body: 'Read what is there, document the behaviour the business actually depends on, write tests around it, then refactor off the core overrides. Rewriting blind is how a working feature gets lost.',
+        body: 'I read the module, write down what your business depends on, add tests, and then clean it up.',
       },
       {
         name: 'Admin interfaces your team can use',
-        body: 'Configuration in the platform admin where it belongs, with sensible defaults, so changing behaviour is a setting rather than a deployment.',
+        body: 'Settings live in the admin panel, so your team can change them without a release.',
       },
       {
         name: 'Documentation and handover',
-        body: 'What it does, which extension points it uses, what will break it, and how to test it. Written for the next developer, who is usually not me.',
+        body: 'What it does, how to test it and what could break it, written for the next developer.',
       },
     ],
     technologies: [
@@ -2792,27 +2792,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'A field ownership map, first',
-        body: 'Which system is authoritative for stock, price, customer, order status and product data, written down and agreed before a line of code. This single document prevents most of what goes wrong later.',
+        body: 'A written list of which system is right for stock, price, customers, orders and products, agreed before any code.',
       },
       {
         name: 'Queued, retried, observable sync',
-        body: 'Message queues with backoff and a dead-letter path, so an unavailable system causes a delay and an alert rather than a lost transaction. RabbitMQ on Magento, webhooks and workers elsewhere.',
+        body: 'If one system is offline, updates wait and try again, and someone gets an alert.',
       },
       {
         name: 'Order and fulfilment flow',
-        body: 'Order down to the ERP or WMS, status and tracking back up, with idempotency so a retried message cannot create a second order.',
+        body: 'Orders go to the ERP or warehouse, and status and tracking come back. A repeated message cannot create a second order.',
       },
       {
         name: 'Customer and CRM sync',
-        body: 'Accounts, segments and order history into the CRM with consent and data-protection boundaries respected, so marketing works from the same customer the finance system has.',
+        body: 'Accounts, segments and order history reach your CRM, with customer consent respected.',
       },
       {
         name: 'Product and pricing feeds',
-        body: 'Catalogue, attributes, account-specific pricing and tax rules from the ERP or PIM, with validation at the boundary rather than a bad record propagating silently.',
+        body: 'Products, customer prices and tax rules come from the ERP or PIM and are checked on the way in.',
       },
       {
         name: 'Reconciliation and alerting',
-        body: 'A scheduled job that compares both systems and reports the difference. Drift happens on every integration; the only choice is whether you find out from a report or from a customer.',
+        body: 'A regular job compares both systems and reports any difference.',
       },
     ],
     technologies: [
@@ -2824,28 +2824,28 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     process: [
       {
         num: '01',
-        title: 'Map the systems and the fields',
-        body: 'What exists on both sides, what each one is authoritative for, and where the two currently disagree. The disagreements found here are usually already costing money.',
+        title: 'List systems and fields',
+        body: 'What each side holds and where they disagree today. Those differences are often already costing you money.',
       },
       {
         num: '02',
         title: 'Agree ownership in writing',
-        body: 'One owner per field, signed off by the people who run both systems. This is a business decision wearing a technical hat, and it cannot be made by the integration.',
+        body: 'The people who run each system sign off which one is right for each field.',
       },
       {
         num: '03',
-        title: 'Design the failure behaviour',
-        body: 'What happens when the other side is slow, down or wrong. Queue, retry, dead-letter and alert, decided now rather than discovered during a sale.',
+        title: 'Plan for downtime',
+        body: 'We decide how updates wait, retry and raise an alert when the other side is slow or offline.',
       },
       {
         num: '04',
-        title: 'Build with the logging first',
-        body: 'Every message in and out, correlated, before the business logic. An integration you cannot observe is one you will be debugging by guesswork at the worst possible time.',
+        title: 'Build with full logging',
+        body: 'Every message is recorded, so a problem can be traced in minutes.',
       },
       {
         num: '05',
-        title: 'Run in parallel, then cut over',
-        body: 'The new path running alongside the old one with the differences reported, so cutover is a decision made on evidence rather than a date in a plan.',
+        title: 'Compare, then switch',
+        body: 'The new sync runs next to the old one until the results match.',
       },
     ],
     cases: ['b2b-procurement', 'marketplace', 'manufacturing'],
@@ -2967,27 +2967,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'Process mapping before tooling',
-        body: 'What actually happens, including the exceptions people handle without mentioning them. The map frequently shortens the process on its own, before anything is automated.',
+        body: 'We write down what happens now, including the exceptions. Often a few steps can go before anything is automated.',
       },
       {
         name: 'Order and fulfilment operations',
-        body: 'Routing, status updates, supplier notifications, returns and exception handling, wired between the store and the systems behind it so the normal case runs without a person.',
+        body: 'Order routing, status updates, supplier messages and returns, so normal orders need no manual work.',
       },
       {
         name: 'Catalogue and content operations',
-        body: 'Enrichment, attribute completion, categorisation and translation drafted automatically and reviewed by a person, which is the arrangement that makes catalogue work tractable at scale.',
+        body: 'Descriptions, attributes, categories and translations are drafted automatically and approved by a person.',
       },
       {
         name: 'Reporting and alerting',
-        body: 'Scheduled reports assembled from the systems that hold the data, and alerts on the conditions that need a decision, so nobody is manually checking whether something happened.',
+        body: 'Reports arrive on schedule, and you get an alert when something needs a decision.',
       },
       {
         name: 'AI in the judgement-shaped steps',
-        body: 'Classification, extraction and drafting where a rule cannot express the task, with the deterministic steps left deterministic and the model constrained to the part it is actually good at.',
+        body: 'AI sorts, extracts and drafts where a fixed rule cannot. Everything else stays a normal workflow.',
       },
       {
         name: 'A review step where it is warranted',
-        body: 'Financial, legal and customer-facing outputs keep a person in the loop. The measure is how much work is removed before that step, not whether the step was eliminated.',
+        body: 'A person approves anything financial, legal or sent to a customer.',
       },
     ],
     technologies: [
@@ -3000,27 +3000,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         num: '01',
         title: 'Write the process down',
-        body: 'Including the exceptions, which is where the real work is hiding. A process that cannot be written down in an afternoon is not ready to be automated, and that finding is itself worth having.',
+        body: 'With the people who do it, including the exceptions. If we cannot write it down, it is not ready to automate.',
       },
       {
         num: '02',
-        title: 'Cost the manual version',
-        body: 'Hours per week, error rate, and what a mistake costs. Without this the automation cannot be judged afterwards, and most of them never are.',
+        title: 'Work out what it costs now',
+        body: 'Hours per week, how often it goes wrong and what a mistake costs.',
       },
       {
         num: '03',
-        title: 'Decide where the person stays',
-        body: 'Draw the review step before building, based on the consequence of being wrong rather than on how confident the technology feels.',
+        title: 'Decide where people approve',
+        body: 'We base this on what happens if the step goes wrong.',
       },
       {
         num: '04',
-        title: 'Build the smallest version',
-        body: 'The highest-volume path first, running alongside the manual process. Automating every branch at once is how these projects stall before anything ships.',
+        title: 'Build the busiest part first',
+        body: 'It runs next to the manual process until you trust it.',
       },
       {
         num: '05',
-        title: 'Measure, then widen',
-        body: 'Against the number from step two. If it has not moved, that is information, and the next branch waits until it has.',
+        title: 'Measure, then extend',
+        body: 'If the hours have not gone down, we find out why before automating more.',
       },
     ],
     cases: ['b2b-procurement', 'marketplace'],
@@ -3163,27 +3163,27 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     solutions: [
       {
         name: 'A catalogue data model worth generating from',
-        body: 'Attributes defined, normalised and required, so generated descriptions and translations have source material rather than a product name to paraphrase. This is the unglamorous half of the project and it sets the ceiling for everything above it.',
+        body: 'Complete, consistent attributes, so generated descriptions have real facts to use.',
       },
       {
         name: 'A search layer you can swap',
-        body: 'Search behind an interface the storefront does not know the internals of, so moving from keyword matching to semantic retrieval is a change in one place rather than a rebuild of the category pages.',
+        body: 'Search is kept separate from the storefront, so you can move to AI search later without rebuilding pages.',
       },
       {
         name: 'Event data recorded from launch',
-        body: 'Searches, including the ones that returned nothing, views, and what was skipped. It costs little during a build and cannot be backfilled afterwards, which is why it belongs in the first release.',
+        body: 'We record searches, views and searches with no results from day one, because that history cannot be created later.',
       },
       {
         name: 'Assistants grounded in live catalogue data',
-        body: 'Retrieval against your own products, prices and policies, reading the same source the storefront reads, with citation. An assistant on a stale export is a support ticket generator.',
+        body: 'The assistant reads the same live products, prices and policies as your store.',
       },
       {
         name: 'Automation at the integration boundary',
-        body: 'The operational steps that are text moving between systems, automated where a wrong answer is visible and cheap, and left with a human checkpoint where it is neither.',
+        body: 'Routine text work between systems, with a person checking the steps where a mistake matters.',
       },
       {
         name: 'An evaluation set before the feature ships',
-        body: 'Real questions with known good answers, built before the AI work starts. Without one there is no way to separate an improvement from a change of mood in the model.',
+        body: 'Real questions with known answers, ready before any AI feature is built.',
       },
     ],
     technologies: [
@@ -3196,28 +3196,28 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     process: [
       {
         num: '01',
-        title: 'The readiness pass',
-        body: 'Attributes, search layer, event data and integration points, assessed against the AI features actually wanted. It frequently ends with a shorter AI scope and a longer data scope, which is the finding, not a failure of the exercise.',
+        title: 'Check what is ready',
+        body: 'Attributes, search, tracking and integrations, compared with the AI features you want.',
       },
       {
         num: '02',
-        title: 'Fix the data model first',
-        body: 'The attribute work and the event tracking go in before the model does. Both are worth doing on their own evidence, so the build is not hostage to whether the AI layer proves out.',
+        title: 'Fix the product data',
+        body: 'Attributes and tracking come first. They help your store even without AI.',
       },
       {
         num: '03',
-        title: 'Build the commerce platform properly',
-        body: 'Catalogue, checkout, integrations and performance, to the same standard as a build with no AI in it. A store that is slow or wrong is not rescued by an assistant on top of it.',
+        title: 'Build the store',
+        body: 'Catalogue, checkout, integrations and speed, to the same standard as any other build.',
       },
       {
         num: '04',
-        title: 'Add one AI feature behind an evaluation',
-        body: 'The highest-volume one first, measured against the set from step one, shipped with a review step in front of any customer-facing output. The checkpoint is removed on measured evidence rather than on schedule.',
+        title: 'Add one AI feature',
+        body: 'It is tested against the questions we prepared and launched with a person reviewing it.',
       },
       {
         num: '05',
-        title: 'Measure in production, then widen',
-        body: 'What it answered, what it refused, what a person corrected. If the number has not moved, that is information, and the second feature waits until it has.',
+        title: 'Measure, then decide',
+        body: 'If it helps, we plan the next one. If it does not, we stop and look at why.',
       },
     ],
     cases: [],

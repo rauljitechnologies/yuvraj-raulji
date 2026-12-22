@@ -248,7 +248,7 @@ const SHOPIFY: Technology = {
 
   quickAnswer: {
     answer:
-      'Shopify is a hosted commerce platform. It runs the storefront, the checkout and the payment layer as a managed service, so a business rents the parts of commerce that are expensive to own: PCI scope, uptime, platform upgrades. It suits brands selling their own catalogue that need to be trading in weeks rather than quarters. The business problem Shopify addresses is time and operating cost, not raw capability. What Shopify will not express is quote-driven pricing, negotiated terms or multi-level approval chains, and a business that needs those is usually looking at Magento instead.',
+      'Shopify is a hosted commerce platform. It runs your storefront, checkout and payments as a service, so you do not manage servers, payment security or upgrades. It suits brands that sell their own products and want to be trading within weeks. It is less suited to negotiated pricing, quotes and multi-level approvals. Businesses that need those often look at Magento.',
     bestFor: [
       'D2C brands selling their own catalogue',
       'Retail moving online, or online and in store',
@@ -467,7 +467,7 @@ const SHOPIFY: Technology = {
     },
   ],
   outcomesNote:
-    'These are the levers, described as levers. The measured figures published on this site, the 60% cut in page load times and the 90% of order and quote processing automated, came out of Magento work at B2B scale and belong to that platform, not to this one. There is no Shopify engagement on the record with a published measurement, and inventing one would cost more credibility than it bought.',
+    'I do not have a Shopify project with a published measurement. The measured results on this site, including the 60% cut in page load times and 90% of order and quote processing automated, come from Magento B2B work.',
 
   faqs: [
     {
@@ -578,7 +578,7 @@ const AI_SEARCH: Technology = {
 
   quickAnswer: {
     answer:
-      'AI search covers two related shifts. On-site, it means semantic and retrieval-based search that ranks products by what a query means rather than by which words it shares with a product title. Off-site, it means Generative Engine Optimization: structuring content so AI answer engines can read it, understand what a business does, and cite it correctly. It matters because both change the same assumption, that a customer types keywords and picks from a ranked list. The business problem AI search addresses is being found and understood by systems that answer rather than list.',
+      'AI search covers two things. On your own site, it is search that understands what a shopper means, even when the words do not match the product title. Outside your site, it is making your pages easy for AI assistants to read and cite, often called Generative Engine Optimization. Both help people find you when they ask a question in their own words.',
     bestFor: [
       'Catalogues large enough that customers search rather than browse',
       'Businesses whose buyers now start in an AI assistant',
@@ -792,7 +792,7 @@ const AI_SEARCH: Technology = {
     },
   ],
   outcomesNote:
-    'One measured figure here, and it belongs to technical SEO and content work rather than to AI retrieval. The rest are the numbers this work is measured on, listed as numbers to establish rather than results already achieved. There is no AI search engagement on the record with a published outcome, and there will not be a claim of one on this page until there is.',
+    'The measured figure here comes from technical SEO and content work. The other items are what I would measure on an AI search project. I do not have one with a published result yet.',
 
   faqs: [
     {
@@ -880,7 +880,7 @@ const MAGENTO: Technology = {
 
   quickAnswer: {
     answer:
-      'Magento is a self-hosted commerce platform, sold commercially as Adobe Commerce. Unlike a hosted platform it hands you the data model: attribute sets, store and website scope, price scope, inventory sources and the workflow layer above them. That is what makes Magento the right answer for catalogues, pricing rules and approval chains a hosted checkout cannot express, and the wrong answer for everything else. The business problem Magento addresses is complexity that genuinely exists. The cost is that you own the operating burden: hosting, caching, upgrades and the engineering time all three consume.',
+      'Magento is a commerce platform you host yourself, also sold as Adobe Commerce. It lets you design your own catalogue structure, store setup, pricing rules and approval steps. That makes it a strong choice for large catalogues, several stores or complicated B2B ordering. In return, you are responsible for hosting, caching, upgrades and the developers to look after them.',
     bestFor: [
       'B2B commerce with quotes, contracts and approvals',
       'Multi-store or multi-currency operations',
@@ -1115,7 +1115,7 @@ const MAGENTO: Technology = {
     },
   ],
   outcomesNote:
-    'Every figure above comes from Magento work and is quoted with the conditions it was measured under. They are not portable: a 60% improvement on a badly cached multi-store platform says nothing about what is available on a store that is already fast.',
+    'These figures all come from Magento work and depend on where each platform started. A store that is already fast will not see a 60% improvement.',
 
   faqs: [
     {
@@ -1223,7 +1223,7 @@ const WOOCOMMERCE: Technology = {
 
   quickAnswer: {
     answer:
-      'WooCommerce is an open-source commerce plugin for WordPress. It turns a WordPress site into a store, which means the catalogue, orders and checkout live inside the content system rather than beside it. It suits businesses whose commerce is downstream of content: publishers selling products, brands that earn traffic through explanation, and smaller catalogues where editorial and merchandising are the same job. The business problem WooCommerce addresses is the cost and friction of running content and commerce as two systems. What it does not give you is a platform-grade catalogue model, and that ceiling arrives earlier than most businesses expect.',
+      'WooCommerce is a free, open-source plugin that turns a WordPress site into a store. Your products, orders and checkout live in the same place as your articles and pages. It suits businesses that sell through content and have a smaller catalogue. With very large catalogues or complex pricing it becomes harder to manage.',
     bestFor: [
       'Content-led brands where editorial drives the sale',
       'Smaller catalogues with straightforward pricing',
@@ -1426,7 +1426,7 @@ const WOOCOMMERCE: Technology = {
     },
   ],
   outcomesNote:
-    'No measured figure is quoted on this page, because none of the six builds on the work record is a WooCommerce build. The WooCommerce experience is real and is in the service record: custom builds, bespoke themes, plugin development, checkout and catalogue customisation, and the hardening and performance tuning these stacks usually arrive without. Attaching a Magento performance number to a WooCommerce page would be the fastest way to lose the argument the rest of this site is making.',
+    'There is no figure on this page because none of the six case studies on this site is a WooCommerce store. My WooCommerce experience includes custom builds, themes, plugins, checkout and catalogue changes, security and speed work.',
 
   faqs: [
     {
@@ -1523,7 +1523,7 @@ const WORDPRESS: Technology = {
 
   quickAnswer: {
     answer:
-      'WordPress is an open-source content management system that runs a large share of the web. It suits businesses whose growth comes from publishing: marketing sites, documentation, editorial operations and brand platforms where the people writing need to ship without a developer. The business problem WordPress addresses is the cost of publishing, and it addresses it well. What it is not, on its own, is a commerce platform. That is WooCommerce, and it is a separate decision with a separate ceiling.',
+      'WordPress is an open-source content management system that runs a large share of the web. It suits marketing sites, blogs, documentation and brand sites where the team needs to publish without a developer. It does not include a store. For that you add WooCommerce, which is a separate decision.',
     bestFor: [
       'Marketing and brand platforms',
       'Publishing and editorial operations',
@@ -1726,7 +1726,7 @@ const WORDPRESS: Technology = {
     },
   ],
   outcomesNote:
-    'No measured figure is quoted here. The WordPress record is real and sits in the service and infrastructure record, including custom builds, bespoke themes, plugin development, and production provisioning on AWS EC2, RDS and S3 with Nginx for WordPress and WooCommerce. None of the six builds on the work record is published as a WordPress case, so this page describes the levers rather than borrowing a number from a different platform.',
+    'There is no figure here because none of the six case studies on this site is published as a WordPress result. My experience includes custom builds, themes, plugins, and hosting WordPress and WooCommerce on AWS with EC2, RDS, S3 and Nginx.',
 
   faqs: [
     {
@@ -1814,7 +1814,7 @@ const HEADLESS: Technology = {
 
   quickAnswer: {
     answer:
-      'Headless commerce separates the storefront from the commerce platform. The front end is its own application, usually Next.js, talking to the platform over an API instead of rendering from its templates, while the platform still owns catalogue, pricing, cart and orders. What this buys is independence: the front end gets its own roadmap, release cadence and performance budget. What it costs is a second system, with its own build pipeline, hosting surface and caching strategy that somebody has to own permanently. The business problem headless commerce addresses is organisational, not technical.',
+      'Headless commerce separates the storefront your customers see from the platform that runs your catalogue, prices and orders. The storefront is its own application, often built with Next.js, and talks to the platform through an API. You can then change it without waiting for platform releases. You also have a second system to host and maintain.',
     bestFor: [
       'Front-end teams with a roadmap of their own',
       'More than one consumer of the same catalogue',
@@ -2018,7 +2018,7 @@ const HEADLESS: Technology = {
     },
   ],
   outcomesNote:
-    'No percentage is quoted on this page. The headless record is real and appears in the work list, but no engagement on it has a published performance measurement, and the honest reason is that headless results are inseparable from the rendering and caching choices made alongside them. A number without those choices attached would not tell you anything transferable.',
+    'There is no percentage on this page. I have built headless storefronts, but none of them has a published measurement.',
 
   faqs: [
     {
@@ -2113,7 +2113,7 @@ const AI_COMMERCE: Technology = {
 
   quickAnswer: {
     answer:
-      'AI commerce is the application of machine learning and language models to the parts of an online business that are repetitive, high-volume and low-judgement: enriching product data, understanding what a customer means when they search, ranking what to show them, and automating operational work like quotes, approvals and reconciliation. It matters because those tasks scale badly with people and well with software. The business problem AI commerce addresses is throughput on work nobody should be doing by hand. What it does not address is a process that should not exist.',
+      'AI commerce means using machine learning and language models on the repetitive parts of an online business: improving product data, understanding what shoppers search for, choosing which products to show, and handling routine work such as quotes and reconciliation. It works best where there is a lot of similar work and a clear way to check the result.',
     bestFor: [
       'Catalogues too large to enrich or QA by hand',
       'Repeatable processes with high volume and low judgement',
@@ -2332,7 +2332,7 @@ const AI_COMMERCE: Technology = {
     },
   ],
   outcomesNote:
-    'One measured figure, and it belongs to workflow automation rather than to AI. This is the newest practice area on the site and no AI engagement on the record has a published measured outcome yet. If you want a delivered AI case study with a number attached, I do not have one to show you, and writing one before it exists would be the fastest way to lose the argument this page is making.',
+    'The measured figure here comes from workflow automation, without AI. AI is the newest part of my work, and I do not have a delivered AI project with a published result yet.',
 
   faqs: [
     {
@@ -2427,7 +2427,7 @@ const AI_AUTOMATION: Technology = {
 
   quickAnswer: {
     answer:
-      'AI automation is the use of language models and workflow tooling to handle business processes that were previously manual. It covers deterministic workflow, retrieval over a company knowledge base, and agents that plan across several steps and call tools. It suits processes that are repeatable, frequent and low in judgement per instance: quotes, approvals, data reconciliation, exception handling and supplier data processing. The business problem AI automation addresses is capacity. What it cannot do is repair a process that should not exist, and automating one of those makes it permanent.',
+      'AI automation uses workflow tools and language models to handle work that people do by hand. That includes fixed workflows, assistants that search your documents, and agents that can take several steps. It suits work that is repeated often and easy to check, such as quotes, approvals, reconciliation and supplier data.',
     bestFor: [
       'Operations with repeatable, high-volume steps',
       'Approval and quote processes run through email',
@@ -2647,7 +2647,7 @@ const AI_AUTOMATION: Technology = {
     },
   ],
   outcomesNote:
-    'All three figures come from workflow and approval automation, not from language models or agents. That distinction is kept deliberately: the AI layer is where this practice is now going, and it does not yet have a delivered engagement with a published measurement. Presenting workflow results as AI results would make this page an example of the thing it warns about.',
+    'All three figures come from workflow and approval automation without AI. I do not have a delivered AI project with a published result yet, and I would like you to know that before we talk.',
 
   faqs: [
     {
@@ -2744,7 +2744,7 @@ const DIGITAL_TRANSFORMATION: Technology = {
 
   quickAnswer: {
     answer:
-      'Digital transformation means changing how a business operates using technology, which is different from replatforming, which only changes the system. In commerce it usually covers three things: redesigning processes that were built around a limitation nobody has revisited, moving a legacy stack onto a cloud-native and API-first footing, and drawing integration boundaries so systems stop breaking each other. It suits businesses spending more engineering time on maintenance than on the roadmap. The highest-return part of it frequently needs no new platform at all.',
+      'Digital transformation means using technology to change how a business works. In commerce it usually covers three things: simplifying old processes, moving off outdated systems, and connecting systems so they stop breaking each other. It suits businesses that spend more time fixing their systems than improving them. Sometimes the most valuable change needs no new platform.',
     bestFor: [
       'Legacy stacks consuming most of the engineering capacity',
       'Businesses whose processes outlived the systems that shaped them',
@@ -2954,7 +2954,7 @@ const DIGITAL_TRANSFORMATION: Technology = {
     },
   ],
   outcomesNote:
-    'Both figures come from process and workflow work rather than from a platform migration, and they are quoted that way deliberately. The most useful thing this page can tell you is that the highest-return part of a transformation programme is frequently the part that changes no technology at all.',
+    'Both figures come from process and workflow improvements. No platform was replaced to get them, so it is worth looking at your processes before buying new software.',
 
   faqs: [
     {
@@ -3077,7 +3077,7 @@ const MIXPANEL: Technology = {
 
   quickAnswer: {
     answer:
-      'Mixpanel is a product analytics platform for event-based behaviour: what people do inside a product or a store, in what order, and who comes back. Unlike a session-based tool it models a user and their events, which is what makes funnels, retention and cohort analysis possible. The platform is straightforward to install and difficult to get value from, because everything downstream depends on a tracking plan: consistent event names, a property schema, and a rule for who owns changes. An implementation without that produces charts nobody trusts within about a year.',
+      'Mixpanel is a product analytics tool that records what people do in your product or store, in what order, and who comes back. That is useful for funnels, retention and comparing groups of users. It is quick to install. To stay useful, it needs a tracking plan with consistent event names, agreed properties and someone responsible for changes.',
     bestFor: [
       'Products and stores where behaviour matters more than pageviews',
       'Teams arguing about numbers from two different tools',
@@ -3250,7 +3250,7 @@ const MIXPANEL: Technology = {
     },
   ],
   outcomesNote:
-    'No percentage is published here. The measurement record on this site is GA4, Google Tag Manager and dataLayer work, and no Mixpanel engagement on it carries a published figure. A number borrowed from the Magento performance work would describe a different platform and a different problem.',
+    'There is no percentage here. The measurement work on this site uses GA4, Google Tag Manager and the dataLayer, and I do not have a Mixpanel project with a published figure.',
 
   faqs: [
     {
@@ -3347,7 +3347,7 @@ const NEXTJS: Technology = {
 
   quickAnswer: {
     answer:
-      'Next.js is a React framework used to build storefronts that are decoupled from the commerce platform behind them. It matters for commerce because it gives you a rendering choice per template: a product page can be built at deploy time and revalidated when the product changes, while cart and account render per request. That choice, not the framework itself, is what makes a headless storefront fast. It connects to Shopify through the Storefront API and to Magento through GraphQL, and the same rendering rules apply to both.',
+      'Next.js is a React framework often used to build storefronts that are separate from the commerce platform. You can choose how each page is made: a product page can be built in advance and refreshed when the product changes, while the cart is created for each visitor. It connects to Shopify through the Storefront API and to Magento through GraphQL.',
     bestFor: [
       'A decoupled storefront over Shopify or Magento',
       'A front end that has to release independently of the commerce platform',
@@ -3522,7 +3522,7 @@ const NEXTJS: Technology = {
     },
   ],
   outcomesNote:
-    'No percentage is quoted for a client build. The headless hub gives the reason and it applies here with more force: results from a decoupled storefront are inseparable from the rendering and caching decisions made alongside them, so a figure from another build would describe its architecture rather than what is available in yours.',
+    'There is no percentage for a client project here. Results depend on how each storefront is rendered and cached, so another project’s figure would not tell you what yours can gain.',
 
   faqs: [
     {

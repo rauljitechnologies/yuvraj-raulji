@@ -44,7 +44,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | WooCommerce consulting',
     h1: ['Is WooCommerce still', 'the right host for this store?'],
     lede:
-      'WooCommerce is commerce inside a content system, which is an advantage while the business sells through explanation and search, and a liability once it grows into catalogue and workflow complexity the plugin layer was never designed to carry. Knowing which side of that line you are on is worth more than any individual fix.',
+      'WooCommerce is a good fit while your business sells through content and search. It gets harder as the catalogue and ordering rules grow. I help you work out where you are, and what to fix, remove or replace.',
     cta: 'Discuss a WooCommerce decision',
     title: 'WooCommerce Consulting Services | Yuvraj Raulji',
     description:
@@ -65,7 +65,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does a WooCommerce consultant do?',
       answer:
-        'WooCommerce consulting is independent advice on the commerce decisions a WooCommerce business faces: whether the plugin stack is carrying the store or slowly strangling it, how the product and variation model should be structured, whether checkout should be extended or replaced, and whether the business has outgrown commerce-inside-a-CMS altogether. Because WooCommerce is assembled from plugins rather than shipped as a platform, the most valuable output is usually a decision about what to remove.',
+        'WooCommerce consulting is independent advice on your store: whether the plugins are helping or slowing you down, how products and variations should be set up, whether to change the checkout, and whether you have outgrown WooCommerce. The most useful result is often a list of things to remove.',
       bestFor: [
         'A plugin stack nobody has reviewed in years',
         'Growth that has started to strain the commerce layer',
@@ -169,7 +169,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No measured figure is quoted on this page, because none of the six builds on the work record is a WooCommerce build. The WooCommerce experience is real and sits in the service record: custom builds, bespoke themes, plugin development, and checkout and catalogue customisation. Borrowing a Magento number for it would be dishonest.',
+      'There is no figure on this page because none of the six case studies on this site is a WooCommerce store. My WooCommerce experience includes custom builds, themes, plugins, and checkout and catalogue changes.',
 
     faqs: [
       {
@@ -245,7 +245,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | WooCommerce migration',
     h1: ['Move the store', 'without losing the content.'],
     lede:
-      'A WooCommerce migration is unusual because the store is a guest in a content system. Move it badly and you take the products and abandon the thing that was actually ranking, which on a content-led store is most of the business. Whichever direction you are going, the editorial archive is the asset to protect.',
+      'A WooCommerce store usually sits on years of articles and pages that bring in search traffic. A migration has to protect that content as carefully as the products and orders, whichever direction you are moving.',
     cta: 'Discuss a WooCommerce migration',
     title: 'WooCommerce Migration Services | Yuvraj Raulji',
     description:
@@ -266,7 +266,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What is involved in a WooCommerce migration?',
       answer:
-        'A WooCommerce migration moves a store onto WooCommerce from another platform, or off it onto Shopify or Magento. Products, variations, customers and orders transfer through well-trodden routes. What decides the outcome is the content: WooCommerce stores usually sit on years of editorial that carries a large share of the organic traffic, and a migration scoped as a store move quietly abandons it. The other half is the plugin layer, because logic living in plugins has to be rebuilt, replaced or dropped, and deciding which is the actual work.',
+        'A WooCommerce migration moves a store to WooCommerce from another platform, or from WooCommerce to Shopify or Magento. Products, customers and orders move by well-known routes. The content needs more care, because it often brings in much of the search traffic. Features that live in plugins also have to be rebuilt, replaced or dropped, and we decide which before the move.',
       bestFor: [
         'A content-led store outgrowing the plugin layer',
         'Moving onto WooCommerce to unify site and store',
@@ -370,7 +370,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No traffic figure is published here. None of the six builds on the work record is a WooCommerce build, and the migrations behind this experience belong to the businesses that ran them.',
+      'I do not publish traffic figures here. None of the six case studies on this site is a WooCommerce store, and past migration results belong to the businesses involved.',
 
     faqs: [
       {
@@ -446,7 +446,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | WooCommerce optimisation',
     h1: ['WooCommerce is slow', 'where it cannot cache.'],
     lede:
-      'Page caching makes a WordPress site fast and stops at the cart. Everything WooCommerce adds, cart fragments, session handling, dynamic pricing, the admin order screen, runs outside the cache by design, which is why a store can score well on its homepage and crawl on the pages that take money.',
+      'Caching can make your homepage fast while the cart and checkout stay slow, because WooCommerce cannot cache those pages in the same way. I work on the pages where customers pay.',
     cta: 'Discuss WooCommerce performance',
     title: 'WooCommerce Performance Optimization | Yuvraj Raulji',
     description:
@@ -467,7 +467,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'Why is WooCommerce slow, and what fixes it?',
       answer:
-        'WooCommerce is usually slow in the places page caching cannot reach. Cart, checkout, account and any page with dynamic pricing are excluded from full-page cache by design, so they fall back to PHP and the database on every request. The usual fixes are removing or limiting cart fragments, adding object caching so repeated queries are not recomputed, indexing the postmeta queries a large catalogue generates, and cutting the plugin weight that runs on every page. The storefront pages benefit from ordinary WordPress caching; the commerce pages need this work specifically.',
+        'WooCommerce is usually slow on pages that cannot be fully cached: cart, checkout, account and anything with changing prices. The usual fixes are limiting cart fragments, adding object caching, improving the database queries a large catalogue creates, and stopping plugins from loading on pages that do not need them.',
       bestFor: [
         'A fast homepage and a slow cart',
         'Checkout timing out under campaign traffic',
@@ -571,7 +571,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The 60% site speed improvement published on this site came from caching, CDN and database work on a Magento platform and belongs to that page. No WooCommerce build appears on the work record with a published measurement, so no percentage is claimed here.',
+      'The 60% speed improvement on this site comes from a Magento platform. I do not have a WooCommerce project with a published measurement, so I do not claim a figure here.',
 
     faqs: [
       {
@@ -647,7 +647,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | WooCommerce integrations',
     h1: ['One integration you own,', 'not four plugins you rent.'],
     lede:
-      'The default WooCommerce answer to any integration is a plugin, and the default result is several of them syncing overlapping data on different schedules with no agreement about which side is right. The alternative is one boundary with a contract behind it, which is less exciting and much cheaper to live with.',
+      'WooCommerce stores often end up with several sync plugins that overlap and disagree. I replace them with one connection you control, with clear rules about which system owns what.',
     cta: 'Discuss a WooCommerce integration',
     title: 'WooCommerce Integration Services | Yuvraj Raulji',
     description:
@@ -668,7 +668,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'How do you integrate WooCommerce with an ERP or accounting system?',
       answer:
-        'WooCommerce integrates through its REST API and webhooks, usually with a queue or middleware between it and the other system so neither depends on the other being available. Because WooCommerce is plugin-first, most stores arrive with several sync plugins that overlap and disagree, so the work is often consolidation rather than connection. What makes an integration reliable is naming the source of truth for every field, defining what happens when a message fails, and reconciling both sides on a schedule instead of trusting that they agree.',
+        'WooCommerce connects to other systems through its REST API and webhooks, usually with a queue in between so one can be offline without stopping the other. Many stores already have several sync plugins, so the job is often to combine them. It works reliably once you agree who owns each field, what happens after a failure, and how the two sides are compared.',
       bestFor: [
         'Accounting or ERP holding stock, price or invoices',
         'Fulfilment and 3PL order flow',
@@ -772,7 +772,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The automation figures on this site, 90% of B2B order and quote processing and 40% off approval cycle time, came from a Magento B2B platform. No WooCommerce integration on the record has a published measurement, so none is claimed here.',
+      'The automation figures on this site, 90% of B2B order and quote processing and 40% off approval time, come from a Magento B2B platform. I do not have a WooCommerce integration with a published measurement.',
 
     faqs: [
       {
@@ -848,7 +848,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | WooCommerce maintenance',
     h1: ['Updates are the risk,', 'and skipping them is worse.'],
     lede:
-      'On WooCommerce every update is a small unmanaged risk, so teams defer them, and deferral turns a routine into an event. The way out is not braver updates. It is a staging copy, a checkout test that runs every time, and someone who owns the plugin list rather than inheriting it.',
+      'Teams put off WooCommerce updates because one might break the checkout. I run updates on a copy of the store first and place a test order every time, so updating becomes routine.',
     cta: 'Discuss ongoing WooCommerce support',
     title: 'WooCommerce Maintenance and Support | Yuvraj Raulji',
     description:
@@ -869,7 +869,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does WooCommerce maintenance involve?',
       answer:
-        'WooCommerce maintenance is the routine that keeps a store updatable: applying WooCommerce, plugin and WordPress updates on a staging copy first, testing the checkout and order flow every time rather than only when something looks risky, owning the plugin list so it does not grow by accretion, monitoring that orders and stock are still moving, and holding backups that have actually been restored. The commerce paths are what separates it from site maintenance, because a broken checkout is silent revenue loss rather than a visible outage.',
+        'WooCommerce maintenance means applying WordPress, WooCommerce and plugin updates on a staging copy first, testing the checkout after every update, keeping the plugin list under control, watching that orders and stock keep moving, and keeping backups that have been test-restored. A broken checkout can go unnoticed for days, so it gets checked every time.',
       bestFor: [
         'Stores where updates are deferred out of fear',
         'A plugin list nobody has owned in a year',
@@ -973,7 +973,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No uptime figure or response-time commitment is published here. Those are contractual terms that depend on hosting and the cover agreed, and the 30% development cycle time figure on this site came from Magento delivery and belongs to that page.',
+      'I do not publish uptime or response-time promises here. They depend on your hosting and the cover we agree. The 30% development cycle figure on this site comes from Magento work.',
 
     faqs: [
       {

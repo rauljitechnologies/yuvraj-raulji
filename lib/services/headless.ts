@@ -28,7 +28,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Headless consulting',
     h1: ['Most stores asking for headless', 'want a faster theme.'],
     lede:
-      'Headless is sold as a performance upgrade and is really an organisational one: it decouples the storefront from the commerce release cycle so the front end stops waiting on back-end deployments. If that is not your bottleneck, it will not pay, and it will hand you a deployment surface, a rendering strategy and a cache layer you now own.',
+      'Headless is often sold as a way to get a faster store. Its main benefit is that your storefront and your platform can change separately. If that is not a problem for you, I will probably suggest something cheaper.',
     cta: 'Test whether headless would pay',
     title: 'Headless Commerce Consulting | Yuvraj Raulji',
     description:
@@ -49,7 +49,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'Is headless commerce worth it?',
       answer:
-        'Headless commerce is worth it when the storefront release cycle is genuinely your bottleneck: when front-end changes wait on back-end deployments, when several channels need the same commerce data, or when the experience you want cannot be expressed inside the platform\'s theme layer. It is not worth it as a speed fix on its own, because a well-built theme on a hosted platform is fast and a badly configured headless storefront is not. Decoupling moves work rather than removing it, and the work it moves is rendering, caching and deployment, which you then own.',
+        'Headless commerce is worth it when storefront changes have to wait for platform releases, when several channels need the same product data, or when your theme cannot do what you need. It is rarely worth it for speed alone, because a good theme on a hosted platform is already fast. You also take on hosting, caching and deployment for the new storefront.',
       bestFor: [
         'Front-end changes blocked behind commerce releases',
         'Several channels consuming the same commerce data',
@@ -153,7 +153,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No percentage is quoted on this page. No headless engagement on the record has a published performance measurement, and headless results are inseparable from the rendering and caching choices made alongside them, so a number without those attached would not transfer to your build.',
+      'There is no percentage on this page. I do not have a headless project with a published measurement, and results depend heavily on how each storefront is built.',
 
     faqs: [
       {
@@ -235,7 +235,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Headless architecture',
     h1: ['The rendering decision', 'is the architecture.'],
     lede:
-      'Once decoupling is decided, almost everything that follows is downstream of one question: what renders where, and when. Get that right and caching, preview, cost and the failure modes all fall into place. Get it wrong and no amount of front-end work recovers it, because you are fighting the shape of the system rather than its details.',
+      'Once you decide to go headless, the most important question is how each page gets built and cached. I settle that first, because speed, hosting cost, previews and reliability all follow from it.',
     cta: 'Discuss a headless architecture',
     title: 'Headless Commerce Architecture | Yuvraj Raulji',
     description:
@@ -256,7 +256,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'How should a headless commerce storefront be architected?',
       answer:
-        'The first decision is rendering: which pages are built at deploy time, which are cached at the edge and revalidated, and which genuinely need to render per request. Product and collection pages usually belong in the cached tier, cart and account per request. Everything else follows from that: cache invalidation has to be driven by commerce webhooks rather than by time, the API boundary should expose what the storefront needs rather than mirroring the platform schema, preview needs a path that does not bypass the cache design, and every third-party call needs a defined behaviour when it fails.',
+        'Decide how each page is rendered: which are built in advance, which are cached and refreshed, and which are created for each visitor. Product and category pages usually suit caching, while cart and account pages do not. Then plan how the cache updates when a price changes, what the API returns, how editors preview changes, and what happens when an outside service fails.',
       bestFor: [
         'A headless build about to start',
         'A storefront whose cache nobody can reason about',
@@ -360,7 +360,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No Lighthouse score or response-time figure is quoted here. Headless performance is a property of the rendering and caching choices rather than of the approach, so a number from another build tells you about its architecture and nothing about yours.',
+      'I do not quote a Lighthouse score here. Speed depends on how each storefront is built, so a score from another project would not tell you much about yours.',
 
     faqs: [
       {
@@ -442,7 +442,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Headless migration',
     h1: ['Decouple one template', 'at a time.'],
     lede:
-      'The riskiest way to go headless is all at once, and it is the way most projects are scoped. A storefront can move template by template behind the same domain, so each move is small, reversible and measurable. It takes longer on paper and it is the version that finishes.',
+      'You do not have to switch to headless in one night. I move one type of page at a time behind the same domain, so each step is small, can be measured, and can be reversed if something is wrong.',
     cta: 'Discuss a headless migration',
     title: 'Headless Commerce Migration | Yuvraj Raulji',
     description:
@@ -463,7 +463,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'How do you migrate to a headless storefront?',
       answer:
-        'The safest headless migration is incremental rather than a single launch. A proxy or edge router sits in front of the domain and sends specific paths to the new storefront while everything else continues to be served by the existing theme, so templates move one at a time. Each move is small enough to measure, and each is reversible by changing a route. Big-bang headless launches concentrate every rendering, caching, SEO and integration risk into one night, which is why so many of them stall halfway and leave two storefronts running.',
+        'The safest way to move to headless is in stages. A router sits in front of your domain and sends some pages to the new storefront while the rest stay on the current theme. Each step can be measured, and reversed by changing a route. Launching everything at once puts the speed, SEO and integration risks into a single day.',
       bestFor: [
         'A revenue-carrying store that cannot risk a cutover',
         'Proving the approach on one template before committing',
@@ -567,7 +567,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No traffic or performance figure is published here. What a headless move delivers depends almost entirely on the rendering and caching choices made alongside it, so a percentage from another build would describe that build rather than yours.',
+      'I do not publish a traffic or speed figure here. Results depend on how each storefront is built, so another project’s number would not apply to yours.',
 
     faqs: [
       {
@@ -644,7 +644,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Headless optimisation',
     h1: ['A headless storefront is', 'only as fast as its cache.'],
     lede:
-      'Headless storefronts that disappoint almost always disappoint for the same three reasons: pages render per request that did not need to, GraphQL fetches far more than the template shows, and the JavaScript bundle grew every sprint without anyone owning the total. All three are recoverable, and none of them is an argument against the approach.',
+      'When a headless storefront is slow, I usually find the same three things: pages built again for every visitor, queries that ask for too much data, and JavaScript that has grown with every release. All three can be fixed.',
     cta: 'Discuss storefront performance',
     title: 'Headless Storefront Performance | Yuvraj Raulji',
     description:
@@ -665,7 +665,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'Why is our headless storefront slow?',
       answer:
-        'Usually because it renders more per request than it needs to. The three recurring causes are templates that render dynamically when they could be cached and revalidated on commerce events, GraphQL queries that fetch far more than the page displays because the boundary mirrors the platform schema, and a JavaScript bundle that grew with every feature while nobody owned the total. Server response and cache hit rate are where the recoverable time is; image and font work matters but arrives after the response, so it moves the smaller half of the number.',
+        'The usual causes are pages rendered for every request when they could be cached, GraphQL queries that fetch more than the page shows, and a JavaScript bundle that has kept growing. I start with server response time and how often the cache is used, because that is normally where most of the time goes. Images and fonts come next.',
       bestFor: [
         'A headless build that is slower than the theme it replaced',
         'Core Web Vitals failing in field data',
@@ -769,7 +769,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No Lighthouse score or percentage improvement is published here. Headless performance is a property of the rendering and caching decisions rather than of the approach, so a number from another storefront describes its architecture, not what is available in yours.',
+      'I do not publish a score or percentage here. What you can gain depends on how your storefront is built today.',
 
     faqs: [
       {

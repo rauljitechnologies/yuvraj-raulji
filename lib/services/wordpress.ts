@@ -38,7 +38,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | WordPress consulting',
     h1: ['WordPress is easy to start,', 'and easy to start badly.'],
     lede:
-      'Built deliberately, with a real content model and a caching strategy, WordPress runs marketing sites and publishing operations at a cost no other platform matches. Built by accumulation, it becomes forty plugins and a security incident. The difference is almost always decisions made in the first month by someone who was in a hurry.',
+      'A well-planned WordPress site is affordable and easy to publish on. A site that grew without a plan ends up slow, risky to update and hard to redesign. I help you see which one you have and what to do about it.',
     cta: 'Discuss a WordPress decision',
     title: 'WordPress Consulting Services | Yuvraj Raulji',
     description:
@@ -59,7 +59,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does a WordPress consultant do?',
       answer:
-        'WordPress consulting is advice on the decisions that determine whether a site stays workable: how content should be modelled rather than dumped into page builders, whether the theme should be block-based or classic, which plugins are load-bearing and which are technical debt with a subscription, how hosting and caching should be arranged, and whether a requirement is worth a custom plugin or belongs off the shelf. The most valuable output is usually a content model, because that is the decision everything else inherits and the one nobody made deliberately.',
+        'WordPress consulting is advice on how your site is put together: how content is organised, whether the theme should use blocks, which plugins you need, how hosting and caching are set up, and when a custom plugin makes sense. The content structure matters most, because the design, search and reuse of your content all depend on it.',
       bestFor: [
         'A site that has become slow to change',
         'Content trapped in page builders nobody can restructure',
@@ -163,7 +163,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No measured figure is quoted here. None of the six builds on the work record is published as a WordPress case, though the record includes custom builds, bespoke themes, plugin development and production provisioning on AWS. Borrowing a number from the Magento work would be dishonest.',
+      'There is no figure here because none of the six case studies on this site is published as a WordPress result. My WordPress experience includes custom builds, themes, plugins and hosting on AWS.',
 
     faqs: [
       {
@@ -240,7 +240,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | WordPress migration',
     h1: ['Move the site,', 'keep the archive.'],
     lede:
-      'Most WordPress migrations are described as a host move and are actually a content move. The files and database copy across in an afternoon; the risk is in the URLs, the media library, the redirects that were already there, and whether the content arrives as content or as markup nobody can restructure afterwards.',
+      'Copying a WordPress site to a new host is quick. The risks are in the URLs, the existing redirects, the images inside your posts, and content that arrives in a form you cannot edit properly. I plan for those first.',
     cta: 'Discuss a WordPress migration',
     title: 'WordPress Migration Services | Yuvraj Raulji',
     description:
@@ -261,7 +261,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What is involved in a WordPress migration?',
       answer:
-        'A WordPress migration moves a site between hosts, onto a new domain, or onto WordPress from another CMS. Copying files and the database is the routine part, and it is not where sites get damaged. The risk sits in URL continuity, the redirects that already existed and are easy to lose, a media library whose paths are hardcoded in content, and, on a move from another CMS, whether content arrives as structured posts and fields or as one block of markup that can never be restructured again.',
+        'A WordPress migration moves a site to a new host, a new domain, or from another CMS to WordPress. Files and the database copy across easily. The risks are changed URLs, lost redirects, images linked to the old address, and content from another CMS arriving as one block of code when it should be proper posts and fields.',
       bestFor: [
         'Moving off hosting that has become the constraint',
         'A domain or brand change with an archive to protect',
@@ -365,7 +365,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No traffic figure is published here. None of the six builds on the work record is published as a WordPress case, and the migrations behind this experience belong to the organisations that ran them.',
+      'I do not publish traffic figures here. None of the six case studies on this site is published as a WordPress result, and past migration results belong to the organisations involved.',
 
     faqs: [
       {
@@ -442,7 +442,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | WordPress optimisation',
     h1: ['Caching hides the problem.', 'It does not fix it.'],
     lede:
-      'A caching plugin makes a slow WordPress site look fast to anyone testing the homepage, which is why so many sites have one and are still slow. Underneath, the same page is being built from an options table nobody has cleaned, a theme loading assets it does not use, and plugins running on every request regardless of relevance.',
+      'If your site has a caching plugin and still feels slow, the cause is usually underneath: a crowded database, a heavy theme, or plugins that load on every page. I fix those, so the site is fast for your editors as well as your visitors.',
     cta: 'Discuss WordPress performance',
     title: 'WordPress Speed Optimization | Yuvraj Raulji',
     description:
@@ -463,7 +463,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'How do you actually speed up a WordPress site?',
       answer:
-        'In order of usual impact: get page caching and object caching configured properly rather than merely installed, clean the database, particularly autoloaded options and accumulated transients, cut the theme and plugin assets that load on every page whether or not they are used, size and convert images properly, and only then tune the host. A caching plugin makes an uncached site look fast in a test and does nothing for logged-in users, dynamic pages or the work happening behind the cache, which is why sites with one are still slow.',
+        'Set up page and object caching properly, clean the database, stop the theme and plugins loading files where they are not used, resize and convert images, and then look at hosting. A caching plugin helps visitors who are logged out. It does little for logged-in users or for the work the server does behind the cache.',
       bestFor: [
         'A site that is fast in tests and slow in use',
         'Core Web Vitals failing in field data',
@@ -567,7 +567,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The 60% site speed figure published on this site came from caching, CDN and database work on a Magento platform and belongs to that page. No WordPress build on the record has a published measurement, so none is claimed here.',
+      'The 60% speed improvement on this site comes from a Magento platform. I do not have a WordPress project with a published measurement, so I do not claim a figure here.',
 
     faqs: [
       {
@@ -644,7 +644,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | WordPress integrations',
     h1: ['The enquiry that never', 'reached the CRM.'],
     lede:
-      'WordPress integration failures are quiet by nature. A form plugin posts to a CRM, the endpoint changes, the plugin keeps returning a success message to the visitor, and nobody finds out until someone asks why the pipeline looks thin. The fix is not a better plugin. It is a boundary that fails loudly.',
+      'A contact form can show “thank you” to the visitor while the enquiry never reaches your CRM. I build WordPress integrations that save every enquiry first, try again after a failure, and alert someone when it still does not go through.',
     cta: 'Discuss a WordPress integration',
     title: 'WordPress API Integration | Yuvraj Raulji',
     description:
@@ -665,7 +665,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'How does WordPress integrate with a CRM or business system?',
       answer:
-        'WordPress integrates through its REST API, webhooks and scheduled tasks, usually with a queue or middleware so the site is not making blocking calls during a page request. The most common integration on a WordPress site is lead capture, and it is also the most commonly broken, because form plugins report success to the visitor whether or not the downstream system accepted the submission. A reliable integration stores the submission locally first, delivers it asynchronously, retries on failure, and makes a failure visible to a person rather than to a log file.',
+        'WordPress connects to other systems through its REST API, webhooks and scheduled tasks. Sending form enquiries to a CRM is the most common case, and it often fails without anyone noticing. A reliable setup saves the enquiry on your site first, sends it in the background, tries again if it fails, and tells a person if it cannot be delivered.',
       bestFor: [
         'Enquiry and lead flow into a CRM',
         'Content syndicated to or from other systems',
@@ -769,7 +769,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No measured figure is published here. The automation figures on this site came from a Magento B2B platform and belong to that page; no WordPress integration on the record has a published measurement.',
+      'There is no measured figure here. The automation results on this site come from a Magento B2B platform, and I do not have a WordPress integration with a published measurement.',
 
     faqs: [
       {
@@ -846,7 +846,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | WordPress maintenance',
     h1: ['A WordPress site does not', 'sit still on its own.'],
     lede:
-      'WordPress powers a large share of the web, which makes it the most systematically scanned software most organisations run. Nearly every compromised site was running something with a published patch. Maintenance here is unexciting on purpose: updates on a cadence, backups that have actually been restored, and someone who owns the plugin list.',
+      'WordPress sites are scanned for known weaknesses all the time, and most hacked sites had missed an update. I keep yours updated, backed up and monitored, and I check that the backups can be restored.',
     cta: 'Discuss ongoing WordPress support',
     title: 'WordPress Maintenance Services | Yuvraj Raulji',
     description:
@@ -867,7 +867,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does WordPress maintenance include?',
       answer:
-        'WordPress maintenance is core, theme and plugin updates applied on a cadence rather than when something forces it, security hardening covering admin access, file permissions and the login surface, backups that are periodically restored rather than merely scheduled, uptime and error monitoring that reaches a person, and ownership of the plugin list so it does not grow by accumulation. Almost every compromised WordPress site was running a known vulnerability with a patch available, which is why cadence matters more than any individual control.',
+        'WordPress maintenance covers regular updates to WordPress, themes and plugins, secure admin access, backups that are test-restored, monitoring that alerts a person, and keeping the plugin list short. Most hacked WordPress sites had a known problem with an update available, so regular updates matter more than any single security tool.',
       bestFor: [
         'A business-critical site nobody owns technically',
         'Updates deferred because the last one broke something',
@@ -971,7 +971,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No uptime percentage or response-time commitment is published here. Those are contractual terms depending on the hosting and cover agreed, and no WordPress engagement on the record carries a published measurement.',
+      'I do not publish uptime or response-time promises here. They depend on your hosting and the cover we agree.',
 
     faqs: [
       {

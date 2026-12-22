@@ -15,7 +15,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Magento consulting',
     h1: ['Magento advice before', 'the build starts.'],
     lede:
-      'The expensive Magento decisions are made in the first fortnight, by whoever configured the first storefront, and they are close to irreversible once real data is in. Consulting is the work of making those decisions deliberately: attribute sets, store and website scope, price scope, where the system of record sits, and whether Magento is the right platform at all.',
+      'Some Magento decisions are very hard to change once real orders are in the system: attribute sets, store scope, price scope, and which system owns stock. I help you make them carefully, and I will tell you if Magento is the wrong platform for you.',
     cta: 'Discuss a Magento decision',
     title: 'Magento Consulting Services | Yuvraj Raulji',
     description:
@@ -36,7 +36,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What is Magento consulting?',
       answer:
-        'Magento consulting is independent advice on the Magento decisions that are hard to reverse: whether Magento is the right platform for the business at all, how the catalogue data model should be structured, which system is the source of truth for stock and price, how many storefronts the scope model actually needs, and what order the work should happen in. It is judgement about trade-offs rather than the delivery of a build, and on Magento specifically it matters more than on a hosted platform, because Magento hands you the data model and expects you to have an opinion about it.',
+        'Magento consulting is independent advice on the decisions that are hard to undo: whether Magento suits your business, how the catalogue should be structured, which system owns stock and price, how many storefronts you need, and what to do first. Magento lets you design your own data model, so a mistake at the start costs more than it would on a hosted platform.',
       bestFor: [
         'Choosing between Magento, Adobe Commerce and a hosted platform',
         'Inheriting a Magento build nobody can explain',
@@ -143,7 +143,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'There is no measured outcome attached to advice on its own, and inventing one would be dishonest. The figure above is a delivery record, and it is here because it is what the advice is drawn from rather than a result the advice produced.',
+      'Advice has no percentage attached to it, so I do not claim one. The figure above describes the platforms I have worked on, which is the experience the advice comes from.',
 
     faqs: [
       {
@@ -226,7 +226,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Magento migration',
     h1: ['Move onto Magento', 'without going offline.'],
     lede:
-      'A migration is four problems wearing one name: the catalogue has to be modelled again rather than copied, the URLs have to survive, the order and customer history has to arrive intact, and the business has to keep trading throughout. The technical part is rarely what goes wrong. The mapping is.',
+      'A move to Magento has four parts: rebuilding the catalogue, keeping your URLs, bringing over customers and orders, and staying open while it happens. The data transfer is usually fine. The mapping needs the most care.',
     cta: 'Discuss a Magento migration',
     title: 'Magento Migration Services | Yuvraj Raulji',
     description:
@@ -247,7 +247,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does a Magento migration involve?',
       answer:
-        'A Magento migration moves a live store from another platform onto Magento 2 or Adobe Commerce. The work is four things at once: remodelling the catalogue into Magento attribute sets rather than copying fields across, preserving the URL structure and redirects so search rankings survive, transferring customers and order history so support and returns still work on day one, and sequencing the cutover so the business keeps trading. Data transfer is the smallest of the four. The catalogue remodelling and the URL work are where migrations are won or lost.',
+        'A Magento migration moves a live store from another platform to Magento 2 or Adobe Commerce. It means rebuilding the catalogue with Magento attribute sets, keeping URLs and redirects so rankings survive, moving customers and order history, and planning the switch so you keep trading. The catalogue and URL work take the most time and have the most effect on the result.',
       bestFor: [
         'Outgrowing a hosted platform on catalogue or pricing complexity',
         'Consolidating several storefronts onto one platform',
@@ -354,7 +354,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No before-and-after traffic figure is published for a named migration here, because the ones I have worked on belong to the businesses that ran them. The scale figure above is from the delivery record and describes the catalogues involved, not a result claimed for this service.',
+      'I do not publish traffic figures from migrations, because they belong to the businesses I did the work for. The figure above shows the size of catalogue I have worked with. It is not a migration result.',
 
     faqs: [
       {
@@ -436,7 +436,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Magento upgrade',
     h1: ['Upgrade Magento without', 'holding your breath.'],
     lede:
-      'Most Magento platforms fall behind for the same reason: the last upgrade hurt, so the next one gets deferred, and every deferral makes the one after it larger. The way out is not a braver upgrade. It is a smaller one, run against a rehearsed path, with the extension debt dealt with as its own piece of work.',
+      'Many stores fall behind because the last upgrade was painful, so the next one keeps getting postponed. I break the work into smaller steps, clear out extensions you no longer need, and rehearse the upgrade before touching the live store.',
     cta: 'Discuss a Magento upgrade',
     /* Rewritten 19 Nov 2026 off the Search Console audit: this page sits at
        position 5.6 and takes no clicks. The title said what the page is and
@@ -461,7 +461,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What is a Magento 2 upgrade?',
       answer:
-        'A Magento 2 upgrade moves a store from one Magento version to a newer one, including the move from Magento 1 to Magento 2, which is really a rebuild wearing the word upgrade. The core version change is usually the straightforward part. The work is extension compatibility, custom code that reached into internals it should not have, the regression surface across checkout and pricing, and running the whole thing on a rehearsal environment first so the production window is a repeat rather than an experiment.',
+        'A Magento 2 upgrade moves a store to a newer version. Changing the core version is usually straightforward. The time goes into extensions, custom code that changed core behaviour, and testing checkout and pricing. The whole upgrade should be rehearsed on a copy first. Moving from Magento 1 to Magento 2 is also called an upgrade, but in practice it is a rebuild.',
       bestFor: [
         'A platform two or more minor versions behind',
         'Security patches that cannot be applied cleanly',
@@ -568,7 +568,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'There is no published figure here for upgrade duration or defect rate, because those depend almost entirely on what the platform is carrying, and a number quoted before reading the extension list would be a guess.',
+      'I do not quote an upgrade time or cost here, because it depends on your extensions and custom code. I can give you a figure after I have seen the list.',
 
     faqs: [
       {
@@ -645,7 +645,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Magento performance',
     h1: ['Magento speed is a caching', 'problem before a front-end one.'],
     lede:
-      'A slow Magento store is rarely slow because of the theme. Time to first byte climbing while the lab score looks respectable points below the front end every time: cache invalidation, a query plan, an index doing a full scan. Fixing the images first is the most common wasted month in Magento performance work.',
+      'A slow Magento store usually has a problem behind the theme: the cache is being cleared too often, a database query is slow, or an index is out of date. I check those before anyone spends a month compressing images.',
     cta: 'Discuss Magento performance',
     title: 'Magento 2 Performance Optimization | Yuvraj Raulji',
     description:
@@ -666,7 +666,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'Why is Magento 2 slow, and what fixes it?',
       answer:
-        'Magento 2 is slow for infrastructure and data reasons far more often than for front-end ones. The usual causes are full-page cache being invalidated too widely, Redis or Varnish misconfigured or absent, indexers running on save rather than on schedule, and database queries that scan rather than seek on a large catalogue. Fixing those changes time to first byte, which is the number every other metric sits on top of. Image and JavaScript work matters too, but it improves what the visitor sees after the server has already answered, so on Magento it comes second.',
+        'Magento 2 is usually slow because of the server and the data. Common causes are a full-page cache that is cleared too often, Redis or Varnish set up badly or missing, indexers that run on every save, and slow queries on a large catalogue. Fixing these improves the time to first byte, which affects every page. Images and JavaScript come after that.',
       bestFor: [
         'Time to first byte climbing under real traffic',
         'Core Web Vitals failing in field data while lab scores pass',
@@ -766,7 +766,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The figure above comes from one platform and its own starting position. A store that already has Varnish and Redis configured correctly has less headroom than one that does not, and quoting the same percentage to both would be dishonest.',
+      'This figure comes from one platform. A store that already has Varnish and Redis set up well has less to gain, so please do not read it as a promise for yours.',
 
     faqs: [
       {
@@ -848,7 +848,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Magento maintenance',
     h1: ['Keep the platform boring,', 'on purpose.'],
     lede:
-      'Magento maintenance is not a ticket queue. It is the set of habits that decide whether next year is a routine or a rescue: patches applied on release rather than when something forces it, a deployment path anyone can run, monitoring that fires before a customer notices, and a version cadence that keeps each upgrade small.',
+      'Good Magento maintenance keeps small problems small. Patches go in on time, more than one person can deploy, and monitoring picks up a failure before your customers do.',
     cta: 'Discuss ongoing Magento support',
     title: 'Magento Support and Maintenance | Yuvraj Raulji',
     description:
@@ -869,7 +869,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does Magento maintenance cover?',
       answer:
-        'Magento maintenance is the ongoing work that keeps a store trading safely: applying security patches on release, keeping the version close enough to current that the next upgrade stays small, monitoring the platform so failures are found before customers report them, maintaining a deployment path that anyone on the team can run, and holding the performance and integration behaviour steady across releases. It is deliberately unexciting. The measure of it is how few incidents there are, not how many tickets get closed.',
+        'Magento maintenance covers security patches, keeping the version close to current, monitoring, a deployment process your whole team can use, and keeping speed and integrations stable after each release. When it is done well, you have very few incidents to talk about.',
       bestFor: [
         'A platform with no in-house Magento ownership',
         'Teams whose deploys depend on one person',
@@ -969,7 +969,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No uptime percentage or response-time commitment is published here, because those are contractual terms that depend on the hosting arrangement and the cover agreed, and a number on a page is not a service level.',
+      'I do not publish an uptime figure or response time here. Those depend on your hosting and the cover we agree, and they belong in the contract.',
 
     faqs: [
       {
@@ -1046,7 +1046,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Magento security',
     h1: ['Magento security is a', 'patching habit, mostly.'],
     lede:
-      'Almost every compromised Magento store was running a known vulnerability with a published patch. The interesting attacks are rare; the ordinary ones are automated, indiscriminate and looking for platforms that fell behind. Security work on Magento is therefore mostly about cadence, access and what your customisations reach into.',
+      'Most hacked Magento stores were running a known problem that already had a patch. Attackers scan for those automatically. Staying patched, limiting admin access and knowing what your extensions can do removes most of the risk.',
     cta: 'Discuss a Magento security review',
     title: 'Magento Security and Hardening | Yuvraj Raulji',
     description:
@@ -1152,7 +1152,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'No incident statistics, breach counts or compliance certifications are claimed here. I do not publish security outcomes for client platforms, and a consultant advertising how many breaches they have prevented is describing something nobody can measure.',
+      'I do not publish security results for client stores, and I make no claims about breaches prevented, because nobody can measure that.',
 
     faqs: [
       {
@@ -1180,7 +1180,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does Magento security work involve?',
       answer:
-        'Magento security work is mostly about closing and then keeping closed the gap between your store and the current security release, hardening administrative access, understanding what your third-party extensions can reach, and making an unexpected change to the checkout path visible quickly. Magento publishes security releases with enough detail to be actionable by attackers as well as operators, so cadence matters more than any single control. Sophisticated attacks against custom code are rare next to automated scanning for vulnerabilities that already have a patch.',
+        'Magento security work means applying security releases quickly, protecting admin access, checking what third-party extensions can reach, and noticing unexpected changes to the checkout. Security releases tell attackers about the problem as well as store owners, so applying patches on time matters more than any single tool.',
       bestFor: [
         'Platforms behind on security releases',
         'Stores taking payments with no integrity monitoring',
@@ -1241,7 +1241,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Magento integrations',
     h1: ['Name the system of record,', 'then build the boundary.'],
     lede:
-      'Most Magento integration pain comes from one unanswered question: for each field, which system is right when the two disagree? Answer it per field and the integration becomes a contract that can be tested. Leave it unanswered and you get point-to-point scripts, a manual correction rota, and a roadmap that is mostly maintenance.',
+      'Many integration problems come down to one question: when two systems disagree, which one is right? We answer that for every field first. After that, the connection can be tested and trusted.',
     cta: 'Discuss a Magento integration',
     title: 'Magento ERP and CRM Integration | Yuvraj Raulji',
     description:
@@ -1262,7 +1262,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'How does Magento integrate with an ERP?',
       answer:
-        'Magento integrates with an ERP, PIM, CRM or OMS through its REST and GraphQL APIs, usually with a message queue between them so neither system has to be available for the other to keep working. The technical connection is the easy part. What makes an integration reliable is an explicit contract: for every field, which system is the source of truth, how often it syncs, what happens when a message fails, and how the two sides are reconciled when they drift. Integrations built as point-to-point scripts without that contract turn every schema change on either side into an outage.',
+        'Magento connects to an ERP, PIM, CRM or OMS through its REST and GraphQL APIs, usually with a message queue in between so one system can be offline without stopping the other. To make it reliable, you need to agree who owns each field, how often it syncs, what happens when a message fails, and how differences are found and corrected.',
       bestFor: [
         'ERP as the system of record for stock and price',
         'B2B ordering with quotes, contracts and approvals',
@@ -1365,7 +1365,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'Both figures come from one B2B procurement platform and describe the process it replaced. A business whose approvals are already partly automated has less headroom, and the same percentages would not be honest applied to it.',
+      'Both figures come from one B2B procurement platform and compare it with the process it replaced. If part of your approval process is already automated, expect a smaller change.',
 
     faqs: [
       {
