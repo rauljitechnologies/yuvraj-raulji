@@ -142,16 +142,6 @@ export function Hero() {
       <section id="top" className="mh-hero" aria-labelledby="hero-title">
         <div className="mh-hero-inner">
           <div className="mh-hero-say">
-            {/* Sentence case rather than the uppercase AVAILABILITY_SHORT
-                constant: that one is tracked at 0.12em for a 12px mono label
-                and states the claim in full in the footer and on
-                /remote-collaboration/. This is the same claim at the length a
-                first screen can carry. */}
-            <p className="mh-chip">
-              <span aria-hidden="true" className="mh-pulse" />
-              Available for project work, remote development & long-term contracts
-            </p>
-
             {/* ── The lines come from lib/identity.ts ───────────────────
                 They were hard-coded here and said something different from
                 `HEADLINE` in that file, which is the single-source rule that

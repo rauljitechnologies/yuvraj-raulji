@@ -71,8 +71,8 @@ const LABEL =
 
 export default function Services() {
   return (
-    <Page schema={servicesHubSchema(crumbs)} active="Services">
-      <PageHero lines={SERVICES.h1} lede={SERVICES.lede} crumbs={crumbs}>
+    <Page crumbs={crumbs} schema={servicesHubSchema(crumbs)} active="Services">
+      <PageHero lines={SERVICES.h1} lede={SERVICES.lede}>
         <ContactButton variant="primary">{SERVICES.cta}</ContactButton>
         <Btn href="/pricing/" variant="ghost">
           How engagements work

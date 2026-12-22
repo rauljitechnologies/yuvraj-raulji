@@ -148,12 +148,11 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
   const hire = hireFor(tech.slug);
 
   return (
-    <Page schema={technologySchema(tech, crumbs)} active="Expertise" scope="yr-paper">
+    <Page crumbs={crumbs} schema={technologySchema(tech, crumbs)} active="Expertise" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
         lines={accentLastLine(tech.h1)}
         lede={tech.lede}
-        crumbs={crumbs}
         aside={
           <AnswerPanel question={`What is ${tech.name}?`} answer={tech.quickAnswer.answer} />
         }

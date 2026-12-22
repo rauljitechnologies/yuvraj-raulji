@@ -108,12 +108,11 @@ export default function Hire() {
     .filter((p) => Boolean(p.tech));
 
   return (
-    <Page schema={hireSchema(crumbs)} active="Hire" scope="yr-paper">
+    <Page crumbs={crumbs} schema={hireSchema(crumbs)} active="Hire" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
         lines={accentLastLine(HIRE.h1)}
         lede={HIRE.lede}
-        crumbs={crumbs}
         /* The executive brief. Four figures a buyer can take in before
            deciding whether to read the page, and every one of them is
            already on the site: the two scale figures are CAREER_STATS, and

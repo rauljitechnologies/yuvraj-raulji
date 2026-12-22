@@ -29,6 +29,7 @@ export function Page({
   schema,
   active,
   scope,
+  crumbs,
 }: {
   children: ReactNode;
   /** The page's JSON-LD graph. `object`, not `unknown`: JsonLd serialises it,
@@ -43,6 +44,9 @@ export function Page({
       every route. A page that wants a light band per section puts the class on
       those sections instead and leaves this alone. */
   scope?: string;
+  /** The breadcrumb trail, drawn at the foot of the page. It is not above the
+      h1: nothing sits above a headline on this site, at the owner's request. */
+  crumbs?: Crumb[];
 }) {
   return (
     <>
@@ -70,6 +74,11 @@ export function Page({
         <main id="main" className={scope}>
           {children}
         </main>
+        {crumbs ? (
+          <Shell className="py-item">
+            <Breadcrumbs crumbs={crumbs} />
+          </Shell>
+        ) : null}
         {/* The footer's closing ask, except on /contact/, where the next
             step is the form the reader is already looking at. */}
         <SiteFooter cta={active !== 'Contact'} />
@@ -93,7 +102,7 @@ export function Page({
  */
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-block">
+    <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {crumbs.map((c, i) => {
           const last = i === crumbs.length - 1;
@@ -133,28 +142,14 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
  * rather than three fragments.
  */
 export function PageHero({
-  chip,
   lines,
   lede,
-  crumbs,
   children,
   aside,
 }: {
-  /**
-   * A status chip above the headline. Opt-in and currently used by one
-   * route, /about/, where the question "is he available" is part of what
-   * the page is for.
-   *
-   * A slot rather than a string, because the chip carries a live dot and a
-   * page that wanted a different status should not have to fight a shape
-   * decided here. `Eager` like everything else in this hero: it is in the
-   * first viewport, so it cannot wait on hydration to become visible.
-   */
-  chip?: ReactNode;
   /** Plain strings, or `{ text, accent: true }` for a line set in the red. */
   lines: readonly DisplayLine[];
   lede: string;
-  crumbs: Crumb[];
   /** Calls to action, rendered under the lede. */
   children?: ReactNode;
   /**
@@ -186,7 +181,6 @@ export function PageHero({
       className="yr-section yr-section--open !pt-[118px] md:!pt-[146px]"
     >
       <Shell>
-        <Breadcrumbs crumbs={crumbs} />
         {/* `.yr-hero-grid` is a no-op without an aside: it only becomes two
             columns from 1024 up, and only when the second child exists. */}
         <div className={aside ? 'yr-hero-grid' : undefined}>
@@ -225,7 +219,6 @@ export function PageHero({
           Everything below the fold keeps the Motion wrappers, because down
           there waiting for the reader to scroll is the entire point.
         */}
-        {chip ? <Eager as="div">{chip}</Eager> : null}
 
 
         {/* No `strongFrom`: the default puts the weight on the last line, which

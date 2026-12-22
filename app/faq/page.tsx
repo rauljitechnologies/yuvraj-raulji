@@ -55,11 +55,10 @@ export const metadata: Metadata = {
  */
 export default function Faq() {
   return (
-    <Page schema={brandFaqSchema(crumbs)}>
+    <Page crumbs={crumbs} schema={brandFaqSchema(crumbs)}>
       <PageHero
         lines={['Straight', { text: 'answers.', accent: true }]}
         lede="Eight questions that come up after the obvious ones, answered in full. The first six are on the homepage, and anything still unanswered is one message away."
-        crumbs={crumbs}
       />
       <RemainingFaqs />
     </Page>

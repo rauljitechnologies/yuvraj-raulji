@@ -89,11 +89,10 @@ function Cell({ title, body }: { title: string; body: string }) {
 
 export default function Agencies() {
   return (
-    <Page schema={agenciesSchema(crumbs, AGENCIES.faqs)} active="Hire">
+    <Page crumbs={crumbs} schema={agenciesSchema(crumbs, AGENCIES.faqs)} active="Hire">
       <PageHero
         lines={[AGENCIES.h1[0], { text: AGENCIES.h1[1], accent: true }]}
         lede={AGENCIES.lede}
-        crumbs={crumbs}
       >
         <ContactButton>{AGENCIES.cta}</ContactButton>
       </PageHero>

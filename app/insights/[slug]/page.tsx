@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArticleAside, ReadingProgress, TocList } from '../../../components/insights/article-aside';
-import { Breadcrumbs, Page } from '../../../components/chrome/page';
+import { Page } from '../../../components/chrome/page';
 import { Lines, Rise } from '../../../components/homepage/motion';
 import { Btn, Section, Shell } from '../../../components/homepage/primitives';
 import { getArticle } from '../../../lib/articles';
@@ -125,7 +125,7 @@ export default async function Article({ params }: Props) {
   const ld = articleSchema({ slug, crumbs: articleCrumbs(p.title, url), keywords: tags, faqs });
 
   return (
-    <Page schema={ld} active="Insights">
+    <Page crumbs={articleCrumbs(p.title, url)} schema={ld} active="Insights">
       <ReadingProgress />
 
       {/* ── Head ──────────────────────────────────────────────────
@@ -138,9 +138,7 @@ export default async function Article({ params }: Props) {
         aria-labelledby="article-title"
         className="yr-section yr-section--open !pt-[118px] md:!pt-[146px]"
       >
-        <Shell>
-          <Breadcrumbs crumbs={articleCrumbs(p.title, url)} />
-          <Lines as="h1" id="article-title" size="2" lines={[p.title]} />
+        <Shell>          <Lines as="h1" id="article-title" size="2" lines={[p.title]} />
 
           <Rise delay={0.28} className="mt-block">
             <p className="yr-lede max-w-[58ch]">{p.excerpt}</p>

@@ -87,11 +87,10 @@ export default function Insights() {
   const post = POSTS[featured.slug];
 
   return (
-    <Page schema={blogHubSchema(crumbs)} active="Insights">
+    <Page crumbs={crumbs} schema={blogHubSchema(crumbs)} active="Insights">
       <PageHero
         lines={['Commerce and AI,', 'written for the people', { text: 'making the decision.', accent: true }]}
         lede="Long-form technical writing on Magento 2, Shopify, headless commerce, AWS, analytics and AI. Written to be useful to somebody who has the problem, which is a harder brief than written to rank."
-        crumbs={crumbs}
       >
         <Btn href="#archive">Read the archive</Btn>
         <Btn href="/ecommerce-audit/" variant="ghost">

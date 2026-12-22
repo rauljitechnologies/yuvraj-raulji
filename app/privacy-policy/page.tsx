@@ -50,11 +50,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <Page schema={privacySchema(crumbs)}>
+    <Page crumbs={crumbs} schema={privacySchema(crumbs)}>
       <PageHero
         lines={PRIVACY.h1}
         lede={PRIVACY.lede}
-        crumbs={crumbs}
       />
 
       <Section id="policy" labelledBy="policy-title">

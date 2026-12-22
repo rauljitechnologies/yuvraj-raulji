@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Breadcrumbs, Page } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { TechnologyEcosystem } from '../../components/relocated';
 import { Lines } from '../../components/homepage/motion';
 import { Eager, Rv, RvGroup, RvItem } from '../../components/homepage-sections/rv';
@@ -131,7 +131,7 @@ const STEPS: readonly { k: string; title: string; body: string }[] = [
  */
 export default function ExpertiseHub() {
   return (
-    <Page schema={expertiseHubSchema(crumbs)} active="Expertise">
+    <Page crumbs={crumbs} schema={expertiseHubSchema(crumbs)} active="Expertise">
       {/*
         ── The hero ──────────────────────────────────────────────────────
 
@@ -151,7 +151,6 @@ export default function ExpertiseHub() {
         className="yr-section yr-section--open !pt-[118px] md:!pt-[146px]"
       >
         <Shell>
-          <Breadcrumbs crumbs={crumbs} />
 
           <div className="yr-xhero">
             <div>

@@ -276,9 +276,6 @@ export const AVAILABILITY =
  */
 export const AVAILABILITY_SHORT = 'AVAILABLE FOR PROJECT WORK & REMOTE DEVELOPMENT WORLDWIDE';
 
-/** The same, trimmed for the header bar where width is tight. */
-export const AVAILABILITY_CHIP = 'AVAILABLE FOR PROJECT WORK & REMOTE DEVELOPMENT';
-
 export const LOCATION = 'Vadodara, Gujarat, India';
 export const TIMEZONE = 'IST (UTC+5:30)';
 

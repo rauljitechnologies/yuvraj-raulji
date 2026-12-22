@@ -73,11 +73,10 @@ const available = resumeAvailable();
 
 export default function Resume() {
   return (
-    <Page schema={resumeSchema(crumbs, available)} active="Resume">
+    <Page crumbs={crumbs} schema={resumeSchema(crumbs, available)} active="Resume">
       <PageHero
         lines={RESUME.h1}
         lede={RESUME.lede}
-        crumbs={crumbs}
         /* The record in four figures, read from `CAREER_STATS` rather than
            retyped: this page and the stat band on /experience/ print the
            same array, so the two cannot disagree about how many years or

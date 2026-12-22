@@ -62,11 +62,10 @@ export const metadata: Metadata = {
  */
 export default function Ai() {
   return (
-    <Page schema={brandAiSchema(crumbs)}>
+    <Page crumbs={crumbs} schema={brandAiSchema(crumbs)}>
       <PageHero
         lines={['The practical end,', { text: 'not the demo.', accent: true }]}
         lede="Eight tracks that have to work in production: agents with a deliberate tool boundary, retrieval you can audit, search that reads intent, and the operational work a model should not be pointed at yet."
-        crumbs={crumbs}
       />
       <AiTracks />
       <OperationsProblems />

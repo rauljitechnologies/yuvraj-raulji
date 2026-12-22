@@ -138,11 +138,10 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
     .filter((p): p is { slug: string } & (typeof POSTS)[string] => Boolean(p));
 
   return (
-    <Page schema={pillarSchema(pillar, crumbs)} active="Expertise">
+    <Page crumbs={crumbs} schema={pillarSchema(pillar, crumbs)} active="Expertise">
       <PageHero
         lines={pillar.h1}
         lede={pillar.lede}
-        crumbs={crumbs}
       >
         <ContactButton>{pillar.cta}</ContactButton>
         <Btn href="#approach" variant="ghost">

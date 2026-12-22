@@ -75,12 +75,11 @@ export function CasePage({ study }: { study: CaseStudy }) {
   const others = CASES.filter((c) => c.id !== study.id).slice(0, 3);
 
   return (
-    <Page schema={caseStudySchema(study, crumbs)} active="Work" scope="yr-paper">
+    <Page crumbs={crumbs} schema={caseStudySchema(study, crumbs)} active="Work" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
         lines={accentLastLine([study.name])}
         lede={study.challenge}
-        crumbs={crumbs}
       >
         <ContactButton>Discuss a build like this</ContactButton>
         <Btn href="/work/" variant="ghost">

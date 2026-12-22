@@ -105,7 +105,7 @@ const NEXT_STEPS = [
 
 export default function ContactPage() {
   return (
-    <Page schema={contactSchema(crumbs)} active="Contact">
+    <Page crumbs={crumbs} schema={contactSchema(crumbs)} active="Contact">
       {/*
         The headline and the supporting line are the brief's own words, in
         section 12, rather than a rewrite of them.
@@ -124,7 +124,6 @@ export default function ContactPage() {
       <PageHero
         lines={['Have a project in mind?', { text: "Let's build it together.", accent: true }]}
         lede="Whether you need a new eCommerce platform, custom development, technical improvements or ongoing remote development support, I'd be happy to discuss your requirements. A replatforming you have been putting off, a checkout that loses people you already paid for, a catalogue that has outgrown its architecture, or an AI idea that needs someone to tell you which half of it is real: a few lines is enough to start."
-        crumbs={crumbs}
       />
 
       {/* ── The channels ─────────────────────────────────────────── */}

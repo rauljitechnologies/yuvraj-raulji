@@ -183,11 +183,10 @@ function Head({
 
 export default function Pricing() {
   return (
-    <Page schema={pricingSchema(crumbs)}>
+    <Page crumbs={crumbs} schema={pricingSchema(crumbs)}>
       <PageHero
         lines={PRICING.h1}
         lede={PRICING.lede}
-        crumbs={crumbs}
         /* The three floors, in the hero.
 
            The page states every rate in full further down; this answers the

@@ -75,8 +75,8 @@ const LABEL =
 
 export default function RemoteWork() {
   return (
-    <Page schema={remoteWorkSchema(crumbs)} active="How we work">
-      <PageHero lines={REMOTE.h1} lede={REMOTE.lede} crumbs={crumbs}>
+    <Page crumbs={crumbs} schema={remoteWorkSchema(crumbs)} active="How we work">
+      <PageHero lines={REMOTE.h1} lede={REMOTE.lede}>
         <Btn href="/contact/" variant="primary">
           {REMOTE.cta}
         </Btn>

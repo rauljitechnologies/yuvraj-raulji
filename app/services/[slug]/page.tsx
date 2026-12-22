@@ -99,11 +99,10 @@ export default async function ServiceDetail({ params }: Props) {
   if (!headings) throw new Error(`lib/service-headings.ts has no entry for ${slug}`);
 
   return (
-    <Page schema={servicePageSchema(service, crumbs)} active="Services">
+    <Page crumbs={crumbs} schema={servicePageSchema(service, crumbs)} active="Services">
       <PageHero
         lines={service.h1}
         lede={service.lede}
-        crumbs={crumbs}
         aside={
           /* The question a searcher arrives with and its answer, in the first
              screen. It is also the first entry in the page's FAQPage node, so

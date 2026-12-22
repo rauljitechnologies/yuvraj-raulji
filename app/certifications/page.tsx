@@ -59,11 +59,10 @@ export default function Certifications() {
   const f = CERTS.feature;
 
   return (
-    <Page schema={certificationsSchema(crumbs)}>
+    <Page crumbs={crumbs} schema={certificationsSchema(crumbs)}>
       <PageHero
         lines={CERTS.h1}
         lede={CERTS.lede}
-        crumbs={crumbs}
         /* The headline credential, in the hero. It is what this page exists
            to verify, and it was previously only reachable by scrolling past
            the hero into the first section. `topics.length` rather than

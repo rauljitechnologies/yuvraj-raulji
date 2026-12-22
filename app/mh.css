@@ -1204,10 +1204,6 @@
    is the one you could see — the stack row sat two hundred pixels
    below the buttons because it was inheriting a flex gap meant for
    something else. */
-.mh-hero-say > .mh-chip {
-  margin-bottom: 24px;
-}
-
 /* 40, not the design's 24. The design's own H1 ends on a gradient
    swash drawn UNDER the baseline of "Digital Growth."; ours does not,
    so the measured 24 reads tight where the design's reads open. */
@@ -1217,65 +1213,6 @@
 
 .mh-hero-foot .mh-hero-lead {
   margin-bottom: 0;
-}
-
-/* ── The availability line ───────────────────────────────────── */
-
-/* `flex-start`, not `center`. At 390px the label wraps to two lines
-   and a centred dot floated into the gap between them, pointing at
-   nothing. It aligns to the first line's cap height instead. */
-/* A pill, not a bare line of text. The reference sets its availability
-   note in a bordered capsule with its own surface, and that one detail
-   is what stops the line above a huge headline reading as a stray
-   caption. The dot keeps its own alignment rule below. */
-.mh-chip {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0;
-  /* 6px/14px and 0.05em of tracking, lifted off the design: the pill
-     was 602px wide against its 536 almost entirely on letter-spacing,
-     and 36.5 tall against its 30.5 on the vertical padding. */
-  padding: 6px 14px;
-  border: 1px solid color-mix(in srgb, var(--mh-live) 32%, transparent);
-  border-radius: 999px;
-  /* Tinted with the live green rather than the card colour. The dot
-     inside it is already that green and says "available"; a neutral
-     capsule around a green dot makes the capsule furniture, and the
-     mockup tints the whole pill for the same reason. Crimson is not
-     used: it is the accent, and availability is a status. */
-  background: color-mix(in srgb, var(--mh-live) 9%, transparent);
-  color: color-mix(in srgb, var(--mh-live) 30%, var(--mh-fg));
-  font-family: var(--font-mono), ui-monospace, monospace;
-  /* 12px, which is the brief's one exemption from the 14px floor and
-     the size every other mono label on this page is set at. At 11
-     this was under the floor, and it is the first line of the page:
-     scripts/qa-screenshots.mjs reported it at all four widths. */
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.mh-pulse {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  margin-top: 0.33em;
-  border-radius: 50%;
-  background: var(--mh-live);
-  animation: mh-pulse 2.2s ease-out infinite;
-}
-
-@keyframes mh-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(18 192 138 / 55%);
-  }
-
-  70%,
-  100% {
-    box-shadow: 0 0 0 9px rgb(18 192 138 / 0%);
-  }
 }
 
 /* ── The headline ────────────────────────────────────────────────
@@ -4993,10 +4930,6 @@
    with no feedback. The one exception is the client cell's hover
    scale, which is handled next to the rule that sets it. */
 @media (prefers-reduced-motion: reduce) {
-  .mh-pulse {
-    animation: none;
-  }
-
   .mh-wk-card,
   .mh-wk-shot img,
   .mh-wk-go,

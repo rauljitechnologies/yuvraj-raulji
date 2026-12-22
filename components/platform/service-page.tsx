@@ -99,12 +99,11 @@ export function ServicePage({ service }: { service: PlatformService }) {
     .filter((p): p is { slug: string } & (typeof POSTS)[string] => Boolean(p));
 
   return (
-    <Page schema={platformServiceSchema(service, crumbs)} active="Expertise" scope="yr-paper">
+    <Page crumbs={crumbs} schema={platformServiceSchema(service, crumbs)} active="Expertise" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
         lines={accentLastLine(service.h1)}
         lede={service.lede}
-        crumbs={crumbs}
         aside={<AnswerPanel {...service.quickAnswer} />}
       >
         <ContactButton>{service.cta}</ContactButton>

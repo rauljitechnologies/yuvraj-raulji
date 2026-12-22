@@ -16,7 +16,7 @@ import { ABOUT_HERO } from '../../lib/about';
 import { ABOUT_DESCRIPTION, brandAboutSchema } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
-import { AVAILABILITY_CHIP, ROLE_LINE } from '../../lib/identity';
+import { ROLE_LINE } from '../../lib/identity';
 import '../about.css';
 
 const crumbs: Crumb[] = [
@@ -89,17 +89,10 @@ export default function About() {
        keeps that one override from reaching the other 85, since app/about.css
        is a global stylesheet like every other file in app/ and a bare
        `.yr-display__soft` rule in it would repaint the whole site. */
-    <Page schema={brandAboutSchema(crumbs)} active="About" scope="yr-about">
+    <Page crumbs={crumbs} schema={brandAboutSchema(crumbs)} active="About" scope="yr-about">
       <PageHero
-        chip={
-          <p className="yr-avail">
-            <i aria-hidden="true" />
-            {AVAILABILITY_CHIP}
-          </p>
-        }
         lines={ABOUT_HERO.headline}
         lede={ABOUT_HERO.lede}
-        crumbs={crumbs}
         aside={<PortraitFrame />}
       >
         {/*

@@ -78,11 +78,10 @@ function Cell({ title, body }: { title: string; body: string }) {
 
 export default function EcommerceAudit() {
   return (
-    <Page schema={auditSchema(crumbs, AUDIT.faqs)} active="Expertise">
+    <Page crumbs={crumbs} schema={auditSchema(crumbs, AUDIT.faqs)} active="Expertise">
       <PageHero
         lines={[AUDIT.h1[0], { text: AUDIT.h1[1], accent: true }]}
         lede={AUDIT.lede}
-        crumbs={crumbs}
       >
         <ContactButton>{AUDIT.cta}</ContactButton>
       </PageHero>

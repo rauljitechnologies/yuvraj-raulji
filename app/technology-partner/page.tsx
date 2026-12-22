@@ -44,11 +44,10 @@ const BODY = 'm-0 font-body text-body text-ink-secondary';
 
 export default function TechnologyPartnerPage() {
   return (
-    <Page schema={partnerSchema(crumbs)}>
+    <Page crumbs={crumbs} schema={partnerSchema(crumbs)}>
       <PageHero
         lines={PARTNER.h1}
         lede={PARTNER.lede}
-        crumbs={crumbs}
         aside={
           <div className="yr-panel">
             <h2 className="m-0 font-heading text-h4 font-semibold text-ink">
