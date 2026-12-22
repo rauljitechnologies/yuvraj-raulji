@@ -312,7 +312,7 @@ export function Focus() {
                     {f.label}
                   </InlineLink>
                 </h3>
-                <p className="m-0 max-w-[68ch] font-manrope text-[17px] font-normal leading-[1.75] text-ink-secondary">
+                <p className="m-0 max-w-[60ch] font-manrope text-[17px] font-normal leading-[1.75] text-ink-secondary">
                   {f.body}
                 </p>
               </Rise>
@@ -354,7 +354,7 @@ export function Process() {
                 <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                   {step.verb} <span className="font-normal text-ink-muted">{step.object}</span>
                 </h3>
-                <p className="m-0 max-w-[68ch] font-manrope text-[17px] font-normal leading-[1.75] text-ink-secondary">
+                <p className="m-0 max-w-[60ch] font-manrope text-[17px] font-normal leading-[1.75] text-ink-secondary">
                   {step.body}
                 </p>
               </Rise>

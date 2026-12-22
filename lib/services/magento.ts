@@ -119,7 +119,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
       {
         group: 'Review',
-        items: ['Inherited build audit', 'Extension and customisation review', 'Integration boundary review', 'Technical due diligence'],
+        items: ['Inherited build audit', 'Extension and customization review', 'Integration boundary review', 'Technical due diligence'],
       },
       {
         group: 'Planning',
@@ -833,7 +833,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/services/performance-optimization/',
-        label: 'Performance optimisation as its own engagement',
+        label: 'Performance optimization as its own engagement',
         note: 'The same work on any platform, starting with measurement.',
       },
     ],
@@ -1123,7 +1123,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     capabilities: [
       {
         group: 'Patching',
-        items: ['Security release assessment', 'Patch application', 'Customisation conflict resolution', 'Cadence and ownership'],
+        items: ['Security release assessment', 'Patch application', 'Customization conflict resolution', 'Cadence and ownership'],
       },
       {
         group: 'Access',
@@ -1407,7 +1407,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/digital-transformation/',
-        label: 'Modernising legacy stacks into API-first systems',
+        label: 'Modernizing legacy stacks into API-first systems',
         note: 'Connecting systems across the whole business.',
       },
       {

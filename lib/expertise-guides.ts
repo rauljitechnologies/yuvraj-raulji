@@ -76,7 +76,7 @@ export const GUIDES: readonly GuideCard[] = [
     thinkTwice:
       'You have complex B2B prices, several warehouses with their own rules, or a checkout that Shopify cannot support.',
     questions: [
-      'A hosted eCommerce platform. Shopify looks after servers, security and checkout, and you customise the theme and add apps.',
+      'A hosted eCommerce platform. Shopify looks after servers, security and checkout, and you customize the theme and add apps.',
       'D2C brands that want to launch quickly, handle busy days and avoid running servers.',
       'If each customer has their own prices, stock is split across warehouses in complex ways, or you need deep changes to the system, you may end up with too many apps.',
       'AI can improve search, draft product details and answer customer questions from your order and policy data.',
@@ -240,7 +240,7 @@ export const GUIDES: readonly GuideCard[] = [
       'A framework for building websites and applications with React. Pages can be built in advance, refreshed on a schedule or created for each visitor.',
       'Headless storefronts, customer portals and web applications that need good SEO and speed.',
       'If every page is created for every visitor, it becomes slow and expensive to run.',
-      'AI search and personalised content can be added while the main page stays cached.',
+      'AI search and personalized content can be added while the main page stays cached.',
     ],
   },
   {

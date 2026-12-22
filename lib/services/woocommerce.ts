@@ -442,8 +442,8 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
   {
     platform: 'woocommerce',
     slug: 'optimization',
-    label: 'WooCommerce optimisation',
-    eyebrow: 'Yuvraj Raulji | WooCommerce optimisation',
+    label: 'WooCommerce optimization',
+    eyebrow: 'Yuvraj Raulji | WooCommerce optimization',
     h1: ['WooCommerce is slow', 'where it cannot cache.'],
     lede:
       'Caching can make your homepage fast while the cart and checkout stay slow, because WooCommerce cannot cache those pages in the same way. I work on the pages where customers pay.',
@@ -478,9 +478,9 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page is about the cart, checkout, account and product pages. For the speed of your whole website, see WordPress speed optimisation.',
+        'This page is about the cart, checkout, account and product pages. For the speed of your whole website, see WordPress speed optimization.',
       href: '/wordpress/optimization/',
-      label: 'WordPress speed optimisation, for the site as a whole',
+      label: 'WordPress speed optimization, for the site as a whole',
     },
 
     problems: [
@@ -607,7 +607,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/wordpress/optimization/',
-        label: 'WordPress speed optimisation, for the site as a whole',
+        label: 'WordPress speed optimization, for the site as a whole',
         note: 'Page caching, hosting and templates, which this page deliberately leaves alone.',
       },
       {
@@ -632,7 +632,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/services/performance-optimization/',
-        label: 'Performance optimisation as its own engagement',
+        label: 'Performance optimization as its own engagement',
         note: 'Measured before anything is changed, because the bottleneck is rarely where the team assumes.',
       },
     ],
@@ -828,7 +828,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/digital-transformation/',
-        label: 'Modernising legacy stacks into API-first systems',
+        label: 'Modernizing legacy stacks into API-first systems',
         note: 'Connecting systems across the whole business.',
       },
       {
@@ -1015,7 +1015,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       {
         href: '/woocommerce/optimization/',
         label: 'WooCommerce performance, and the gain updates give back',
-        note: 'Optimisation without a review erodes with the plugin list.',
+        note: 'Optimization without a review erodes with the plugin list.',
       },
       {
         href: '/woocommerce/integrations/',

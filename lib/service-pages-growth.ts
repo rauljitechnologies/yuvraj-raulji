@@ -181,7 +181,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
       { href: '/services/conversion-rate-optimization/', label: 'Conversion work on the pages that already get traffic', note: 'Often the cheaper first move when rankings are fine and orders are not.' },
       { href: '/services/ecommerce-migration/', label: 'eCommerce migration without losing search', note: 'Where most organic traffic is lost, and how the redirect map prevents it.' },
       { href: '/magento/', label: 'Magento 2 and Adobe Commerce', note: 'Layered navigation and URL rewrites, on the platform that needs them managed most.' },
-      { href: '/shopify/optimization/', label: 'Shopify store optimisation', note: 'Theme, apps and collection structure on a live Shopify store.' },
+      { href: '/shopify/optimization/', label: 'Shopify store optimization', note: 'Theme, apps and collection structure on a live Shopify store.' },
       { href: '/insights/magento2-seo-technical-audit/', label: 'The Magento 2 SEO audit guide', note: 'Crawl budget, canonicals and sitemaps in detail.' },
     ],
     finalHeadline: ['Want more search traffic', 'to your categories?'],
@@ -259,7 +259,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
     ],
     related: [
       { href: '/insights/cro-double-conversion/', label: 'CRO strategies for eCommerce, written out', note: 'The longer read on frameworks, heatmaps and testing.' },
-      { href: '/insights/magento2-checkout-optimization/', label: 'Magento 2 checkout optimisation', note: 'One platform’s checkout, step by step.' },
+      { href: '/insights/magento2-checkout-optimization/', label: 'Magento 2 checkout optimization', note: 'One platform’s checkout, step by step.' },
       { href: '/services/search-experience-optimization/', label: 'Search experience, before the visitor lands', note: 'When the wrong page is ranking, no landing page fix is enough.' },
       { href: '/work/plant-store/', label: 'The plant store, built around a short checkout', note: 'OTP login, a one-page checkout and custom product pages on Shopify.' },
       { href: '/services/performance-optimization/', label: 'Performance on product and checkout pages', note: 'For when the slow step and the lost step are the same one.' },
@@ -782,7 +782,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
       intro: 'These are design decisions, agreed before the first endpoint is written.',
       columns: ['What goes wrong', 'What a fragile service does', 'What it should do'],
       rows: [
-        ['The same webhook arrives twice', 'Creates two orders', 'Recognises the ID and ignores the second'],
+        ['The same webhook arrives twice', 'Creates two orders', 'Recognizes the ID and ignores the second'],
         ['The ERP is offline', 'Drops the message', 'Queues it and retries with increasing delay'],
         ['Events arrive out of order', 'Overwrites new stock with old', 'Compares timestamps or versions first'],
         ['One record is malformed', 'Stops the whole batch', 'Sets it aside, reports it and continues'],

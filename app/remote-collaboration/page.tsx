@@ -100,7 +100,7 @@ export default function RemoteWork() {
                   {AVAILABILITY}
                 </span>
               </p>
-              <p className="m-0 mt-item max-w-[66ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
+              <p className="m-0 mt-item max-w-[60ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
                 {REMOTE.quickAnswer.answer}
               </p>
             </Rise>

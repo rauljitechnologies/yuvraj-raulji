@@ -125,7 +125,7 @@ export default function Agencies() {
             />
           </div>
           <Rise>
-            <p className="m-0 max-w-[68ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
+            <p className="m-0 max-w-[60ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
               {AGENCIES.quickAnswer.answer}
             </p>
           </Rise>

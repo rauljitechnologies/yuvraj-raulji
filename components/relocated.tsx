@@ -84,10 +84,10 @@ export function AiTracks() {
       <Container>
         <SectionHeading
           id="tracks-title"
-          emphasis="not the demo."
-          intro="Eight tracks, each one a thing that has to work in production. The interesting question is never whether a model can do it."
+          emphasis="of AI work."
+          intro="Start with the one closest to your problem. Each card opens a page with more detail."
         >
-          The practical end,
+          Eight areas
         </SectionHeading>
 
         <RvGroup
@@ -98,7 +98,14 @@ export function AiTracks() {
           {AI_TRACKS.map((track) => (
             <RvItem key={track.no} as="li" className="h-full">
               <Card>
-                <h3 className="m-0 font-heading text-h3 font-bold text-ink">{track.name}</h3>
+                <h3 className="m-0 font-heading text-h3 font-bold text-ink">
+                  <a
+                    href={track.href}
+                    className="transition-colors duration-200 hover:text-accent-bright"
+                  >
+                    {track.name}
+                  </a>
+                </h3>
                 <p className="m-0 mt-3 font-body text-small text-ink-secondary">{track.note}</p>
               </Card>
             </RvItem>
@@ -142,7 +149,7 @@ export function OperationsProblems() {
         <SectionHeading
           id="operations-title"
           emphasis="a model."
-          intro="Three problems that look like software problems and are usually process problems."
+          intro="These three look like software problems. They usually start with the process."
         >
           Before you buy
         </SectionHeading>
@@ -464,10 +471,10 @@ export function EngagementModels() {
       <Container>
         <SectionHeading
           id="models-title"
-          emphasis="is bought."
-          intro="Seven shapes. A buyer with a fixed project, one who wants someone embedded for a while, and one who wants a long arrangement all need to see their own shape named."
+          emphasis="that fits the work."
+          intro="If you are not sure which one suits you, describe the work and I will suggest one."
         >
-          How the work
+          Choose the model
         </SectionHeading>
 
         {/* A grid of cards, not seven full-width rules.
@@ -494,7 +501,10 @@ export function EngagementModels() {
               <StepCard
                 title={model}
                 tone={i === ENGAGEMENT_MODELS.length - 1 ? 'inverted' : 'default'}
-              />
+              >
+                {/* Same seven, same order, as `REMOTE.engagementModels`. */}
+                <p className="m-0">{REMOTE.engagementModels[i].bestFor}</p>
+              </StepCard>
             </RvItem>
           ))}
         </RvGroup>
@@ -525,7 +535,7 @@ export function RemoteCollaboration() {
   const facts = [
     { label: 'Location', value: LOCATION },
     { label: 'Time zone', value: TIMEZONE },
-    { label: 'Clients', value: `${CLIENT_TYPES.length} kinds, listed below` },
+    { label: 'Reply time', value: 'Within 24 hours on IST business days' },
     { label: 'Markets', value: MARKETS.join(', ') },
   ];
 
@@ -547,7 +557,7 @@ export function RemoteCollaboration() {
                 aria-hidden="true"
                 className="mt-[6px] h-[7px] w-[7px] shrink-0 rounded-full bg-accent animate-yr-blink"
               />
-              <span className="font-mono text-eyebrow font-medium uppercase text-accent">
+              <span className="font-mono text-eyebrow font-medium uppercase text-accent-bright">
                 {AVAILABILITY}
               </span>
             </p>
@@ -611,15 +621,15 @@ export function TechnologyPartner() {
   const points = [
     {
       label: 'Direct access',
-      note: 'The person you speak to is the person doing the work. Always.',
+      note: 'The person you speak to is the person who does the work.',
     },
     {
       label: 'No account layer',
-      note: 'The first call is useful because the person responsible for the outcome is on it.',
+      note: 'The person responsible for the result is on the first call.',
     },
     {
       label: 'Independent advice',
-      note: 'Technology recommendations based on the business, not on what the supplier is positioned to build.',
+      note: 'I have no platform partnerships and earn no commission, so I recommend what suits your business.',
     },
   ];
 
@@ -703,9 +713,9 @@ export function RemainingFaqs() {
         <SectionHeading
           id="questions-title"
           emphasis="before the first call."
-          intro="The eight that come up after the obvious six. The first six are on the homepage."
+          intro="Open a question to read the answer."
         >
-          Everything else asked
+          What people ask
         </SectionHeading>
 
         {/* Cards, not hairline rows. The homepage's own FAQ made this call

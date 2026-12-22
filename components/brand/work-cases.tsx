@@ -123,13 +123,9 @@ export function WorkCases() {
                   loading={i < 2 ? 'eager' : 'lazy'}
                   decoding="async"
                   sizes="(max-width: 1024px) 92vw, 46vw"
-                  className="absolute inset-0 h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:grayscale-0 motion-reduce:group-hover:scale-100"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[linear-gradient(180deg,rgb(var(--bg-rgb) / .25)_0%,rgb(var(--bg-rgb) / .82)_100%)]"
-                />
-                <span className="relative font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-accent-bright">
+                <span className="relative rounded-full bg-[var(--surface)] px-3 py-2 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.12em] text-ink">
                   {c.industry}
                 </span>
               </div>

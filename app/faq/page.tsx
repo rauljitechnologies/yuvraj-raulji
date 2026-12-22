@@ -58,7 +58,7 @@ export default function Faq() {
     <Page crumbs={crumbs} schema={brandFaqSchema(crumbs)}>
       <PageHero
         lines={['Straight', { text: 'answers.', accent: true }]}
-        lede="Eight questions that come up after the obvious ones, answered in full. The first six are on the homepage, and anything still unanswered is one message away."
+        lede="Clear answers about platforms, AI, audits and consulting. The six most common questions are on the homepage. If yours is missing, send it to me."
       />
       <RemainingFaqs />
     </Page>

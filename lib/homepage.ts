@@ -358,44 +358,56 @@ export const PROJECTS: readonly Project[] = [
   },
 ];
 
-export type AiTrack = { no: string; name: string; note: string };
+export type AiTrack = { no: string; name: string; note: string; href: string };
 
 export const AI_TRACKS: readonly AiTrack[] = [
   {
     no: '01',
     name: 'AI agents',
-    note: 'Bounded work against real systems, with the tool boundary drawn on purpose.',
+    note: 'Software that does a set task in your own systems, with limits on what it can touch.',
+    href: '/services/ai-agents/',
   },
   {
     no: '02',
     name: 'LLM apps',
-    note: 'Past the benchmark table: context, instruction following, cost at volume.',
+    note: 'Tools built on a language model, chosen for accuracy and running cost.',
+    href: '/services/generative-ai/',
   },
   {
     no: '03',
     name: 'RAG',
-    note: 'Retrieval that returns the right passage, and grounding you can audit.',
+    note: 'Answers taken from your own documents, with the source shown.',
+    href: '/services/rag-llm-applications/',
   },
   {
     no: '04',
     name: 'Automation',
-    note: 'The parts of an operation that absorb people who should be doing something else.',
+    note: 'Repeated manual work, handled by a workflow and checked by a person.',
+    href: '/ai-automation/',
   },
   {
     no: '05',
     name: 'AI search',
-    note: 'Discovery when the query is a sentence and the answer is a recommendation.',
+    note: 'Product search that understands a full sentence and not only keywords.',
+    href: '/ai-search/',
   },
   {
     no: '06',
     name: 'GEO',
-    note: 'Being the answer a model recommends, not only the result that ranks.',
+    note: 'Pages that AI tools such as ChatGPT can read and quote correctly.',
+    href: '/services/geo-aeo-optimization/',
   },
-  { no: '07', name: 'Content systems', note: 'Catalogue enrichment that survives human review.' },
+  {
+    no: '07',
+    name: 'Content systems',
+    note: 'Product descriptions and attributes drafted by AI and approved by your team.',
+    href: '/ai-commerce/',
+  },
   {
     no: '08',
     name: 'Business intelligence',
-    note: 'Decisions carried by data instead of by the loudest opinion in the room.',
+    note: 'Sales and customer data your team can trust when it makes a decision.',
+    href: '/services/analytics-tracking/',
   },
 ];
 
@@ -497,7 +509,7 @@ export const FAQS: readonly QaBlock[] = [
   {
     no: '07',
     q: 'How is AI changing eCommerce?',
-    a: 'Four layers move first: discovery, where search interprets intent instead of matching keywords; merchandising, where recommendations use behaviour and catalogue context; catalogue operations, where enrichment is drafted by a model and reviewed by a person; and support, where grounded answers resolve order and product questions.',
+    a: 'Four areas change first. Search understands what a shopper means and not only the keywords. Recommendations use behaviour and product data. Product content is drafted by AI and checked by a person. Support can answer order and product questions from your own data.',
   },
   {
     no: '08',
@@ -512,7 +524,7 @@ export const FAQS: readonly QaBlock[] = [
   {
     no: '10',
     q: 'What is eCommerce consulting?',
-    a: 'eCommerce consulting is independent advice on the commerce decisions a business cannot easily reverse: which platform to be on, what the architecture has to carry, where performance and conversion are actually being lost, and which of those to fix first. You get advice for your situation and not a fixed package.',
+    a: 'eCommerce consulting is independent advice on decisions that are hard to reverse: which platform to use, what your setup has to handle, and where speed and conversion are being lost. You also learn which problem to fix first. The advice is for your situation and not a fixed package.',
   },
   {
     no: '11',
@@ -527,22 +539,22 @@ export const FAQS: readonly QaBlock[] = [
   {
     no: '13',
     q: 'Can an existing store be audited for technical SEO and conversion?',
-    a: 'Yes, and it is the most common starting point. An audit covers crawlability and indexation, Core Web Vitals on real devices, checkout and search behaviour, analytics you can trust, and the architecture underneath all four. The output is a prioritised list of what is costing the most, not a list of everything that could be improved.',
+    a: 'Yes, and it is the most common place to start. The audit covers crawling and indexing, Core Web Vitals on real devices, checkout, search, analytics and the platform itself. You get a list in priority order, starting with the problem that costs you most.',
   },
   {
     no: '14',
     q: 'What is the difference between Shopify and Magento?',
-    a: 'Shopify is hosted and favours speed of launch and operational simplicity, which suits D2C brands with a focused catalogue. Magento 2 and Adobe Commerce are open architectures that carry complex catalogues, multi-store setups, B2B pricing and approval rules, at the cost of more engineering ownership.',
+    a: 'Shopify is hosted, quick to launch and simple to run. It suits D2C brands with a focused catalogue. Magento 2 and Adobe Commerce handle complex catalogues, several stores, B2B pricing and approval rules, but they need more engineering work.',
   },
   {
     no: '15',
     q: 'How does Yuvraj Raulji approach digital transformation?',
-    a: 'Understand the business, map the process, choose technology against that process, build it, then measure. The technology decision comes fourth, not first.',
+    a: 'Understand the business, map the process, choose the technology, build it, then measure the result. The technology comes third, not first.',
   },
   {
     no: '16',
     q: 'What does a 30-minute consultation cover?',
-    a: 'The constraint you are actually hitting, the architecture or platform decision behind it, what AI should and should not touch in your operation, and the next practical step.',
+    a: 'The problem you have, the platform or technical decision behind it, where AI could help and where it should not be used, and the next practical step.',
   },
 ];
 
@@ -607,17 +619,17 @@ export const PROBLEMS: readonly Problem[] = [
   {
     no: '07',
     name: 'Manual operations',
-    note: 'Work that absorbs people who should be doing something the business cannot automate.',
+    note: 'People spend hours copying, checking and chasing, and a workflow could do it.',
   },
   {
     no: '08',
     name: 'Weak analytics',
-    note: 'Numbers nobody trusts, so decisions get made on the loudest opinion instead.',
+    note: 'Nobody trusts the numbers, so decisions are based on opinion.',
   },
   {
     no: '09',
     name: 'Scattered technology systems',
-    note: 'Tools bought one problem at a time, now holding each other up.',
+    note: 'Tools were added one at a time, and now each one depends on the others.',
   },
 ];
 

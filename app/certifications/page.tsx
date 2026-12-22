@@ -220,9 +220,11 @@ export default function Certifications() {
                     {c.issuer}
                   </p>
                 </div>
-                <p className="m-0 font-mono text-eyebrow uppercase leading-none tracking-[0.16em] text-accent-bright sm:text-right">
-                  {c.date || 'Date not recorded'}
-                </p>
+                {c.date ? (
+                  <p className="m-0 font-mono text-eyebrow uppercase leading-none tracking-[0.16em] text-accent-bright sm:text-right">
+                    {c.date}
+                  </p>
+                ) : null}
               </Rise>
             ))}
           </ol>

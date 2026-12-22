@@ -324,7 +324,7 @@ export const TECH_HIRE: Record<string, TechHire> = {
       'It often starts as a slow store or low sales. The cause is usually too many apps and a theme nobody wants to touch.',
     routes: [
       { href: '/shopify/consulting/', label: 'Shopify consulting, for the decision behind the task' },
-      { href: '/shopify/optimization/', label: 'Shopify optimisation, for speed and conversion work' },
+      { href: '/shopify/optimization/', label: 'Shopify optimization, for speed and conversion work' },
       { href: '/shopify/migration/', label: 'Shopify migration, for a move onto the platform' },
     ],
   },
@@ -347,7 +347,7 @@ export const TECH_HIRE: Record<string, TechHire> = {
     slug: 'wordpress',
     headline: ['Hire a WordPress', 'specialist directly.'],
     body:
-      'Expensive WordPress problems usually start with content that was never organised. I look at the structure first and the design after that, so the site is easier to look after.',
+      'Expensive WordPress problems usually start with content that was never organized. I look at the structure first and the design after that, so the site is easier to look after.',
     usuallyMeans:
       'It often starts as a request for a new site. Better structure, fewer plugins and proper caching may be enough, and cost much less.',
     routes: [
@@ -394,7 +394,7 @@ export const TECH_HIRE: Record<string, TechHire> = {
       'It often starts as a complaint about search. The cause is usually missing product details.',
     routes: [
       { href: '/ai-search/', label: 'AI search and GEO, and what is still speculation' },
-      { href: '/shopify/optimization/', label: 'Shopify optimisation, where search sessions convert hardest' },
+      { href: '/shopify/optimization/', label: 'Shopify optimization, where search sessions convert hardest' },
       { href: '/magento/performance/', label: 'Magento performance, where search sits over a large catalogue' },
     ],
   },
@@ -437,7 +437,7 @@ export const TECH_HIRE: Record<string, TechHire> = {
     routes: [
       { href: '/mixpanel/', label: 'Mixpanel consulting, implementation and audit' },
       { href: '/expertise/ecommerce-management/', label: 'Reporting a trading decision can be made on' },
-      { href: '/ai-commerce/', label: 'Where behavioural data becomes personalisation' },
+      { href: '/ai-commerce/', label: 'Where behavioural data becomes personalization' },
     ],
   },
 

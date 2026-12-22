@@ -196,7 +196,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
             ))}
           </ul>
           <Rise delay={0.28} className="mt-tail border-t border-line pt-8">
-            <p className={`m-0 max-w-[86ch] ${BODY}`}>{service.outcomesNote}</p>
+            <p className={`m-0 max-w-[60ch] ${BODY}`}>{service.outcomesNote}</p>
           </Rise>
         </Shell>
       </Section>

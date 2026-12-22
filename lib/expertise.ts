@@ -248,7 +248,7 @@ export const PILLARS: Pillar[] = [
       {
         href: '/ecommerce-audit/',
         label: 'the technical audit, if the problem needs diagnosing first',
-        note: 'A fixed-scope review with a written, prioritised output.',
+        note: 'A fixed-scope review with a written, prioritized output.',
       },
       { href: '/digital-transformation/', label: 'digital transformation and legacy replatforming', note: 'When you need more than one project.' },
       { href: '/magento/', label: 'Magento 2 and Adobe Commerce consulting', note: 'Where the shortlist lands for multi-store and B2B.' },
@@ -577,7 +577,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         href: '/shopify/optimization/',
-        label: 'Shopify store optimisation, for speed and sales',
+        label: 'Shopify store optimization, for speed and sales',
         note: 'Faster pages and a better checkout.',
       },
     ],

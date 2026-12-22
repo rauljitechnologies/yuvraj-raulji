@@ -85,7 +85,7 @@ export default function Services() {
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.4fr]">
             <Lines as="h2" id="everything-title" lines={['Everything,', 'in one answer.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
+              <p className="m-0 max-w-[60ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
                 {SERVICES.quickAnswer.answer}
               </p>
             </Rise>
@@ -241,7 +241,7 @@ export default function Services() {
                   </ul>
                 ) : (
                   <p className="m-0 mt-item font-manrope text-[14px] font-normal leading-[1.6] text-ink-secondary">
-                    One page, no sub-services.
+                    Everything is covered on one page.
                   </p>
                 )}
               </Rise>

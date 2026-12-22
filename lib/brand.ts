@@ -656,6 +656,8 @@ export interface CaseStudy {
    */
   seoName?: string;
   industry: string;
+  /** One line on what was built, for the hero. The challenge has its own section. */
+  summary: string;
   challenge: string;
   approach: string;
   technology: readonly string[];
@@ -732,6 +734,8 @@ export const CASES: CaseStudy[] = [
     num: '01',
     name: 'Headless fashion storefront',
     industry: 'Fashion retail · D2C',
+    summary:
+      'A separate storefront for a growing fashion brand, connected to its eCommerce platform through an API.',
     challenge:
       'A growing fashion brand needed a faster storefront while its catalogue and traffic kept increasing.',
     approach:
@@ -768,6 +772,8 @@ export const CASES: CaseStudy[] = [
     num: '02',
     name: 'Online plant store',
     industry: 'Horticulture · D2C',
+    summary:
+      'A Shopify store for live plants, with OTP login, a one-page checkout and custom product pages.',
     challenge:
       'An online plant store sells products that are fragile, seasonal and hard to photograph. Its customers leave quickly if buying is difficult.',
     approach:
@@ -803,6 +809,8 @@ export const CASES: CaseStudy[] = [
     num: '03',
     name: 'Sports nutrition store',
     industry: 'Health & fitness · Retail',
+    summary:
+      'A sports nutrition store with a clear catalogue and a short checkout.',
     challenge:
       'In sports nutrition, customers want to know that a product is genuine, and they come back if delivery is fast. The store has to support both.',
     approach:
@@ -838,6 +846,8 @@ export const CASES: CaseStudy[] = [
     name: 'Procurement and approvals platform',
     seoName: 'B2B procurement platform',
     industry: 'B2B procurement · Platform',
+    summary:
+      'A custom purchasing platform that takes a request through quotes, approvals and the final order.',
     challenge:
       'B2B buying involves a request, a quote, several approvals and a budget. A normal checkout does not support that.',
     approach:
@@ -875,6 +885,8 @@ export const CASES: CaseStudy[] = [
     num: '05',
     name: 'Multi-category marketplace',
     industry: 'Multi-category retail · Marketplace',
+    summary:
+      'One Magento 2 installation that runs several storefronts from a single large catalogue.',
     challenge:
       'The catalogue was so large and varied that its structure affected speed, search and daily work.',
     approach:
@@ -912,6 +924,8 @@ export const CASES: CaseStudy[] = [
     num: '06',
     name: 'Engineering manufacturer platform',
     industry: 'Manufacturing · Engineering',
+    summary:
+      'A website for an engineering manufacturer, built so that buyers and search engines can find the right product.',
     challenge:
       'Buyers of engineering products research for months and rarely fill in a form, and search engines could not read the website properly.',
     approach:
@@ -921,7 +935,7 @@ export const CASES: CaseStudy[] = [
     role:
       'I built the website and the technical structure behind its content. On a manufacturer’s site that matters most, because buyers have to be able to find the right product.',
     architecture: [
-      'Technical content is organised so that buyers and search engines can follow it in the same way.',
+      'Technical content is organized so that buyers and search engines can follow it in the same way.',
       'Each type of content has its own template, so a new product family can be added without new code.',
       'Every technical page has a short way to send an enquiry, because buyers may decide on any of them.',
     ],

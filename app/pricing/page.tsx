@@ -101,7 +101,7 @@ const STEP_FOOT: Record<string, string> = {
  */
 function TierCard({ tier }: { tier: Tier }) {
   return (
-    <div className="yr-panel flex h-full flex-col">
+    <div className="yr-panel flex h-full w-full flex-col">
       <p className={LABEL}>{tier.name}</p>
 
       {/* The unit leads on a floor and trails on a rate, because English
@@ -291,7 +291,7 @@ export default function Pricing() {
           </ul>
 
           <Rise delay={0.22} className="mt-card">
-            <p className="m-0 max-w-[72ch] border-l-2 border-line pl-5 font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
+            <p className="m-0 max-w-[60ch] border-l-2 border-line pl-5 font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
               {PRICING.projects.footnote}
             </p>
           </Rise>

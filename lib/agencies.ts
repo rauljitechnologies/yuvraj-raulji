@@ -110,7 +110,7 @@ export const AGENCIES = {
     {
       title: 'Technical planning before the build',
       body:
-        'What the client needs, how the data should be organised and how the systems connect. Settling this early is much cheaper than changing it later.',
+        'What the client needs, how the data should be organized and how the systems connect. Settling this early is much cheaper than changing it later.',
     },
     {
       title: 'Migrations',

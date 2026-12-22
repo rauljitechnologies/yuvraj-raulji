@@ -1864,12 +1864,10 @@
 
   /* ═══ Article prose ═══ */
   .prose {
-    counter-reset: sec;
     min-width: 0;
-    max-width: 760px;
+    max-width: 680px;
   }
   .prose h2 {
-    counter-increment: sec;
     font-family: var(--font-manrope), Inter, system-ui, sans-serif;
     font-size: clamp(1.6rem, 2.9vw, 2.2rem);
     font-weight: 600;
@@ -1880,14 +1878,6 @@
     border-top: 1px solid rgb(var(--text-rgb) / 0.07);
     color: var(--text);
     scroll-margin-top: 110px;
-  }
-  .prose h2::before {
-    content: counter(sec, decimal-leading-zero);
-    display: block;
-    font-size: 0.74rem;
-    letter-spacing: 0.26em;
-    color: rgb(var(--accent-bright-rgb) / 0.85);
-    margin-bottom: 12px;
   }
   .prose h2:first-child {
     margin-top: 0;
@@ -1906,7 +1896,7 @@
   .prose p {
     overflow-wrap: break-word;
     font-size: clamp(0.99rem, 1.25vw, 1.1rem);
-    line-height: 1.92;
+    line-height: 1.75;
     color: var(--text-secondary);
     margin-bottom: 1.55em;
   }
@@ -1925,10 +1915,16 @@
   }
   .prose li {
     font-size: clamp(0.99rem, 1.25vw, 1.1rem);
-    line-height: 1.84;
+    line-height: 1.7;
     color: var(--text-secondary);
     margin-bottom: 0.62em;
     padding-left: 0.35em;
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
   }
   .prose ul li::marker {
     color: var(--accent-bright);

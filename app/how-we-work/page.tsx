@@ -82,7 +82,7 @@ export default function HowWeWork() {
     <Page crumbs={crumbs} schema={brandHowWeWorkSchema(crumbs)} active="How we work">
       <PageHero
         lines={['How the work', { text: 'is bought.', accent: true }]}
-        lede="Seven engagement shapes, the practical facts of working across time zones, and one point of accountability instead of an account layer."
+        lede="Seven ways to hire me, how remote work runs across time zones, and who you deal with. You talk to me directly and not to an account manager."
         /* The practical facts, in the hero rather than three sections down.
            Time zone is the first objection a remote engagement meets, and
            answering it before the models are weighed is the whole reason

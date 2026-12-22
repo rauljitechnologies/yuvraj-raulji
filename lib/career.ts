@@ -117,7 +117,7 @@ export const CAREER: readonly CareerRole[] = [
     summary:
       'Commerce builds for retail groups in the Gulf market: grocery, commercial kitchen equipment and fashion.',
     points: [
-      'Built B2B and B2C stores localised for the Saudi Arabian market',
+      'Built B2B and B2C stores localized for the Saudi Arabian market',
       'Implemented layered navigation, dynamic pricing and custom checkout flows',
       'Delivered headless frontends over REST and GraphQL for mobile and PWA',
       'Integrated loyalty programmes, discount engines and customer dashboards',
@@ -132,7 +132,7 @@ export const CAREER: readonly CareerRole[] = [
     summary:
       'Shopify development for consumer brands, including skincare storefronts for a global personal-care group.',
     points: [
-      'Built customised Shopify storefronts with third-party app and API integration',
+      'Built customized Shopify storefronts with third-party app and API integration',
       'Wrote custom JavaScript for dynamic product display and frontend behaviour',
       'First hands-on exposure to Magento 2 and multi-platform commerce architecture',
     ],

@@ -208,11 +208,7 @@ export default async function Article({ params }: Props) {
             fetchPriority="high"
             decoding="async"
             sizes="(max-width: 1280px) 94vw, 1200px"
-            className="absolute inset-0 h-full w-full object-cover grayscale"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgb(var(--bg-rgb) / .18)_0%,transparent_40%,rgb(var(--bg-rgb) / .45)_100%)]"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
       </div>
@@ -226,7 +222,11 @@ export default async function Article({ params }: Props) {
           <div className="min-w-0">
             <TocList toc={toc} mobile />
             {/* Authored HTML from content/articles/, rendered at build time. */}
-            <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+            {/* A code block scrolls sideways, so it has to be reachable by keyboard. */}
+            <article
+              className="prose"
+              dangerouslySetInnerHTML={{ __html: html.replaceAll('<pre>', '<pre tabindex="0">') }}
+            />
           </div>
           <ArticleAside toc={toc} tags={tags} title={p.title} />
         </div>
@@ -248,7 +248,7 @@ export default async function Article({ params }: Props) {
                   <h3 className="m-0 max-w-[60ch] font-manrope text-h4 font-semibold leading-[1.35] tracking-[-0.02em]">
                     {f.q}
                   </h3>
-                  <p className="m-0 mt-3 max-w-[70ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
+                  <p className="m-0 mt-3 max-w-[60ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                     {f.a}
                   </p>
                 </li>
@@ -286,13 +286,9 @@ export default async function Article({ params }: Props) {
                         loading="lazy"
                         decoding="async"
                         sizes="(max-width: 768px) 92vw, 30vw"
-                        className="absolute inset-0 h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:grayscale-0 motion-reduce:group-hover:scale-100"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                       />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-[linear-gradient(180deg,rgb(var(--bg-rgb) / .25)_0%,rgb(var(--bg-rgb) / .82)_100%)]"
-                      />
-                      <span className="absolute bottom-5 left-5 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-accent-bright">
+                      <span className="absolute bottom-5 left-5 rounded-full bg-[var(--surface)] px-3 py-2 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.12em] text-ink">
                         {r.cat}
                       </span>
                     </div>
@@ -330,8 +326,8 @@ export default async function Article({ params }: Props) {
           />
           <Rise delay={0.28} className="mt-block">
             <p className="yr-lede max-w-[54ch]">
-              This is the general shape of it. What is actually happening on one particular store
-              takes looking at that store, which is what the audit is for.
+              This article covers the general case. An audit looks at your own store and tells you what applies
+              to it.
             </p>
           </Rise>
           <Rise delay={0.4} className="mt-block flex flex-wrap gap-3 sm:gap-4">

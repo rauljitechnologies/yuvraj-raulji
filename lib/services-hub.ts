@@ -118,7 +118,7 @@ export const SERVICES = {
         'Version upgrades',
         'Multi-store and multi-currency architecture',
         'B2B quote and approval workflows',
-        'Performance, caching and checkout optimisation',
+        'Performance, caching and checkout optimization',
         'Security patching and ongoing maintenance',
       ],
     },

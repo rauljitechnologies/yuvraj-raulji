@@ -190,7 +190,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                   <h3 className="m-0 max-w-[24ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                     {p.symptom}
                   </h3>
-                  <p className={`m-0 max-w-[66ch] ${BODY}`}>{p.body}</p>
+                  <p className={`m-0 max-w-[60ch] ${BODY}`}>{p.body}</p>
                 </Rise>
               </li>
             ))}
@@ -422,7 +422,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                 <dt className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
                   {f.q}
                 </dt>
-                <dd className={`m-0 max-w-[66ch] ${BODY}`}>{f.a}</dd>
+                <dd className={`m-0 max-w-[60ch] ${BODY}`}>{f.a}</dd>
               </Rise>
             ))}
           </dl>

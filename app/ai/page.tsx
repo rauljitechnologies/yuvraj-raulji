@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
+import { ContactButton } from '../../components/homepage/contact-button';
+import { Lines, Rise } from '../../components/homepage/motion';
+import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { AiTracks, OperationsProblems } from '../../components/relocated';
 import { AI_DESCRIPTION, brandAiSchema } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
@@ -64,11 +67,34 @@ export default function Ai() {
   return (
     <Page crumbs={crumbs} schema={brandAiSchema(crumbs)}>
       <PageHero
-        lines={['The practical end,', { text: 'not the demo.', accent: true }]}
-        lede="Eight tracks that have to work in production: agents with a deliberate tool boundary, retrieval you can audit, search that reads intent, and the operational work a model should not be pointed at yet."
+        lines={['Practical AI', { text: 'for online stores.', accent: true }]}
+        lede="AI automation, search, agents and content tools for eCommerce teams. This page shows the eight areas I work in, and each one links to a page with the details."
       />
       <AiTracks />
       <OperationsProblems />
+      <Section id="next" labelledBy="next-title">
+        <Shell>
+          <div className="grid gap-x-12 gap-y-4 lg:grid-cols-[1fr_1.1fr]">
+            <Lines
+              as="h2"
+              id="next-title"
+              lines={['Not sure AI is', { text: 'the right tool?', accent: true }]}
+            />
+            <Rise delay={0.12}>
+              <p className="m-0 max-w-measure-md font-body text-body text-ink-secondary">
+                Tell me about the process and what it costs you. If a simpler fix will do the job, I
+                will say so.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
+                <ContactButton>Discuss your project</ContactButton>
+                <Btn href="/services/" variant="ghost">
+                  All services
+                </Btn>
+              </div>
+            </Rise>
+          </div>
+        </Shell>
+      </Section>
     </Page>
   );
 }

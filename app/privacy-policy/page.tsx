@@ -70,16 +70,17 @@ export default function PrivacyPolicy() {
             </p>
           </Rise>
 
-          <div className="mt-head max-w-[68ch]">
+          <div className="mt-block">
             {PRIVACY.clauses.map((c, i) => (
               <Rise
                 key={c.heading}
                 delay={Math.min(i, 4) * 0.04}
-                className="border-t border-line pb-block pt-item first:border-t-0 first:pt-0"
+                className="grid gap-x-12 border-t border-line py-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]"
               >
                 <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.2] tracking-[-0.02em]">
                   {c.heading}
                 </h3>
+                <div className="max-w-[60ch] max-lg:mt-item [&>:first-child]:mt-0">
                 {c.body.map((para) => (
                   <p
                     key={para}
@@ -104,6 +105,7 @@ export default function PrivacyPolicy() {
                     ))}
                   </ul>
                 ) : null}
+                </div>
               </Rise>
             ))}
           </div>

@@ -90,7 +90,7 @@ export default function Insights() {
     <Page crumbs={crumbs} schema={blogHubSchema(crumbs)} active="Insights">
       <PageHero
         lines={['Commerce and AI,', 'written for the people', { text: 'making the decision.', accent: true }]}
-        lede="Long-form technical writing on Magento 2, Shopify, headless commerce, AWS, analytics and AI. Written to be useful to somebody who has the problem, which is a harder brief than written to rank."
+        lede="Practical articles on Magento 2, Shopify, headless commerce, AWS, analytics and AI. Each one covers what to do, what to measure and what can go wrong."
       >
         <Btn href="#archive">Read the archive</Btn>
         <Btn href="/ecommerce-audit/" variant="ghost">
@@ -106,7 +106,7 @@ export default function Insights() {
       <Section id="latest" labelledBy="latest-title">
         <Shell>
           <div className="mb-head">
-            <Lines as="h2" id="latest-title" lines={['The most recent', 'thing I wrote.']} />
+            <Lines as="h2" id="latest-title" lines={['The latest', { text: 'article.', accent: true }]} />
           </div>
 
           <Rise className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
@@ -131,11 +131,7 @@ export default function Insights() {
                 fetchPriority="high"
                 decoding="async"
                 sizes="(max-width: 1024px) 92vw, 46vw"
-                className="absolute inset-0 h-full w-full object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:grayscale-0 motion-reduce:group-hover:scale-100"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(180deg,rgb(var(--bg-rgb) / .15)_0%,rgb(var(--bg-rgb) / .55)_100%)]"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
               />
             </Link>
 
@@ -173,8 +169,7 @@ export default function Insights() {
             <Lines as="h2" id="archive-title" lines={['Everything,', 'by subject.']} />
             <Rise delay={0.18} className="max-w-[420px]">
               <p className="m-0 font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
-                {ALL_WRITING.length} pieces, newest first. The filters are the subjects that have
-                writing behind them, so none of them returns an empty page.
+                {ALL_WRITING.length} articles, newest first. Filter them by subject.
               </p>
             </Rise>
           </div>
@@ -194,8 +189,8 @@ export default function Insights() {
           />
           <Rise delay={0.28} className="mt-block">
             <p className="yr-lede max-w-[54ch]">
-              These describe what usually goes wrong. Finding out what is actually wrong on one
-              particular store takes looking at it, which is what the audit is.
+              These articles cover common problems. An audit looks at your own store and tells you which
+              of them apply to it.
             </p>
           </Rise>
           <Rise delay={0.4} className="mt-block flex flex-wrap gap-3 sm:gap-4">

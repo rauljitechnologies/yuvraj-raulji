@@ -179,7 +179,7 @@ export default function Hire() {
         <Shell>
           <Head id="not-title" lines={HIRE.notThis.headline} />
           <Rise className="border-l-2 border-accent/60 py-2 pl-6 sm:pl-8">
-            <p className="m-0 max-w-[68ch] font-manrope text-[clamp(18px,1.8vw,23px)] font-normal leading-[1.55] text-ink/85">
+            <p className="m-0 max-w-[60ch] font-manrope text-[clamp(18px,1.8vw,23px)] font-normal leading-[1.55] text-ink/85">
               {HIRE.notThis.body}
             </p>
           </Rise>
@@ -342,7 +342,7 @@ export default function Hire() {
                 <dt className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
                   {f.q}
                 </dt>
-                <dd className={`m-0 max-w-[66ch] ${BODY}`}>{f.a}</dd>
+                <dd className={`m-0 max-w-[60ch] ${BODY}`}>{f.a}</dd>
               </Rise>
             ))}
           </dl>

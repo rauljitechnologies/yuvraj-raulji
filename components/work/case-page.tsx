@@ -58,6 +58,11 @@ function Head({ id, lines }: { id: string; lines: readonly string[] }) {
   );
 }
 
+/** One question and its short answer: side by side from `lg`, stacked below it.
+    Full width, a two-line answer left the right half of the page empty. */
+const SPLIT =
+  'lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-12 lg:[&>.mb-head]:mb-0';
+
 export function CasePage({ study }: { study: CaseStudy }) {
   const path = `/work/${study.id}/`;
   const crumbs: Crumb[] = [
@@ -79,7 +84,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
         lines={accentLastLine([study.name])}
-        lede={study.challenge}
+        lede={study.summary}
       >
         <ContactButton>Discuss a build like this</ContactButton>
         <Btn href="/work/" variant="ghost">
@@ -142,7 +147,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
 
       {/* ── 03 The challenge ────────────────────────────────────── */}
       <Section id="challenge" labelledBy="challenge-title">
-        <Shell>
+        <Shell className={SPLIT}>
           <Head id="challenge-title" lines={['What the business', 'was up against.']} />
           <Rise>
             <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-normal leading-[1.5] tracking-[-0.02em] text-ink/85">
@@ -157,10 +162,10 @@ export function CasePage({ study }: { study: CaseStudy }) {
           site because of the choice made before the code, which is what the
           /work/ intro says the six are for. */}
       <Section id="approach" labelledBy="approach-title">
-        <Shell>
+        <Shell className={SPLIT}>
           <Head id="approach-title" lines={['What we', 'decided.']} />
           <Rise>
-            <p className={`m-0 max-w-[70ch] ${BODY}`}>{study.approach}</p>
+            <p className={`m-0 max-w-[60ch] ${BODY}`}>{study.approach}</p>
           </Rise>
         </Shell>
       </Section>
@@ -174,7 +179,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
           and for the rule on what a bullet is allowed to claim. */}
       {study.architecture?.length ? (
         <Section id="architecture" labelledBy="architecture-title">
-          <Shell>
+          <Shell className={SPLIT}>
             <Head id="architecture-title" lines={['How it', 'fits together.']} />
             <ul className="m-0 grid list-none gap-2.5 p-0">
               {study.architecture.map((a) => (
@@ -183,7 +188,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
                   className="flex gap-3.5 font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary"
                 >
                   <span aria-hidden="true" className="mt-[12px] h-px w-3 shrink-0 bg-accent/50" />
-                  <span className="max-w-[66ch]">{a}</span>
+                  <span className="max-w-[60ch]">{a}</span>
                 </li>
               ))}
             </ul>
@@ -193,9 +198,9 @@ export function CasePage({ study }: { study: CaseStudy }) {
 
       {study.role ? (
         <Section id="role" labelledBy="role-title">
-          <Shell>
+          <Shell className={SPLIT}>
             <Head id="role-title" lines={['What I', 'did.']} />
-            <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
+            <p className="m-0 max-w-[60ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
               {study.role}
             </p>
           </Shell>
@@ -204,7 +209,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
 
       {study.implementation?.length ? (
         <Section id="implementation" labelledBy="implementation-title">
-          <Shell>
+          <Shell className={SPLIT}>
             <Head id="implementation-title" lines={['Decisions and', 'their trade-offs.']} />
             <ul className="m-0 grid list-none gap-2.5 p-0">
               {study.implementation.map((x) => (
@@ -213,7 +218,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
                   className="flex gap-3.5 font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary"
                 >
                   <span aria-hidden="true" className="mt-[12px] h-px w-3 shrink-0 bg-accent/50" />
-                  <span className="max-w-[66ch]">{x}</span>
+                  <span className="max-w-[60ch]">{x}</span>
                 </li>
               ))}
             </ul>
@@ -223,7 +228,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
 
       {/* ── 06 Technology ──────────────────────────────────────── */}
       <Section id="technology" labelledBy="technology-title">
-        <Shell>
+        <Shell className={SPLIT}>
           <Head id="technology-title" lines={['What it', 'was built on.']} />
           <Rise>
             <p className="m-0 flex flex-wrap gap-2">
@@ -241,7 +246,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
           instead of a number, which is the same position /work/ takes and the
           reason it is credible there. */}
       <Section id="outcome" labelledBy="outcome-title">
-        <Shell>
+        <Shell className={SPLIT}>
           <Head id="outcome-title" lines={['What', 'changed.']} />
           {study.outcome ? (
             <Rise>
@@ -254,7 +259,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
             </Rise>
           ) : (
             <Rise>
-              <p className={`m-0 max-w-[68ch] ${BODY}`}>
+              <p className={`m-0 max-w-[60ch] ${BODY}`}>
                 There is no published figure for this project, so this page describes what was built.
               </p>
             </Rise>

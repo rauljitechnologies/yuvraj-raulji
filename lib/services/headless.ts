@@ -195,7 +195,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/shopify/optimization/',
-        label: 'Shopify store optimisation, the cheaper answer most of the time',
+        label: 'Shopify store optimization, the cheaper answer most of the time',
         note: 'A faster theme is what most headless enquiries actually want.',
       },
       {
@@ -546,7 +546,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       },
       {
         group: 'Reimplementation',
-        items: ['Analytics and consent', 'Reviews and UGC', 'On-site search', 'Personalisation and A/B tooling'],
+        items: ['Analytics and consent', 'Reviews and UGC', 'On-site search', 'Personalization and A/B tooling'],
       },
       {
         group: 'Assurance',
@@ -640,8 +640,8 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
   {
     platform: 'headless-commerce',
     slug: 'optimization',
-    label: 'Headless optimisation',
-    eyebrow: 'Yuvraj Raulji | Headless optimisation',
+    label: 'Headless optimization',
+    eyebrow: 'Yuvraj Raulji | Headless optimization',
     h1: ['A headless storefront is', 'only as fast as its cache.'],
     lede:
       'When a headless storefront is slow, I usually find the same three things: pages built again for every visitor, queries that ask for too much data, and JavaScript that has grown with every release. All three can be fixed.',
@@ -816,7 +816,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/shopify/optimization/',
-        label: 'Shopify store optimisation, where the server side is not yours',
+        label: 'Shopify store optimization, where the server side is not yours',
         note: 'The other end of the spectrum, and different levers entirely.',
       },
       {

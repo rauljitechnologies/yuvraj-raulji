@@ -231,7 +231,7 @@ const HUB_KEYWORDS: Record<string, { primary: string; secondary: string[]; entit
   },
   'digital-transformation': {
     primary: 'digital transformation consultant',
-    secondary: ['legacy modernisation', 'api-first architecture', 'commerce modernisation'],
+    secondary: ['legacy modernization', 'api-first architecture', 'commerce modernization'],
     entities: ['Digital Transformation', 'API-first architecture'],
   },
   mixpanel: {
@@ -300,7 +300,7 @@ const POST_KEYWORDS: Record<string, string[]> = {
   'shopify-plus-vs-magento2-2026': ['shopify plus vs magento 2', 'magento or shopify', 'enterprise platform comparison'],
   'aws-magento2-server-setup': ['magento 2 aws hosting', 'magento server setup', 'magento varnish redis'],
   'shopify-headless-nextjs-guide': ['shopify headless next.js', 'shopify storefront api', 'hydrogen vs next.js'],
-  'cro-double-conversion': ['ecommerce cro strategies', 'conversion rate optimisation', 'ab testing ecommerce'],
+  'cro-double-conversion': ['ecommerce cro strategies', 'conversion rate optimization', 'ab testing ecommerce'],
   'magento2-pwa-studio-headless': ['magento pwa studio', 'magento headless storefront', 'venia storefront'],
 };
 

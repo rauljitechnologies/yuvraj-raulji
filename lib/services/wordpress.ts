@@ -51,7 +51,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       'wordpress content modelling',
       'wordpress technical audit',
     ],
-    searchIntent: 'Commercial. An organisation whose WordPress site has become harder to change than it should be.',
+    searchIntent: 'Commercial. An organization whose WordPress site has become harder to change than it should be.',
     audience: 'Marketing and technology leads responsible for a site that publishes, and for the team that has to run it.',
     purpose: 'Own the WordPress advisory query, and keep it clear of WooCommerce consulting.',
     entities: ['WordPress', 'WooCommerce', 'Technology Consultant', 'Yuvraj Raulji'],
@@ -59,7 +59,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does a WordPress consultant do?',
       answer:
-        'WordPress consulting is advice on how your site is put together: how content is organised, whether the theme should use blocks, which plugins you need, how hosting and caching are set up, and when a custom plugin makes sense. The content structure matters most, because the design, search and reuse of your content all depend on it.',
+        'WordPress consulting is advice on how your site is put together: how content is organized, whether the theme should use blocks, which plugins you need, how hosting and caching are set up, and when a custom plugin makes sense. The content structure matters most, because the design, search and reuse of your content all depend on it.',
       bestFor: [
         'A site that has become slow to change',
         'Content trapped in page builders nobody can restructure',
@@ -107,7 +107,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
       {
         num: '02',
-        title: 'Organise the content',
+        title: 'Organize the content',
         body:
           'Post types, categories, fields and blocks. Templates, search and any future redesign depend on it.',
       },
@@ -176,7 +176,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
       {
         q: 'Should we rebuild or fix what we have?',
-        a: 'Repair it if the content is well organised and the problems are speed, plugins or templates. Rebuild if the content is stuck in a structure that cannot be changed.',
+        a: 'Repair it if the content is well organized and the problems are speed, plugins or templates. Rebuild if the content is stuck in a structure that cannot be changed.',
       },
       {
         q: 'Is WordPress still a serious choice?',
@@ -184,7 +184,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
       {
         q: 'Do we need custom development or will plugins do?',
-        a: 'Use plugins for common needs and custom code for the things that are specific to your organisation. Problems start when a plugin is forced to do something it was not made for.',
+        a: 'Use plugins for common needs and custom code for the things that are specific to your organization. Problems start when a plugin is forced to do something it was not made for.',
       },
     ],
 
@@ -210,7 +210,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/digital-transformation/',
-        label: 'Modernising a legacy stack into API-first systems',
+        label: 'Modernizing a legacy stack into API-first systems',
         note: 'When the site is one part of a larger technology problem.',
       },
       {
@@ -253,7 +253,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       'wordpress host migration',
       'wordpress domain change',
     ],
-    searchIntent: 'Commercial. An organisation moving a WordPress site between hosts, domains or platforms.',
+    searchIntent: 'Commercial. An organization moving a WordPress site between hosts, domains or platforms.',
     audience: 'Marketing and technology leads for whom the content archive is the asset at risk.',
     purpose: 'Own the WordPress site-move query, distinct from a WooCommerce store move.',
     entities: ['WordPress', 'WooCommerce', 'Technical SEO'],
@@ -344,7 +344,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
       {
         group: 'Continuity',
-        items: ['Existing redirect inventory', 'Redirect mapping', 'Serialisation-safe URL replacement', 'Sitemap and canonical checks'],
+        items: ['Existing redirect inventory', 'Redirect mapping', 'Serialization-safe URL replacement', 'Sitemap and canonical checks'],
       },
       {
         group: 'Cutover',
@@ -365,7 +365,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'I do not publish traffic figures here. None of the six case studies on this site is published as a WordPress result, and past migration results belong to the organisations involved.',
+      'I do not publish traffic figures here. None of the six case studies on this site is published as a WordPress result, and past migration results belong to the organizations involved.',
 
     faqs: [
       {
@@ -378,7 +378,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
       {
         q: 'How long does a WordPress migration take?',
-        a: 'Copying usually takes hours. Listing everything, checking redirects and organising content take longer. Coming from another CMS, the content is usually the longest part.',
+        a: 'Copying usually takes hours. Listing everything, checking redirects and organizing content take longer. Coming from another CMS, the content is usually the longest part.',
       },
       {
         q: 'Can we migrate without downtime?',
@@ -438,8 +438,8 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
   {
     platform: 'wordpress',
     slug: 'optimization',
-    label: 'WordPress optimisation',
-    eyebrow: 'Yuvraj Raulji | WordPress optimisation',
+    label: 'WordPress optimization',
+    eyebrow: 'Yuvraj Raulji | WordPress optimization',
     h1: ['Caching hides the problem.', 'It does not fix it.'],
     lede:
       'If your site has a caching plugin and still feels slow, the cause is usually underneath: a crowded database, a heavy theme, or plugins that load on every page. I fix those, so the site is fast for your editors as well as your visitors.',
@@ -629,7 +629,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/services/performance-optimization/',
-        label: 'Performance optimisation as its own engagement',
+        label: 'Performance optimization as its own engagement',
         note: 'Server response, database, caching and scripts.',
       },
     ],
@@ -657,7 +657,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       'wordpress webhook integration',
       'wordpress form integration',
     ],
-    searchIntent: 'Commercial. An organisation whose WordPress site has to exchange data with business systems.',
+    searchIntent: 'Commercial. An organization whose WordPress site has to exchange data with business systems.',
     audience: 'Marketing operations and technology leads who depend on the site feeding something downstream.',
     purpose: 'Own the WordPress integration query, kept clear of WooCommerce commerce data.',
     entities: ['WordPress', 'WooCommerce', 'AI Automation', 'Digital Transformation'],
@@ -786,7 +786,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
       {
         q: 'Is the WordPress REST API safe to expose?',
-        a: 'Yes, if you set it up carefully. Limit what is public, require a login where needed, and limit how often it can be called. The default settings show more than many people realise.',
+        a: 'Yes, if you set it up carefully. Limit what is public, require a login where needed, and limit how often it can be called. The default settings show more than many people realize.',
       },
       {
         q: 'How do we know an integration is still working?',
@@ -816,7 +816,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/digital-transformation/',
-        label: 'Modernising legacy stacks into API-first systems',
+        label: 'Modernizing legacy stacks into API-first systems',
         note: 'The same boundary argument across the business.',
       },
       {
@@ -859,7 +859,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       'wordpress security hardening',
       'wordpress update management',
     ],
-    searchIntent: 'Commercial. An organisation whose WordPress site is business critical and unowned.',
+    searchIntent: 'Commercial. An organization whose WordPress site is business critical and unowned.',
     audience: 'Marketing and operations leads who would not know if the site were compromised.',
     purpose: 'Own the WordPress ongoing-support query, distinct from WooCommerce store maintenance.',
     entities: ['WordPress', 'WooCommerce', 'Technology Consultant'],

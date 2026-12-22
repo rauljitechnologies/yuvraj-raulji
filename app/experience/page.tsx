@@ -104,9 +104,9 @@ export default function ExperiencePage() {
                 <dt className="m-0 mt-4 font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.2em] text-ink-muted">
                   {s.label}
                 </dt>
-                <p className="m-0 mt-5 max-w-[34ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
+                <dd className="m-0 mt-5 max-w-[34ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                   {s.note}
-                </p>
+                </dd>
               </Rise>
             ))}
           </dl>
@@ -145,12 +145,12 @@ export default function ExperiencePage() {
               would mutate it and flip the schema with it.
             */}
             {TIMELINE.toReversed().map((t, i) => (
-              <li key={t.year}>
+              <li key={t.year} className="border-t border-line py-8 last:border-b">
                 <Rise
                   delay={Math.min(i, 5) * 0.05}
                   className="grid gap-x-8 gap-y-2 md:grid-cols-[150px_minmax(0,1fr)] lg:gap-x-10 lg:grid-cols-[190px_minmax(0,1fr)]"
                 >
-                  <p className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.18em] text-accent-bright md:pt-8 lg:pt-9">
+                  <p className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.18em] text-accent-bright md:pt-2">
                     {t.year}
                   </p>
                   <div>
@@ -158,7 +158,7 @@ export default function ExperiencePage() {
                       <span className="sr-only">{t.year}: </span>
                       {t.title}
                     </h3>
-                    <p className="m-0 mt-4 max-w-[68ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
+                    <p className="m-0 mt-3 max-w-[60ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                       {t.body}
                     </p>
                   </div>
@@ -215,7 +215,7 @@ export default function ExperiencePage() {
                     <p className="m-0 mt-2.5 font-mono text-eyebrow uppercase leading-[1.5] tracking-[0.14em] text-ink-muted">
                       {r.org}
                     </p>
-                    <p className="m-0 mt-5 max-w-[68ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
+                    <p className="m-0 mt-5 max-w-[60ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                       {r.summary}
                     </p>
                     {r.points.length ? (

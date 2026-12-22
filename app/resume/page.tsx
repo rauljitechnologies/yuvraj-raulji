@@ -242,7 +242,7 @@ export default function Resume() {
                     <p className="m-0 mt-2.5 font-manrope text-[15px] font-medium leading-[1.5] text-accent-bright">
                       {r.org}
                     </p>
-                    <p className="m-0 mt-5 max-w-[68ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
+                    <p className="m-0 mt-5 max-w-[60ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                       {r.summary}
                     </p>
 
@@ -258,15 +258,7 @@ export default function Resume() {
                           </li>
                         ))}
                       </ul>
-                    ) : (
-                      /* Said out loud rather than left as a gap. An empty
-                         bullet list on one role reads as an oversight; this
-                         reads as a record that does not borrow. */
-                      <p className="m-0 mt-6 font-manrope text-[14px] font-normal italic leading-[1.6] text-ink-secondary">
-                        Achievements from this role are not in the verified record, so none are
-                        listed.
-                      </p>
-                    )}
+                    ) : null}
 
                     {r.stack.length ? (
                       <ul className="m-0 mt-item flex list-none flex-wrap gap-2 p-0">

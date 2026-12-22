@@ -723,10 +723,10 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Do you offer post-launch support?',
-    a: "Yes. Post-launch retainers cover ongoing optimisation, security updates, performance monitoring, SEO iterations, and feature development. Support packages are tailored to each brand's operational needs — from lightweight quarterly reviews to dedicated monthly retainers.",
+    a: "Yes. Post-launch retainers cover ongoing optimization, security updates, performance monitoring, SEO iterations, and feature development. Support packages are tailored to each brand's operational needs — from lightweight quarterly reviews to dedicated monthly retainers.",
   },
   {
-    q: 'Can you optimise an existing store rather than rebuild it?',
+    q: 'Can you optimize an existing store rather than rebuild it?',
     a: 'Absolutely. Many of my most impactful engagements are performance audits, CRO programmes, and platform migrations rather than ground-up builds. I assess your current architecture, identify critical bottlenecks, and implement targeted improvements — often delivering faster ROI than a full rebuild.',
   },
   {
@@ -840,7 +840,7 @@ export const CERTIFICATIONS = [
 
 export const BUSINESS_MODEL_DETAIL = [
   { model: 'B2B', note: 'Procurement platforms, quote and approval workflows, role-based account structures, ERP connectivity.' },
-  { model: 'B2C', note: 'High-traffic retail catalogues, checkout optimisation and conversion work across grocery, fashion and fitness.' },
+  { model: 'B2C', note: 'High-traffic retail catalogues, checkout optimization and conversion work across grocery, fashion and fitness.' },
   { model: 'D2C', note: 'Brand-owned storefronts on Shopify and Magento with bespoke product experiences and one-page checkout.' },
   { model: 'Marketplace', note: 'Multi-vendor and multi-category catalogues, vendor management and large-scale product data.' },
 ];

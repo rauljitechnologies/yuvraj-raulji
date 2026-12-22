@@ -570,7 +570,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
       {
         href: '/services/performance-optimization/',
-        label: 'Performance optimisation on a store already live',
+        label: 'Performance optimization on a store already live',
         note: 'App scripts, theme weight and Core Web Vitals, measured before anything is changed.',
       },
       {
@@ -1146,7 +1146,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What generative AI work is worth doing on a commerce platform?',
       answer:
-        'Work that is mostly about language: writing and translating product content, answering customer questions from your own data, search that understands a description, and sorting or summarising text that moves between systems. A language model should not be used as a database, a pricing engine or the final decision-maker.',
+        'Work that is mostly about language: writing and translating product content, answering customer questions from your own data, search that understands a description, and sorting or summarizing text that moves between systems. A language model should not be used as a database, a pricing engine or the final decision-maker.',
     },
     overview: [
       'AI projects in commerce often go wrong when a language model is given the wrong job. It should not be guessing stock levels, working out prices or making decisions that someone has to audit later.',
@@ -1543,7 +1543,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         body: 'What each option costs to build and run, and what each one is bad at, in a document you can keep.',
       },
       {
-        name: 'Organising your products',
+        name: 'Organizing your products',
         body: 'Attributes, variants, categories and pricing set up for the way you sell. This is the most expensive part to fix later.',
       },
       {
@@ -1864,7 +1864,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     searchIntent: 'Commercial and usually frustrated. A store that is slow and a team that has already tried things.',
     audience: 'Businesses losing conversion to page speed, and teams whose Core Web Vitals will not move.',
-    purpose: 'Own the performance query, and establish that diagnosis precedes optimisation.',
+    purpose: 'Own the performance query, and establish that diagnosis precedes optimization.',
     entities: ['Core Web Vitals', 'Performance Optimization', 'Magento 2', 'Shopify', 'Varnish', 'Redis'],
     quickAnswer: {
       question: 'How do you make an eCommerce store faster?',
@@ -1929,8 +1929,8 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     technologies: [
       { group: 'Caching', items: ['Varnish', 'Redis', 'Full-page cache', 'Cloudflare', 'CDN'] },
-      { group: 'Data', items: ['MySQL profiling', 'Elasticsearch', 'Query optimisation', 'Indexing'] },
-      { group: 'Frontend', items: ['Core Web Vitals', 'LCP', 'INP', 'CLS', 'Image optimisation'] },
+      { group: 'Data', items: ['MySQL profiling', 'Elasticsearch', 'Query optimization', 'Indexing'] },
+      { group: 'Frontend', items: ['Core Web Vitals', 'LCP', 'INP', 'CLS', 'Image optimization'] },
       { group: 'Measurement', items: ['Lighthouse', 'CrUX', 'Real user monitoring', 'New Relic'] },
     ],
     process: [
@@ -1997,12 +1997,12 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
       {
         href: '/shopify/optimization/',
-        label: 'Shopify optimisation, platform-specific',
+        label: 'Shopify optimization, platform-specific',
         note: 'Apps, theme weight and the funnel, in that order.',
       },
       {
         href: '/wordpress/optimization/',
-        label: 'WordPress speed optimisation, platform-specific',
+        label: 'WordPress speed optimization, platform-specific',
         note: 'Hosting, plugins and the render path.',
       },
       {
@@ -2209,7 +2209,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     eyebrow: 'Shopify Plus | Functions',
     h1: ['Shopify Plus work', 'that needs the tier,', { text: 'and knows why.', accent: true }],
     lede:
-      'Checkout customisation, Shopify Functions, B2B, expansion stores and Markets, built the way Shopify supports so they keep working after updates.',
+      'Checkout customization, Shopify Functions, B2B, expansion stores and Markets, built the way Shopify supports so they keep working after updates.',
     cta: 'Discuss a Shopify Plus project',
     title: 'Shopify Plus Development Services | Yuvraj Raulji',
     description:
@@ -2232,7 +2232,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     },
     overview: [
       'Before you upgrade, or if you are already paying for Plus, write down what your store cannot do today. Then we check which of those things Plus solves. Often the main one is the checkout.',
-      'Shopify has replaced Scripts with Functions, and checkout changes now go through supported extensions. Older customisations have to be moved across, and that is a large part of the Plus work I am asked about.',
+      'Shopify has replaced Scripts with Functions, and checkout changes now go through supported extensions. Older customizations have to be moved across, and that is a large part of the Plus work I am asked about.',
       'Plus also includes Flow for automating daily tasks, Markets for currency and duty in each region, and expansion stores for new countries. Many brands pay for these and have never set them up.',
     ],
     boundary: {
@@ -2302,7 +2302,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         num: '02',
         title: 'Document the current checkout',
-        body: 'Any existing Scripts and customisations are written down first, because often nobody remembers what they all do.',
+        body: 'Any existing Scripts and customizations are written down first, because often nobody remembers what they all do.',
       },
       {
         num: '03',

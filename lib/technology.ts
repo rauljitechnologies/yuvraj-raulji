@@ -348,7 +348,7 @@ const SHOPIFY: Technology = {
     },
     {
       group: 'Growth',
-      items: ['Conversion rate optimisation', 'Core Web Vitals', 'Technical SEO', 'Retention and subscriptions', 'Multi-channel selling'],
+      items: ['Conversion rate optimization', 'Core Web Vitals', 'Technical SEO', 'Retention and subscriptions', 'Multi-channel selling'],
     },
     {
       group: 'AI',
@@ -422,7 +422,7 @@ const SHOPIFY: Technology = {
     columns: ['Shopify', 'Magento', 'WooCommerce'],
     rows: [
       { criterion: 'Speed to launch', cells: ['Weeks', 'Months', 'Weeks to months'] },
-      { criterion: 'Customisation', cells: ['Within platform limits', 'Effectively unlimited', 'Unlimited, at plugin quality'] },
+      { criterion: 'Customization', cells: ['Within platform limits', 'Effectively unlimited', 'Unlimited, at plugin quality'] },
       { criterion: 'Enterprise complexity', cells: ['Plus, up to a point', 'Where it is strongest', 'Rarely the right answer'] },
       { criterion: 'Operations', cells: ['Managed for you', 'You own the operating cost', 'You own the operating cost'] },
       { criterion: 'Scalability', cells: ['Handled by the platform', 'Yours to engineer', 'Yours to engineer'] },
@@ -472,7 +472,7 @@ const SHOPIFY: Technology = {
   faqs: [
     {
       q: 'What is Shopify?',
-      a: 'Shopify is a hosted eCommerce platform. It runs your storefront, products, cart and checkout, and looks after servers, security and updates. In return you pay platform fees and accept some limits on customisation.',
+      a: 'Shopify is a hosted eCommerce platform. It runs your storefront, products, cart and checkout, and looks after servers, security and updates. In return you pay platform fees and accept some limits on customization.',
     },
     {
       q: 'Who is Shopify best suited for?',
@@ -507,7 +507,7 @@ const SHOPIFY: Technology = {
       a: 'It depends on your business. Shopify is quicker to launch and cheaper to run. Magento handles complicated catalogues, quotes, multiple stores and B2B better. Check whether your pricing and approval rules work in a hosted checkout.',
     },
     {
-      q: 'How should Shopify performance be optimised?',
+      q: 'How should Shopify performance be optimized?',
       a: 'Start with the apps, because their scripts are often the heaviest part. Then look at images and theme code. Test on an ordinary phone with a normal connection.',
     },
     {
@@ -916,7 +916,7 @@ const MAGENTO: Technology = {
       body:
         'Filter pages use up crawling, category pages are thin and product data is hard to read.',
       opportunity:
-        'We set rules for filter pages and canonicals, and organise product data so that search engines, filters and AI tools can use it.',
+        'We set rules for filter pages and canonicals, and organize product data so that search engines, filters and AI tools can use it.',
     },
     {
       symptom: 'The ERP connection takes all your time',
@@ -1055,7 +1055,7 @@ const MAGENTO: Technology = {
     columns: ['Magento', 'Shopify', 'WooCommerce'],
     rows: [
       { criterion: 'Speed to launch', cells: ['Months', 'Weeks', 'Weeks to months'] },
-      { criterion: 'Customisation', cells: ['Effectively unlimited', 'Within platform limits', 'Unlimited, at plugin quality'] },
+      { criterion: 'Customization', cells: ['Effectively unlimited', 'Within platform limits', 'Unlimited, at plugin quality'] },
       { criterion: 'Enterprise complexity', cells: ['Where it is strongest', 'Plus, up to a point', 'Rarely the right answer'] },
       { criterion: 'Operations', cells: ['You own the operating cost', 'Managed for you', 'You own the operating cost'] },
       { criterion: 'Scalability', cells: ['Yours to engineer, proven at 1M+ users', 'Handled by the platform', 'Yours to engineer'] },
@@ -1219,7 +1219,7 @@ const WOOCOMMERCE: Technology = {
   cta: 'Discuss your WooCommerce project',
   title: 'WooCommerce Consultant and Support | Yuvraj Raulji',
   description:
-    'WooCommerce builds and performance work: bespoke themes, plugin development, checkout and catalogue customisation, and the hardening these stacks lack.',
+    'WooCommerce builds and performance work: bespoke themes, plugin development, checkout and catalogue customization, and the hardening these stacks lack.',
 
   quickAnswer: {
     answer:
@@ -1304,7 +1304,7 @@ const WOOCOMMERCE: Technology = {
   capabilities: [
     {
       group: 'Commerce experience',
-      items: ['Bespoke themes', 'Product and category templates', 'Checkout customisation', 'Cart behaviour', 'Search and filtering'],
+      items: ['Bespoke themes', 'Product and category templates', 'Checkout customization', 'Cart behaviour', 'Search and filtering'],
     },
     {
       group: 'Custom development',
@@ -1382,7 +1382,7 @@ const WOOCOMMERCE: Technology = {
     columns: ['WooCommerce', 'Shopify', 'Magento'],
     rows: [
       { criterion: 'Speed to launch', cells: ['Weeks to months', 'Weeks', 'Months'] },
-      { criterion: 'Customisation', cells: ['Unlimited, at plugin quality', 'Within platform limits', 'Effectively unlimited'] },
+      { criterion: 'Customization', cells: ['Unlimited, at plugin quality', 'Within platform limits', 'Effectively unlimited'] },
       { criterion: 'Enterprise complexity', cells: ['Rarely the right answer', 'Plus, up to a point', 'Where it is strongest'] },
       { criterion: 'Operations', cells: ['You own the operating cost', 'Managed for you', 'You own the operating cost'] },
       { criterion: 'Scalability', cells: ['Fine until it is not', 'Handled by the platform', 'Yours to engineer'] },
@@ -1656,7 +1656,7 @@ const WORDPRESS: Technology = {
     { name: 'Presentation', detail: 'A bespoke theme built from patterns an editor can compose with.', tech: ['WordPress theme', 'Block editor', 'Block patterns'] },
     { name: 'Application', detail: 'WordPress and only the plugins you need.', tech: ['WordPress', 'Custom plugins', 'PHP'] },
     { name: 'Content model', detail: 'The part that decides whether the site has a shape or a pile of pages.', tech: ['Custom post types', 'Taxonomies', 'Structured fields'] },
-    { name: 'Delivery', detail: 'Caching on the server, with optimised images.', tech: ['Nginx', 'Page cache', 'Object cache', 'CDN'] },
+    { name: 'Delivery', detail: 'Caching on the server, with optimized images.', tech: ['Nginx', 'Page cache', 'Object cache', 'CDN'] },
     { name: 'Infrastructure', detail: 'Provisioned for the workload and rebuildable from configuration.', tech: ['AWS EC2', 'RDS', 'S3', 'Backups'] },
     { name: 'Structure', detail: 'Helps AI tools read and quote your content.', tech: ['Schema.org', 'llms.txt', 'Semantic HTML'] },
   ],
@@ -1888,7 +1888,7 @@ const HEADLESS: Technology = {
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Caching and personalisation close to the visitor, and search through the same API.',
+        'Caching and personalization close to the visitor, and search through the same API.',
     },
   ],
 
@@ -1907,7 +1907,7 @@ const HEADLESS: Technology = {
     },
     {
       group: 'Composable',
-      items: ['Headless CMS', 'Search service', 'Payments', 'Personalisation', 'CDN'],
+      items: ['Headless CMS', 'Search service', 'Payments', 'Personalization', 'CDN'],
     },
     {
       group: 'Operations',
@@ -1925,7 +1925,7 @@ const HEADLESS: Technology = {
       limit: 'Results are only as good as your product data.',
     },
     {
-      title: 'Personalised pages',
+      title: 'Personalized pages',
       what: 'Shows different content to different visitors without slowing the page.',
       how: 'The choice is made at the CDN, so pages can stay cached.',
       value: 'More relevant pages that still load quickly.',
@@ -1949,7 +1949,7 @@ const HEADLESS: Technology = {
     { name: 'API layer', detail: 'The contract. Where it is ambiguous, bugs appear under load.', tech: ['GraphQL', 'Storefront API', 'REST', 'BFF'] },
     { name: 'Commerce platform', detail: 'Still owns catalogue, pricing, cart and orders. Headless does not remove it.', tech: ['Magento', 'Shopify', 'PWA Studio', 'Hydrogen'] },
     { name: 'Composable services', detail: 'Content, search and payments as separate services.', tech: ['Headless CMS', 'Search service', 'Payments'] },
-    { name: 'AI', detail: 'Uses the same API, so it is easier to add.', tech: ['Retrieval', 'Recommendations', 'Edge personalisation'] },
+    { name: 'AI', detail: 'Uses the same API, so it is easier to add.', tech: ['Retrieval', 'Recommendations', 'Edge personalization'] },
   ],
 
   fit: {
@@ -2187,14 +2187,14 @@ const AI_COMMERCE: Technology = {
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'Then we move to the next task: product data first, then search, then ranking, then personalisation.',
+        'Then we move to the next task: product data first, then search, then ranking, then personalization.',
     },
   ],
 
   capabilities: [
     {
       group: 'Catalogue',
-      items: ['Attribute enrichment', 'Description drafting', 'Categorisation', 'Image tagging', 'Data QA'],
+      items: ['Attribute enrichment', 'Description drafting', 'Categorization', 'Image tagging', 'Data QA'],
     },
     {
       group: 'Discovery',
@@ -2512,7 +2512,7 @@ const AI_AUTOMATION: Technology = {
     },
     {
       group: 'Language models',
-      items: ['Reading documents', 'Classification', 'Drafting with review', 'Summarisation'],
+      items: ['Reading documents', 'Classification', 'Drafting with review', 'Summarization'],
     },
     {
       group: 'Retrieval',
@@ -2740,7 +2740,7 @@ const DIGITAL_TRANSFORMATION: Technology = {
   cta: 'Discuss a transformation plan',
   title: 'Digital Transformation Consultant | Yuvraj Raulji',
   description:
-    'Digital transformation for commerce businesses: modernising legacy stacks into API-first systems, with phased migration sequenced so trading continues.',
+    'Digital transformation for commerce businesses: modernizing legacy stacks into API-first systems, with phased migration sequenced so trading continues.',
 
   quickAnswer: {
     answer:
@@ -2900,7 +2900,7 @@ const DIGITAL_TRANSFORMATION: Technology = {
   },
 
   comparison: {
-    columns: ['Transformation', 'Replatforming', 'Incremental modernisation'],
+    columns: ['Transformation', 'Replatforming', 'Incremental modernization'],
     rows: [
       { criterion: 'Changes', cells: ['How the business operates', 'The system', 'One constraint at a time'] },
       { criterion: 'Typical duration', cells: ['Phased, ongoing', 'One project', 'Continuous'] },
@@ -3003,7 +3003,7 @@ const DIGITAL_TRANSFORMATION: Technology = {
     {
       href: '/services/ecommerce-architecture/',
       label: 'Architecture and platform selection, written down',
-      note: 'The document a modernisation programme is costed from, options and failure modes included.',
+      note: 'The document a modernization programme is costed from, options and failure modes included.',
     },
     {
       href: '/services/erp-crm-integration/',
@@ -3015,7 +3015,7 @@ const DIGITAL_TRANSFORMATION: Technology = {
     {
       href: '/magento/consulting/',
       label: 'Testing whether Magento is the right target at all',
-      note: 'The platform decision, taken before the modernisation programme commits to one.',
+      note: 'The platform decision, taken before the modernization programme commits to one.',
     },
     { href: '/headless-commerce/', label: 'Headless commerce', note: 'A common target architecture for the front end.' },
     { href: '/shopify/', label: 'Shopify', note: 'The simpler answer, when the complexity is not real.' },
@@ -3226,7 +3226,7 @@ const MIXPANEL: Technology = {
        against; the technology registry has no such guard, so it is caught by
        hand. Add both hrefs when those pages ship. */
     links: [
-      { href: '/ai-commerce/', label: 'AI commerce, where behavioural data becomes personalisation' },
+      { href: '/ai-commerce/', label: 'AI commerce, where behavioural data becomes personalization' },
       { href: '/ai-automation/', label: 'AI automation, when the reporting turns into a process' },
       { href: '/expertise/ecommerce-consulting/', label: 'eCommerce consulting, for which decisions need data at all' },
     ],
@@ -3286,9 +3286,9 @@ const MIXPANEL: Technology = {
       label: 'The integration behind the server-side events',
       note: 'Including what happens when the same event arrives twice, which is where the numbers go wrong.',
     },
-    { href: '/ai-commerce/', label: 'AI commerce', note: 'Where behavioural data becomes personalisation and recommendation.' },
+    { href: '/ai-commerce/', label: 'AI commerce', note: 'Where behavioural data becomes personalization and recommendation.' },
     { href: '/ai-automation/', label: 'AI automation', note: 'When a reported number should trigger a process instead.' },
-    { href: '/shopify/optimization/', label: 'Shopify optimisation', note: 'Where the funnel instrumentation usually gets used first.' },
+    { href: '/shopify/optimization/', label: 'Shopify optimization', note: 'Where the funnel instrumentation usually gets used first.' },
     { href: '/magento/integrations/', label: 'Magento integrations', note: 'Server-side events across the platform boundary.' },
     { href: '/expertise/ecommerce-consulting/', label: 'eCommerce consulting', note: 'When the question is which decisions need data at all.' },
   ],
@@ -3407,7 +3407,7 @@ const NEXTJS: Technology = {
       title: 'Build',
       covers: ['Templates', 'Cart and checkout', 'Search', 'Analytics'],
       body:
-        'The storefront, plus everything that lived in the old theme: consent, reviews, search, personalisation and A/B testing.',
+        'The storefront, plus everything that lived in the old theme: consent, reviews, search, personalization and A/B testing.',
     },
     {
       num: '04',
@@ -3492,7 +3492,7 @@ const NEXTJS: Technology = {
       'A well-made theme is faster than a badly set up Next.js storefront, and many stores only need a better theme. Consider Next.js when platform releases are holding you back.',
     links: [
       { href: '/headless-commerce/consulting/', label: 'Testing whether decoupling would pay at all' },
-      { href: '/shopify/optimization/', label: 'Shopify store optimisation, the cheaper answer most of the time' },
+      { href: '/shopify/optimization/', label: 'Shopify store optimization, the cheaper answer most of the time' },
       { href: '/headless-commerce/architecture/', label: 'The rendering and caching decisions in full' },
     ],
   },

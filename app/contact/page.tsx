@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ProjectForm } from '../../components/forms/project-form';
-import { Rise } from '../../components/homepage/motion';
+import { Lines, Rise } from '../../components/homepage/motion';
 import { InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { contactSchema, type Crumb } from '../../lib/schema';
 import { CONTACT, OG_IMAGE, SITE_URL } from '../../lib/site';
@@ -73,34 +73,34 @@ const CHANNELS = [
     label: 'Email',
     value: CONTACT.email,
     href: `mailto:${CONTACT.email}`,
-    note: 'The best one for anything with detail in it. Replies within 24 hours on IST business days.',
+    note: 'Best if you have details to share. I reply within 24 hours on IST business days.',
   },
   {
     label: 'WhatsApp',
     value: 'Message directly',
     href: CONTACT.whatsapp,
-    note: 'For a quick question, or to find a slot without three emails about calendars.',
+    note: 'Best for a quick question or to arrange a call.',
   },
   {
     label: 'Phone',
     value: CONTACT.phoneDisplay,
     href: `tel:${CONTACT.phoneE164}`,
-    note: 'IST business hours. If it rings out, the email above reaches me faster.',
+    note: 'IST business hours. If I do not pick up, please send an email.',
   },
   {
     label: 'LinkedIn',
     value: 'in/yuvraj-raulji',
     href: CONTACT.linkedin,
-    note: 'Where the professional record lives, and where most first messages arrive.',
+    note: 'My work history. You can message me there too.',
   },
 ] as const;
 
 /* Phrased as the question the reader still has, not as a page name. */
 const NEXT_STEPS = [
-  { href: '/services/', label: 'Which service the problem belongs to' },
-  { href: '/pricing/', label: 'How an engagement is structured and priced' },
-  { href: '/remote-collaboration/', label: 'How remote collaboration actually runs' },
-  { href: '/work/', label: 'Whether I have built something like it' },
+  { href: '/services/', label: 'Find the right service' },
+  { href: '/pricing/', label: 'See pricing and engagement models' },
+  { href: '/remote-collaboration/', label: 'How remote work runs' },
+  { href: '/work/', label: 'See similar projects' },
 ] as const;
 
 export default function ContactPage() {
@@ -123,20 +123,14 @@ export default function ContactPage() {
       */}
       <PageHero
         lines={['Have a project in mind?', { text: "Let's build it together.", accent: true }]}
-        lede="Whether you need a new eCommerce platform, custom development, technical improvements or ongoing remote development support, I'd be happy to discuss your requirements. A replatforming you have been putting off, a checkout that loses people you already paid for, a catalogue that has outgrown its architecture, or an AI idea that needs someone to tell you which half of it is real: a few lines is enough to start."
+        lede="Tell me about the new store, migration, slow checkout, integration or AI idea you have in mind. A few lines are enough to start, and I reply within 24 hours on business days."
       />
 
       {/* ── The channels ─────────────────────────────────────────── */}
       <Section id="channels" labelledBy="channels-title">
         <Shell>
           <div className="mb-head">
-            <h2
-              id="channels-title"
-              className="yr-display yr-display--2 m-0 max-w-[22ch]"
-            >
-              <span className="yr-display__soft block">Four ways through.</span>
-              <span className="yr-display__strong block">All of them reach me.</span>
-            </h2>
+            <Lines as="h2" id="channels-title" lines={['Four ways', { text: 'to reach me.', accent: true }]} />
           </div>
 
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
@@ -181,24 +175,22 @@ export default function ContactPage() {
       <Section id="project" labelledBy="project-title" className="yr-paper">
         <Shell>
           <div className="mb-grid">
-            <h2 id="project-title" className="yr-display yr-display--2 m-0 max-w-[20ch]">
-              <span className="yr-display__soft block">Tell me what is</span>
-              <span className="yr-display__strong block">in front of you.</span>
-            </h2>
+            <Lines as="h2" id="project-title" lines={['Tell me about', { text: 'your project.', accent: true }]} />
           </div>
 
           <Rise className="grid gap-px border border-line bg-line lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
             <div className="flex min-w-0 flex-col gap-item bg-[var(--bg)] p-card">
               <p className="m-0 max-w-[42ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
-                The platform, what is in the way, and anything you have already tried. Three fields
-                are required and that is enough for a useful first reply.
+                Name the platform, the problem and anything you have already tried. Only three fields
+                are required.
               </p>
               <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                Nothing here is sold on. Messages go to one inbox, they are read by me, and I will tell you if I am not the right person.
+                Your details are never sold. Messages come to one inbox and I read them myself. If I am not the right person, I will tell you.
               </p>
               <p className="m-0 max-w-[42ch] font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
-                No price is quoted from a form. The pricing page explains the engagement models
-                and why there is no rate card.
+                My hourly, monthly and starting project rates are on the{' '}
+                <InlineLink href="/pricing/">pricing page</InlineLink>. You get an exact figure after I
+                understand the work.
               </p>
             </div>
             {/* `tone="dark"`, and the name is the trap. It does not mean

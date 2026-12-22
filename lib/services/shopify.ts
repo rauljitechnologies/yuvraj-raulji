@@ -48,7 +48,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     quickAnswer: {
       question: 'What does a Shopify consultant actually do?',
       answer:
-        'Shopify consulting is independent advice on decisions that are expensive to reverse: whether to move to Shopify Plus, whether to extend or rebuild the theme, which apps are worth paying for, how to organise the catalogue, and whether Shopify is still the right platform for you.',
+        'Shopify consulting is independent advice on decisions that are expensive to reverse: whether to move to Shopify Plus, whether to extend or rebuild the theme, which apps are worth paying for, how to organize the catalogue, and whether Shopify is still the right platform for you.',
       bestFor: [
         'Deciding whether Shopify Plus is worth the step up',
         'An app bill that has outgrown the development budget',
@@ -59,9 +59,9 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     boundary: {
       body:
-        'This page is about advice. If you already know you need a faster store or more sales, see the optimisation page.',
+        'This page is about advice. If you already know you need a faster store or more sales, see the optimization page.',
       href: '/shopify/optimization/',
-      label: 'Shopify store optimisation, for speed and conversion work',
+      label: 'Shopify store optimization, for speed and conversion work',
     },
 
     problems: [
@@ -127,7 +127,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
       {
         group: 'Stack review',
-        items: ['App audit and consolidation', 'Theme architecture review', 'Checkout customisation review', 'Script and pixel audit'],
+        items: ['App audit and consolidation', 'Theme architecture review', 'Checkout customization review', 'Script and pixel audit'],
       },
       {
         group: 'Commerce model',
@@ -210,7 +210,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         href: '/insights/shopify-plus-vs-magento2-2026/',
         label: 'Shopify Plus against Magento 2, written out in full',
-        note: 'Cost, customisation and B2B compared.',
+        note: 'Cost, customization and B2B compared.',
       },
       {
         href: '/services/shopify-development/',
@@ -305,7 +305,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
         num: '02',
         title: 'Remodel the catalogue',
         body:
-          'Products, variants, options and metafields, organised for how you sell.',
+          'Products, variants, options and metafields, organized for how you sell.',
       },
       {
         num: '03',
@@ -416,7 +416,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/shopify/optimization/',
-        label: 'Shopify store optimisation, once the migration has landed',
+        label: 'Shopify store optimization, once the migration has landed',
         note: 'A migrated store is a starting position, not a finished one.',
       },
       {
@@ -437,12 +437,12 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
   {
     platform: 'shopify',
     slug: 'optimization',
-    label: 'Shopify optimisation',
-    eyebrow: 'Yuvraj Raulji | Shopify optimisation',
+    label: 'Shopify optimization',
+    eyebrow: 'Yuvraj Raulji | Shopify optimization',
     h1: ['Shopify is fast until', 'you make it slow.'],
     lede:
       'Shopify itself is fast. Stores slow down because of apps that load scripts on every page, old theme sections and oversized images. All three can be fixed without leaving the platform.',
-    cta: 'Discuss Shopify optimisation',
+    cta: 'Discuss Shopify optimization',
     title: 'Shopify Store Optimization | Yuvraj Raulji',
     description:
       'Shopify speed and conversion work: app and script consolidation, theme and Liquid performance, Core Web Vitals, product page and checkout conversion.',
@@ -609,7 +609,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         href: '/shopify/maintenance/',
         label: 'Shopify maintenance, which is what holds a speed gain',
-        note: 'Optimisation without monitoring erodes across the next few releases.',
+        note: 'Optimization without monitoring erodes across the next few releases.',
       },
       {
         href: '/ai-search/',
@@ -628,7 +628,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/services/performance-optimization/',
-        label: 'Performance optimisation as its own engagement',
+        label: 'Performance optimization as its own engagement',
         note: 'Measurement first, then whichever layer turns out to dominate.',
       },
     ],
@@ -687,7 +687,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         symptom: 'Nobody knows a sync failed until a customer says so',
         impact:
-          'A stuck sync looks the same as a quiet afternoon. By the time you find out, there is a customer to apologise to.',
+          'A stuck sync looks the same as a quiet afternoon. By the time you find out, there is a customer to apologize to.',
       },
       {
         symptom: 'The sync falls behind on busy days',
@@ -813,7 +813,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/digital-transformation/',
-        label: 'Modernising legacy stacks into API-first systems',
+        label: 'Modernizing legacy stacks into API-first systems',
         note: 'Connecting systems across the whole business.',
       },
       {
@@ -853,7 +853,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     ],
     searchIntent: 'Commercial. A Shopify business without reliable ownership of the layer above the platform.',
     audience: 'Operators whose store is business critical and whose theme changes currently depend on whoever is available.',
-    purpose: 'Own the ongoing-support query for Shopify, distinct from one-off optimisation.',
+    purpose: 'Own the ongoing-support query for Shopify, distinct from one-off optimization.',
     entities: ['Shopify', 'Shopify Plus', 'Technology Consultant'],
 
     quickAnswer: {
@@ -872,7 +872,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       body:
         'This page is about regular care. If you want the store to be faster or sell more, that is a separate project and usually a good place to start.',
       href: '/shopify/optimization/',
-      label: 'Shopify store optimisation, as a piece of work with an end',
+      label: 'Shopify store optimization, as a piece of work with an end',
     },
 
     problems: [
@@ -979,7 +979,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
         a: 'On a regular schedule. Apps are added in a hurry and nobody goes back to remove them, so a review date helps.',
       },
       {
-        q: 'Do theme updates break customisation?',
+        q: 'Do theme updates break customization?',
         a: 'They can. That is why custom work should sit in sections and settings, and why updates are tried on a copy first.',
       },
       {
@@ -1000,7 +1000,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
       {
         href: '/shopify/optimization/',
-        label: 'Shopify store optimisation, as a project with an end',
+        label: 'Shopify store optimization, as a project with an end',
         note: 'The gain that erodes without something watching it.',
       },
       {

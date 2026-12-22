@@ -207,7 +207,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
             <Head
               id="services-title"
               lines={[`Working with`, `${tech.name}.`]}
-              lede={`${SERVICE_COUNT[services.length] ?? services.length} pieces of ${tech.name} work, each with its own page, because they are bought separately and by different people. The one you need is rarely the one the problem is labelled as.`}
+              lede={`${SERVICE_COUNT[services.length] ?? services.length} pieces of ${tech.name} work, each with its own page. The line on each card is the situation it suits.`}
             />
             <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
               {services.map((svc, i) => (
@@ -219,7 +219,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                       </InlineLink>
                     </h3>
                     <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
-                      {svc.quickAnswer.bestFor[0]}, and the decisions underneath it.
+                      {svc.quickAnswer.bestFor[0]}.
                     </p>
                   </Rise>
                 </li>
@@ -441,7 +441,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
               ].map(([term, def]) => (
                 <div key={term}>
                   <dt className={LABEL}>{term}</dt>
-                  <dd className="m-0 mt-2 max-w-[66ch] font-body text-[16px] leading-[1.65] text-ink-secondary">
+                  <dd className="m-0 mt-2 max-w-[60ch] font-body text-[16px] leading-[1.65] text-ink-secondary">
                     {def}
                   </dd>
                 </div>
@@ -506,7 +506,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
             ))}
           </ul>
           <Rise delay={0.28} className="mt-tail border-t border-line pt-8">
-            <p className={`m-0 max-w-[86ch] ${BODY}`}>{tech.outcomesNote}</p>
+            <p className={`m-0 max-w-[60ch] ${BODY}`}>{tech.outcomesNote}</p>
           </Rise>
         </Shell>
       </Section>
