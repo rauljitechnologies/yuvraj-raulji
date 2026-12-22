@@ -44,7 +44,7 @@ Four areas of thought, and they overlap on purpose:
 Reverse chronological, as published on /experience/ and /resume/. Employers are named; clients
 inside an employment are described rather than named.
 
-- Team Lead, Archer Business Solution Private Limited, 2023 to 2026 (current).
+- Team Lead, Archer Business Solution Private Limited, 2023 to present.
 - Senior Magento Developer, Archer Business Solution Private Limited, March 2020 to 2023.
 - Senior Magento Developer, Magento IT Solutions Private Limited, 2018 to 2020.
 - Software Engineer, OrionCoders Digital Private Limited, March 2018 to July 2018.

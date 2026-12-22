@@ -82,7 +82,7 @@ export const CAREER: readonly CareerRole[] = [
   {
     title: 'Team Lead',
     org: 'Archer Business Solution Private Limited',
-    period: '2023 to 2026',
+    period: '2023 to present',
     current: true,
     summary:
       'Leading a development team across Magento 2 and multi-platform commerce builds: architecture direction, code review and delivery accountability.',

@@ -815,7 +815,7 @@ export const CASES: CaseStudy[] = [
       'In sports nutrition, customers want to know that a product is genuine, and they come back if delivery is fast. The store has to support both.',
     approach:
       'A clear catalogue and a short checkout. Customers decide on the product page, so everything after it should be quick.',
-    technology: ['Commerce build', 'Catalogue', 'Checkout'],
+    technology: ['Magento 2', 'Shopify', 'Catalogue', 'Checkout'],
     role:
       'I built the store: the catalogue structure, the filters and the checkout. I change a checkout carefully, because every change can cost orders.',
     architecture: [
@@ -834,9 +834,9 @@ export const CASES: CaseStudy[] = [
       { href: '/expertise/ecommerce-management/', label: 'Looking after the catalogue after launch' },
     ],
     posts: ['cro-double-conversion'],
-    facets: ['shopify'],
+    facets: ['shopify', 'magento'],
     img: '/assets/case-covers/sports-nutrition-cover.webp',
-    alt: 'Shopify storefront for a sports nutrition retailer, built for catalogue clarity and conversion',
+    alt: 'Magento 2 and Shopify storefront for a sports nutrition retailer, built for catalogue clarity and conversion',
     imgW: 1920,
     imgH: 1047,
   },

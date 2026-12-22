@@ -188,9 +188,9 @@ export const WORK_ITEMS: WorkItem[] = [
     category: 'E-commerce · Health & fitness',
     summary:
       'Online fitness and supplement store delivering authentic sports nutrition at speed.',
-    stack: ['Commerce build', 'Catalogue', 'Checkout'],
+    stack: ['Magento 2', 'Shopify', 'Catalogue', 'Checkout'],
     img: '/assets/case-covers/sports-nutrition-cover.webp',
-    alt: 'Sports nutrition store sports nutrition storefront',
+    alt: 'Sports nutrition store, built on Magento 2 and Shopify',
     imgW: 1920,
     imgH: 1047,
     href: '/work/sports-nutrition/',

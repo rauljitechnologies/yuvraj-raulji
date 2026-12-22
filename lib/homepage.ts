@@ -320,7 +320,7 @@ export const PROJECTS: readonly Project[] = [
     challenge:
       'Sports nutrition is a category where authenticity is the purchase decision and delivery speed is the repeat one. The storefront has to carry both.',
     role: 'Platform + growth',
-    stack: 'Magento 2 · SEO',
+    stack: 'Magento 2 · Shopify · SEO',
     cover: '/assets/case-covers/sports-nutrition-cover.webp',
   },
   {

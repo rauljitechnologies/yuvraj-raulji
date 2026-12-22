@@ -223,11 +223,6 @@ export default function Resume() {
                     <p className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.16em] text-accent-bright">
                       {r.period}
                     </p>
-                    {r.current ? (
-                      <p className="m-0 mt-2.5 font-mono text-eyebrow uppercase leading-none tracking-[0.18em] text-ink-muted">
-                        Current
-                      </p>
-                    ) : null}
                     {r.location ? (
                       <p className="m-0 mt-2.5 font-mono text-eyebrow uppercase leading-[1.5] tracking-[0.14em] text-ink-muted">
                         {r.location}
