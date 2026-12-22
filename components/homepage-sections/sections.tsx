@@ -925,8 +925,7 @@ export function Process() {
             </h2>
           </div>
           <p className="mh-lead">
-            Five steps, and each one ends with something you are handed rather than something you
-            are told.
+            Five steps, and you get something useful at the end of each one.
           </p>
         </div>
       </div>
