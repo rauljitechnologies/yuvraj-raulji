@@ -39,7 +39,7 @@ export const ABOUT_HERO = {
    * hands-on delivery from the nine reasons on the homepage.
    */
   lede:
-    'I’m Yuvraj Raulji, a Technology Partner and Technology Strategist and I still write code every day. I have spent nine years building and fixing online stores. This page covers how I got here, what I have learned and how I work.',
+    'I’m Yuvraj Raulji, a Senior Software Developer and Technology Strategist, and I still write code every day. I have spent nine years building and fixing online stores. This page covers how I got here, what I have learned and how I work.',
   /**
    * The second paragraph, which is where the record goes. Every figure is from
    * the employment history in lib/career.ts: the start year, the platforms
@@ -65,7 +65,7 @@ export const ABOUT_HERO = {
 export const ABOUT_ENTITY = {
   headline: ['Yuvraj Raulji,', 'in short.'] as const,
   definition:
-    'Yuvraj Raulji is a Technology Partner and Technology Strategist based in Vadodara, India. He is a senior software developer who plans, builds and runs eCommerce platforms on Magento 2, Adobe Commerce, Shopify and headless Next.js, and applies generative AI to the operations behind them.',
+    'Yuvraj Raulji is a Senior Software Developer and Technology Strategist based in Vadodara, India. He plans, builds and runs eCommerce platforms on Magento 2, Adobe Commerce, Shopify and headless Next.js, and applies generative AI to the operations behind them.',
   facts: [
     {
       label: 'What I do',

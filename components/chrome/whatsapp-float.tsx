@@ -115,7 +115,10 @@ export function WhatsAppFloat() {
         const r = el.getBoundingClientRect();
         return r.top < window.innerHeight && r.bottom > 0;
       });
-      setHidden(onScreen);
+      /* On a phone the first screen is the headline and the two buttons, and
+         this sat on top of the stack row under them. It waits one screen. */
+      const firstScreen = window.innerWidth < 700 && window.scrollY < window.innerHeight * 0.9;
+      setHidden(onScreen || firstScreen);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -149,6 +152,9 @@ export function WhatsAppFloat() {
       rel="noopener noreferrer"
       data-event="whatsapp_click"
       aria-label="Message me on WhatsApp (opens in a new tab)"
+      /* Invisible means out of the tab order too. */
+      tabIndex={hidden ? -1 : undefined}
+      aria-hidden={hidden || undefined}
       /* `fixed right-6` with the safe-area-aware bottom. z-sticky, which is
          below the header and below the modal: a floating button must never be
          on top of an open overlay. */

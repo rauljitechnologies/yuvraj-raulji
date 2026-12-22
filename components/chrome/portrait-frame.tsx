@@ -1,5 +1,5 @@
 import { STATS } from '../../lib/homepage';
-import { LOCATION, NAME, ROLE_PARTNER } from '../../lib/identity';
+import { LOCATION, NAME, ROLE_TITLE } from '../../lib/identity';
 
 /**
  * The homepage's portrait panel, for the /about/ hero.
@@ -22,7 +22,7 @@ export function PortraitFrame() {
           src="/assets/home/yr-portrait-720.webp"
           srcSet="/assets/home/yr-portrait-480.webp 480w, /assets/home/yr-portrait-720.webp 720w, /assets/home/yr-portrait-1040.webp 1040w"
           sizes="(max-width: 1023px) 340px, (max-width: 1440px) 32vw, 420px"
-          alt={`${NAME}, ${ROLE_PARTNER}, in a dark suit against a black background`}
+          alt={`${NAME}, ${ROLE_TITLE}, in a dark suit against a black background`}
           width={1040}
           height={1020}
           fetchPriority="high"
@@ -33,7 +33,7 @@ export function PortraitFrame() {
             <i aria-hidden="true" />
             {LOCATION}
           </span>
-          <b>{ROLE_PARTNER}</b>
+          <b>{ROLE_TITLE}</b>
         </p>
       </div>
 

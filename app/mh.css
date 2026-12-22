@@ -118,6 +118,7 @@
   --mh-accent-ink: #f85460;
   --mh-accent-2: #d92d3a;
   --mh-accent-2-deep: #b91f2d;
+  --mh-fig-accent: var(--mh-accent-2);
   --mh-live: #12c08a;
   --mh-grad: linear-gradient(100deg, #f85460, #d92d3a);
   --mh-grad-120: linear-gradient(120deg, #f85460, #d92d3a);
@@ -269,6 +270,7 @@
   --mh-accent-ink: #b91f2d;
   --mh-accent-2: #d92d3a;
   --mh-accent-2-deep: #8e0b20;
+  --mh-fig-accent: var(--mh-accent-2-deep);
   --mh-grad: linear-gradient(100deg, #b91f2d, #d92d3a);
   --mh-grad-120: linear-gradient(120deg, #b91f2d, #d92d3a);
   /* Here the inverted card is the near-black one, so the accent on
@@ -1443,10 +1445,10 @@
 }
 
 /* One of the four carries the accent, which is what the design does.
-   `--mh-accent-2-deep` rather than `--mh-accent`: this is display
-   size on the card ground, where the opened-up red is the wrong one. */
+   `--mh-fig-accent` is the deep red on paper and the brighter one on
+   charcoal, where the deep red falls under 3:1. */
 .mh-hero-figs > li.is-accent .mh-hero-fig-v {
-  color: var(--mh-accent-2-deep);
+  color: var(--mh-fig-accent);
 }
 
 /* The label is a sentence in the page's own voice, not a tracked mono
@@ -2436,8 +2438,8 @@
 @media (width <= 900px) {
   .mh-tech-group {
     grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 18px 0;
+    gap: 10px;
+    padding: 14px 0;
   }
 
   .mh-tech-name {
@@ -2476,6 +2478,26 @@
 .mh-tech-item:hover {
   border-color: var(--mh-line-2);
   color: var(--mh-fg);
+}
+
+/* A technology with its own page. The whole chip is the target. */
+.mh-tech-item:has(a) {
+  position: relative;
+}
+
+.mh-tech-item a {
+  color: inherit;
+}
+
+.mh-tech-item a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.mh-tech-item:has(a):hover {
+  border-color: color-mix(in srgb, var(--mh-accent) 38%, transparent);
 }
 
 .mh-tech-item img {
@@ -2921,7 +2943,7 @@
   content: '';
   position: absolute;
   /* The middle of the first heading line, where the first dot sits. */
-  top: calc(var(--mh-d3) * 0.54);
+  top: calc(clamp(24px, 2.5vw, 36px) * 0.54);
   bottom: 0;
   left: 0;
   width: 2px;
@@ -2936,7 +2958,7 @@
 
 .mh-sg-story li {
   position: relative;
-  padding: 0 0 clamp(72px, 10vw, 144px);
+  padding: 0 0 clamp(48px, 6vw, 88px);
 }
 
 .mh-sg-story li:last-child {
@@ -2946,7 +2968,7 @@
 .mh-sg-story li::before {
   content: '';
   position: absolute;
-  top: calc(var(--mh-d3) * 0.54 - 6px);
+  top: calc(clamp(24px, 2.5vw, 36px) * 0.54 - 6px);
   left: calc(-1 * clamp(28px, 3.5vw, 56px) - 5px);
   z-index: 1;
   width: 12px;
@@ -2974,9 +2996,9 @@
 }
 
 .mh-sg-story h3 {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: var(--mh-d3);
+  font-size: clamp(24px, 2.5vw, 36px);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -2991,7 +3013,8 @@
   line-height: 1.6;
 }
 
-.mh-sg-story a {
+.mh-sg-story a,
+.mh-inlink {
   color: var(--mh-fg);
   font-weight: 600;
   text-decoration: underline;
@@ -3000,7 +3023,13 @@
   text-underline-offset: 4px;
 }
 
-.mh-sg-story a:hover {
+/* The enquiry card is dark in both themes, so the page ink vanishes on it. */
+.mh-cta-card .mh-inlink {
+  color: inherit;
+}
+
+.mh-sg-story a:hover,
+.mh-inlink:hover {
   text-decoration-color: var(--mh-accent-2);
 }
 
@@ -3262,6 +3291,11 @@
    quieter than the stack above it. Not uppercase: the values are
    written in sentence case in lib/homepage.ts, and tracking out
    "ARCHITECTURE + DELIVERY" costs about 40px the card does not have. */
+.mh-wk-stack strong {
+  color: #fff;
+  font-weight: 600;
+}
+
 .mh-wk-stack i {
   flex: none;
   color: rgb(255 255 255 / 64%);

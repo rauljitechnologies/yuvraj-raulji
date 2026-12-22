@@ -496,8 +496,8 @@ const CORE: ContentMapRow[] = [
   {
     url: '/contact/',
     pageType: 'Core',
-    primaryKeyword: 'contact ecommerce consultant',
-    secondaryKeywords: ['book ecommerce consultation', 'ecommerce consultant enquiry'],
+    primaryKeyword: 'contact senior software developer',
+    secondaryKeywords: ['contact yuvraj raulji', 'senior software developer enquiry'],
     searchIntent: 'Transactional. Ready to make contact.',
     audience: 'Someone who has already decided to write.',
     purpose: 'Take the enquiry with the least friction, and set the reply expectation.',

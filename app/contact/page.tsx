@@ -15,7 +15,7 @@ const crumbs: Crumb[] = [
 
 const title = `Contact | Hire a ${ROLE_LINE}`;
 const description =
-  'Contact an independent eCommerce consultant. Describe what you need and get a written scope and a figure within a few days. WhatsApp, email or the form below.';
+  'Contact Yuvraj Raulji, Senior Software Developer. Describe what you need and get a written scope and a figure within a few days. WhatsApp, email or the form below.';
 
 export const metadata: Metadata = {
   title,
@@ -126,52 +126,9 @@ export default function ContactPage() {
         lede="Tell me about the new store, migration, slow checkout, integration or AI idea you have in mind. A few lines are enough to start, and I reply within 24 hours on business days."
       />
 
-      {/* ── The channels ─────────────────────────────────────────── */}
-      <Section id="channels" labelledBy="channels-title">
-        <Shell>
-          <div className="mb-head">
-            <Lines as="h2" id="channels-title" lines={['Four ways', { text: 'to reach me.', accent: true }]} />
-          </div>
-
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
-            {CHANNELS.map((c, i) => (
-              <li key={c.label} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.06} className="group flex h-full flex-col p-6 sm:p-8 lg:p-10">
-                  <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted">
-                    {c.label}
-                  </span>
-                  <p className="m-0 mt-5 font-manrope text-[clamp(20px,2vw,28px)] font-semibold leading-[1.15] tracking-[-0.025em]">
-                    <a
-                      href={c.href}
-                      {...(c.href.startsWith('http')
-                        ? { target: '_blank', rel: 'noopener noreferrer' }
-                        : {})}
-                      className="break-words transition-colors duration-200 group-hover:text-accent-bright"
-                    >
-                      {c.value}
-                    </a>
-                  </p>
-                  <p className="m-0 mt-4 max-w-[46ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                    {c.note}
-                  </p>
-                </Rise>
-              </li>
-            ))}
-          </ul>
-
-          <Rise delay={0.3} className="mt-block flex flex-wrap items-center gap-3 border-t border-line pt-8">
-            <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 rounded-full bg-accent animate-yr-blink" />
-            <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.18em] text-ink-secondary">
-              {CONTACT.location} · IST · GMT+5:30
-            </span>
-          </Rise>
-        </Shell>
-      </Section>
-
       {/* ── The form, on the paper band ───────────────────────────
-          One form, five fields. The channels above are the faster route for
-          most of this audience; this is for the reader who wants to write a
-          paragraph in their own time. */}
+          The main action on this page, so it comes first. The direct channels
+          are below it. */}
       <Section id="project" labelledBy="project-title" className="yr-paper">
         <Shell>
           <div className="mb-grid">
@@ -183,6 +140,10 @@ export default function ContactPage() {
               <p className="m-0 max-w-[42ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
                 Name the platform, the problem and anything you have already tried. Only three fields
                 are required.
+              </p>
+              <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
+                What happens next: I reply within 24 hours on business days, we have a short call,
+                and you get a written quote.
               </p>
               <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                 Your details are never sold. Messages come to one inbox and I read them myself. If I am not the right person, I will tell you.
@@ -245,6 +206,48 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
+          </Rise>
+        </Shell>
+      </Section>
+
+      {/* ── The channels ─────────────────────────────────────────── */}
+      <Section id="channels" labelledBy="channels-title">
+        <Shell>
+          <div className="mb-head">
+            <Lines as="h2" id="channels-title" lines={['Four ways', { text: 'to reach me.', accent: true }]} />
+          </div>
+
+          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
+            {CHANNELS.map((c, i) => (
+              <li key={c.label} className="bg-[var(--bg)]">
+                <Rise delay={Math.min(i, 3) * 0.06} className="group flex h-full flex-col p-6 sm:p-8 lg:p-10">
+                  <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted">
+                    {c.label}
+                  </span>
+                  <p className="m-0 mt-5 font-manrope text-[clamp(20px,2vw,28px)] font-semibold leading-[1.15] tracking-[-0.025em]">
+                    <a
+                      href={c.href}
+                      {...(c.href.startsWith('http')
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                      className="break-words transition-colors duration-200 group-hover:text-accent-bright"
+                    >
+                      {c.value}
+                    </a>
+                  </p>
+                  <p className="m-0 mt-4 max-w-[46ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
+                    {c.note}
+                  </p>
+                </Rise>
+              </li>
+            ))}
+          </ul>
+
+          <Rise delay={0.3} className="mt-block flex flex-wrap items-center gap-3 border-t border-line pt-8">
+            <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 rounded-full bg-accent animate-yr-blink" />
+            <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.18em] text-ink-secondary">
+              {CONTACT.location} · IST · GMT+5:30
+            </span>
           </Rise>
         </Shell>
       </Section>

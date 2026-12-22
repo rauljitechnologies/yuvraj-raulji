@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     'Next.js Developer',
     'Full Stack Developer',
     'Headless Commerce Development',
-    'eCommerce Technical Consultant',
+    'Remote eCommerce Developer',
   ],
   alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
@@ -218,9 +218,9 @@ export default function Home() {
         <main id="main">
           <Hero />
           <Clients />
+          <SelectedWork />
           <Problems />
           <Services />
-          <SelectedWork />
           <About />
           <Process />
           <Reviews />

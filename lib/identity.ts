@@ -52,12 +52,11 @@ export const NAME = 'Yuvraj Raulji';
  * line is free to state the discipline and the seniority instead: the two
  * things a buyer weighs once they already know the work is available.
  *
- * It then read "Senior Software Developer & Technology Consultant". The owner
- * approved the current line on 2026-12-22: what he is to a client, stated as
- * a relationship. The occupation did not change and is `ROLE_TITLE` below,
- * and lib/career.ts stays verbatim from the CV.
+ * The owner approved the current line on 2026-12-22, in the Phase 2 plan: the
+ * same title on the homepage, the inner pages, llms.txt and the page data.
+ * lib/career.ts stays verbatim from the CV.
  */
-export const ROLE = 'Technology Partner and Technology Strategist';
+export const ROLE = 'Senior Software Developer and Technology Strategist';
 
 /**
  * The occupation, for the places that need a job title rather than a
@@ -128,7 +127,7 @@ export const ROLES_ADDITIONAL = [
  * For a <title>, where the full positioning line is too long.
  *
  * A <title> is cut at roughly 60 characters in a result, and the name has to
- * fit in front of this. `ROLE` is 49 characters and `POSITIONING_LINE` is 151,
+ * fit in front of this. `ROLE` is 51 characters and `POSITIONING_LINE` is 151,
  * so neither can go there: the specialisms would be truncated away on all 87
  * pages, leaving the same visible stem on every one of them, which is the
  * duplicate-title signal the build already gates against.
@@ -136,7 +135,7 @@ export const ROLES_ADDITIONAL = [
  * This was dead code, exported and used nowhere, while the page titles each
  * restated the positioning in their own words. They read it now.
  */
-export const ROLE_LINE = 'Technology Partner & Strategist';
+export const ROLE_LINE = 'Senior Software Developer';
 
 /**
  * The full headline, as the owner states it.
@@ -220,9 +219,9 @@ export const HEADLINE_FLAT = 'Building Digital Commerce That Drives Growth.';
  * Magento and Shopify are deliberately absent for the same reason, and because
  * the hubs rank for them already.
  *
- * 33 characters, which leaves the name room in front of it.
+ * 40 characters, which leaves the name room in front of it.
  */
-export const ROLE_SEARCH = 'eCommerce, AI & Next.js Developer';
+export const ROLE_SEARCH = 'Senior eCommerce, Next.js & AI Developer';
 
 /**
  * The professional introduction, in the first person.
@@ -244,7 +243,7 @@ export const INTRO_LONG =
 
 /** The one-line description the Person node and the meta descriptions share. */
 export const DESCRIPTION =
-  'Yuvraj Raulji is a Technology Partner and Technology Strategist based in Vadodara, India, with 9+ years across Magento 2 and Adobe Commerce, Shopify, headless architecture, full-stack engineering and Generative AI. Available for project work and remote development worldwide.';
+  'Yuvraj Raulji is a Senior Software Developer and Technology Strategist based in Vadodara, India, with 9+ years across Magento 2 and Adobe Commerce, Shopify, headless architecture, full-stack engineering and Generative AI. Available for project work and remote development worldwide.';
 
 /* ═══════════════════════════════════════════════════════════════
    AVAILABILITY

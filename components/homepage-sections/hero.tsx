@@ -203,19 +203,18 @@ export function Hero() {
                   No em dash anywhere in it: check-prohibited-titles.sh fails
                   the build on one in shipped copy. */}
               <p className="mh-hero-lead">
-                I’m {NAME}, a Senior Software Developer and Technology Strategist. I build
-                scalable eCommerce platforms on <b>Magento 2, Adobe Commerce and Shopify Plus</b>,
-                high-performance <b>headless Next.js storefronts</b>, and{' '}
-                <b>production-grade AI systems</b>, so brands can modernize a legacy stack,
-                automate the operations behind it, and grow what it earns.
+                I’m {NAME}, a Senior Software Developer and Technology Strategist. I build online
+                stores on <b>Magento 2, Adobe Commerce, Shopify and WooCommerce</b>, fast storefronts
+                in <b>Next.js and React</b>, and <b>AI tools that work with your own data</b>. I work
+                remotely with businesses in India and around the world.
               </p>
 
               <div className="mh-ctas">
                 <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
                   <span className="mh-roll">
                     <span>
-                      <span>Book a Strategy Call</span>
-                      <span aria-hidden="true">Book a Strategy Call</span>
+                      <span>Start a project</span>
+                      <span aria-hidden="true">Start a project</span>
                     </span>
                   </span>
                   <CardIcon d={ICON_ARROW} />
@@ -224,8 +223,8 @@ export function Hero() {
                 <Link href="/work/" data-event="cta_click" className="mh-btn-2 mh-btn--lg">
                   <span className="mh-roll">
                     <span>
-                      <span>View my work</span>
-                      <span aria-hidden="true">View my work</span>
+                      <span>See selected work</span>
+                      <span aria-hidden="true">See selected work</span>
                     </span>
                   </span>
                   <CardIcon d={ICON_ARROW_UP} />
@@ -311,7 +310,7 @@ export function Hero() {
               </span>
               <span className="mh-hero-card-t">
                 <b>{STATS[0].value} Years Exp.</b>
-                <span>Senior Architect</span>
+                <span>Senior Developer</span>
               </span>
             </p>
             <p className="mh-hero-card mh-hero-card--b">
@@ -344,11 +343,9 @@ export function Hero() {
           still meets the proof immediately, but on their own quiet band
           where they are read rather than crowded past.
 
-          The four are `HERO_METRICS` in lib/homepage.ts, which is the
-          owner's own copy, rather than the first four of `CAREER_STATS`:
-          two of the four he wants here are claims about how the work is
-          done rather than counts of it, and there is nothing in the
-          record for those to derive from. */}
+          The four are `HERO_METRICS` in lib/homepage.ts, and every value
+          comes from `CAREER_STATS`, so each one can be checked on
+          /experience/. */}
       <section className="mh-record yr-rv" aria-label="The record">
         <div className="mh-in">
           <ul className="mh-hero-figs">

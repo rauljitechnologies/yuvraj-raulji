@@ -324,8 +324,8 @@ export function SiteNav({ active }: { active?: string }) {
           <Link href="/contact/" data-event="contact_cta_click" className="mh-btn">
             <span className="mh-roll">
               <span>
-                <span>Let&rsquo;s talk</span>
-                <span aria-hidden="true">Let&rsquo;s talk</span>
+                <span>Start a project</span>
+                <span aria-hidden="true">Start a project</span>
               </span>
             </span>
           </Link>
@@ -385,7 +385,7 @@ export function SiteNav({ active }: { active?: string }) {
             data-event="contact_cta_click"
             className="mh-btn"
           >
-            Let&rsquo;s talk
+            Start a project
           </Link>
         </nav>
       </div>

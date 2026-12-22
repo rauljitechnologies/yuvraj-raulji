@@ -288,7 +288,7 @@ export function websiteNode() {
     url: `${SITE_URL}/`,
     name: 'Yuvraj Raulji',
     description:
-      'eCommerce consulting and digital commerce architecture: Magento and Adobe Commerce, Shopify Plus, headless commerce, AI commerce and digital transformation.',
+      'Software development and technology strategy by Yuvraj Raulji: Magento 2, Adobe Commerce, Shopify, Next.js, headless commerce and generative AI.',
     publisher: personRef,
     inLanguage: 'en-US',
   };

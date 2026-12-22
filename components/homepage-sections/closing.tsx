@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ProjectForm } from '../forms/project-form';
 import { CONTACT } from '../../lib/homepage';
 
@@ -88,8 +89,12 @@ export function FinalCta() {
               </h2>
 
               <p className="mh-cta-sub">
-                Pick the chapter you are in now. You get the platform read and a straight answer on
-                what it would take, before anything is agreed.
+                Tell me what you need. You get a clear answer on what it would take, before you commit
+                to anything. You can{' '}
+                <Link href="/pricing/" className="mh-inlink">
+                  see my prices
+                </Link>{' '}
+                first.
               </p>
 
               {/* The three objections at the moment of the ask, one line
@@ -97,7 +102,7 @@ export function FinalCta() {
                   three short lines survive a scan where a fourth
                   sentence does not. */}
               <ul className="mh-cta-pts">
-                <li>Free to ask: the platform read costs nothing.</li>
+                <li>The first conversation is free.</li>
                 <li>A reply inside one working day, IST.</li>
                 <li>One inbox, read by me. Nothing is passed on.</li>
               </ul>

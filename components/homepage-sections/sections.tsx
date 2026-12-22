@@ -106,9 +106,18 @@ function ClientCell({ c, dup }: { c: Client; dup?: boolean }) {
 }
 
 /** Sixteen marks, twice, in a track that slides its own width. */
-function ClientRow({ items, reverse }: { items: readonly Client[]; reverse?: boolean }) {
+function ClientRow({
+  items,
+  reverse,
+  label,
+}: {
+  items: readonly Client[];
+  reverse?: boolean;
+  label: string;
+}) {
   return (
-    <div className="mh-cl-row">
+    /* Focusable, so a keyboard can stop the row and scroll it. */
+    <div className="mh-cl-row" tabIndex={0} role="group" aria-label={label}>
       <div className="mh-cl-track" data-reverse={reverse ? 'true' : undefined}>
         <ul className="mh-cl-set">
           {items.map((c) => (
@@ -137,7 +146,12 @@ function ClientWall({ items }: { items: readonly Client[] }) {
   return (
     <div className="mh-cl-wall">
       {rows.map((row, i) => (
-        <ClientRow key={i} items={row} reverse={i === 1} />
+        <ClientRow
+          key={i}
+          items={row}
+          reverse={i === 1}
+          label={`Client logos, row ${i + 1} of 3`}
+        />
       ))}
     </div>
   );
@@ -166,6 +180,33 @@ function ClientWall({ items }: { items: readonly Client[] }) {
  * invented to fill a gap. The full reasoning, and the colour rule, are at
  * the top of scripts/stack-icons.mjs.
  */
+/** The technologies that have a page of their own. lib/stack.ts is generated, so
+    the links live here. */
+const STACK_LINKS: Record<string, string> = {
+  'Magento 2': '/services/magento-development/',
+  'Adobe Commerce': '/services/adobe-commerce-development/',
+  Shopify: '/services/shopify-development/',
+  'Shopify Plus': '/services/shopify-plus-development/',
+  WooCommerce: '/woocommerce/',
+  'Next.js': '/services/nextjs-development/',
+  'React.js': '/services/nextjs-development/',
+  'Node.js': '/services/nodejs-development/',
+  'REST APIs': '/services/api-integration/',
+  'Headless Commerce': '/services/headless-commerce/',
+  'Custom Module Development': '/services/custom-module-development/',
+  'Third-Party Integrations': '/services/erp-crm-integration/',
+  'Generative AI': '/services/generative-ai/',
+  'Large Language Models': '/services/rag-llm-applications/',
+  'AI Agents': '/services/ai-agents/',
+  'Retrieval-Augmented Generation': '/services/rag-llm-applications/',
+  'n8n Automation': '/services/workflow-automation/',
+  'Technical SEO': '/services/technical-seo/',
+  'Generative Engine Optimization': '/services/geo-aeo-optimization/',
+  'AI Search Optimization': '/ai-search/',
+  'Conversion Rate Optimization': '/services/conversion-rate-optimization/',
+  'Google Analytics 4': '/services/analytics-tracking/',
+};
+
 function TechExpertise() {
   return (
     /* ── A <section> with an h2, not a <div> with an h3 ──────────────────
@@ -226,7 +267,11 @@ function TechExpertise() {
                       decoding="async"
                     />
                   ) : null}
-                  <span>{t.label}</span>
+                  {STACK_LINKS[t.label] ? (
+                    <Link href={STACK_LINKS[t.label]}>{t.label}</Link>
+                  ) : (
+                    <span>{t.label}</span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -369,7 +414,7 @@ export function Problems() {
 
               `aria-hidden`, and not in the DOM order a screen reader needs:
               the panels' own tags already read "Current Bottlenecks" and
-              "After My Architecture", which is the same sentence in words. */}
+              "What I Do About It", which is the same sentence in words. */}
           <span className="mh-pb-turn" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -386,7 +431,7 @@ export function Problems() {
 
           <div className="mh-pb-col mh-pb-after">
             <div className="mh-pb-top">
-              <span className="mh-pb-tag">After My Architecture</span>
+              <span className="mh-pb-tag">What I Do About It</span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -463,10 +508,10 @@ export function Services() {
       <div className="mh-in mh-sg">
         <div className="mh-sg-intro">
           <h2 id="sv-h" className="mh-h2">
-            One engineer from the platform call to <span className="mh-em">steady growth.</span>
+            What I can <span className="mh-em">build for you.</span>
           </h2>
           <p className="mh-lead">
-            Six chapters, one connected story. Start with the one you are in now.
+            Start with the part you need now.
           </p>
           <p>
             <Link href="/services/" className="mh-btn-2">
@@ -480,23 +525,11 @@ export function Services() {
           </p>
         </div>
 
-        {/* ── Six chapters on a thread ─────────────────────────────
-            Back to the rail, which is what the reference does and what
-            the owner asked for after a spell as a horizontal row of
-            cards. The row was more legible per card and shipped no
-            JavaScript; what it lost was the thing this section is for.
-
-            Six cards side by side are six services to choose between.
-            Six chapters threaded on one line, with the line filling as
-            you descend, are one story about a business over time, and
-            the order is the argument: build it, get it found, get
-            traffic, convert, measure, grow. The dimming is what makes
-            a reader read it in that order rather than scan it.
-
-            The cost is an IntersectionObserver and a state hook. With
-            no script, or under `prefers-reduced-motion`, every chapter
-            renders at full opacity with the whole rail drawn, which is
-            a perfectly good section. */}
+        {/* ── Six services on a thread ─────────────────────────────
+            A rail that fills as the reader descends. It costs an
+            IntersectionObserver and a state hook. With no script, or under
+            `prefers-reduced-motion`, every item renders at full opacity
+            with the whole rail drawn. */}
         <StoryRail chapters={CHAPTERS} />
       </div>
     </section>
@@ -557,8 +590,7 @@ export function SelectedWork() {
             </h2>
           </div>
           <p className="mh-lead">
-            Commerce platforms for fashion, nutrition, horticulture, B2B procurement, marketplaces
-            and engineering manufacture.
+            Six projects, with my part in each.
           </p>
         </div>
 
@@ -645,6 +677,7 @@ export function SelectedWork() {
                       was is more useful than the third item in its
                       stack. */}
                   <span className="mh-wk-stack">
+                    {p.result ? <strong>{p.result}</strong> : null}
                     <span>{p.stack}</span>
                     <i>{p.role}</i>
                   </span>
@@ -744,15 +777,23 @@ export function About() {
                     to two is where a reader starts skimming. Each paragraph
                     answers one thing now: what, how, and whether I am free. */}
                 <p>
-                  Senior software developer and technology consultant, based in{' '}
-                  <strong>Vadodara, Gujarat, India</strong>. I work across Magento 2 and Adobe
-                  Commerce, Shopify and Shopify Plus, WooCommerce, headless storefronts, and the
-                  generative AI layer now sitting on top of all of them.
+                  I’m a Senior Software Developer and Technology Strategist in{' '}
+                  <strong>Vadodara, India</strong>. I have built online stores since 2018, first as
+                  a Magento developer and later{' '}
+                  <Link href="/experience/" className="mh-inlink">
+                    leading a development team
+                  </Link>
+                  . I am also{' '}
+                  <Link href="/certifications/" className="mh-inlink">
+                    certified in generative AI
+                  </Link>
+                  .
                 </p>
                 <p>
-                  Architecture, delivery and the measurement afterwards are one job here, so
-                  nothing is lost in the handover between the consultant who scoped it and the team
-                  that built it.
+                  You work with me directly, from the first call to launch.{' '}
+                  <Link href="/about/" className="mh-inlink">
+                    More about me
+                  </Link>
                 </p>
                 <p className="mh-ab-free">
                   Available for project work, remote development and long-term contracts,
@@ -767,8 +808,8 @@ export function About() {
                 <Link href="/contact/" data-event="contact_cta_click" className="mh-btn">
                   <span className="mh-roll">
                     <span>
-                      <span>Say hello</span>
-                      <span aria-hidden="true">Say hello</span>
+                      <span>Start a project</span>
+                      <span aria-hidden="true">Start a project</span>
                     </span>
                   </span>
                   <svg
@@ -812,7 +853,7 @@ export function About() {
                 <span className="mh-ab-id-t">
                   <span className="mh-ab-id-pill">
                     <i aria-hidden="true" />
-                    Direct Consultant
+                    Available for projects
                   </span>
                   <b>{NAME}</b>
                   <span className="mh-ab-id-l">
@@ -926,7 +967,7 @@ export function Process() {
       <div className="mh-pc-pin">
         <div className="mh-pc-stick">
           <div className="mh-in">
-            <ol className="mh-pc-rail">
+            <ol className="mh-pc-rail" tabIndex={0} aria-label="The five steps">
               {APPROACH.map((step) => (
                 <li key={step.no} className="mh-step mh-spot">
                   <div className="mh-step-b">
@@ -1141,7 +1182,17 @@ export function Faq() {
                   +
                 </span>
               </summary>
-              <p>{item.a}</p>
+              <p>
+                {item.a}
+                {item.link ? (
+                  <>
+                    {' '}
+                    <Link href={item.link.href} className="mh-inlink">
+                      {item.link.text}
+                    </Link>
+                  </>
+                ) : null}
+              </p>
             </details>
           ))}
         </div>

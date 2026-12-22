@@ -279,6 +279,9 @@ export type Project = {
   challenge: string;
   role: string;
   stack: string;
+  /** A recorded outcome, from the same case in lib/brand.ts. Absent when none
+      is on the record. */
+  result?: string;
   /** Cover already in `public/assets/case-covers`, or null for the ghost tile. */
   cover: string | null;
 };
@@ -330,6 +333,7 @@ export const PROJECTS: readonly Project[] = [
       'B2B buying is not a cart. It is a request, a quote, an approval chain and a budget holder, and a consumer checkout models none of that.',
     role: 'Systems architecture',
     stack: 'Magento 2 · Workflows · API',
+    result: '90% of order and quote processing automated',
     cover: '/assets/case-covers/b2b-procurement-cover.webp',
   },
   {
@@ -354,6 +358,7 @@ export const PROJECTS: readonly Project[] = [
       'An engineering manufacturer whose buyers research for months and never fill in a form, on a site that search could not read.',
     role: 'Technical SEO + build',
     stack: 'WordPress · Schema · GA4',
+    result: '3x traffic growth',
     cover: '/assets/case-covers/manufacturing-cover.webp',
   },
 ];
@@ -411,7 +416,13 @@ export const AI_TRACKS: readonly AiTrack[] = [
   },
 ];
 
-export type QaBlock = { no: string; q: string; a: string };
+export type QaBlock = {
+  no: string;
+  q: string;
+  a: string;
+  /** One onward link, shown after the answer and left out of the markup. */
+  link?: { href: string; text: string };
+};
 
 /**
  * 12 — Questions.
@@ -483,8 +494,9 @@ export const FAQS: readonly QaBlock[] = [
   },
   {
     no: '02',
-    q: 'Which eCommerce platforms does Yuvraj Raulji work with?',
-    a: 'Magento 2 and Adobe Commerce, Shopify and Shopify Plus, WooCommerce on WordPress, and headless storefronts built over REST and GraphQL APIs.',
+    q: 'How much does a project cost?',
+    a: 'Hourly work starts at $15. Monthly work starts at $1,850, for at least six months. A new online store starts at $1,850. You get a written quote before anything starts.',
+    link: { href: '/pricing/', text: 'See all prices' },
   },
   {
     no: '03',
@@ -555,6 +567,11 @@ export const FAQS: readonly QaBlock[] = [
     no: '16',
     q: 'What does a 30-minute consultation cover?',
     a: 'The problem you have, the platform or technical decision behind it, where AI could help and where it should not be used, and the next practical step.',
+  },
+  {
+    no: '17',
+    q: 'Which eCommerce platforms does Yuvraj Raulji work with?',
+    a: 'Magento 2 and Adobe Commerce, Shopify and Shopify Plus, WooCommerce on WordPress, and headless storefronts built over REST and GraphQL APIs.',
   },
 ];
 
@@ -953,8 +970,8 @@ export type HeroMetric = {
   /**
    * Whether the count-up in app/layout.tsx should animate it. Its regex is
    * `^([0-9.]+)(.*)$`, so it can animate "9+ Yrs" and "500K+" and cannot
-   * animate "< 1.2s" or "AI + ERP": those two are flagged false rather
-   * than left to fail silently at runtime.
+   * animate a value that does not open with a digit: flag one of those
+   * false rather than letting it fail silently at runtime.
    */
   count: boolean;
   /** One card carries the accent, which is what the design does. */
@@ -962,38 +979,38 @@ export type HeroMetric = {
 };
 
 /**
- * The strip directly under the hero, cloned from the owner's design.
+ * The strip directly under the hero.
  *
- * The copy is his, supplied verbatim. Two of the four are already in the
- * record: nine years is `CAREER_STATS`, and 500K+ is the product count.
- * The other two are claims about how the work is done rather than counts
- * of it, which is why they are written out rather than derived.
+ * Every value is in `CAREER_STATS` (lib/career.ts), so a visitor can check it
+ * on /experience/. "< 1.2s Core Web Vitals" and "AI + ERP" stood here: the
+ * first had no recorded source and the second was not a figure. Do not add a
+ * number here that the record does not hold.
  */
 export const HERO_METRICS: readonly HeroMetric[] = [
   {
-    value: '9+ Yrs',
-    label: 'Production Experience',
-    note: 'Enterprise commerce and custom web systems',
+    value: '9+ years',
+    label: 'Professional experience',
+    note: 'Building online stores and web systems',
+    count: true,
+  },
+  {
+    value: '50+',
+    label: 'Projects delivered',
+    note: 'On Magento, Shopify, WooCommerce and headless',
     count: true,
   },
   {
     value: '500K+',
-    label: 'SKUs & Orders Scaled',
-    note: 'High-concurrency Magento and Shopify pipelines',
+    label: 'Products managed',
+    note: 'Across multi-store Magento catalogues',
     count: true,
     accent: true,
   },
   {
-    value: '< 1.2s',
-    label: 'Core Web Vitals',
-    note: 'Real-device speed and edge-cached storefronts',
-    count: false,
-  },
-  {
-    value: 'AI + ERP',
-    label: 'Deep Integrations',
-    note: 'Documented RAG, n8n and warehouse syncs',
-    count: false,
+    value: '1M+',
+    label: 'Monthly users',
+    note: 'At peak, on the Magento stores I led',
+    count: true,
   },
 ];
 
@@ -1019,42 +1036,42 @@ export type BeforeAfter = {
 export const BEFORE_AFTER: readonly BeforeAfter[] = [
   {
     now: {
-      title: 'Slow Storefront & Cart Drop-offs',
-      note: 'Bloated themes and unindexed queries costing mobile conversions and ad spend.',
+      title: 'Your store is slow',
+      note: 'Heavy themes and slow queries lose mobile customers and waste ad spend.',
     },
     after: {
-      title: 'Sub-Second Speed',
-      note: 'Headless Next.js or tuned Magento and Shopify builds, made for real-device Core Web Vitals.',
+      title: 'A faster store',
+      note: 'I find what slows your pages, fix it, and measure the result on real phones.',
     },
   },
   {
     now: {
-      title: 'Broken Inventory & ERP Syncs',
-      note: 'Manual order fixes between Magento/Shopify, warehouses, and accounting systems.',
+      title: 'Your systems disagree',
+      note: 'Someone fixes orders by hand between the store, the warehouse and accounting.',
     },
     after: {
-      title: 'Automated Ops Pipelines',
-      note: 'Real-time APIs and webhooks syncing orders, ERPs, CRMs, and AWS deployments cleanly.',
+      title: 'Systems that agree',
+      note: 'Orders, stock and prices move between your store, ERP and CRM without manual fixes.',
     },
   },
   {
     now: {
-      title: 'Generic AI Hype, Zero ROI',
-      note: 'Off-the-shelf chatbots that hallucinate instead of reading your actual catalog or PDFs.',
+      title: 'Your AI tool makes things up',
+      note: 'A ready-made chatbot guesses because it has never read your catalogue or documents.',
     },
     after: {
-      title: 'Production-Grade AI',
-      note: 'Documented RAG search and automated PDF/OCR pipelines grounded on your live business data.',
+      title: 'AI that knows your business',
+      note: 'Search and assistants that answer from your own catalogue and documents.',
     },
   },
   {
     now: {
-      title: 'Agency Handoff Chaos',
-      note: 'Context lost between the strategist who scoped it and junior teams touching production.',
+      title: 'Details get lost between people',
+      note: 'One person plans the work, someone else builds it, and you explain everything twice.',
     },
     after: {
-      title: 'Direct Principal Execution',
-      note: 'One person, end to end: from platform architecture to zero-downtime launch and telemetry.',
+      title: 'One person throughout',
+      note: 'The person who plans the work also builds it, launches it and measures it.',
     },
   },
 ];
@@ -1066,23 +1083,6 @@ export type Chapter = {
   body: readonly (string | { text: string; href: string })[];
 };
 
-/**
- * Six chapters, one connected story.
- *
- * ── Why this shape rather than a services grid ───────────────────────────
- *
- * A grid of service cards asks the reader to work out which one they need.
- * This asks one question per chapter in the order a business hits them —
- * build it, get it found, get it to convert, connect it to the back office,
- * measure it, scale it — and the service links sit inside the prose, so the
- * anchor text is the service's own name in a sentence about the problem it
- * solves. That is also the only link shape worth anything to a search
- * engine, which is why the hubs are linked from here at all.
- *
- * Every `href` is a route that exists. scripts/check-links.mjs fails the
- * build on one that does not, which is the check that stops this list
- * drifting as the service pages are renamed.
- */
 /**
  * The three pillars under the About portrait.
  *
@@ -1109,85 +1109,106 @@ export const ABOUT_PILLARS: readonly Pillar[] = [
     no: '01',
     kicker: 'Architecture',
     title: 'Platform and system decisions',
-    body: 'Unbiased platform selection across Magento 2, Shopify Plus, WooCommerce, and headless Next.js before a single line of code is written.',
+    body: 'I help you choose between Magento 2, Shopify, WooCommerce and headless before any code is written.',
     // A compass: the decision made before the route is taken.
     icon: ['M12 2.8a9.2 9.2 0 1 0 0 18.4 9.2 9.2 0 0 0 0-18.4Z', 'm15.6 8.4-2 5.2-5.2 2 2-5.2 5.2-2Z'],
   },
   {
     no: '02',
     kicker: 'Delivery',
-    title: 'Zero handover loss',
-    body: 'The person who scoped your ERP sync, custom module, or RAG AI workflow is the exact senior practitioner building and shipping it.',
+    title: 'No handover',
+    body: 'I plan the integration, module or AI tool, and I build it too. You explain it once.',
     // Angle brackets: the work itself.
     icon: ['m8 17-5-5 5-5', 'm16 7 5 5-5 5'],
   },
   {
     no: '03',
     kicker: 'Measurement',
-    title: 'Defensible telemetry and growth',
-    body: 'GA4, GTM, Core Web Vitals, GEO/AEO visibility, and conversion tracking verified post-launch so every next step pays for itself.',
+    title: 'Results you can check',
+    body: 'Page speed, search visibility and sales tracking are checked after launch, so you can see what changed.',
     // A trace: what the thing does once it is live.
     icon: ['M2.8 12h4l2.4-7 4.4 14 2.4-7h4.2'],
   },
 ] as const;
 
+/**
+ * The six services, each named in its heading.
+ *
+ * The headings used to be slogans ("After that you can stop guessing."), so
+ * neither a visitor nor a search engine could tell what was on offer. The
+ * links sit inside the sentence, with the service's own name as the anchor.
+ * scripts/check-links.mjs fails the build on a route that does not exist.
+ */
 export const CHAPTERS: readonly Chapter[] = [
   {
-    title: 'It starts with a platform you are not fighting.',
+    title: 'Magento 2 and Adobe Commerce',
     body: [
-      'The platform decision comes before the build. ',
-      { text: 'Magento 2 and Adobe Commerce', href: '/magento/' },
-      ' for a complex catalogue, B2B pricing or multi-store; ',
-      { text: 'Shopify and Shopify Plus', href: '/shopify/' },
-      ' where speed of launch matters more than control; ',
-      { text: 'WooCommerce', href: '/woocommerce/' },
-      ' where the content is the storefront.',
-    ],
-  },
-  {
-    title: 'Then people have to be able to find it.',
-    body: [
-      'Technical SEO on a commerce site is an architecture job: crawl budget, index control, templates and Core Web Vitals on real devices. An ',
-      { text: 'eCommerce audit', href: '/ecommerce-audit/' },
-      ' is where that usually starts, because the list of what is costing the most is shorter than the list of what could be improved.',
-    ],
-  },
-  {
-    title: 'A visitor arrives. What happens next?',
-    body: [
-      'Search that reads intent instead of matching strings, product pages that answer the question before it is asked, and a checkout that does not lose the customer the first forty steps earned. ',
-      { text: 'AI search', href: '/ai-search/' },
+      { text: 'Magento 2 development', href: '/services/magento-development/' },
       ' and ',
-      { text: 'AI commerce', href: '/ai-commerce/' },
-      ' are where most of that work now is.',
+      { text: 'Adobe Commerce development', href: '/services/adobe-commerce-development/' },
+      ': custom modules, multi-store setups, B2B pricing, upgrades and speed work. Not sure it is the right platform? Read ',
+      { text: 'when Magento makes sense', href: '/magento/' },
+      '.',
     ],
   },
   {
-    title: 'The storefront is the smallest part of the system.',
+    title: 'Shopify, Shopify Plus and WooCommerce',
     body: [
-      'Stock, price, orders, returns and customers live in an ERP, a CRM and a warehouse, and the commerce platform has to agree with all of them. ',
-      { text: 'Headless commerce', href: '/headless-commerce/' },
-      ' and a ',
-      { text: 'Next.js', href: '/nextjs/' },
-      ' storefront are a means to that, not the point of it.',
+      'Custom themes, apps, checkout work and moves from another platform. See ',
+      { text: 'Shopify development', href: '/services/shopify-development/' },
+      ', ',
+      { text: 'Shopify Plus development', href: '/services/shopify-plus-development/' },
+      ' and ',
+      { text: 'WooCommerce', href: '/woocommerce/' },
+      '.',
     ],
   },
   {
-    title: 'After that you can stop guessing.',
+    title: 'Next.js, React and headless storefronts',
     body: [
-      'Event tracking you can defend, funnels that match the real journey, and ',
-      { text: 'product analytics', href: '/mixpanel/' },
-      ' that answer a question someone actually asked. Numbers nobody trusts are worse than none: they move decisions anyway.',
+      'A separate, faster storefront connected to your store by API. See ',
+      { text: 'Next.js and React development', href: '/services/nextjs-development/' },
+      ' and ',
+      { text: 'headless commerce development', href: '/services/headless-commerce/' },
+      '.',
     ],
   },
   {
-    title: 'And then the next stage does not start again.',
+    title: 'Node.js, APIs and integrations',
     body: [
-      'Automation of the work that absorbs people who should be doing something else, with ',
-      { text: 'AI automation', href: '/ai-automation/' },
-      ' kept to processes that are documented and reviewable, and ',
-      { text: 'digital transformation', href: '/digital-transformation/' },
-      ' sequenced so each step pays for the next.',
+      'Your store connected to ERP, CRM, payment and warehouse systems. See ',
+      { text: 'Node.js development', href: '/services/nodejs-development/' },
+      ', ',
+      { text: 'API integration', href: '/services/api-integration/' },
+      ' and ',
+      { text: 'ERP and CRM integration', href: '/services/erp-crm-integration/' },
+      '.',
+    ],
+  },
+  {
+    title: 'Generative AI, LLM apps and AI agents',
+    body: [
+      'Product search, assistants and automation, with a person checking what matters. See ',
+      { text: 'generative AI development', href: '/services/generative-ai/' },
+      ', ',
+      { text: 'RAG and LLM applications', href: '/services/rag-llm-applications/' },
+      ', ',
+      { text: 'AI agents', href: '/services/ai-agents/' },
+      ' and ',
+      { text: 'workflow automation', href: '/services/workflow-automation/' },
+      '.',
+    ],
+  },
+  {
+    title: 'Technical SEO and conversion',
+    body: [
+      'Pages that search engines and AI tools can read, and a checkout that is easier to finish. See ',
+      { text: 'technical SEO', href: '/services/technical-seo/' },
+      ', ',
+      { text: 'conversion rate optimization', href: '/services/conversion-rate-optimization/' },
+      ' and ',
+      { text: 'GEO and AEO', href: '/services/geo-aeo-optimization/' },
+      '.',
     ],
   },
 ];

@@ -206,17 +206,16 @@ export const SERVICE_OPTIONS = [
   'Other',
 ] as const;
 
-/* The bands open lower and run higher than the four they replace. The
-   bottom one exists so a small first piece of work has somewhere to go
-   rather than being rounded up into a band the sender cannot afford, and
-   "Not sure yet" stays because it is the honest answer often enough that
-   removing it only produces a wrong one. */
+/* The bands follow the published prices: stores start at $1,850 and custom
+   builds at $16,250, and monthly work is its own answer. "Not sure yet" stays
+   because it is the honest answer often enough that removing it only produces
+   a wrong one, and Code.gs reads it as an open budget. */
 export const BUDGET_OPTIONS = [
-  'Under $1,000',
-  '$1,000 to $5,000',
-  '$5,000 to $10,000',
-  '$10,000 to $25,000',
-  '$25,000+',
+  'Under $2,000',
+  '$2,000 to $5,000',
+  '$5,000 to $15,000',
+  '$15,000+',
+  'Monthly work',
   'Not sure yet',
 ] as const;
 
@@ -272,27 +271,39 @@ export type Goal = {
 export const GOAL_OPTIONS: readonly Goal[] = [
   {
     no: '01',
-    title: 'Platform Build & Replatforming',
-    note: 'Magento 2, Adobe Commerce, Shopify Plus, WooCommerce, or Headless Next.js.',
+    title: 'Build a new store or website',
+    note: 'Magento, Shopify, WooCommerce, Next.js or a custom build.',
     icon: ['m12 2 9 5-9 5-9-5 9-5Z', 'm3 12 9 5 9-5', 'm3 17 9 5 9-5'],
   },
   {
     no: '02',
-    title: 'Technical SEO, GEO & AEO Audit',
-    note: 'Crawl budget, Core Web Vitals, AI Search Optimization (AXO), and conversion lift.',
-    icon: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z', 'm20 20-4.1-4.1', 'm8.4 11 1.9 1.9 3.4-3.6'],
+    title: 'Improve or move my store',
+    note: 'New features, fixes, upgrades, or a move to another platform.',
+    icon: ['M4 8h13', 'm13.5 4.5 3.5 3.5-3.5 3.5', 'M20 16H7', 'm10.5 12.5-3.5 3.5 3.5 3.5'],
   },
   {
     no: '03',
-    title: 'ERP, CRM & Warehouse Sync',
-    note: 'Connecting stock, pricing, orders, and returns cleanly across your systems.',
+    title: 'Connect my systems',
+    note: 'ERP, CRM, payments, warehouse and other tools.',
     icon: ['M6 3v12', 'M18 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z', 'M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z', 'M6 15a9 9 0 0 1 9-9h0'],
   },
   {
     no: '04',
-    title: 'AI Agents, RAG & n8n Automation',
-    note: 'Documented, reviewable AI automation and custom LLM integrations.',
+    title: 'AI and automation',
+    note: 'AI search, assistants, agents and automated tasks.',
     icon: ['M9 3h6v3H9z', 'M5 6h14v12H5z', 'M9 11h.01', 'M15 11h.01', 'M9.5 15h5'],
+  },
+  {
+    no: '05',
+    title: 'SEO, speed or conversion',
+    note: 'Get found, load faster and sell more.',
+    icon: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z', 'm20 20-4.1-4.1', 'm8.4 11 1.9 1.9 3.4-3.6'],
+  },
+  {
+    no: '06',
+    title: 'Something else, or not sure',
+    note: 'Describe it in your own words.',
+    icon: ['M4 5h16v11H9l-5 4Z', 'M8.5 10.5h.01', 'M12 10.5h.01', 'M15.5 10.5h.01'],
   },
 ];
 

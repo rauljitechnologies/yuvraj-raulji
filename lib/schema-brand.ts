@@ -80,12 +80,12 @@ const PERSON_IMAGE = `${SITE_URL}/assets/yuvraj-raulji.jpg`;
  * 159 characters, inside the SERP limit.
  */
 export const HOME_DESCRIPTION =
-  'eCommerce platforms, headless Next.js storefronts and applied AI. 9+ years across Magento 2, Adobe Commerce, Shopify Plus and WooCommerce. Remote project work.';
+  'Senior Software Developer in India. I build Magento 2, Adobe Commerce, Shopify, Next.js and AI projects for clients worldwide. 9+ years. Start a project.';
 
 /* "from the first Magento role in 2016" described a career start the CV does
    not support: the record in lib/career.ts begins in 2018. */
 export const ABOUT_DESCRIPTION =
-  'Yuvraj Raulji is a technology partner and strategist in Vadodara, India, with nine years across Magento, Shopify, headless commerce, Next.js and AI.';
+  'Yuvraj Raulji is a senior software developer in Vadodara, India, with nine years across Magento, Shopify, headless commerce, Next.js and AI.';
 
 export const WORK_DESCRIPTION =
   'Six builds across headless commerce, Shopify, Magento 2, B2B procurement and marketplace catalogues, with the business decision inside each one.';
