@@ -80,7 +80,7 @@ export const OG_IMAGE = {
   /* The alt names the person and the role, matching the card and the Person
      node. It used to say "working across AI, business and eCommerce", which is
      the old brand line the card itself was rebuilt to stop repeating. */
-  alt: 'Yuvraj Raulji, eCommerce, AI and Technology Consultant',
+  alt: 'Yuvraj Raulji, Technology Partner and Senior Software Developer',
 } as const;
 
 /** The same asset in the shape the `twitter.images` field takes. */

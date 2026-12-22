@@ -6,7 +6,8 @@ import { Lines, Rise } from '../../../components/homepage/motion';
 import { Btn, Marker, Section, Shell } from '../../../components/homepage/primitives';
 import { getArticle } from '../../../lib/articles';
 import { ARTICLE_FAQS } from '../../../lib/article-faqs';
-import { articleSchema, PERSON_JOB_TITLE, type Crumb } from '../../../lib/schema';
+import { ROLE } from '../../../lib/identity';
+import { articleSchema, type Crumb } from '../../../lib/schema';
 import { POSTS, postDateISO } from '../../../lib/posts';
 import { SITE_URL } from '../../../lib/site';
 import { TAGS } from '../../../lib/tags';
@@ -174,7 +175,7 @@ export default async function Article({ params }: Props) {
                   Yuvraj Raulji
                 </Link>
                 <span className="mt-2 block font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-faint">
-                  {PERSON_JOB_TITLE}
+                  {ROLE}
                 </span>
               </p>
               <p className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-faint">

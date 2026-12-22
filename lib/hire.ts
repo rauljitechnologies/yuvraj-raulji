@@ -107,7 +107,7 @@ export const HIRE = {
     'Technology Partner',
     'eCommerce Consultant',
     'AI Consultant',
-    'Technology Consultant',
+    'Technology Strategist',
     'Magento',
     'Shopify',
     'WooCommerce',

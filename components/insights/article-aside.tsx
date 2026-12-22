@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { Heading } from '../../lib/articles';
 import { CONTACT } from '../../lib/contact';
-import { PERSON_JOB_TITLE } from '../../lib/identity';
+import { ROLE } from '../../lib/identity';
 
 const panelCls = 'p-7 rounded-xl border border-line bg-surface';
 const spine = <span style={{ width: 2, height: 14, background: 'linear-gradient(180deg,var(--accent-bright),rgb(var(--accent-rgb) / .15))', borderRadius: 2, flexShrink: 0 }} />;
@@ -122,19 +122,19 @@ export function ArticleAside({ toc, tags, title }: { toc: Heading[]; tags: strin
           </div>
           <div>
             <p className="font-bold text-[.92rem]">Yuvraj Raulji</p>
-            {/* PERSON_JOB_TITLE, not a fourth wording of it. This panel said
+            {/* ROLE from lib/identity.ts, not a fourth wording of it. This panel said
                 "Full Stack E-commerce & AI Consultant · 9+ Years" directly
                 beneath a byline that says "eCommerce, AI & Technology
                 Consultant" and a Person node that says the same, which is the
                 drift the schema comment on the article page complains about,
                 reproduced in the visible copy. */}
             <p className="text-small text-ink-faint leading-snug">
-              {PERSON_JOB_TITLE}
+              {ROLE}
             </p>
           </div>
         </div>
         <p className="text-small text-ink-faint leading-[1.7] mb-5">
-          eCommerce, AI and technology consultant. Nine years across Magento, Shopify, headless commerce and AI, on B2B, D2C and marketplace models. Based in Vadodara, India.
+          Nine years across Magento, Shopify, headless commerce and AI, on B2B, D2C and marketplace models. Based in Vadodara, India.
         </p>
         <div className="flex flex-col gap-[10px]">
           <a

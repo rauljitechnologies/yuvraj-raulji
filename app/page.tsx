@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   keywords: [
     'Yuvraj Raulji',
     'Senior Software Developer',
-    'Technology Consultant',
+    'Technology Strategist',
     'Magento 2 Developer',
     'Shopify Developer',
     'eCommerce Development Services',

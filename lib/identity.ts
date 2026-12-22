@@ -52,13 +52,12 @@ export const NAME = 'Yuvraj Raulji';
  * line is free to state the discipline and the seniority instead: the two
  * things a buyer weighs once they already know the work is available.
  *
- * "Developer" rather than "Engineer" because the second half of the line is
- * "Technology Consultant", and Engineer + Consultant reads as two jobs. The
- * employment record still says Engineer where the record says Engineer:
- * lib/career.ts is verbatim from the CV and is not adjusted to match a
- * positioning line.
+ * It then read "Senior Software Developer & Technology Consultant". The owner
+ * approved the current line on 2026-12-22: what he is to a client, stated as
+ * a relationship. The occupation did not change and is `ROLE_TITLE` below,
+ * and lib/career.ts stays verbatim from the CV.
  */
-export const ROLE = 'Senior Software Developer & Technology Consultant';
+export const ROLE = 'Technology Partner and Technology Strategist';
 
 /**
  * The occupation, for the places that need a job title rather than a
@@ -67,7 +66,7 @@ export const ROLE = 'Senior Software Developer & Technology Consultant';
  * `ROLE` above is what the page says and it names two things. `jobTitle` on
  * the Person node takes exactly one occupation, and tooling that reads it
  * expects an occupation rather than a service description, so it takes the
- * first half on its own.
+ * job he is employed to do.
  */
 export const ROLE_TITLE = 'Senior Software Developer';
 
@@ -137,7 +136,7 @@ export const ROLES_ADDITIONAL = [
  * This was dead code, exported and used nowhere, while the page titles each
  * restated the positioning in their own words. They read it now.
  */
-export const ROLE_LINE = 'Senior Software Developer';
+export const ROLE_LINE = 'Technology Partner & Strategist';
 
 /**
  * The full headline, as the owner states it.
@@ -245,7 +244,7 @@ export const INTRO_LONG =
 
 /** The one-line description the Person node and the meta descriptions share. */
 export const DESCRIPTION =
-  'Yuvraj Raulji is a Senior Software Developer and Technology Consultant based in Vadodara, India, with 9+ years across Magento 2 and Adobe Commerce, Shopify, headless architecture, full-stack engineering and Generative AI. Available for project work and remote development worldwide.';
+  'Yuvraj Raulji is a Technology Partner and Technology Strategist based in Vadodara, India, with 9+ years across Magento 2 and Adobe Commerce, Shopify, headless architecture, full-stack engineering and Generative AI. Available for project work and remote development worldwide.';
 
 /* ═══════════════════════════════════════════════════════════════
    AVAILABILITY

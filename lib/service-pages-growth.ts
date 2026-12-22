@@ -445,7 +445,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
       answer: 'They are three overlapping names for making content easy for AI systems to find, understand and cite. GEO, generative engine optimization, usually refers to tools such as ChatGPT and Perplexity. AEO, answer engine optimization, refers to direct answers of any kind. AIO usually means Google’s AI Overviews. The underlying work is nearly the same: accessible pages, clear facts and consistent information about who you are.',
     },
     overview: [
-      'Google says its AI features draw on the same index and the same fundamentals as ordinary Search, and that no special markup is required. So the base of this work is good technical SEO, and anyone selling a secret file or tag for AI Overviews is selling the file.',
+      'Google says its AI features draw on the ordinary Search index, and that no special markup or AI text file is needed. The site does have to be included in Search generative AI features in Search Console. Beyond that setting, the base of this work is good technical SEO, and anyone selling a secret file or tag for AI Overviews is selling the file.',
       'What does change is the unit of competition. A person reads a page; an answer engine lifts a passage. A paragraph that only makes sense after the three above it is hard to quote. One that names its subject, gives the answer and states its limits is easy.',
     ],
     boundary: {
@@ -458,11 +458,11 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
       intro: 'These are separate controls, and they are often confused. Vendors change them, so check their current documentation before editing robots.txt.',
       columns: ['User agent', 'What it is for', 'If you block it'],
       rows: [
-        ['Googlebot', 'Google Search, including AI Overviews', 'You leave Google Search'],
-        ['Google-Extended', 'Use of your content for Gemini models and grounding', 'Google Search is not affected'],
-        ['OAI-SearchBot', 'ChatGPT search results', 'You may not appear in ChatGPT search answers'],
+        ['Googlebot', 'Google Search, including AI Overviews', 'Your pages stop being crawled for Google Search'],
+        ['Google-Extended', 'Gemini training, and grounding outside Search', 'Google Search is not affected'],
+        ['OAI-SearchBot', 'ChatGPT search results', 'You are left out of ChatGPT search answers, though a plain link can still appear'],
         ['GPTBot', 'OpenAI model training', 'ChatGPT search is controlled separately'],
-        ['PerplexityBot', 'Perplexity’s search index', 'Your pages may not be linked in its answers'],
+        ['PerplexityBot', 'Finding and linking sites in Perplexity results', 'Your pages may not be linked in its results'],
       ],
     },
     challenges: [
@@ -472,7 +472,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
       { symptom: 'The firewall blocks everything that is not a browser.', impact: 'Robots.txt says welcome and the CDN returns 403, which no SEO tool reports clearly.' },
     ],
     solutions: [
-      { name: 'Access check', body: 'Robots.txt, CDN and firewall rules tested per crawler, with a decision recorded on training and on search separately.' },
+      { name: 'Access check', body: 'Robots.txt, CDN and firewall rules tested per crawler, the Search Console setting for generative AI features checked, with a decision recorded on training and on search separately.' },
       { name: 'Entity consistency', body: 'Name, role, services and location stated the same way on the site, in structured data and on the profiles you control.' },
       { name: 'Quotable passages', body: 'Key pages rewritten so a direct answer sits under a descriptive heading and stands on its own.' },
       { name: 'Something worth citing', body: 'Your own data, methods, prices or limits. A page that restates common knowledge gives a system no reason to name it.' },
