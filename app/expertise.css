@@ -622,14 +622,6 @@
   color: var(--accent-bright);
 }
 
-.yr-cap-n {
-  flex: none;
-  color: var(--text-faint);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-}
-
 .yr-cap-d {
   margin: 0 0 16px;
   color: var(--text-secondary);
@@ -755,7 +747,7 @@
   cursor: pointer;
 }
 
-.yr-gl-sum > .yr-gl-n {
+.yr-gl-sum > .yr-gl-id {
   grid-area: 1 / 1;
 }
 
@@ -763,7 +755,6 @@
   grid-area: 1 / 2;
 }
 
-.yr-gl-sum > .yr-gl-id,
 .yr-gl-sum > .yr-gl-col {
   grid-column: 1 / -1;
 }
@@ -779,28 +770,18 @@
 
 @media (width >= 900px) {
   .yr-gl-sum {
-    grid-template-columns:
-      2.5rem minmax(150px, 0.9fr) minmax(0, 1.25fr)
+    grid-template-columns: minmax(150px, 0.9fr) minmax(0, 1.25fr)
       minmax(0, 1.25fr) 1.75rem;
     gap: clamp(16px, 1.8vw, 28px);
     align-items: start;
   }
 
   /* Back to source order across one line. */
-  .yr-gl-sum > .yr-gl-n,
   .yr-gl-sum > .yr-gl-sign,
   .yr-gl-sum > .yr-gl-id,
   .yr-gl-sum > .yr-gl-col {
     grid-area: auto;
   }
-}
-
-.yr-gl-n {
-  color: var(--text-faint);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  line-height: 1.9;
 }
 
 .yr-gl-id h3 {
@@ -889,12 +870,6 @@
    block that happens to be underneath it. */
 .yr-gl-body {
   padding: 0 clamp(12px, 1.2vw, 18px) clamp(22px, 2.2vw, 30px);
-}
-
-@media (width >= 900px) {
-  .yr-gl-body {
-    padding-left: calc(2.5rem + clamp(16px, 1.8vw, 28px) + clamp(12px, 1.2vw, 18px));
-  }
 }
 
 .yr-gl-qs {

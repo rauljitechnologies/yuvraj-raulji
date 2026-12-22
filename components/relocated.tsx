@@ -98,10 +98,7 @@ export function AiTracks() {
           {AI_TRACKS.map((track) => (
             <RvItem key={track.no} as="li" className="h-full">
               <Card>
-                <p className="m-0 font-mono text-eyebrow font-medium text-accent-bright">
-                  {track.no}
-                </p>
-                <h3 className="m-0 mt-3 font-heading text-h3 font-bold text-ink">{track.name}</h3>
+                <h3 className="m-0 font-heading text-h3 font-bold text-ink">{track.name}</h3>
                 <p className="m-0 mt-3 font-body text-small text-ink-secondary">{track.note}</p>
               </Card>
             </RvItem>
@@ -157,10 +154,7 @@ export function OperationsProblems() {
         >
           {shown.map((problem) => (
             <RvItem key={problem.no} as="li" className="border-t border-line pt-6">
-              <span aria-hidden="true" className="font-mono text-eyebrow font-medium text-accent">
-                {problem.no}
-              </span>
-              <h3 className="m-0 mt-3 font-heading text-h3 font-bold text-ink">{problem.name}</h3>
+              <h3 className="m-0 font-heading text-h3 font-bold text-ink">{problem.name}</h3>
               <p className="m-0 mt-2 font-body text-small text-ink-secondary">{problem.note}</p>
             </RvItem>
           ))}
@@ -274,8 +268,7 @@ export function WhyWorkWithMe() {
           {WHY_WORK_WITH_ME.map((reason) => (
             <RvItem key={reason.num} as="li" className="h-full">
               <Card>
-                <p className="m-0 font-mono text-eyebrow font-medium text-accent">{reason.num}</p>
-                <h3 className="m-0 mt-3 font-heading text-h3 font-bold text-ink">{reason.name}</h3>
+                <h3 className="m-0 font-heading text-h3 font-bold text-ink">{reason.name}</h3>
                 <p className="m-0 mt-3 font-body text-small text-ink-secondary">{reason.body}</p>
               </Card>
             </RvItem>
@@ -372,10 +365,7 @@ export function CapabilityAreas() {
           {CAPABILITIES.map((area) => (
             <RvItem key={area.no} as="li" className="h-full">
               <Card>
-                <p className="m-0 font-mono text-eyebrow font-medium text-accent-bright">
-                  {area.no}
-                </p>
-                <h3 className="m-0 mt-3 font-heading text-h3 font-bold text-ink">{area.name}</h3>
+                <h3 className="m-0 font-heading text-h3 font-bold text-ink">{area.name}</h3>
                 <p className="m-0 mt-3 font-body text-small text-ink-secondary">{area.body}</p>
                 <ul className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0">
                   {area.items.map((item) => (
@@ -502,7 +492,6 @@ export function EngagementModels() {
           {ENGAGEMENT_MODELS.map((model, i) => (
             <RvItem key={model} as="li" className="flex">
               <StepCard
-                badge={String(i + 1).padStart(2, '0')}
                 title={model}
                 tone={i === ENGAGEMENT_MODELS.length - 1 ? 'inverted' : 'default'}
               />
@@ -663,7 +652,6 @@ export function TechnologyPartner() {
             {points.map((point, i) => (
               <RvItem key={point.label} as="li" className="flex">
                 <StepCard
-                  badge={String(i + 1).padStart(2, '0')}
                   title={point.label}
                   tone={i === points.length - 1 ? 'inverted' : 'default'}
                 >

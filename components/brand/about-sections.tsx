@@ -248,13 +248,7 @@ export function Beliefs() {
                 delay={Math.min(i, 3) * 0.06}
                 className="flex h-full flex-col p-7 sm:p-9 lg:p-10"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                >
-                  {b.num}
-                </span>
-                <h3 className="m-0 mt-6 max-w-[26ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
+                <h3 className="m-0 max-w-[26ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                   {b.claim}
                 </h3>
                 <p className="m-0 mt-4 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
@@ -355,14 +349,8 @@ export function Process() {
             <li key={step.num} className="border-b border-line">
               <Rise
                 delay={Math.min(i, 4) * 0.06}
-                className="grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[44px_minmax(0,0.8fr)_minmax(0,1.5fr)] lg:grid-cols-[52px_minmax(0,0.8fr)_minmax(0,1.5fr)] lg:py-12"
+                className="grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] lg:py-12"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent"
-                >
-                  {step.num}
-                </span>
                 <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                   {step.verb} <span className="font-normal text-ink-muted">{step.object}</span>
                 </h3>

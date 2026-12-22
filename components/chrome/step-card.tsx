@@ -43,17 +43,11 @@ import type { ReactNode } from 'react';
 export type CardTone = 'default' | 'marked' | 'inverted';
 
 export function StepCard({
-  badge,
-  note,
   title,
   children,
   foot,
   tone = 'default',
 }: {
-  /** The pill: a short number such as "01". Optional, and never "Step 01". */
-  badge?: string;
-  /** A mono note opposite the pill: a duration, a cadence, a count. */
-  note?: string;
   title: string;
   children?: ReactNode;
   /** The mono line at the foot. The design uses it for the one promise
@@ -65,13 +59,6 @@ export function StepCard({
 
   return (
     <div className={`yr-step-card yr-step-card--${tone}`}>
-      {badge || note ? (
-        <div className="mb-card flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          {badge ? <p className="yr-step-badge">{badge}</p> : null}
-          {note ? <p className="yr-step-note">{note}</p> : null}
-        </div>
-      ) : null}
-
       <h3 className="m-0 max-w-[26ch] font-manrope text-h3 font-bold leading-[1.18] tracking-[-0.025em]">
         {title}
       </h3>

@@ -1777,11 +1777,6 @@ a:focus-visible .yr-frame::after {
   box-shadow: var(--shadow-lift);
 }
 
-.yr-step-card--marked .yr-step-badge {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
 /* The end of the sequence. Same move, same reasoning, as `.yr-tl-live` on
    the /about/ timeline: the role tokens are re-declared so every
    descendant inverts together and no rule below has to know. */
@@ -1806,37 +1801,7 @@ a:focus-visible .yr-frame::after {
   color: var(--text);
 }
 
-.yr-step-card--inverted .yr-step-badge {
-  background: rgb(var(--off-white-rgb) / 0.1);
-  color: var(--off-white);
-}
-
 /* ── The pill ─────────────────────────────────────────────────────────── */
-.yr-step-badge {
-  display: inline-flex;
-  align-items: center;
-  margin: 0;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-bright);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.yr-step-note {
-  margin: 0;
-  color: var(--text-faint);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-eyebrow);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 /* ── The footnote ────────────────────────────────────────────────────────
    The one promise the card makes, in mono so it does not read as another
    sentence of the paragraph above it. `padding-top` rather than a margin

@@ -196,10 +196,7 @@ export default function MagentoShopifyMigration() {
             {MIGRATION.steps.map((s, i) => (
               <li key={s.num} className="bg-[var(--bg)]">
                 <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8 lg:p-10">
-                  <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-accent-bright">
-                    {s.num}
-                  </span>
-                  <h3 className="m-0 mt-5 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
                     {s.title}
                   </h3>
                   <p className={`m-0 mt-4 max-w-[44ch] ${BODY}`}>{s.body}</p>

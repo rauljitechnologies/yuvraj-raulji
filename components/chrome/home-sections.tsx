@@ -224,12 +224,9 @@ export function AccordionBand({
           <p className="mh-lead">{lede}</p>
         </div>
         <div className="mh-fq-r">
-          {items.map((f, i) => (
+          {items.map((f) => (
             <details key={f.title}>
               <summary>
-                <span aria-hidden="true" className="mh-fq-no">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <span className="mh-fq-q">{f.title}</span>
                 <span aria-hidden="true" className="mh-fq-sign">
                   +

@@ -2322,14 +2322,6 @@
 /* The numeral is the structure: these four are a menu, not a sequence,
    but the design numbers them and the numbers are how he refers to
    them. Mono and dimmed, so they label rather than compete. */
-.yr-goal-top b i {
-  color: var(--accent);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-}
-
 .yr-goal-top svg {
   width: 16px;
   height: 16px;
@@ -2373,23 +2365,6 @@
    fact a reader needs that the heading alone does not carry. It is the
    same device the process section uses, at the size this context can
    afford. */
-.yr-step-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-}
-
-.yr-step-no {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 0.82;
-  letter-spacing: -0.045em;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
 .yr-step-head h3 {
   margin: 0;
   /* The card's own ink. The base h3 rule paints the page ink, which is
@@ -2415,16 +2390,6 @@
   font-size: 15px;
   line-height: 1.55;
   opacity: 0.6;
-}
-
-@media (width <= 560px) {
-  .yr-step-head {
-    gap: 12px;
-  }
-
-  .yr-step-no {
-    font-size: 30px;
-  }
 }
 
 /* ── The optional half ─────────────────────────────────────── */

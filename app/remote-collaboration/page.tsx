@@ -156,14 +156,8 @@ export default function RemoteWork() {
                 key={m.name}
                 as="li"
                 delay={Math.min(i, 6) * 0.04}
-                className="grid gap-x-10 gap-y-2 border-b border-line py-item md:grid-cols-[70px_minmax(0,1fr)]"
+                className="grid gap-x-10 gap-y-2 border-b border-line py-item"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright md:pt-2"
-                >
-                  {m.num}
-                </span>
                 <div className="grid gap-x-10 gap-y-2 lg:grid-cols-[1fr_1.2fr]">
                   <div>
                     <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
@@ -256,13 +250,7 @@ export default function RemoteWork() {
           <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 lg:grid-cols-4">
             {REMOTE.process.map((p, i) => (
               <Rise key={p.num} as="li" delay={i * 0.06} className="bg-[var(--bg)] p-card">
-                <p
-                  aria-hidden="true"
-                  className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                >
-                  {p.num}
-                </p>
-                <h3 className="m-0 mt-item font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
+                <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                   {p.title}
                 </h3>
                 <p className="m-0 mt-tight font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">

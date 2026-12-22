@@ -90,13 +90,6 @@ export function GuideLedger() {
           <li key={g.slug}>
             <details className="yr-gl-row">
               <summary className="yr-gl-sum">
-                {/* The row's position in the WHOLE list, not in the
-                    filtered one. Filtering to three rows numbered 06, 07
-                    and 08 says which three of the twelve they are;
-                    renumbering them 01, 02, 03 would say nothing. */}
-                <span aria-hidden="true" className="yr-gl-n">
-                  {String(GUIDES.indexOf(g) + 1).padStart(2, '0')}
-                </span>
 
                 <span className="yr-gl-id">
                   <h3>{g.name}</h3>

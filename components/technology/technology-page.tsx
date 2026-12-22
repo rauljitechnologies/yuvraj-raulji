@@ -398,14 +398,8 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
               <li key={layer.name} className="border-b border-line">
                 <Rise
                   delay={Math.min(i, 4) * 0.05}
-                  className="grid items-baseline gap-x-8 gap-y-3 py-6 sm:gap-x-10 lg:grid-cols-[52px_minmax(0,0.7fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:py-8"
+                  className="grid items-baseline gap-x-8 gap-y-3 py-6 sm:gap-x-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:py-8"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
                   <h3 className="m-0 font-manrope text-h4 font-semibold uppercase leading-[1.2] tracking-[-0.02em]">
                     {layer.name}
                   </h3>

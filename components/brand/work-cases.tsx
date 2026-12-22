@@ -129,12 +129,6 @@ export function WorkCases() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-[linear-gradient(180deg,rgb(var(--bg-rgb) / .25)_0%,rgb(var(--bg-rgb) / .82)_100%)]"
                 />
-                <span
-                  aria-hidden="true"
-                  className="absolute right-6 top-6 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-ink-secondary"
-                >
-                  {c.num}
-                </span>
                 <span className="relative font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-accent-bright">
                   {c.industry}
                 </span>

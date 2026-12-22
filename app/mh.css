@@ -3164,7 +3164,6 @@
    Both are `aria-hidden`: the card is one link and its name already
    reads "Fashion · D2C, Headless fashion storefront, Magento 2 ·
    Next.js · Varnish". */
-.mh-wk-no,
 .mh-wk-go {
   position: absolute;
   z-index: 1;
@@ -3175,16 +3174,6 @@
   background: rgb(0 0 0 / 28%);
   color: #fff;
   backdrop-filter: blur(10px);
-}
-
-.mh-wk-no {
-  left: 18px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
 }
 
 .mh-wk-go {
@@ -3687,32 +3676,10 @@
    figure clipped by its own card reads as a mistake rather than as a
    watermark. At 120px in the corner it fills the space the short copy
    leaves and sits opposite the pill instead of over the header. */
-.mh-step-no {
-  position: absolute;
-  right: clamp(16px, 1.6vw, 22px);
-  bottom: clamp(8px, 1.1vw, 16px);
-  color: transparent;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(84px, 8vw, 110px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--mh-accent) 30%, transparent);
-  pointer-events: none;
-  user-select: none;
-}
-
-.mh-step:nth-child(even) .mh-step-no {
-  -webkit-text-stroke-color: color-mix(in srgb, var(--mh-accent) 52%, transparent);
-}
-
 /* Where `-webkit-text-stroke` is not supported the figure would be
    invisible rather than outlined, so it takes a flat tint instead.
    Both are the same decision — a mark, not a headline. */
 @supports not (-webkit-text-stroke: 1px red) {
-  .mh-step-no {
-    color: color-mix(in srgb, var(--mh-accent) 18%, transparent);
-  }
 }
 
 .mh-step-b {
@@ -3765,7 +3732,6 @@
    the corner behind it. */
 .mh-step-get {
   display: flex;
-  max-width: 62%;
   align-self: flex-start;
   align-items: baseline;
   margin-top: auto;
@@ -4249,29 +4215,12 @@
 
 /* The index column. `flex: none` with a fixed width, because the one
    thing a number down the left of a list has to do is line up. */
-.mh-fq-no {
-  width: 22px;
-  flex: none;
-  margin-top: 6px;
-  color: var(--mh-faint);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  transition: color 0.24s var(--mh-ease);
-}
-
 /* The question takes the slack, so the sign is pushed to the right
    edge without `justify-content: space-between` deciding where the
    number sits. */
 .mh-fq-q {
   flex: 1;
   min-width: 0;
-}
-
-.mh-fq-r details[open] .mh-fq-no,
-.mh-fq-r summary:hover .mh-fq-no {
-  color: var(--mh-accent);
 }
 
 .mh-fq-r summary::-webkit-details-marker {
@@ -4337,7 +4286,7 @@
   /* 60px, which is the summary's 22px padding plus the 22px index
      column plus its 16px gap: the answer starts where the question
      starts, not under the number. */
-  padding: 0 22px 20px 60px;
+  padding: 0 22px 20px;
   color: var(--mh-dim);
   font-size: 15px;
   line-height: 1.6;
@@ -4377,7 +4326,7 @@
 .mh-bt-row {
   display: grid;
   align-items: center;
-  grid-template-columns: 54px minmax(0, 1fr) 200px 48px;
+  grid-template-columns: minmax(0, 1fr) 200px 48px;
   gap: clamp(20px, 2.2vw, 36px);
   padding: clamp(20px, 2.2vw, 30px) 0;
   border-bottom: 1px solid var(--mh-line-2);
@@ -4402,19 +4351,6 @@
 .mh-bt-row:focus-visible {
   outline: 2px solid var(--mh-accent);
   outline-offset: 4px;
-}
-
-.mh-bt-no {
-  color: var(--mh-faint);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  transition: color 0.3s var(--mh-ease);
-}
-
-.mh-bt-row:hover .mh-bt-no {
-  color: var(--mh-accent);
 }
 
 .mh-bt-main {
@@ -4528,12 +4464,11 @@
    which is also where a thumb expects it on a phone. */
 @media (width <= 1000px) {
   .mh-bt-row {
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px 18px;
   }
 
   .mh-bt-img {
-    grid-column: 2;
     aspect-ratio: 2 / 1;
   }
 
@@ -4545,12 +4480,6 @@
 @media (width <= 560px) {
   .mh-bt-row {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* The number joins the meta line rather than holding a column of
-     its own in a 350px row. */
-  .mh-bt-no {
-    display: none;
   }
 
   .mh-bt-img {
@@ -4868,15 +4797,6 @@
      system as it is" set to five lines beside a corner figure. */
   .mh-step-get {
     max-width: none;
-  }
-
-  /* Clear of the rule under the step label, not across it: 56px
-     from the top edge ends 30px above the hairline. */
-  .mh-step-no {
-    top: 10px;
-    right: 16px;
-    bottom: auto;
-    font-size: 56px;
   }
 
   /* 5:6 on a phone, not 4:5. At 80vw a 4:5 plate is 390px tall and
@@ -5811,24 +5731,6 @@
   color: var(--mh-fg);
 }
 
-.mh-ab-pillar-k {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  color: var(--mh-faint);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.mh-ab-pillar-k b {
-  color: var(--mh-accent);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
 .mh-ab-pillar h3 {
   margin: 0 0 4px;
   /* The card's own ink. The base h3 rule paints the page ink, which is
@@ -5861,8 +5763,6 @@
 /* Green on the ink card, which is where the design puts it, and the
    one place the kicker is not the accent: crimson at 11px on this
    ground is the red that was ruled out for small text. */
-.mh-ab-pillar:last-child .mh-ab-pillar-k,
-.mh-ab-pillar:last-child .mh-ab-pillar-k b,
 .mh-ab-pillar:last-child .mh-ab-pillar-top svg {
   color: var(--mh-live);
 }

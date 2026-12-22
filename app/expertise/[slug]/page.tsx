@@ -161,10 +161,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
             {pillar.what.map((para, i) => (
               <li key={para.slice(0, 24)} className="bg-[var(--bg)]">
                 <Rise delay={i * 0.08} className="flex h-full flex-col p-6 sm:p-8">
-                  <span aria-hidden="true" className={LABEL}>
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <p className={`m-0 mt-6 ${BODY}`}>{para}</p>
+                  <p className={`m-0 ${BODY}`}>{para}</p>
                 </Rise>
               </li>
             ))}
@@ -188,14 +185,8 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
               <li key={p.symptom} className="border-b border-line">
                 <Rise
                   delay={Math.min(i, 3) * 0.06}
-                  className="grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[44px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[52px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
+                  className="grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
                   <h3 className="m-0 max-w-[24ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                     {p.symptom}
                   </h3>
@@ -262,13 +253,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                   delay={Math.min(i, 3) * 0.07}
                   className="flex h-full flex-col p-6 sm:p-8 lg:p-10"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium text-accent-bright"
-                  >
-                    {step.num}
-                  </span>
-                  <h3 className="m-0 mt-6 max-w-[24ch] font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
+                  <h3 className="m-0 max-w-[24ch] font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
                     {step.title}
                   </h3>
                   <p className={`m-0 mt-4 max-w-[52ch] ${BODY}`}>{step.body}</p>
@@ -432,14 +417,8 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
               <Rise
                 key={f.q}
                 delay={Math.min(i, 3) * 0.05}
-                className="border-b border-line grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[44px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[52px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
+                className="border-b border-line grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <dt className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
                   {f.q}
                 </dt>

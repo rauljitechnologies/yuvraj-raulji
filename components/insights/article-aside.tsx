@@ -47,7 +47,7 @@ export function TocList({ toc, mobile = false }: { toc: Heading[]; mobile?: bool
         <p className="text-small font-bold tracking-[.26em] uppercase text-ink-faint">On This Page</p>
       </div>
       <nav className={`flex flex-col ${mobile ? 'gap-[10px]' : 'gap-[12px]'}`}>
-        {toc.map((h, i) => {
+        {toc.map((h) => {
           const on = !mobile && active === h.id;
           return (
             <a
@@ -64,12 +64,6 @@ export function TocList({ toc, mobile = false }: { toc: Heading[]; mobile?: bool
                 mobile ? 'text-ink-faint hover:text-accent-bright' : on ? 'text-accent-bright' : 'text-ink-faint hover:text-ink'
               }`}
             >
-              <span
-                className={`font-display pt-[2px] flex-shrink-0 ${mobile ? 'text-accent-bright' : on ? 'text-accent-bright' : 'text-accent-bright'}`}
-                style={{ fontSize: '.74rem', letterSpacing: '.08em' }}
-              >
-                {String(i + 1).padStart(2, '0')}
-              </span>
               <span>{h.t}</span>
             </a>
           );

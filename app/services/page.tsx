@@ -147,14 +147,8 @@ export default function Services() {
               <li key={g.name}>
                 <Rise
                   delay={Math.min(i, 3) * 0.05}
-                  className="grid gap-x-10 gap-y-4 border-t border-line py-grid md:grid-cols-[180px_minmax(0,1fr)]"
+                  className="grid gap-x-10 gap-y-4 border-t border-line py-grid"
                 >
-                  <p
-                    aria-hidden="true"
-                    className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                  >
-                    {g.num}
-                  </p>
 
                   <div>
                     <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">

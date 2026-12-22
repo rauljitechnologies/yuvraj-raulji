@@ -153,7 +153,6 @@ export default function TechnologyPartnerPage() {
             {PARTNER.month.map((s, i) => (
               <Rise key={s.num} as="li" delay={i * 0.05} className="flex">
                 <StepCard
-                  badge={s.num}
                   title={s.title}
                   tone={i === PARTNER.month.length - 1 ? 'inverted' : 'default'}
                 >

@@ -57,10 +57,10 @@ const INK_CATEGORY = 'Generative AI';
 
 /** The hero's jump row. Four anchors, matching the four section ids below. */
 const JUMPS: readonly { href: string; label: string }[] = [
-  { href: '#stack', label: '01 · The stack' },
-  { href: '#guides', label: '02 · The guides' },
-  { href: '#advisory', label: '03 · Advisory' },
-  { href: '#ecosystem', label: '04 · Ecosystem' },
+  { href: '#stack', label: 'The stack' },
+  { href: '#guides', label: 'The guides' },
+  { href: '#advisory', label: 'Advisory' },
+  { href: '#ecosystem', label: 'Ecosystem' },
 ];
 
 /**
@@ -228,7 +228,7 @@ export default function ExpertiseHub() {
           </div>
 
           <RvGroup as="ul" className="yr-cap-grid" each={0.05}>
-            {CAPABILITIES.map((c, i) => (
+            {CAPABILITIES.map((c) => (
               <RvItem key={c.group} as="li">
                 <article
                   className={`yr-cap ${
@@ -244,9 +244,6 @@ export default function ExpertiseHub() {
                         {c.href ? <Link href={c.href}>{c.group}</Link> : c.group}
                       </h3>
                     </div>
-                    <span aria-hidden="true" className="yr-cap-n">
-                      {String(i + 1).padStart(2, '0')} / {CAPABILITIES.length}
-                    </span>
                   </div>
 
                   <p className="yr-cap-d">{c.description}</p>

@@ -360,9 +360,6 @@ export function ProjectForm({
           the step changes so the new heading is announced, but it must not sit
           in the Tab order on the way back. */}
       <div ref={stepRef} tabIndex={-1} className="yr-step-head">
-        <span className="yr-step-no" aria-hidden="true">
-          {String(step).padStart(2, '0')}
-        </span>
         <div>
           <h3>{STEPS[step - 1].head}</h3>
           <p>{STEPS[step - 1].sub}</p>
@@ -411,7 +408,7 @@ export function ProjectForm({
               <span className="yr-goal-box">
                 <span className="yr-goal-top">
                   <b>
-                    <i aria-hidden="true">{g.no}</i> · {g.title}
+                    {g.title}
                   </b>
                   <svg
                     aria-hidden="true"

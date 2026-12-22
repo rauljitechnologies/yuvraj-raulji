@@ -223,7 +223,6 @@ export default function Hire() {
             {HIRE.models.map((m, i) => (
               <Rise key={m.num} as="li" delay={Math.min(i, 3) * 0.07} className="flex">
                 <StepCard
-                  badge={m.num}
                   title={m.name}
                   tone={i === HIRE.models.length - 1 ? 'inverted' : 'default'}
                 >
@@ -264,13 +263,7 @@ export default function Hire() {
                   delay={Math.min(i, 3) * 0.07}
                   className="flex h-full flex-col p-6 sm:p-8 lg:p-9"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                  >
-                    {step.num}
-                  </span>
-                  <h3 className="m-0 mt-6 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
+                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     {step.title}
                   </h3>
                   <p className={`m-0 mt-4 max-w-[42ch] ${BODY}`}>{step.body}</p>
@@ -344,14 +337,8 @@ export default function Hire() {
               <Rise
                 key={f.q}
                 delay={Math.min(i, 3) * 0.05}
-                className="border-b border-line grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[44px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[52px_minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
+                className="border-b border-line grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-accent-bright"
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <dt className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
                   {f.q}
                 </dt>

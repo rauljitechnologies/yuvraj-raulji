@@ -155,15 +155,9 @@ export default function Certifications() {
               <Rise delay={0.24} className="mt-grid">
                 <p className={LABEL}>{f.topics.length} certified core modules</p>
                 <dl className="m-0 mt-tight grid gap-2.5 sm:grid-cols-2">
-                  {f.topics.map((t, i) => (
+                  {f.topics.map((t) => (
                     <div key={t.name} className="yr-cred-mod">
-                      <p
-                        aria-hidden="true"
-                        className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.14em] text-accent-bright"
-                      >
-                        Module {String(i + 1).padStart(2, '0')}
-                      </p>
-                      <dt className="m-0 mt-2.5 font-manrope text-[16px] font-bold leading-[1.25] tracking-[-0.01em] text-ink">
+                      <dt className="m-0 font-manrope text-[16px] font-bold leading-[1.25] tracking-[-0.01em] text-ink">
                         {t.name}
                       </dt>
                       <dd className="m-0 mt-2 font-manrope text-[14px] font-normal leading-[1.6] text-ink-secondary">

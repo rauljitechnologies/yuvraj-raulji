@@ -610,9 +610,6 @@ export function SelectedWork() {
                   )}
                 </span>
 
-                <span className="mh-wk-no" aria-hidden="true">
-                  {p.no}
-                </span>
 
                 <span className="mh-wk-go" aria-hidden="true">
                   <svg
@@ -833,9 +830,6 @@ export function About() {
                 {ABOUT_PILLARS.map((p) => (
                   <li key={p.no} className="mh-ab-pillar mh-spot">
                     <span className="mh-ab-pillar-top">
-                      <span className="mh-ab-pillar-k">
-                        <b aria-hidden="true">{p.no}</b> · {p.kicker}
-                      </span>
                       <svg
                         aria-hidden="true"
                         viewBox="0 0 24 24"
@@ -935,9 +929,6 @@ export function Process() {
             <ol className="mh-pc-rail">
               {APPROACH.map((step) => (
                 <li key={step.no} className="mh-step mh-spot">
-                  <span aria-hidden="true" className="mh-step-no">
-                    {step.no}
-                  </span>
                   <div className="mh-step-b">
                     <h3>{step.name}</h3>
                     <p>{step.body}</p>
@@ -1145,16 +1136,6 @@ export function Faq() {
           {FAQS.slice(0, HOME_FAQ_COUNT).map((item) => (
             <details key={item.no}>
               <summary>
-                {/* The index, in the page's mono. Every other list on
-                    this page is numbered — the process steps, the work
-                    cards, the about pillars — and six unnumbered rows
-                    in the middle of them read as a widget rather than
-                    as part of the page. It also gives the question a
-                    left edge to start from, which is what the answer
-                    below then aligns to. */}
-                <span aria-hidden="true" className="mh-fq-no">
-                  {item.no}
-                </span>
                 <span className="mh-fq-q">{item.q}</span>
                 <span aria-hidden="true" className="mh-fq-sign">
                   +
@@ -1213,12 +1194,9 @@ export function Notes() {
             one pass rather than compared three ways, and it is 450px
             instead of 1,250. */}
         <ol className="mh-bt-list">
-          {posts.map((post, i) => (
+          {posts.map((post) => (
             <li key={post.slug}>
               <Link href={`/insights/${post.slug}/`} className="mh-bt-row">
-                <span aria-hidden="true" className="mh-bt-no">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
 
                 <span className="mh-bt-main">
                   <span className="mh-bt-meta">
