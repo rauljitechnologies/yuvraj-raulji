@@ -50,9 +50,11 @@ export const RESUME = {
   path: '/resume/',
   label: 'Resume',
   /** The href every "download" link uses. Only meaningful when available. */
-  href: RESUME_FILE,
+  /* The version makes a regenerated CV a new address for browsers and the CDN
+     that still hold the old file. Change it when the PDF changes. */
+  href: `${RESUME_FILE}?v=20261223`,
   /** Suggested filename for the download attribute. */
-  filename: 'Yuvraj-Raulji-Senior-Software-Engineer.pdf',
+  filename: 'Yuvraj-Raulji-Senior-Software-Developer.pdf',
 
   eyebrow: 'The record, as a document',
   h1: ['Resume.'],

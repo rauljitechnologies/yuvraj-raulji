@@ -74,7 +74,7 @@ export const PROFILES: readonly string[] = [
  * downscale to 1200x630.
  */
 export const OG_IMAGE = {
-  url: `${SITE_URL}/assets/og-card.jpg`,
+  url: `${SITE_URL}/assets/og-card.jpg?v=20261223`,
   width: 1200,
   height: 630,
   /* The alt names the person and the role, matching the card and the Person

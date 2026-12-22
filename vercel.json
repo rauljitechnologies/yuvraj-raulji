@@ -308,7 +308,16 @@
       ]
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/assets/(yuvraj-raulji-cv\\.pdf|og-.*\\.jpg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/((?!yuvraj-raulji-cv\\.pdf|og-).*)",
       "headers": [
         {
           "key": "Cache-Control",
