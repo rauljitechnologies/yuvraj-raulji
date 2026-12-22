@@ -1048,8 +1048,6 @@ export const BEFORE_AFTER: readonly BeforeAfter[] = [
 ];
 
 export type Chapter = {
-  /** "Chapter 1 · Build" — the number is positional, so it is derived. */
-  name: string;
   /** The sentence the chapter turns on, set at display size. */
   title: string;
   /** The body, with the service links inside it rather than beside it. */
@@ -1123,7 +1121,6 @@ export const ABOUT_PILLARS: readonly Pillar[] = [
 
 export const CHAPTERS: readonly Chapter[] = [
   {
-    name: 'Build',
     title: 'It starts with a platform you are not fighting.',
     body: [
       'The platform decision comes before the build. ',
@@ -1136,7 +1133,6 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
   },
   {
-    name: 'Get found',
     title: 'Then people have to be able to find it.',
     body: [
       'Technical SEO on a commerce site is an architecture job: crawl budget, index control, templates and Core Web Vitals on real devices. An ',
@@ -1145,7 +1141,6 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
   },
   {
-    name: 'Convert',
     title: 'A visitor arrives. What happens next?',
     body: [
       'Search that reads intent instead of matching strings, product pages that answer the question before it is asked, and a checkout that does not lose the customer the first forty steps earned. ',
@@ -1156,7 +1151,6 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
   },
   {
-    name: 'Integrate',
     title: 'The storefront is the smallest part of the system.',
     body: [
       'Stock, price, orders, returns and customers live in an ERP, a CRM and a warehouse, and the commerce platform has to agree with all of them. ',
@@ -1167,7 +1161,6 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
   },
   {
-    name: 'Measure',
     title: 'After that you can stop guessing.',
     body: [
       'Event tracking you can defend, funnels that match the real journey, and ',
@@ -1176,7 +1169,6 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
   },
   {
-    name: 'Scale',
     title: 'And then the next stage does not start again.',
     body: [
       'Automation of the work that absorbs people who should be doing something else, with ',

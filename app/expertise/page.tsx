@@ -410,7 +410,6 @@ export default function ExpertiseHub() {
               <ul className="yr-xsteps">
                 {STEPS.map((s) => (
                   <li key={s.k} className="yr-xstep">
-                    <span className="yr-xk">Step {s.k}</span>
                     <b>{s.title}</b>
                     <p>{s.body}</p>
                   </li>

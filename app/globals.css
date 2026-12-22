@@ -2392,6 +2392,9 @@
 
 .yr-step-head h3 {
   margin: 0;
+  /* The card's own ink. The base h3 rule paints the page ink, which is
+     invisible on an inverted card. */
+  color: inherit;
   font-family: var(--font-display), system-ui, sans-serif;
   /* 0.86 and -0.045em, the display settings the headline uses, because
      this is the same face doing the same job one size down. 21px with

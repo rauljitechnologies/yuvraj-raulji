@@ -935,12 +935,9 @@ export function Process() {
             <ol className="mh-pc-rail">
               {APPROACH.map((step) => (
                 <li key={step.no} className="mh-step mh-spot">
-                  <div className="mh-step-top">
-                    <span aria-hidden="true" className="mh-step-no">
-                      {step.no}
-                    </span>
-                    <span className="mh-kick">Step {step.no}</span>
-                  </div>
+                  <span aria-hidden="true" className="mh-step-no">
+                    {step.no}
+                  </span>
                   <div className="mh-step-b">
                     <h3>{step.name}</h3>
                     <p>{step.body}</p>

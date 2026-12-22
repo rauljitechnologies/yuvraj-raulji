@@ -50,8 +50,8 @@ export function StepCard({
   foot,
   tone = 'default',
 }: {
-  /** The pill. A mono label: "Step 01", "Model 03 · Monthly Advisory". */
-  badge: string;
+  /** The pill: a short number such as "01". Optional, and never "Step 01". */
+  badge?: string;
   /** A mono note opposite the pill: a duration, a cadence, a count. */
   note?: string;
   title: string;
@@ -65,12 +65,14 @@ export function StepCard({
 
   return (
     <div className={`yr-step-card yr-step-card--${tone}`}>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p className="yr-step-badge">{badge}</p>
-        {note ? <p className="yr-step-note">{note}</p> : null}
-      </div>
+      {badge || note ? (
+        <div className="mb-card flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          {badge ? <p className="yr-step-badge">{badge}</p> : null}
+          {note ? <p className="yr-step-note">{note}</p> : null}
+        </div>
+      ) : null}
 
-      <h3 className="m-0 mt-card max-w-[26ch] font-manrope text-h3 font-bold leading-[1.18] tracking-[-0.025em]">
+      <h3 className="m-0 max-w-[26ch] font-manrope text-h3 font-bold leading-[1.18] tracking-[-0.025em]">
         {title}
       </h3>
 

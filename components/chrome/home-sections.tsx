@@ -143,7 +143,7 @@ export function StepRail({
           <HomeHeading id="approach-title" lines={lines} />
           <p className="mh-lead">{lede}</p>
         </div>
-        <StoryRail unit="Step" chapters={steps.map((p) => ({ title: p.title, body: [p.body] }))} />
+        <StoryRail chapters={steps.map((p) => ({ title: p.title, body: [p.body] }))} />
       </div>
     </section>
   );

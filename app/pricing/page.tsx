@@ -200,7 +200,7 @@ export default function Pricing() {
             note="USD"
             body={
               <p className="m-0">
-                Pick the one that suits how you work. If you are not sure, ask me, because
+                Pick the one that suits how you work. If you are not sure, ask me, because{' '}
                 <b>the first conversation is free</b>.
               </p>
             }
@@ -326,7 +326,6 @@ export default function Pricing() {
             {PRICING.process.map((step, i) => (
               <Rise key={step.num} as="li" delay={Math.min(i, 4) * 0.05} className="flex">
                 <StepCard
-                  badge={`Step ${step.num}`}
                   title={step.title}
                   tone={
                     i === PRICING.process.length - 1
