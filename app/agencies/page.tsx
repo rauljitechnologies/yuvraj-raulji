@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   },
 };
 
-const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink/60';
+const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 const PLATFORMS = [
   { href: '/magento/', label: 'Magento 2 and Adobe Commerce' },
@@ -129,7 +129,7 @@ export default function Agencies() {
             />
           </div>
           <Rise>
-            <p className="m-0 max-w-[68ch] font-manrope text-[19px] font-light leading-[1.7] text-ink/70">
+            <p className="m-0 max-w-[68ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
               {AGENCIES.quickAnswer.answer}
             </p>
           </Rise>

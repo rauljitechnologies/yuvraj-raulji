@@ -136,7 +136,7 @@ export function WritingList() {
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute right-6 top-6 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-ink/60"
+                    className="absolute right-6 top-6 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-ink-secondary"
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>

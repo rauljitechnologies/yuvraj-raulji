@@ -101,7 +101,7 @@ export default function RemoteWork() {
                   {AVAILABILITY}
                 </span>
               </p>
-              <p className="m-0 mt-item max-w-[66ch] font-manrope text-[18px] font-light leading-[1.7] text-ink/65">
+              <p className="m-0 mt-item max-w-[66ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
                 {REMOTE.quickAnswer.answer}
               </p>
             </Rise>
@@ -121,11 +121,11 @@ export default function RemoteWork() {
             {REMOTE.facts.map((f, i) => (
               <Rise key={f.label} delay={Math.min(i, 5) * 0.05} className="border-b border-line py-6">
                 <dt className={LABEL}>{f.label}</dt>
-                <dd className="m-0 mt-tight font-manrope text-[18px] font-light leading-[1.5] text-ink">
+                <dd className="m-0 mt-tight font-manrope text-[18px] font-normal leading-[1.5] text-ink">
                   {f.value}
                 </dd>
                 {f.note ? (
-                  <dd className="m-0 mt-tight max-w-[46ch] font-manrope text-[14px] font-light leading-[1.6] text-ink-muted">
+                  <dd className="m-0 mt-tight max-w-[46ch] font-manrope text-[14px] font-normal leading-[1.6] text-ink-secondary">
                     {f.note}
                   </dd>
                 ) : null}
@@ -142,7 +142,7 @@ export default function RemoteWork() {
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="engagement-title" lines={['Seven ways', 'to work together.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 You do not have to pick one. Describe the work and I will tell you which fits,
                 including when the cheapest option is the right one.
               </p>
@@ -173,11 +173,11 @@ export default function RemoteWork() {
                     <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
                       {m.name}
                     </h3>
-                    <p className="m-0 mt-2 max-w-[42ch] font-manrope text-[15px] font-light leading-[1.6] text-accent-bright">
+                    <p className="m-0 mt-2 max-w-[42ch] font-manrope text-[15px] font-normal leading-[1.6] text-accent-bright">
                       {m.shape}
                     </p>
                   </div>
-                  <p className="m-0 max-w-[56ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                  <p className="m-0 max-w-[56ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                     {m.bestFor}
                   </p>
                 </div>
@@ -199,7 +199,7 @@ export default function RemoteWork() {
                   {REMOTE.clients.map((c) => (
                     <li
                       key={c}
-                      className="border-b border-line py-3.5 font-manrope text-[16px] font-light leading-[1.5] text-ink/70"
+                      className="border-b border-line py-3.5 font-manrope text-[16px] font-normal leading-[1.5] text-ink-secondary"
                     >
                       {c}
                     </li>
@@ -214,7 +214,7 @@ export default function RemoteWork() {
                 {REMOTE.industries.map((s) => (
                   <li
                     key={s}
-                    className="border-b border-line py-3 font-manrope text-[15px] font-light leading-[1.5] text-ink-muted"
+                    className="border-b border-line py-3 font-manrope text-[15px] font-normal leading-[1.5] text-ink-secondary"
                   >
                     {s}
                   </li>
@@ -230,7 +230,7 @@ export default function RemoteWork() {
                     </li>
                   ))}
                 </ul>
-                <p className="m-0 mt-item max-w-[46ch] font-manrope text-[15px] font-light leading-[1.7] text-ink-muted">
+                <p className="m-0 mt-item max-w-[46ch] font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
                   The short list. The{' '}
                   <Link
                     href="/expertise/"
@@ -253,7 +253,7 @@ export default function RemoteWork() {
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="start-title" lines={['Four steps,', 'no charge for any.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 No follow-up sequence afterwards either. If the scope says you do not need the
                 work, that is the end of it.
               </p>
@@ -272,7 +272,7 @@ export default function RemoteWork() {
                 <h3 className="m-0 mt-item font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                   {p.title}
                 </h3>
-                <p className="m-0 mt-tight font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                <p className="m-0 mt-tight font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                   {p.body}
                 </p>
               </Rise>
@@ -312,7 +312,7 @@ export default function RemoteWork() {
               {REMOTE.notAFit.map((n, i) => (
                 <Rise key={n} as="li" delay={Math.min(i, 3) * 0.05} className="flex gap-4">
                   <span aria-hidden="true" className="mt-[13px] h-px w-4 shrink-0 bg-accent/50" />
-                  <span className="max-w-[58ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                  <span className="max-w-[58ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                     {n}
                   </span>
                 </Rise>
@@ -342,7 +342,7 @@ export default function RemoteWork() {
                 <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.25] tracking-[-0.02em]">
                   {f.q}
                 </dt>
-                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                   {f.a}
                 </dd>
               </Rise>
@@ -357,7 +357,7 @@ export default function RemoteWork() {
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-2">
             <Lines as="h2" id="contact-title" lines={REMOTE.finalHeadline} />
             <Rise delay={0.14}>
-              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/60">
+              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 Describe what you are building or fixing and you get a written scope and a figure,
                 usually within a few days of a short call.
               </p>
@@ -375,7 +375,7 @@ export default function RemoteWork() {
                   <dd className="m-0 mt-2">
                     <a
                       href={`mailto:${CONTACT.email}`}
-                      className="font-manrope text-[17px] font-light text-ink transition-colors hover:text-accent-bright"
+                      className="font-manrope text-[17px] font-normal text-ink transition-colors hover:text-accent-bright"
                     >
                       {CONTACT.email}
                     </a>
@@ -386,7 +386,7 @@ export default function RemoteWork() {
                   <dd className="m-0 mt-2">
                     <a
                       href={`tel:${CONTACT.phoneE164}`}
-                      className="font-manrope text-[17px] font-light text-ink transition-colors hover:text-accent-bright"
+                      className="font-manrope text-[17px] font-normal text-ink transition-colors hover:text-accent-bright"
                     >
                       {CONTACT.phoneDisplay}
                     </a>

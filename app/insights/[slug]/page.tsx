@@ -258,7 +258,7 @@ export default async function Article({ params }: Props) {
                   <h3 className="m-0 max-w-[60ch] font-manrope text-h4 font-semibold leading-[1.35] tracking-[-0.02em]">
                     {f.q}
                   </h3>
-                  <p className="m-0 mt-3 max-w-[70ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                  <p className="m-0 mt-3 max-w-[70ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                     {f.a}
                   </p>
                 </li>

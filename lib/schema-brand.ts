@@ -85,7 +85,7 @@ export const HOME_DESCRIPTION =
 /* "from the first Magento role in 2016" described a career start the CV does
    not support: the record in lib/career.ts begins in 2018. */
 export const ABOUT_DESCRIPTION =
-  'Nine years in technology, from the first Magento role in 2018 through Shopify, headless commerce, full-stack engineering and Generative AI.';
+  'Yuvraj Raulji is a technology partner and strategist in Vadodara, India, with nine years across Magento, Shopify, headless commerce, Next.js and AI.';
 
 export const WORK_DESCRIPTION =
   'Six builds across headless commerce, Shopify, Magento 2, B2B procurement and marketplace catalogues, with the business decision inside each one.';
@@ -329,7 +329,7 @@ export function brandAiSchema(crumbs: Crumb[]) {
    ═══════════════════════════════════════════════════════════════ */
 
 export const HOW_WE_WORK_DESCRIPTION =
-  'How an engagement runs: seven engagement models from fixed-scope to retainer, the practical facts of working across time zones, and direct access to the person doing the work.';
+  'Seven engagement models from fixed-scope to retainer, how work runs across time zones, and direct access to the person doing the work.';
 
 export function brandHowWeWorkSchema(crumbs: Crumb[]) {
   return graph([

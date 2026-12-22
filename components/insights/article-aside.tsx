@@ -9,7 +9,7 @@ const panelCls = 'p-7 rounded-xl border border-line bg-surface';
 const spine = <span style={{ width: 2, height: 14, background: 'linear-gradient(180deg,var(--accent-bright),rgb(var(--accent-rgb) / .15))', borderRadius: 2, flexShrink: 0 }} />;
 const shareBtnCls =
   'w-10 h-10 grid place-items-center rounded-full cursor-pointer bg-transparent transition-all duration-300 hover:-translate-y-[2px] hover:!border-rv hover:!text-accent-bright hover:shadow-[0_8px_28px_rgb(var(--accent-rgb) / .28)]';
-const shareBtnStyle: React.CSSProperties = { border: '1px solid rgba(255,255,255,.12)', color: 'rgba(245, 243, 238,.55)', fontSize: '.74rem', fontWeight: 700 };
+const shareBtnStyle: React.CSSProperties = { border: '1px solid var(--rule)', color: 'var(--text-secondary)', fontSize: '.74rem', fontWeight: 700 };
 
 function PanelHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -210,7 +210,7 @@ export function ArticleAside({ toc, tags, title }: { toc: Heading[]; tags: strin
               <span
                 key={tag}
                 className="inline-flex items-center h-[26px] px-3 rounded-full text-small font-bold tracking-[.10em] uppercase"
-                style={{ border: '1px solid rgb(var(--accent-rgb) / .20)', background: 'rgb(var(--accent-rgb) / .05)', color: 'rgba(245, 243, 238,.55)' }}
+                style={{ border: '1px solid rgb(var(--accent-rgb) / .20)', background: 'rgb(var(--accent-rgb) / .05)', color: 'var(--text-secondary)' }}
               >
                 {tag}
               </span>

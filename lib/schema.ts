@@ -30,6 +30,7 @@ import { REMOTE } from './remote';
 import { CERTS } from './certifications';
 import { PRICING } from './pricing';
 import { SERVICES } from './services-hub';
+import { PARTNER } from './technology-partner';
 import { servicePageHref, type ServicePage } from './service-pages';
 import { RESUME } from './resume';
 import { CAREER_START_YEAR, CURRENT_EMPLOYER } from './career';
@@ -724,6 +725,30 @@ export function hireSchema(crumbs: Crumb[]) {
       areaServed: 'Worldwide',
       url: `${SITE_URL}${HIRE.path}`,
     },
+  ]);
+}
+
+/** /technology-partner/. The definition leads the questions, as it does on the page. */
+export function partnerSchema(crumbs: Crumb[]) {
+  return graph([
+    personNode({ full: true }),
+    websiteNode(),
+    webPageNode({ path: PARTNER.path, name: PARTNER.label, description: PARTNER.description, crumbs }),
+    breadcrumbNode(crumbs),
+    {
+      '@type': 'Service',
+      '@id': `${SITE_URL}${PARTNER.path}#service`,
+      name: 'eCommerce Technology Partnership',
+      serviceType: 'Technology Strategy',
+      description: PARTNER.description,
+      provider: personRef,
+      areaServed: 'Worldwide',
+      url: `${SITE_URL}${PARTNER.path}`,
+    },
+    faqNode(PARTNER.path, [
+      { q: PARTNER.definition.question, a: PARTNER.definition.answer },
+      ...PARTNER.faqs,
+    ]),
   ]);
 }
 

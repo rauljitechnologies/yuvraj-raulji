@@ -143,7 +143,7 @@ export default function Resume() {
             <div>
               <Lines as="h2" id="summary-title" lines={[`${ROLE},`, 'and what that covers.']} />
               <Rise delay={0.16}>
-                <p className="m-0 mt-head max-w-[62ch] font-manrope text-[18px] font-light leading-[1.7] text-ink/65">
+                <p className="m-0 mt-head max-w-[62ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
                   {RESUME.summary}
                 </p>
                 <ul className="m-0 mt-item flex list-none flex-wrap gap-2 p-0">
@@ -166,7 +166,7 @@ export default function Resume() {
                 {!available ? (
                   /* Honest, and specific about what to do instead. It is not an
                      apology: this page is the complete record either way. */
-                  <p className="m-0 mt-item max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[15px] font-light leading-[1.7] text-ink-muted">
+                  <p className="m-0 mt-item max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
                     This page is the current version of the record. If you need it as a file for an
                     applicant tracking system, email me and I will send it straight back.
                   </p>
@@ -182,7 +182,7 @@ export default function Resume() {
                     <dt className="font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.18em] text-ink-muted">
                       {c.label}
                     </dt>
-                    <dd className="m-0 ml-auto font-manrope text-[15px] font-light leading-[1.4] text-ink/75">
+                    <dd className="m-0 ml-auto font-manrope text-[15px] font-normal leading-[1.4] text-ink-secondary">
                       {'href' in c && c.href ? (
                         <a
                           href={c.href}
@@ -246,7 +246,7 @@ export default function Resume() {
                     <p className="m-0 mt-2.5 font-manrope text-[15px] font-medium leading-[1.5] text-accent-bright">
                       {r.org}
                     </p>
-                    <p className="m-0 mt-5 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/60">
+                    <p className="m-0 mt-5 max-w-[68ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                       {r.summary}
                     </p>
 
@@ -255,7 +255,7 @@ export default function Resume() {
                         {r.points.map((pt) => (
                           <li
                             key={pt}
-                            className="flex gap-3.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/60"
+                            className="flex gap-3.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
                           >
                             <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
                             <span>{pt}</span>
@@ -266,7 +266,7 @@ export default function Resume() {
                       /* Said out loud rather than left as a gap. An empty
                          bullet list on one role reads as an oversight; this
                          reads as a record that does not borrow. */
-                      <p className="m-0 mt-6 font-manrope text-[14px] font-light italic leading-[1.6] text-ink/40">
+                      <p className="m-0 mt-6 font-manrope text-[14px] font-normal italic leading-[1.6] text-ink-secondary">
                         Achievements from this role are not in the verified record, so none are
                         listed.
                       </p>
@@ -332,7 +332,7 @@ export default function Resume() {
               <dl className="m-0 mt-tight grid gap-2.5">
                 {RESUME.education.map((e) => (
                   <div key={e.qualification} className="yr-tile">
-                    <dd className="m-0 font-mono text-eyebrow uppercase leading-none tracking-[0.14em] text-accent-bright">
+                    <dd className="m-0 font-mono text-eyebrow uppercase leading-none tracking-[0.14em] text-ink-secondary">
                       {e.period}
                     </dd>
                     <dt className="m-0 mt-2.5 font-manrope text-[16px] font-bold leading-[1.3] tracking-[-0.01em] text-ink">
@@ -355,7 +355,7 @@ export default function Resume() {
                     key={`${c.name}-${c.issuer}`}
                     className={`yr-tile ${i === 0 ? 'yr-tile--invert' : ''}`}
                   >
-                    <dd className="m-0 font-mono text-eyebrow uppercase leading-none tracking-[0.14em] text-accent-bright">
+                    <dd className="m-0 font-mono text-eyebrow uppercase leading-none tracking-[0.14em] text-ink-secondary">
                       {c.issuer}
                       {c.date ? ` · ${c.date}` : ''}
                     </dd>
@@ -384,7 +384,7 @@ export default function Resume() {
               <Rise delay={0.24} className="mt-item">
                 <Link
                   href="/certifications/"
-                  className="font-manrope text-[15px] font-light text-accent-bright underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+                  className="font-manrope text-[15px] font-normal text-accent-bright underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
                 >
                   The Generative AI certification in detail
                 </Link>
@@ -404,7 +404,7 @@ export default function Resume() {
                 the close points at that decision. */}
             <Lines as="h2" id="next-title" lines={['Project that needs', { text: 'this record behind it?', accent: true }]} />
             <Rise delay={0.14}>
-              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/60">
+              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 The remote collaboration page has the engagement models, the time zone overlap and
                 how a project actually starts, so a first reply can be a straight yes or no.
               </p>

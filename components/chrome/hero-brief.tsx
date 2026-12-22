@@ -72,7 +72,7 @@ export function HeroBrief({
       </div>
 
       {body ? (
-        <div className="mt-card font-manrope text-[16px] font-light leading-[1.7] text-ink/70 [&_b]:font-semibold [&_b]:text-ink [&_strong]:font-semibold [&_strong]:text-ink">
+        <div className="mt-card font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary [&_b]:font-semibold [&_b]:text-ink [&_strong]:font-semibold [&_strong]:text-ink">
           {body}
         </div>
       ) : null}

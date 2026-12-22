@@ -73,6 +73,7 @@ const EXPLORE = [
  * are evidence a client checks after deciding they are interested.
  */
 const ENGAGE = [
+  { href: '/technology-partner/', label: 'Technology partner' },
   { href: '/hire/', label: 'Hire me' },
   { href: '/ecommerce-audit/', label: 'eCommerce audit' },
   { href: '/pricing/', label: 'Pricing' },

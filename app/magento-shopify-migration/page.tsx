@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   },
 };
 
-const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink/60';
+const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 /** A titled block of prose. Used by the four signal sections. */
 function Cell({ title, body }: { title: string; body: string }) {
@@ -135,7 +135,7 @@ export default function MagentoShopifyMigration() {
             />
           </div>
           <Rise>
-            <p className={`m-0 max-w-[68ch] font-manrope text-[19px] font-light leading-[1.7] text-ink/70`}>
+            <p className={`m-0 max-w-[68ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary`}>
               {MIGRATION.quickAnswer.answer}
             </p>
           </Rise>

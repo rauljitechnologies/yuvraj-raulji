@@ -75,7 +75,7 @@ export function StepCard({
       </h3>
 
       {children ? (
-        <div className="mt-item font-manrope text-[16px] font-light leading-[1.7] text-ink/65">
+        <div className="mt-item font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
           {children}
         </div>
       ) : null}

@@ -58,6 +58,7 @@
  */
 
 import type { ServiceAnchor } from './platform-services';
+import { GROWTH_SERVICE_PAGES } from './service-pages-growth';
 
 export interface ServiceChallenge {
   /** The symptom in the buyer's own words. */
@@ -159,6 +160,19 @@ export interface ServicePage {
    * The mechanism that keeps this page off the platform page's query.
    */
   boundary: { body: string; link: ServiceAnchor };
+
+  /**
+   * The one table only this page could carry: an order of diagnosis, a URL
+   * policy, a comparison. Optional, and it is what keeps a shared template
+   * from producing the same page with the nouns changed.
+   */
+  feature?: {
+    marker: string;
+    headline: readonly string[];
+    intro: string;
+    columns: readonly [string, string, string];
+    rows: readonly (readonly [string, string, string])[];
+  };
 
   challenges: readonly ServiceChallenge[];
   solutions: readonly ServiceSolution[];
@@ -572,7 +586,6 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Full stack development on Next.js, React and Node.js: customer portals, internal tools, dashboards and custom applications around your commerce platform.',
     primaryKeyword: 'full stack development services',
     secondaryKeywords: [
-      'node.js development services',
       'custom portal development',
       'internal tools development',
       'custom web application development',
@@ -665,6 +678,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
     ],
     related: [
+      {
+        href: '/services/nodejs-development/',
+        label: 'Node.js development, for the backend alone',
+        note: 'APIs, webhooks and queues without the interface.',
+      },
       {
         href: '/services/nextjs-development/',
         label: 'Next.js and React development, the frontend half',
@@ -985,6 +1003,16 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     related: [
       {
+        href: '/services/ecommerce-migration/',
+        label: 'eCommerce migration, once the target is chosen',
+        note: 'Turning the architecture decision into a safe cutover.',
+      },
+      {
+        href: '/technology-partner/',
+        label: 'A technology partner, beyond one decision',
+        note: 'When the architecture is the first of several questions.',
+      },
+      {
         href: '/services/ecommerce-development/',
         label: 'The build that follows the decision',
         note: 'Once the platform is chosen, this is the shape of the work.',
@@ -1036,8 +1064,6 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     primaryKeyword: 'generative ai development services',
     secondaryKeywords: [
       'ai integration services ecommerce',
-      'rag development services',
-      'llm application development',
       'ai workflow automation n8n',
       'ai product description generation',
     ],
@@ -1163,6 +1189,16 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
     ],
     related: [
+      {
+        href: '/services/rag-llm-applications/',
+        label: 'RAG and LLM applications, in depth',
+        note: 'Retrieval, permissions and evaluation, when answers must cite your data.',
+      },
+      {
+        href: '/services/ai-agents/',
+        label: 'AI agent development',
+        note: 'For work that needs an action taken and not only text written.',
+      },
       {
         href: '/ai-search/',
         label: 'AI search and GEO, the discovery half',
@@ -1338,6 +1374,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     related: [
       {
+        href: '/services/nodejs-development/',
+        label: 'Node.js middleware and queues',
+        note: 'When an integration needs a service of its own.',
+      },
+      {
         href: '/services/erp-crm-integration/',
         label: 'ERP and CRM integration, where the systems are named',
         note: 'Stock, pricing, orders and customers, and which system owns each field.',
@@ -1485,6 +1526,16 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
     ],
     related: [
+      {
+        href: '/services/ecommerce-migration/',
+        label: 'eCommerce migration, if a store already exists',
+        note: 'What transfers, what does not, and how the cutover is rehearsed.',
+      },
+      {
+        href: '/services/ecommerce-seo/',
+        label: 'eCommerce SEO, planned with the build',
+        note: 'Category and filter decisions are cheapest before launch.',
+      },
       {
         href: '/services/ecommerce-architecture/',
         label: 'Platform selection as its own engagement',
@@ -1839,6 +1890,16 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
     ],
     related: [
+      {
+        href: '/services/technical-seo/',
+        label: 'Technical SEO, the rest of the audit',
+        note: 'Crawling, rendering and indexing, once speed is not the only fault.',
+      },
+      {
+        href: '/services/conversion-rate-optimization/',
+        label: 'Conversion rate optimization',
+        note: 'For when the pages are quick and the orders still do not come.',
+      },
       {
         href: '/magento/performance/',
         label: 'Magento performance, platform-specific',
@@ -2285,6 +2346,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
     ],
     related: [
+      {
+        href: '/services/nodejs-development/',
+        label: 'Node.js services behind the frontend',
+        note: 'The API layer that keeps credentials and slow systems off the page.',
+      },
       {
         href: '/services/full-stack-development/',
         label: 'The services behind the frontend',
@@ -2784,6 +2850,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     related: [
       {
+        href: '/services/ai-agents/',
+        label: 'AI agents, for steps that vary',
+        note: 'The four questions that separate an agent from a workflow.',
+      },
+      {
         href: '/ai-automation/',
         label: 'AI automation, the entity page above this',
         note: 'Agents, retrieval and the workflows behind the catalogue.',
@@ -3013,6 +3084,9 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
 
     finalHeadline: ['Planning a build', 'with AI in the brief?'],
   },
+
+  /* Growth, AI and migration. See lib/service-pages-growth.ts. */
+  ...GROWTH_SERVICE_PAGES,
 ];
 
 /** `/services/{slug}/`. */
@@ -3058,6 +3132,8 @@ const WORDS = [
   'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',
   'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
   'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
+  'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six',
+  'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty',
 ] as const;
 
 /** `4` to `'four'`, falling back to the digits past twenty. */
@@ -3074,3 +3150,49 @@ export const SERVICE_COUNT_WORD_CAP =
 
 /** "nine" */
 export const FEATURED_COUNT_WORD = spellCount(FEATURED_SERVICE_PAGES.length);
+
+/**
+ * The index on /services/, in the order a buyer thinks in. Twenty-seven cards
+ * in one grid is a wall; four headed groups can be scanned. Throws at build if
+ * a page is in no group, so a new service cannot be missing from the hub.
+ */
+const GROUPS: readonly { name: string; slugs: readonly string[] }[] = [
+  {
+    name: 'eCommerce platforms',
+    slugs: [
+      'ecommerce-development', 'ecommerce-architecture', 'ecommerce-migration', 'magento-development',
+      'adobe-commerce-development', 'custom-module-development', 'shopify-development',
+      'shopify-plus-development', 'headless-commerce', 'ecommerce-maintenance',
+    ],
+  },
+  {
+    name: 'Engineering and integration',
+    slugs: ['nextjs-development', 'nodejs-development', 'full-stack-development', 'api-integration', 'erp-crm-integration'],
+  },
+  {
+    name: 'Search, speed and conversion',
+    slugs: [
+      'technical-seo', 'ecommerce-seo', 'performance-optimization', 'conversion-rate-optimization',
+      'analytics-tracking', 'search-experience-optimization', 'geo-aeo-optimization',
+    ],
+  },
+  {
+    name: 'AI and automation',
+    slugs: ['generative-ai', 'ai-agents', 'rag-llm-applications', 'workflow-automation', 'ai-ecommerce-development'],
+  },
+];
+
+export const SERVICE_PAGE_GROUPS = GROUPS.map((g) => ({
+  name: g.name,
+  pages: g.slugs.map((slug) => {
+    const page = SERVICE_PAGES_BY_SLUG[slug];
+    if (!page) throw new Error(`SERVICE_PAGE_GROUPS names an unknown service: ${slug}`);
+    return page;
+  }),
+}));
+
+for (const page of SERVICE_PAGES) {
+  if (!GROUPS.some((g) => g.slugs.includes(page.slug))) {
+    throw new Error(`${page.slug} is in no SERVICE_PAGE_GROUPS group, so /services/ would not list it.`);
+  }
+}

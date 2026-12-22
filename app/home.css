@@ -72,12 +72,15 @@
      a graphic element and a pull quote are display objects rather than
      headings, and neither is an h1/h2/h3 anywhere in the markup. Both are
      expressed against the scale so they move with it. */
-  --hd-1: var(--fs-h1);
-  --hd-statement: var(--fs-h1);
+  /* `min`, because an interior title may not be larger than the homepage's.
+     The homepage's H1 renders at 64px at 1440; this scale ceilings at 80, so
+     every inner page opened louder than the front door. */
+  --hd-1: min(var(--fs-h1), 4rem);
+  --hd-statement: min(var(--fs-h1), 4rem);
   --hd-2: var(--fs-h2);
   --hd-3: var(--fs-h3);
-  --hd-1-serif: var(--fs-h1);
-  --hd-statement-serif: var(--fs-h1);
+  --hd-1-serif: var(--hd-1);
+  --hd-statement-serif: var(--hd-statement);
   --hd-2-serif: var(--fs-h2);
   --hd-year: var(--fs-h2);
   --hd-quote: var(--fs-h3);
@@ -104,9 +107,21 @@
   --veil-mid: 0.06;
   --veil-foot: 0.62;
 
-  /* The container, from the one layout token. This was `--shell: 1400px` and
-     `--gut: clamp(20px, 4.4vw, 64px)`, which was the third container width
-     on the site and the second gutter scale. */
+  /* The container, and it is the homepage's.
+
+     app/globals.css declares 1200px with a 32px gutter, and the homepage has
+     never used either: `.mh-in` is `--mh-shell` inside `--mh-gutter`. Measured
+     at 1440, the homepage's content starts at x=64 and every other route's
+     started at x=152, so the left edge moved 88px on every click off the
+     homepage while the header above it stayed still.
+
+     Both layout tokens are re-declared for this scope rather than only
+     `--shell`, because the sections built from components/ui read them
+     through Tailwind (`max-w-shell`, `px-gutter`). The gutter is added to the
+     width because `.yr-shell` pads inside its own max-width and `.mh-in`
+     does not. */
+  --container-px: var(--mh-gutter);
+  --container: calc(var(--mh-shell) + 2 * var(--mh-gutter));
   --shell: var(--container);
   --gut: var(--container-px);
 
@@ -168,6 +183,37 @@
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
+}
+
+/* Sub-headings take the display face, as every h3 on the homepage does. The
+   templates write `font-manrope` on them, which is an alias for the BODY face
+   (see tailwind.config.ts), so inner cards were titled in Inter beside
+   homepage cards titled in Plus Jakarta Sans. Element selectors, so paragraphs
+   carrying the same utility are untouched; `dt` is the row title in the
+   question and spec lists. */
+.yr-page main :is(h3, h4, dt.font-manrope) {
+  font-family: var(--font-heading);
+}
+
+/* The hero ground: the homepage's 48px ruled grid and crimson bloom, on the
+   first section of every page. Same values as `.mh-hero`. It fades out at the
+   foot because the section under it here shares the plain ground. */
+.yr-page main > .yr-section--open::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgb(var(--mh-grid-rgb) / 3%) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgb(var(--mh-grid-rgb) / 3%) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(52% 58% at 76% 28%, rgb(var(--accent-rgb) / 11%), transparent 70%);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.yr-page main > .yr-section--open {
+  isolation: isolate;
 }
 
 /* ── Shell ───────────────────────────────────────────────────── */
@@ -276,8 +322,9 @@
      wants past 90px; a high contrast serif closes up at that tracking, so the
      two changes cannot both land on the same declaration. */
   font-size: var(--hd-1-serif, var(--hd-1));
-  line-height: 0.94;
-  letter-spacing: -0.045em;
+  /* The homepage H1's own leading and tracking at this size. */
+  line-height: 1.06;
+  letter-spacing: -0.03em;
 }
 
 /* One sentence, set as the whole section. Section 02 and the closing
@@ -318,6 +365,26 @@
 .yr-display__strong {
   font-weight: 800;
   color: var(--text);
+}
+
+/* A section heading is not two-tone. The homepage sets every h2 in one
+   weight of the ink and turns it once, in the serif ("Selected work.");
+   `Lines` supplies that turn on the last line, so the soft/strong pair would
+   be a second emphasis in the same sentence. */
+.yr-display--2 .yr-display__soft,
+.yr-display--2 .yr-display__strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.yr-display--2 .yr-display__accent {
+  font-weight: 400;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .yr-display--2 .yr-display__accent {
+    color: transparent;
+  }
 }
 
 /* ── The span narrows at the two display sizes ─────────────────────────────
@@ -414,17 +481,17 @@
 
 .yr-lede {
   font-size: var(--fs-body);
-  font-weight: 300;
-  line-height: 1.65;
-  color: rgb(var(--text-rgb) / 0.6);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-secondary);
   max-width: 62ch;
 }
 
 .yr-note {
   font-size: var(--fs-small);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
-  color: rgb(var(--text-rgb) / 0.58);
+  color: var(--text-muted);
 }
 
 /* The small uppercase eyebrow, in the mono face the homepage uses for every
@@ -474,9 +541,8 @@
    button.
 
    The geometry and the type are the homepage's now, because that is
-   the one the design was drawn for: a pill is the one shape on the
-   site that is allowed to be a pill (see the radius note in mh.css),
-   and a sentence-case label at 15px is both easier to read and less
+   the one the design was drawn for: a 14px rectangle, with a
+   sentence-case label. The label at 15px is both easier to read and less
    shouty than letterspaced caps. The two files still each own a
    class, because 85 routes name this one and the homepage names the
    other; what they no longer own is a different opinion. */
@@ -489,7 +555,9 @@
   min-height: 52px;
   padding-inline: 26px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  /* 14px, the homepage's. Pills label, rectangles act: see the note over
+     `.mh-btn` in app/mh.css. */
+  border-radius: 14px;
   font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 600;
@@ -771,7 +839,12 @@
 .yr-tag {
   display: inline-flex;
   align-items: center;
-  height: 28px;
+  /* A long tag wraps inside itself on a phone. At a fixed height with
+     nowrap, one 340px tag set the width of its card and pushed a dozen
+     platform pages sideways at 375. */
+  min-height: 28px;
+  max-width: 100%;
+  padding-block: 4px;
   padding-inline: 12px;
   border: 1px solid var(--rule);
   font-family: var(--font-mono);
@@ -780,7 +853,6 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgb(var(--text-rgb) / 0.6);
-  white-space: nowrap;
 }
 
 /* ── Horizontal rail ─────────────────────────────────────────────
@@ -1312,152 +1384,6 @@ a:focus-visible .yr-frame::after {
    to them.
    ═══════════════════════════════════════════════════════════════ */
 
-/* ═══════════════════════════════════════════════════════════════
-   THE ABOUT OPENING — a sentence, a face, and the record
-   ═══════════════════════════════════════════════════════════════
-
-   Three blocks in two columns and two rows, so the photograph can be
-   full height beside both pieces of text rather than stacked under one
-   of them:
-
-     ┌────────────────────┬──────────┐
-     │  the statement     │          │
-     ├────────────────────┤ portrait │
-     │  the record        │          │
-     └────────────────────┴──────────┘
-
-   Below 1024 it is one column in reading order — statement, face,
-   record — because at that width a 34vw image column is 340px of
-   photograph beside a 28-character measure, and both lose.
-
-   This is a named class rather than a grid expressed in Tailwind
-   arbitrary values for the reason at the top of app/mh.css: a
-   `lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]` in the markup is
-   the layout hidden inside a string. */
-.yr-about-open {
-  display: grid;
-  gap: 40px;
-}
-
-/* Capped at every width, not only from 1024 up where the two-column
-   layout caps it. Below that the figure is a full-width row, and a
-   720x1008 portrait stretched across a 768px tablet is a 900px-tall
-   headshot in the middle of a paragraph — which the cutout hid while it
-   was dissolving into the ivory and the plate behind it now cannot. The
-   value is the one the wide layout already uses. */
-.yr-about-open-fig {
-  max-width: 420px;
-}
-
-.yr-about-open-fig picture {
-  display: block;
-}
-
-/* The same two-axis dissolve as the homepage hero. The vertical pass
-   is gentler here because the image is not bleeding off a section
-   edge: it has to end inside the page, so it fades to nothing rather
-   than running out of room. */
-.yr-portrait {
-  display: block;
-  width: 100%;
-  height: auto;
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 9%, #000 70%, transparent 99%),
-    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-@media (min-width: 1024px) {
-  .yr-about-open {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
-    gap: 40px clamp(32px, 4vw, 64px);
-    align-items: start;
-  }
-
-  .yr-about-open-say {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .yr-about-open-rec {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: end;
-  }
-
-  .yr-about-open-fig {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    max-width: 420px;
-    /* Pulled up into the hero's tail. The section above ends on a lede
-       and this column starts with a face; without the overlap the
-       photograph sits in a band of its own and the page reads as two
-       introductions instead of one. */
-    margin-top: clamp(-96px, -6vw, -32px);
-  }
-}
-
-/* ── The About portrait on the ivory scope ────────────────────────
-   The cutout's field is the charcoal ground, so on the ivory it needs
-   a plate or it reads as a black rectangle. Here the plate is a panel
-   around the figure rather than a bleed, because this one sits inside
-   a column of text rather than at the edge of a full-height hero. The
-   homepage solves the same problem by mounting its portrait in a drawn
-   window frame (`.mh-hero-frame`), which works on either ground.
-
-   ── `:not([data-theme='dark'])`, and why it was wrong ──────────────
-
-   This was `[data-theme='light']`, which is the reader who has opened
-   the theme menu and asked for paper. It is NOT the default: the token
-   block in app/globals.css puts the light scope on
-   `:root:not([data-theme='dark'])`, so no attribute at all is also
-   ivory, and that is what every first-time visitor gets. The plate
-   therefore painted for nobody except the handful of readers who had
-   explicitly chosen a theme that already looked the same, and /about/
-   opened on a black box with a feathered edge sitting in the middle of
-   an ivory page.
-
-   app/mh.css:226 already carries the note about this exact selector
-   being the wrong one to hang the paper scope off. These two rules
-   predate it. */
-:root:not([data-theme='dark']) .yr-about-open-fig {
-  position: relative;
-  isolation: isolate;
-}
-
-:root:not([data-theme='dark']) .yr-about-open-fig::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  /* No horizontal bleed under 1024. Above it the figure is a column
-     capped at 420px with a gutter either side, so the plate can sit
-     proud of the photograph; below it the figure is the full width of
-     the shell, and a percentage bleed off a full-width box is a box
-     wider than the page. Measured at 768 it put the document at
-     scrollWidth 785 against a 768 viewport. The mask fades the
-     photograph's left and right edges at 7% anyway, so flush is not a
-     hard edge — it is the same dissolve with the plate starting where
-     the image does. */
-  inset: -5% 0 -3%;
-  border-radius: var(--r-2xl);
-  background: var(--ink);
-}
-
-@media (min-width: 1024px) {
-  :root:not([data-theme='dark']) .yr-about-open-fig::after {
-    inset: -5% -6% -3%;
-  }
-}
-
-/* The mask is NOT overridden on this scope, and that is the point.
-   Swapping it for a bottom-only fade was tried and it put a visible
-   rectangle inside the panel: the plate is #101113 and the cutout's
-   field runs #101213 to #040608, so an unfaded edge between them
-   reads as a second border a few pixels inside the first. Keeping the
-   two-axis dissolve lets the photograph melt into the plate, and the
-   plate supplies the shape the ivory ground cannot. */
-
 /* ══════════════════════════════════════════════════════════════════════════
    THE CARD GRIDS, CONVERTED TO THE HOMEPAGE'S CARD LANGUAGE
    ══════════════════════════════════════════════════════════════════════════
@@ -1895,6 +1821,7 @@ a:focus-visible .yr-frame::after {
      pairing is why the token block in app/globals.css declares a channel
      duplicate for every colour an alpha modifier is taken against. */
   --text-rgb: var(--off-white-rgb);
+  --text-secondary: #c9c9d1;
   --text-muted: var(--ink-muted);
   --text-faint: rgb(var(--off-white-rgb) / 0.58);
   --border: rgb(var(--off-white-rgb) / 0.16);
@@ -2028,6 +1955,7 @@ a:focus-visible .yr-frame::after {
 .yr-cred {
   --text: var(--off-white);
   --text-rgb: var(--off-white-rgb);
+  --text-secondary: #c9c9d1;
   --text-muted: var(--ink-muted);
   --text-faint: rgb(var(--off-white-rgb) / 0.58);
   --border: rgb(var(--off-white-rgb) / 0.16);
@@ -2097,6 +2025,7 @@ a:focus-visible .yr-frame::after {
 .yr-tile--invert {
   --text: var(--off-white);
   --text-rgb: var(--off-white-rgb);
+  --text-secondary: #c9c9d1;
   --text-muted: var(--ink-muted);
   --accent-bright: var(--primary-bright);
 

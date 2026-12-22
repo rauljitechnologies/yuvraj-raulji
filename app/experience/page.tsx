@@ -107,7 +107,7 @@ export default function ExperiencePage() {
                 <dt className="m-0 mt-4 font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.2em] text-ink-muted">
                   {s.label}
                 </dt>
-                <p className="m-0 mt-5 max-w-[34ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                <p className="m-0 mt-5 max-w-[34ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                   {s.note}
                 </p>
               </Rise>
@@ -128,7 +128,7 @@ export default function ExperiencePage() {
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
             <Lines as="h2" id="timeline-title" lines={['Today', 'back to 2010.']} />
             <Rise delay={0.18}>
-              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 Seven points where the work changed shape, most recent first,
                 back to a diploma in information technology.
               </p>
@@ -162,7 +162,7 @@ export default function ExperiencePage() {
                       <span className="sr-only">{t.year}: </span>
                       {t.title}
                     </h3>
-                    <p className="m-0 mt-4 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+                    <p className="m-0 mt-4 max-w-[68ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                       {t.body}
                     </p>
                   </div>
@@ -184,7 +184,7 @@ export default function ExperiencePage() {
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
             <Lines as="h2" id="roles-title" lines={['Role by role,', 'as it happened.']} />
             <Rise delay={0.18}>
-              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 Two entries share one employer. They are listed separately rather than merged
                 under a promotion, because which work was done in which seat is the thing an
                 interviewer asks about.
@@ -222,7 +222,7 @@ export default function ExperiencePage() {
                     <p className="m-0 mt-2.5 font-mono text-eyebrow uppercase leading-[1.5] tracking-[0.14em] text-ink-muted">
                       {r.org}
                     </p>
-                    <p className="m-0 mt-5 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+                    <p className="m-0 mt-5 max-w-[68ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                       {r.summary}
                     </p>
                     {r.points.length ? (
@@ -230,7 +230,7 @@ export default function ExperiencePage() {
                         {r.points.map((pt) => (
                           <li
                             key={pt}
-                            className="flex gap-3.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/60"
+                            className="flex gap-3.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
                           >
                             <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
                             <span>{pt}</span>
@@ -310,7 +310,7 @@ export default function ExperiencePage() {
               <ul className="m-0 mt-6 list-none border-t border-line p-0">
                 {EDUCATION.map((e) => (
                   <li key={e.qualification} className="border-b border-line py-5">
-                    <p className="m-0 font-manrope text-[16px] font-light leading-[1.5] text-ink/70">
+                    <p className="m-0 font-manrope text-[16px] font-normal leading-[1.5] text-ink-secondary">
                       {e.qualification}
                     </p>
                     <p className={`mt-2 ${LABEL}`}>{e.period}</p>
@@ -322,7 +322,7 @@ export default function ExperiencePage() {
               <ul className="m-0 mt-6 list-none border-t border-line p-0">
                 {CERTIFICATIONS.map((c) => (
                   <li key={c.name} className="border-b border-line py-5">
-                    <p className="m-0 font-manrope text-[16px] font-light leading-[1.5] text-ink/70">
+                    <p className="m-0 font-manrope text-[16px] font-normal leading-[1.5] text-ink-secondary">
                       {c.url ? (
                         <InlineLink href={c.url} external>
                           {c.name}

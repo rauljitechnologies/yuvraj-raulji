@@ -160,7 +160,7 @@ export default function ContactPage() {
                       {c.value}
                     </a>
                   </p>
-                  <p className="m-0 mt-4 max-w-[46ch] font-manrope text-[16px] font-light leading-[1.7] text-ink-muted">
+                  <p className="m-0 mt-4 max-w-[46ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                     {c.note}
                   </p>
                 </Rise>
@@ -170,7 +170,7 @@ export default function ContactPage() {
 
           <Rise delay={0.3} className="mt-block flex flex-wrap items-center gap-3 border-t border-line pt-8">
             <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 rounded-full bg-accent animate-yr-blink" />
-            <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.18em] text-ink/60">
+            <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.18em] text-ink-secondary">
               {CONTACT.location} · IST · GMT+5:30
             </span>
           </Rise>
@@ -193,15 +193,15 @@ export default function ContactPage() {
 
           <Rise className="grid gap-px border border-line bg-line lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
             <div className="flex min-w-0 flex-col gap-item bg-[var(--bg)] p-card">
-              <p className="m-0 max-w-[42ch] font-manrope text-[19px] font-light leading-[1.7] text-ground/65">
+              <p className="m-0 max-w-[42ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
                 The platform, what is in the way, and anything you have already tried. Three fields
                 are required and that is enough for a useful first reply.
               </p>
-              <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-light leading-[1.7] text-ground/55">
+              <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                 Nothing here is sold on. Messages go to one inbox, they are read by me, and an
                 enquiry that turns out to be a bad fit gets told so rather than quoted for.
               </p>
-              <p className="m-0 max-w-[42ch] font-manrope text-[15px] font-light leading-[1.7] text-ground/45">
+              <p className="m-0 max-w-[42ch] font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
                 No price is quoted from a form. The pricing page explains the engagement models
                 and why there is no rate card.
               </p>

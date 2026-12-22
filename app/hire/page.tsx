@@ -74,7 +74,7 @@ const accentLastLine = (lines: readonly string[]): readonly DisplayLine[] =>
 const LABEL =
   'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
-const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink-muted';
+const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 function Head({
   label,
@@ -155,7 +155,7 @@ export default function Hire() {
           <Head label="Direct answer" id="what-title" lines={[HIRE.quickAnswer.question]} />
           <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <Rise>
-              <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-light leading-[1.5] tracking-[-0.02em] text-ink/85">
+              <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-normal leading-[1.5] tracking-[-0.02em] text-ink/85">
                 {HIRE.quickAnswer.answer}
               </p>
             </Rise>
@@ -165,7 +165,7 @@ export default function Hire() {
                 {HIRE.quickAnswer.bestFor.map((b) => (
                   <li
                     key={b}
-                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-light leading-[1.65] text-ink/60"
+                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-normal leading-[1.65] text-ink-secondary"
                   >
                     <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/60" />
                     <span>{b}</span>
@@ -185,7 +185,7 @@ export default function Hire() {
         <Shell>
           <Head label="Before you ask" id="not-title" lines={HIRE.notThis.headline} />
           <Rise className="border-l-2 border-accent/60 py-2 pl-6 sm:pl-8">
-            <p className="m-0 max-w-[68ch] font-manrope text-[clamp(18px,1.8vw,23px)] font-light leading-[1.55] text-ink/85">
+            <p className="m-0 max-w-[68ch] font-manrope text-[clamp(18px,1.8vw,23px)] font-normal leading-[1.55] text-ink/85">
               {HIRE.notThis.body}
             </p>
           </Rise>
@@ -332,7 +332,7 @@ export default function Hire() {
                       {`Hire ${tech.name} expertise`}
                     </InlineLink>
                   </h3>
-                  <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                  <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                     {hire.usuallyMeans}
                   </p>
                 </Rise>

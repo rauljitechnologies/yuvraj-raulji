@@ -11,6 +11,7 @@ import { SERVICE_PAGES, servicePageHref } from './service-pages';
 import { SERVICES } from './services-hub';
 import { REMOTE } from './remote';
 import { RESUME } from './resume';
+import { PARTNER } from './technology-partner';
 import { MIGRATION } from './migration';
 import { POSTS } from './posts';
 import { TECHNOLOGIES, techHref } from './technology';
@@ -423,6 +424,16 @@ const CORE: ContentMapRow[] = [
     entities: CONSULTANT,
   },
   {
+    url: PARTNER.path,
+    pageType: 'Core',
+    primaryKeyword: PARTNER.primaryKeyword,
+    secondaryKeywords: PARTNER.secondaryKeywords,
+    searchIntent: PARTNER.searchIntent,
+    audience: PARTNER.audience,
+    purpose: PARTNER.purpose,
+    entities: PARTNER.entities,
+  },
+  {
     url: REMOTE.path,
     pageType: 'Employment',
     primaryKeyword: REMOTE.primaryKeyword,
@@ -586,6 +597,7 @@ export const INDEXABLE_ROUTES: readonly string[] = [
   '/agencies/',
   '/ecommerce-audit/',
   PRIVACY.path,
+  PARTNER.path,
   REMOTE.path,
   RESUME.path,
   SERVICES.path,

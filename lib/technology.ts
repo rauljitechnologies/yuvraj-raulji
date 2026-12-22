@@ -839,6 +839,11 @@ const AI_SEARCH: Technology = {
 
   related: [
     {
+      href: '/services/geo-aeo-optimization/',
+      label: 'GEO and AEO, as a service',
+      note: 'Crawler access, clear entities and passages an answer engine can quote.',
+    },
+    {
       href: '/services/generative-ai/',
       label: 'Generative AI integration, against the platform you are keeping',
       note: 'Retrieval-grounded answers and semantic search, scoped to where they earn their place.',
@@ -2374,6 +2379,11 @@ const AI_COMMERCE: Technology = {
 
   related: [
     {
+      href: '/services/rag-llm-applications/',
+      label: 'RAG and LLM applications',
+      note: 'Answers grounded in the catalogue, with the source attached.',
+    },
+    {
       href: '/services/ai-ecommerce-development/',
       label: 'AI eCommerce development',
       note: 'The build where the platform and the AI layer are one project.',
@@ -2687,6 +2697,11 @@ const AI_AUTOMATION: Technology = {
   ],
 
   related: [
+    {
+      href: '/services/ai-agents/',
+      label: 'AI agent development',
+      note: 'Scoped tools, approvals and limits, for steps a workflow cannot decide.',
+    },
     {
       href: '/services/workflow-automation/',
       label: 'Workflow automation as a scoped engagement',
@@ -3261,6 +3276,11 @@ const MIXPANEL: Technology = {
   ],
 
   related: [
+    {
+      href: '/services/analytics-tracking/',
+      label: 'GA4 and tracking implementation',
+      note: 'Campaign measurement and purchase accuracy, beside product analytics.',
+    },
     {
       href: '/services/api-integration/',
       label: 'The integration behind the server-side events',

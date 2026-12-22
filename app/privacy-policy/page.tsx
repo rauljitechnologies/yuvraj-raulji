@@ -87,7 +87,7 @@ export default function PrivacyPolicy() {
                 {c.body.map((para) => (
                   <p
                     key={para}
-                    className="m-0 mt-item font-manrope text-[17px] font-light leading-[1.7] text-ink/60"
+                    className="m-0 mt-item break-words font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary"
                   >
                     {para}
                   </p>
@@ -97,7 +97,7 @@ export default function PrivacyPolicy() {
                     {c.items.map((it) => (
                       <li
                         key={it}
-                        className="flex gap-3.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/60"
+                        className="flex gap-3.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
                       >
                         <span
                           aria-hidden="true"

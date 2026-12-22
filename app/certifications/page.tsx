@@ -123,10 +123,10 @@ export default function Certifications() {
                       aria-hidden="true"
                       className="block h-px w-full bg-accent/40 animate-yr-sweep origin-left"
                     />
-                    <p className="m-0 mt-item font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.2em] text-accent-bright">
+                    <p className="m-0 mt-item font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.2em] text-ink-secondary">
                       {f.completed}
                     </p>
-                    <p className="m-0 mt-tight font-manrope text-[14px] font-light leading-[1.6] text-ink-muted">
+                    <p className="m-0 mt-tight font-manrope text-[14px] font-normal leading-[1.6] text-ink-secondary">
                       Original certificate available on request.
                     </p>
                   </div>
@@ -149,7 +149,7 @@ export default function Certifications() {
                 lines={['Generative AI,', 'applied rather than admired.']}
               />
               <Rise delay={0.16}>
-                <p className="m-0 mt-head max-w-[58ch] font-manrope text-[18px] font-light leading-[1.7] text-ink/65">
+                <p className="m-0 mt-head max-w-[58ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
                   {f.body}
                 </p>
               </Rise>
@@ -177,7 +177,7 @@ export default function Certifications() {
                       <dt className="m-0 mt-2.5 font-manrope text-[16px] font-bold leading-[1.25] tracking-[-0.01em] text-ink">
                         {t.name}
                       </dt>
-                      <dd className="m-0 mt-2 font-manrope text-[14px] font-light leading-[1.6] text-ink-muted">
+                      <dd className="m-0 mt-2 font-manrope text-[14px] font-normal leading-[1.6] text-ink-secondary">
                         {t.body}
                       </dd>
                     </div>
@@ -188,7 +188,7 @@ export default function Certifications() {
               {/* The honest caveat about dates, stated rather than left for a
                   reader to work out from the timestamps. */}
               <Rise delay={0.32} className="mt-grid">
-                <p className="m-0 max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[15px] font-light leading-[1.7] text-ink-muted">
+                <p className="m-0 max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
                   {f.applied}
                 </p>
               </Rise>
@@ -204,7 +204,7 @@ export default function Certifications() {
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="all-title" lines={['Everything', 'on the record.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[54ch] font-manrope text-[16px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[54ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                 {CERTS.verificationNote}
               </p>
             </Rise>
@@ -219,7 +219,7 @@ export default function Certifications() {
                 className="grid items-baseline gap-x-8 gap-y-2 border-b border-line py-5 sm:grid-cols-[1fr_auto]"
               >
                 <div>
-                  <p className="m-0 font-manrope text-[clamp(17px,1.7vw,21px)] font-light leading-[1.35] text-ink">
+                  <p className="m-0 font-manrope text-[clamp(17px,1.7vw,21px)] font-normal leading-[1.35] text-ink">
                     {c.url ? (
                       <a
                         href={c.url}
@@ -264,7 +264,7 @@ export default function Certifications() {
                 <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.25] tracking-[-0.02em]">
                   {q.q}
                 </dt>
-                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                   {q.a}
                 </dd>
               </Rise>

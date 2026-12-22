@@ -137,7 +137,7 @@ export default async function ServiceDetail({ params }: Props) {
               <h3 className="m-0 mb-item max-w-[46ch] font-manrope text-h4 font-semibold leading-[1.3] tracking-[-0.02em]">
                 {service.quickAnswer.question}
               </h3>
-              <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-light leading-[1.7] text-ink/65">
+              <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
                 {service.quickAnswer.answer}
               </p>
             </Rise>
@@ -156,7 +156,7 @@ export default async function ServiceDetail({ params }: Props) {
                 {service.overview.map((para) => (
                   <p
                     key={para}
-                    className="m-0 mb-item max-w-[62ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/60"
+                    className="m-0 mb-item max-w-[62ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary"
                   >
                     {para}
                   </p>
@@ -172,13 +172,13 @@ export default async function ServiceDetail({ params }: Props) {
               */}
               <Rise delay={0.2} className="mt-grid">
                 <p className={LABEL}>What this page is not</p>
-                <p className="m-0 mt-tight max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[16px] font-light leading-[1.7] text-ink-muted">
+                <p className="m-0 mt-tight max-w-[58ch] border-l-2 border-accent/40 pl-5 font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                   {service.boundary.body}
                 </p>
                 <div className="mt-item">
                   <Link
                     href={service.boundary.link.href}
-                    className="font-manrope text-[15px] font-light text-accent-bright underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+                    className="font-manrope text-[15px] font-normal text-accent-bright underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
                   >
                     {service.boundary.link.label}
                   </Link>
@@ -188,6 +188,57 @@ export default async function ServiceDetail({ params }: Props) {
           </div>
         </Shell>
       </Section>
+
+      {/* ── 04b The table only this page carries ──────────────────────
+          Scrolls inside its own box on a phone, focusable so the keyboard
+          can reach the columns that are off screen. */}
+      {service.feature ? (
+        <Section id="guide" labelledBy="guide-title" className="yr-band">
+          <Shell>
+            <Marker label={service.feature.marker} />
+            <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
+              <Lines as="h2" id="guide-title" lines={service.feature.headline} />
+              <Rise delay={0.12}>
+                <p className="m-0 max-w-[52ch] font-body text-body text-ink-secondary">
+                  {service.feature.intro}
+                </p>
+              </Rise>
+            </div>
+            <div
+              role="region"
+              aria-labelledby="guide-title"
+              tabIndex={0}
+              className="overflow-x-auto border-t border-line"
+            >
+              <table className="w-full min-w-[640px] border-collapse text-left">
+                <thead>
+                  <tr>
+                    {service.feature.columns.map((c) => (
+                      <th key={c} scope="col" className={`${LABEL} border-b border-line py-4 pr-8`}>
+                        {c}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {service.feature.rows.map(([head, ...cells]) => (
+                    <tr key={head} className="border-b border-line align-top">
+                      <th scope="row" className="w-[28%] py-6 pr-8 font-heading text-h5 font-semibold text-ink">
+                        {head}
+                      </th>
+                      {cells.map((c) => (
+                        <td key={c} className="w-[36%] py-6 pr-8 font-body text-[16px] leading-[1.6] text-ink-secondary">
+                          {c}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Shell>
+        </Section>
+      ) : null}
 
       {/* ── 05 Challenges ─────────────────────────────────────────── */}
       <Section id="challenges" labelledBy="challenges-title">
@@ -203,7 +254,7 @@ export default async function ServiceDetail({ params }: Props) {
                 <h3 className="m-0 max-w-[36ch] font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                   {c.symptom}
                 </h3>
-                <p className="m-0 mt-item max-w-[48ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                <p className="m-0 mt-item max-w-[48ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                   {c.impact}
                 </p>
               </Rise>
@@ -230,7 +281,7 @@ export default async function ServiceDetail({ params }: Props) {
                 <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.25] tracking-[-0.02em]">
                   {s.name}
                 </dt>
-                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                   {s.body}
                 </dd>
               </Rise>
@@ -292,7 +343,7 @@ export default async function ServiceDetail({ params }: Props) {
                   <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
                     {step.title}
                   </h3>
-                  <p className="m-0 mt-tight max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                  <p className="m-0 mt-tight max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                     {step.body}
                   </p>
                 </div>
@@ -321,7 +372,7 @@ export default async function ServiceDetail({ params }: Props) {
                     <h3 className="m-0 mt-item font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent-bright">
                       {w.name}
                     </h3>
-                    <p className="m-0 mt-tight max-w-[44ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                    <p className="m-0 mt-tight max-w-[44ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                       {w.summary}
                     </p>
                     <ul className="m-0 mt-auto flex list-none flex-wrap gap-2 p-0 pt-item">
@@ -356,7 +407,7 @@ export default async function ServiceDetail({ params }: Props) {
                 <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.25] tracking-[-0.02em]">
                   {f.q}
                 </dt>
-                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                   {f.a}
                 </dd>
               </Rise>
@@ -395,10 +446,10 @@ export default async function ServiceDetail({ params }: Props) {
                   {/* Guarded for the same reason the platform template guards
                       it: `note` is optional on ServiceAnchor, and an anchor
                       without one should render no paragraph rather than an
-                      empty one. All seventeen pages carry a note on every
+                      empty one. Every page carries a note on each
                       link today. */}
                   {r.note ? (
-                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                       {r.note}
                     </p>
                   ) : null}
@@ -415,7 +466,7 @@ export default async function ServiceDetail({ params }: Props) {
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-2">
             <Lines as="h2" id="start-title" lines={service.finalHeadline} />
             <Rise delay={0.14}>
-              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/60">
+              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 Describe what is in front of you and you get a written scope and a figure, usually
                 within a few days of a short call. No charge for either.
               </p>

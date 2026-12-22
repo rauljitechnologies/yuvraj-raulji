@@ -8,6 +8,12 @@ import { EASE_OUT, viewportOnce } from '../../lib/motion';
  * Motion used by the homepage and by every interior page's body. Transform and
  * opacity only, every component reduced-motion aware.
  *
+ * Reduced motion changes the DURATION and never the end state. The server
+ * cannot know the preference, so it always serialises the full `initial`
+ * transform; a reduced branch that animated only opacity left that transform
+ * in place, and every heading here stayed parked below its own clip mask for
+ * exactly the readers who had asked for less movement.
+ *
  * There is no scroll hijacking anywhere: nothing here reads the wheel, and the
  * only scroll-linked value is the hero parallax offset. The rest is
  * `whileInView`, which is an IntersectionObserver.
@@ -106,6 +112,15 @@ export function Lines({
 }) {
   const reduced = useReducedMotion();
 
+  /* A section heading turns on its last line, in the serif: the homepage's
+     "Selected work." A headline that marks its own accent keeps it, and a
+     one-line heading has nothing to turn. */
+  const marked = lines.some((l) => typeof l !== 'string' && l.accent);
+  const isAccent = (line: DisplayLine, i: number) =>
+    marked
+      ? typeof line !== 'string' && Boolean(line.accent)
+      : size === '2' && lines.length > 1 && i === lines.length - 1;
+
   /* The CSS path. No motion component, so nothing here depends on the bundle.
      The per-line stagger is the same 0.09s the motion path uses, applied as an
      animation delay instead of a transition delay. */
@@ -118,7 +133,7 @@ export function Lines({
       >
         {lines.map((line, i) => {
           const text = lineText(line);
-          const accent = typeof line !== 'string' && line.accent;
+          const accent = isAccent(line, i);
           const strong = i >= (strongFrom ?? lines.length - 1);
           return (
             <span key={text} aria-hidden="true" className="yr-linemask">
@@ -146,7 +161,7 @@ export function Lines({
     >
       {lines.map((line, i) => {
         const text = lineText(line);
-        const accent = typeof line !== 'string' && line.accent;
+        const accent = isAccent(line, i);
         const strong = i >= (strongFrom ?? lines.length - 1);
         return (
           <span key={text} aria-hidden="true" className="yr-linemask">
@@ -154,8 +169,8 @@ export function Lines({
               className={`yr-rv block ${strong ? 'yr-display__strong' : 'yr-display__soft'} ${
                 accent ? 'yr-display__accent' : ''
               }`}
-              initial={reduced ? { opacity: 0 } : { y: '105%', opacity: 0 }}
-              whileInView={reduced ? { opacity: 1 } : { y: '0%', opacity: 1 }}
+              initial={{ y: '105%', opacity: 0 }}
+              whileInView={{ y: '0%', opacity: 1 }}
               viewport={viewportOnce}
               transition={
                 reduced
@@ -204,8 +219,8 @@ export function Rise({
   return (
     <M
       className={`yr-rv ${className}`}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y }}
-      whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={viewportOnce}
       transition={reduced ? { duration: 0.01 } : { duration: 0.62, ease: EASE_OUT, delay }}
     >
@@ -225,8 +240,8 @@ export function DrawRule({ className = '', delay = 0 }: { className?: string; de
     <motion.span
       aria-hidden="true"
       className={`yr-rv block h-px w-full origin-left bg-[var(--rule)] ${className}`}
-      initial={reduced ? { opacity: 1 } : { scaleX: 0 }}
-      whileInView={reduced ? { opacity: 1 } : { scaleX: 1 }}
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
       viewport={viewportOnce}
       transition={reduced ? { duration: 0.01 } : { duration: 1, ease: EASE_OUT, delay }}
     />

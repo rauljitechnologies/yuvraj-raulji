@@ -55,7 +55,7 @@ export type Tone = 'dark' | 'paper';
    and on the dark sections they are the off-white. */
 const TONE = {
   dark: {
-    label: 'text-ink/70',
+    label: 'text-ink-secondary',
     rule: 'border-ink/15',
     ruleHover: 'hover:border-ink/30',
     surface: 'bg-ink/5',
@@ -135,7 +135,7 @@ function labelClass(tone: Tone) {
  */
 function fieldClass(tone: Tone, invalid: boolean) {
   const t = TONE[tone];
-  return `w-full min-w-0 appearance-none rounded-lg border px-3.5 py-3 font-manrope text-[17px] font-light leading-[1.4] outline-none transition-[border-color,box-shadow,background-color] duration-200 ${
+  return `w-full min-w-0 appearance-none rounded-lg border px-3.5 py-3 font-manrope text-[17px] font-normal leading-[1.4] outline-none transition-[border-color,box-shadow,background-color] duration-200 ${
     t.text
   } ${t.surface} ${t.placeholder} ${
     invalid

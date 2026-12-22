@@ -91,7 +91,7 @@ const LABEL =
   'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-faint';
 
 /* One body size, so eight sections cannot drift into eight body sizes. */
-const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink-muted';
+const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 function Head({
   label,
@@ -232,7 +232,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                 {pillar.signals.map((sig) => (
                   <li
                     key={sig}
-                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-light leading-[1.65] text-ink/60"
+                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-normal leading-[1.65] text-ink-secondary"
                   >
                     {/* A rule, not a bullet: the same mark the homepage uses
                         for the points inside a timeline entry. */}
@@ -246,7 +246,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
             <Rise delay={0.12} className="flex flex-col">
               <p className={`${LABEL} text-accent-bright`}>And when it is the wrong call</p>
               <div className="mt-6 border border-line bg-surface p-6 sm:p-8">
-                <p className="m-0 font-manrope text-[clamp(19px,2vw,26px)] font-light leading-[1.35] tracking-[-0.025em] text-ink/85">
+                <p className="m-0 font-manrope text-[clamp(19px,2vw,26px)] font-normal leading-[1.35] tracking-[-0.025em] text-ink/85">
                   {pillar.wrong}
                 </p>
               </div>
@@ -345,7 +345,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                           {w.name}
                         </a>
                       </h3>
-                      <p className="m-0 mt-4 font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                      <p className="m-0 mt-4 font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                         {w.summary}
                       </p>
                       {w.outcome ? (
@@ -383,7 +383,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                       <h3 className="m-0 max-w-[30ch] font-manrope text-h3 font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
                         {p.title}
                       </h3>
-                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                         {p.excerpt}
                       </p>
                       <p className={`${LABEL} self-center whitespace-nowrap`}>{p.readTime}</p>
@@ -420,7 +420,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                     </InlineLink>
                   </h3>
                   {r.note ? (
-                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                       {r.note}
                     </p>
                   ) : null}

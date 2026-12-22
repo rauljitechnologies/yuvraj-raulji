@@ -89,7 +89,7 @@ export const PRICING = {
 
   title: 'Pricing & Engagement Models | Yuvraj Raulji',
   description:
-    'Hourly development from $15/hour, dedicated monthly engagements from $1,850/month, and fixed-price eCommerce builds from $1,850. Magento, Shopify, Next.js and generative AI.',
+    'Development from $15/hour, monthly engagements from $1,850/month and fixed-price eCommerce builds from $1,850. Magento, Shopify, Next.js and AI.',
 
   primaryKeyword: 'ecommerce development engagement models',
   secondaryKeywords: [

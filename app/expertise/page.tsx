@@ -244,7 +244,7 @@ export default function ExpertiseHub() {
               lines={['Seven categories,', { text: 'and what is in them.', accent: true }]}
             />
             <Rv delay={0.18}>
-              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 What the work in each category actually consists of, which platforms it is done
                 on, and where it sits in the record.
               </p>
@@ -323,7 +323,7 @@ export default function ExpertiseHub() {
               ]}
             />
             <Rv delay={0.18}>
-              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 {EXPERTISE_HUB.body}
               </p>
             </Rv>
@@ -358,7 +358,7 @@ export default function ExpertiseHub() {
               lines={['Decisions before code.', 'Ownership after launch.']}
             />
             <Rv delay={0.18}>
-              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 Three shapes of engagement for a team that needs one accountable owner rather
                 than a handoff between vendors.
               </p>

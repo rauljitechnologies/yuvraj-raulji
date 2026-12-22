@@ -48,6 +48,7 @@ import { SHOPIFY_SERVICES } from './services/shopify';
 import { WOOCOMMERCE_SERVICES } from './services/woocommerce';
 import { WORDPRESS_SERVICES } from './services/wordpress';
 import { PILLARS, pillarHref } from './expertise';
+import { PARTNER } from './technology-partner';
 import { SERVICE_PAGES, servicePageHref } from './service-pages';
 import { TECHNOLOGIES, TECHNOLOGIES_BY_SLUG, techHref } from './technology';
 
@@ -245,6 +246,8 @@ const KNOWN_ROUTES = new Set<string>([
      lib/site.ts, which reads the posts. Importing them here to recover three
      strings would pull that whole graph into this file's load order. */
   '/pricing/',
+  '/privacy-policy/',
+  '/insights/',
   '/certifications/',
   '/remote-collaboration/',
   ...TECHNOLOGIES.map((t) => techHref(t.slug)),
@@ -252,7 +255,7 @@ const KNOWN_ROUTES = new Set<string>([
   ...Object.keys(POSTS).map((slug) => `/insights/${slug}/`),
   ...CASES.map((c) => `/work/${c.id}/`),
   ...ALL_PLATFORM_SERVICES.map((s) => serviceHref(s.platform, s.slug)),
-  /* The services hub and the seventeen build pages under it. These were absent
+  /* The services hub and the build pages under it. These were absent
      from this set until the spokes started linking down into them, which is
      the reciprocal of a link that already ran the other way: every build page
      carries a `boundary` pointing up at the platform page it sits beside, and
@@ -261,6 +264,7 @@ const KNOWN_ROUTES = new Set<string>([
      the constant from it would close a cycle for the sake of eleven
      characters. */
   '/services/',
+  PARTNER.path,
   ...SERVICE_PAGES.map((sp) => servicePageHref(sp.slug)),
 ]);
 
@@ -279,7 +283,7 @@ for (const service of ALL_PLATFORM_SERVICES) {
 }
 
 /**
- * The same check, for the seventeen build pages under /services/.
+ * The same check, for the build pages under /services/.
  *
  * It lives here rather than in lib/service-pages.ts because this is the file
  * that holds the route set, and the set cannot move the other way: this module

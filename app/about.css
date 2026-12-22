@@ -156,7 +156,7 @@
   max-width: 66ch;
   color: var(--text-muted);
   font-size: var(--fs-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
 }
 
@@ -308,12 +308,14 @@
 
 .yr-tl-live .yr-tl-row {
   --text: var(--off-white);
+  --text-secondary: #c9c9d1;
   --text-muted: var(--ink-muted);
   --text-faint: rgb(var(--off-white-rgb) / 0.58);
   --border: var(--ink-line);
   --accent-bright: var(--primary-bright);
 
   padding: clamp(22px, 2.6vw, 32px) clamp(20px, 2.4vw, 32px);
+  border-radius: var(--r-card);
   background: var(--ink);
   color: var(--text);
 }
@@ -363,4 +365,10 @@
    16.62:1 on the ivory ground, up from 12.6:1. */
 .yr-about .yr-display--1 .yr-display__soft {
   color: var(--text);
+}
+
+/* The portrait's floating card hangs past the frame, as it does on the
+   homepage, whose hero clips it. Without this it widens the page. */
+.yr-about > .yr-section--open {
+  overflow: hidden;
 }

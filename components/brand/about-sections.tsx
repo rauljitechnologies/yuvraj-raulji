@@ -1,4 +1,5 @@
 import {
+  ABOUT_ENTITY,
   ABOUT_HERO,
   BELIEFS,
   BELIEFS_INTRO,
@@ -9,7 +10,6 @@ import {
   PROCESS,
   PROCESS_INTRO,
 } from '../../lib/about';
-import { Eager } from '../homepage-sections/rv';
 import { Lines, Rise } from '../homepage/motion';
 import { InlineLink, Marker, Section, Shell } from '../homepage/primitives';
 
@@ -52,7 +52,7 @@ import { InlineLink, Marker, Section, Shell } from '../homepage/primitives';
  */
 
 /* Shared with every section header below, so the six agree by construction. */
-const SUPPORT = 'm-0 max-w-[520px] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted';
+const SUPPORT = 'm-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 /* ═══════════════════════════════════════════════════════════════
    THE OPENING
@@ -70,77 +70,41 @@ export function Opening() {
   return (
     <Section id="opening" labelledBy="opening-title">
       <Shell>
-        {/* `decorative`: the heading below is this same string, so without it a
-            screen reader announces the section name twice. */}
-        <Marker label="The short version" decorative />
-        <h2 id="opening-title" className="sr-only">
-          The short version
-        </h2>
-        {/*
-          `Eager`, not `Rise`: this section sits directly under the hero, so on
-          a tall phone its first paragraph is inside the opening viewport and
-          is the largest text on screen. Measured on a throttled mobile profile
-          it was the Largest Contentful Paint for /about/ at 4.1s, because a
-          `Rise` ships `opacity:0` and waits for hydration. Revealed from CSS
-          it paints with the document. Same reasoning as the hero; the note is
-          in components/chrome/page.tsx.
-        */}
-        {/*
-          ── The photograph, and why it is here rather than in the hero ─────
+        <Marker label="The short version" />
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
+          <div>
+            <Lines as="h2" id="opening-title" lines={ABOUT_ENTITY.headline} />
+            <Rise delay={0.1}>
+              <p className="m-0 mt-8 max-w-[46ch] font-heading text-h4 font-medium leading-[1.5] text-ink">
+                {ABOUT_ENTITY.definition}
+              </p>
+              <p className="m-0 mt-8 max-w-[58ch] border-l-2 border-accent/60 pl-6 font-body text-body text-ink-secondary">
+                {ABOUT_HERO.record}
+              </p>
+            </Rise>
+          </div>
 
-          The brief asks this page to carry a real personal photograph, and
-          it had none: nine sections about a person, no person. The homepage
-          hero is the right place for the portrait to ARRIVE, and this is the
-          right place for it to be looked at — a reader on /about/ has
-          already chosen to find out who this is.
-
-          It sits in the second column of the opening statement rather than
-          in its own band, so the first thing read on the page is still a
-          sentence, and the face is beside it rather than in front of it.
-
-          Same asset and same masks as the hero: the cutout's field is within
-          a step of the ground, so both axes are dissolved and he stands on
-          the page. No plate, no frame, no rounded container.
-        */}
-        <div className="yr-about-open">
-          <Eager className="yr-about-open-say">
-            <p className="m-0 max-w-[30ch] font-manrope text-[clamp(21px,2.2vw,30px)] font-light leading-[1.35] tracking-[-0.03em] text-ink/85">
-              {ABOUT_HERO.opening}
-            </p>
-          </Eager>
-
-          <Eager delay={0.16} className="yr-about-open-fig">
-            <picture>
-              <source
-                type="image/avif"
-                sizes="(min-width: 1024px) min(34vw, 420px), (min-width: 640px) 50vw, 100vw"
-                srcSet="/assets/home/yr-portrait-480.avif 480w, /assets/home/yr-portrait-720.avif 720w, /assets/home/yr-portrait-1040.avif 1040w"
-              />
-              <source
-                type="image/webp"
-                sizes="(min-width: 1024px) min(34vw, 420px), (min-width: 640px) 50vw, 100vw"
-                srcSet="/assets/home/yr-portrait-480.webp 480w, /assets/home/yr-portrait-720.webp 720w, /assets/home/yr-portrait-1040.webp 1040w"
-              />
-              {/* Described rather than empty, unlike the homepage's: there
-                  the man's name is the h1 two inches away, and here the
-                  nearest text is a sentence about his work. */}
-              <img
-                className="yr-portrait"
-                src="/assets/home/yr-portrait-720.webp"
-                alt="Yuvraj Raulji, photographed in a dark suit against a black field."
-                width={720}
-                height={1008}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </Eager>
-
-          <Eager delay={0.24} className="yr-about-open-rec">
-            <p className="m-0 max-w-[52ch] border-l border-accent/60 pl-6 font-manrope text-[16px] font-light leading-[1.75] text-ink-muted">
-              {ABOUT_HERO.record}
-            </p>
-          </Eager>
+          {/* A <dl>: four labels and their values. One link each, because
+              every row is a subject another page carries at length. */}
+          <dl className="m-0 grid gap-px border border-line bg-line sm:grid-cols-2">
+            {ABOUT_ENTITY.facts.map((f, i) => (
+              <Rise
+                key={f.label}
+                delay={0.08 + i * 0.05}
+                className="flex h-full flex-col bg-[var(--bg)] p-6"
+              >
+                <dt className="m-0 font-mono text-eyebrow font-medium uppercase text-accent-bright">
+                  {f.label}
+                </dt>
+                <dd className="m-0 mt-4 flex grow flex-col font-body text-[16px] leading-[1.6] text-ink">
+                  {f.value}
+                  <span className="mt-auto pt-6 text-small">
+                    <InlineLink href={f.href}>{f.link}</InlineLink>
+                  </span>
+                </dd>
+              </Rise>
+            ))}
+          </dl>
         </div>
       </Shell>
     </Section>
@@ -297,7 +261,7 @@ export function Beliefs() {
                 <h3 className="m-0 mt-6 max-w-[26ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
                   {b.claim}
                 </h3>
-                <p className="m-0 mt-4 max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink-muted">
+                <p className="m-0 mt-4 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                   {b.because}
                 </p>
               </Rise>
@@ -360,7 +324,7 @@ export function Focus() {
                     {f.label}
                   </InlineLink>
                 </h3>
-                <p className="m-0 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.75] text-ink/60">
+                <p className="m-0 max-w-[68ch] font-manrope text-[17px] font-normal leading-[1.75] text-ink-secondary">
                   {f.body}
                 </p>
               </Rise>
@@ -408,9 +372,9 @@ export function Process() {
                   {step.num}
                 </span>
                 <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
-                  {step.verb} <span className="font-light text-ink-muted">{step.object}</span>
+                  {step.verb} <span className="font-normal text-ink-muted">{step.object}</span>
                 </h3>
-                <p className="m-0 max-w-[68ch] font-manrope text-[17px] font-light leading-[1.75] text-ink/60">
+                <p className="m-0 max-w-[68ch] font-manrope text-[17px] font-normal leading-[1.75] text-ink-secondary">
                   {step.body}
                 </p>
               </Rise>
@@ -454,7 +418,7 @@ export function Personal() {
               <dt className="m-0 font-manrope text-[19px] font-semibold leading-[1.2] tracking-[-0.02em]">
                 {f.label}
               </dt>
-              <dd className="m-0 mt-4 font-manrope text-[16px] font-light leading-[1.7] text-ink-muted">
+              <dd className="m-0 mt-4 font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                 {f.body}
               </dd>
             </Rise>

@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
 };
 
-const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink/60';
+const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 function Cell({ title, body }: { title: string; body: string }) {
   return (
@@ -99,7 +99,7 @@ export default function EcommerceAudit() {
             />
           </div>
           <Rise>
-            <p className="m-0 max-w-[68ch] font-manrope text-[19px] font-light leading-[1.7] text-ink/70">
+            <p className="m-0 max-w-[68ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
               {AUDIT.quickAnswer.answer}
             </p>
           </Rise>

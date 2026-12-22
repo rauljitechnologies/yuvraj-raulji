@@ -43,7 +43,7 @@ import { Rise } from '../homepage/motion';
  */
 
 const dt = 'font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
-const dd = 'm-0 mt-2.5 font-manrope text-[15px] font-light leading-[1.6] text-ink-muted';
+const dd = 'm-0 mt-2.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary';
 
 export function WorkCases() {
   const [active, setActive] = useState<WorkFilter>('all');
@@ -92,7 +92,7 @@ export function WorkCases() {
           to fill the gap is the single thing this site does not do. */}
       {shown.length === 0 ? (
         <div className="mt-block border border-ink/10 bg-surface p-8 sm:p-10">
-          <p className="m-0 max-w-[34ch] font-manrope text-[clamp(20px,2.2vw,28px)] font-light leading-[1.25] tracking-[-0.02em] text-ink/80">
+          <p className="m-0 max-w-[34ch] font-manrope text-[clamp(20px,2.2vw,28px)] font-normal leading-[1.25] tracking-[-0.02em] text-ink/80">
             Nothing published here yet.{' '}
             <span className="text-ink-muted">
               When an engagement in this discipline has a measured outcome, it appears on this page
@@ -131,7 +131,7 @@ export function WorkCases() {
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute right-6 top-6 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-ink/60"
+                  className="absolute right-6 top-6 font-mono text-eyebrow font-medium leading-none tracking-[0.2em] text-ink-secondary"
                 >
                   {c.num}
                 </span>
@@ -174,7 +174,7 @@ export function WorkCases() {
                       {c.technology.map((t) => (
                         <span
                           key={t}
-                          className="inline-flex items-center border border-ink/15 px-2.5 py-1.5 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.16em] text-ink/60"
+                          className="inline-flex items-center border border-ink/15 px-2.5 py-1.5 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.16em] text-ink-secondary"
                         >
                           {t}
                         </span>

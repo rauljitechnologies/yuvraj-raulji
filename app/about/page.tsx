@@ -8,6 +8,7 @@ import {
   Process,
 } from '../../components/brand/about-sections';
 import { Page, PageHero } from '../../components/chrome/page';
+import { PortraitFrame } from '../../components/chrome/portrait-frame';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Btn } from '../../components/homepage/primitives';
 import { Certification, TechnologyPosition, WhyWorkWithMe } from '../../components/relocated';
@@ -89,9 +90,6 @@ export default function About() {
        is a global stylesheet like every other file in app/ and a bare
        `.yr-display__soft` rule in it would repaint the whole site. */
     <Page schema={brandAboutSchema(crumbs)} active="About" scope="yr-about">
-      {/* `lede`, not `opening`. The Opening section below renders `opening`,
-          so passing it here printed the same sentence twice on the page,
-          three lines apart in the HTML. See the note in lib/about.ts. */}
       <PageHero
         chip={
           <p className="yr-avail">
@@ -102,6 +100,7 @@ export default function About() {
         lines={ABOUT_HERO.headline}
         lede={ABOUT_HERO.lede}
         crumbs={crumbs}
+        aside={<PortraitFrame />}
       >
         {/*
           The two calls to action this hero had none of.
@@ -124,7 +123,7 @@ export default function About() {
           still at the top of an About page wants the evidence before the
           chronology.
         */}
-        <ContactButton>Start a conversation</ContactButton>
+        <ContactButton>Work with Yuvraj</ContactButton>
         <Btn href="/work/" variant="ghost">
           See the work
         </Btn>

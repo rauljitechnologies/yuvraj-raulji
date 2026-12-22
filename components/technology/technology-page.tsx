@@ -106,7 +106,7 @@ const LABEL =
   'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
 /* One body size, so fourteen sections cannot drift into fourteen body sizes. */
-const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink-muted';
+const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 function Head({
   label,
@@ -201,7 +201,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
           <Head label="Quick answer" id="what-title" lines={['What is', `${tech.name}?`]} />
           <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <Rise>
-              <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-light leading-[1.5] tracking-[-0.02em] text-ink/85">
+              <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-normal leading-[1.5] tracking-[-0.02em] text-ink/85">
                 {tech.quickAnswer.answer}
               </p>
             </Rise>
@@ -211,7 +211,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                 {tech.quickAnswer.bestFor.map((b) => (
                   <li
                     key={b}
-                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-light leading-[1.65] text-ink/60"
+                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-normal leading-[1.65] text-ink-secondary"
                   >
                     <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/60" />
                     <span>{b}</span>
@@ -251,7 +251,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                         {svc.label}
                       </InlineLink>
                     </h3>
-                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                       {svc.quickAnswer.bestFor[0]}, and the decisions underneath it.
                     </p>
                   </Rise>
@@ -293,7 +293,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                   <p className={`m-0 max-w-[52ch] ${BODY}`}>{p.body}</p>
                   <div>
                     <p className={`${LABEL} mb-3 block text-accent-bright`}>Opportunity</p>
-                    <p className="m-0 max-w-[52ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/65">
+                    <p className="m-0 max-w-[52ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                       {p.opportunity}
                     </p>
                   </div>
@@ -384,7 +384,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="flex gap-4 border-t border-line py-3 font-manrope text-[15px] font-light leading-[1.6] text-ink-muted"
+                        className="flex gap-4 border-t border-line py-3 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
                       >
                         <span
                           aria-hidden="true"
@@ -446,7 +446,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                     ))}
                     <div className="sm:col-span-2">
                       <dt className={`${LABEL} text-accent-bright`}>What it will not do</dt>
-                      <dd className="m-0 mt-3 max-w-[74ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/70">
+                      <dd className="m-0 mt-3 max-w-[74ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                         {a.limit}
                       </dd>
                     </div>
@@ -517,7 +517,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                 {tech.fit.goodFit.map((g) => (
                   <li
                     key={g}
-                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-light leading-[1.65] text-ink/60"
+                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-normal leading-[1.65] text-ink-secondary"
                   >
                     <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/60" />
                     <span>{g}</span>
@@ -531,7 +531,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                 {tech.fit.thinkTwice.map((t) => (
                   <li
                     key={t}
-                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-light leading-[1.65] text-ink/60"
+                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-normal leading-[1.65] text-ink-secondary"
                   >
                     <span
                       aria-hidden="true"
@@ -573,7 +573,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                       key={c}
                       scope="col"
                       className={`py-5 pr-6 align-bottom font-manrope text-[17px] font-semibold tracking-[-0.02em] ${
-                        i === 0 ? 'text-accent-bright' : 'text-ink/70'
+                        i === 0 ? 'text-accent-bright' : 'text-ink-secondary'
                       }`}
                     >
                       {c}
@@ -586,14 +586,14 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                   <tr key={row.criterion} className="border-b border-line">
                     <th
                       scope="row"
-                      className="py-5 pr-6 align-top font-manrope text-[15px] font-medium leading-[1.5] text-ink/75"
+                      className="py-5 pr-6 align-top font-manrope text-[15px] font-medium leading-[1.5] text-ink-secondary"
                     >
                       {row.criterion}
                     </th>
                     {row.cells.map((cell, i) => (
                       <td
                         key={row.criterion + String(i)}
-                        className={`py-5 pr-6 align-top font-manrope text-[15px] font-light leading-[1.6] ${
+                        className={`py-5 pr-6 align-top font-manrope text-[15px] font-normal leading-[1.6] ${
                           i === 0 ? 'text-ink/80' : 'text-ink-muted'
                         }`}
                       >
@@ -665,7 +665,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                           {w.name}
                         </a>
                       </h3>
-                      <p className="m-0 mt-4 font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                      <p className="m-0 mt-4 font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                         {w.summary}
                       </p>
                       <p className="m-0 mt-6 flex flex-wrap gap-2">
@@ -726,7 +726,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                   {o.context ? (
                     <div className="mt-auto pt-6">
                       <p className={`${LABEL} mb-2 block`}>Where this came from</p>
-                      <p className="m-0 font-manrope text-[14px] font-light leading-[1.6] text-ink-muted">
+                      <p className="m-0 font-manrope text-[14px] font-normal leading-[1.6] text-ink-secondary">
                         {o.context}
                       </p>
                     </div>
@@ -790,7 +790,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
             <Head label="Working together" id="hire-title" lines={hire.headline} />
             <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
               <Rise>
-                <p className="m-0 max-w-[62ch] font-manrope text-[clamp(18px,1.8vw,23px)] font-light leading-[1.55] tracking-[-0.02em] text-ink/85">
+                <p className="m-0 max-w-[62ch] font-manrope text-[clamp(18px,1.8vw,23px)] font-normal leading-[1.55] tracking-[-0.02em] text-ink/85">
                   {hire.body}
                 </p>
                 <p className={`m-0 mt-6 max-w-[62ch] ${BODY}`}>{hire.usuallyMeans}</p>
@@ -839,7 +839,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                     </InlineLink>
                   </h3>
                   {r.note ? (
-                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                       {r.note}
                     </p>
                   ) : null}
@@ -861,7 +861,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
                       <h4 className="m-0 max-w-[30ch] font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
                         {p.title}
                       </h4>
-                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                         {p.excerpt}
                       </p>
                       <p className={`${LABEL} self-center whitespace-nowrap`}>{p.readTime}</p>

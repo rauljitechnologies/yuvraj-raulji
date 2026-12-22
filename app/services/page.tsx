@@ -6,7 +6,7 @@ import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
 import { Btn, Marker, Section, Shell, Tag } from '../../components/homepage/primitives';
 import { servicesHubSchema, type Crumb } from '../../lib/schema';
-import { SERVICE_COUNT_WORD_CAP, SERVICE_PAGES, servicePageHref } from '../../lib/service-pages';
+import { SERVICE_COUNT_WORD_CAP, SERVICE_PAGE_GROUPS, servicePageHref } from '../../lib/service-pages';
 import { ALL_TECH_LINKS, SERVICES } from '../../lib/services-hub';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import { TECHNOLOGIES_BY_SLUG } from '../../lib/technology';
@@ -85,7 +85,7 @@ export default function Services() {
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.4fr]">
             <Lines as="h2" id="everything-title" lines={['Everything,', 'in one answer.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-light leading-[1.7] text-ink/65">
+              <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
                 {SERVICES.quickAnswer.answer}
               </p>
             </Rise>
@@ -107,30 +107,32 @@ export default function Services() {
               lines={[`${SERVICE_COUNT_WORD_CAP} services,`, 'each its own page.']}
             />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 Each page carries the problems it solves, what gets built, the technologies, the
                 delivery process and the questions that come up. Each also says what it is not.
               </p>
             </Rise>
           </div>
 
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
-            {SERVICE_PAGES.map((sp, i) => (
-              <Rise key={sp.slug} as="li" delay={Math.min(i, 6) * 0.04} className="bg-[var(--bg)]">
-                <Link href={servicePageHref(sp.slug)} className="group flex h-full flex-col p-card">
-                  <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-accent-bright">
-                    {sp.eyebrow}
-                  </span>
-                  <h3 className="m-0 mt-item max-w-[22ch] font-manrope text-h3 font-semibold leading-[1.2] tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent-bright">
-                    {sp.label}
-                  </h3>
-                  <p className="m-0 mt-tight max-w-[44ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
-                    {sp.lede}
-                  </p>
-                </Link>
-              </Rise>
-            ))}
-          </ul>
+          {SERVICE_PAGE_GROUPS.map((group) => (
+            <div key={group.name} className="mb-16 last:mb-0">
+              <h3 className="m-0 mb-6 font-heading text-h3 font-semibold text-ink">{group.name}</h3>
+              <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
+                {group.pages.map((sp, i) => (
+                  <Rise key={sp.slug} as="li" delay={Math.min(i, 6) * 0.04} className="bg-[var(--bg)]">
+                    <Link href={servicePageHref(sp.slug)} className="group flex h-full flex-col p-card">
+                      <h4 className="m-0 max-w-[22ch] font-heading text-h4 font-semibold transition-colors duration-200 group-hover:text-accent-bright">
+                        {sp.label}
+                      </h4>
+                      <p className="m-0 mt-tight max-w-[44ch] font-body text-[15px] leading-[1.65] text-ink-secondary">
+                        {sp.lede}
+                      </p>
+                    </Link>
+                  </Rise>
+                ))}
+              </ul>
+            </div>
+          ))}
         </Shell>
       </Section>
 
@@ -160,7 +162,7 @@ export default function Services() {
                     <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
                       {g.name}
                     </h3>
-                    <p className="m-0 mt-item max-w-[62ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/60">
+                    <p className="m-0 mt-item max-w-[62ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                       {g.body}
                     </p>
 
@@ -171,7 +173,7 @@ export default function Services() {
                           {g.capabilities.map((c) => (
                             <li
                               key={c}
-                              className="flex gap-3.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/60"
+                              className="flex gap-3.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
                             >
                               <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
                               <span>{c}</span>
@@ -193,7 +195,7 @@ export default function Services() {
                               <li key={slug}>
                                 <Link
                                   href={`/${slug}/`}
-                                  className="font-manrope text-[15px] font-light leading-[1.5] text-accent-bright underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                                  className="font-manrope text-[15px] font-normal leading-[1.5] text-accent-bright underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
                                 >
                                   {tech.label}
                                 </Link>
@@ -218,7 +220,7 @@ export default function Services() {
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="index-title" lines={['The full index,', 'platform by platform.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 Eleven platform pages, and the individual services under each. If you already know
                 what you need, it is faster to go straight there.
               </p>
@@ -247,7 +249,7 @@ export default function Services() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="m-0 mt-item font-manrope text-[14px] font-light leading-[1.6] text-ink/40">
+                  <p className="m-0 mt-item font-manrope text-[14px] font-normal leading-[1.6] text-ink-secondary">
                     One page, no sub-services.
                   </p>
                 )}
@@ -262,8 +264,8 @@ export default function Services() {
         The four capability areas, relocated from the homepage in redesign v2.
 
         The brief sends the homepage's "full services list" here, and this page
-        already carries it twice over: `#service-pages` is the seventeen service
-        pages and `#index` is the full platform-by-platform index. What it did
+        already carries it twice over: `#service-pages` is every service
+        page, grouped, and `#index` is the full platform-by-platform index. What it did
         not have is the layer above those, which is what the homepage's
         Capabilities section was: four areas, each with the sentence saying what
         it is for in the client's terms and the six or seven named capabilities
@@ -279,7 +281,7 @@ export default function Services() {
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.4fr]">
             <Lines as="h2" id="engagement-title" lines={['How the work', 'is bought.']} />
             <Rise delay={0.12}>
-              <p className="m-0 max-w-[62ch] font-manrope text-[18px] font-light leading-[1.7] text-ink/65">
+              <p className="m-0 max-w-[62ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
                 {SERVICES.engagement}
               </p>
               <div className="mt-block">
@@ -309,7 +311,7 @@ export default function Services() {
                 <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.25] tracking-[-0.02em]">
                   {f.q}
                 </dt>
-                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                   {f.a}
                 </dd>
               </Rise>
@@ -324,7 +326,7 @@ export default function Services() {
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-2">
             <Lines as="h2" id="start-title" lines={SERVICES.finalHeadline} />
             <Rise delay={0.14}>
-              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/60">
+              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 Describe the symptom rather than the solution. Working out which service it is, is
                 part of the first reply rather than a separate purchase.
               </p>

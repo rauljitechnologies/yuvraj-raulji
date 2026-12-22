@@ -86,7 +86,7 @@ export default function NotFound() {
                 <Btn href={x.href} variant="ghost" arrow>
                   {x.label}
                 </Btn>
-                <p className="m-0 mt-2 max-w-[34ch] font-manrope text-[15px] font-light leading-[1.6] text-ink-muted">
+                <p className="m-0 mt-2 max-w-[34ch] font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary">
                   {x.note}
                 </p>
               </li>

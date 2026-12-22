@@ -135,7 +135,7 @@ function TierCard({ tier }: { tier: Tier }) {
       ) : null}
 
       {tier.blurb ? (
-        <p className="m-0 mt-item max-w-[46ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+        <p className="m-0 mt-item max-w-[46ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
           {tier.blurb}
         </p>
       ) : null}
@@ -145,7 +145,7 @@ function TierCard({ tier }: { tier: Tier }) {
           {tier.stack.map((s) => (
             <li
               key={s}
-              className="flex gap-3.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/60"
+              className="flex gap-3.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
             >
               <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
               <span>{s}</span>
@@ -175,7 +175,7 @@ function Head({
       <div className="mb-grid flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
         <Lines as="h2" id={id} lines={lines} />
         <Rise delay={0.14}>
-          <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+          <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
             {body}
           </p>
         </Rise>
@@ -270,7 +270,7 @@ export default function Pricing() {
               {PRICING.monthly.includes.map((x) => (
                 <li
                   key={x}
-                  className="flex gap-3.5 font-manrope text-[15px] font-light leading-[1.6] text-ink/60"
+                  className="flex gap-3.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
                 >
                   <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
                   <span>{x}</span>
@@ -299,7 +299,7 @@ export default function Pricing() {
           </ul>
 
           <Rise delay={0.22} className="mt-card">
-            <p className="m-0 max-w-[72ch] border-l-2 border-line pl-5 font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+            <p className="m-0 max-w-[72ch] border-l-2 border-line pl-5 font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
               {PRICING.projects.footnote}
             </p>
           </Rise>
@@ -313,7 +313,7 @@ export default function Pricing() {
           <div className="mb-grid flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
             <Lines as="h2" id="process-title" lines={['Five steps,', 'in that order.']} />
             <Rise delay={0.14}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-light leading-[1.7] text-ink-muted">
+              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 The same sequence on an hourly task and an enterprise build, with the depth of each
                 step scaled to the work.{' '}
                 <InlineLink href="/how-we-work/">How an engagement runs, at length</InlineLink>.
@@ -368,7 +368,7 @@ export default function Pricing() {
                 <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,22px)] font-semibold leading-[1.25] tracking-[-0.02em]">
                   {f.q}
                 </dt>
-                <dd className="m-0 mt-item max-w-[62ch] font-manrope text-[16px] font-light leading-[1.7] text-ink/60">
+                <dd className="m-0 mt-item max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
                   {f.a}
                 </dd>
               </Rise>
@@ -383,7 +383,7 @@ export default function Pricing() {
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-2">
             <Lines as="h2" id="quote-title" lines={PRICING.closing.headline} />
             <Rise delay={0.14}>
-              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-light leading-[1.7] text-ink/60">
+              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
                 {PRICING.closing.body}
               </p>
               <div className="mt-block flex flex-wrap gap-3 sm:gap-4">

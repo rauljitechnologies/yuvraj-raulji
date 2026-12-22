@@ -30,23 +30,16 @@ export const ABOUT_HERO = {
   /**
    * The hero lede.
    *
-   * It used to be `opening` below, which is also rendered by the Opening
-   * section immediately underneath. The identical sentence therefore appeared
-   * twice on /about/, three lines apart in the exported HTML, the second time
-   * at 30px. Nobody had noticed because both reads well; it is still the same
-   * sentence printed twice on the one page whose job is to introduce a person.
-   *
-   * So the hero says what the page is and who it is for, and `opening` stays
-   * where it was designed to sit, paired with `record` as the short version.
+   * It says who he is and what he does. The definition a reader or an answer
+   * engine can quote is `ABOUT_ENTITY`, in the section immediately below, and
+   * the two are worded differently so no sentence is printed twice.
    *
    * Every claim here is in the record: the start year and the nine years from
    * lib/career.ts, the markets from the remote-collaboration page, and
    * hands-on delivery from the nine reasons on the homepage.
    */
   lede:
-    '9+ years building and scaling eCommerce platforms, hands-on, for businesses and agencies across India, the UK, Europe and the Gulf. This is the long version: how the work got here, what I have come to believe about it, and how I go about it now.',
-  opening:
-    'I work at the intersection of technology and business, exploring how AI, digital commerce and intelligent systems can create better ways to operate, sell and grow.',
+    'I’m Yuvraj Raulji, a Technology Partner and Technology Strategist who still writes the code. This is the long version: how nine years of commerce work got here, what I have come to believe about it, and how I go about it now.',
   /**
    * The second paragraph, which is where the record goes. Every figure is from
    * the employment history in lib/career.ts: the start year, the platforms
@@ -57,6 +50,48 @@ export const ABOUT_HERO = {
    * so this sentence cannot disagree with /experience/ again.
    */
   record: `Nine years of that, starting with the first Magento role in ${CAREER_START_YEAR}. Since then: Magento and Adobe Commerce, Shopify, WooCommerce and headless architecture, across B2B, B2C, D2C and marketplace models, on catalogues running to 500K+ SKUs and platforms serving 1M+ monthly users.`,
+} as const;
+
+/**
+ * The entity, stated plainly.
+ *
+ * This is the page that answers "who is Yuvraj Raulji", and until now it never
+ * did: the hero makes an argument, the opening makes another, and the plain
+ * facts were spread across nine sections. `definition` is written to stand
+ * alone when it is quoted, and `facts` restates only what the record already
+ * carries. The start year, the scale and the location are read from their own
+ * modules at the call site for the same reason `record` interpolates its year.
+ */
+export const ABOUT_ENTITY = {
+  headline: ['Yuvraj Raulji,', 'in short.'] as const,
+  definition:
+    'Yuvraj Raulji is a Technology Partner and Technology Strategist based in Vadodara, India. He is a senior software developer who plans, builds and runs eCommerce platforms on Magento 2, Adobe Commerce, Shopify and headless Next.js, and applies generative AI to the operations behind them.',
+  facts: [
+    {
+      label: 'What I do',
+      value: 'Platform strategy, architecture and hands-on delivery, from one person',
+      href: '/technology-partner/',
+      link: 'What a technology partner does',
+    },
+    {
+      label: 'Platforms',
+      value: 'Magento 2, Adobe Commerce, Shopify, Shopify Plus, WooCommerce, WordPress',
+      href: '/expertise/',
+      link: 'Where each one fits',
+    },
+    {
+      label: 'Engineering',
+      value: 'Next.js, React, Node.js, PHP, GraphQL, AWS, Redis, Varnish',
+      href: '/services/',
+      link: 'Every service',
+    },
+    {
+      label: 'Credential',
+      value: 'Generative AI certification, IBM and AcceleratorX, November 2026',
+      href: '/certifications/',
+      link: 'What it covers',
+    },
+  ],
 } as const;
 
 /**

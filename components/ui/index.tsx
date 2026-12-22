@@ -257,12 +257,12 @@ export function SectionHeading({
   return (
     <div className={className}>
       {eyebrow ? <Eyebrow className="mb-4">{eyebrow}</Eyebrow> : null}
-      <Tag id={id} className="m-0 max-w-measure-sm font-heading text-h2 font-medium text-ink">
+      <Tag id={id} className="yr-display yr-display--2 m-0 max-w-[20ch]">
         {children}
         {emphasis ? (
           <>
             {' '}
-            <span className="font-extrabold">{emphasis}</span>
+            <span className="mh-em">{emphasis}</span>
           </>
         ) : null}
       </Tag>
@@ -400,13 +400,12 @@ export function Button({
   'data-event'?: string;
   'aria-label'?: string;
 }) {
+  /* The primary is the site's one button, not a second drawing of it. */
   const base =
     'relative inline-flex min-h-[48px] items-center justify-center gap-2 font-body text-small font-semibold transition-[background-color,color,border-color] duration-200';
   const skin =
-    variant === 'primary'
-      ? 'rounded bg-accent px-6 text-white hover:bg-accent-deep'
-      : 'border-b border-ink/40 pb-1 text-ink hover:border-accent hover:text-accent-bright';
-  const cls = `${base} ${skin} ${className}`;
+    'border-b border-ink/40 pb-1 text-ink hover:border-accent hover:text-accent-bright';
+  const cls = variant === 'primary' ? `yr-btn yr-btn--primary ${className}` : `${base} ${skin} ${className}`;
 
   const inner = (
     <>

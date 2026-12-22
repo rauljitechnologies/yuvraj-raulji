@@ -46,7 +46,7 @@ const accentLastLine = (lines: readonly string[]): readonly DisplayLine[] =>
 const LABEL =
   'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
-const BODY = 'font-manrope text-[17px] font-light leading-[1.7] text-ink-muted';
+const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 function Head({ label, id, lines }: { label: string; id: string; lines: readonly string[] }) {
   return (
@@ -148,7 +148,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
         <Shell>
           <Head label="The challenge" id="challenge-title" lines={['What the business', 'was up against.']} />
           <Rise>
-            <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-light leading-[1.5] tracking-[-0.02em] text-ink/85">
+            <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-normal leading-[1.5] tracking-[-0.02em] text-ink/85">
               {study.challenge}
             </p>
           </Rise>
@@ -183,7 +183,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
               {study.architecture.map((a) => (
                 <li
                   key={a}
-                  className="flex gap-3.5 font-manrope text-[16px] font-light leading-[1.7] text-ink/60"
+                  className="flex gap-3.5 font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary"
                 >
                   <span aria-hidden="true" className="mt-[12px] h-px w-3 shrink-0 bg-accent/50" />
                   <span className="max-w-[66ch]">{a}</span>
@@ -198,7 +198,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
         <Section id="role" labelledBy="role-title">
           <Shell>
             <Head label="My role" id="role-title" lines={['What was', 'mine.']} />
-            <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-light leading-[1.7] text-ink/65">
+            <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
               {study.role}
             </p>
           </Shell>
@@ -213,7 +213,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
               {study.implementation.map((x) => (
                 <li
                   key={x}
-                  className="flex gap-3.5 font-manrope text-[16px] font-light leading-[1.7] text-ink/60"
+                  className="flex gap-3.5 font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary"
                 >
                   <span aria-hidden="true" className="mt-[12px] h-px w-3 shrink-0 bg-accent/50" />
                   <span className="max-w-[66ch]">{x}</span>
@@ -302,7 +302,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
                       <h4 className="m-0 max-w-[30ch] font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
                         {p.title}
                       </h4>
-                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-light leading-[1.65] text-ink-muted">
+                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
                         {p.excerpt}
                       </p>
                       <p className={`${LABEL} self-center whitespace-nowrap`}>{p.readTime}</p>

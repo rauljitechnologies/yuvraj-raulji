@@ -12,6 +12,7 @@ import { POSTS, postDateUTC } from '../lib/posts';
 import { CERTS } from '../lib/certifications';
 import { PRIVACY } from '../lib/legal';
 import { PRICING } from '../lib/pricing';
+import { PARTNER } from '../lib/technology-partner';
 import { SERVICE_PAGES, servicePageHref } from '../lib/service-pages';
 import { SERVICES } from '../lib/services-hub';
 import { REMOTE } from '../lib/remote';
@@ -94,6 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     /* The employment funnel. Priority with the core pages: /remote-collaboration/ is
        the page the repositioned site is pointed at, and /resume/ is what a
        recruiter opens next. */
+    { url: BASE + PARTNER.path, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.9 },
     { url: BASE + REMOTE.path, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.9 },
     { url: BASE + RESUME.path, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.8 },
     /* The policy. Lowest priority on the site and `yearly`: it is listed
