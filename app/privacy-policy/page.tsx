@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
 import { Rise } from '../../components/homepage/motion';
-import { Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Section, Shell } from '../../components/homepage/primitives';
 import { PRIVACY } from '../../lib/legal';
 import { privacySchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
@@ -52,7 +52,6 @@ export default function PrivacyPolicy() {
   return (
     <Page schema={privacySchema(crumbs)}>
       <PageHero
-        eyebrow={PRIVACY.eyebrow}
         lines={PRIVACY.h1}
         lede={PRIVACY.lede}
         crumbs={crumbs}
@@ -60,8 +59,6 @@ export default function PrivacyPolicy() {
 
       <Section id="policy" labelledBy="policy-title">
         <Shell>
-          <Marker label="The statement" />
-
           {/* The date is the first thing on the page proper. A policy with no
               date does not tell a reader whether it describes the site they
               are looking at. */}

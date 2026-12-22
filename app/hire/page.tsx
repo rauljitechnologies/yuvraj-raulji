@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise, type DisplayLine } from '../../components/homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { HIRE, TECH_HIRE } from '../../lib/hire';
 import { NumberWord } from '../../lib/numbers';
 import { hireSchema, type Crumb } from '../../lib/schema';
@@ -77,19 +77,16 @@ const LABEL =
 const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 function Head({
-  label,
   id,
   lines,
   lede,
 }: {
-  label: string;
   id: string;
   lines: readonly string[];
   lede?: string;
 }) {
   return (
     <>
-      <Marker label={label} />
       <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
         <Lines as="h2" id={id} lines={accentLastLine(lines)} />
         {lede ? (
@@ -114,7 +111,6 @@ export default function Hire() {
     <Page schema={hireSchema(crumbs)} active="Hire" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
-        eyebrow={HIRE.eyebrow}
         lines={accentLastLine(HIRE.h1)}
         lede={HIRE.lede}
         crumbs={crumbs}
@@ -151,7 +147,7 @@ export default function Hire() {
       {/* ── 02 Direct answer ────────────────────────────────────── */}
       <Section id="what" labelledBy="what-title">
         <Shell>
-          <Head label="Direct answer" id="what-title" lines={[HIRE.quickAnswer.question]} />
+          <Head id="what-title" lines={[HIRE.quickAnswer.question]} />
           <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <Rise>
               <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-normal leading-[1.5] tracking-[-0.02em] text-ink/85">
@@ -182,7 +178,7 @@ export default function Hire() {
           were hoping was true. */}
       <Section id="not" labelledBy="not-title">
         <Shell>
-          <Head label="Before you ask" id="not-title" lines={HIRE.notThis.headline} />
+          <Head id="not-title" lines={HIRE.notThis.headline} />
           <Rise className="border-l-2 border-accent/60 py-2 pl-6 sm:pl-8">
             <p className="m-0 max-w-[68ch] font-manrope text-[clamp(18px,1.8vw,23px)] font-normal leading-[1.55] text-ink/85">
               {HIRE.notThis.body}
@@ -207,7 +203,6 @@ export default function Hire() {
       <Section id="models" labelledBy="models-title">
         <Shell>
           <Head
-            label="How to work together"
             id="models-title"
             lines={['Three ways', 'to work together.']}
             lede="You do not have to choose now. We work out which one fits on the first call."
@@ -259,7 +254,6 @@ export default function Hire() {
       <Section id="process" labelledBy="process-title">
         <Shell>
           <Head
-            label="How it starts"
             id="process-title"
             lines={['Start with', 'the problem.']}
             lede="Tell me what is going wrong. We can choose the technology later."
@@ -294,7 +288,7 @@ export default function Hire() {
           of those and a hiring page is the easiest place to start inventing. */}
       <Section id="facts" labelledBy="facts-title">
         <Shell>
-          <Head label="What you get" id="facts-title" lines={['Direct access.', 'Senior expertise.']} />
+          <Head id="facts-title" lines={['Direct access.', 'Senior expertise.']} />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-4">
             {HIRE.facts.map((f, i) => (
               <li key={f.label} className="bg-[var(--bg)]">
@@ -317,7 +311,6 @@ export default function Hire() {
       <Section id="platforms" labelledBy="platforms-title">
         <Shell>
           <Head
-            label="Platforms"
             id="platforms-title"
             lines={['Platforms I', 'work with.']}
             lede={`${NumberWord(platforms.length)} areas I work in. If you need something else, I will tell you on the first call.`}
@@ -346,7 +339,7 @@ export default function Hire() {
           same array. */}
       <Section id="questions" labelledBy="faq-title">
         <Shell>
-          <Head label="Questions" id="faq-title" lines={['What people ask', 'before the first call.']} />
+          <Head id="faq-title" lines={['What people ask', 'before the first call.']} />
           <dl className="m-0 border-t border-line">
             {HIRE.faqs.map((f, i) => (
               <Rise
@@ -373,7 +366,6 @@ export default function Hire() {
       {/* ── 09 Final CTA ────────────────────────────────────────── */}
       <Section id="next" labelledBy="next-title" tall>
         <Shell>
-          <Marker label="Next step" />
           <Lines as="h2" id="next-title" lines={accentLastLine(HIRE.finalHeadline)} />
           <Rise delay={0.16} className="mt-block max-w-[62ch]">
             <p className={`m-0 ${BODY}`}>

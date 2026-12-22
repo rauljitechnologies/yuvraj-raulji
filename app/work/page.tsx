@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { WorkCases } from '../../components/brand/work-cases';
 import { Page, PageHero } from '../../components/chrome/page';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { WORK_NOTE } from '../../lib/brand';
 import { brandWorkSchema, WORK_DESCRIPTION } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
@@ -58,9 +58,8 @@ export default function WorkPage() {
   return (
     <Page schema={brandWorkSchema(crumbs)} active="Work">
       <PageHero
-        eyebrow="Selected work"
         lines={['Digital commerce,', 'technology and', { text: 'transformation.', accent: true }]}
-        lede="Six projects, with the business problem, what I built and the decisions behind each one."
+        lede="Six case studies, with the business problem, what I built and the decisions behind each one."
         crumbs={crumbs}
       >
         <Btn href="#cases">See the six</Btn>
@@ -81,7 +80,6 @@ export default function WorkPage() {
       */}
       <Section id="cases" labelledBy="cases-title">
         <Shell>
-          <Marker label="Case studies" />
           <div className="mb-head">
             <Lines as="h2" id="cases-title" lines={['Real work.', 'Real systems.']} />
           </div>
@@ -95,7 +93,6 @@ export default function WorkPage() {
           separating, rather than two halves of a split grid. */}
       <Section id="note" labelledBy="note-title">
         <Shell>
-          <Marker label="A note on proof" />
           <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-10">
             <Lines as="h2" id="note-title" lines={WORK_NOTE.headline} />
             <Rise delay={0.18} className="max-w-[460px]">

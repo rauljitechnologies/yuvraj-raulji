@@ -3,7 +3,7 @@ import { Page, PageHero } from '../../components/chrome/page';
 import { StepCard } from '../../components/chrome/step-card';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { partnerSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import { PARTNER } from '../../lib/technology-partner';
@@ -46,7 +46,6 @@ export default function TechnologyPartnerPage() {
   return (
     <Page schema={partnerSchema(crumbs)}>
       <PageHero
-        eyebrow="Strategy | Architecture | Delivery"
         lines={PARTNER.h1}
         lede={PARTNER.lede}
         crumbs={crumbs}
@@ -69,7 +68,6 @@ export default function TechnologyPartnerPage() {
 
       <Section id="role" labelledBy="role-title">
         <Shell>
-          <Marker label="The role" />
           <div className="mb-grid">
             <Lines as="h2" id="role-title" lines={['Four moments when', 'it earns its place.']} />
           </div>
@@ -90,7 +88,6 @@ export default function TechnologyPartnerPage() {
 
       <Section id="compare" labelledBy="compare-title" className="yr-band">
         <Shell>
-          <Marker label="The alternatives" />
           <div className="mb-grid">
             <Lines as="h2" id="compare-title" lines={['Partner, agency,', 'freelancer or hire?']} />
           </div>
@@ -150,7 +147,6 @@ export default function TechnologyPartnerPage() {
 
       <Section id="first-month" labelledBy="month-title">
         <Shell>
-          <Marker label="How it begins" />
           <div className="mb-grid">
             <Lines as="h2" id="month-title" lines={['What the first month', 'looks like.']} />
           </div>
@@ -174,7 +170,6 @@ export default function TechnologyPartnerPage() {
         <Shell>
           <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.4fr]">
             <div>
-              <Marker label="Fit" />
               <Lines as="h2" id="not-title" lines={['When I am', 'the wrong choice.']} />
             </div>
             <ul className="m-0 list-none border-t border-line p-0">
@@ -190,7 +185,6 @@ export default function TechnologyPartnerPage() {
 
       <Section id="questions" labelledBy="questions-title" className="yr-band">
         <Shell>
-          <Marker label="Questions" />
           <div className="mb-grid">
             <Lines as="h2" id="questions-title" lines={['Asked before', 'the first call.']} />
           </div>

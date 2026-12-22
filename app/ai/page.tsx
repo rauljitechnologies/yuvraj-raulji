@@ -64,7 +64,6 @@ export default function Ai() {
   return (
     <Page schema={brandAiSchema(crumbs)}>
       <PageHero
-        eyebrow="AI and automation"
         lines={['The practical end,', { text: 'not the demo.', accent: true }]}
         lede="Eight tracks that have to work in production: agents with a deliberate tool boundary, retrieval you can audit, search that reads intent, and the operational work a model should not be pointed at yet."
         crumbs={crumbs}

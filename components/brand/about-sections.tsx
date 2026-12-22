@@ -11,7 +11,7 @@ import {
   PROCESS_INTRO,
 } from '../../lib/about';
 import { Lines, Rise } from '../homepage/motion';
-import { InlineLink, Marker, Section, Shell } from '../homepage/primitives';
+import { InlineLink, Section, Shell } from '../homepage/primitives';
 
 /**
  * The About page body, built from the homepage's devices.
@@ -70,7 +70,6 @@ export function Opening() {
   return (
     <Section id="opening" labelledBy="opening-title">
       <Shell>
-        <Marker label="The short version" />
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
           <div>
             <Lines as="h2" id="opening-title" lines={ABOUT_ENTITY.headline} />
@@ -162,8 +161,6 @@ export function Journey() {
   return (
     <Section id="journey" labelledBy="journey-title" className="yr-band">
       <Shell>
-        <Marker label="The journey" />
-
         <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
           <Lines as="h2" id="journey-title" lines={JOURNEY.headline} />
           <Rise delay={0.18}>
@@ -237,7 +234,6 @@ export function Beliefs() {
   return (
     <Section id="beliefs" labelledBy="beliefs-title">
       <Shell>
-        <Marker label="Positions" />
         <div className="mb-head">
           <Lines as="h2" id="beliefs-title" lines={BELIEFS_INTRO.headline} />
         </div>
@@ -299,8 +295,6 @@ export function Focus() {
   return (
     <Section id="focus" labelledBy="focus-title">
       <Shell>
-        <Marker label="Current focus" />
-
         <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
           <Lines as="h2" id="focus-title" lines={FOCUS_INTRO.headline} />
           <Rise delay={0.18}>
@@ -349,8 +343,6 @@ export function Process() {
   return (
     <Section id="process" labelledBy="process-title" className="yr-band">
       <Shell>
-        <Marker label="Method" />
-
         <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
           <Lines as="h2" id="process-title" lines={PROCESS_INTRO.headline} />
           <Rise delay={0.18}>
@@ -399,8 +391,6 @@ export function Personal() {
   return (
     <Section id="personal" labelledBy="personal-title" className="yr-paper">
       <Shell>
-        <Marker label="Beyond the work" />
-
         <div className="mb-head flex flex-wrap items-end justify-between gap-8">
           <Lines as="h2" id="personal-title" lines={PERSONAL.headline} />
           <Rise delay={0.18}>

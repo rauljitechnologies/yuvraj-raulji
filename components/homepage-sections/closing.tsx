@@ -83,11 +83,6 @@ export function FinalCta() {
                 the form as the reader works down three steps rather
                 than scrolling away at step two. */}
             <div className="mh-cta-ask">
-              <p className="mh-cta-pill">
-                <span aria-hidden="true" className="mh-pulse" />
-                Direct consultation • Vadodara and worldwide
-              </p>
-
               <h2 id="cta-h" className="mh-h2">
                 Your business deserves <span className="mh-em">a better website.</span>
               </h2>

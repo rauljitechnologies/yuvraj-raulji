@@ -10,7 +10,7 @@ import {
 } from '../../../components/chrome/home-sections';
 import { ContactButton } from '../../../components/homepage/contact-button';
 import { Lines, Rise } from '../../../components/homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell, Tag } from '../../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell, Tag } from '../../../components/homepage/primitives';
 import { servicePageSchema, type Crumb } from '../../../lib/schema';
 import { SERVICE_HEADINGS } from '../../../lib/service-headings';
 import { SERVICE_PAGES, SERVICE_PAGES_BY_SLUG, servicePageHref } from '../../../lib/service-pages';
@@ -101,7 +101,6 @@ export default async function ServiceDetail({ params }: Props) {
   return (
     <Page schema={servicePageSchema(service, crumbs)} active="Services">
       <PageHero
-        eyebrow={service.eyebrow}
         lines={service.h1}
         lede={service.lede}
         crumbs={crumbs}
@@ -122,7 +121,6 @@ export default async function ServiceDetail({ params }: Props) {
           The homepage's panel, with this page's problems on the left and
           the work that answers them on the right. */}
       <Compare
-        kicker={service.navLabel}
         lines={headings.problems}
         before={service.challenges.map((c) => ({ title: c.symptom, body: c.impact }))}
         after={service.solutions.map((x) => ({ title: x.name, body: x.body }))}
@@ -133,7 +131,6 @@ export default async function ServiceDetail({ params }: Props) {
         <Shell>
           <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.25fr]">
             <div>
-              <Marker label="About this work" />
               <Lines as="h2" id="overview-title" lines={headings.about} />
               <dl className="m-0 mt-12">
                 {service.technologies.map((g) => (
@@ -180,7 +177,6 @@ export default async function ServiceDetail({ params }: Props) {
       {service.feature ? (
         <Section id="guide" labelledBy="guide-title" className="yr-band">
           <Shell>
-            <Marker label={service.feature.marker} />
             <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
               <Lines as="h2" id="guide-title" lines={service.feature.headline} />
               <Rise delay={0.12}>

@@ -3,7 +3,7 @@ import { Page, PageHero } from '../chrome/page';
 import { ContactButton } from '../homepage/contact-button';
 import { Eager } from '../homepage-sections/rv';
 import { Lines, Rise, type DisplayLine } from '../homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell, Tag } from '../homepage/primitives';
+import { Btn, InlineLink, Section, Shell, Tag } from '../homepage/primitives';
 import { CASES, coverSrcSet, type CaseStudy } from '../../lib/brand';
 import { POSTS } from '../../lib/posts';
 import { caseStudySchema, type Crumb } from '../../lib/schema';
@@ -48,10 +48,9 @@ const LABEL =
 
 const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
-function Head({ label, id, lines }: { label: string; id: string; lines: readonly string[] }) {
+function Head({ id, lines }: { id: string; lines: readonly string[] }) {
   return (
     <>
-      <Marker label={label} />
       <div className="mb-head">
         <Lines as="h2" id={id} lines={accentLastLine(lines)} />
       </div>
@@ -79,7 +78,6 @@ export function CasePage({ study }: { study: CaseStudy }) {
     <Page schema={caseStudySchema(study, crumbs)} active="Work" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
-        eyebrow={`Case study | ${study.industry}`}
         lines={accentLastLine([study.name])}
         lede={study.challenge}
         crumbs={crumbs}
@@ -146,7 +144,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {/* ── 03 The challenge ────────────────────────────────────── */}
       <Section id="challenge" labelledBy="challenge-title">
         <Shell>
-          <Head label="The challenge" id="challenge-title" lines={['What the business', 'was up against.']} />
+          <Head id="challenge-title" lines={['What the business', 'was up against.']} />
           <Rise>
             <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-normal leading-[1.5] tracking-[-0.02em] text-ink/85">
               {study.challenge}
@@ -161,7 +159,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
           /work/ intro says the six are for. */}
       <Section id="approach" labelledBy="approach-title">
         <Shell>
-          <Head label="The approach" id="approach-title" lines={['What we', 'decided.']} />
+          <Head id="approach-title" lines={['What we', 'decided.']} />
           <Rise>
             <p className={`m-0 max-w-[70ch] ${BODY}`}>{study.approach}</p>
           </Rise>
@@ -178,7 +176,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {study.architecture?.length ? (
         <Section id="architecture" labelledBy="architecture-title">
           <Shell>
-            <Head label="Architecture" id="architecture-title" lines={['How it', 'fits together.']} />
+            <Head id="architecture-title" lines={['How it', 'fits together.']} />
             <ul className="m-0 grid list-none gap-2.5 p-0">
               {study.architecture.map((a) => (
                 <li
@@ -197,7 +195,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {study.role ? (
         <Section id="role" labelledBy="role-title">
           <Shell>
-            <Head label="My role" id="role-title" lines={['What I', 'did.']} />
+            <Head id="role-title" lines={['What I', 'did.']} />
             <p className="m-0 max-w-[66ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
               {study.role}
             </p>
@@ -208,7 +206,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {study.implementation?.length ? (
         <Section id="implementation" labelledBy="implementation-title">
           <Shell>
-            <Head label="Implementation" id="implementation-title" lines={['Decisions and', 'their trade-offs.']} />
+            <Head id="implementation-title" lines={['Decisions and', 'their trade-offs.']} />
             <ul className="m-0 grid list-none gap-2.5 p-0">
               {study.implementation.map((x) => (
                 <li
@@ -227,7 +225,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {/* ── 06 Technology ──────────────────────────────────────── */}
       <Section id="technology" labelledBy="technology-title">
         <Shell>
-          <Head label="Technology" id="technology-title" lines={['What it', 'was built on.']} />
+          <Head id="technology-title" lines={['What it', 'was built on.']} />
           <Rise>
             <p className="m-0 flex flex-wrap gap-2">
               {study.technology.map((t) => (
@@ -245,7 +243,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
           reason it is credible there. */}
       <Section id="outcome" labelledBy="outcome-title">
         <Shell>
-          <Head label="Outcome" id="outcome-title" lines={['What', 'changed.']} />
+          <Head id="outcome-title" lines={['What', 'changed.']} />
           {study.outcome ? (
             <Rise>
               <p className="m-0 font-manrope text-[clamp(26px,3vw,42px)] font-semibold leading-[1.1] tracking-[-0.03em] text-accent-bright">
@@ -270,7 +268,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
           guessed from the technology tags. */}
       <Section id="related" labelledBy="related-title">
         <Shell>
-          <Head label="Related" id="related-title" lines={['Related', 'reading.']} />
+          <Head id="related-title" lines={['Related', 'reading.']} />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
             {study.related.map((r, i) => (
               <li key={r.href} className="bg-[var(--bg)]">
@@ -314,7 +312,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {/* ── 09 The other builds ─────────────────────────────────── */}
       <Section id="more" labelledBy="more-title">
         <Shell>
-          <Head label="More work" id="more-title" lines={['Other', 'projects.']} />
+          <Head id="more-title" lines={['Other', 'projects.']} />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
             {others.map((c, i) => (
               <li key={c.id} className="bg-[var(--bg)]">
@@ -335,7 +333,6 @@ export function CasePage({ study }: { study: CaseStudy }) {
       {/* ── 10 Next ─────────────────────────────────────────────── */}
       <Section id="next" labelledBy="next-title" tall>
         <Shell>
-          <Marker label="Next step" />
           <Lines
             as="h2"
             id="next-title"

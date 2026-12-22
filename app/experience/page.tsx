@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell, Tag } from '../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell, Tag } from '../../components/homepage/primitives';
 import { STATS, TIMELINE } from '../../lib/home';
 import { experienceSchema, type Crumb } from '../../lib/schema';
 import {
@@ -65,7 +65,6 @@ export default function ExperiencePage() {
   return (
     <Page schema={experienceSchema(crumbs)} active="Experience">
       <PageHero
-        eyebrow="Experience"
         lines={['Built.', 'Migrated.', { text: 'Scaled.', accent: true }]}
         lede="Nine years building the same thing from different angles: systems a business can actually run on. Four employers since 2018, from the first Magento role to leading a development team, with the Generative AI certification in 2026."
         crumbs={crumbs}
@@ -85,7 +84,6 @@ export default function ExperiencePage() {
           number is the fact, and the accent marks the "+" that qualifies it. */}
       <Section id="record" labelledBy="record-title">
         <Shell>
-          <Marker label="The record" />
           <div className="mb-head">
             <Lines as="h2" id="record-title" lines={['Five numbers', 'I can point at.']} />
           </div>
@@ -124,7 +122,6 @@ export default function ExperiencePage() {
           it for the same eye. */}
       <Section id="timeline" labelledBy="timeline-title">
         <Shell>
-          <Marker label="Timeline" />
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
             <Lines as="h2" id="timeline-title" lines={['Today', 'back to 2010.']} />
             <Rise delay={0.18}>
@@ -180,7 +177,6 @@ export default function ExperiencePage() {
           dot, which is the mark the homepage uses inside an entry. */}
       <Section id="roles" labelledBy="roles-title">
         <Shell>
-          <Marker label="Employment record" />
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
             <Lines as="h2" id="roles-title" lines={['Role by role,', 'as it happened.']} />
             <Rise delay={0.18}>
@@ -274,7 +270,6 @@ export default function ExperiencePage() {
       {/* ── Technologies, education, credentials ──────────────────── */}
       <Section id="credentials" labelledBy="credentials-title">
         <Shell>
-          <Marker label="Technologies & credentials" />
           <div className="mb-grid">
             <Lines
               as="h2"

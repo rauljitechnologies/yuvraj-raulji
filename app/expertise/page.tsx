@@ -4,7 +4,7 @@ import { Breadcrumbs, Page } from '../../components/chrome/page';
 import { TechnologyEcosystem } from '../../components/relocated';
 import { Lines } from '../../components/homepage/motion';
 import { Eager, Rv, RvGroup, RvItem } from '../../components/homepage-sections/rv';
-import { Btn, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Icon } from '../../components/ui/icons';
 import { FitSimulator } from '../../components/expertise/fit-simulator';
@@ -155,26 +155,6 @@ export default function ExpertiseHub() {
 
           <div className="yr-xhero">
             <div>
-              {/* `PageHero`'s eyebrow, to the pixel: a red hairline and the
-                  section name in the mono face.
-
-                  What stood here was a pill reading "Honest limits. No
-                  percentage bars." It was the design's, and it was the one
-                  badge on the site: no other route has one, so it read as
-                  imported rather than as part of the page. Worse, it was a
-                  page talking about its own design decisions. "No
-                  percentage bars" is a thing this page does not do, and a
-                  reader who has never seen a skill bar is being told, in
-                  the loudest position on the screen, about a problem they
-                  do not have. The H1 under it already makes the actual
-                  claim. */}
-              <Eager as="div" className="mb-item flex items-center gap-3.5">
-                <span aria-hidden="true" className="h-px w-11 bg-accent" />
-                <span className="font-mono text-eyebrow font-medium uppercase leading-[1.6] tracking-[0.3em] text-ink-muted">
-                  {EXPERTISE_HUB.eyebrow}
-                </span>
-              </Eager>
-
               <Lines
                 as="h1"
                 id="page-title"
@@ -228,8 +208,6 @@ export default function ExpertiseHub() {
       */}
       <Section id="stack" labelledBy="stack-title" className="yr-band">
         <Shell>
-          <Marker label="The stack" />
-
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
             {/* "Seven categories. No percentage bars." and a lede arguing
                 that a skill rated out of a hundred tells you nothing. Both
@@ -308,8 +286,6 @@ export default function ExpertiseHub() {
       */}
       <Section id="guides" labelledBy="guides-title">
         <Shell>
-          <Marker label="By technology" />
-
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
             {/* Both halves counted off the same array the ledger renders,
                 so the heading cannot say nine over eleven rows again. */}
@@ -348,8 +324,6 @@ export default function ExpertiseHub() {
       */}
       <Section id="advisory" labelledBy="advisory-title" className="yr-band">
         <Shell>
-          <Marker label="Advisory & ownership" />
-
           <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
             <Lines
               as="h2"
@@ -428,8 +402,6 @@ export default function ExpertiseHub() {
         <Shell>
           <Rv>
             <div className="yr-xnext theme-ink">
-              <span className="yr-xk">Next step</span>
-
               <h2 id="next-title">Is your platform holding you back?</h2>
 
               <p>

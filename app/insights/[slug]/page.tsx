@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArticleAside, ReadingProgress, TocList } from '../../../components/insights/article-aside';
 import { Breadcrumbs, Page } from '../../../components/chrome/page';
 import { Lines, Rise } from '../../../components/homepage/motion';
-import { Btn, Marker, Section, Shell } from '../../../components/homepage/primitives';
+import { Btn, Section, Shell } from '../../../components/homepage/primitives';
 import { getArticle } from '../../../lib/articles';
 import { ARTICLE_FAQS } from '../../../lib/article-faqs';
 import { ROLE } from '../../../lib/identity';
@@ -140,14 +140,6 @@ export default async function Article({ params }: Props) {
       >
         <Shell>
           <Breadcrumbs crumbs={articleCrumbs(p.title, url)} />
-
-          <Rise as="p" className="mb-item flex items-center gap-3.5">
-            <span aria-hidden="true" className="h-px w-11 bg-accent" />
-            <span className="font-mono text-eyebrow font-medium uppercase leading-[1.6] tracking-[0.3em] text-ink-muted">
-              {p.cat}
-            </span>
-          </Rise>
-
           <Lines as="h1" id="article-title" size="2" lines={[p.title]} />
 
           <Rise delay={0.28} className="mt-block">
@@ -249,7 +241,6 @@ export default async function Article({ params }: Props) {
       {faqs.length ? (
         <Section id="questions" labelledBy="faq-title">
           <Shell>
-            <Marker label="Questions" />
             <div className="mb-head">
               <Lines as="h2" id="faq-title" lines={['The questions', 'people ask.']} />
             </div>
@@ -274,7 +265,6 @@ export default async function Article({ params }: Props) {
       {related.length > 0 ? (
         <Section id="related" labelledBy="related-title">
           <Shell>
-            <Marker label="Keep reading" />
             <div className="mb-head">
               <Lines as="h2" id="related-title" lines={['Related', 'writing.']} />
             </div>
@@ -335,7 +325,6 @@ export default async function Article({ params }: Props) {
           what is wrong here. */}
       <Section id="next" labelledBy="next-title" tall>
         <Shell>
-          <Marker label="What next" />
           <Lines
             as="h2"
             id="next-title"

@@ -81,7 +81,6 @@ export default function HowWeWork() {
   return (
     <Page schema={brandHowWeWorkSchema(crumbs)} active="How we work">
       <PageHero
-        eyebrow="Engagement"
         lines={['How the work', { text: 'is bought.', accent: true }]}
         lede="Seven engagement shapes, the practical facts of working across time zones, and one point of accountability instead of an account layer."
         crumbs={crumbs}

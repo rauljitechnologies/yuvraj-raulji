@@ -11,7 +11,7 @@ import {
 import { MarketsNote } from '../chrome/markets-note';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines, Rise, type DisplayLine } from '../homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell } from '../homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
 import { POSTS } from '../../lib/posts';
 import { serviceHref, type PlatformService } from '../../lib/platform-services';
 import { platformServiceSchema, type Crumb } from '../../lib/schema';
@@ -60,19 +60,16 @@ const LABEL =
 const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 function Head({
-  label,
   id,
   lines,
   lede,
 }: {
-  label: string;
   id: string;
   lines: readonly string[];
   lede?: string;
 }) {
   return (
     <>
-      <Marker label={label} />
       <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
         <Lines as="h2" id={id} lines={accentLastLine(lines)} />
         {lede ? (
@@ -105,7 +102,6 @@ export function ServicePage({ service }: { service: PlatformService }) {
     <Page schema={platformServiceSchema(service, crumbs)} active="Expertise" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
-        eyebrow={service.eyebrow}
         lines={accentLastLine(service.h1)}
         lede={service.lede}
         crumbs={crumbs}
@@ -119,7 +115,6 @@ export function ServicePage({ service }: { service: PlatformService }) {
 
       {/* ── Problems against the scope that answers them ──────────── */}
       <Compare
-        kicker={service.label}
         lines={['When you need', `${name}.`]}
         before={service.problems.map((p) => ({ title: p.symptom, body: p.impact }))}
         after={service.capabilities.map((c) => ({ title: c.group, body: c.items.join(' · ') }))}
@@ -168,7 +163,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
           a disclaimer; it is the section refusing to over-claim. */}
       <Section id="outcomes" labelledBy="outcomes-title">
         <Shell>
-          <Head label="Outcome" id="outcomes-title" lines={['What changes,', 'and what does not.']} />
+          <Head id="outcomes-title" lines={['What changes,', 'and what does not.']} />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
             {service.outcomes.map((o, i) => (
               <li key={o.label} className="bg-[var(--bg)]">

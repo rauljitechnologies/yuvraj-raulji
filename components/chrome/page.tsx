@@ -131,14 +131,9 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
  * its own typographic work and reveals in its own mask; `Lines` supplies the
  * joined sentence as the accessible name so a screen reader hears one heading
  * rather than three fragments.
- *
- * The eyebrow is a <p>, not a heading. It reads like a kicker but it is not a
- * level in the document outline, and promoting it to one would put a heading
- * above the H1 on every page.
  */
 export function PageHero({
   chip,
-  eyebrow,
   lines,
   lede,
   crumbs,
@@ -156,7 +151,6 @@ export function PageHero({
    * first viewport, so it cannot wait on hydration to become visible.
    */
   chip?: ReactNode;
-  eyebrow?: string;
   /** Plain strings, or `{ text, accent: true }` for a line set in the red. */
   lines: readonly DisplayLine[];
   lede: string;
@@ -198,10 +192,6 @@ export function PageHero({
         <div className={aside ? 'yr-hero-grid' : undefined}>
           <div>
 
-        {/* The homepage's hero eyebrow, to the pixel: a red hairline dash and
-            the line set in the mono face. It used to be a red dot and 0.8rem of
-            letterspaced display type in the accent, which is a different mark
-            for the same job and the loudest thing on the page after the H1. */}
         {/*
           ── Why this hero reveals from CSS and not from Motion ─────────────
 
@@ -237,14 +227,6 @@ export function PageHero({
         */}
         {chip ? <Eager as="div">{chip}</Eager> : null}
 
-        {eyebrow ? (
-          <Eager as="div" className="mb-item flex items-center gap-3.5">
-            <span aria-hidden="true" className="h-px w-11 bg-accent" />
-            <span className="font-mono text-eyebrow font-medium uppercase leading-[1.6] tracking-[0.3em] text-ink-muted">
-              {eyebrow}
-            </span>
-          </Eager>
-        ) : null}
 
         {/* No `strongFrom`: the default puts the weight on the last line, which
             is where every one of these headlines lands. */}

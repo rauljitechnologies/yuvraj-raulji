@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Page, PageHero } from '../../components/chrome/page';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Marker, Section, Shell, Tag } from '../../components/homepage/primitives';
+import { Btn, Section, Shell, Tag } from '../../components/homepage/primitives';
 import { CAREER_STATS } from '../../lib/career';
 import { AVAILABILITY, SPECIALTIES } from '../../lib/identity';
 import { REMOTE } from '../../lib/remote';
@@ -76,7 +76,7 @@ const LABEL =
 export default function RemoteWork() {
   return (
     <Page schema={remoteWorkSchema(crumbs)} active="How we work">
-      <PageHero eyebrow={REMOTE.eyebrow} lines={REMOTE.h1} lede={REMOTE.lede} crumbs={crumbs}>
+      <PageHero lines={REMOTE.h1} lede={REMOTE.lede} crumbs={crumbs}>
         <Btn href="/contact/" variant="primary">
           {REMOTE.cta}
         </Btn>
@@ -88,7 +88,6 @@ export default function RemoteWork() {
       {/* ── 02 Direct answer ──────────────────────────────────────── */}
       <Section id="how" labelledBy="how-title">
         <Shell>
-          <Marker label="How it works" />
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.4fr]">
             <Lines as="h2" id="how-title" lines={['How remote work', 'runs with me.']} />
             <Rise delay={0.12}>
@@ -112,7 +111,6 @@ export default function RemoteWork() {
       {/* ── 03 Logistics ─────────────────────────────────────────── */}
       <Section id="logistics" labelledBy="logistics-title">
         <Shell>
-          <Marker label="The practical half" />
           <div className="mb-grid">
             <Lines as="h2" id="logistics-title" lines={['Time zone, tools', 'and languages.']} />
           </div>
@@ -138,7 +136,6 @@ export default function RemoteWork() {
       {/* ── 04 Engagement models ─────────────────────────────────── */}
       <Section id="engagement" labelledBy="engagement-title">
         <Shell>
-          <Marker label="Engagement models" />
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="engagement-title" lines={['Seven ways', 'to work together.']} />
             <Rise delay={0.12}>
@@ -189,7 +186,6 @@ export default function RemoteWork() {
       {/* ── 05 Who I work with ───────────────────────────────────── */}
       <Section id="clients" labelledBy="clients-title">
         <Shell>
-          <Marker label="Who I work with" />
           <div className="grid gap-x-12 gap-y-grid lg:grid-cols-2">
             <div>
               <Lines as="h2" id="clients-title" lines={['Businesses,', 'agencies and brands.']} />
@@ -248,7 +244,6 @@ export default function RemoteWork() {
       {/* ── 06 How a project starts ──────────────────────────────── */}
       <Section id="start" labelledBy="start-title">
         <Shell>
-          <Marker label="Starting a project" />
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="start-title" lines={['Four steps', 'to get started.']} />
             <Rise delay={0.12}>
@@ -303,7 +298,6 @@ export default function RemoteWork() {
       {/* ── 07 Not a fit ─────────────────────────────────────────── */}
       <Section id="not-a-fit" labelledBy="not-a-fit-title">
         <Shell>
-          <Marker label="Not a good fit" />
           <div className="grid gap-x-12 gap-y-grid lg:grid-cols-[1fr_1.25fr]">
             <Lines as="h2" id="not-a-fit-title" lines={['What I am', 'not right for.']} />
             <ul className="m-0 grid list-none gap-item p-0">
@@ -323,7 +317,6 @@ export default function RemoteWork() {
       {/* ── 08 FAQ ───────────────────────────────────────────────── */}
       <Section id="questions" labelledBy="questions-title">
         <Shell>
-          <Marker label="Questions" />
           <div className="mb-grid">
             <Lines as="h2" id="questions-title" lines={['Questions about', 'remote work.']} />
           </div>

@@ -236,7 +236,6 @@ export function Eyebrow({
  */
 export function SectionHeading({
   id,
-  eyebrow,
   children,
   emphasis,
   intro,
@@ -244,7 +243,6 @@ export function SectionHeading({
   className = '',
 }: {
   id?: string;
-  eyebrow?: ReactNode;
   /** The first half of the heading, in the light weight. */
   children: ReactNode;
   /** The second half, in the heavy weight. Optional. */
@@ -256,7 +254,6 @@ export function SectionHeading({
 }) {
   return (
     <div className={className}>
-      {eyebrow ? <Eyebrow className="mb-4">{eyebrow}</Eyebrow> : null}
       <Tag id={id} className="yr-display yr-display--2 m-0 max-w-[20ch]">
         {children}
         {emphasis ? (

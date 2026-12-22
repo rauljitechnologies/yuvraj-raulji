@@ -86,14 +86,12 @@ function CompareColumn({
 
 /** Problems on the left, what gets done about them on the right. */
 export function Compare({
-  kicker,
   lines,
   before,
   after,
   beforeTag = 'What you may be seeing',
   afterTag = 'What I do about it',
 }: {
-  kicker: string;
   lines: readonly string[];
   before: readonly CompareRow[];
   after: readonly CompareRow[];
@@ -104,7 +102,6 @@ export function Compare({
     <section id="problems" className="mh-sec mh-pb yr-rv" aria-labelledby="problems-title">
       <div className="mh-in">
         <div className="mh-pb-head">
-          <span className="mh-kick">{kicker}</span>
           <HomeHeading id="problems-title" lines={lines} />
         </div>
         <div className="mh-pb-card">
@@ -143,7 +140,6 @@ export function StepRail({
     <section id="approach" className="mh-sec mh-sv yr-rv" aria-labelledby="approach-title">
       <div className="mh-in mh-sg">
         <div className="mh-sg-intro">
-          <span className="mh-kick">Process</span>
           <HomeHeading id="approach-title" lines={lines} />
           <p className="mh-lead">{lede}</p>
         </div>
@@ -167,7 +163,6 @@ export function WorkCards({ ids, note }: { ids: readonly string[]; note?: string
       <div className="mh-in">
         <div className="mh-head mh-wk-head">
           <div className="mh-head-stack">
-            <span className="mh-kick">Case studies</span>
             <HomeHeading id="work-title" lines={['Related', 'work.']} />
           </div>
           {note ? <p className="mh-lead">{note}</p> : null}
@@ -212,13 +207,11 @@ export function WorkCards({ ids, note }: { ids: readonly string[]; note?: string
 /** The two-column accordion band the homepage's FAQ uses. */
 export function AccordionBand({
   id,
-  kicker,
   lines,
   lede,
   items,
 }: {
   id: string;
-  kicker: string;
   lines: readonly string[];
   lede: string;
   items: readonly { title: string; body: ReactNode }[];
@@ -227,7 +220,6 @@ export function AccordionBand({
     <section id={id} className="mh-sec mh-fq yr-rv" aria-labelledby={`${id}-title`}>
       <div className="mh-fq-in">
         <div className="mh-fq-l">
-          <span className="mh-kick">{kicker}</span>
           <HomeHeading id={`${id}-title`} lines={lines} />
           <p className="mh-lead">{lede}</p>
         </div>
@@ -262,7 +254,6 @@ export function FaqBand({
   return (
     <AccordionBand
       id="questions"
-      kicker="FAQ"
       lines={['Questions about', `${about}.`]}
       lede="If yours is not here, send it to me. The first conversation is free."
       items={faqs.map((f) => ({ title: f.q, body: f.a }))}

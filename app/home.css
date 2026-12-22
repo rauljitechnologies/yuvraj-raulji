@@ -244,32 +244,6 @@
   padding-block: var(--pad-y-tall);
 }
 
-/* ── Section marker ──────────────────────────────────────────────
-   The number/label pair that opens every section. On wide screens it
-   sits in the left margin as a running head; below 1180 it folds up
-   above the content as a single line. */
-
-/* The section eyebrow. The homepage's, exactly: mono, 11px, wide tracking,
-   the section name and nothing else.
-
-   The red ordinal and the rule that ran to the right margin are gone. The
-   homepage dropped its own ordinals when the eyebrows were rewritten (nothing
-   on that page counts itself), so a page that still numbered its sections read
-   as the older design even when everything else matched. */
-.yr-marker {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: var(--sp-block);
-  font-family: var(--font-mono);
-  font-size: var(--fs-eyebrow);
-  font-weight: 500;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--text-muted);
-}
-
 /* ── Display type ────────────────────────────────────────────────
    None of these carry `margin: 0`, deliberately. Tailwind's preflight
    already zeroes heading and paragraph margins, so the declaration was
@@ -1966,35 +1940,6 @@ a:focus-visible .yr-frame::after {
   border-radius: var(--r-2xl);
   background: var(--ink);
   color: var(--text);
-}
-
-/* The status pill. Green and not crimson, for the reason the availability
-   chip gives: this says a thing is COMPLETE, which is a status. */
-.yr-cred-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0;
-  padding: 7px 15px;
-  border: 1px solid rgb(74 222 138 / 28%);
-  border-radius: 999px;
-  background: rgb(74 222 138 / 10%);
-  color: #4ade8a;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-
-.yr-cred-pill::before {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: currentcolor;
-  content: '';
 }
 
 /* The module tiles. A number in mono over a name, on a lifted surface. */

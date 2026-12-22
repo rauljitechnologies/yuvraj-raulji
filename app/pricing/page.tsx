@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { PRICING, type Tier } from '../../lib/pricing';
 import { pricingSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
@@ -160,18 +160,15 @@ function TierCard({ tier }: { tier: Tier }) {
 /** The shared section header: mono marker, two-tone heading, support line. */
 function Head({
   id,
-  marker,
   lines,
   body,
 }: {
   id: string;
-  marker: string;
   lines: readonly (string | { readonly text: string; readonly accent?: boolean })[];
   body: string;
 }) {
   return (
     <>
-      <Marker label={marker} />
       <div className="mb-grid flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
         <Lines as="h2" id={id} lines={lines} />
         <Rise delay={0.14}>
@@ -188,7 +185,6 @@ export default function Pricing() {
   return (
     <Page schema={pricingSchema(crumbs)}>
       <PageHero
-        eyebrow={PRICING.eyebrow}
         lines={PRICING.h1}
         lede={PRICING.lede}
         crumbs={crumbs}
@@ -229,7 +225,6 @@ export default function Pricing() {
         <Shell>
           <Head
             id="hourly-title"
-            marker={PRICING.hourly.label}
             lines={PRICING.hourly.heading}
             body={PRICING.hourly.body}
           />
@@ -248,7 +243,6 @@ export default function Pricing() {
         <Shell>
           <Head
             id="monthly-title"
-            marker={PRICING.monthly.label}
             lines={PRICING.monthly.heading}
             body={PRICING.monthly.body}
           />
@@ -286,7 +280,6 @@ export default function Pricing() {
         <Shell>
           <Head
             id="projects-title"
-            marker={PRICING.projects.label}
             lines={PRICING.projects.heading}
             body={PRICING.projects.body}
           />
@@ -309,7 +302,6 @@ export default function Pricing() {
       {/* ── 05 How we work ────────────────────────────────────────── */}
       <Section id="process" labelledBy="process-title" className="yr-band">
         <Shell>
-          <Marker label="How we work" />
           <div className="mb-grid flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
             <Lines as="h2" id="process-title" lines={['How a project', 'runs.']} />
             <Rise delay={0.14}>
@@ -357,7 +349,6 @@ export default function Pricing() {
       {/* ── 06 Questions ──────────────────────────────────────────── */}
       <Section id="questions" labelledBy="questions-title">
         <Shell>
-          <Marker label="Questions" />
           <div className="mb-grid">
             <Lines as="h2" id="questions-title" lines={['Questions about', 'pricing.']} />
           </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ProjectForm } from '../../components/forms/project-form';
 import { Rise } from '../../components/homepage/motion';
-import { InlineLink, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { contactSchema, type Crumb } from '../../lib/schema';
 import { CONTACT, OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
@@ -122,7 +122,6 @@ export default function ContactPage() {
         category.
       */}
       <PageHero
-        eyebrow="Contact"
         lines={['Have a project in mind?', { text: "Let's build it together.", accent: true }]}
         lede="Whether you need a new eCommerce platform, custom development, technical improvements or ongoing remote development support, I'd be happy to discuss your requirements. A replatforming you have been putting off, a checkout that loses people you already paid for, a catalogue that has outgrown its architecture, or an AI idea that needs someone to tell you which half of it is real: a few lines is enough to start."
         crumbs={crumbs}
@@ -131,7 +130,6 @@ export default function ContactPage() {
       {/* ── The channels ─────────────────────────────────────────── */}
       <Section id="channels" labelledBy="channels-title">
         <Shell>
-          <Marker label="Direct" />
           <div className="mb-head">
             <h2
               id="channels-title"
@@ -183,7 +181,6 @@ export default function ContactPage() {
           paragraph in their own time. */}
       <Section id="project" labelledBy="project-title" className="yr-paper">
         <Shell>
-          <Marker label="Project enquiry" />
           <div className="mb-grid">
             <h2 id="project-title" className="yr-display yr-display--2 m-0 max-w-[20ch]">
               <span className="yr-display__soft block">Tell me what is</span>

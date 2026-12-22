@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Page, PageHero } from '../../components/chrome/page';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Marker, Section, Shell, Tag } from '../../components/homepage/primitives';
+import { Btn, Section, Shell, Tag } from '../../components/homepage/primitives';
 import { RESUME } from '../../lib/resume';
 import { resumeAvailable } from '../../lib/resume-file';
 import { resumeSchema, type Crumb } from '../../lib/schema';
@@ -75,7 +75,6 @@ export default function Resume() {
   return (
     <Page schema={resumeSchema(crumbs, available)} active="Resume">
       <PageHero
-        eyebrow={RESUME.eyebrow}
         lines={RESUME.h1}
         lede={RESUME.lede}
         crumbs={crumbs}
@@ -138,7 +137,6 @@ export default function Resume() {
       {/* ── Header block ───────────────────────────────────────────── */}
       <Section id="summary" labelledBy="summary-title">
         <Shell>
-          <Marker label="Summary" />
           <div className="grid gap-x-12 gap-y-grid lg:grid-cols-[1.3fr_1fr]">
             <div>
               <Lines as="h2" id="summary-title" lines={[`${ROLE},`, 'and what that covers.']} />
@@ -206,7 +204,6 @@ export default function Resume() {
       {/* ── Career ─────────────────────────────────────────────────── */}
       <Section id="career" labelledBy="career-title">
         <Shell>
-          <Marker label="Career history" />
           <div className="mb-grid">
             <Lines as="h2" id="career-title" lines={['Role by role,', 'with the employer named.']} />
           </div>
@@ -292,7 +289,6 @@ export default function Resume() {
       {/* ── Skills, education, certification ───────────────────────── */}
       <Section id="credentials" labelledBy="credentials-title">
         <Shell>
-          <Marker label="Skills and credentials" />
           <div className="mb-grid">
             <Lines as="h2" id="credentials-title" lines={['What I work with,', 'and what I studied.']} />
           </div>

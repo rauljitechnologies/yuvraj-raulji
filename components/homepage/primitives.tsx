@@ -46,49 +46,6 @@ export function Section({
   );
 }
 
-/**
- * Running head. The number is decorative ordering, not content, so it is
- * hidden from assistive technology; the label is the part worth announcing,
- * and it is not a heading because the section's own <h2> is.
- */
-/**
- * The section eyebrow.
- *
- * `num` is still accepted and is deliberately not drawn. The homepage dropped
- * its ordinals when its eyebrows were rewritten, so a numbered section on an
- * interior page read as the older design however well the rest of it matched;
- * the rule that ran out to the right margin went with them. The prop stays
- * because a dozen call sites pass it and the ordering it records is still true,
- * it is simply not something the page says out loud any more.
- */
-export function Marker({
-  label,
-  decorative,
-}: {
-  num?: string;
-  label: string;
-  /**
-   * Hide from assistive technology.
-   *
-   * For the one case where the section's heading says the same words as this
-   * eyebrow: /about/'s Opening has a visually hidden `<h2>` reading "The short
-   * version" for the document outline, and this marker printed the same string
-   * right above it, so a screen reader announced the section name twice. The
-   * marker is the visual treatment of a name the heading already carries, so
-   * where they match it is decoration.
-   *
-   * Opt in, not the default: on every other section the eyebrow and the
-   * heading say different things and both are worth hearing.
-   */
-  decorative?: boolean;
-}) {
-  return (
-    <p className="yr-marker" aria-hidden={decorative ? 'true' : undefined}>
-      {label}
-    </p>
-  );
-}
-
 export function Lede({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <p className={`yr-lede ${className}`}>{children}</p>;
 }

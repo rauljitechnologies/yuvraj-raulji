@@ -7,7 +7,6 @@ import { Lines, Rise } from '../../../components/homepage/motion';
 import {
   Btn,
   InlineLink,
-  Marker,
   Section,
   Shell,
   Tag,
@@ -94,19 +93,16 @@ const LABEL =
 const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 function Head({
-  label,
   id,
   lines,
   lede,
 }: {
-  label: string;
   id: string;
   lines: readonly string[];
   lede?: string;
 }) {
   return (
     <>
-      <Marker label={label} />
       <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
         <Lines as="h2" id={id} lines={lines} />
         {lede ? (
@@ -144,7 +140,6 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
   return (
     <Page schema={pillarSchema(pillar, crumbs)} active="Expertise">
       <PageHero
-        eyebrow={pillar.eyebrow}
         lines={pillar.h1}
         lede={pillar.lede}
         crumbs={crumbs}
@@ -162,7 +157,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
           one of them runs short. */}
       <Section id="what" labelledBy="what-title">
         <Shell>
-          <Head label="What it means" id="what-title" lines={['What it', 'includes.']} />
+          <Head id="what-title" lines={['What it', 'includes.']} />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
             {pillar.what.map((para, i) => (
               <li key={para.slice(0, 24)} className="bg-[var(--bg)]">
@@ -185,7 +180,6 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       <Section id="problems" labelledBy="problems-title">
         <Shell>
           <Head
-            label="Problems solved"
             id="problems-title"
             lines={['What I get', 'called about.']}
             lede="What people tell me, and what is usually behind it."
@@ -221,7 +215,6 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       <Section id="signals" labelledBy="signals-title">
         <Shell>
           <Head
-            label="When it applies"
             id="signals-title"
             lines={['Signs that you', 'may need it.']}
           />
@@ -262,7 +255,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       {/* ── Approach ──────────────────────────────────────────────── */}
       <Section id="approach" labelledBy="approach-title">
         <Shell>
-          <Head label="Approach" id="approach-title" lines={['How I', 'work on it.']} />
+          <Head id="approach-title" lines={['How I', 'work on it.']} />
           <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
             {pillar.approach.map((step, i) => (
               <li key={step.num} className="bg-[var(--bg)]">
@@ -301,7 +294,6 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
         <Section id="cases" labelledBy="cases-title">
           <Shell>
             <Head
-              label="Related work"
               id="cases-title"
               lines={['Where this', 'has been built.']}
               lede="Projects where I have done this kind of work."
@@ -369,7 +361,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       {posts.length ? (
         <Section id="reading" labelledBy="reading-title">
           <Shell>
-            <Head label="Related writing" id="reading-title" lines={['Articles on', 'this topic.']} />
+            <Head id="reading-title" lines={['Articles on', 'this topic.']} />
             <ul className="m-0 list-none border-t border-line p-0">
               {posts.map((p, i) => (
                 <li key={p.slug} className="border-b border-line">
@@ -403,7 +395,6 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       <Section id="related" labelledBy="related-title">
         <Shell>
           <Head
-            label="Related expertise"
             id="related-title"
             lines={['Related', 'pages.']}
             lede="These topics often come up together."
@@ -432,7 +423,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       {/* ── Questions ─────────────────────────────────────────────── */}
       <Section id="questions" labelledBy="pillar-faq-title">
         <Shell>
-          <Head label="Questions" id="pillar-faq-title" lines={['Common', 'questions.']} />
+          <Head id="pillar-faq-title" lines={['Common', 'questions.']} />
           {/* Open text, not an accordion. These are the passages an AI answer
               would quote, and FAQPage markup has to correspond to text a
               visitor can actually see. lib/schema.ts builds that markup from

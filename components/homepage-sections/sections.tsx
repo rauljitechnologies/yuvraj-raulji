@@ -308,7 +308,6 @@ export function Problems() {
     <section className="mh-sec mh-pb yr-rv" aria-labelledby="problem-h">
       <div className="mh-in">
         <div className="mh-pb-head">
-          <span className="mh-kick">Diagnostic comparison</span>
           <h2 id="problem-h" className="mh-h2">
             Is your tech stack holding back <span className="mh-em">your revenue?</span>
           </h2>
@@ -463,7 +462,6 @@ export function Services() {
     <section id="services" className="mh-sec mh-sv yr-rv" aria-labelledby="sv-h">
       <div className="mh-in mh-sg">
         <div className="mh-sg-intro">
-          <span className="mh-kick">Services</span>
           <h2 id="sv-h" className="mh-h2">
             One engineer from the platform call to <span className="mh-em">steady growth.</span>
           </h2>
@@ -554,7 +552,6 @@ export function SelectedWork() {
             next to Services and Notes. */}
         <div className="mh-head mh-wk-head">
           <div className="mh-head-stack">
-            <span className="mh-kick">Case studies</span>
             <h2 id="wk-h" className="mh-h2">
               Selected <span className="mh-em">work.</span>
             </h2>
@@ -728,7 +725,6 @@ export function About() {
         <div className="mh-ab-card">
           <div className="mh-ab">
             <div className="mh-ab-body">
-              <span className="mh-kick">About • Direct Principal Ownership</span>
               <h2 id="ab-h" className="mh-h2">
                 One person, <span className="mh-em">end to end.</span>
               </h2>
@@ -917,7 +913,6 @@ export function Process() {
       <div className="mh-in">
         <div className="mh-head">
           <div className="mh-head-stack">
-            <span className="mh-kick">Process</span>
             <h2 id="pc-h" className="mh-h2">
               From first message
               <br />
@@ -1003,7 +998,6 @@ export function Reviews() {
       <div className="mh-in">
         <div className="mh-head">
           <div className="mh-head-stack">
-            <span className="mh-kick">Reviews</span>
             <h2 id="rv-h" className="mh-h2">
               In clients&rsquo;
               <br />
@@ -1129,7 +1123,6 @@ export function Faq() {
     <section id="faq" className="mh-sec mh-fq yr-rv" aria-labelledby="fq-h">
       <div className="mh-fq-in">
         <div className="mh-fq-l">
-          <span className="mh-kick">FAQ</span>
           <h2 id="fq-h" className="mh-h2">
             Before you
             <br />
@@ -1199,7 +1192,6 @@ export function Notes() {
       <div className="mh-in">
         <div className="mh-head">
           <div className="mh-head-stack">
-            <span className="mh-kick">Notes</span>
             <h2 id="bt-h" className="mh-h2">
               Notes on commerce, <span className="mh-em">architecture and AI.</span>
             </h2>

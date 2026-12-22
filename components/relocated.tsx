@@ -84,7 +84,6 @@ export function AiTracks() {
       <Container>
         <SectionHeading
           id="tracks-title"
-          eyebrow="AI and automation"
           emphasis="not the demo."
           intro="Eight tracks, each one a thing that has to work in production. The interesting question is never whether a model can do it."
         >
@@ -145,9 +144,8 @@ export function OperationsProblems() {
       <Container>
         <SectionHeading
           id="operations-title"
-          eyebrow="Where automation helps"
           emphasis="a model."
-          intro="Three problems that look like software problems and are usually process problems wearing"
+          intro="Three problems that look like software problems and are usually process problems."
         >
           Before you buy
         </SectionHeading>
@@ -201,7 +199,6 @@ export function TechnologyPosition() {
           <div>
             <SectionHeading
               id="position-title"
-              eyebrow="The position"
               emphasis="make business sense."
             >
               Technology decisions should
@@ -263,7 +260,6 @@ export function WhyWorkWithMe() {
       <Container>
         <SectionHeading
           id="why-me-title"
-          eyebrow="Why work with me"
           emphasis="behind the position."
           intro="Nine reasons, with the facts behind each one."
         >
@@ -308,7 +304,6 @@ export function Certification() {
           <div>
             <SectionHeading
               id="certification-title"
-              eyebrow={f.issuer}
               emphasis="Certification."
               intro={f.body}
             >
@@ -363,7 +358,6 @@ export function CapabilityAreas() {
       <Container>
         <SectionHeading
           id="areas-title"
-          eyebrow="Capability areas"
           emphasis="and what sits in each."
           intro="Four areas. Every engagement is mostly one of them with a piece of another."
         >
@@ -419,7 +413,6 @@ export function TechnologyEcosystem() {
       <Container>
         <SectionHeading
           id="ecosystem-title"
-          eyebrow="Technology ecosystem"
           emphasis="not a logo wall."
           intro="Grouped by what each layer is for, because which layer a technology sits in is the part a technical reviewer reads closely."
         >
@@ -481,7 +474,6 @@ export function EngagementModels() {
       <Container>
         <SectionHeading
           id="models-title"
-          eyebrow="Engagement models"
           emphasis="is bought."
           intro="Seven shapes. A buyer with a fixed project, one who wants someone embedded for a while, and one who wants a long arrangement all need to see their own shape named."
         >
@@ -555,7 +547,6 @@ export function RemoteCollaboration() {
           <div>
             <SectionHeading
               id="remote-title"
-              eyebrow="Working with clients worldwide"
               emphasis="is the default."
               intro={REMOTE.lede}
             >
@@ -650,7 +641,6 @@ export function TechnologyPartner() {
           <div>
             <SectionHeading
               id="partner-title"
-              eyebrow="Technology partner"
               emphasis="not another vendor?"
               intro="Sometimes you do not need another agency or a larger team. You need one experienced person who can understand the problem and make the technology decision."
             >
@@ -724,7 +714,6 @@ export function RemainingFaqs() {
       <Container>
         <SectionHeading
           id="questions-title"
-          eyebrow="Questions"
           emphasis="before the first call."
           intro="The eight that come up after the obvious six. The first six are on the homepage."
         >

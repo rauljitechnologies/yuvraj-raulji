@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { MIGRATION } from '../../lib/migration';
 import { migrationSchema, type Crumb } from '../../lib/schema';
 import { OG_EXPERTISE, SITE_URL } from '../../lib/site';
@@ -83,19 +83,16 @@ function Cell({ title, body }: { title: string; body: string }) {
 
 function SignalSection({
   id,
-  marker,
   lines,
   items,
 }: {
   id: string;
-  marker: string;
   lines: readonly string[];
   items: readonly { title: string; body: string }[];
 }) {
   return (
     <Section id={id} labelledBy={`${id}-title`}>
       <Shell>
-        <Marker label={marker} />
         <div className="mb-head">
           <Lines as="h2" id={`${id}-title`} lines={lines} />
         </div>
@@ -113,7 +110,6 @@ export default function MagentoShopifyMigration() {
   return (
     <Page schema={migrationSchema(crumbs, MIGRATION.faqs)} active="Expertise">
       <PageHero
-        eyebrow={MIGRATION.eyebrow}
         lines={[MIGRATION.h1[0], { text: MIGRATION.h1[1], accent: true }]}
         lede={MIGRATION.lede}
         crumbs={crumbs}
@@ -126,7 +122,6 @@ export default function MagentoShopifyMigration() {
           than a position it has to infer one from. */}
       <Section id="answer" labelledBy="answer-title" className="yr-paper">
         <Shell>
-          <Marker label="Straight answer" />
           <div className="mb-block">
             <Lines
               as="h2"
@@ -156,28 +151,24 @@ export default function MagentoShopifyMigration() {
 
       <SignalSection
         id="to-shopify"
-        marker="Toward Shopify"
         lines={['Three signs that', 'Shopify fits better.']}
         items={MIGRATION.toShopify}
       />
 
       <SignalSection
         id="to-magento"
-        marker="Toward Magento"
         lines={['Three signs that', 'Magento fits better.']}
         items={MIGRATION.toMagento}
       />
 
       <SignalSection
         id="stay"
-        marker="Neither"
         lines={['Three problems a move', 'will not fix.']}
         items={MIGRATION.stayPut}
       />
 
       <Section id="transfers" labelledBy="transfers-title" className="yr-paper">
         <Shell>
-          <Marker label="What actually moves" />
           <div className="mb-head">
             <Lines
               as="h2"
@@ -195,7 +186,6 @@ export default function MagentoShopifyMigration() {
 
       <Section id="process" labelledBy="process-title">
         <Shell>
-          <Marker label="How it runs" />
           <div className="mb-head">
             <Lines
               as="h2"
@@ -226,7 +216,6 @@ export default function MagentoShopifyMigration() {
           three pages competing for the same queries. */}
       <Section id="boundary" labelledBy="boundary-title" className="yr-paper">
         <Shell>
-          <Marker label="Where the work lives" />
           <div className="mb-block">
             <Lines
               as="h2"
@@ -253,7 +242,6 @@ export default function MagentoShopifyMigration() {
           strings, so they have to be present as visible content. */}
       <Section id="faq" labelledBy="faq-title">
         <Shell>
-          <Marker label="Straight answers" />
           <div className="mb-head">
             <Lines as="h2" id="faq-title" lines={['What people ask', 'before replatforming.']} />
           </div>
@@ -272,7 +260,6 @@ export default function MagentoShopifyMigration() {
 
       <Section id="next" labelledBy="next-title" tall>
         <Shell>
-          <Marker label="Next step" />
           <Lines
             as="h2"
             id="next-title"

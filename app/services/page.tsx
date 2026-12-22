@@ -5,7 +5,7 @@ import { CapabilityAreas } from '../../components/relocated';
 import { FaqBand } from '../../components/chrome/home-sections';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Marker, Section, Shell, Tag } from '../../components/homepage/primitives';
+import { Btn, Section, Shell, Tag } from '../../components/homepage/primitives';
 import { servicesHubSchema, type Crumb } from '../../lib/schema';
 import { SERVICE_COUNT_WORD_CAP, SERVICE_PAGE_GROUPS, servicePageHref } from '../../lib/service-pages';
 import { ALL_TECH_LINKS, SERVICES } from '../../lib/services-hub';
@@ -72,7 +72,7 @@ const LABEL =
 export default function Services() {
   return (
     <Page schema={servicesHubSchema(crumbs)} active="Services">
-      <PageHero eyebrow={SERVICES.eyebrow} lines={SERVICES.h1} lede={SERVICES.lede} crumbs={crumbs}>
+      <PageHero lines={SERVICES.h1} lede={SERVICES.lede} crumbs={crumbs}>
         <ContactButton variant="primary">{SERVICES.cta}</ContactButton>
         <Btn href="/pricing/" variant="ghost">
           How engagements work
@@ -82,7 +82,6 @@ export default function Services() {
       {/* ── 02 Direct answer ──────────────────────────────────────── */}
       <Section id="everything" labelledBy="everything-title">
         <Shell>
-          <Marker label="In one paragraph" />
           <div className="grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.4fr]">
             <Lines as="h2" id="everything-title" lines={['Everything,', 'in one answer.']} />
             <Rise delay={0.12}>
@@ -100,7 +99,6 @@ export default function Services() {
           The groups below are the organising idea; this is the index. */}
       <Section id="service-pages" labelledBy="service-pages-title">
         <Shell>
-          <Marker label="Services" />
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines
               as="h2"
@@ -140,7 +138,6 @@ export default function Services() {
       {/* ── 04 The four groups ────────────────────────────────────── */}
       <Section id="groups" labelledBy="groups-title">
         <Shell>
-          <Marker label="Four kinds of work" />
           <div className="mb-grid">
             <Lines as="h2" id="groups-title" lines={['Named by the work,', 'not by the tool.']} />
           </div>
@@ -217,7 +214,6 @@ export default function Services() {
       {/* ── 04 The full index ─────────────────────────────────────── */}
       <Section id="index" labelledBy="index-title">
         <Shell>
-          <Marker label="Every page" />
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="index-title" lines={['The full index,', 'platform by platform.']} />
             <Rise delay={0.12}>

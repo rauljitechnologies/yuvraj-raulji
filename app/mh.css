@@ -2673,7 +2673,7 @@
    old cap it would set to four. */
 .mh-pb-head .mh-h2 {
   max-width: 920px;
-  margin: 10px 0 0;
+  margin: 0;
   color: var(--mh-fg);
   font-size: clamp(36px, 4.4vw, 66px);
 }
@@ -3442,13 +3442,6 @@
    job. Still under them, because it is inside a card. */
 .mh-ab-card .mh-h2 {
   font-size: clamp(32px, 3.9vw, 56px);
-}
-
-/* The design's own rhythm: 12 under the kicker, 24 under the heading
-   and the quote, 32 under the prose. A single `gap` set all four to
-   the same number and the kicker floated away from its heading. */
-.mh-ab-body .mh-kick {
-  margin-bottom: 12px;
 }
 
 .mh-ab-body .mh-h2 {
@@ -4769,30 +4762,6 @@
   .mh-cta-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.mh-cta-pill {
-  display: inline-flex;
-  /* `align-self`, because the ask is a flex column now and a flex
-     item stretches to the cross axis by default: the pill ran the
-     full width of the column as a 530px bar. */
-  align-self: flex-start;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 16px;
-  padding: 6px 14px;
-  border: 1px solid color-mix(in srgb, var(--mh-live) 26%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--mh-live) 14%, transparent);
-  color: color-mix(in srgb, var(--mh-live) 46%, var(--mh-inv-fg));
-  font-family: var(--font-mono), ui-monospace, monospace;
-  /* 12px, which is the page's one exemption from the 14px floor —
-     the mono uppercase label. At 11 it was under the floor and
-     reported as such by scripts/qa-screenshots.mjs on every width. */
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* 50px, at the owner's request, where it was 44.

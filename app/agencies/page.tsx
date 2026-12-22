@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { AGENCIES } from '../../lib/agencies';
 import { agenciesSchema, type Crumb } from '../../lib/schema';
 import { OG_EXPERTISE, SITE_URL } from '../../lib/site';
@@ -91,7 +91,6 @@ export default function Agencies() {
   return (
     <Page schema={agenciesSchema(crumbs, AGENCIES.faqs)} active="Hire">
       <PageHero
-        eyebrow={AGENCIES.eyebrow}
         lines={[AGENCIES.h1[0], { text: AGENCIES.h1[1], accent: true }]}
         lede={AGENCIES.lede}
         crumbs={crumbs}
@@ -102,7 +101,6 @@ export default function Agencies() {
       {/* The objection, answered before anything is asked of the reader. */}
       <Section id="commitments" labelledBy="commitments-title" className="yr-paper">
         <Shell>
-          <Marker label="In writing" />
           <div className="mb-head">
             <Lines
               as="h2"
@@ -120,7 +118,6 @@ export default function Agencies() {
 
       <Section id="answer" labelledBy="answer-title">
         <Shell>
-          <Marker label="Straight answer" />
           <div className="mb-block">
             <Lines
               as="h2"
@@ -150,7 +147,6 @@ export default function Agencies() {
 
       <Section id="scope" labelledBy="scope-title" className="yr-paper">
         <Shell>
-          <Marker label="What I take on" />
           <div className="mb-head">
             <Lines as="h2" id="scope-title" lines={['The technical work', 'I can take on.']} />
           </div>
@@ -164,7 +160,6 @@ export default function Agencies() {
 
       <Section id="not" labelledBy="not-title">
         <Shell>
-          <Marker label="What this is not" />
           <div className="mb-head">
             <Lines as="h2" id="not-title" lines={['When someone else', 'is a better choice.']} />
           </div>
@@ -178,7 +173,6 @@ export default function Agencies() {
 
       <Section id="process" labelledBy="process-title" className="yr-paper">
         <Shell>
-          <Marker label="How it works" />
           <div className="mb-head">
             <Lines as="h2" id="process-title" lines={['Four steps from', 'first call to delivery.']} />
           </div>
@@ -202,7 +196,6 @@ export default function Agencies() {
 
       <Section id="platforms" labelledBy="platforms-title">
         <Shell>
-          <Marker label="Platforms" />
           <div className="mb-block">
             <Lines as="h2" id="platforms-title" lines={['Platforms I', 'work with.']} />
           </div>
@@ -218,7 +211,6 @@ export default function Agencies() {
 
       <Section id="faq" labelledBy="faq-title" className="yr-paper">
         <Shell>
-          <Marker label="Straight answers" />
           <div className="mb-head">
             <Lines as="h2" id="faq-title" lines={['What agencies ask', 'before the first project.']} />
           </div>
@@ -237,7 +229,6 @@ export default function Agencies() {
 
       <Section id="next" labelledBy="next-title" tall>
         <Shell>
-          <Marker label="Next step" />
           <Lines
             as="h2"
             id="next-title"

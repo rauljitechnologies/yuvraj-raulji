@@ -12,7 +12,7 @@ import {
 import { MarketsNote } from '../chrome/markets-note';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines, Rise, type DisplayLine } from '../homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell, Tag } from '../homepage/primitives';
+import { Btn, InlineLink, Section, Shell, Tag } from '../homepage/primitives';
 import { POSTS } from '../../lib/posts';
 import { technologySchema, type Crumb } from '../../lib/schema';
 import { techHref, type Technology } from '../../lib/technology';
@@ -106,19 +106,16 @@ const LABEL =
 const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 function Head({
-  label,
   id,
   lines,
   lede,
 }: {
-  label: string;
   id: string;
   lines: readonly string[];
   lede?: string;
 }) {
   return (
     <>
-      <Marker label={label} />
       <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
         <Lines as="h2" id={id} lines={accentLastLine(lines)} />
         {lede ? (
@@ -154,7 +151,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
     <Page schema={technologySchema(tech, crumbs)} active="Expertise" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
-        eyebrow={tech.eyebrow}
         lines={accentLastLine(tech.h1)}
         lede={tech.lede}
         crumbs={crumbs}
@@ -189,7 +185,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
 
       {/* ── 02 Problems, and what the technology does about each ──── */}
       <Compare
-        kicker={tech.label}
         lines={[`Where ${tech.name}`, 'helps.']}
         before={tech.problems.map((p) => ({ title: p.symptom, body: p.body }))}
         after={tech.problems.map((p) => ({ body: p.opportunity }))}
@@ -211,7 +206,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
         <Section id="services" labelledBy="services-title">
           <Shell>
             <Head
-              label="Services"
               id="services-title"
               lines={[`Working with`, `${tech.name}.`]}
               lede={`${SERVICE_COUNT[services.length] ?? services.length} pieces of ${tech.name} work, each with its own page, because they are bought separately and by different people. The one you need is rarely the one the problem is labelled as.`}
@@ -242,7 +236,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
       <Section id="capabilities" labelledBy="capabilities-title">
         <Shell>
           <Head
-            label="Capabilities"
             id="capabilities-title"
             lines={['What can be built', `with ${tech.name}?`]}
           />
@@ -281,7 +274,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
       <Section id="fit" labelledBy="fit-title">
         <Shell>
           <Head
-            label="When to use it"
             id="fit-title"
             lines={[`Is ${tech.name} right`, 'for your business?']}
           />
@@ -328,7 +320,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
       <Section id="comparison" labelledBy="comparison-title">
         <Shell>
           <Head
-            label="Comparison"
             id="comparison-title"
             lines={['Which technology', 'makes sense?']}
             lede={tech.comparison.note}
@@ -399,7 +390,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
       <Section id="architecture" labelledBy="architecture-title">
         <Shell>
           <Head
-            label="Architecture"
             id="architecture-title"
             lines={['Under the', 'technology.']}
             lede="How the pieces sit together, top to bottom. Only technologies actually used appear here."
@@ -439,7 +429,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
           cannot fill those two does not belong on the page. */}
       <AccordionBand
         id="ai"
-        kicker="AI"
         lines={
           tech.slug.startsWith('ai-')
             ? ['Practical ways', 'to use it.']
@@ -488,7 +477,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
       <Section id="outcomes" labelledBy="outcomes-title">
         <Shell>
           <Head
-            label="Business outcomes"
             id="outcomes-title"
             lines={['What better technology', 'can change.']}
           />
@@ -548,7 +536,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
       {hire ? (
         <Section id="hire" labelledBy="hire-title">
           <Shell>
-            <Head label="Working together" id="hire-title" lines={hire.headline} />
+            <Head id="hire-title" lines={hire.headline} />
             <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
               <Rise>
                 <p className="m-0 max-w-[62ch] font-manrope text-[clamp(18px,1.8vw,23px)] font-normal leading-[1.55] tracking-[-0.02em] text-ink/85">

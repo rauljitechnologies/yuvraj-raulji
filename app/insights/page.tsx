@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Page, PageHero } from '../../components/chrome/page';
 import { WritingList } from '../../components/insights/writing-list';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { ALL_WRITING } from '../../lib/brand';
 import { POSTS } from '../../lib/posts';
 import { blogHubSchema, type Crumb } from '../../lib/schema';
@@ -89,7 +89,6 @@ export default function Insights() {
   return (
     <Page schema={blogHubSchema(crumbs)} active="Insights">
       <PageHero
-        eyebrow="Writing"
         lines={['Commerce and AI,', 'written for the people', { text: 'making the decision.', accent: true }]}
         lede="Long-form technical writing on Magento 2, Shopify, headless commerce, AWS, analytics and AI. Written to be useful to somebody who has the problem, which is a harder brief than written to rank."
         crumbs={crumbs}
@@ -107,7 +106,6 @@ export default function Insights() {
           having to say so. */}
       <Section id="latest" labelledBy="latest-title">
         <Shell>
-          <Marker label="Latest" />
           <div className="mb-head">
             <Lines as="h2" id="latest-title" lines={['The most recent', 'thing I wrote.']} />
           </div>
@@ -172,7 +170,6 @@ export default function Insights() {
           real size. */}
       <Section id="archive" labelledBy="archive-title">
         <Shell>
-          <Marker label="Archive" />
           <div className="mb-head flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
             <Lines as="h2" id="archive-title" lines={['Everything,', 'by subject.']} />
             <Rise delay={0.18} className="max-w-[420px]">
@@ -191,7 +188,6 @@ export default function Insights() {
           on a newsletter signup, and there is no newsletter. */}
       <Section id="next" labelledBy="next-title" tall>
         <Shell>
-          <Marker label="What next" />
           <Lines
             as="h2"
             id="next-title"

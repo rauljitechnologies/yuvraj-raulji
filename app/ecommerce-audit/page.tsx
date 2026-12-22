@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, InlineLink, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { AUDIT } from '../../lib/audit-offer';
 import { auditSchema, type Crumb } from '../../lib/schema';
 import { OG_EXPERTISE, SITE_URL } from '../../lib/site';
@@ -80,7 +80,6 @@ export default function EcommerceAudit() {
   return (
     <Page schema={auditSchema(crumbs, AUDIT.faqs)} active="Expertise">
       <PageHero
-        eyebrow={AUDIT.eyebrow}
         lines={[AUDIT.h1[0], { text: AUDIT.h1[1], accent: true }]}
         lede={AUDIT.lede}
         crumbs={crumbs}
@@ -90,7 +89,6 @@ export default function EcommerceAudit() {
 
       <Section id="answer" labelledBy="answer-title" className="yr-paper">
         <Shell>
-          <Marker label="Straight answer" />
           <div className="mb-block">
             <Lines
               as="h2"
@@ -120,7 +118,6 @@ export default function EcommerceAudit() {
 
       <Section id="covers" labelledBy="covers-title">
         <Shell>
-          <Marker label="What it covers" />
           <div className="mb-head">
             <Lines as="h2" id="covers-title" lines={['Six areas', 'I check.']} />
           </div>
@@ -140,7 +137,6 @@ export default function EcommerceAudit() {
       {/* The section that makes this a purchase rather than a meeting. */}
       <Section id="deliverables" labelledBy="deliverables-title" className="yr-paper">
         <Shell>
-          <Marker label="What arrives" />
           <div className="mb-head">
             <Lines as="h2" id="deliverables-title" lines={['What you get', 'at the end.']} />
           </div>
@@ -154,7 +150,6 @@ export default function EcommerceAudit() {
 
       <Section id="not" labelledBy="not-title">
         <Shell>
-          <Marker label="When not to" />
           <div className="mb-head">
             <Lines as="h2" id="not-title" lines={['When you do not', 'need an audit.']} />
           </div>
@@ -177,7 +172,6 @@ export default function EcommerceAudit() {
 
       <Section id="faq" labelledBy="faq-title" className="yr-paper">
         <Shell>
-          <Marker label="Straight answers" />
           <div className="mb-head">
             <Lines as="h2" id="faq-title" lines={['Questions about', 'the audit.']} />
           </div>
@@ -196,7 +190,6 @@ export default function EcommerceAudit() {
 
       <Section id="next" labelledBy="next-title" tall>
         <Shell>
-          <Marker label="Next step" />
           <Lines
             as="h2"
             id="next-title"

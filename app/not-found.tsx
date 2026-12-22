@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Page } from '../components/chrome/page';
-import { Btn, Lede, Marker, Section, Shell } from '../components/homepage/primitives';
+import { Btn, Lede, Section, Shell } from '../components/homepage/primitives';
 import { Lines } from '../components/homepage/motion';
 import './home.css';
 
@@ -64,8 +64,6 @@ export default function NotFound() {
     <Page schema={{}}>
       <Section id="not-found" labelledBy="page-title" open className="!pt-[118px] md:!pt-[146px]">
         <Shell>
-          <Marker label="404" />
-
           <Lines
             as="h1"
             id="page-title"

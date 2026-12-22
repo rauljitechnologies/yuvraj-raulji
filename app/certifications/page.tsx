@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Page, PageHero } from '../../components/chrome/page';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Marker, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { certImageAvailable } from '../../lib/cert-file';
 import { CERT_IMAGE, CERTS } from '../../lib/certifications';
 import { certificationsSchema, type Crumb } from '../../lib/schema';
@@ -61,7 +61,6 @@ export default function Certifications() {
   return (
     <Page schema={certificationsSchema(crumbs)}>
       <PageHero
-        eyebrow={CERTS.eyebrow}
         lines={CERTS.h1}
         lede={CERTS.lede}
         crumbs={crumbs}
@@ -95,7 +94,6 @@ export default function Certifications() {
           it, and everything below is a list referring back to it. */}
       <Section id="generative-ai" labelledBy="generative-ai-title">
         <Shell>
-          <Marker label="Most recent" />
           <div className="yr-cred grid items-start gap-x-12 gap-y-grid lg:grid-cols-[1fr_1.15fr]">
             {/* The certificate. Artwork when there is artwork, type when there
                 is not, and the typographic version is drawn to be looked at
@@ -135,14 +133,6 @@ export default function Certifications() {
             </Rise>
 
             <div>
-              {/* The status pill the design puts above the name. Green
-                  because it reports a state (completed), which is the same
-                  distinction the availability chip is drawn on. */}
-              <Rise>
-                <p className="yr-cred-pill mb-item">
-                  Flagship credential · {f.completed}
-                </p>
-              </Rise>
               <Lines
                 as="h2"
                 id="generative-ai-title"
@@ -200,7 +190,6 @@ export default function Certifications() {
       {/* ── The full record ───────────────────────────────────────── */}
       <Section id="all" labelledBy="all-title">
         <Shell>
-          <Marker label="The full record" />
           <div className="mb-grid grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.1fr]">
             <Lines as="h2" id="all-title" lines={['All', 'certifications.']} />
             <Rise delay={0.12}>
@@ -250,7 +239,6 @@ export default function Certifications() {
       {/* ── FAQ ───────────────────────────────────────────────────── */}
       <Section id="questions" labelledBy="questions-title">
         <Shell>
-          <Marker label="Questions" />
           <div className="mb-grid">
             <Lines as="h2" id="questions-title" lines={['Questions about', 'certifications.']} />
           </div>
