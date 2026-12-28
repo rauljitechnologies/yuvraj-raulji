@@ -15,6 +15,8 @@ import {
 } from '../../lib/site';
 import '../home.css';
 import { ROLE_LINE } from '../../lib/identity';
+import { YearList, type PhotoName } from '../../components/chrome/person';
+import { StudioPortrait } from '../../components/chrome/portrait-frame';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -58,6 +60,11 @@ export const metadata: Metadata = {
  */
 /* The one mono eyebrow used inside the sections below, so four of them cannot
    drift into four different small-caps treatments. */
+/** One photograph per entry, in the order the page shows them. */
+const TIMELINE_PHOTOS: readonly PhotoName[] = [
+  'home:ai', 'meeting', 'cables', 'home:store', 'home:commerce', 'toolkit', 'desk',
+];
+
 const LABEL =
   'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
 
@@ -119,51 +126,24 @@ export default function ExperiencePage() {
           it for the same eye. */}
       <Section id="timeline" labelledBy="timeline-title">
         <Shell>
-          <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-            <Lines as="h2" id="timeline-title" lines={['Today', 'back to 2010.']} />
-            <Rise delay={0.18}>
-              <p className="m-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                Seven points where the work changed shape, most recent first,
-                back to a diploma in information technology.
+          <div className="ps-split">
+            <div className="ps-stay">
+              <Lines as="h2" id="timeline-title" lines={['Today', 'back to 2010.']} />
+              <p className="m-0 mb-8 mt-6 max-w-[44ch] font-body text-body text-ink-secondary">
+                Six points where the work changed shape, most recent first, back to a diploma in
+                information technology.
               </p>
-            </Rise>
+              <StudioPortrait pose="yr-studio-hands" />
+            </div>
+            <YearList
+              items={TIMELINE.toReversed().map((t, i) => ({
+                year: t.year,
+                title: t.title,
+                body: t.body,
+                photo: TIMELINE_PHOTOS[i % TIMELINE_PHOTOS.length],
+              }))}
+            />
           </div>
-
-          <ol className="m-0 list-none p-0">
-            {/*
-              NEWEST FIRST.
-
-              `TIMELINE` in lib/home.ts is authored chronologically, 2010 to
-              2026, and was rendered in that order: a reader landed on a
-              diploma from sixteen years ago and had to scroll the whole rail
-              to reach what this person does now. Reversed here rather than in
-              the data, because the data's order is also what the ItemList
-              node reports and a schema timeline reads correctly ascending.
-              `toReversed()` leaves the module-scope array alone — `reverse()`
-              would mutate it and flip the schema with it.
-            */}
-            {TIMELINE.toReversed().map((t, i) => (
-              <li key={t.year} className="border-t border-line py-8 last:border-b">
-                <Rise
-                  delay={Math.min(i, 5) * 0.05}
-                  className="grid gap-x-8 gap-y-2 md:grid-cols-[150px_minmax(0,1fr)] lg:gap-x-10 lg:grid-cols-[190px_minmax(0,1fr)]"
-                >
-                  <p className="m-0 font-mono text-eyebrow font-medium leading-none tracking-[0.18em] text-accent-bright md:pt-2">
-                    {t.year}
-                  </p>
-                  <div>
-                    <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.02em]">
-                      <span className="sr-only">{t.year}: </span>
-                      {t.title}
-                    </h3>
-                    <p className="m-0 mt-3 max-w-[60ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                      {t.body}
-                    </p>
-                  </div>
-                </Rise>
-              </li>
-            ))}
-          </ol>
         </Shell>
       </Section>
 

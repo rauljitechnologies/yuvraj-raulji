@@ -10,6 +10,11 @@ import { hireSchema, type Crumb } from '../../lib/schema';
 import { OG_HIRE, SITE_URL } from '../../lib/site';
 import { TECHNOLOGIES_BY_SLUG, techHref } from '../../lib/technology';
 import '../home.css';
+import { Check } from 'lucide-react';
+import { ProcessBand, ServicePanel } from '../../components/chrome/bands';
+import { AccordionBand } from '../../components/chrome/home-sections';
+import { Points } from '../../components/chrome/person';
+import { StudioPortrait } from '../../components/chrome/portrait-frame';
 import { HeroBrief } from '../../components/chrome/hero-brief';
 import { StepCard } from '../../components/chrome/step-card';
 
@@ -146,27 +151,27 @@ export default function Hire() {
       {/* ── 02 Direct answer ────────────────────────────────────── */}
       <Section id="what" labelledBy="what-title">
         <Shell>
-          <Head id="what-title" lines={[HIRE.quickAnswer.question]} />
-          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-            <Rise>
-              <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-normal leading-[1.5] tracking-[-0.02em] text-ink/85">
+          <div className="ps-split">
+            <div className="ps-stay">
+              <StudioPortrait />
+            </div>
+            <div>
+              <Head id="what-title" lines={[HIRE.quickAnswer.question]} />
+              <p className="m-0 max-w-[62ch] font-heading text-h4 font-medium leading-[1.5] text-ink">
                 {HIRE.quickAnswer.answer}
               </p>
-            </Rise>
-            <Rise delay={0.12}>
-              <p className={LABEL}>Worth a conversation when</p>
-              <ul className="m-0 mt-6 list-none border-t border-line p-0">
+              <h3 className="m-0 mb-4 mt-12 font-heading text-h4 font-semibold text-ink">
+                Worth a conversation when
+              </h3>
+              <ul className="bd-checks">
                 {HIRE.quickAnswer.bestFor.map((b) => (
-                  <li
-                    key={b}
-                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-normal leading-[1.65] text-ink-secondary"
-                  >
-                    <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/60" />
-                    <span>{b}</span>
+                  <li key={b}>
+                    <Check size={18} strokeWidth={2.4} aria-hidden="true" />
+                    {b}
                   </li>
                 ))}
               </ul>
-            </Rise>
+            </div>
           </div>
         </Shell>
       </Section>
@@ -175,26 +180,13 @@ export default function Hire() {
           Third, not last. The wrong-fit reader should leave here rather than
           after a call, and the right-fit reader is being told the thing they
           were hoping was true. */}
-      <Section id="not" labelledBy="not-title">
+      <Section id="not" labelledBy="not-title" className="theme-band yr-night">
         <Shell>
           <Head id="not-title" lines={HIRE.notThis.headline} />
-          <Rise className="border-l-2 border-accent/60 py-2 pl-6 sm:pl-8">
-            <p className="m-0 max-w-[60ch] font-manrope text-[clamp(18px,1.8vw,23px)] font-normal leading-[1.55] text-ink/85">
-              {HIRE.notThis.body}
-            </p>
-          </Rise>
-          <ul className="m-0 mt-block grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
-            {HIRE.notThis.points.map((pt, i) => (
-              <li key={pt.title} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
-                    {pt.title}
-                  </h3>
-                  <p className={`m-0 mt-4 max-w-[40ch] ${BODY}`}>{pt.body}</p>
-                </Rise>
-              </li>
-            ))}
-          </ul>
+          <p className="m-0 max-w-[60ch] font-heading text-h4 font-medium leading-[1.5] text-ink">
+            {HIRE.notThis.body}
+          </p>
+          <Points items={HIRE.notThis.points} columns={3} />
         </Shell>
       </Section>
 
@@ -251,26 +243,12 @@ export default function Hire() {
       {/* ── 05 How it starts ────────────────────────────────────── */}
       <Section id="process" labelledBy="process-title">
         <Shell>
-          <Head
-            id="process-title"
-            lines={['Start with', 'the problem.']}
+          <ProcessBand
+            heading={<Lines as="h2" id="process-title" lines={accentLastLine(['Start with', 'the problem.'])} />}
             lede="Tell me what is going wrong. We can choose the technology later."
+            photo="meeting"
+            steps={HIRE.process}
           />
-          <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-4">
-            {HIRE.process.map((step, i) => (
-              <li key={step.num} className="bg-[var(--bg)]">
-                <Rise
-                  delay={Math.min(i, 3) * 0.07}
-                  className="flex h-full flex-col p-6 sm:p-8 lg:p-9"
-                >
-                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
-                    {step.title}
-                  </h3>
-                  <p className={`m-0 mt-4 max-w-[42ch] ${BODY}`}>{step.body}</p>
-                </Rise>
-              </li>
-            ))}
-          </ol>
         </Shell>
       </Section>
 
@@ -281,18 +259,7 @@ export default function Hire() {
       <Section id="facts" labelledBy="facts-title">
         <Shell>
           <Head id="facts-title" lines={['Direct access.', 'Senior expertise.']} />
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-4">
-            {HIRE.facts.map((f, i) => (
-              <li key={f.label} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em] text-accent-bright">
-                    {f.label}
-                  </h3>
-                  <p className={`m-0 mt-4 max-w-[40ch] ${BODY}`}>{f.body}</p>
-                </Rise>
-              </li>
-            ))}
-          </ul>
+          <Points items={HIRE.facts.map((f) => ({ title: f.label, body: f.body }))} columns={4} />
         </Shell>
       </Section>
 
@@ -307,47 +274,27 @@ export default function Hire() {
             lines={['Platforms I', 'work with.']}
             lede={`${NumberWord(platforms.length)} areas I work in. If you need something else, I will tell you on the first call.`}
           />
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
-            {platforms.map(({ hire, tech }, i) => (
-              <li key={hire.slug} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.05} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
-                    <InlineLink href={`${techHref(hire.slug)}#hire`} lead>
-                      {`Hire ${tech.name} expertise`}
-                    </InlineLink>
-                  </h3>
-                  <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
-                    {hire.usuallyMeans}
-                  </p>
-                </Rise>
-              </li>
-            ))}
-          </ul>
+          <ServicePanel
+            title="Where I can help"
+            photo="toolkit"
+            items={platforms.map(({ hire, tech }) => ({
+              href: `${techHref(hire.slug)}#hire`,
+              label: `Hire ${tech.name} expertise`,
+              body: hire.usuallyMeans,
+            }))}
+          />
         </Shell>
       </Section>
 
       {/* ── 08 FAQ ──────────────────────────────────────────────────
           Open text, matching the FAQPage markup lib/schema.ts builds from the
           same array. */}
-      <Section id="questions" labelledBy="faq-title">
-        <Shell>
-          <Head id="faq-title" lines={['What people ask', 'before the first call.']} />
-          <dl className="m-0 border-t border-line">
-            {HIRE.faqs.map((f, i) => (
-              <Rise
-                key={f.q}
-                delay={Math.min(i, 3) * 0.05}
-                className="border-b border-line grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:py-12"
-              >
-                <dt className="m-0 max-w-[24ch] font-manrope text-[clamp(20px,2vw,27px)] font-semibold leading-[1.22] tracking-[-0.025em]">
-                  {f.q}
-                </dt>
-                <dd className={`m-0 max-w-[60ch] ${BODY}`}>{f.a}</dd>
-              </Rise>
-            ))}
-          </dl>
-        </Shell>
-      </Section>
+      <AccordionBand
+        id="questions"
+        lines={['What people ask', 'before the first call.']}
+        lede="If yours is not here, send it to me. The first conversation is free."
+        items={HIRE.faqs.map((f) => ({ title: f.q, body: f.a }))}
+      />
 
       {/* ── 09 Final CTA ────────────────────────────────────────── */}
       <Section id="next" labelledBy="next-title" tall>

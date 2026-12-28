@@ -3,6 +3,7 @@ import { FOOTER_TAGLINE, NAME } from '../../lib/brand';
 import { PILLAR_LINKS } from '../../lib/expertise';
 import { AI_LINKS, PLATFORM_LINKS } from '../../lib/technology';
 import { CONTACT, POST_COUNT } from '../../lib/site';
+import { PersonPhoto } from './person';
 import { FooterLit } from './footer-lit';
 
 /**
@@ -247,9 +248,15 @@ export function SiteFooter({ cta = true }: { cta?: boolean } = {}) {
 
       {cta ? (
         <div className="mh-ft-ask">
-          <p>
-            Have a platform that has outgrown <span>the decision behind it?</span>
-          </p>
+          <PersonPhoto sizes="190px" />
+          <div className="mh-ft-ask-say">
+            <p>
+              Have a platform that has outgrown <span>the decision behind it?</span>
+            </p>
+            <p>
+              Write to me directly. I read every message myself, and the first conversation is free.
+            </p>
+          </div>
           <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
             <span className="mh-roll">
               <span>

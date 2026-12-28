@@ -332,9 +332,9 @@ export function ProcessBand({
   steps,
 }: {
   heading: ReactNode;
-  lede: string;
+  lede: ReactNode;
   photo: HeroPhotoName;
-  steps: readonly { title: string; body: string }[];
+  steps: readonly { title: string; body: string; note?: string }[];
 }) {
   return (
     <div className="bd-process">
@@ -346,7 +346,10 @@ export function ProcessBand({
           {steps.map((s) => (
             <li key={s.title}>
               <h3>{s.title}</h3>
-              <p>{s.body}</p>
+              <p>
+                {s.body}
+                {s.note ? <b>{s.note}</b> : null}
+              </p>
             </li>
           ))}
         </ol>

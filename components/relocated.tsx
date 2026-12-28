@@ -1,4 +1,3 @@
-import { CERTS } from '../lib/certifications';
 import {
   AVAILABILITY,
   CLIENT_TYPES,
@@ -14,7 +13,6 @@ import {
   FAQS,
   HOME_FAQ_COUNT,
   PROBLEMS,
-  WHY_WORK_WITH_ME,
 } from '../lib/homepage';
 import { REMOTE } from '../lib/remote';
 import { Button, Card, Container, Eyebrow, Section, SectionHeading } from './ui';
@@ -175,167 +173,8 @@ export function OperationsProblems() {
    /about/
    ══════════════════════════════════════════════════════════════════════════ */
 
-/**
- * The position: technology decisions should make business sense.
- *
- * ── Why it is not a solid red band any more ─────────────────────────────
- *
- * It was `<section className="bg-accent text-white">` in the middle of the
- * homepage — one section, filled edge to edge in #d71920, with white type and
- * a list of five words ("Business + Technology + eCommerce + AI + Growth") set
- * at up to 50px. It read as a different website for the length of one scroll,
- * and it broke the band alternation: the rhythm went light, RED, dark, which
- * is not a rhythm.
- *
- * The belief survives intact. It is on /about/, which is the page a belief
- * belongs on, set on the ordinary dark ground with the red doing what red
- * does everywhere else on the site: the rule, the ordinals and the one
- * emphasised phrase.
- */
-export function TechnologyPosition() {
-  return (
-    <Section id="position" labelledBy="position-title" className="border-t border-line">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionHeading
-              id="position-title"
-              emphasis="make business sense."
-            >
-              Technology decisions should
-            </SectionHeading>
 
-            <p className="m-0 mt-8 max-w-measure font-heading text-h3 font-medium text-ink">
-              Technology is not valuable simply because it is new.
-            </p>
-            <p className="m-0 mt-6 max-w-measure font-body text-body text-ink-secondary">
-              The right technology should improve performance, reduce friction, simplify
-              operations, improve customer experience and create measurable business value. Every
-              recommendation is judged against that, which is also why some of the advice is to
-              leave a system alone.
-            </p>
 
-            <div className="mt-8">
-              <Button href="/hire/">Work with me on one decision</Button>
-            </div>
-          </div>
-
-          {/* The five words that used to be the red band's list. An ordered
-              list, because the order is the argument: business first,
-              technology second. */}
-          <RvGroup as="ol" className="m-0 list-none p-0" each={0.06}>
-            {['Business', 'Technology', 'eCommerce', 'AI', 'Growth'].map((word, i) => (
-              <RvItem key={word} as="li" className="border-t border-line first:border-t-0">
-                <span className="flex items-baseline gap-6 py-4">
-                  <span
-                    aria-hidden="true"
-                    className="w-4 shrink-0 font-mono text-eyebrow font-medium text-accent"
-                  >
-                    {i === 0 ? '' : '+'}
-                  </span>
-                  <span className="font-heading text-h2 font-medium text-ink">{word}</span>
-                </span>
-              </RvItem>
-            ))}
-          </RvGroup>
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-/**
- * The nine reasons.
- *
- * Unchanged content: `WHY_WORK_WITH_ME`, all nine, each with the sentence
- * that does the actual work. The note on the array in lib/homepage.ts says
- * why each one carries a body — a list of nine labels like "Direct
- * communication" and "Remote collaboration" is the most generic block on any
- * freelance site, because every one of them is a claim anybody can make.
- *
- * Three by three, as cards. Nine items is scanned rather than read.
- */
-export function WhyWorkWithMe() {
-  return (
-    <Section id="why-me" labelledBy="why-me-title" tone="light" className="yr-band">
-      <Container>
-        <SectionHeading
-          id="why-me-title"
-          emphasis="behind the position."
-          intro="Nine reasons, with the facts behind each one."
-        >
-          The reasons
-        </SectionHeading>
-
-        <RvGroup
-          as="ul"
-          className="m-0 mt-12 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3"
-          each={0.04}
-        >
-          {WHY_WORK_WITH_ME.map((reason) => (
-            <RvItem key={reason.num} as="li" className="h-full">
-              <Card>
-                <h3 className="m-0 font-heading text-h3 font-bold text-ink">{reason.name}</h3>
-                <p className="m-0 mt-3 font-body text-small text-ink-secondary">{reason.body}</p>
-              </Card>
-            </RvItem>
-          ))}
-        </RvGroup>
-      </Container>
-    </Section>
-  );
-}
-
-/**
- * The Generative AI certification, and its syllabus.
- *
- * `CERTS.feature` unchanged: the issuer, the completion date, the body and
- * all five topics. /certifications/ still carries the full credential
- * record; this is the one that is load-bearing for the AI half of the
- * positioning, which is why it is on /about/ rather than only there.
- */
-export function Certification() {
-  const f = CERTS.feature;
-
-  return (
-    <Section id="certification" labelledBy="certification-title" className="border-t border-line">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionHeading
-              id="certification-title"
-              emphasis="Certification."
-              intro={f.body}
-            >
-              Generative AI
-            </SectionHeading>
-
-            <p className="m-0 mt-6 font-mono text-eyebrow font-medium uppercase text-ink-muted">
-              {f.completed}
-            </p>
-
-            <div className="mt-8">
-              <Button href="/certifications/" variant="text">
-                The full credential record
-              </Button>
-            </div>
-          </div>
-
-          <RvGroup as="ul" className="m-0 list-none p-0" each={0.05}>
-            {f.topics.map((t) => (
-              <RvItem key={t.name} as="li" className="border-t border-line py-6 last:border-b">
-                <h3 className="m-0 font-heading text-h3 font-bold text-ink">{t.name}</h3>
-                <p className="m-0 mt-2 max-w-measure font-body text-small text-ink-secondary">
-                  {t.body}
-                </p>
-              </RvItem>
-            ))}
-          </RvGroup>
-        </div>
-      </Container>
-    </Section>
-  );
-}
 
 /* ══════════════════════════════════════════════════════════════════════════
    /expertise/

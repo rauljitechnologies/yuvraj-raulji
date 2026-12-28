@@ -6016,47 +6016,48 @@ body:has(.mh-hero.mh-night) .mh-bar {
 }
 
 /* ── Hero ─────────────────────────────────────────────────────
-   A crimson screen in both themes: the claim centred, three store screens
-   under it, and the four facts along the foot. */
+   Split in two: the claim on charcoal, Yuvraj in a warm studio panel that
+   runs to the edge of the screen, and one store he worked on across the seam. */
 .mh-hero.mh-night {
   flex-direction: column;
   align-items: stretch;
   gap: 0;
   min-height: 0;
-  padding-top: clamp(116px, 15vh, 148px);
+  padding-top: 0;
   padding-bottom: 0;
   background:
-    radial-gradient(rgb(255 255 255 / 9%) 1px, transparent 1.4px) 0 0 / 14px 14px,
-    radial-gradient(70% 60% at 50% 0, #c62636, transparent),
-    #a51926;
-  color: #ffffff;
+    radial-gradient(60% 70% at 0 100%, rgb(165 25 38 / 38%), transparent 70%),
+    #101113;
 }
 
 .mh-hero.mh-night .mh-hero-inner {
   grid-template-areas: none;
   grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: auto;
+  max-width: none;
+  margin-inline: calc(-1 * var(--mh-gutter));
 }
 
 .mh-hero.mh-night .mh-hero-say {
   grid-area: auto;
-  max-width: 940px;
-  margin-inline: auto;
-  text-align: center;
+  justify-content: center;
+  padding: 132px var(--mh-gutter) 48px;
 }
 
 .mh-home .mh-hero-say .mh-h1 {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   color: #ffffff;
-  font-size: clamp(38px, 5vw, 70px);
+  font-size: clamp(42px, 5.3vw, 84px);
   font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
 }
 
 .mh-home .mh-h1 b,
 .mh-home .mh-h1 b * {
   background: none;
-  color: #ffd3cd;
+  color: #f85460;
   font-weight: inherit;
   -webkit-text-fill-color: currentcolor;
 }
@@ -6065,23 +6066,23 @@ body:has(.mh-hero.mh-night) .mh-bar {
   display: none;
 }
 
-.mh-hero.mh-night :is(.mh-h1, .mh-hero-foot) {
-  width: 100%;
-  max-width: none;
+@media (width < 768px) {
+  .mh-home .mh-h1 b {
+    display: block;
+  }
 }
 
 .mh-hero.mh-night .mh-hero-foot {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  gap: 28px;
+  gap: 32px;
 }
 
 .mh-hero.mh-night .mh-hero-lead {
-  max-width: 720px;
-  color: #ffe9e6;
+  max-width: 540px;
+  color: #c9c6c0;
   font-size: clamp(16px, 1.25vw, 18px);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .mh-hero.mh-night .mh-hero-lead b {
@@ -6089,114 +6090,86 @@ body:has(.mh-hero.mh-night) .mh-bar {
   font-weight: 600;
 }
 
-.mh-hero.mh-night .mh-ctas {
-  justify-content: center;
-}
-
-.mh-hero.mh-night .mh-btn {
-  background: #ffffff;
-  box-shadow: none;
-  color: #a51926;
-}
-
-.mh-hero.mh-night .mh-btn-2 {
-  border-color: rgb(255 255 255 / 55%);
-  background: none;
-  color: #ffffff;
-}
-
-.mh-screens {
+.mh-hero-me {
   position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: var(--mh-shell);
-  margin: clamp(40px, 5vw, 64px) auto 0;
-  padding: 0;
-  list-style: none;
-  perspective: 1800px;
+  isolation: isolate;
+  height: 520px;
+  margin: 0;
+  background: linear-gradient(170deg, #f3ede5, #d6cdc1);
 }
 
-.mh-screens li {
+.mh-hero-me > img {
+  position: absolute;
+  inset: 24px 0 0;
+  width: 100%;
+  height: calc(100% - 24px);
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  object-position: 70% 100%;
+}
+
+.mh-hero-me figcaption {
+  position: absolute;
+  bottom: 24px;
+  left: var(--mh-gutter);
   overflow: hidden;
+  width: clamp(150px, 34vw, 240px);
   border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 40px 70px -30px rgb(40 4 10 / 75%);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 55%);
 }
 
-.mh-screens li:not(:nth-child(2)) {
-  display: none;
-}
-
-.mh-screens img {
+.mh-hero-me figcaption img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.mh-screen-bar {
-  display: flex;
-  gap: 6px;
-  padding: 10px 14px;
-  background: #101113;
+.mh-hero-me figcaption span {
+  display: block;
+  padding: 10px 14px 12px;
+  color: #3a3a42;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
-.mh-screen-bar i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 30%);
+.mh-hero-me figcaption b {
+  display: block;
+  color: #101113;
+  font-size: 15px;
 }
 
-@media (width < 768px) {
-  .mh-screens img {
-    height: 260px;
-    object-fit: cover;
-    object-position: 62% 0;
+@media (width >= 1024px) {
+  .mh-hero.mh-night .mh-hero-inner {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    align-items: stretch;
+    min-height: clamp(660px, 88svh, 860px);
   }
 
-  .mh-home .mh-h1 b {
-    display: block;
-  }
-}
-
-@media (width >= 768px) {
-  .mh-screens {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
+  .mh-hero.mh-night .mh-hero-say {
+    padding: 128px 56px 72px max(var(--mh-gutter), calc((100vw - var(--mh-shell)) / 2));
   }
 
-  .mh-screens li {
-    grid-row: 1;
+  .mh-hero-me {
+    height: auto;
   }
 
-  .mh-screens li:not(:nth-child(2)) {
-    display: block;
+  .mh-hero-me > img {
+    inset: 96px 0 0;
+    height: calc(100% - 96px);
   }
 
-  .mh-screens li:nth-child(1) {
-    grid-column: 1 / span 6;
-    transform: rotateY(16deg);
-    transform-origin: 0 50%;
-  }
-
-  .mh-screens li:nth-child(2) {
-    z-index: 1;
-    grid-column: 3 / span 8;
-  }
-
-  .mh-screens li:nth-child(3) {
-    grid-column: 7 / span 6;
-    transform: rotateY(-16deg);
-    transform-origin: 100% 50%;
+  .mh-hero-me figcaption {
+    bottom: 48px;
+    left: clamp(-150px, -9vw, -60px);
+    width: clamp(220px, 21vw, 320px);
   }
 }
 
 .mh-hero-strip {
   position: relative;
   z-index: 2;
-  margin: -28px calc(-1 * var(--mh-gutter)) 0;
+  margin: 0 calc(-1 * var(--mh-gutter));
   padding: 16px var(--mh-gutter);
   background: #101113;
 }

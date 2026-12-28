@@ -1,0 +1,567 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   THE PHOTO-LED PIECES of the pages about Yuvraj
+   ══════════════════════════════════════════════════════════════════════════
+   Markup in components/chrome/person.tsx. */
+
+.ps-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yr-page main :is(.ps-cards, .ps-years, .ps-points, .ps-tiles, .ps-framed) :is(h3, p) {
+  margin: 0;
+}
+
+.yr-page main :is(.ps-cards, .ps-years, .ps-points) h3 {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+:is(.ps-cards, .ps-years, .ps-points, .ps-tiles, .ps-tags) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── A heading that stays beside its section ────────────────── */
+.ps-split {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .ps-split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(48px, 6vw, 88px);
+  }
+
+  .ps-split:has(.yr-studio, .ps-framed) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .ps-stay {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+  }
+}
+
+.ps-framed {
+  overflow: hidden;
+  border-radius: 24px;
+  background: #101113;
+}
+
+.ps-framed .ps-photo {
+  height: clamp(260px, 28vw, 400px);
+}
+
+.yr-page main .ps-framed p {
+  padding: 18px 24px;
+  color: #f3f0eb;
+  font-size: 16px;
+}
+
+/* ── Photo cards ────────────────────────────────────────────── */
+.ps-cards {
+  display: grid;
+  gap: 16px;
+}
+
+.ps-cards > li {
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.ps-cards .ps-photo {
+  height: 210px;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.ps-cards > li > div {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  background: inherit;
+}
+
+.ps-cards p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ps-cards a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--accent-bright);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .ps-cards[data-n='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .ps-cards[data-n='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ps-cards[data-n='5'] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .ps-cards[data-n='5'] > li {
+    grid-column: span 2;
+  }
+
+  .ps-cards[data-n='5'] > li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ps-cards[data-n='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The text over the photograph, on a scrim dark enough for it. */
+.ps-cards[data-over='true'] > li {
+  position: relative;
+  min-height: 400px;
+  justify-content: flex-end;
+  background: #101113;
+}
+
+.ps-cards[data-over='true'] .ps-photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.ps-cards[data-over='true'] > li > div {
+  flex: none;
+  padding: 120px 26px 26px;
+  background: linear-gradient(transparent, rgb(16 17 19 / 82%) 34%, rgb(16 17 19 / 96%));
+}
+
+.yr-page main .ps-cards[data-over='true'] h3 {
+  color: #ffffff;
+  font-size: clamp(21px, 1.8vw, 26px);
+}
+
+.ps-cards[data-over='true'] p {
+  max-width: 56ch;
+  color: #e2dfda;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ps-cards > li:hover .ps-photo {
+    transform: scale(1.04);
+  }
+}
+
+/* ── Years ──────────────────────────────────────────────────── */
+.ps-years > li {
+  display: grid;
+  gap: 16px 32px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+
+.ps-years > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ps-year {
+  color: var(--accent-bright);
+  font-size: clamp(40px, 4vw, 60px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.ps-year span {
+  display: block;
+  margin-top: 10px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.ps-years div p {
+  max-width: 58ch;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.yr-page main .ps-years h3 + p {
+  margin-top: 8px;
+}
+
+.ps-years .ps-photo {
+  height: 190px;
+  border-radius: 16px;
+}
+
+.ps-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ps-tags li {
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .ps-years > li {
+    grid-template-columns: 150px minmax(0, 1fr) 190px;
+    align-items: start;
+  }
+
+  .ps-years .ps-photo {
+    height: 140px;
+  }
+}
+
+/* ── Points on hairlines ────────────────────────────────────── */
+.ps-points {
+  display: grid;
+  column-gap: 40px;
+  margin-top: 32px;
+}
+
+.ps-points > li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 14px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+
+.ps-points svg {
+  margin-top: 3px;
+  color: var(--accent-bright);
+}
+
+.yr-page main .ps-points h3 {
+  font-size: 18px;
+}
+
+.ps-points p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.yr-page main .ps-points h3 + p {
+  margin-top: 6px;
+}
+
+@media (min-width: 640px) {
+  .ps-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ps-points[data-columns='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ps-points[data-columns='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ── Subject tiles ──────────────────────────────────────────── */
+.ps-tiles {
+  display: grid;
+  overflow: hidden;
+  gap: 1px;
+  border-radius: 20px;
+  background: var(--border-strong);
+}
+
+.ps-tiles > li {
+  background: var(--surface);
+}
+
+.ps-tiles a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 24px;
+  transition: background-color 0.2s;
+}
+
+.ps-tiles > li > a:not(.mh-btn):hover {
+  background: var(--surface-elevated);
+}
+
+.ps-tiles a b {
+  margin-top: 14px;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.ps-tiles a > span:last-child {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.ps-tiles > .ps-tiles-ask {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 24px;
+  background: #a51926;
+}
+
+.yr-page main .ps-tiles-ask p {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .ps-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ps-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ── A statement over a photograph ──────────────────────────── */
+.yr-page main > .ps-statement {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: clamp(88px, 10vw, 152px);
+  background: #101113;
+}
+
+.ps-statement > .ps-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.22;
+}
+
+/* ── Yuvraj, small ──────────────────────────────────────────── */
+.ps-person {
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #f1ebe3, #d9d1c6);
+}
+
+.ps-person img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.mh-ft-ask .ps-person {
+  width: clamp(120px, 14cqw, 190px);
+  aspect-ratio: 4 / 5;
+}
+
+.mh-ft-ask-say {
+  flex: 1 1 320px;
+}
+
+.mh-ft-ask .mh-ft-ask-say > p + p {
+  max-width: 52ch;
+  text-wrap: wrap;
+  margin-top: 16px;
+  color: var(--mh-ft-muted);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* ── The contact panel ──────────────────────────────────────── */
+.ps-contact {
+  display: grid;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--surface);
+}
+
+.ps-contact > div {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 40px);
+}
+
+.ps-contact > .ps-contact-me {
+  background: #101113;
+  color: #d8d5cf;
+}
+
+.yr-page main .ps-contact-me p {
+  margin: 0 0 16px;
+  color: #d8d5cf;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.yr-page main .ps-contact-me p:first-of-type {
+  color: #ffffff;
+  font-size: 19px;
+}
+
+.ps-contact-me a {
+  color: #ffffff;
+}
+
+.ps-contact-me .yr-studio {
+  height: clamp(300px, 26vw, 380px);
+  margin-bottom: 28px;
+  border-radius: 18px;
+}
+
+@media (min-width: 1024px) {
+  .ps-contact {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .ps-contact-me {
+    order: -1;
+  }
+}
+
+/* The list under a price starts clear of it. */
+.yr-page main .yr-panel > .bd-checks {
+  margin-top: 24px;
+}
+
+/* ── Rates ──────────────────────────────────────────────────── */
+.ps-includes {
+  display: grid;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #a51926;
+}
+
+.ps-includes .ps-photo {
+  min-height: 220px;
+  max-height: 340px;
+}
+
+.ps-includes > div {
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.yr-page main .ps-includes h3 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+}
+
+.ps-includes .bd-checks li {
+  border-color: rgb(255 255 255 / 22%);
+  color: #ffe9e6;
+}
+
+.ps-includes .bd-checks svg {
+  color: #ffd3cd;
+}
+
+@media (min-width: 900px) {
+  .ps-includes {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .ps-includes .bd-checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
+/* ── Contact channels: two by two, the address largest ──────── */
+.ps-channels a > span:not(.bd-ico) {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.ps-channels b {
+  margin-block: 4px;
+  color: var(--text);
+  font-size: clamp(18px, 1.8vw, 24px);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1100px) {
+  .bd-items.ps-channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bd-process li p b {
+  display: block;
+  margin-top: 6px;
+  color: var(--accent-bright);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* A wide, short frame shows the whole portrait rather than a close crop. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .yr-studio img {
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .yr-page main .ps-channels b {
+    font-size: 16px;
+  }
+}

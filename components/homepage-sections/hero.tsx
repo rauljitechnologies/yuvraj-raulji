@@ -1,13 +1,6 @@
 import Link from 'next/link';
 import { HERO_METRICS } from '../../lib/homepage';
-import { HEADLINE, NAME } from '../../lib/identity';
-
-/** Three stores from the brand wall, the middle one in front. */
-const SCREENS = [
-  { file: 'modern-fabrics', name: 'Modern Fabrics', lead: false },
-  { file: 'powerlook', name: 'Powerlook', lead: true },
-  { file: 'regal', name: 'Regal', lead: false },
-] as const;
+import { HEADLINE, NAME, ROLE_TITLE } from '../../lib/identity';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -197,30 +190,33 @@ export function Hero() {
           </div>
 
         </div>
-      </div>
-
-      {/* Three stores from the brand wall, as their own screens. */}
-      <ul className="mh-screens">
-        {SCREENS.map((x) => (
-          <li key={x.file}>
-            <span className="mh-screen-bar" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
+        <figure className="mh-hero-me">
+          <img
+            src="/assets/home/yr-studio-1080.webp"
+            srcSet="/assets/home/yr-studio-480.webp 480w, /assets/home/yr-studio-720.webp 720w, /assets/home/yr-studio-1080.webp 1080w"
+            sizes="(max-width: 1023px) 100vw, 46vw"
+            alt={`${NAME}, ${ROLE_TITLE}, in a dark suit`}
+            width={1080}
+            height={1512}
+            fetchPriority="high"
+            decoding="async"
+          />
+          {/* A store he worked on, so the first screen shows the person and the work. */}
+          <figcaption>
             <img
-              src={`/assets/home/screen-${x.file}-1200.webp`}
-              srcSet={`/assets/home/screen-${x.file}-640.webp 640w, /assets/home/screen-${x.file}-1200.webp 1200w`}
-              sizes="(max-width: 767px) 92vw, 600px"
-              alt={`The ${x.name} online store`}
-              width={1200}
-              height={615}
-              fetchPriority={x.lead ? 'high' : undefined}
+              src="/assets/home/screen-powerlook-640.webp"
+              alt="The Powerlook online store"
+              width={640}
+              height={328}
               decoding="async"
             />
-          </li>
-        ))}
-      </ul>
+            <span>
+              <b>Powerlook</b> One of the stores I have worked on
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+
 
       {/* `HERO_METRICS` in lib/homepage.ts: the years, and three facts
           about working together. */}

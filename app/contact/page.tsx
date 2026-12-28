@@ -7,6 +7,8 @@ import { contactSchema, type Crumb } from '../../lib/schema';
 import { CONTACT, OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
 import { ROLE_LINE } from '../../lib/identity';
+import { ArrowRight, BriefcaseBusiness, Mail, MessageCircle, Phone } from 'lucide-react';
+import { StudioPortrait } from '../../components/chrome/portrait-frame';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -71,24 +73,28 @@ export const metadata: Metadata = {
 const CHANNELS = [
   {
     label: 'Email',
+    icon: Mail,
     value: CONTACT.email,
     href: `mailto:${CONTACT.email}`,
     note: 'Best if you have details to share.',
   },
   {
     label: 'WhatsApp',
+    icon: MessageCircle,
     value: 'Message directly',
     href: CONTACT.whatsapp,
     note: 'Best for a quick question or to arrange a call.',
   },
   {
     label: 'Phone',
+    icon: Phone,
     value: CONTACT.phoneDisplay,
     href: `tel:${CONTACT.phoneE164}`,
     note: 'IST business hours. If I do not pick up, please send an email.',
   },
   {
     label: 'LinkedIn',
+    icon: BriefcaseBusiness,
     value: 'in/yuvraj-raulji',
     href: CONTACT.linkedin,
     note: 'My work history. You can message me there too.',
@@ -136,7 +142,7 @@ export default function ContactPage() {
             <Lines as="h2" id="project-title" lines={['Tell me about', { text: 'your project.', accent: true }]} />
           </div>
 
-          <Rise className="grid gap-px border border-line bg-line lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <div className="ps-contact">
             {/* The form is first in the source, so on a phone it comes before the
                 explanation. From `lg` the two sit side by side, text on the left. */}
             {/* `tone="dark"`, and the name is the trap. It does not mean
@@ -157,28 +163,29 @@ export default function ContactPage() {
                 colour-contrast audit skips text it computes as having no
                 contrast against an identical background rather than flagging
                 it. The guard added for this is in the audit's stage five. */}
-            <div className="min-w-0 lg:order-2 bg-[var(--bg)] p-card">
+            <div>
               <ProjectForm tone="dark" id="project-form" source="contact-page" />
             </div>
-            <div className="flex lg:order-1 min-w-0 flex-col gap-item bg-[var(--bg)] p-card">
-              <p className="m-0 max-w-[42ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
+            <div className="ps-contact-me">
+              <StudioPortrait pose="yr-studio-hands" />
+              <p>
                 Name the platform, the problem and anything you have already tried. Only three fields
                 are required.
               </p>
-              <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
+              <p>
                 What happens next: I read your message and reply by email, we have a short call, and
                 you get a written quote.
               </p>
-              <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
+              <p>
                 Your details are never sold. Messages come to one inbox and I read them myself. If I am not the right person, I will tell you.
               </p>
-              <p className="m-0 max-w-[42ch] font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
+              <p>
                 My hourly, monthly and starting project rates are on the{' '}
                 <InlineLink href="/pricing/">pricing page</InlineLink>. You get an exact figure after I
                 understand the work.
               </p>
             </div>
-          </Rise>
+          </div>
 
           {/*
             Three ways out, for the reader who is not ready to write yet.
@@ -220,28 +227,25 @@ export default function ContactPage() {
             <Lines as="h2" id="channels-title" lines={['Four ways', { text: 'to reach me.', accent: true }]} />
           </div>
 
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
-            {CHANNELS.map((c, i) => (
-              <li key={c.label} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.06} className="group flex h-full flex-col p-6 sm:p-8 lg:p-10">
-                  <span className="font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted">
-                    {c.label}
+          <ul className="bd-items ps-channels">
+            {CHANNELS.map((c) => (
+              <li key={c.label}>
+                <a
+                  href={c.href}
+                  {...(c.href.startsWith('http')
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                >
+                  <span className="bd-ico" aria-hidden="true">
+                    <c.icon size={20} strokeWidth={1.8} />
                   </span>
-                  <p className="m-0 mt-5 font-manrope text-[clamp(20px,2vw,28px)] font-semibold leading-[1.15] tracking-[-0.025em]">
-                    <a
-                      href={c.href}
-                      {...(c.href.startsWith('http')
-                        ? { target: '_blank', rel: 'noopener noreferrer' }
-                        : {})}
-                      className="break-words transition-colors duration-200 group-hover:text-accent-bright"
-                    >
-                      {c.value}
-                    </a>
-                  </p>
-                  <p className="m-0 mt-4 max-w-[46ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                    {c.note}
-                  </p>
-                </Rise>
+                  <span>
+                    {c.label}
+                    <b>{c.value}</b>
+                    <span>{c.note}</span>
+                  </span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </a>
               </li>
             ))}
           </ul>

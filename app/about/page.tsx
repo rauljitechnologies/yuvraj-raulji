@@ -1,17 +1,19 @@
 import type { Metadata } from 'next';
 import {
   Beliefs,
+  Certification,
   Focus,
   Journey,
   Opening,
   Personal,
+  Position,
   Process,
+  Why,
 } from '../../components/brand/about-sections';
 import { Page, PageHero } from '../../components/chrome/page';
 import { PortraitFrame } from '../../components/chrome/portrait-frame';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Btn } from '../../components/homepage/primitives';
-import { Certification, TechnologyPosition, WhyWorkWithMe } from '../../components/relocated';
 import { ABOUT_HERO } from '../../lib/about';
 import { ABOUT_DESCRIPTION, brandAboutSchema } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
@@ -122,30 +124,13 @@ export default function About() {
         </Btn>
       </PageHero>
 
-      {/* Order and ground are one decision here, not two.
-          Opening stays dark so it reads as the tail of the hero rather than as
-          a section, and from there the page alternates paper, black, paper,
-          black to the closing: journey, positions, method, focus, personal.
-          Method now precedes focus, which is also the order the reader needs
-          it in — how the thinking works, then what it is currently pointed at.
-          The running heads in about-sections.tsx were renumbered to match. */}
       <Opening />
       <Journey />
       <Beliefs />
+      <Why />
+      <Position />
       <Process />
       <Focus />
-      {/*
-        Three sections relocated from the homepage in redesign v2. See the map
-        in components/relocated.tsx and app/page.tsx.
-
-        They sit after `Focus` and before `Personal` deliberately: Focus says
-        what the work is currently pointed at, so the position and the reasons
-        behind it follow from it, and the certification is the evidence for
-        the AI half of that position. `Personal` stays last, because the human
-        bit is the right thing to close a page about a person on.
-      */}
-      <TechnologyPosition />
-      <WhyWorkWithMe />
       <Certification />
       <Personal />
     </Page>

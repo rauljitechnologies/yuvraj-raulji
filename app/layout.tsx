@@ -16,6 +16,7 @@ import './mh.css';
    After mh.css, because it settles what the two files above disagree on. */
 import './inner.css';
 import './bands.css';
+import './person.css';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════

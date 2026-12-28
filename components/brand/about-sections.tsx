@@ -10,398 +10,245 @@ import {
   PROCESS,
   PROCESS_INTRO,
 } from '../../lib/about';
+import { CERTS } from '../../lib/certifications';
+import { WHY_WORK_WITH_ME } from '../../lib/homepage';
+import { ProcessBand } from '../chrome/bands';
+import {
+  Photo,
+  PhotoCards,
+  Points,
+  SubjectTiles,
+  YearList,
+  type PhotoName,
+} from '../chrome/person';
+import { StudioPortrait } from '../chrome/portrait-frame';
+import { ContactButton } from '../homepage/contact-button';
 import { Lines, Rise } from '../homepage/motion';
-import { InlineLink, Section, Shell } from '../homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
 
 /**
- * The About page body, built from the homepage's devices.
+ * The sections of /about/, in the order the page renders them.
  *
- * A story, not a CV. The employment record already exists at /experience/ in
- * exactly the shape a CV should take; repeating it here in nicer type would
- * hand the reader two documents and no narrative.
- *
- * ── What the layout is made of ─────────────────────────────────────────────
- *
- * Four devices, all of them the homepage's, and none of them invented here:
- *
- *   the section header   a mono label, a two-tone heading, and the supporting
- *                        line sharing its baseline out to the right
- *   the timeline rail    a hairline down the content column with an accent node
- *                        at each entry, the scannable facts in the left margin
- *   the numbered row     a mono ordinal, the claim, and the reasoning across
- *                        one hairline-ruled row
- *   the hairline cell    cells over a 1px gap, the ground painted back in
- *
- * What they replaced: a split 1fr/1fr grid at the top of every section, a
- * bordered table of eras, five cards each opening with a 3.6rem ordinal, and a
- * flow list with a drawn connector. All of it was the older editorial language,
- * and none of it appears anywhere on the homepage.
- *
- * ── Grounds ────────────────────────────────────────────────────────────────
- *
- * Two paper bands, not three, and spaced the way the homepage spaces its two:
- * Method near the middle and Beyond the work near the end. The journey was the
- * third, which put a white band directly under the opening and made the top of
- * the page read as stripes.
- *
- * `bg-[var(--bg)]` rather than `bg-ground` inside the cell grids: the paper
- * scope redefines `--bg` but not `--bg-rgb`, so a Tailwind ground utility would
- * paint near-black cells on a white section.
- *
- * Server components throughout.
+ * The copy is lib/about.ts, lib/brand.ts and lib/homepage.ts unchanged. Each
+ * photograph is matched by position to the entry it sits beside.
  */
 
-/* Shared with every section header below, so the six agree by construction. */
-const SUPPORT = 'm-0 max-w-[520px] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
+const FACT_PHOTOS: readonly PhotoName[] = ['plan', 'shop', 'home:web', 'compass'];
+const ERA_PHOTOS: readonly PhotoName[] = [
+  'desk', 'home:store', 'toolkit', 'home:commerce', 'cables', 'towers', 'home:ai',
+];
+const BELIEF_PHOTOS: readonly PhotoName[] = [
+  'home:growth', 'meeting', 'home:convert', 'home:systems', 'mountains',
+];
+const PERSONAL_PHOTOS: readonly PhotoName[] = ['desk', 'bricks', 'home:manual'];
 
-/* ═══════════════════════════════════════════════════════════════
-   THE OPENING
-
-   Sits directly under the page hero and carries the record: the figures, the
-   platforms and the models, in prose rather than in a stat strip. A row of
-   four big numbers is a thing an agency site does; a paragraph that happens to
-   contain them is a thing a person does.
-
-   Set as the homepage's position statement is set: the claim large and light,
-   the evidence beside it behind an accent hairline.
-   ═══════════════════════════════════════════════════════════════ */
+const LEDE = 'm-0 mt-6 max-w-[52ch] font-body text-body text-ink-secondary';
 
 export function Opening() {
   return (
     <Section id="opening" labelledBy="opening-title">
       <Shell>
-        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
+        <div className="mb-grid grid items-end gap-x-16 gap-y-8 lg:grid-cols-2">
           <div>
             <Lines as="h2" id="opening-title" lines={ABOUT_ENTITY.headline} />
-            <Rise delay={0.1}>
-              <p className="m-0 mt-8 max-w-[46ch] font-heading text-h4 font-medium leading-[1.5] text-ink">
-                {ABOUT_ENTITY.definition}
-              </p>
-              <p className="m-0 mt-8 max-w-[58ch] border-l-2 border-accent/60 pl-6 font-body text-body text-ink-secondary">
-                {ABOUT_HERO.record}
-              </p>
-            </Rise>
+            <p className={LEDE}>{ABOUT_HERO.record}</p>
           </div>
-
-          {/* A <dl>: four labels and their values. One link each, because
-              every row is a subject another page carries at length. */}
-          <dl className="m-0 grid gap-px border border-line bg-line sm:grid-cols-2">
-            {ABOUT_ENTITY.facts.map((f, i) => (
-              <Rise
-                key={f.label}
-                delay={0.08 + i * 0.05}
-                className="flex h-full flex-col bg-[var(--bg)] p-6"
-              >
-                <dt className="m-0 font-mono text-eyebrow font-medium uppercase text-accent-bright">
-                  {f.label}
-                </dt>
-                <dd className="m-0 mt-4 flex grow flex-col font-body text-[16px] leading-[1.6] text-ink">
-                  {f.value}
-                  <span className="mt-auto pt-6 text-small">
-                    <InlineLink href={f.href}>{f.link}</InlineLink>
-                  </span>
-                </dd>
-              </Rise>
-            ))}
-          </dl>
+          <Rise delay={0.1}>
+            <p className="m-0 max-w-[46ch] font-heading text-h4 font-medium leading-[1.5] text-ink">
+              {ABOUT_ENTITY.definition}
+            </p>
+          </Rise>
         </div>
+        <PhotoCards
+          items={ABOUT_ENTITY.facts.map((f, i) => ({
+            title: f.label,
+            body: f.value,
+            photo: FACT_PHOTOS[i],
+            link: { href: f.href, label: f.link },
+          }))}
+        />
       </Shell>
     </Section>
   );
 }
-
-/* ═══════════════════════════════════════════════════════════════
-   THE JOURNEY
-
-   The same seven eras the homepage renders, at length. One story, one array;
-   two versions of it would drift apart inside a month.
-
-   ── Why it is a timeline now and not a list ──────────────────────────
-
-   It was seven paragraphs with a 12px date in the margin and a hairline
-   between each. Every entry was legible and the sequence was not: a rule
-   per entry draws six separations where the section needs one continuity,
-   and the year, which is the thing a reader scans for, was the smallest
-   text in the row.
-
-   So the spine runs the whole height with a node per entry, the year is set
-   as a figure at h3, and each era carries `title` — a sentence saying what
-   changed. Reading the seven titles in order is the arc; before, the
-   heading was `shift`, and "Magento" on its own is not a story.
-
-   No era filter, which the supplied design puts above this. Seven entries
-   in date order are read top to bottom, and a control that hides four of
-   them is furniture over a list short enough to take in at once. The same
-   control earns its place on /expertise/, where twelve guides are compared
-   rather than read in sequence.
-
-   ── What the design was right about, and what it is now ──────────────
-
-   Two of its devices are kept, because both carry something the timeline
-   could not say on its own.
-
-   THE OUTCOME TAGS under 2020 and 2023. Those two eras are the only ones
-   with measured results against them, and until now those results were a
-   clause in the middle of a paragraph. Lifted out they can be scanned,
-   and the two eras that have evidence look different from the five that
-   do not — which is the honest shape of a career rather than a flattened
-   one. `Era.metrics`; nothing in them is a new claim.
-
-   THE LAST ENTRY INVERTED. The design draws "Now" as a black card in a
-   light column, and it is right that the live entry should not look like
-   the six that are finished. The green node already said so at 7px. The
-   entry is on the page's near-black ground now, which is the band
-   language the rest of the site alternates in rather than a card style
-   invented for one row.
-
-   Layout in app/about.css.
-   ═══════════════════════════════════════════════════════════════ */
 
 export function Journey() {
   return (
-    <Section id="journey" labelledBy="journey-title" className="yr-band">
+    <Section id="journey" labelledBy="journey-title">
       <Shell>
-        <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-          <Lines as="h2" id="journey-title" lines={JOURNEY.headline} />
-          <Rise delay={0.18}>
-            <p className={SUPPORT}>{JOURNEY.body}</p>
-          </Rise>
+        <div className="ps-split">
+          <div className="ps-stay">
+            <Lines as="h2" id="journey-title" lines={JOURNEY.headline} />
+            <p className={LEDE}>{JOURNEY.body}</p>
+            <p className="m-0 mt-8">
+              <InlineLink href="/experience/" lead>
+                The full employment record, role by role
+              </InlineLink>
+            </p>
+          </div>
+          <YearList
+            items={JOURNEY.eras.map((era, i) => ({
+              year: era.year,
+              title: era.title,
+              body: era.body,
+              note: era.shift,
+              tags: [...era.note.split(' · '), ...(era.metrics ?? [])],
+              photo: ERA_PHOTOS[i % ERA_PHOTOS.length],
+            }))}
+          />
         </div>
-
-        <ol className="yr-tl">
-          {JOURNEY.eras.map((era, i) => (
-            <li
-              key={era.year}
-              /* The live entry, inverted. Last rather than `era.year === 'Now'`
-                 so the rule is "the one still happening" and not "the one
-                 called Now", which is what the green node already keys on. */
-              className={i === JOURNEY.eras.length - 1 ? 'yr-tl-live' : undefined}
-            >
-              <Rise delay={Math.min(i, 5) * 0.05} className="yr-tl-row">
-                <div className="yr-tl-when">
-                  {/* A <p>, not a heading: the year labels the entry whose
-                      heading is the sentence beside it. `<time>` only where
-                      the value is a real date, which "Now" is not. */}
-                  <p className="yr-tl-year">
-                    {/^\d{4}$/.test(era.year) ? <time dateTime={era.year}>{era.year}</time> : era.year}
-                  </p>
-                  <span className="yr-tl-shift">{era.shift}</span>
-                  <span className="yr-tl-note">{era.note}</span>
-                </div>
-
-                <div className="yr-tl-what">
-                  <h3>{era.title}</h3>
-                  <p>{era.body}</p>
-                  {/* Only two eras have these. A <ul> rather than a row of
-                      spans: it is a list of outcomes, and a reader on a
-                      screen reader should hear it counted. */}
-                  {era.metrics ? (
-                    <ul className="yr-tl-metrics">
-                      {era.metrics.map((m) => (
-                        <li key={m}>{m}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              </Rise>
-            </li>
-          ))}
-        </ol>
-
-        <Rise delay={0.2} className="mt-tail">
-          <InlineLink href="/experience/" lead>
-            The full employment record, role by role
-          </InlineLink>
-        </Rise>
       </Shell>
     </Section>
   );
 }
-
-/* ═══════════════════════════════════════════════════════════════
-   WHAT I BELIEVE
-
-   Five beliefs, each with the reasoning under it. A belief with no reasoning
-   is indistinguishable from the same belief held by somebody who has never
-   tested it, which is the difference this section exists to show.
-
-   Cells over a 1px gap, which is the homepage's grid device. Five into two
-   columns leaves one cell on its own row; it is given the full width rather
-   than half of it and a hole beside it.
-   ═══════════════════════════════════════════════════════════════ */
 
 export function Beliefs() {
   return (
     <Section id="beliefs" labelledBy="beliefs-title">
       <Shell>
-        <div className="mb-head">
+        <div className="mb-grid">
           <Lines as="h2" id="beliefs-title" lines={BELIEFS_INTRO.headline} />
         </div>
-
-        <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
-          {BELIEFS.map((b, i) => (
-            <li
-              key={b.num}
-              className={`bg-[var(--bg)] ${i === BELIEFS.length - 1 ? 'md:col-span-2' : ''}`}
-            >
-              <Rise
-                delay={Math.min(i, 3) * 0.06}
-                className="flex h-full flex-col p-7 sm:p-9 lg:p-10"
-              >
-                <h3 className="m-0 max-w-[26ch] font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
-                  {b.claim}
-                </h3>
-                <p className="m-0 mt-4 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                  {b.because}
-                </p>
-              </Rise>
-            </li>
-          ))}
-        </ul>
+        <PhotoCards
+          over
+          items={BELIEFS.map((b, i) => ({
+            title: b.claim,
+            body: b.because,
+            photo: BELIEF_PHOTOS[i % BELIEF_PHOTOS.length],
+          }))}
+        />
       </Shell>
     </Section>
   );
 }
-
-/* ═══════════════════════════════════════════════════════════════
-   CURRENT FOCUS
-
-   Seven subjects, each with the sentence saying what the hands-on work in it
-   actually is, each linking to the page that carries it at length.
-
-   It was seven bordered tags and nothing else: "AI agents", "LLMs", "AI
-   search". Seven categories under a heading that says the work is pointed at
-   them is a list a reader could have written themselves, and it was the one
-   section on this page that asserted something without evidencing it.
-
-   The supplied design answers the same gap with a tab strip — click a
-   subject, read one sentence in a panel. That hides six of seven short lines
-   behind a control and needs JavaScript to reveal text the page could have
-   printed. So all seven are printed, as the method's numbered rows are, and
-   the subject is the link. See the note in lib/about.ts.
-
-   The same hairline-ruled row as `Process` below, because the two sections
-   are the same shape: a short left-hand label and the reasoning across from
-   it. Two devices for one shape would be one too many.
-   ═══════════════════════════════════════════════════════════════ */
-
-export function Focus() {
-  return (
-    <Section id="focus" labelledBy="focus-title">
-      <Shell>
-        <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-          <Lines as="h2" id="focus-title" lines={FOCUS_INTRO.headline} />
-          <Rise delay={0.18}>
-            <p className={SUPPORT}>{FOCUS_INTRO.body}</p>
-          </Rise>
-        </div>
-
-        <ul className="m-0 list-none border-t border-line p-0">
-          {FOCUS.map((f, i) => (
-            <li key={f.label} className="border-b border-line">
-              <Rise
-                delay={Math.min(i, 4) * 0.05}
-                className="grid items-baseline gap-x-8 gap-y-2 py-6 sm:gap-x-10 sm:py-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] lg:py-8"
-              >
-                {/* An h3, not a span: each of these names a subject the
-                    paragraph beside it describes, which is what a heading is.
-                    The link is on the heading rather than beside it so the
-                    accessible name of the link is the subject. */}
-                <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
-                  <InlineLink href={f.href} className="yr-focus-a">
-                    {f.label}
-                  </InlineLink>
-                </h3>
-                <p className="m-0 max-w-[60ch] font-manrope text-[17px] font-normal leading-[1.75] text-ink-secondary">
-                  {f.body}
-                </p>
-              </Rise>
-            </li>
-          ))}
-        </ul>
-      </Shell>
-    </Section>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   HOW I THINK
-
-   Five steps, and the order is the entire content, which is why these are
-   numbered rows and the beliefs above are cells: a row reads as a sequence and
-   a grid does not. The device is the homepage's direct-answers table, ordinal
-   in the left margin and the reasoning across from the step.
-   ═══════════════════════════════════════════════════════════════ */
 
 export function Process() {
   return (
-    <Section id="process" labelledBy="process-title" className="yr-band">
+    <Section id="process" labelledBy="process-title">
       <Shell>
-        <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-          <Lines as="h2" id="process-title" lines={PROCESS_INTRO.headline} />
-          <Rise delay={0.18}>
-            <p className={SUPPORT}>{PROCESS_INTRO.body}</p>
-          </Rise>
-        </div>
-
-        <ol className="m-0 list-none border-t border-line p-0">
-          {PROCESS.map((step, i) => (
-            <li key={step.num} className="border-b border-line">
-              <Rise
-                delay={Math.min(i, 4) * 0.06}
-                className="grid items-baseline gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-9 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] lg:py-12"
-              >
-                <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.22] tracking-[-0.025em]">
-                  {step.verb} <span className="font-normal text-ink-muted">{step.object}</span>
-                </h3>
-                <p className="m-0 max-w-[60ch] font-manrope text-[17px] font-normal leading-[1.75] text-ink-secondary">
-                  {step.body}
-                </p>
-              </Rise>
-            </li>
-          ))}
-        </ol>
+        <ProcessBand
+          heading={<Lines as="h2" id="process-title" lines={PROCESS_INTRO.headline} />}
+          lede={PROCESS_INTRO.body}
+          photo="plan"
+          steps={PROCESS.map((s) => ({ title: `${s.verb} ${s.object}`, body: s.body }))}
+        />
       </Shell>
     </Section>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   BEYOND THE WORK
+export function Focus() {
+  return (
+    <Section id="focus" labelledBy="focus-title" className="theme-band yr-night">
+      <Shell>
+        <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
+          <Lines as="h2" id="focus-title" lines={FOCUS_INTRO.headline} />
+          <p className="m-0 max-w-[44ch] font-body text-body text-ink-secondary">
+            {FOCUS_INTRO.body}
+          </p>
+        </div>
+        <SubjectTiles
+          items={FOCUS.map((f) => ({ href: f.href, title: f.label, body: f.body }))}
+        >
+          <p>Working on one of these?</p>
+          <ContactButton variant="primary">Tell me about it</ContactButton>
+        </SubjectTiles>
+      </Shell>
+    </Section>
+  );
+}
 
-   The human section, kept short. No photograph is invented for it: the
-   photographic layout switches on when real files arrive in
-   a real photograph, and until then this renders as type, which is
-   finished in its own right.
-   ═══════════════════════════════════════════════════════════════ */
+export function Why() {
+  return (
+    <Section id="why-me" labelledBy="why-me-title">
+      <Shell>
+        <div className="ps-split">
+          <div className="ps-stay">
+            <StudioPortrait />
+          </div>
+          <div>
+            <Lines as="h2" id="why-me-title" lines={['The reasons', 'behind the position.']} />
+            <p className={LEDE}>Nine reasons, with the facts behind each one.</p>
+            <Points items={WHY_WORK_WITH_ME.map((r) => ({ title: r.name, body: r.body }))} />
+          </div>
+        </div>
+      </Shell>
+    </Section>
+  );
+}
+
+export function Position() {
+  return (
+    <Section id="position" labelledBy="position-title" className="theme-band ps-statement">
+      <Photo name="mountains" sizes="100vw" />
+      <Shell>
+        <Lines
+          as="h2"
+          id="position-title"
+          lines={['Technology decisions should', 'make business sense.']}
+        />
+        <div className="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-2">
+          <p className="m-0 max-w-[34ch] font-heading text-h3 font-medium text-ink">
+            Technology is not valuable simply because it is new.
+          </p>
+          <div>
+            <p className="m-0 max-w-[58ch] font-body text-body text-ink-secondary">
+              The right technology should improve performance, reduce friction, simplify
+              operations, improve customer experience and create measurable business value. Every
+              recommendation is judged against that, which is also why some of the advice is to
+              leave a system alone.
+            </p>
+            <div className="mt-8">
+              <Btn href="/hire/">Work with me on one decision</Btn>
+            </div>
+          </div>
+        </div>
+      </Shell>
+    </Section>
+  );
+}
+
+export function Certification() {
+  const f = CERTS.feature;
+  return (
+    <Section id="certification" labelledBy="certification-title">
+      <Shell>
+        <div className="ps-split">
+          <div className="ps-stay ps-framed">
+            <Photo name="home:software" sizes="(max-width: 1023px) 92vw, 520px" />
+            <p>{f.completed}</p>
+          </div>
+          <div>
+            <Lines as="h2" id="certification-title" lines={['Generative AI', 'Certification.']} />
+            <p className={LEDE}>{f.body}</p>
+            <Points items={f.topics.map((t) => ({ title: t.name, body: t.body }))} />
+            <p className="m-0 mt-8">
+              <InlineLink href="/certifications/" lead>
+                The full credential record
+              </InlineLink>
+            </p>
+          </div>
+        </div>
+      </Shell>
+    </Section>
+  );
+}
 
 export function Personal() {
   return (
-    <Section id="personal" labelledBy="personal-title" className="yr-paper">
+    <Section id="personal" labelledBy="personal-title">
       <Shell>
-        <div className="mb-head flex flex-wrap items-end justify-between gap-8">
+        <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
           <Lines as="h2" id="personal-title" lines={PERSONAL.headline} />
-          <Rise delay={0.18}>
-            <p className={SUPPORT}>{PERSONAL.body}</p>
-          </Rise>
+          <p className="m-0 max-w-[48ch] font-body text-body text-ink-secondary">{PERSONAL.body}</p>
         </div>
-
-        <dl className="m-0 grid gap-px border border-line bg-line md:grid-cols-3">
-          {PERSONAL.facets.map((f, i) => (
-            <Rise
-              key={f.label}
-              delay={Math.min(i, 2) * 0.07}
-              className="flex h-full flex-col bg-[var(--bg)] p-7 sm:p-9"
-            >
-              <dt className="m-0 font-manrope text-[19px] font-semibold leading-[1.2] tracking-[-0.02em]">
-                {f.label}
-              </dt>
-              <dd className="m-0 mt-4 font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                {f.body}
-              </dd>
-            </Rise>
-          ))}
-        </dl>
+        <PhotoCards
+          items={PERSONAL.facets.map((f, i) => ({
+            title: f.label,
+            body: f.body,
+            photo: PERSONAL_PHOTOS[i],
+          }))}
+        />
       </Shell>
     </Section>
   );

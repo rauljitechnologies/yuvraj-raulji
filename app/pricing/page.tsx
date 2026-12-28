@@ -8,7 +8,10 @@ import { pricingSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
 import { HeroBrief } from '../../components/chrome/hero-brief';
-import { StepCard } from '../../components/chrome/step-card';
+import { Check } from 'lucide-react';
+import { ProcessBand } from '../../components/chrome/bands';
+import { FaqBand } from '../../components/chrome/home-sections';
+import { Photo } from '../../components/chrome/person';
 
 /**
  * /pricing/
@@ -141,14 +144,11 @@ function TierCard({ tier }: { tier: Tier }) {
       ) : null}
 
       {tier.stack.length ? (
-        <ul className="m-0 mt-item grid list-none gap-2 p-0">
+        <ul className="bd-checks mt-item">
           {tier.stack.map((s) => (
-            <li
-              key={s}
-              className="flex gap-3.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
-            >
-              <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
-              <span>{s}</span>
+            <li key={s}>
+              <Check size={18} strokeWidth={2.4} aria-hidden="true" />
+              {s}
             </li>
           ))}
         </ul>
@@ -258,20 +258,20 @@ export default function Pricing() {
               in the skill being bought; what the month buys is identical, and
               printing it inside each card would say the same thing three
               times and make the prices harder to compare. */}
-          <Rise delay={0.2} className="yr-panel mt-card">
-            <p className={LABEL}>{PRICING.monthly.includesLabel}</p>
-            <ul className="m-0 mt-item grid list-none gap-2.5 p-0 sm:grid-cols-2 lg:grid-cols-3">
-              {PRICING.monthly.includes.map((x) => (
-                <li
-                  key={x}
-                  className="flex gap-3.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
-                >
-                  <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
-                  <span>{x}</span>
-                </li>
-              ))}
-            </ul>
-          </Rise>
+          <div className="ps-includes mt-card">
+            <div>
+              <h3>{PRICING.monthly.includesLabel}</h3>
+              <ul className="bd-checks">
+                {PRICING.monthly.includes.map((x) => (
+                  <li key={x}>
+                    <Check size={18} strokeWidth={2.4} aria-hidden="true" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Photo name="desk" sizes="(max-width: 899px) 92vw, 560px" />
+          </div>
         </Shell>
       </Section>
 
@@ -302,70 +302,26 @@ export default function Pricing() {
       {/* ── 05 How we work ────────────────────────────────────────── */}
       <Section id="process" labelledBy="process-title" className="yr-band">
         <Shell>
-          <div className="mb-grid flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-            <Lines as="h2" id="process-title" lines={['How a project', 'runs.']} />
-            <Rise delay={0.14}>
-              <p className="m-0 max-w-[52ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
+          <ProcessBand
+            heading={<Lines as="h2" id="process-title" lines={['How a project', 'runs.']} />}
+            lede={
+              <>
                 Small tasks and large projects follow the same steps. Smaller ones move through them
-                faster.{' '}
-                <InlineLink href="/how-we-work/">Read more about how I work</InlineLink>.
-              </p>
-            </Rise>
-          </div>
-
-          {/* The supplied design draws this exact section as a row of
-              pill-badged cards, with the step that fixes the scope marked
-              and the step where the work ships inverted. Same five steps,
-              same tones, our colour.
-
-              A hairline row was the previous answer and the argument for it
-              was that a sequence should not read as a menu. The badge is
-              what resolves that: "Step 03" on the card is the ordinal the
-              row used to carry in its left margin, so the order is still
-              stated even though the cards sit side by side. */}
-          <ol className="m-0 grid list-none gap-card p-0 sm:grid-cols-2 xl:grid-cols-3">
-            {PRICING.process.map((step, i) => (
-              <Rise key={step.num} as="li" delay={Math.min(i, 4) * 0.05} className="flex">
-                <StepCard
-                  title={step.title}
-                  tone={
-                    i === PRICING.process.length - 1
-                      ? 'inverted'
-                      : step.num === '03'
-                        ? 'marked'
-                        : 'default'
-                  }
-                  foot={STEP_FOOT[step.num]}
-                >
-                  <p className="m-0">{step.body}</p>
-                </StepCard>
-              </Rise>
-            ))}
-          </ol>
+                faster. <InlineLink href="/how-we-work/">Read more about how I work</InlineLink>.
+              </>
+            }
+            photo="meeting"
+            steps={PRICING.process.map((s) => ({
+              title: s.title,
+              body: s.body,
+              note: STEP_FOOT[s.num],
+            }))}
+          />
         </Shell>
       </Section>
 
       {/* ── 06 Questions ──────────────────────────────────────────── */}
-      <Section id="questions" labelledBy="questions-title">
-        <Shell>
-          <div className="mb-grid">
-            <Lines as="h2" id="questions-title" lines={['Questions about', 'pricing.']} />
-          </div>
-
-          <dl className="m-0 grid gap-card p-0 lg:grid-cols-2">
-            {PRICING.faqs.map((f, i) => (
-              <Rise key={f.q} delay={Math.min(i, 5) * 0.04} className="yr-panel">
-                <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,22px)] font-semibold leading-[1.25] tracking-[-0.02em]">
-                  {f.q}
-                </dt>
-                <dd className="m-0 mt-item max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                  {f.a}
-                </dd>
-              </Rise>
-            ))}
-          </dl>
-        </Shell>
-      </Section>
+      <FaqBand about="pricing" faqs={PRICING.faqs} />
 
       {/* ── 07 Closing ask ────────────────────────────────────────── */}
       <Section id="quote" labelledBy="quote-title">
