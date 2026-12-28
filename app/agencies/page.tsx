@@ -91,6 +91,7 @@ export default function Agencies() {
   return (
     <Page crumbs={crumbs} schema={agenciesSchema(crumbs, AGENCIES.faqs)} active="Hire">
       <PageHero
+        photo="meeting"
         lines={[AGENCIES.h1[0], { text: AGENCIES.h1[1], accent: true }]}
         lede={AGENCIES.lede}
       >

@@ -58,6 +58,7 @@ export default function WorkPage() {
   return (
     <Page crumbs={crumbs} schema={brandWorkSchema(crumbs)} active="Work">
       <PageHero
+        photo="arcade"
         lines={['Digital commerce,', 'technology and', { text: 'transformation.', accent: true }]}
         lede="Six case studies, with the business problem, what I built and the decisions behind each one."
       >

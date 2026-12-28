@@ -83,6 +83,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
     <Page crumbs={crumbs} schema={caseStudySchema(study, crumbs)} active="Work" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
+        photo={{ src: study.img, srcSet: coverSrcSet(study.img), alt: study.alt }}
         lines={accentLastLine([study.name])}
         lede={study.summary}
       >
@@ -91,59 +92,6 @@ export function CasePage({ study }: { study: CaseStudy }) {
           All six builds
         </Btn>
       </PageHero>
-
-      {/* ── 02 The cover ────────────────────────────────────────────
-          Sized and lazy-loaded like every other image on the site. The alt text
-          describes the build rather than naming the brand, matching the rename
-          in d00fd91. */}
-      <Section id="cover" labelledBy="cover-title">
-        <Shell>
-          <h2 id="cover-title" className="sr-only">
-            {study.name}
-          </h2>
-          {/*
-            `Eager`, not `Rise`. This cover sits directly under the page hero,
-            so on a phone it is inside the opening viewport and it is the
-            Largest Contentful Paint for all six case pages. A `Rise` ships
-            `opacity:0` and waits for hydration, which is the same defect the
-            note in components/chrome/page.tsx describes.
-          */}
-          <Eager>
-            <figure className="m-0 overflow-hidden border border-line">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={study.img}
-                srcSet={coverSrcSet(study.img)}
-                /* Full-bleed inside the shell, so a phone needs the 640 cut
-                   and a desktop the full one. It had neither: no srcSet at
-                   all, and the full file on every device. */
-                sizes="(min-width: 1440px) 1400px, 92vw"
-                alt={study.alt}
-                width={study.imgW}
-                height={study.imgH}
-                /*
-                  Eager and high priority, because this is the LCP element.
-
-                  It was `loading="lazy"` with no priority, which is the
-                  textbook way to lose LCP: a lazy image is not fetched by the
-                  preload scanner, so it waits for layout to prove it is
-                  visible and then queues behind everything already in flight.
-                  Measured under Slow 4G and 4x CPU it started at 1039ms and
-                  finished at 4374ms, making /work/marketplace/ the slowest
-                  route on the site at 4.4s.
-
-                  The homepage portrait and the article cover were both already
-                  eager and high priority; this one was the odd one out.
-                */
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="block h-auto w-full"
-              />
-            </figure>
-          </Eager>
-        </Shell>
-      </Section>
 
       {/* ── 03 The challenge ────────────────────────────────────── */}
       <Section id="challenge" labelledBy="challenge-title">

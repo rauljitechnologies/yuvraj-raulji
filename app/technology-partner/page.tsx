@@ -46,6 +46,7 @@ export default function TechnologyPartnerPage() {
   return (
     <Page crumbs={crumbs} schema={partnerSchema(crumbs)}>
       <PageHero
+        photo="mountains"
         lines={PARTNER.h1}
         lede={PARTNER.lede}
         aside={

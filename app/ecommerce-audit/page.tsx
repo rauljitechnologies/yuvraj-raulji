@@ -80,6 +80,7 @@ export default function EcommerceAudit() {
   return (
     <Page crumbs={crumbs} schema={auditSchema(crumbs, AUDIT.faqs)} active="Expertise">
       <PageHero
+        photo="compass"
         lines={[AUDIT.h1[0], { text: AUDIT.h1[1], accent: true }]}
         lede={AUDIT.lede}
       >

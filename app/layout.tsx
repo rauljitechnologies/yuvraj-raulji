@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { UIProvider } from '../components/ui-context';
 import { GA_MEASUREMENT_ID, SITE_URL } from '../lib/site';
@@ -12,6 +12,9 @@ import './home.css';
    Imported here rather than in app/page.tsx because the header it styles
    renders on every route. */
 import './mh.css';
+/* The photo heroes, the one-family type and the bands of every inner page.
+   After mh.css, because it settles what the two files above disagree on. */
+import './inner.css';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -157,33 +160,19 @@ import './mh.css';
    note gave: listing weights makes next/font fetch a STATIC cut per weight
    and register them as separate faces. Omitting it asks for the single
    variable file, which covers the whole range in one request. */
+/* One family for headings and sentences. globals.css points both roles at it. */
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-display-src',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-body-src',
-});
-
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-mono-src',
-});
-
-const instrument = Instrument_Serif({
-  subsets: ['latin'],
-  display: 'swap',
-  /* Italic only, 400. It sets exactly one run per display heading and the
-     pull quote in the about section; the roman is never used, so it is not
-     requested. */
-  weight: ['400'],
-  style: ['italic'],
-  variable: '--font-serif-display',
+  /* Code blocks in articles only, so it is not preloaded. */
+  preload: false,
 });
 
 /* The charcoal ground, so the browser chrome matches the page.
@@ -221,7 +210,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} ${instrument.variable}`}
+      className={`${jakarta.variable} ${jetbrains.variable} `}
     >
       <body className="bg-ground text-ink font-body overflow-x-hidden">
         {/* The GTM noscript iframe stood here. It went with the container.

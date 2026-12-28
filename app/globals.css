@@ -68,11 +68,13 @@
        Plus Jakarta Sans in both halves now, so a render before the webfont
        arrives is the same shape as the one after it. */
     --font-heading: var(--font-display-src), 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-body: var(--font-body-src), Inter, system-ui, -apple-system, sans-serif;
-    --font-mono: var(--font-mono-src), 'JetBrains Mono', ui-monospace, monospace;
+    --font-body: var(--font-heading);
+    /* Labels take the one family too. Only code keeps a monospace. */
+    --font-mono: var(--font-heading);
+    --font-code: var(--font-mono-src), 'JetBrains Mono', ui-monospace, monospace;
 
     /* Legacy aliases. Do not use in new code. */
-    --font-sans: var(--font-body-src);
+    --font-sans: var(--font-heading);
     --font-sans-stack: var(--font-body);
     --font-display: var(--font-heading);
     /* `font-manrope` was an alias for the body face while Manrope was not
@@ -1969,6 +1971,7 @@
     font-size: 1.05em;
   }
   .prose code {
+    font-family: var(--font-code);
     overflow-wrap: anywhere;
     font-size: 0.88em;
     background: rgb(var(--accent-rgb) / 0.1);

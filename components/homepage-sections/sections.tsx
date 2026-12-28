@@ -15,6 +15,7 @@ import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
 import Link from 'next/link';
+import { StudioPortrait } from '../chrome/portrait-frame';
 import { PhotoTabs } from './photo-tabs';
 
 /**
@@ -478,22 +479,7 @@ export function About() {
     <section id="about" className="mh-sec mh-white yr-rv" aria-labelledby="ab-h">
       <div className="mh-in">
         <div className="mh-me">
-          <div className="mh-night mh-me-photo">
-            <img
-              src="/assets/home/yr-seated-720.webp"
-              srcSet="/assets/home/yr-seated-480.webp 480w, /assets/home/yr-seated-720.webp 720w, /assets/home/yr-seated-1080.webp 1080w"
-              sizes="(max-width: 900px) 92vw, 520px"
-              alt={`${NAME}, ${LOCATION}`}
-              width={1080}
-              height={1470}
-              loading="lazy"
-              decoding="async"
-            />
-            <p>
-              <b>{NAME}</b>
-              {LOCATION}
-            </p>
-          </div>
+          <StudioPortrait />
 
           <div className="mh-me-say">
             <h2 id="ab-h" className="mh-h2">

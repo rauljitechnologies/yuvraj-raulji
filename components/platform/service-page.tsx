@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Page, PageHero } from '../chrome/page';
+import { TECH_PHOTOS } from '../chrome/hero-photo';
 import {
   AnswerPanel,
   Compare,
@@ -102,6 +103,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
     <Page crumbs={crumbs} schema={platformServiceSchema(service, crumbs)} active="Expertise" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
+        photo={TECH_PHOTOS[service.platform] ?? 'code'}
         lines={accentLastLine(service.h1)}
         lede={service.lede}
         aside={<AnswerPanel {...service.quickAnswer} />}
@@ -160,7 +162,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
           A figure appears only when it is in the verified record, and it always
           carries the context saying where it came from. The closing note is not
           a disclaimer; it is the section refusing to over-claim. */}
-      <Section id="outcomes" labelledBy="outcomes-title">
+      <Section id="outcomes" labelledBy="outcomes-title" className="theme-band yr-night">
         <Shell>
           <Head id="outcomes-title" lines={['What changes,', 'and what does not.']} />
           <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">

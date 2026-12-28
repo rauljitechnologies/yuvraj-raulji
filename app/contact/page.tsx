@@ -122,6 +122,7 @@ export default function ContactPage() {
         category.
       */}
       <PageHero
+        photo="telephone"
         lines={['Have a project in mind?', { text: "Let's build it together.", accent: true }]}
         lede="Tell me about the new store, migration, slow checkout, integration or AI idea you have in mind. A few lines are enough to start."
       />

@@ -89,6 +89,7 @@ export default function Insights() {
   return (
     <Page crumbs={crumbs} schema={blogHubSchema(crumbs)} active="Insights">
       <PageHero
+        photo="code"
         lines={['Commerce and AI,', 'written for the people', { text: 'making the decision.', accent: true }]}
         lede="Practical articles on Magento 2, Shopify, headless commerce, AWS, analytics and AI. Each one covers what to do, what to measure and what can go wrong."
       >

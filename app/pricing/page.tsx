@@ -185,6 +185,7 @@ export default function Pricing() {
   return (
     <Page crumbs={crumbs} schema={pricingSchema(crumbs)}>
       <PageHero
+        photo="plan"
         lines={PRICING.h1}
         lede={PRICING.lede}
         /* The three floors, in the hero.

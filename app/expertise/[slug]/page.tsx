@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Page, PageHero } from '../../../components/chrome/page';
+import { heroPhotoFor } from '../../../components/chrome/hero-photo';
 import { ContactButton } from '../../../components/homepage/contact-button';
 import { Lines, Rise } from '../../../components/homepage/motion';
 import {
@@ -140,6 +141,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
   return (
     <Page crumbs={crumbs} schema={pillarSchema(pillar, crumbs)} active="Expertise">
       <PageHero
+        photo={heroPhotoFor(slug)}
         lines={pillar.h1}
         lede={pillar.lede}
       >

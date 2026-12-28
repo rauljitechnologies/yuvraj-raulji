@@ -81,6 +81,7 @@ export default function HowWeWork() {
   return (
     <Page crumbs={crumbs} schema={brandHowWeWorkSchema(crumbs)} active="How we work">
       <PageHero
+        photo="plan"
         lines={['How the work', { text: 'is bought.', accent: true }]}
         lede="Seven ways to hire me, how remote work runs across time zones, and who you deal with. You talk to me directly and not to an account manager."
         /* The practical facts, in the hero rather than three sections down.

@@ -1,0 +1,256 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   THE INNER PAGES: photo hero, one type family, alternating bands
+   ══════════════════════════════════════════════════════════════════════════
+   Loaded after home.css and mh.css. */
+
+/* ── One family ─────────────────────────────────────────────────
+   Plus Jakarta Sans sets every heading, sentence and label. The accented run
+   of a heading is the same face in the accent colour. */
+.mh-em,
+.yr-display__accent {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.mh-pull {
+  font-family: var(--font-heading);
+  font-style: normal;
+  font-weight: 500;
+  text-indent: 0;
+}
+
+:is(.yr-page main, .mh-home) :is(.font-mono, .yr-label, .yr-tag) {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.yr-page main :is(h3, h4).uppercase {
+  text-transform: none;
+}
+
+.yr-page main :is(.mh-h2, .yr-display--2) {
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.yr-page main .yr-display--2 .yr-display__accent,
+.yr-page main .mh-h2 .mh-em {
+  background: none;
+  color: var(--accent-bright);
+  font-weight: 600;
+  -webkit-text-fill-color: currentcolor;
+}
+
+/* A heading of one line has nothing to turn, so it stays in the ink. */
+.yr-page main .yr-display .yr-linemask:only-child .yr-display__accent {
+  background: none;
+  color: var(--text);
+  -webkit-text-fill-color: currentcolor;
+}
+
+/* ── The photo hero ─────────────────────────────────────────── */
+.yr-page main > .yr-photo-hero {
+  --rule: var(--border);
+  --rule-strong: var(--border-strong);
+
+  display: grid;
+  overflow: hidden;
+  align-items: center;
+  min-height: min(78svh, 660px);
+  padding-block: clamp(128px, 15vh, 168px) clamp(48px, 6vw, 80px);
+  background: #101113;
+  color: var(--text);
+}
+
+.yr-photo-hero .yr-hero-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The words sit on the dark side of this in every crop of the photograph. */
+.yr-page main > .yr-photo-hero::before {
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgb(16 17 19 / 92%) 0%, rgb(16 17 19 / 74%) 45%, rgb(16 17 19 / 12%) 100%),
+    linear-gradient(to top, rgb(16 17 19 / 70%), transparent 45%);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.yr-photo-hero :is(.yr-display--1, .yr-display--2) {
+  max-width: 18em;
+  color: var(--text);
+  font-size: clamp(36px, 4.4vw, 62px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.yr-photo-hero .yr-display--2 {
+  max-width: 20em;
+  font-size: clamp(32px, 3.6vw, 52px);
+}
+
+.yr-photo-hero .yr-display--1 :is(.yr-display__soft, .yr-display__strong) {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.yr-photo-hero .yr-display--1 .yr-display__accent {
+  background: none;
+  color: var(--accent-bright);
+  -webkit-text-fill-color: currentcolor;
+}
+
+.yr-photo-hero .yr-display--1 .yr-display__accent::after {
+  display: none;
+}
+
+.yr-photo-hero .mt-head {
+  margin-top: 24px;
+}
+
+.yr-photo-hero .yr-lede {
+  color: #dcdce2;
+  font-size: clamp(17px, 1.3vw, 19px);
+}
+
+.yr-photo-hero .yr-panel {
+  border-color: rgb(243 240 235 / 16%);
+  background: rgb(16 17 19 / 78%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+@media (min-width: 1024px) {
+  .yr-photo-hero .yr-hero-grid {
+    align-items: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .yr-page main > .yr-photo-hero {
+    min-height: 0;
+    padding-block: 116px 48px;
+  }
+
+  .yr-page main > .yr-photo-hero::before {
+    background: linear-gradient(to top, rgb(16 17 19 / 94%), rgb(16 17 19 / 72%));
+  }
+}
+
+/* The header pill is translucent, and paper over a photograph came out grey. */
+body:has(.yr-photo-hero) .mh-bar {
+  background: color-mix(in srgb, var(--mh-bg) 95%, transparent);
+}
+
+/* ── Bands ──────────────────────────────────────────────────────
+   White and ivory in turn, so a long page has a rhythm. Cards take whichever
+   of the two their band is not. */
+.yr-page main > section {
+  border-top: 0;
+}
+
+:root:not([data-theme='dark']) .yr-page main > section:nth-of-type(even):not(.theme-band) {
+  --bg: #ffffff;
+  --bg-rgb: 255 255 255;
+  --surface: var(--off-white);
+  --surface-elevated: var(--off-white);
+  --mh-bg: #ffffff;
+  --mh-card: var(--off-white);
+
+  background: var(--bg);
+}
+
+.yr-page main > .yr-night {
+  --rule: var(--border);
+  --rule-strong: var(--border-strong);
+
+  background: #101113;
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .yr-page main > .yr-night {
+  background: #17191d;
+}
+
+/* A band has its own ground now, so every one keeps its full top padding. */
+/* The two ids are named because mh.css zeroes them by id for the homepage. */
+.yr-page main > :is(#process, #contact),
+.yr-page main > section:not(.yr-photo-hero) {
+  padding-top: var(--section-inner);
+}
+
+:root:not([data-theme='dark']) .yr-page main > section:nth-of-type(even):not(.theme-band) {
+  --shadow: none;
+}
+
+/* The steps are read, not performed: every one is in full ink. */
+.yr-page .mh-sg-story :is(li, h3, p) {
+  opacity: 1;
+}
+
+.yr-page .mh-sg-story h3 {
+  color: var(--text);
+  font-size: clamp(20px, 1.7vw, 24px);
+}
+
+.yr-page .mh-sg-story p {
+  color: var(--text-secondary);
+}
+
+.yr-page main .mh-sg-intro .mh-h2 {
+  font-size: var(--fs-h2);
+}
+
+/* ── The studio portrait ────────────────────────────────────── */
+.yr-studio {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: clamp(420px, 38vw, 540px);
+  margin: 0;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #f7e4e2, #e6e1da 70%);
+}
+
+.yr-studio img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.yr-studio figcaption {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #3a3a42;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.yr-studio figcaption b {
+  display: block;
+  color: #101113;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.yr-page .mh-sg-story li:not(:last-child) {
+  padding-bottom: 40px;
+}

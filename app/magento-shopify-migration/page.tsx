@@ -110,6 +110,7 @@ export default function MagentoShopifyMigration() {
   return (
     <Page crumbs={crumbs} schema={migrationSchema(crumbs, MIGRATION.faqs)} active="Expertise">
       <PageHero
+        photo="train"
         lines={[MIGRATION.h1[0], { text: MIGRATION.h1[1], accent: true }]}
         lede={MIGRATION.lede}
       >

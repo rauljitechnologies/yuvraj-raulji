@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { Page, PageHero } from '../chrome/page';
+import { TECH_PHOTOS } from '../chrome/hero-photo';
+import { StudioPortrait } from '../chrome/portrait-frame';
 import {
   AccordionBand,
   AnswerPanel,
@@ -151,6 +153,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
     <Page crumbs={crumbs} schema={technologySchema(tech, crumbs)} active="Expertise" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
+        photo={TECH_PHOTOS[tech.slug] ?? 'code'}
         lines={accentLastLine(tech.h1)}
         lede={tech.lede}
         aside={
@@ -386,7 +389,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
           A stack read top to bottom, drawn with rules and type rather than as
           an image, so it is selectable, translatable, indexable and legible on
           a phone. An <ol> because the order is the whole content. */}
-      <Section id="architecture" labelledBy="architecture-title">
+      <Section id="architecture" labelledBy="architecture-title" className="theme-band yr-night">
         <Shell>
           <Head
             id="architecture-title"
@@ -530,7 +533,8 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
         <Section id="hire" labelledBy="hire-title">
           <Shell>
             <Head id="hire-title" lines={hire.headline} />
-            <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)_minmax(0,0.9fr)]">
+              <StudioPortrait />
               <Rise>
                 <p className="m-0 max-w-[62ch] font-manrope text-[clamp(18px,1.8vw,23px)] font-normal leading-[1.55] tracking-[-0.02em] text-ink/85">
                   {hire.body}

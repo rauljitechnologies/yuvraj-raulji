@@ -90,6 +90,7 @@ export default function About() {
        `.yr-display__soft` rule in it would repaint the whole site. */
     <Page crumbs={crumbs} schema={brandAboutSchema(crumbs)} active="About" scope="yr-about">
       <PageHero
+        photo="code"
         lines={ABOUT_HERO.headline}
         lede={ABOUT_HERO.lede}
         aside={<PortraitFrame />}

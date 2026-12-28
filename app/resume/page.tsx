@@ -75,6 +75,7 @@ export default function Resume() {
   return (
     <Page crumbs={crumbs} schema={resumeSchema(crumbs, available)} active="Resume">
       <PageHero
+        photo="desk"
         lines={RESUME.h1}
         lede={RESUME.lede}
         /* The record in figures, read from `CAREER_STATS` rather than

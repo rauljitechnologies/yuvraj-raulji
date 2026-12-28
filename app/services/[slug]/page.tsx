@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Page, PageHero } from '../../../components/chrome/page';
+import { heroPhotoFor } from '../../../components/chrome/hero-photo';
 import {
   AnswerPanel,
   Compare,
@@ -101,6 +102,7 @@ export default async function ServiceDetail({ params }: Props) {
   return (
     <Page crumbs={crumbs} schema={servicePageSchema(service, crumbs)} active="Services">
       <PageHero
+        photo={heroPhotoFor(slug)}
         lines={service.h1}
         lede={service.lede}
         aside={

@@ -7,6 +7,7 @@ import { Lines, type DisplayLine } from '../homepage/motion';
 import { Eager, NO_SCRIPT_REVEAL_CSS } from '../homepage-sections/rv';
 import { Shell } from '../homepage/primitives';
 import { SiteFooter } from './footer';
+import { HeroPhoto, type HeroImage, type HeroPhotoName } from './hero-photo';
 import { WhatsAppFloat } from './whatsapp-float';
 import { SiteNav } from './nav';
 
@@ -144,12 +145,15 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
 export function PageHero({
   lines,
   lede,
+  photo,
   children,
   aside,
 }: {
   /** Plain strings, or `{ text, accent: true }` for a line set in the red. */
   lines: readonly DisplayLine[];
   lede: string;
+  /** The full-width photograph behind the headline. */
+  photo: HeroPhotoName | HeroImage;
   /** Calls to action, rendered under the lede. */
   children?: ReactNode;
   /**
@@ -178,8 +182,9 @@ export function PageHero({
   return (
     <section
       aria-labelledby="page-title"
-      className="yr-section yr-section--open !pt-[118px] md:!pt-[146px]"
+      className="yr-section yr-section--open yr-photo-hero theme-band"
     >
+      <HeroPhoto photo={photo} />
       <Shell>
         {/* `.yr-hero-grid` is a no-op without an aside: it only becomes two
             columns from 1024 up, and only when the second child exists. */}

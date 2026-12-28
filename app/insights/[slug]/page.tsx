@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArticleAside, ReadingProgress, TocList } from '../../../components/insights/article-aside';
 import { Page } from '../../../components/chrome/page';
+import { HeroPhoto } from '../../../components/chrome/hero-photo';
 import { Lines, Rise } from '../../../components/homepage/motion';
 import { Btn, Section, Shell } from '../../../components/homepage/primitives';
 import { getArticle } from '../../../lib/articles';
@@ -136,8 +137,9 @@ export default async function Article({ params }: Props) {
           a viewport on its own. */}
       <section
         aria-labelledby="article-title"
-        className="yr-section yr-section--open !pt-[118px] md:!pt-[146px]"
+        className="yr-section yr-section--open yr-photo-hero theme-band"
       >
+        <HeroPhoto photo={{ src: p.img, srcSet: articleSrcSet(p.img) }} />
         <Shell>          <Lines as="h1" id="article-title" size="2" lines={[p.title]} />
 
           <Rise delay={0.28} className="mt-block">
@@ -185,39 +187,11 @@ export default async function Article({ params }: Props) {
         </Shell>
       </section>
 
-      {/* ── Cover ─────────────────────────────────────────────────
-          Monochrome, like every other photograph on the site. It was the one
-          full-colour image on any route, under a 110px drop shadow and a
-          rounded corner that nothing else here has. */}
-      <div className="yr-shell mb-[clamp(56px,7vw,90px)]">
-        <div className="relative aspect-[16/9] overflow-hidden border border-ink/15 bg-[#111]">
-          <img
-            src={p.img}
-            /* Without this the `sizes` below is inert and every phone
-               downloads the full 1600px cut. See lib/images.ts. */
-            srcSet={articleSrcSet(p.img)}
-            alt=""
-            width={1600}
-            height={900}
-            /* Explicit, not inherited. This is the LCP element on an article,
-               and `loading` defaulting to eager is a default worth stating
-               next to the priority that depends on it: the case-study cover
-               next door was `loading="lazy"` on its own LCP element and cost
-               that page three seconds. */
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            sizes="(max-width: 1280px) 94vw, 1200px"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </div>
-      </div>
-
       {/* ── Body and aside ────────────────────────────────────────
           The cover carries `alt=""`: it is a decorative lead image directly
           under an H1 that already names the subject, and describing it would
           make a screen reader hear the title twice before the first paragraph. */}
-      <div className="yr-shell mb-[clamp(80px,10vw,140px)]">
+      <div className="yr-shell my-[clamp(56px,7vw,96px)]">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-16">
           <div className="min-w-0">
             <TocList toc={toc} mobile />

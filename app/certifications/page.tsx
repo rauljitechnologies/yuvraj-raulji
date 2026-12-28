@@ -61,6 +61,7 @@ export default function Certifications() {
   return (
     <Page crumbs={crumbs} schema={certificationsSchema(crumbs)}>
       <PageHero
+        photo="code"
         lines={CERTS.h1}
         lede={CERTS.lede}
         /* The headline credential, in the hero. It is what this page exists

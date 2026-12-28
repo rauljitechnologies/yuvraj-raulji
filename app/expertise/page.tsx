@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Page } from '../../components/chrome/page';
+import { HeroPhoto } from '../../components/chrome/hero-photo';
 import { TechnologyEcosystem } from '../../components/relocated';
 import { Lines } from '../../components/homepage/motion';
 import { Eager, Rv, RvGroup, RvItem } from '../../components/homepage-sections/rv';
@@ -148,8 +149,9 @@ export default function ExpertiseHub() {
       */}
       <section
         aria-labelledby="page-title"
-        className="yr-section yr-section--open !pt-[118px] md:!pt-[146px]"
+        className="yr-section yr-section--open yr-photo-hero theme-band"
       >
+        <HeroPhoto photo="toolkit" />
         <Shell>
 
           <div className="yr-xhero">

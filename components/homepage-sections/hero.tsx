@@ -1,23 +1,12 @@
 import Link from 'next/link';
 import { HERO_METRICS } from '../../lib/homepage';
-import { stackIcon } from '../../lib/stack';
-import { HEADLINE, LOCATION, NAME } from '../../lib/identity';
+import { HEADLINE, NAME } from '../../lib/identity';
 
-/**
- * The six marks under the buttons.
- *
- * Not `STACK_GROUPS.flatMap(...)`: that is forty-eight items and this row
- * is six. Which six is an editorial choice about what to lead with, so it
- * is stated here rather than derived from a taxonomy that is ordered for a
- * different purpose. The slugs are the file stems in public/assets/stack.
- */
-const CORE_STACK = [
-  { icon: 'nextdotjs', label: 'Next.js' },
-  { icon: 'react', label: 'React' },
-  { icon: 'magento', label: 'Magento 2' },
-  { icon: 'shopify', label: 'Shopify Plus' },
-  { icon: 'nodedotjs', label: 'Node.js' },
-  { icon: 'amazonwebservices', label: 'AWS' },
+/** Three stores from the brand wall, the middle one in front. */
+const SCREENS = [
+  { file: 'modern-fabrics', name: 'Modern Fabrics', lead: false },
+  { file: 'powerlook', name: 'Powerlook', lead: true },
+  { file: 'regal', name: 'Regal', lead: false },
 ] as const;
 
 /**
@@ -207,42 +196,31 @@ export function Hero() {
             </div>
           </div>
 
-          {/* ── Core expertise ───────────────────────────────────────────
-              Six marks under the buttons, which is the row in the mockup.
-              They are the SVGs already in public/assets/stack serving the
-              technology block further down the page, so this costs six
-              files of about a kilobyte each and no new asset.
-
-              Names beside the marks, not marks alone. A logo row with no
-              words is a guessing game for anyone who does not already know
-              the ecosystem, and the people reading this row are deciding
-              whether to enquire. */}
-          <p className="mh-hero-stack">
-            <span className="mh-hero-stack-l">Core Stack:</span>
-            {CORE_STACK.map((t) => (
-              <span key={t.label} className="mh-hero-stack-i">
-                <img src={stackIcon(t.icon)} alt="" aria-hidden="true" width={16} height={16} />
-                {t.label}
-              </span>
-            ))}
-          </p>
         </div>
       </div>
 
-      {/* The portrait is a cut-out with its own alpha, standing on a
-          crimson light drawn in CSS. */}
-      <div className="mh-hero-photo">
-        <img
-          src="/assets/home/yr-hands-1080.webp"
-          srcSet="/assets/home/yr-hands-480.webp 480w, /assets/home/yr-hands-720.webp 720w, /assets/home/yr-hands-1080.webp 1080w"
-          sizes="(max-width: 1023px) 420px, 46vw"
-          alt={`${NAME}, ${LOCATION}`}
-          width={1080}
-          height={1470}
-          fetchPriority="high"
-          decoding="async"
-        />
-      </div>
+      {/* Three stores from the brand wall, as their own screens. */}
+      <ul className="mh-screens">
+        {SCREENS.map((x) => (
+          <li key={x.file}>
+            <span className="mh-screen-bar" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <img
+              src={`/assets/home/screen-${x.file}-1200.webp`}
+              srcSet={`/assets/home/screen-${x.file}-640.webp 640w, /assets/home/screen-${x.file}-1200.webp 1200w`}
+              sizes="(max-width: 767px) 92vw, 600px"
+              alt={`The ${x.name} online store`}
+              width={1200}
+              height={615}
+              fetchPriority={x.lead ? 'high' : undefined}
+              decoding="async"
+            />
+          </li>
+        ))}
+      </ul>
 
       {/* `HERO_METRICS` in lib/homepage.ts: the years, and three facts
           about working together. */}

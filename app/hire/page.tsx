@@ -112,6 +112,7 @@ export default function Hire() {
     <Page crumbs={crumbs} schema={hireSchema(crumbs)} active="Hire" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
+        photo="meeting"
         lines={accentLastLine(HIRE.h1)}
         lede={HIRE.lede}
         /* The executive brief: four facts a buyer can take in before deciding
