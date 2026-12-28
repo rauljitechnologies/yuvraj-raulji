@@ -1,0 +1,254 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   PHOTO MOSAICS: the case list on /work/ and the article list on /insights/
+   ══════════════════════════════════════════════════════════════════════════
+   The photograph is the card. Tiles differ in width, so a row never reads as
+   a table, and a filtered list still fills its last row. */
+
+.mz-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
+.mz-tools > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mz-tools button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: 500 15px / 1 var(--font-heading);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.mz-tools button:hover {
+  border-color: var(--accent-bright);
+}
+
+.mz-tools button[aria-pressed='true'] {
+  border-color: #d92d3a;
+  background: #d92d3a;
+  color: #ffffff;
+}
+
+.mz-tools > p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.mz {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mz > li {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  min-height: 400px;
+  align-items: flex-end;
+  border-radius: 22px;
+  background: #101113;
+  isolation: isolate;
+}
+
+.mz > li > img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mz > li::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(16 17 19 / 95%), rgb(16 17 19 / 78%) 42%, rgb(16 17 19 / 8%) 82%);
+  content: '';
+}
+
+.mz > li:hover > img {
+  transform: scale(1.04);
+}
+
+.mz > li > div {
+  width: 100%;
+  padding: 120px 24px 26px;
+}
+
+.yr-page main .mz h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.mz h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole tile is the link's target. */
+.mz h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.mz li:focus-within {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+}
+
+.yr-page main .mz p {
+  max-width: 62ch;
+  margin: 10px 0 0;
+  color: #dcd9d4;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.yr-page main .mz .mz-meta {
+  margin-top: 14px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.yr-page main .mz .mz-out {
+  color: #ff8a92;
+  font-weight: 600;
+}
+
+/* Narrow tiles carry more lines, so the shade reaches higher. */
+@media (width < 768px) {
+  .mz > li::before {
+    background: linear-gradient(to top, rgb(16 17 19 / 96%), rgb(16 17 19 / 84%) 56%, rgb(16 17 19 / 8%) 92%);
+  }
+}
+
+@media (width >= 768px) {
+  .mz {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .mz > li {
+    min-height: 460px;
+    grid-column: span 6;
+  }
+
+  .mz > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 1024px) {
+  .mz > li:nth-child(4n + 1),
+  .mz > li:nth-child(4n) {
+    grid-column: span 7;
+  }
+
+  .mz > li:nth-child(4n + 2),
+  .mz > li:nth-child(4n + 3) {
+    grid-column: span 5;
+  }
+
+  .mz > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .mz > li > div {
+    padding-inline: 30px;
+  }
+
+  /* All articles: the newest one large, two beside it, then a row of three. */
+  .mz[data-lead='true'] > li {
+    min-height: 330px;
+    grid-column: span 4;
+  }
+
+  .mz[data-lead='true'] > li:nth-child(1) {
+    grid-column: span 8;
+    grid-row: span 2;
+  }
+
+  .yr-page main .mz[data-lead='true'] > li:nth-child(1) h3 {
+    max-width: 16em;
+    font-size: clamp(32px, 3.2vw, 46px);
+  }
+
+  .mz[data-lead='true'] > li:nth-child(n + 7) {
+    grid-column: span 6;
+  }
+
+  .mz[data-lead='true'] > li:nth-child(2) p:not(.mz-meta),
+  .mz[data-lead='true'] > li:nth-child(3) p:not(.mz-meta) {
+    display: none;
+  }
+}
+
+/* ── Real store screens ─────────────────────────────────────── */
+.mz-screens {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mz-screens li {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 30px 60px -34px rgb(0 0 0 / 55%);
+}
+
+.mz-screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mz-screens b {
+  display: block;
+  padding: 16px 20px 18px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (width >= 768px) {
+  .mz-screens {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mz > li > img {
+    transition: none;
+  }
+
+  .mz > li:hover > img {
+    transform: none;
+  }
+}

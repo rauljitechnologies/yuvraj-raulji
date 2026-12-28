@@ -41,6 +41,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description: WORK_DESCRIPTION, images: [OG_IMAGE] },
 };
 
+const STORES = [
+  { file: 'modern-fabrics', name: 'Modern Fabrics' },
+  { file: 'powerlook', name: 'Powerlook' },
+  { file: 'regal', name: 'Regal' },
+] as const;
+
 /**
  * Selected work.
  *
@@ -68,22 +74,37 @@ export default function WorkPage() {
         </Btn>
       </PageHero>
 
-      {/*
-        The case list sits on the black ground, not on the paper band it used
-        to have. The homepage shows these same six builds as cards on black;
-        putting the full list on white made the page a reader arrives at from
-        that section look like a different site's.
-
-        The heading is the homepage's line for this exact content, reused
-        rather than rewritten, and it carries no supporting paragraph: the hero
-        lede three hundred pixels above already says what the six are.
-      */}
       <Section id="cases" labelledBy="cases-title">
         <Shell>
           <div className="mb-head">
             <Lines as="h2" id="cases-title" lines={['Real work.', 'Real systems.']} />
           </div>
           <WorkCases />
+        </Shell>
+      </Section>
+
+      <Section id="stores" labelledBy="stores-title">
+        <Shell>
+          <div className="mb-head">
+            <Lines as="h2" id="stores-title" lines={['Stores I have', { text: 'worked on.', accent: true }]} />
+          </div>
+          <ul className="mz-screens">
+            {STORES.map((s) => (
+              <li key={s.file}>
+                <img
+                  src={`/assets/home/screen-${s.file}-1200.webp`}
+                  srcSet={`/assets/home/screen-${s.file}-640.webp 640w, /assets/home/screen-${s.file}-1200.webp 1200w`}
+                  sizes="(max-width: 767px) 92vw, 440px"
+                  alt={`The ${s.name} online store`}
+                  width={1200}
+                  height={615}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <b>{s.name}</b>
+              </li>
+            ))}
+          </ul>
         </Shell>
       </Section>
 

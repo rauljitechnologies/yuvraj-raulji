@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { ALL_WRITING, WRITING_FILTERS } from '../../lib/brand';
 import { POSTS } from '../../lib/posts';
-import { Rise } from '../homepage/motion';
 import { articleSrcSet } from '../../lib/images';
 
 /**
@@ -37,9 +36,6 @@ import { articleSrcSet } from '../../lib/images';
  * is announced and not only painted red, and a live region reporting the count
  * so a change is spoken rather than only drawn.
  */
-
-const meta =
-  'font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-faint';
 
 export function WritingList() {
   const [active, setActive] = useState('all');
@@ -80,83 +76,52 @@ export function WritingList() {
 
   return (
     <>
-      <div
-        role="toolbar"
-        aria-label="Filter writing by subject"
-        className="flex flex-wrap items-center gap-2 border-y border-ink/10 py-5"
-      >
-        {WRITING_FILTERS.map((f) => (
-          <button
-            key={f.id}
-            type="button"
-            className="yr-filter"
-            aria-pressed={active === f.id}
-            onClick={() => setActive(f.id)}
-          >
-            {f.label}
-          </button>
-        ))}
+      <div className="mz-tools">
+        <div role="toolbar" aria-label="Filter writing by subject">
+          {WRITING_FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={active === f.id}
+              onClick={() => setActive(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <p aria-live="polite">
+          {shown.length === ALL_WRITING.length
+            ? `${ALL_WRITING.length} articles`
+            : `${shown.length} of ${ALL_WRITING.length} under ${activeLabel}`}
+        </p>
       </div>
 
-      <p aria-live="polite" className={`mt-5 ${meta}`}>
-        {shown.length === ALL_WRITING.length
-          ? `${ALL_WRITING.length} articles`
-          : `${shown.length} of ${ALL_WRITING.length} under ${activeLabel}`}
-      </p>
-
-      <ul className="mt-head grid list-none gap-4 sm:gap-6 lg:grid-cols-2">
+      {/* The covers carry `alt=""` because the heading is the link and says the
+          same thing. */}
+      <ul className="mz" data-lead={active === 'all'}>
         {shown.map((w, i) => {
           const post = POSTS[w.slug];
           return (
-            <li key={w.slug} className="flex">
-              <Rise
-                delay={(i % 2) * 0.08}
-                className="group flex w-full flex-col border border-ink/15 bg-surface transition-[transform,border-color] duration-300 hover:-translate-y-2 hover:border-accent/60 motion-reduce:hover:translate-y-0"
-              >
-                {/* Monochrome at rest, colour under the pointer. The same
-                    treatment the case covers get, so a reader moving between
-                    /work/ and /insights/ is not moving between two idioms. */}
-                <div className="relative flex aspect-[16/10] items-end overflow-hidden border-b border-ink/10 bg-[#111] p-6">
-                  <img
-                    src={post.img}
-                    /* Without this the `sizes` below is inert and every phone
-                       downloads the full 1600px cut. See lib/images.ts. */
-                    srcSet={articleSrcSet(post.img)}
-                    alt=""
-                    width={1600}
-                    height={900}
-                    loading={i < 2 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    sizes="(max-width: 1024px) 92vw, 46vw"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
-                  />
-                  <span className="relative rounded-full bg-[var(--surface)] px-3 py-2 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.12em] text-ink">
-                    {w.category}
-                  </span>
-                </div>
-
-                <div className="flex flex-1 flex-col p-6 pb-7 sm:p-7 sm:pb-8">
-                  {/* The cover carries `alt=""` because this heading is the
-                      link and says the same thing; a described cover here
-                      would make a screen reader read every card twice. */}
-                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.15] tracking-[-0.02em] sm:text-h3">
-                    <Link
-                      href={`/insights/${w.slug}/`}
-                      className="transition-colors duration-200 hover:text-accent-bright"
-                    >
-                      {w.title}
-                    </Link>
-                  </h3>
-
-                  <p className="mt-4 flex-1 font-body text-body text-ink-muted">
-                    {w.summary}
-                  </p>
-
-                  <p className={`mt-6 border-t border-ink/10 pt-5 ${meta}`}>
-                    {w.date} <span aria-hidden="true"> · </span> {w.readTime}
-                  </p>
-                </div>
-              </Rise>
+            <li key={w.slug}>
+              <img
+                src={post.img}
+                srcSet={articleSrcSet(post.img)}
+                alt=""
+                width={1600}
+                height={900}
+                loading={i < 3 ? 'eager' : 'lazy'}
+                decoding="async"
+                sizes={i === 0 ? '(max-width: 767px) 92vw, 66vw' : '(max-width: 767px) 92vw, 50vw'}
+              />
+              <div>
+                <h3>
+                  <Link href={`/insights/${w.slug}/`}>{w.title}</Link>
+                </h3>
+                <p>{w.summary}</p>
+                <p className="mz-meta">
+                  {w.category}, {w.date}, {w.readTime}
+                </p>
+              </div>
             </li>
           );
         })}

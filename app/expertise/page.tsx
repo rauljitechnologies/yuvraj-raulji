@@ -4,10 +4,11 @@ import { Page } from '../../components/chrome/page';
 import { HeroPhoto } from '../../components/chrome/hero-photo';
 import { TechnologyEcosystem } from '../../components/relocated';
 import { Lines } from '../../components/homepage/motion';
-import { Eager, Rv, RvGroup, RvItem } from '../../components/homepage-sections/rv';
+import { Eager, Rv } from '../../components/homepage-sections/rv';
 import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { ContactButton } from '../../components/homepage/contact-button';
-import { Icon } from '../../components/ui/icons';
+import { PhotoTabs } from '../../components/homepage-sections/photo-tabs';
+import { Photo, type PhotoName } from '../../components/chrome/person';
 import { FitSimulator } from '../../components/expertise/fit-simulator';
 import { GuideLedger } from '../../components/expertise/guide-ledger';
 import { CAPABILITIES } from '../../lib/capabilities';
@@ -45,16 +46,19 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * The one capability category that is drawn on the ink ground.
- *
- * Matched by name rather than by index, because the index means two things
- * in app/expertise.css at once: the sixth and seventh cards are the ones
- * that take a half-row span. Reordering CAPABILITIES is a layout change as
- * well as a content one, and a name here makes that visible instead of
- * quietly moving the inversion onto whatever lands sixth.
- */
-const INK_CATEGORY = 'Generative AI';
+/** One photograph per category in CAPABILITIES. */
+const CAPABILITY_PHOTOS: Readonly<Record<string, PhotoName>> = {
+  'Magento & Adobe Commerce': 'warehouse',
+  'Shopify & Shopify Plus': 'shop',
+  Frontend: 'home:web',
+  Backend: 'code',
+  'Infrastructure & DevOps': 'cables',
+  'Generative AI': 'home:ai',
+  Measurement: 'home:growth',
+};
+
+/** One photograph per entry in PILLARS, in its order. */
+const PILLAR_PHOTOS: readonly PhotoName[] = ['meeting', 'home:web', 'home:commerce'];
 
 /** The hero's jump row. Four anchors, matching the four section ids below. */
 const JUMPS: readonly { href: string; label: string }[] = [
@@ -229,45 +233,42 @@ export default function ExpertiseHub() {
             </Rv>
           </div>
 
-          <RvGroup as="ul" className="yr-cap-grid" each={0.05}>
-            {CAPABILITIES.map((c) => (
-              <RvItem key={c.group} as="li">
-                <article
-                  className={`yr-cap ${
-                    c.group === INK_CATEGORY ? 'yr-cap--ink theme-ink' : ''
-                  }`}
-                >
-                  <div className="yr-cap-top">
-                    <div className="yr-cap-h">
-                      <span className="yr-cap-i">
-                        <Icon name={c.icon} size={20} />
-                      </span>
-                      <h3 className="yr-cap-t">
-                        {c.href ? <Link href={c.href}>{c.group}</Link> : c.group}
-                      </h3>
-                    </div>
+          <PhotoTabs
+            id="stack"
+            label="Capability categories"
+            look="pills"
+            tabs={CAPABILITIES.map((c) => ({
+              key: c.icon,
+              tab: c.group,
+              panel: (
+                <div className="mh-split mh-split--flip">
+                  <div className="mh-split-say">
+                    <h3>{c.href ? <Link href={c.href}>{c.group}</Link> : c.group}</h3>
+                    <p>{c.description}</p>
+                    <dl>
+                      <div>
+                        <dt>What it includes</dt>
+                        <dd className="mh-chips">
+                          {c.items.map((it) => (
+                            <span key={it}>{it}</span>
+                          ))}
+                        </dd>
+                      </div>
+                      {c.evidence ? (
+                        <div>
+                          <dt>Where I have done it</dt>
+                          <dd>{c.evidence}</dd>
+                        </div>
+                      ) : null}
+                    </dl>
                   </div>
-
-                  <p className="yr-cap-d">{c.description}</p>
-
-                  <ul className="yr-cap-tags">
-                    {c.items.map((it) => (
-                      <li key={it}>
-                        <span className="yr-chip">{it}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {c.evidence ? (
-                    <div className="yr-note">
-                      <span className="yr-xk">Production record</span>
-                      <p>{c.evidence}</p>
-                    </div>
-                  ) : null}
-                </article>
-              </RvItem>
-            ))}
-          </RvGroup>
+                  <div className="mh-split-photo">
+                    <Photo name={CAPABILITY_PHOTOS[c.group] ?? 'desk'} sizes="(max-width: 900px) 92vw, 640px" />
+                  </div>
+                </div>
+              ),
+            }))}
+          />
         </Shell>
       </Section>
 
@@ -335,42 +336,21 @@ export default function ExpertiseHub() {
             </Rv>
           </div>
 
-          <RvGroup as="ul" className="yr-adv" each={0.07}>
-            {PILLARS.map((p) => (
-              <RvItem key={p.slug} as="li">
-                <article className="yr-adv-card">
-                  <div className="yr-adv-top">
-                    <span className="yr-adv-k">{p.label}</span>
-                    <Icon name={p.icon} size={20} className="yr-adv-i" />
-                  </div>
-
-                  {/* The pillar's own H1, which is already written and
-                      already distinct. The line that stood here was a single
-                      string reused for all three. */}
-                  <h3>
-                    <Link href={pillarHref(p.slug)}>{p.h1.map((line) => (typeof line === 'string' ? line : line.text)).join(' ')}</Link>
-                  </h3>
-
+          <ul className="ps-cards" data-n={PILLARS.length}>
+            {PILLARS.map((p, i) => (
+              <li key={p.slug}>
+                <Photo name={PILLAR_PHOTOS[i % PILLAR_PHOTOS.length]} sizes="(max-width: 767px) 92vw, 640px" />
+                <div>
+                  <h3>{p.h1.map((line) => (typeof line === 'string' ? line : line.text)).join(' ')}</h3>
                   <p>{p.lede}</p>
-
-                  <ul className="yr-adv-list">
-                    {p.stack.slice(0, 4).map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
-
-                  <div className="yr-note yr-note--no">
-                    <span className="yr-xk yr-xk--no">Wrong choice when</span>
-                    <p>{p.wrong}</p>
-                  </div>
-
-                  <p className="yr-adv-go">
-                    <Link href={pillarHref(p.slug)}>{p.cta} →</Link>
+                  <p>
+                    <b>Wrong choice when:</b> {p.wrong}
                   </p>
-                </article>
-              </RvItem>
+                  <Link href={pillarHref(p.slug)}>{p.cta}</Link>
+                </div>
+              </li>
             ))}
-          </RvGroup>
+          </ul>
         </Shell>
       </Section>
 

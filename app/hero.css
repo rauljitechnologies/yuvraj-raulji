@@ -467,7 +467,24 @@
 }
 
 .mh-split-photo .ps-photo {
-  min-height: 320px;
+  height: 100%;
+}
+
+/* Stacked, the photograph is only as tall as its frame, or it covers the
+   heading under it. */
+@media (width <= 900px) {
+  .mh-split-photo:has(.ps-photo) {
+    height: 280px;
+    min-height: 0;
+  }
+
+  .mh-split-say dl > div:has(.mh-chips) {
+    display: block;
+  }
+
+  .mh-split-say dl > div:has(.mh-chips) dd {
+    margin-top: 10px;
+  }
 }
 
 /* ── The map ────────────────────────────────────────────────── */

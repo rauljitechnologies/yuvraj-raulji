@@ -978,7 +978,7 @@ export const CASES: CaseStudy[] = [
 export const WORK_NOTE = {
   headline: ['About the', 'numbers here.'] as const,
   body:
-    'I show a number only when it was measured and can be published. The other projects describe what was built. There are no client logos or testimonials on this page.',
+    'I show a number only when it was measured and can be published. The other projects describe what was built. There are no testimonials on this page.',
   note:
     'There is no AI project with a published result yet. The automation project here used fixed rules.',
 } as const;

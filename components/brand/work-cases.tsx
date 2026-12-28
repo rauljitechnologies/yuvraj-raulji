@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { CASES, WORK_FILTERS, coverSrcSet, type WorkFilter } from '../../lib/brand';
-import { Rise } from '../homepage/motion';
 
 /**
  * The Work page case list, with its filters.
@@ -19,20 +18,9 @@ import { Rise } from '../homepage/motion';
  *
  * ── Layout ─────────────────────────────────────────────────────────────────
  *
- * Cards, in the homepage's card language: a bordered panel that lifts on
- * hover and takes the accent on its edge, a cover that is monochrome at rest
- * and colour under the pointer, the number and the industry set in mono over
- * the image, and the record underneath as hairline rows.
- *
- * This replaces six alternating full-width blocks, which was the older
- * editorial layout: a block per screen, the record on one side and the picture
- * on the other, flipping sides every other case. It read well and it read
- * nothing like the homepage, where the same six builds are cards. Two columns
- * from `lg`, one below it, because a case whose record is four rows long is not
- * a thumbnail and does not want a third column.
- *
- * The alternation is gone with it, and so is the reason it existed: nothing
- * here needs to flip, because every card has the same internal order.
+ * A photo mosaic: the cover is the card, with the problem, the technology and
+ * a published outcome where there is one. The approach is on the case's own
+ * page. Styles are in app/mosaic.css.
  *
  * ── Accessibility ──────────────────────────────────────────────────────────
  *
@@ -41,9 +29,6 @@ import { Rise } from '../homepage/motion';
  * is a live region, so a keyboard or screen-reader user is told what changed
  * instead of having to go and find out.
  */
-
-const dt = 'font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
-const dd = 'm-0 mt-2.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary';
 
 export function WorkCases() {
   const [active, setActive] = useState<WorkFilter>('all');
@@ -57,33 +42,25 @@ export function WorkCases() {
 
   return (
     <>
-      {/* ── Filters ─────────────────────────────────────────────── */}
-      <div
-        role="toolbar"
-        aria-label="Filter work by discipline"
-        className="flex flex-wrap items-center gap-2 border-y border-ink/10 py-5"
-      >
-        {WORK_FILTERS.map((f) => (
-          <button
-            key={f.id}
-            type="button"
-            className="yr-filter"
-            aria-pressed={active === f.id}
-            onClick={() => setActive(f.id)}
-          >
-            {f.label}
-          </button>
-        ))}
+      <div className="mz-tools">
+        <div role="toolbar" aria-label="Filter work by discipline">
+          {WORK_FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={active === f.id}
+              onClick={() => setActive(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <p aria-live="polite">
+          {shown.length === 0
+            ? `No case studies under ${activeLabel}`
+            : `${shown.length} of ${CASES.length} shown`}
+        </p>
       </div>
-
-      <p
-        aria-live="polite"
-        className="mt-5 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.24em] text-ink-muted"
-      >
-        {shown.length === 0
-          ? `No case studies under ${activeLabel}`
-          : `${shown.length} of ${CASES.length} shown`}
-      </p>
 
       {/* ── Empty state ─────────────────────────────────────────────
           A filter that returns nothing says so, and says why. The AI facet
@@ -102,90 +79,27 @@ export function WorkCases() {
         </div>
       ) : null}
 
-      {/* ── Cases ───────────────────────────────────────────────── */}
-      <ul className="mt-head grid list-none gap-4 sm:gap-6 lg:grid-cols-2">
+      <ul className="mz">
         {shown.map((c, i) => (
-          <li key={c.id} id={c.id} className="flex">
-            <Rise
-              delay={(i % 2) * 0.08}
-              className="group flex w-full flex-col border border-ink/15 bg-surface transition-[transform,border-color] duration-300 hover:-translate-y-2 hover:border-accent/60 motion-reduce:hover:translate-y-0"
-            >
-              {/* ── The cover ── monochrome at rest, colour under the pointer ── */}
-              <div className="relative flex aspect-[16/10] items-end overflow-hidden border-b border-ink/10 bg-[#111] p-6">
-                <img
-                  src={c.img}
-                  /* Without this the `sizes` below was inert and every phone
-                     downloaded the full-size cover. See coverSrcSet(). */
-                  srcSet={coverSrcSet(c.img)}
-                  alt={c.alt}
-                  width={c.imgW}
-                  height={c.imgH}
-                  loading={i < 2 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  sizes="(max-width: 1024px) 92vw, 46vw"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
-                />
-                <span className="relative rounded-full bg-[var(--surface)] px-3 py-2 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.12em] text-ink">
-                  {c.industry}
-                </span>
-              </div>
-
-              {/* ── The record ── */}
-              <div className="flex flex-1 flex-col p-6 pb-7 sm:p-7 sm:pb-8">
-                {/* The card title is the link to the build's own page. Until
-                    /work/{slug}/ existed the six cards on this index went
-                    nowhere, so the page that a buyer opens looking for proof
-                    was also the end of the road. */}
-                <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.05] tracking-[-0.03em] sm:text-h3">
-                  <Link
-                    href={`/work/${c.id}/`}
-                    className="transition-colors duration-200 hover:text-accent-bright"
-                  >
-                    {c.name}
-                  </Link>
-                </h3>
-
-                <p className="mt-4 font-body text-body text-ink-muted">
-                  {c.challenge}
-                </p>
-
-                {/* `divide-y` rather than a border on each row: the last row used to
-                    draw a hairline just above the card padding, which reads as a rule
-                    with nothing under it. */}
-                <dl className="mt-6 divide-y divide-ink/10 border-t border-ink/10">
-                  <div className="py-5">
-                    <dt className={dt}>Approach</dt>
-                    <dd className={dd}>{c.approach}</dd>
-                  </div>
-
-                  <div className="py-5">
-                    <dt className={dt}>Technology</dt>
-                    <dd className="m-0 mt-3 flex flex-wrap gap-1.5">
-                      {c.technology.map((t) => (
-                        <span
-                          key={t}
-                          className="inline-flex items-center border border-ink/15 px-2.5 py-1.5 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.16em] text-ink-secondary"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-
-                  {/* Five of the six carry no outcome line, because five of the
-                      six have no published measured result. The row is absent
-                      rather than empty. */}
-                  {c.outcome ? (
-                    <div className="py-5">
-                      <dt className={dt}>Outcome</dt>
-                      <dd className="m-0 mt-2.5 font-manrope text-[15px] font-semibold leading-[1.5] text-accent-bright">
-                        {c.outcome}
-                      </dd>
-                    </div>
-                  ) : null}
-                </dl>
-              </div>
-            </Rise>
+          <li key={c.id} id={c.id}>
+            <img
+              src={c.img}
+              srcSet={coverSrcSet(c.img)}
+              alt={c.alt}
+              width={c.imgW}
+              height={c.imgH}
+              loading={i < 2 ? 'eager' : 'lazy'}
+              decoding="async"
+              sizes="(max-width: 767px) 92vw, 60vw"
+            />
+            <div>
+              <h3>
+                <Link href={`/work/${c.id}/`}>{c.name}</Link>
+              </h3>
+              <p>{c.challenge}</p>
+              {c.outcome ? <p className="mz-out">{c.outcome}</p> : null}
+              <p className="mz-meta">{c.technology.join(', ')}</p>
+            </div>
           </li>
         ))}
       </ul>
