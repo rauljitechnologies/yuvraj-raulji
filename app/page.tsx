@@ -106,7 +106,7 @@ export const metadata: Metadata = {
  *
  * A photographic hero, a wall of client photo tiles, the reader's problems
  * as photo tabs, four service cards, six case studies on tabs, the stack, an
- * about plate, process cards, the FAQ, three articles and a closing band.
+ * about plate, process steps, the FAQ, three articles and a closing band.
  *
  * Everything it paints with is in app/mh.css, and the note at the top of that
  * file says why the design is a stylesheet of named classes rather than
@@ -118,7 +118,7 @@ export const metadata: Metadata = {
  * what can I buy, has he built it before, and what do I do next. The
  * sections, each answering one of those or removing one objection to it:
  *
- *    Hero, Clients, Problems, Services, Work, Technology, About, Process,
+ *    Hero, Clients, Problems, Services, Work, Process, About, Technology,
  *    Reviews (empty until a quote is approved), FAQ, Notes, Closing band.
  *
  * ── THE GROUND ───────────────────────────────────────────────────────────
@@ -189,7 +189,7 @@ export default function Home() {
         scripts/check-overflow.mjs measures the exported HTML with both
         classes stripped so a regression fails the build.
       */}
-      <div className="mh-main [overflow-x:clip]">
+      <div className="mh-main mh-home [overflow-x:clip]">
         <SiteNav />
 
         <main id="main">
@@ -198,9 +198,9 @@ export default function Home() {
           <Problems />
           <Services />
           <SelectedWork />
-          <Technology />
-          <About />
           <Process />
+          <About />
+          <Technology />
           {/* Renders nothing until a client approves a quote in writing. */}
           <Reviews />
           <Faq />

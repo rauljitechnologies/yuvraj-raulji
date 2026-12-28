@@ -85,7 +85,7 @@ export function FinalCta() {
                 than scrolling away at step two. */}
             <div className="mh-cta-ask">
               <h2 id="cta-h" className="mh-h2">
-                Tell me about <span className="mh-em">your project.</span>
+                Tell me about <span className="mh-em">your project</span>
               </h2>
 
               <p className="mh-cta-sub">

@@ -1,16 +1,13 @@
-import { TechMore } from './tech-more';
 import { LOCATION, NAME } from '../../lib/identity';
 import {
   ABOUT_PILLARS,
   APPROACH,
   APPROACH_DELIVERABLE,
   BEFORE_AFTER,
-  CHAPTERS,
   FAQS,
   HOME_FAQ_COUNT,
-  CONTACT,
-  PORTRAITS,
   PROJECTS,
+  SERVICE_AREAS,
 } from '../../lib/homepage';
 import { CLIENTS, CLIENTS_NOTE, clientLogo, type Client } from '../../lib/clients';
 import { STACK_GROUPS, stackIcon } from '../../lib/stack';
@@ -48,18 +45,18 @@ import { PhotoTabs } from './photo-tabs';
  * tile and the full list. `wide` tiles take four of the twelve columns and
  * the rest take two; the order below is what makes each row add up to twelve.
  */
-const WALL: readonly { slug: string; wide?: true; w: number; h: number }[] = [
-  { slug: 'modern-fabrics', wide: true, w: 150, h: 55 },
-  { slug: 'sbl-mobile-tyres', w: 118, h: 44 },
-  { slug: 'the-dj-shop', wide: true, w: 124, h: 62 },
-  { slug: 'nobaj', w: 116, h: 37 },
-  { slug: 'al-maha-optical', w: 128, h: 36 },
-  { slug: 'power', wide: true, w: 151, h: 20 },
-  { slug: 'auriga', w: 118, h: 41 },
-  { slug: 'regal', wide: true, w: 58, h: 65 },
-  { slug: 'knectt', w: 70, h: 60 },
-  { slug: 'prozo', w: 106, h: 46 },
-  { slug: 'office-khojo', w: 112, h: 53 },
+const WALL: readonly { slug: string; sells: string; wide?: true; w: number; h: number }[] = [
+  { slug: 'modern-fabrics', sells: 'Fabrics', wide: true, w: 150, h: 55 },
+  { slug: 'sbl-mobile-tyres', sells: 'Tyre fitting', w: 118, h: 44 },
+  { slug: 'the-dj-shop', sells: 'DJ equipment', wide: true, w: 124, h: 62 },
+  { slug: 'nobaj', sells: 'Beard care', w: 116, h: 37 },
+  { slug: 'al-maha-optical', sells: 'Eyewear', w: 128, h: 36 },
+  { slug: 'power', sells: 'Menswear', wide: true, w: 151, h: 20 },
+  { slug: 'auriga', sells: 'Showers', w: 118, h: 41 },
+  { slug: 'regal', sells: 'Fabrics', wide: true, w: 58, h: 65 },
+  { slug: 'knectt', sells: 'Clothing', w: 70, h: 60 },
+  { slug: 'prozo', sells: 'Warehousing', w: 106, h: 46 },
+  { slug: 'office-khojo', sells: 'Workspaces', w: 112, h: 53 },
 ];
 
 const clientName = (slug: string) => CLIENTS.find((c) => c.slug === slug)?.name ?? '';
@@ -88,6 +85,7 @@ function ClientWall() {
               loading="lazy"
               decoding="async"
             />
+            <span className="mh-wall-sells">{c.sells}</span>
           </li>
         ))}
         <li className="mh-wall-cell mh-wall-count">
@@ -161,92 +159,15 @@ const STACK_LINKS: Record<string, string> = {
   'Google Analytics 4': '/services/analytics-tracking/',
 };
 
-function TechExpertise() {
-  return (
-    /* ── A <section> with an h2, not a <div> with an h3 ──────────────────
-       It was a <div> holding an h3, nested inside the clients <section>
-       whose h2 is "Brands delivered for". That produced two defects a
-       reader never sees and a parser always does.
-
-       The first is TOPICAL. The outline said the seven technology groups
-       were a sub-topic of the brands wall. They are not: who the work was
-       for and what it was built with are two sibling claims that happen to
-       share a band, and an outline is the one description of a page an
-       answer engine reads literally.
-
-       The second is a SKIPPED LEVEL. The groups sat at h4 under an h3
-       under an h2, so "eCommerce Platforms" and the six beside it were a
-       level deeper than anything else on the page at the same importance.
-       They are h3 now, one step under this h2, and nothing is skipped.
-
-       The earlier note here argued this had to stay an h3 because demoting
-       it to a <p> orphaned the six beneath it. That was right about the
-       orphaning and wrong about the remedy: the fix for a block that owns
-       six sub-headings is to promote the block, not to keep it a rung
-       below the section it is not part of.
-
-       `mh-kick` is unchanged, so it is the same 12px mono rule-flanked
-       label it has always been. The level is what it IS; the class is what
-       it LOOKS like, and nothing in app/mh.css selects it by tag. */
-    <section className="mh-tech" aria-labelledby="tech-h">
-      <div className="mh-tech-head">
-        <span aria-hidden="true" className="mh-rule" />
-        <h2 id="tech-h" className="mh-kick">
-          Technology expertise
-        </h2>
-        <span aria-hidden="true" className="mh-rule" />
-      </div>
-
-      <TechMore>
-        {STACK_GROUPS.map((g) => (
-          <section key={g.group} className="mh-tech-group mh-spot yr-rv" aria-labelledby={`tg-${g.group}`}>
-            <h3 id={`tg-${g.group}`} className="mh-tech-name">
-              {g.group}
-            </h3>
-            <ul className="mh-tech-items">
-              {g.items.map((t) => (
-                <li key={t.label} className="mh-tech-item">
-                  {t.icon ? (
-                    /* A file, not inline SVG. Inlined, 31 marks cost 91 KB
-                       of document — the markup once and the same strings
-                       again in the RSC flight payload. `aria-hidden` with
-                       empty alt: the label beside it is the name. */
-                    <img
-                      src={stackIcon(t.icon)}
-                      alt=""
-                      aria-hidden="true"
-                      width={15}
-                      height={15}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : null}
-                  {STACK_LINKS[t.label] ? (
-                    <Link href={STACK_LINKS[t.label]}>{t.label}</Link>
-                  ) : (
-                    <span>{t.label}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </TechMore>
-    </section>
-  );
-}
-
 export function Clients() {
   return (
-    <section id="clients" className="mh-sec mh-brands yr-rv" aria-labelledby="cl-h">
+    <section id="clients" className="mh-night mh-brands" aria-labelledby="cl-h">
       <div className="mh-in">
-        <div className="mh-head">
-          <h2 id="cl-h" className="mh-h2">
-            Brands I have <span className="mh-em">delivered for.</span>
-          </h2>
+        <div className="mh-brands-head">
+          <h2 id="cl-h">Brands I have delivered for</h2>
           {/* The heading is a true claim only with this line beside it. See
               the note over `CLIENTS_NOTE` in lib/clients.ts. */}
-          <p className="mh-lead">{CLIENTS_NOTE}</p>
+          <p>{CLIENTS_NOTE}</p>
         </div>
         <ClientWall />
       </div>
@@ -254,13 +175,83 @@ export function Clients() {
   );
 }
 
-/** What the work is built with. Its own section, so the outline does not
-    file the technologies under the brands. */
+/** Stroke paths on a 24px grid, drawn in the current colour. */
+function Icon({ d }: { d: readonly string[] }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {d.map((p) => (
+        <path key={p} d={p} />
+      ))}
+    </svg>
+  );
+}
+
+const ARROW = ['M5 12h14', 'm13 6 6 6-6 6'] as const;
+const CHECK = ['m5 12.5 4.5 4.5L19 7.5'] as const;
+
+function ButtonLink({ href, children, quiet }: { href: string; children: string; quiet?: true }) {
+  return (
+    <Link href={href} className={quiet ? 'mh-btn-2' : 'mh-btn'}>
+      {children}
+      <Icon d={ARROW} />
+    </Link>
+  );
+}
+
+const TECH = STACK_GROUPS.flatMap((g) => g.items);
+
+/** Tools with a mark are tiles; practices have no mark and are links below. */
 export function Technology() {
   return (
-    <div className="mh-cl yr-rv">
-      <TechExpertise />
-    </div>
+    <section id="technology" className="mh-sec yr-rv" aria-labelledby="tech-h">
+      <div className="mh-in mh-night mh-plate">
+        <div className="mh-head">
+          <h2 id="tech-h" className="mh-h2">
+            The tools <span className="mh-em">I build with</span>
+          </h2>
+          <p className="mh-lead">Chosen for each project, not by habit.</p>
+        </div>
+
+        <ul className="mh-tiles">
+          {TECH.map((t) =>
+            t.icon ? (
+              <li key={t.label}>
+                {/* A file, not inline SVG: inlined, the marks cost 91 KB of
+                    document. The label beside each one is its name. */}
+                <img src={stackIcon(t.icon)} alt="" width={28} height={28} loading="lazy" decoding="async" />
+                {STACK_LINKS[t.label] ? (
+                  <Link href={STACK_LINKS[t.label]}>{t.label}</Link>
+                ) : (
+                  <span>{t.label}</span>
+                )}
+              </li>
+            ) : null,
+          )}
+          <li className="mh-tiles-more">
+            <Icon d={ARROW} />
+            <Link href="/expertise/">All expertise</Link>
+          </li>
+        </ul>
+
+        <ul className="mh-chips">
+          {TECH.map((t) =>
+            t.icon ? null : (
+              <li key={t.label}>
+                {STACK_LINKS[t.label] ? <Link href={STACK_LINKS[t.label]}>{t.label}</Link> : t.label}
+              </li>
+            ),
+          )}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -287,13 +278,15 @@ const SPLIT_SIZES = '(max-width: 900px) 92vw, 640px';
 /** One symptom per tab: the problem on its photograph, the answer beside it. */
 export function Problems() {
   return (
-    <section className="mh-sec yr-rv" aria-labelledby="problem-h">
+    <section className="mh-sec mh-white yr-rv" aria-labelledby="problem-h">
       <div className="mh-in">
         <div className="mh-head">
           <h2 id="problem-h" className="mh-h2">
-            What is holding <span className="mh-em">your store back?</span>
+            Something is holding <span className="mh-em">your store back</span>
           </h2>
-          <p className="mh-lead">Pick the one that sounds like yours.</p>
+          <p className="mh-lead">
+            Pick the problem that sounds like yours. You will see what causes it and what I would do.
+          </p>
         </div>
 
         <PhotoTabs
@@ -301,7 +294,14 @@ export function Problems() {
           label="Common store problems"
           tabs={BEFORE_AFTER.map((row) => ({
             key: row.photo,
-            tab: row.now.title,
+            tab: (
+              <>
+                <span className="mh-ico">
+                  <Icon d={row.icon} />
+                </span>
+                {row.now.title}
+              </>
+            ),
             panel: (
               <div className="mh-split">
                 <div className="mh-split-photo">
@@ -310,12 +310,21 @@ export function Problems() {
                 </div>
                 <div className="mh-split-say">
                   <h3>{row.after.title}</h3>
-                  <p>{row.after.note}</p>
-                  <p>
-                    <Link href="/ecommerce-audit/" className="mh-btn">
-                      Get an eCommerce audit →
-                    </Link>
-                  </p>
+                  <ul className="mh-points">
+                    {row.after.points.map(([name, note]) => (
+                      <li key={name}>
+                        <Icon d={CHECK} />
+                        <b>{name}</b>
+                        <span>{note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mh-ctas">
+                    <ButtonLink href={row.link.href}>{row.link.label}</ButtonLink>
+                    <ButtonLink href="/ecommerce-audit/" quiet>
+                      Get an audit
+                    </ButtonLink>
+                  </div>
                 </div>
               </div>
             ),
@@ -330,55 +339,52 @@ export function Problems() {
    4 — SERVICES
    ═══════════════════════════════════════════════════════════════ */
 
-/** Which chapters of `CHAPTERS` sit under which photograph. */
-const SERVICE_CARDS = [
-  { photo: 'commerce', chapters: CHAPTERS.slice(0, 2) },
-  { photo: 'web', chapters: CHAPTERS.slice(2, 4) },
-  { photo: 'ai', chapters: CHAPTERS.slice(4, 5) },
-  { photo: 'growth', chapters: CHAPTERS.slice(5) },
-] as const;
-
-/** Four photo cards. The links to each service stay inside the sentences. */
+/** Four areas on tabs. Every item is the link to the page that explains it. */
 export function Services() {
   return (
-    <section id="services" className="mh-sec mh-sec--tight yr-rv" aria-labelledby="sv-h">
+    <section id="services" className="mh-sec yr-rv" aria-labelledby="sv-h">
       <div className="mh-in">
-        <div className="mh-head">
+        <div className="mh-head mh-head--mid">
           <h2 id="sv-h" className="mh-h2">
-            What I can <span className="mh-em">build for you.</span>
+            What I can <span className="mh-em">build for you</span>
           </h2>
-          <p>
-            <Link href="/services/" className="mh-btn-2">
-              See every service →
-            </Link>
-          </p>
         </div>
 
-        <ul className="mh-offer">
-          {SERVICE_CARDS.map((card) => (
-            <li key={card.photo} className="mh-offer-card">
-              <div className="mh-offer-photo">
-                <Photo name={card.photo} sizes="(max-width: 900px) 92vw, 660px" />
-              </div>
-              {card.chapters.map((c) => (
-                <div key={c.title} className="mh-offer-say">
-                  <h3>{c.title}</h3>
-                  <p>
-                    {c.body.map((part, i) =>
-                      typeof part === 'string' ? (
-                        <span key={i}>{part}</span>
-                      ) : (
-                        <Link key={i} href={part.href} className="mh-inlink">
-                          {part.text}
-                        </Link>
-                      ),
-                    )}
-                  </p>
+        <PhotoTabs
+          id="service"
+          label="Service areas"
+          look="pills"
+          tabs={SERVICE_AREAS.map((area) => ({
+            key: area.id,
+            tab: area.tab,
+            panel: (
+              <div className="mh-area">
+                <div className="mh-area-say">
+                  <h3>{area.title}</h3>
+                  <ul>
+                    {area.items.map((item) => (
+                      <li key={item.href}>
+                        <span className="mh-ico">
+                          <Icon d={item.icon} />
+                        </span>
+                        <Link href={item.href}>{item.name}</Link>
+                        <p>{item.note}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mh-ctas">
+                    <ButtonLink href="/services/" quiet>
+                      See every service
+                    </ButtonLink>
+                  </div>
                 </div>
-              ))}
-            </li>
-          ))}
-        </ul>
+                <div className="mh-area-photo">
+                  <Photo name={area.id} sizes="(max-width: 900px) 92vw, 540px" />
+                </div>
+              </div>
+            ),
+          }))}
+        />
       </div>
     </section>
   );
@@ -397,56 +403,66 @@ export function Services() {
  */
 export function SelectedWork() {
   return (
-    <section id="work" className="mh-sec mh-night mh-work yr-rv" aria-labelledby="wk-h">
+    <section id="work" className="mh-sec mh-white yr-rv" aria-labelledby="wk-h">
       <div className="mh-in">
         <div className="mh-head">
           <h2 id="wk-h" className="mh-h2">
-            Selected <span className="mh-em">work.</span>
+            Six projects, <span className="mh-em">and my part in each</span>
           </h2>
-          <p>
-            <Link href="/work/" className="mh-btn-2">
-              See all projects →
-            </Link>
-          </p>
+          <div>
+            <ButtonLink href="/work/" quiet>
+              See all projects
+            </ButtonLink>
+          </div>
         </div>
 
-        <PhotoTabs
-          id="work"
-          label="Selected projects"
-          compact
-          tabs={PROJECTS.map((p) => ({
-            key: p.id,
-            tab: p.industry,
-            panel: (
-              <div className="mh-split mh-split--flip">
-                <div className="mh-split-say">
-                  <h3>{p.name}</h3>
-                  <p>{p.challenge}</p>
-                  <dl>
-                    <div>
-                      <dt>My part</dt>
-                      <dd>{p.role}</dd>
-                    </div>
-                    <div>
-                      <dt>Built with</dt>
-                      <dd>{p.stack}</dd>
-                    </div>
-                  </dl>
-                  <p>
-                    <Link href={`/work/${p.id}/`} className="mh-btn">
-                      Read the case study →
-                    </Link>
-                  </p>
-                </div>
-                <div className="mh-split-photo">
+        <div className="mh-night mh-plate">
+          <PhotoTabs
+            id="work"
+            label="Selected projects"
+            tabs={PROJECTS.map((p) => ({
+              key: p.id,
+              tab: (
+                <>
                   {p.cover ? (
-                    <Image src={p.cover} alt="" width={1280} height={960} sizes={SPLIT_SIZES} loading="lazy" />
+                    <Image src={p.cover} alt="" width={640} height={480} sizes="180px" loading="lazy" />
                   ) : null}
+                  {p.industry}
+                </>
+              ),
+              panel: (
+                <div className="mh-split mh-split--flip">
+                  <div className="mh-split-say">
+                    <h3>{p.name}</h3>
+                    <p>{p.challenge}</p>
+                    <dl>
+                      <div>
+                        <dt>My part</dt>
+                        <dd>{p.role}</dd>
+                      </div>
+                      <div>
+                        <dt>Built with</dt>
+                        <dd className="mh-chips">
+                          {p.stack.split(' · ').map((t) => (
+                            <span key={t}>{t}</span>
+                          ))}
+                        </dd>
+                      </div>
+                    </dl>
+                    <div className="mh-ctas">
+                      <ButtonLink href={`/work/${p.id}/`}>Read the case study</ButtonLink>
+                    </div>
+                  </div>
+                  <div className="mh-split-photo">
+                    {p.cover ? (
+                      <Image src={p.cover} alt="" width={1280} height={960} sizes={SPLIT_SIZES} loading="lazy" />
+                    ) : null}
+                  </div>
                 </div>
-              </div>
-            ),
-          }))}
-        />
+              ),
+            }))}
+          />
+        </div>
       </div>
     </section>
   );
@@ -456,168 +472,73 @@ export function SelectedWork() {
    7 — ABOUT
    ═══════════════════════════════════════════════════════════════ */
 
-/**
- * The portrait, a pull quote and three short paragraphs.
- *
- * The photograph is `PORTRAITS.hero`, the background-removed cut already in
- * the repo, served at three widths; the note on `PORTRAITS` in
- * lib/homepage.ts explains why there are three and not two. It is no longer
- * the LCP element — the hero is type now — so it is `loading="lazy"`.
- *
- * The badge on the plate carries the years figure from `STATS` rather than a
- * star rating. The reference design puts a 5.0 review score here; there are
- * no published reviews to average, and a rating is the one number a visitor
- * will check.
- */
+/** The seated portrait beside a short introduction, over the three terms. */
 export function About() {
   return (
-    <section id="about" className="mh-sec yr-rv" aria-labelledby="ab-h">
-      {/* One card around the whole section, which is the design's own
-          shape: the prose and the terms are one statement about one
-          person, and two bare columns on the page ground read as two
-          unrelated blocks that happen to be adjacent. */}
+    <section id="about" className="mh-sec mh-white yr-rv" aria-labelledby="ab-h">
       <div className="mh-in">
-        <div className="mh-ab-card">
-          <div className="mh-ab">
-            <div className="mh-ab-body">
-              <h2 id="ab-h" className="mh-h2">
-                One person, <span className="mh-em">end to end.</span>
-              </h2>
+        <div className="mh-me">
+          <div className="mh-night mh-me-photo">
+            <img
+              src="/assets/home/yr-seated-720.webp"
+              srcSet="/assets/home/yr-seated-480.webp 480w, /assets/home/yr-seated-720.webp 720w, /assets/home/yr-seated-1080.webp 1080w"
+              sizes="(max-width: 900px) 92vw, 520px"
+              alt={`${NAME}, ${LOCATION}`}
+              width={1080}
+              height={1470}
+              loading="lazy"
+              decoding="async"
+            />
+            <p>
+              <b>{NAME}</b>
+              {LOCATION}
+            </p>
+          </div>
 
-              {/* A ruled quote rather than a hanging serif one. The rule
-                  is the only place in this section the accent appears,
-                  and it marks the sentence the rest of the column is
-                  there to support. */}
-              <blockquote className="mh-ab-quote">
-                <p>
-                  “The platform decision is the one a business cannot easily reverse. That is the
-                  part worth getting right.”
-                </p>
-              </blockquote>
-
-              <div className="mh-ab-copy">
-                {/* Three short paragraphs rather than two 40-word ones. The
-                    measure here is 68 characters and a 40-word sentence sets
-                    to four lines of it, which on a page whose other prose runs
-                    to two is where a reader starts skimming. Each paragraph
-                    answers one thing now: what, how, and whether I am free. */}
-                <p>
-                  I’m a Senior Software Developer and Technology Partner in{' '}
-                  <strong>Vadodara, India</strong>. I have built online stores since 2018, first as
-                  a Magento developer and later{' '}
-                  <Link href="/experience/" className="mh-inlink">
-                    leading a development team
-                  </Link>
-                  . I am also{' '}
-                  <Link href="/certifications/" className="mh-inlink">
-                    certified in generative AI
-                  </Link>
-                  .
-                </p>
-                <p>
-                  You work with me directly, from the first call to launch.{' '}
-                  <Link href="/about/" className="mh-inlink">
-                    More about me
-                  </Link>
-                </p>
-                <p className="mh-ab-free">
-                  Available for project work, remote development and long-term contracts,
-                  worldwide.
-                </p>
-              </div>
-
-              {/* Two, not three. The design has two here, and the résumé
-                  is linked four other times on this page, so the third
-                  button was spending the row on a link already made. */}
-              <div className="mh-ctas">
-                <Link href="/contact/" data-event="contact_cta_click" className="mh-btn">
-                  <span className="mh-roll">
-                    <span>
-                      <span>Start a project</span>
-                      <span aria-hidden="true">Start a project</span>
-                    </span>
-                  </span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M21.4 2.6 11 13" />
-                    <path d="M21.4 2.6 14.8 21.4l-3.8-8.4-8.4-3.8Z" />
-                  </svg>
-                </Link>
-                <a href={CONTACT.linkedin} target="_blank" rel="noopener" className="mh-btn-2">
-                  <span className="mh-roll">
-                    <span>
-                      <span>LinkedIn ↗</span>
-                      <span aria-hidden="true">LinkedIn ↗</span>
-                    </span>
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            {/* The identity card and the three terms are one column: the
-                card says who, the terms say what that buys. */}
-            <div className="mh-ab-side">
-              <div className="mh-ab-id">
-                <span className="mh-ab-id-ph">
-                  <Image
-                    src={PORTRAITS.hero}
-                    alt={`${NAME}, ${LOCATION}`}
-                    width={960}
-                    height={1200}
-                    sizes="96px"
-                    loading="lazy"
-                  />
-                </span>
-                <span className="mh-ab-id-t">
-                  <span className="mh-ab-id-pill">
-                    <i aria-hidden="true" />
-                    Available for projects
-                  </span>
-                  <b>{NAME}</b>
-                  <span className="mh-ab-id-l">
-                    {LOCATION} • Serving US, UK, EU, UAE and IN
-                  </span>
-                </span>
-              </div>
-
-              {/* ── The three terms ───────────────────────────────────
-                  What gets decided, who builds it, and how it is judged
-                  afterwards. The third takes the ink ground: three
-                  identical cards read as a list, and one inverted says
-                  the last is the one the work is measured against. */}
-              <ol className="mh-ab-pillars">
-                {ABOUT_PILLARS.map((p) => (
-                  <li key={p.no} className="mh-ab-pillar mh-spot">
-                    <span className="mh-ab-pillar-top">
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        {p.icon.map((d) => (
-                          <path key={d} d={d} />
-                        ))}
-                      </svg>
-                    </span>
-                    <h3>{p.title}</h3>
-                    <p>{p.body}</p>
-                  </li>
-                ))}
-              </ol>
+          <div className="mh-me-say">
+            <h2 id="ab-h" className="mh-h2">
+              One person, <span className="mh-em">from plan to launch</span>
+            </h2>
+            <p>
+              I’m a Senior Software Developer and Technology Partner. I have built online stores
+              since 2018, first as a Magento developer and later{' '}
+              <Link href="/experience/" className="mh-inlink">
+                leading a development team
+              </Link>
+              . I am also{' '}
+              <Link href="/certifications/" className="mh-inlink">
+                certified in generative AI
+              </Link>
+              .
+            </p>
+            <blockquote>
+              “The platform decision is the one a business cannot easily reverse. That is the part
+              worth getting right.”
+            </blockquote>
+            <p>Available for project work, remote development and long-term contracts, worldwide.</p>
+            <div className="mh-ctas">
+              <Link href="/contact/" data-event="contact_cta_click" className="mh-btn">
+                Start a project
+                <Icon d={ARROW} />
+              </Link>
+              <ButtonLink href="/about/" quiet>
+                More about me
+              </ButtonLink>
             </div>
           </div>
         </div>
+
+        <ul className="mh-terms">
+          {ABOUT_PILLARS.map((p) => (
+            <li key={p.no}>
+              <span className="mh-ico">
+                <Icon d={p.icon} />
+              </span>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -627,95 +548,32 @@ export function About() {
    8 — THE PROCESS
    ═══════════════════════════════════════════════════════════════ */
 
-/**
- * Five cards on a horizontal rail, alternating ink and paper. From 768px
- * up the section PINS and the rail is driven by the page's own scroll:
- * the page holds still until the five steps have gone past, which is what
- * the owner asked for.
- *
- * ── Why this is two layouts and not one ─────────────────────────────────
- *
- * The rail was a `scroll-snap-type: x mandatory` strip and the pin was
- * refused, for reasons that were right about the implementation of the
- * time: a pinned section driven by a scroll listener takes a fixed 320vh
- * whatever is in it, cannot be moved by a keyboard, and traps a reader who
- * wants past it.
- *
- * Two of those three are not true of the pin built here.
- *
- *   It is driven by a CSS view-timeline, not a listener, so the thing
- *   moving the rail is the page scroll itself — a keyboard's space bar,
- *   arrow keys and Page Down drive it exactly as a wheel does, because
- *   they are the same scroll. No JavaScript ships for it at all.
- *
- *   The pinned height is computed from the rail — five cards, four gaps
- *   and two gutters, less one viewport — rather than being a round 320vh,
- *   so the scroll it costs is the scroll the rail actually needs and the
- *   travel is roughly 1:1 with the wheel.
- *
- * The third is real and is the trade the owner accepted: a reader who
- * wants past the section scrolls through it. That is what pinning is.
- *
- * Everything else keeps the snap rail, and not as a consolation —
- * `@supports (animation-timeline: view())` guards the pin, so a browser
- * without scroll-driven animation gets the rail rather than a broken pin;
- * `prefers-reduced-motion` gets the rail because a section that moves
- * sideways under a still finger is exactly what that setting asks about;
- * and under 768 the rail stays, because a horizontal swipe is the natural
- * gesture on a phone and pinning fights the thumb that already works.
- *
- * The steps are `APPROACH` from lib/homepage.ts, which /how-we-work/
- * renders as prose from the same array.
- */
+/** Five steps on one line. /how-we-work/ renders the same `APPROACH`. */
 export function Process() {
   return (
-    <section id="process" className="mh-sec mh-pc yr-rv" aria-labelledby="pc-h">
+    <section id="process" className="mh-sec yr-rv" aria-labelledby="pc-h">
       <div className="mh-in">
         <div className="mh-head">
-          <div className="mh-head-stack">
-            <h2 id="pc-h" className="mh-h2">
-              From first message
-              <br />
-              to live.
-            </h2>
+          <h2 id="pc-h" className="mh-h2">
+            From first message <span className="mh-em">to live</span>
+          </h2>
+          <div>
+            <ButtonLink href="/how-we-work/" quiet>
+              See how I work
+            </ButtonLink>
           </div>
-          <p className="mh-lead">
-            Five steps, and you get something useful at the end of each one.
-          </p>
         </div>
-      </div>
-
-      {/* Three wrappers, and two of them do nothing until the pin is on:
-          `mh-pc-pin` is the tall element the view-timeline is read from,
-          `mh-pc-stick` is what sticks and clips. Unpinned they are plain
-          divs and the rail renders exactly as it did. */}
-      <div className="mh-pc-pin">
-        <div className="mh-pc-stick">
-          <div className="mh-in">
-            <ol className="mh-pc-rail" tabIndex={0} aria-label="The five steps">
-              {APPROACH.map((step) => (
-                <li key={step.no} className="mh-step mh-spot">
-                  <div className="mh-step-b">
-                    <h3>{step.name}</h3>
-                    <p>{step.body}</p>
-                    <span className="mh-step-get">
-                      <span className="mh-step-get-k">You get</span>
-                      {APPROACH_DELIVERABLE[step.no]}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {/* The one thing pinning takes away is knowing how much of a
-              section is left, so it is given back: a rule along the
-              bottom of the frame that fills on the same timeline as the
-              pan. Decorative — the steps are numbered and the numbers
-              are the real progress indicator for anyone not looking at
-              it. Hidden entirely when the rail is not pinned. */}
-          <span aria-hidden="true" className="mh-pc-bar" />
-        </div>
+        <ol className="mh-line-steps">
+          {APPROACH.map((step) => (
+            <li key={step.no}>
+              <h3>{step.name}</h3>
+              <p>{step.body}</p>
+              <p className="mh-line-get">
+                <span>You get</span> {APPROACH_DELIVERABLE[step.no]}
+              </p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -881,29 +739,22 @@ export function Faq() {
       <div className="mh-fq-in">
         <div className="mh-fq-l">
           <h2 id="fq-h" className="mh-h2">
-            Common
-            <br />
-            <span className="mh-em">questions.</span>
+            Questions people ask <span className="mh-em">before they start</span>
           </h2>
           <p className="mh-lead">
             Message me before you commit to anything. The platform recommendation and the first read
             on what it will take are free.
           </p>
           <p>
-            <Link href="/faq/" className="mh-btn-2">
-              <span className="mh-roll">
-                <span>
-                  <span>All questions →</span>
-                  <span aria-hidden="true">All questions →</span>
-                </span>
-              </span>
-            </Link>
+            <ButtonLink href="/faq/" quiet>
+              All questions
+            </ButtonLink>
           </p>
         </div>
 
         <div className="mh-fq-r">
-          {FAQS.slice(0, HOME_FAQ_COUNT).map((item) => (
-            <details key={item.no}>
+          {FAQS.slice(0, HOME_FAQ_COUNT).map((item, i) => (
+            <details key={item.no} open={i === 0}>
               <summary>
                 <span className="mh-fq-q">{item.q}</span>
                 <span aria-hidden="true" className="mh-fq-sign">
@@ -942,94 +793,49 @@ export function Faq() {
  * is why the hover moves both.
  */
 export function Notes() {
-  const posts = WRITING.slice(0, 3);
+  const [lead, ...rest] = WRITING.slice(0, 5);
 
   return (
-    <section id="insights" className="mh-sec mh-bt yr-rv" aria-labelledby="bt-h">
+    <section id="insights" className="mh-sec mh-white yr-rv" aria-labelledby="bt-h">
       <div className="mh-in">
         <div className="mh-head">
-          <div className="mh-head-stack">
-            <h2 id="bt-h" className="mh-h2">
-              Notes on commerce, <span className="mh-em">architecture and AI.</span>
-            </h2>
+          <h2 id="bt-h" className="mh-h2">
+            Guides from <span className="mh-em">real store work</span>
+          </h2>
+          <div>
+            <ButtonLink href="/insights/" quiet>
+              See every article
+            </ButtonLink>
           </div>
-          <p className="mh-lead">
-            What the work actually turned up, written down while it was still fresh.
-          </p>
         </div>
 
-        {/* ── An index, not a card wall ───────────────────────────
-
-            Three versions of this section were cards: three
-            full-width bands, then three equal teasers, then a lead
-            and two rows. The page already answers in cards — the
-            work plates, the review cards, the process cards, the FAQ
-            rows — and a fourth set of them at the foot of it is the
-            reason this band kept reading as filler.
-
-            So the articles are an index: a rule, a number, the date,
-            the title at display size, and the cover as a plate on
-            the right. It is the shape a journal uses, it is read in
-            one pass rather than compared three ways, and it is 450px
-            instead of 1,250. */}
-        <ol className="mh-bt-list">
-          {posts.map((post) => (
-            <li key={post.slug}>
-              <Link href={`/insights/${post.slug}/`} className="mh-bt-row">
-
-                <span className="mh-bt-main">
-                  <span className="mh-bt-meta">
-                    <span>{post.date}</span>
-                    {post.readTime ? <span>· {post.readTime}</span> : null}
-                  </span>
-                  <span className="mh-bt-title">{post.title}</span>
-                  <span className="mh-bt-ex">{post.summary}</span>
-                </span>
-
-                {/* The cover, as a plate on the rule rather than the
-                    top half of a card. `alt=""`: the title is in the
-                    same link. */}
-                <span className="mh-bt-img">
-                  {post.img ? (
-                    <Image
-                      src={post.img}
-                      alt=""
-                      width={640}
-                      height={400}
-                      sizes="200px"
-                      loading="lazy"
-                    />
-                  ) : null}
-                </span>
-
-                <span aria-hidden="true" className="mh-bt-go">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M7 17 17 7" />
-                    <path d="M8.5 7H17v8.5" />
-                  </svg>
+        <ul className="mh-posts">
+          {[lead, ...rest].map((post, i) => (
+            <li key={post.slug} data-lead={i === 0 ? 'true' : undefined}>
+              <Link href={`/insights/${post.slug}/`}>
+                {/* `alt=""`: the title is in the same link. */}
+                {post.img ? (
+                  <Image
+                    src={post.img}
+                    alt=""
+                    width={960}
+                    height={600}
+                    sizes={i === 0 ? SPLIT_SIZES : '(max-width: 900px) 92vw, 320px'}
+                    loading="lazy"
+                  />
+                ) : null}
+                <span className="mh-posts-say">
+                  <b>{post.title}</b>
+                  {i === 0 ? <span>{post.summary}</span> : null}
+                  <small>
+                    {post.date}
+                    {post.readTime ? ` · ${post.readTime}` : ''}
+                  </small>
                 </span>
               </Link>
             </li>
           ))}
-        </ol>
-
-        <p className="mh-foot-link">
-          <Link href="/insights/" className="mh-btn-2">
-            <span className="mh-roll">
-              <span>
-                <span>Every article →</span>
-                <span aria-hidden="true">Every article →</span>
-              </span>
-            </span>
-          </Link>
-        </p>
+        </ul>
       </div>
     </section>
   );

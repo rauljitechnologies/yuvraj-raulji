@@ -104,6 +104,14 @@ const ICON_ARROW = ['M5 12h14', 'm13 6 6 6-6 6'] as const;
 
 const ICON_ARROW_UP = ['M7 17 17 7', 'M8 7h9v9'] as const;
 
+/** One per entry in `HERO_METRICS`, in the same order. */
+const METRIC_ICONS = [
+  ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z', 'M12 7.5V12l3 2'],
+  ['M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z', 'M4.5 20.5a7.5 7.5 0 0 1 15 0'],
+  ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z', 'M3 12h18', 'M12 3c5 5.5 5 12.5 0 18-5-5.5-5-12.5 0-18Z'],
+  ['M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z', 'm8.5 14-1 7.5L12 19l4.5 2.5-1-7.5'],
+] as const;
+
 export function Hero() {
   return (
     <section id="top" className="mh-hero mh-night" aria-labelledby="hero-title">
@@ -221,16 +229,16 @@ export function Hero() {
         </div>
       </div>
 
-      {/* The portrait fills the right of the screen and fades into the
-          charcoal it was shot on, so there is no frame around it. */}
+      {/* The portrait is a cut-out with its own alpha, standing on a
+          crimson light drawn in CSS. */}
       <div className="mh-hero-photo">
         <img
-          src="/assets/home/yr-portrait-1040.webp"
-          srcSet="/assets/home/yr-portrait-480.webp 480w, /assets/home/yr-portrait-720.webp 720w, /assets/home/yr-portrait-1040.webp 1040w"
+          src="/assets/home/yr-hands-1080.webp"
+          srcSet="/assets/home/yr-hands-480.webp 480w, /assets/home/yr-hands-720.webp 720w, /assets/home/yr-hands-1080.webp 1080w"
           sizes="(max-width: 1023px) 420px, 46vw"
           alt={`${NAME}, ${LOCATION}`}
-          width={1040}
-          height={1456}
+          width={1080}
+          height={1470}
           fetchPriority="high"
           decoding="async"
         />
@@ -240,8 +248,11 @@ export function Hero() {
           about working together. */}
       <div className="mh-hero-strip">
         <ul className="mh-hero-figs">
-          {HERO_METRICS.map((m) => (
+          {HERO_METRICS.map((m, i) => (
             <li key={m.label} className={m.accent ? 'is-accent' : undefined}>
+              <span className="mh-ico" aria-hidden="true">
+                <CardIcon d={METRIC_ICONS[i]} />
+              </span>
               {/* The count-up script can rewrite this text before React
                   hydrates. Unsuppressed, that mismatch made React throw the
                   server HTML away and render the page again. */}

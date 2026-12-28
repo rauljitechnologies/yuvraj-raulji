@@ -1009,10 +1009,13 @@ export const HERO_METRICS: readonly HeroMetric[] = [
 export type BeforeAfter = {
   /** File stem in public/assets/home/photo. */
   photo: string;
+  /** Stroke paths on a 24px grid. */
+  icon: readonly string[];
   /** The symptom, as the person with the problem would say it. */
   now: { title: string; note: string };
-  /** What replaces it, named and then explained, not one line. */
-  after: { title: string; note: string };
+  /** What replaces it, and the three things done to get there. */
+  after: { title: string; points: readonly (readonly [string, string])[] };
+  link: { href: string; label: string };
 };
 
 /**
@@ -1023,85 +1026,113 @@ export type BeforeAfter = {
  * a problems list with no answer beside it is a page telling a visitor
  * their site is bad.
  *
- * Both sides now carry a title and a note. The right column used to be one
- * sentence against the left's two lines, which made the panels different
- * heights and the pairing hard to read across.
+ * The right side carries three points: what gets checked, what gets fixed
+ * and what the reader ends up with.
  */
 export const BEFORE_AFTER: readonly BeforeAfter[] = [
   {
     photo: 'store',
+    icon: ['M12 14l4-4', 'M3.3 19a10 10 0 1 1 17.4 0'],
     now: {
       title: 'Your store is slow',
       note: 'Heavy themes and slow queries lose mobile customers and waste ad spend.',
     },
     after: {
-      title: 'A faster store',
-      note: 'I find what slows your pages, fix it, and measure the result on real phones.',
+      title: 'A store that loads fast on real phones',
+      points: [
+        ['Measure first', 'I find whether the server, database, cache or scripts cause the delay.'],
+        ['Fix the real cause', 'Caching, indexing, slow queries and heavy theme code.'],
+        ['Measure again', 'You see the numbers before and after, on real devices.'],
+      ],
     },
+    link: { href: '/services/performance-optimization/', label: 'See performance work' },
   },
   {
     photo: 'systems',
+    icon: ['M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7', 'M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'],
     now: {
       title: 'Your systems disagree',
       note: 'Someone fixes orders by hand between the store, the warehouse and accounting.',
     },
     after: {
-      title: 'Systems that agree',
-      note: 'Orders, stock and prices move between your store, ERP and CRM without manual fixes.',
+      title: 'Orders, stock and prices that match everywhere',
+      points: [
+        ['One owner for each field', 'We decide which system holds the right stock, price and customer.'],
+        ['No lost orders', 'Updates wait in a queue and try again when a system is down.'],
+        ['Alerts you can act on', 'You hear about a mismatch before a customer does.'],
+      ],
     },
-  },
-  {
-    photo: 'software',
-    now: {
-      title: 'Your AI tool makes things up',
-      note: 'A ready-made chatbot guesses because it has never read your catalogue or documents.',
-    },
-    after: {
-      title: 'AI that knows your business',
-      note: 'Search and assistants that answer from your own catalogue and documents.',
-    },
-  },
-  {
-    photo: 'manual',
-    now: {
-      title: 'Details get lost between people',
-      note: 'One person plans the work, someone else builds it, and you explain everything twice.',
-    },
-    after: {
-      title: 'One person throughout',
-      note: 'The person who plans the work also builds it, launches it and measures it.',
-    },
+    link: { href: '/services/erp-crm-integration/', label: 'See ERP and CRM integration' },
   },
   {
     photo: 'convert',
+    icon: ['M3 4h2l2.4 11.5a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6', 'M9.5 20.5h.01', 'M17 20.5h.01'],
     now: {
       title: 'Shoppers leave before paying',
       note: 'Every extra field and slow step in the checkout loses people who were ready to buy.',
     },
     after: {
       title: 'A checkout that is easier to finish',
-      note: 'I find where shoppers stop, remove the steps they do not need, and test the change.',
+      points: [
+        ['Find the exit', 'I check which step shoppers leave from, and on which device.'],
+        ['Remove the friction', 'Fewer fields, guest checkout and clear delivery costs.'],
+        ['Test the change', 'What works stays. What does not is taken out.'],
+      ],
     },
+    link: { href: '/services/conversion-rate-optimization/', label: 'See conversion work' },
   },
   {
     photo: 'search',
+    icon: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z', 'm20.5 20.5-4.5-4.5'],
     now: {
       title: 'Customers cannot find you',
       note: 'Search engines and AI tools skip pages they cannot read or make sense of.',
     },
     after: {
-      title: 'Pages that can be found',
-      note: 'I fix the structure, speed and markup so Google and AI tools can read your store.',
+      title: 'Pages that Google and AI tools can read',
+      points: [
+        ['Clean structure', 'Sitemaps, canonical tags and one page for each subject.'],
+        ['Data they understand', 'Product and business details in structured markup.'],
+        ['Answers worth quoting', 'Pages that say clearly what you sell and who it is for.'],
+      ],
     },
+    link: { href: '/services/technical-seo/', label: 'See technical SEO' },
+  },
+  {
+    photo: 'software',
+    icon: ['M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2Z', 'M19 16.5v4', 'M17 18.5h4'],
+    now: {
+      title: 'Your AI tool makes things up',
+      note: 'A ready-made chatbot guesses because it has never read your catalogue or documents.',
+    },
+    after: {
+      title: 'AI that knows your business',
+      points: [
+        ['Your own data', 'Answers come from your catalogue and documents.'],
+        ['A person checks', 'Anything that matters waits for someone to approve it.'],
+        ['Useful jobs first', 'Product search, support answers and repeated admin work.'],
+      ],
+    },
+    link: { href: '/services/generative-ai/', label: 'See generative AI work' },
+  },
+  {
+    photo: 'manual',
+    icon: ['M9 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z', 'M2.5 20a6.5 6.5 0 0 1 13 0', 'M16 4.8a3.5 3.5 0 0 1 0 6.4', 'M18 14.5a6.5 6.5 0 0 1 3.5 5.5'],
+    now: {
+      title: 'Details get lost between people',
+      note: 'One person plans the work, someone else builds it, and you explain everything twice.',
+    },
+    after: {
+      title: 'One person throughout',
+      points: [
+        ['I plan it', 'You explain the business once, to the person doing the work.'],
+        ['I build it', 'The plan does not get handed to someone who was not there.'],
+        ['I check it', 'After launch, I measure whether it did what we agreed.'],
+      ],
+    },
+    link: { href: '/how-we-work/', label: 'See how I work' },
   },
 ];
-
-export type Chapter = {
-  /** The sentence the chapter turns on, set at display size. */
-  title: string;
-  /** The body, with the service links inside it rather than beside it. */
-  body: readonly (string | { text: string; href: string })[];
-};
 
 /**
  * The three pillars under the About portrait.
@@ -1151,84 +1182,137 @@ export const ABOUT_PILLARS: readonly Pillar[] = [
   },
 ] as const;
 
-/**
- * The six services, each named in its heading.
- *
- * The headings used to be slogans ("After that you can stop guessing."), so
- * neither a visitor nor a search engine could tell what was on offer. The
- * links sit inside the sentence, with the service's own name as the anchor.
- * scripts/check-links.mjs fails the build on a route that does not exist.
- */
-export const CHAPTERS: readonly Chapter[] = [
+/** The four things on offer, each with the pages that explain them. */
+export type ServiceArea = {
+  id: string;
+  tab: string;
+  title: string;
+  items: readonly { name: string; note: string; href: string; icon: readonly string[] }[];
+};
+
+export const SERVICE_AREAS: readonly ServiceArea[] = [
   {
-    title: 'Magento 2 and Adobe Commerce',
-    body: [
-      { text: 'Magento 2 development', href: '/services/magento-development/' },
-      ' and ',
-      { text: 'Adobe Commerce development', href: '/services/adobe-commerce-development/' },
-      ': custom modules, multi-store setups, B2B pricing, upgrades and speed work. Not sure it is the right platform? Read ',
-      { text: 'when Magento makes sense', href: '/magento/' },
-      '.',
+    id: 'commerce',
+    tab: 'Online stores',
+    title: 'Sell from a store built on the right platform',
+    items: [
+      {
+        name: 'Magento 2 development',
+        note: 'Custom modules, multi-store setups, B2B pricing, upgrades and speed work.',
+        href: '/services/magento-development/',
+        icon: ['m12 3 8 4.5v9L12 21l-8-4.5v-9Z', 'm4 7.5 8 4.5 8-4.5', 'M12 12v9'],
+      },
+      {
+        name: 'Shopify development',
+        note: 'Custom themes, private apps and checkout work your team can live with.',
+        href: '/services/shopify-development/',
+        icon: ['M5 8h14l1 12.5H4Z', 'M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5'],
+      },
+      {
+        name: 'WooCommerce',
+        note: 'Stores on WordPress, with fewer plugins and faster pages.',
+        href: '/woocommerce/',
+        icon: ['M4 5h16v14H4Z', 'M4 9.5h16', 'M8 14h4'],
+      },
+      {
+        name: 'Platform moves',
+        note: 'Products, customers and orders moved, with redirects for your old pages.',
+        href: '/magento-shopify-migration/',
+        icon: ['M4 8h15', 'm15 4 4 4-4 4', 'M20 16H5', 'm9 12-4 4 4 4'],
+      },
     ],
   },
   {
-    title: 'Shopify, Shopify Plus and WooCommerce',
-    body: [
-      'Custom themes, apps, checkout work and moves from another platform. See ',
-      { text: 'Shopify development', href: '/services/shopify-development/' },
-      ', ',
-      { text: 'Shopify Plus development', href: '/services/shopify-plus-development/' },
-      ' and ',
-      { text: 'WooCommerce', href: '/woocommerce/' },
-      '.',
+    id: 'web',
+    tab: 'Web and integrations',
+    title: 'Get a faster storefront, connected to your systems',
+    items: [
+      {
+        name: 'Next.js and React development',
+        note: 'Fast websites and storefronts that search engines can read.',
+        href: '/services/nextjs-development/',
+        icon: ['m8 7-5 5 5 5', 'm16 7 5 5-5 5', 'm13.5 5-3 14'],
+      },
+      {
+        name: 'Headless commerce development',
+        note: 'A separate storefront on top of the store you already run.',
+        href: '/services/headless-commerce/',
+        icon: ['m12 3 9 4.5-9 4.5-9-4.5Z', 'm3 12 9 4.5 9-4.5', 'm3 16.5 9 4.5 9-4.5'],
+      },
+      {
+        name: 'API integration',
+        note: 'Payment, shipping and warehouse tools that talk to your store.',
+        href: '/services/api-integration/',
+        icon: ['M9 3v5', 'M15 3v5', 'M6 8h12v3a6 6 0 0 1-12 0Z', 'M12 17v4'],
+      },
+      {
+        name: 'ERP and CRM integration',
+        note: 'Stock, prices, orders and customers kept in step.',
+        href: '/services/erp-crm-integration/',
+        icon: ['M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3Z', 'M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6', 'M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'],
+      },
     ],
   },
   {
-    title: 'Next.js, React and headless storefronts',
-    body: [
-      'A separate, faster storefront connected to your store by API. See ',
-      { text: 'Next.js and React development', href: '/services/nextjs-development/' },
-      ' and ',
-      { text: 'headless commerce development', href: '/services/headless-commerce/' },
-      '.',
+    id: 'ai',
+    tab: 'AI and automation',
+    title: 'Let AI handle the work your team repeats',
+    items: [
+      {
+        name: 'Generative AI development',
+        note: 'Product search, assistants and content, built around your catalogue.',
+        href: '/services/generative-ai/',
+        icon: ['M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2Z', 'M19 16.5v4', 'M17 18.5h4'],
+      },
+      {
+        name: 'RAG and LLM applications',
+        note: 'Answers taken from your own documents and data.',
+        href: '/services/rag-llm-applications/',
+        icon: ['M6 3h8l4 4v14H6Z', 'M14 3v4h4', 'M9 12h6', 'M9 16h6'],
+      },
+      {
+        name: 'AI agents',
+        note: 'Tasks finished step by step, with a person checking what matters.',
+        href: '/services/ai-agents/',
+        icon: ['M5 8h14v11H5Z', 'M12 4v4', 'M9 13v1.5', 'M15 13v1.5', 'M2.5 12v3', 'M21.5 12v3'],
+      },
+      {
+        name: 'Workflow automation',
+        note: 'Repeated admin work moved to n8n and connected tools.',
+        href: '/services/workflow-automation/',
+        icon: ['M4 4h6v6H4Z', 'M14 14h6v6h-6Z', 'M7 10v7h7'],
+      },
     ],
   },
   {
-    title: 'Node.js, APIs and integrations',
-    body: [
-      'Your store connected to ERP, CRM, payment and warehouse systems. See ',
-      { text: 'Node.js development', href: '/services/nodejs-development/' },
-      ', ',
-      { text: 'API integration', href: '/services/api-integration/' },
-      ' and ',
-      { text: 'ERP and CRM integration', href: '/services/erp-crm-integration/' },
-      '.',
-    ],
-  },
-  {
-    title: 'Generative AI, LLM apps and AI agents',
-    body: [
-      'Product search, assistants and automation, with a person checking what matters. See ',
-      { text: 'generative AI development', href: '/services/generative-ai/' },
-      ', ',
-      { text: 'RAG and LLM applications', href: '/services/rag-llm-applications/' },
-      ', ',
-      { text: 'AI agents', href: '/services/ai-agents/' },
-      ' and ',
-      { text: 'workflow automation', href: '/services/workflow-automation/' },
-      '.',
-    ],
-  },
-  {
-    title: 'Technical SEO and conversion',
-    body: [
-      'Pages that search engines and AI tools can read, and a checkout that is easier to finish. See ',
-      { text: 'technical SEO', href: '/services/technical-seo/' },
-      ', ',
-      { text: 'conversion rate optimization', href: '/services/conversion-rate-optimization/' },
-      ' and ',
-      { text: 'GEO and AEO', href: '/services/geo-aeo-optimization/' },
-      '.',
+    id: 'growth',
+    tab: 'SEO and conversion',
+    title: 'Get found, then make it easy to buy',
+    items: [
+      {
+        name: 'Technical SEO',
+        note: 'Crawling, structure, speed and markup put right.',
+        href: '/services/technical-seo/',
+        icon: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z', 'm20.5 20.5-4.5-4.5'],
+      },
+      {
+        name: 'GEO and AEO',
+        note: 'Pages that AI search tools can read and quote.',
+        href: '/services/geo-aeo-optimization/',
+        icon: ['M4 5h16v11H9l-5 4Z', 'M8 9.5h8', 'M8 12.5h5'],
+      },
+      {
+        name: 'Conversion rate optimization',
+        note: 'A shorter path from product page to paid order.',
+        href: '/services/conversion-rate-optimization/',
+        icon: ['M4 19V5', 'M4 19h16', 'm7.5 14 4-4 3 3 5-6'],
+      },
+      {
+        name: 'Analytics and tracking',
+        note: 'GA4 and Tag Manager set up so sales are counted once.',
+        href: '/services/analytics-tracking/',
+        icon: ['M5 20v-6', 'M12 20V5', 'M19 20v-9'],
+      },
     ],
   },
 ];

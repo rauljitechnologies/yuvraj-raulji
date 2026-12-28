@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
-export type PhotoTab = { key: string; tab: string; panel: ReactNode };
+export type PhotoTab = { key: string; tab: ReactNode; panel: ReactNode };
 
 /**
  * A tab list over panels that are rendered on the server.
@@ -14,12 +14,12 @@ export function PhotoTabs({
   id,
   label,
   tabs,
-  compact,
+  look = 'cards',
 }: {
   id: string;
   label: string;
   tabs: readonly PhotoTab[];
-  compact?: boolean;
+  look?: 'cards' | 'pills';
 }) {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLDivElement>(null);
@@ -48,7 +48,7 @@ export function PhotoTabs({
         role="tablist"
         aria-label={label}
         className="mh-tabs"
-        data-compact={compact}
+        data-look={look}
         onKeyDown={onKeyDown}
       >
         {tabs.map((t, i) => (
