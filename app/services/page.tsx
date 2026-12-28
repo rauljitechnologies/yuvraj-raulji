@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Page, PageHero } from '../../components/chrome/page';
 import { CapabilityAreas } from '../../components/relocated';
+import { Check } from 'lucide-react';
+import { ServicePanel, SubjectIcon } from '../../components/chrome/bands';
+import { PhotoTabs } from '../../components/homepage-sections/photo-tabs';
 import { FaqBand } from '../../components/chrome/home-sections';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
@@ -66,8 +69,8 @@ export const metadata: Metadata = {
   },
 };
 
-const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
+/** One photograph per group of service pages, in their order. */
+const GROUP_PHOTOS = ['arcade', 'cables', 'compass', 'code'] as const;
 
 export default function Services() {
   return (
@@ -114,24 +117,17 @@ export default function Services() {
             </Rise>
           </div>
 
-          {SERVICE_PAGE_GROUPS.map((group) => (
-            <div key={group.name} className="mb-16 last:mb-0">
-              <h3 className="m-0 mb-6 font-heading text-h3 font-semibold text-ink">{group.name}</h3>
-              <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
-                {group.pages.map((sp, i) => (
-                  <Rise key={sp.slug} as="li" delay={Math.min(i, 6) * 0.04} className="bg-[var(--bg)]">
-                    <Link href={servicePageHref(sp.slug)} className="group flex h-full flex-col p-card">
-                      <h4 className="m-0 max-w-[22ch] font-heading text-h4 font-semibold transition-colors duration-200 group-hover:text-accent-bright">
-                        {sp.label}
-                      </h4>
-                      <p className="m-0 mt-tight max-w-[44ch] font-body text-[15px] leading-[1.65] text-ink-secondary">
-                        {sp.lede}
-                      </p>
-                    </Link>
-                  </Rise>
-                ))}
-              </ul>
-            </div>
+          {SERVICE_PAGE_GROUPS.map((group, i) => (
+            <ServicePanel
+              key={group.name}
+              title={group.name}
+              photo={GROUP_PHOTOS[i % GROUP_PHOTOS.length]}
+              items={group.pages.map((sp) => ({
+                href: servicePageHref(sp.slug),
+                label: sp.label,
+                body: sp.lede,
+              }))}
+            />
           ))}
         </Shell>
       </Section>
@@ -143,66 +139,41 @@ export default function Services() {
             <Lines as="h2" id="groups-title" lines={['Named by the work,', 'not by the tool.']} />
           </div>
 
-          <ol className="m-0 list-none p-0">
-            {SERVICES.groups.map((g, i) => (
-              <li key={g.name}>
-                <Rise
-                  delay={Math.min(i, 3) * 0.05}
-                  className="grid gap-x-10 gap-y-4 border-t border-line py-grid"
-                >
-
+          <PhotoTabs
+            id="group"
+            label="Service groups"
+            look="pills"
+            tabs={SERVICES.groups.map((g) => ({
+              key: g.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+              tab: g.name,
+              panel: (
+                <div className="bd-cap">
                   <div>
-                    <h3 className="m-0 font-manrope text-h3 font-semibold leading-[1.15] tracking-[-0.025em]">
-                      {g.name}
-                    </h3>
-                    <p className="m-0 mt-item max-w-[62ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                      {g.body}
+                    <SubjectIcon of={g.name} />
+                    <h3>{g.name}</h3>
+                    <p className="mb-item font-body text-body text-ink-secondary">{g.body}</p>
+                    <p className="mt-item flex flex-wrap gap-3">
+                      {g.platforms.map((slug) =>
+                        TECHNOLOGIES_BY_SLUG[slug] ? (
+                          <Btn key={slug} href={`/${slug}/`} variant="ghost">
+                            {TECHNOLOGIES_BY_SLUG[slug].label}
+                          </Btn>
+                        ) : null,
+                      )}
                     </p>
-
-                    <div className="mt-grid grid gap-x-10 gap-y-item lg:grid-cols-[1.3fr_1fr]">
-                      <div>
-                        <p className={LABEL}>What that covers</p>
-                        <ul className="m-0 mt-tight grid list-none gap-2 p-0 sm:grid-cols-2">
-                          {g.capabilities.map((c) => (
-                            <li
-                              key={c}
-                              className="flex gap-3.5 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
-                            >
-                              <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/50" />
-                              <span>{c}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* The routes. Descriptive anchors only: every link says
-                          where it goes, which is the rule the rest of the site
-                          is written under. */}
-                      <div>
-                        <p className={LABEL}>Read in depth</p>
-                        <ul className="m-0 mt-tight grid list-none gap-2.5 p-0">
-                          {g.platforms.map((slug) => {
-                            const tech = TECHNOLOGIES_BY_SLUG[slug];
-                            if (!tech) return null;
-                            return (
-                              <li key={slug}>
-                                <Link
-                                  href={`/${slug}/`}
-                                  className="font-manrope text-[15px] font-normal leading-[1.5] text-accent-bright underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
-                                >
-                                  {tech.label}
-                                </Link>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    </div>
                   </div>
-                </Rise>
-              </li>
-            ))}
-          </ol>
+                  <ul className="bd-checks bd-checks--card">
+                    {g.capabilities.map((c) => (
+                      <li key={c}>
+                        <Check size={18} strokeWidth={2.4} aria-hidden="true" />
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ),
+            }))}
+          />
         </Shell>
       </Section>
 

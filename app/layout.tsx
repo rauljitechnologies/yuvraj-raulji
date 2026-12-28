@@ -15,6 +15,7 @@ import './mh.css';
 /* The photo heroes, the one-family type and the bands of every inner page.
    After mh.css, because it settles what the two files above disagree on. */
 import './inner.css';
+import './bands.css';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════

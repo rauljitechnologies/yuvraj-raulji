@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Page, PageHero } from '../../../components/chrome/page';
+import { CompareTable } from '../../../components/chrome/bands';
 import { heroPhotoFor } from '../../../components/chrome/hero-photo';
 import {
   AnswerPanel,
@@ -186,38 +187,12 @@ export default async function ServiceDetail({ params }: Props) {
                 </p>
               </Rise>
             </div>
-            <div
-              role="region"
-              aria-labelledby="guide-title"
-              tabIndex={0}
-              className="overflow-x-auto border-t border-line"
-            >
-              <table className="w-full min-w-[640px] border-collapse text-left">
-                <thead>
-                  <tr>
-                    {service.feature.columns.map((c) => (
-                      <th key={c} scope="col" className={`${LABEL} border-b border-line py-4 pr-8`}>
-                        {c}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {service.feature.rows.map(([head, ...cells]) => (
-                    <tr key={head} className="border-b border-line align-top">
-                      <th scope="row" className="w-[28%] py-6 pr-8 font-heading text-h5 font-semibold text-ink">
-                        {head}
-                      </th>
-                      {cells.map((c) => (
-                        <td key={c} className="w-[36%] py-6 pr-8 font-body text-[16px] leading-[1.6] text-ink-secondary">
-                          {c}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <CompareTable
+              caption={service.feature.headline.join(' ')}
+              first={service.feature.columns[0]}
+              columns={service.feature.columns.slice(1)}
+              rows={service.feature.rows.map(([head, ...cells]) => ({ head, cells }))}
+            />
           </Shell>
         </Section>
       ) : null}

@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import { Page, PageHero } from '../chrome/page';
 import { TECH_PHOTOS } from '../chrome/hero-photo';
+import { CapabilityTabs, PostCards } from '../chrome/bands';
 import {
   AnswerPanel,
   Compare,
@@ -13,7 +13,6 @@ import { MarketsNote } from '../chrome/markets-note';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines, Rise, type DisplayLine } from '../homepage/motion';
 import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
-import { POSTS } from '../../lib/posts';
 import { serviceHref, type PlatformService } from '../../lib/platform-services';
 import { platformServiceSchema, type Crumb } from '../../lib/schema';
 import { TECHNOLOGIES_BY_SLUG, techHref } from '../../lib/technology';
@@ -95,10 +94,6 @@ export function ServicePage({ service }: { service: PlatformService }) {
     { name: service.label, href: path },
   ];
 
-  const posts = service.posts
-    .map((s) => (POSTS[s] ? { slug: s, ...POSTS[s] } : null))
-    .filter((p): p is { slug: string } & (typeof POSTS)[string] => Boolean(p));
-
   return (
     <Page crumbs={crumbs} schema={platformServiceSchema(service, crumbs)} active="Expertise" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
@@ -121,6 +116,13 @@ export function ServicePage({ service }: { service: PlatformService }) {
         after={service.capabilities.map((c) => ({ title: c.group, body: c.items.join(' · ') }))}
         afterTag="What the work covers"
       />
+
+      <Section id="scope" labelledBy="scope-title">
+        <Shell>
+          <Head id="scope-title" lines={['What the work', 'covers.']} />
+          <CapabilityTabs name={service.label} groups={service.capabilities} />
+        </Shell>
+      </Section>
 
       {/* ── Who it suits, and what this page is not ─────────────────
           The boundary is rendered because two adjacent service pages that never
@@ -230,29 +232,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
             </div>
             <ReadNext links={service.related} />
           </div>
-          {posts.length ? (
-            <Rise delay={0.24} className="mt-tail border-t border-line pt-8">
-              <p className={LABEL}>The reasoning, written out</p>
-              <ul className="m-0 mt-2 list-none p-0">
-                {posts.map((p) => (
-                  <li key={p.slug} className="border-b border-line">
-                    <Link
-                      href={`/insights/${p.slug}/`}
-                      className="group grid gap-x-10 gap-y-2 py-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto]"
-                    >
-                      <h4 className="m-0 max-w-[30ch] font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
-                        {p.title}
-                      </h4>
-                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
-                        {p.excerpt}
-                      </p>
-                      <p className={`${LABEL} self-center whitespace-nowrap`}>{p.readTime}</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Rise>
-          ) : null}
+          <PostCards slugs={service.posts} />
         </Shell>
       </Section>
     </Page>

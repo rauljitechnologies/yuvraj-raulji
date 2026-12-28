@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { Page, PageHero } from '../chrome/page';
 import { ContactButton } from '../homepage/contact-button';
-import { Eager } from '../homepage-sections/rv';
 import { Lines, Rise, type DisplayLine } from '../homepage/motion';
 import { Btn, InlineLink, Section, Shell, Tag } from '../homepage/primitives';
 import { CASES, coverSrcSet, type CaseStudy } from '../../lib/brand';

@@ -2,8 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { PROJECTS } from '../../lib/homepage';
-import { StoryRail } from '../homepage-sections/interactive';
-import { InlineLink } from '../homepage/primitives';
+import { ProcessBand } from './bands';
 
 /**
  * The homepage's sections, for inner pages.
@@ -126,7 +125,7 @@ export function Compare({
   );
 }
 
-/** The process, on the homepage's scroll rail. */
+/** The process, beside a photograph. */
 export function StepRail({
   lines,
   steps,
@@ -137,13 +136,14 @@ export function StepRail({
   lede?: string;
 }) {
   return (
-    <section id="approach" className="mh-sec mh-sv yr-rv" aria-labelledby="approach-title">
-      <div className="mh-in mh-sg">
-        <div className="mh-sg-intro">
-          <HomeHeading id="approach-title" lines={lines} />
-          <p className="mh-lead">{lede}</p>
-        </div>
-        <StoryRail chapters={steps.map((p) => ({ title: p.title, body: [p.body] }))} />
+    <section id="approach" className="mh-sec yr-rv" aria-labelledby="approach-title">
+      <div className="mh-in">
+        <ProcessBand
+          heading={<HomeHeading id="approach-title" lines={lines} />}
+          lede={lede}
+          photo="plan"
+          steps={steps}
+        />
       </div>
     </section>
   );
@@ -167,38 +167,33 @@ export function WorkCards({ ids, note }: { ids: readonly string[]; note?: string
           </div>
           {note ? <p className="mh-lead">{note}</p> : null}
         </div>
-        <ul className="mh-wk-rail">
-          {cases.map((p) => (
-            <li key={p.id}>
-              <Link href={`/work/${p.id}/`} className="mh-wk-card">
-                <span className="mh-wk-shot">
+        <div className="bd-builds">
+          <ul className="bd-grid" data-n={cases.length}>
+            {cases.map((p) => (
+              <li key={p.id}>
+                <Link href={`/work/${p.id}/`} className="bd-build">
                   {p.cover ? (
                     <Image
                       src={p.cover}
                       alt=""
-                      width={960}
-                      height={1200}
-                      sizes="(max-width: 700px) 80vw, 380px"
+                      width={1280}
+                      height={800}
+                      sizes="(max-width: 767px) 92vw, 640px"
                       loading="lazy"
                     />
-                  ) : (
-                    <span className="mh-wk-ghost" aria-hidden="true">
-                      {p.short}
-                    </span>
-                  )}
-                </span>
-                <span className="mh-wk-body">
-                  <span className="mh-wk-k">{p.industry}</span>
-                  <b>{p.name}</b>
-                  <span className="mh-wk-stack">
+                  ) : null}
+                  <span>
+                    <i>{p.industry}</i>
+                    <b>{p.name}</b>
                     <span>{p.stack}</span>
-                    <i>{p.role}</i>
+                    <i>My part: {p.role}</i>
+                    <em>Read the case study</em>
                   </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -272,17 +267,13 @@ export function ReadNext({
       >
         Read next
       </h3>
-      <ul className="m-0 mt-4 list-none border-t border-line p-0">
+      <ul className="bd-next">
         {links.map((r) => (
-          <li key={r.href} className="border-b border-line py-4">
-            <InlineLink href={r.href} lead>
+          <li key={r.href}>
+            <Link href={r.href}>
               {r.label}
-            </InlineLink>
-            {r.note ? (
-              <p className="m-0 mt-2 font-body text-[15px] leading-[1.6] text-ink-secondary">
-                {r.note}
-              </p>
-            ) : null}
+              {r.note ? <span>{r.note}</span> : null}
+            </Link>
           </li>
         ))}
       </ul>

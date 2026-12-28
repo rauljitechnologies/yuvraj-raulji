@@ -1,21 +1,20 @@
-import Link from 'next/link';
 import { Page, PageHero } from '../chrome/page';
 import { TECH_PHOTOS } from '../chrome/hero-photo';
 import { StudioPortrait } from '../chrome/portrait-frame';
 import {
-  AccordionBand,
-  AnswerPanel,
-  Compare,
-  FaqBand,
-  ReadNext,
-  StepRail,
-  WorkCards,
-} from '../chrome/home-sections';
+  CapabilityTabs,
+  CompareTable,
+  FitCards,
+  LayerStack,
+  Pairs,
+  PostCards,
+  ServicePanel,
+} from '../chrome/bands';
+import { AccordionBand, AnswerPanel, FaqBand, ReadNext, StepRail, WorkCards } from '../chrome/home-sections';
 import { MarketsNote } from '../chrome/markets-note';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines, Rise, type DisplayLine } from '../homepage/motion';
-import { Btn, InlineLink, Section, Shell, Tag } from '../homepage/primitives';
-import { POSTS } from '../../lib/posts';
+import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
 import { technologySchema, type Crumb } from '../../lib/schema';
 import { techHref, type Technology } from '../../lib/technology';
 import { serviceHref, servicesFor } from '../../lib/platform-services';
@@ -138,10 +137,6 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
 
   const hasCases = tech.cases.length > 0;
 
-  const posts = tech.posts
-    .map((s) => (POSTS[s] ? { slug: s, ...POSTS[s] } : null))
-    .filter((p): p is { slug: string } & (typeof POSTS)[string] => Boolean(p));
-
   /* The service pages under this platform, or an empty list on the eight
      technologies that do not have them yet. */
   const services = servicesFor(tech.slug);
@@ -186,13 +181,14 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
       </PageHero>
 
       {/* ── 02 Problems, and what the technology does about each ──── */}
-      <Compare
-        lines={[`Where ${tech.name}`, 'helps.']}
-        before={tech.problems.map((p) => ({ title: p.symptom, body: p.body }))}
-        after={tech.problems.map((p) => ({ body: p.opportunity }))}
-        beforeTag="The problem"
-        afterTag="What can be done"
-      />
+      <Section id="problems" labelledBy="problems-title">
+        <Shell>
+          <Head id="problems-title" lines={[`Where ${tech.name}`, 'helps.']} />
+          <Pairs
+            rows={tech.problems.map((p) => ({ title: p.symptom, body: p.body, answer: p.opportunity }))}
+          />
+        </Shell>
+      </Section>
 
       {/* ── 02b Services ────────────────────────────────────────────
           The spokes, on the platforms that have them, and nothing at all on
@@ -212,22 +208,15 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
               lines={[`Working with`, `${tech.name}.`]}
               lede={`${SERVICE_COUNT[services.length] ?? services.length} pieces of ${tech.name} work, each with its own page. The line on each card is the situation it suits.`}
             />
-            <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
-              {services.map((svc, i) => (
-                <li key={svc.slug} className="bg-[var(--bg)]">
-                  <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                    <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
-                      <InlineLink href={serviceHref(svc.platform, svc.slug)} lead>
-                        {svc.label}
-                      </InlineLink>
-                    </h3>
-                    <p className="m-0 mt-4 max-w-[40ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
-                      {svc.quickAnswer.bestFor[0]}.
-                    </p>
-                  </Rise>
-                </li>
-              ))}
-            </ul>
+            <ServicePanel
+              title={`Everything I do on ${tech.name}`}
+              photo={TECH_PHOTOS[tech.slug] ?? 'code'}
+              items={services.map((svc) => ({
+                href: serviceHref(svc.platform, svc.slug),
+                label: svc.label,
+                body: `${svc.quickAnswer.bestFor[0]}.`,
+              }))}
+            />
           </Shell>
         </Section>
       ) : null}
@@ -241,31 +230,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
             id="capabilities-title"
             lines={['What can be built', `with ${tech.name}?`]}
           />
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
-            {tech.capabilities.map((group, i) => (
-              <li key={group.group} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.07} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-h4 font-semibold uppercase leading-[1.2] tracking-[-0.01em]">
-                    {group.group}
-                  </h3>
-                  <ul className="m-0 mt-6 list-none p-0">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex gap-4 border-t border-line py-3 font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-[10px] h-px w-3 shrink-0 bg-accent/60"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Rise>
-              </li>
-            ))}
-          </ul>
+          <CapabilityTabs name={tech.name} groups={tech.capabilities} />
         </Shell>
       </Section>
 
@@ -279,39 +244,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
             id="fit-title"
             lines={[`Is ${tech.name} right`, 'for your business?']}
           />
-          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
-            <Rise>
-              <p className={LABEL}>Good fit</p>
-              <ul className="m-0 mt-6 list-none border-t border-line p-0">
-                {tech.fit.goodFit.map((g) => (
-                  <li
-                    key={g}
-                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-normal leading-[1.65] text-ink-secondary"
-                  >
-                    <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent/60" />
-                    <span>{g}</span>
-                  </li>
-                ))}
-              </ul>
-            </Rise>
-            <Rise delay={0.12}>
-              <p className={`${LABEL} text-accent-bright`}>Think twice</p>
-              <ul className="m-0 mt-6 list-none border-t border-line p-0">
-                {tech.fit.thinkTwice.map((t) => (
-                  <li
-                    key={t}
-                    className="flex gap-4 border-b border-line py-5 font-manrope text-[16px] font-normal leading-[1.65] text-ink-secondary"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-[11px] h-px w-3 shrink-0 bg-accent-bright/70"
-                    />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </Rise>
-          </div>
+          <FitCards good={tech.fit.goodFit} twice={tech.fit.thinkTwice} />
         </Shell>
       </Section>
 
@@ -326,53 +259,13 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
             lines={['Which technology', 'makes sense?']}
             lede={tech.comparison.note}
           />
-          <Rise className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-            <table className="w-full min-w-[640px] border-collapse text-left">
-              <caption className="sr-only">
-                {tech.comparison.columns.join(', ')} compared across eight criteria
-              </caption>
-              <thead>
-                <tr className="border-y border-line">
-                  <th scope="col" className={`${LABEL} py-5 pr-6 align-bottom`}>
-                    Criterion
-                  </th>
-                  {tech.comparison.columns.map((c, i) => (
-                    <th
-                      key={c}
-                      scope="col"
-                      className={`py-5 pr-6 align-bottom font-manrope text-[17px] font-semibold tracking-[-0.02em] ${
-                        i === 0 ? 'text-accent-bright' : 'text-ink-secondary'
-                      }`}
-                    >
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {tech.comparison.rows.map((row) => (
-                  <tr key={row.criterion} className="border-b border-line">
-                    <th
-                      scope="row"
-                      className="py-5 pr-6 align-top font-manrope text-[15px] font-medium leading-[1.5] text-ink-secondary"
-                    >
-                      {row.criterion}
-                    </th>
-                    {row.cells.map((cell, i) => (
-                      <td
-                        key={row.criterion + String(i)}
-                        className={`py-5 pr-6 align-top font-manrope text-[15px] font-normal leading-[1.6] ${
-                          i === 0 ? 'text-ink/80' : 'text-ink-muted'
-                        }`}
-                      >
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Rise>
+          <CompareTable
+            caption={`${tech.comparison.columns.join(', ')} compared across eight criteria`}
+            first="Criterion"
+            columns={tech.comparison.columns}
+            rows={tech.comparison.rows.map((r) => ({ head: r.criterion, cells: r.cells }))}
+            lead
+          />
           <Rise delay={0.2} className="mt-tail grid gap-4 md:grid-cols-3">
             {tech.comparison.links.map((l) => (
               <p key={l.href} className="m-0">
@@ -396,26 +289,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
             lines={['Under the', 'technology.']}
             lede="How the pieces sit together, top to bottom. Only technologies actually used appear here."
           />
-          <ol className="m-0 list-none border-t border-line p-0">
-            {tech.architecture.map((layer, i) => (
-              <li key={layer.name} className="border-b border-line">
-                <Rise
-                  delay={Math.min(i, 4) * 0.05}
-                  className="grid items-baseline gap-x-8 gap-y-3 py-6 sm:gap-x-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:py-8"
-                >
-                  <h3 className="m-0 font-manrope text-h4 font-semibold uppercase leading-[1.2] tracking-[-0.02em]">
-                    {layer.name}
-                  </h3>
-                  <p className={`m-0 max-w-[52ch] ${BODY}`}>{layer.detail}</p>
-                  <p className="m-0 flex flex-wrap gap-2">
-                    {layer.tech.map((t) => (
-                      <Tag key={t}>{t}</Tag>
-                    ))}
-                  </p>
-                </Rise>
-              </li>
-            ))}
-          </ol>
+          <LayerStack layers={tech.architecture} />
         </Shell>
       </Section>
 
@@ -590,29 +464,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
             </div>
             <ReadNext links={tech.related} />
           </div>
-          {posts.length ? (
-            <Rise delay={0.24} className="mt-tail border-t border-line pt-8">
-              <p className={LABEL}>The reasoning, written out</p>
-              <ul className="m-0 mt-2 list-none p-0">
-                {posts.map((p) => (
-                  <li key={p.slug} className="border-b border-line">
-                    <Link
-                      href={`/insights/${p.slug}/`}
-                      className="group grid gap-x-10 gap-y-2 py-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto]"
-                    >
-                      <h4 className="m-0 max-w-[30ch] font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
-                        {p.title}
-                      </h4>
-                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
-                        {p.excerpt}
-                      </p>
-                      <p className={`${LABEL} self-center whitespace-nowrap`}>{p.readTime}</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Rise>
-          ) : null}
+          <PostCards slugs={tech.posts} />
         </Shell>
       </Section>
     </Page>

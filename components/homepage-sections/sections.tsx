@@ -1,4 +1,3 @@
-import { LOCATION, NAME } from '../../lib/identity';
 import {
   ABOUT_PILLARS,
   APPROACH,
