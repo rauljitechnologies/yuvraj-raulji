@@ -13,6 +13,7 @@ import {
   Reviews,
   SelectedWork,
   Services,
+  Technology,
 } from '../components/homepage-sections/sections';
 import { FinalCta } from '../components/homepage-sections/closing';
 import { JsonLd } from '../components/json-ld';
@@ -100,14 +101,12 @@ export const metadata: Metadata = {
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
- * HOME — eleven sections
+ * HOME
  * ══════════════════════════════════════════════════════════════════════════
  *
- * A floating pill header over a full-height hero, a wall of forty-eight
- * client marks, a before/after card, services as six chapters threaded on a
- * scroll-filled rail, a work carousel, an about plate, a snap rail of
- * process cards, the reviews wall, a `<details>` FAQ, three article cards
- * and a closing band.
+ * A photographic hero, a wall of client photo tiles, the reader's problems
+ * as photo tabs, four service cards, six case studies on tabs, the stack, an
+ * about plate, process cards, the FAQ, three articles and a closing band.
  *
  * Everything it paints with is in app/mh.css, and the note at the top of that
  * file says why the design is a stylesheet of named classes rather than
@@ -116,32 +115,11 @@ export const metadata: Metadata = {
  * ── THE ORDER, AND WHAT IT ANSWERS ───────────────────────────────────────
  *
  * A buyer arrives with four questions and about eight seconds: who is this,
- * what can I buy, has he built it before, and what do I do next. Eleven
+ * what can I buy, has he built it before, and what do I do next. The
  * sections, each answering one of those or removing one objection to it:
  *
- *    1  Hero          who, what the work produces, the four checkable
- *                     numbers behind it, and one next step
- *    2  Clients       forty-eight brands delivered for, and the stack
- *    3  Problems      the symptom the reader arrived with, and its answer
- *    4  Services      what can actually be bought, as six chapters
- *    5  Work          has he built it before
- *    6  About         who is behind it
- *    7  Process       how an engagement runs, so the risk is legible
- *    8  Reviews       social proof — and see the note in sections.tsx
- *    9  FAQ           the last objections
- *   10  Notes         evidence of thinking, for a reader not ready to buy
- *   11  Closing band  the ask
- *
- * It was twelve. The figures were a band of four tiles at position three and
- * they are in the hero's right column now, which puts the claim and its
- * proof in one viewport instead of a scroll apart.
- *
- * Services is fourth, not twelfth. That is the one ordering decision worth
- * calling out: on the page this replaced, a buyer passed the problems, the
- * figures, a four-area capability matrix, a 32-item technology grid, an AI
- * position, six case studies, a belief band and nine reasons before reaching
- * the first list of things that could be bought. Eleven sections ahead of the
- * offer is the most expensive thing on a page whose objective is enquiries.
+ *    Hero, Clients, Problems, Services, Work, Technology, About, Process,
+ *    Reviews (empty until a quote is approved), FAQ, Notes, Closing band.
  *
  * ── THE GROUND ───────────────────────────────────────────────────────────
  *
@@ -176,8 +154,7 @@ export const metadata: Metadata = {
  * server in front of it.
  *
  * The JavaScript it ships is the header (one scroll listener, the lens and
- * the sheet), the work carousel, the services rail and the floating WhatsApp
- * button. Nothing above the fold waits on any of it.
+ * the sheet), the photo tabs and the floating WhatsApp button. Nothing above the fold waits on any of it.
  */
 export default function Home() {
   return (
@@ -218,9 +195,10 @@ export default function Home() {
         <main id="main">
           <Hero />
           <Clients />
-          <SelectedWork />
           <Problems />
           <Services />
+          <SelectedWork />
+          <Technology />
           <About />
           <Process />
           {/* Renders nothing until a client approves a quote in writing. */}

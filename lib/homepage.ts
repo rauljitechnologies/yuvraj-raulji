@@ -1007,6 +1007,8 @@ export const HERO_METRICS: readonly HeroMetric[] = [
 ];
 
 export type BeforeAfter = {
+  /** File stem in public/assets/home/photo. */
+  photo: string;
   /** The symptom, as the person with the problem would say it. */
   now: { title: string; note: string };
   /** What replaces it, named and then explained, not one line. */
@@ -1014,7 +1016,7 @@ export type BeforeAfter = {
 };
 
 /**
- * Four rows, read across, cloned from the owner's design.
+ * Six rows, read across, cloned from the owner's design.
  *
  * The left column is the state the reader arrived in and the right column
  * is what the work puts there instead, and the two are paired on purpose:
@@ -1027,6 +1029,7 @@ export type BeforeAfter = {
  */
 export const BEFORE_AFTER: readonly BeforeAfter[] = [
   {
+    photo: 'store',
     now: {
       title: 'Your store is slow',
       note: 'Heavy themes and slow queries lose mobile customers and waste ad spend.',
@@ -1037,6 +1040,7 @@ export const BEFORE_AFTER: readonly BeforeAfter[] = [
     },
   },
   {
+    photo: 'systems',
     now: {
       title: 'Your systems disagree',
       note: 'Someone fixes orders by hand between the store, the warehouse and accounting.',
@@ -1047,6 +1051,7 @@ export const BEFORE_AFTER: readonly BeforeAfter[] = [
     },
   },
   {
+    photo: 'software',
     now: {
       title: 'Your AI tool makes things up',
       note: 'A ready-made chatbot guesses because it has never read your catalogue or documents.',
@@ -1057,6 +1062,7 @@ export const BEFORE_AFTER: readonly BeforeAfter[] = [
     },
   },
   {
+    photo: 'manual',
     now: {
       title: 'Details get lost between people',
       note: 'One person plans the work, someone else builds it, and you explain everything twice.',
@@ -1064,6 +1070,28 @@ export const BEFORE_AFTER: readonly BeforeAfter[] = [
     after: {
       title: 'One person throughout',
       note: 'The person who plans the work also builds it, launches it and measures it.',
+    },
+  },
+  {
+    photo: 'convert',
+    now: {
+      title: 'Shoppers leave before paying',
+      note: 'Every extra field and slow step in the checkout loses people who were ready to buy.',
+    },
+    after: {
+      title: 'A checkout that is easier to finish',
+      note: 'I find where shoppers stop, remove the steps they do not need, and test the change.',
+    },
+  },
+  {
+    photo: 'search',
+    now: {
+      title: 'Customers cannot find you',
+      note: 'Search engines and AI tools skip pages they cannot read or make sense of.',
+    },
+    after: {
+      title: 'Pages that can be found',
+      note: 'I fix the structure, speed and markup so Google and AI tools can read your store.',
     },
   },
 ];

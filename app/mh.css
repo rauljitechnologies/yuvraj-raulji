@@ -2091,23 +2091,8 @@
    2 — THE CLIENT WALL
    ═══════════════════════════════════════════════════════════════
 
-   A static hairline grid holding every one of the forty-eight marks.
-   The two sliding tracks it replaces, and why they went, are written
-   up over `ClientGrid` in components/homepage-sections/sections.tsx:
-   the short version is that they showed twelve logos at 1440 and five
-   at 390, and a client list you have to wait forty-two seconds to
-   read is not being shown.
-
-   ── The rules are the gap ───────────────────────────────────────
-
-   `gap: 1px` over a `--mh-line` ground, with each cell painting the
-   page colour back on top. That draws a continuous 1px rule network
-   between the cells and no border around the outside, which is the
-   editorial version of this and is one declaration rather than a
-   per-cell border with `:nth-child` corrections.
-
-   It only works because the cells are opaque. Anything translucent
-   here and the ground shows through as a grey wash. */
+   The photo tiles are at the end of this file. These are the shared
+   band and the plain logo cell used by the full list. */
 .mh-cl {
   display: flex;
   flex-direction: column;
@@ -2118,165 +2103,6 @@
   overflow: hidden;
 }
 
-.mh-cl-head {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 0 0 clamp(28px, 3.5vw, 44px);
-}
-
-/* The two hairlines flanking the kicker. They fade in from nothing and
-   out to nothing, so the heading sits in a rule rather than between two
-   dashes. Lost for one build when this section was rewritten, which is
-   how a heading ends up floating with no structure around it. */
-.mh-rule {
-  width: clamp(36px, 12vw, 180px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--mh-accent));
-}
-
-.mh-rule:last-child {
-  background: linear-gradient(90deg, var(--mh-accent-2), transparent);
-}
-
-/* ── The wall: three tracks, full bleed ─────────────────────────
-
-   This was a pinned-column grid — 8, 6, 4, 3, 2, every count a
-   divisor of 48 so the last row was never short. It is a slider
-   again because the owner asked for one; the note over `ClientWall`
-   in components/homepage-sections/sections.tsx has the measured
-   objection the grid existed to answer and the three things in this
-   layout that answer it.
-
-   The wall breaks the section's gutter and runs edge to edge. A
-   marquee that stops 64px short of the viewport reads as a widget
-   sitting on the page; one that runs off both sides reads as
-   something passing THROUGH it, and the mask below is what ends it
-   instead of a hard edge. `.mh-cl` already clips its overflow, so
-   the negative margin cannot put a scrollbar on the document. */
-.mh-cl-wall {
-  /* One gap, declared once and used in three places: between the
-     tiles, between the rows, and as the trailing pad that carries the
-     gap BETWEEN the two copies of a set. The seamless loop depends on
-     those last two being the same number, so they cannot be allowed
-     to drift apart as separate literals. */
-  --mh-cl-gap: clamp(12px, 1.4vw, 22px);
-
-  display: flex;
-  flex-direction: column;
-  gap: var(--mh-cl-gap);
-  width: auto;
-  margin-inline: calc(var(--mh-gutter) * -1);
-  /* Both ends dissolve rather than cutting. 7% is enough to finish a
-     tile at 1440 and not so much that it eats one on a phone.
-     `-webkit-` first: Safari still needs the prefixed property, and
-     without it the fade is simply absent there rather than broken. */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-}
-
-.mh-cl-row {
-  overflow: hidden;
-}
-
-/* The track holds the set twice and slides exactly its own half, so
-   the second copy arrives where the first started and the join never
-   shows. `width: max-content` is what lets it be wider than the row.
-
-   56 seconds across a set, and the duration is on the TRACK rather
-   than per row: all three sets are sixteen fixed-width tiles, so one
-   duration gives all three the same speed. Rows at visibly different
-   speeds read as a bug.
-
-   `translate3d`, not `translateX`: it keeps the animation on the
-   compositor, so three tracks of sixteen images each cost no layout
-   per frame. */
-.mh-cl-track {
-  display: flex;
-  width: max-content;
-  animation: mh-cl-slide 56s linear infinite;
-  will-change: transform;
-}
-
-.mh-cl-track[data-reverse='true'] {
-  animation-direction: reverse;
-}
-
-/* Hover and keyboard focus both stop it. This is the rule that makes
-   the row a list a reader can use rather than a thing they watch:
-   stop the track and the mark under the cursor stays under it. */
-.mh-cl-row:hover .mh-cl-track,
-.mh-cl-row:focus-within .mh-cl-track {
-  animation-play-state: paused;
-}
-
-@keyframes mh-cl-slide {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-/* The trailing padding is not decoration: it carries the gap BETWEEN
-   the two sets. With the gap only between tiles, a set is 16 tiles +
-   15 gaps and -50% of the track lands one gap off, which is a visible
-   jump once a loop. With it, each set is exactly 16 × (tile + gap)
-   and the two halves are identical. */
-.mh-cl-set {
-  display: flex;
-  gap: var(--mh-cl-gap);
-  margin: 0;
-  padding: 0 var(--mh-cl-gap) 0 0;
-  list-style: none;
-}
-
-/* A fixed tile, which the grid did not need and a track does: the
-   duration above is only one speed for all three rows if all three
-   sets are the same width. */
-.mh-cl-set > * {
-  flex: none;
-  width: clamp(132px, 12vw, 168px);
-}
-
-/* No motion means no hidden marks. The copy goes — it exists only to
-   hide the loop's seam — and each row becomes an ordinary horizontal
-   scroller, so every one of the forty-eight is still reachable. */
-@media (prefers-reduced-motion: reduce) {
-  .mh-cl-track {
-    animation: none;
-    will-change: auto;
-  }
-
-  .mh-cl-track [aria-hidden='true'],
-  .mh-cl-set[aria-hidden='true'] {
-    display: none;
-  }
-
-  .mh-cl-row {
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-}
-
-/* ── A white tile, and why the page's darkest section is white ──
-
-   The marks were monochrome white on the page's own ground for one
-   release, which is the standard treatment for a dark site and was not
-   readable across forty-eight real brands. They keep their colours
-   now, and a logo in its own colours needs the ground it was drawn
-   for.
-
-   So each cell is a white card. Forty-eight of them is a bright block
-   on a charcoal page and that is the trade: this section is the
-   page's proof, and proof you cannot read is decoration. The gap is
-   doing real work — at 1px the tiles merge into one white slab, and
-   it was 10px, which separated them without letting the charcoal
-   actually read between them. At 22px the ground shows through and
-   the wall is forty-eight marks rather than one bright slab. */
 .mh-cl-cell {
   display: flex;
   align-items: center;
@@ -2293,10 +2119,6 @@
     box-shadow 0.26s var(--mh-ease);
 }
 
-/* The four that invert. See `dark` in lib/clients.ts: they are drawn in
-   pale metallic or white ink, and one of them is pure white and renders
-   as an empty cell on a white tile. The hairline keeps the cell a cell
-   rather than a hole in the grid. */
 .mh-cl-cell[data-dark='true'] {
   border: 1px solid var(--mh-line-2);
   background: var(--mh-card);
@@ -2309,33 +2131,6 @@
   height: auto;
   max-height: clamp(34px, 3.4vw, 48px);
   object-fit: contain;
-}
-
-/* Lift, not brighten. The marks are already at full strength — there is
-   no opacity left to give on hover, which is what a monochrome row uses
-   — so the feedback is the card rising. */
-.mh-cl-cell:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 26px -14px rgb(0 0 0 / 65%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mh-cl-cell:hover {
-    transform: none;
-  }
-}
-
-/* The qualifier under the wall. Centred with the heading, at the muted
-   step: it is a condition on the claim above it rather than a claim of
-   its own. */
-.mh-cl-note {
-  max-width: 62ch;
-  margin: clamp(26px, 3vw, 38px) auto 0;
-  color: var(--mh-faint);
-  font-size: 14px;
-  line-height: 1.6;
-  text-align: center;
-  text-wrap: pretty;
 }
 
 /* ── The technology expertise block ─────────────────────────────
@@ -6090,4 +5885,518 @@
 #process,
 #contact {
   padding-top: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THE PHOTO HOMEPAGE
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Charcoal in both themes, for a band whose ground is a photograph. The
+   values are the dark palette at the top of this file. */
+.mh-night {
+  --mh-bg: #101113;
+  --mh-grid-rgb: 243 240 235;
+  --mh-fg: #f3f0eb;
+  --mh-card: #17191d;
+  --mh-dim: #c9c9d1;
+  --mh-faint: #a6a6aa;
+  --mh-chip: #24262b;
+  --mh-line: rgb(243 240 235 / 10%);
+  --mh-line-2: rgb(243 240 235 / 18%);
+  --mh-accent: #f85460;
+  --mh-accent-ink: #f85460;
+  --mh-accent-2: #d92d3a;
+  --mh-accent-2-deep: #b91f2d;
+  --mh-fig-accent: #f85460;
+  --mh-grad: linear-gradient(100deg, #f85460, #d92d3a);
+
+  background: var(--mh-bg);
+  color: var(--mh-fg);
+}
+
+/* Headings take their colour from the page, so the band restates it. */
+.mh-night :is(h1, h2, h3) {
+  color: var(--mh-fg);
+}
+
+/* The header pill is translucent, and paper over charcoal came out grey. */
+body:has(.mh-hero.mh-night) .mh-bar {
+  background: color-mix(in srgb, var(--mh-bg) 95%, transparent);
+}
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.mh-hero.mh-night {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: clamp(32px, 5vh, 56px);
+  min-height: min(100svh, 860px);
+  padding-top: clamp(116px, 15vh, 168px);
+  padding-bottom: clamp(24px, 4vh, 40px);
+}
+
+.mh-hero.mh-night .mh-hero-inner {
+  grid-template-areas: none;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: auto;
+}
+
+.mh-hero.mh-night .mh-hero-say {
+  grid-area: auto;
+}
+
+.mh-hero-photo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.mh-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 4%;
+  -webkit-mask-image: radial-gradient(75% 80% at 50% 42%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(75% 80% at 50% 42%, #000 62%, transparent 100%);
+}
+
+.mh-hero-strip {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--mh-shell);
+  margin: 0 auto;
+}
+
+.mh-hero-strip .mh-hero-figs {
+  gap: 0 24px;
+  padding-top: 8px;
+  border-top: 1px solid var(--mh-line-2);
+}
+
+.mh-hero-strip .mh-hero-figs > li {
+  padding: 16px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.mh-hero-strip .mh-hero-fig-v {
+  font-size: clamp(22px, 2.1vw, 28px);
+}
+
+@media (width >= 1024px) {
+  .mh-hero.mh-night .mh-hero-say {
+    max-width: 62%;
+  }
+
+  .mh-hero.mh-night .mh-hero-foot .mh-hero-lead {
+    max-width: 560px;
+  }
+
+  .mh-hero-photo {
+    position: absolute;
+    top: 84px;
+    right: max(0px, calc((100vw - 1560px) / 2));
+    bottom: 0;
+    width: 46%;
+    max-width: 720px;
+  }
+
+  .mh-hero-photo img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 50% 0;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 26%, #000 82%, transparent),
+      linear-gradient(to top, transparent 14%, #000 42%);
+    mask-image:
+      linear-gradient(to right, transparent, #000 26%, #000 82%, transparent),
+      linear-gradient(to top, transparent 14%, #000 42%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+/* ── Client wall ────────────────────────────────────────────── */
+.mh-wall {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mh-wall-cell {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  grid-column: span 2;
+  height: clamp(132px, 12vw, 172px);
+  place-items: center;
+  border-radius: var(--mh-r-tile);
+  background: #101113;
+}
+
+.mh-wall-cell[data-wide='true'] {
+  grid-column: span 4;
+}
+
+.mh-wall-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--mh-ease);
+}
+
+/* The mark is white, so every photograph sits under the same charcoal. */
+.mh-wall-cell::after {
+  position: absolute;
+  background: rgb(16 17 19 / 58%);
+  content: '';
+  inset: 0;
+  transition: background-color 0.3s var(--mh-ease);
+}
+
+.mh-wall-mark {
+  position: relative;
+  z-index: 1;
+  max-width: 78%;
+  height: auto;
+}
+
+.mh-wall-cell:hover .mh-wall-photo {
+  transform: scale(1.05);
+}
+
+.mh-wall-cell:hover::after {
+  background: rgb(16 17 19 / 44%);
+}
+
+.mh-wall-count {
+  display: flex;
+  grid-column: span 6;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 24px;
+  background: #b91f2d;
+  color: #fff;
+}
+
+.mh-wall-count::after {
+  display: none;
+}
+
+.mh-wall-count b {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(48px, 5vw, 76px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.mh-wall-count span {
+  max-width: 20ch;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.mh-wall-all {
+  margin-top: 24px;
+}
+
+.mh-wall-all summary {
+  width: fit-content;
+  margin: 0 auto;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mh-wall-all summary::-webkit-details-marker {
+  display: none;
+}
+
+.mh-wall-all ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mh-wall-all .mh-cl-cell {
+  box-sizing: border-box;
+  width: auto;
+}
+
+/* ── Tabs over a photo panel ────────────────────────────────── */
+.mh-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mh-tab {
+  min-height: 96px;
+  padding: 16px;
+  border: 1px solid var(--mh-line-2);
+  border-radius: var(--mh-r-tile);
+  background: var(--mh-card);
+  color: var(--mh-fg);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--mh-ease),
+    border-color 0.2s var(--mh-ease);
+}
+
+.mh-tabs[data-compact='true'] .mh-tab {
+  min-height: 52px;
+  text-align: center;
+}
+
+.mh-tab:hover {
+  border-color: var(--mh-accent);
+}
+
+.mh-tab[aria-selected='true'] {
+  border-color: #b91f2d;
+  background: #b91f2d;
+  color: #fff;
+}
+
+.mh-tab:focus-visible {
+  outline: 2px solid var(--mh-accent);
+  outline-offset: 3px;
+}
+
+.mh-split {
+  display: grid;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 460px;
+  border: 1px solid var(--mh-line-2);
+  border-radius: 24px;
+  background: var(--mh-card);
+}
+
+.mh-split-photo {
+  position: relative;
+  min-height: 280px;
+}
+
+.mh-split-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mh-split-photo p {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: 72px clamp(20px, 3vw, 40px) clamp(20px, 3vw, 36px);
+  background: linear-gradient(to top, rgb(16 17 19 / 92%) 30%, transparent);
+  color: #f3f0eb;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.mh-split-say {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.mh-split-say h3 {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(26px, 2.8vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.mh-split-say p {
+  margin: 0;
+  color: var(--mh-dim);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.mh-split-say dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.mh-split-say dl > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--mh-line-2);
+}
+
+.mh-split-say dt {
+  color: var(--mh-faint);
+  font-size: 15px;
+}
+
+.mh-split-say dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ── Service cards ──────────────────────────────────────────── */
+.mh-offer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mh-offer-card {
+  overflow: hidden;
+  padding-bottom: 12px;
+  border: 1px solid var(--mh-line-2);
+  border-radius: 24px;
+  background: var(--mh-card);
+}
+
+.mh-offer-photo {
+  overflow: hidden;
+  aspect-ratio: 16 / 8;
+}
+
+.mh-offer-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--mh-ease);
+}
+
+.mh-offer-card:hover .mh-offer-photo img {
+  transform: scale(1.03);
+}
+
+.mh-offer-say {
+  padding: 24px clamp(20px, 2.4vw, 32px) 12px;
+}
+
+.mh-offer-say h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.mh-offer-say p {
+  margin: 0;
+  color: var(--mh-dim);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.mh-work + .mh-cl {
+  padding-top: var(--mh-section);
+}
+
+@media (width <= 1100px) {
+  .mh-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 900px) {
+  .mh-split,
+  .mh-offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mh-split {
+    min-height: 0;
+  }
+
+  .mh-split--flip .mh-split-photo {
+    order: -1;
+  }
+
+  .mh-wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mh-wall-count {
+    grid-column: span 2;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 10px;
+    text-align: center;
+  }
+
+  .mh-wall-count b {
+    font-size: 40px;
+  }
+
+  .mh-wall-count span {
+    max-width: none;
+    font-size: 14px;
+  }
+}
+
+@media (width <= 700px) {
+  .mh-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mh-tab {
+    min-height: 72px;
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .mh-hero-strip .mh-hero-figs > li {
+    padding: 12px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-wall-photo,
+  .mh-offer-photo img {
+    transition: none;
+  }
+
+  .mh-wall-cell:hover .mh-wall-photo,
+  .mh-offer-card:hover .mh-offer-photo img {
+    transform: none;
+  }
 }

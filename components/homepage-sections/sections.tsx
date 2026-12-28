@@ -12,13 +12,13 @@ import {
   PORTRAITS,
   PROJECTS,
 } from '../../lib/homepage';
-import { CLIENTS, CLIENTS_LABEL, CLIENTS_NOTE, clientLogo, type Client } from '../../lib/clients';
+import { CLIENTS, CLIENTS_NOTE, clientLogo, type Client } from '../../lib/clients';
 import { STACK_GROUPS, stackIcon } from '../../lib/stack';
 import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
 import Link from 'next/link';
-import { StoryRail } from './interactive';
+import { PhotoTabs } from './photo-tabs';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -33,128 +33,81 @@ import { StoryRail } from './interactive';
  * reject.
  *
  * Every section is a server component reading module-scope data out of lib/,
- * so all of this prerenders to static HTML. Two things need a client
- * boundary and both are in ./interactive.tsx.
+ * so all of this prerenders to static HTML. The tabs in
+ * ./photo-tabs.tsx are the client boundary.
  */
 
 /* ═══════════════════════════════════════════════════════════════
-   2 — THE MARQUEE
+   2 — THE CLIENT WALL
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * ── Three sliding rows, and what had to be answered to bring them back ──
+ * Eleven brands as photographs of what they sell, each under its own mark.
  *
- * This shipped as a marquee, became a static grid, and is a marquee again
- * because the owner asked for the slider. The objection that removed it was
- * measured and real, so it is worth stating what it was and what is
- * different now:
- *
- *   TWO tracks on a 42-second loop showed twelve of the forty-eight marks
- *   at 1440 and five at 390, both ends of every row faded by the edge mask.
- *   The strongest proof on the page was a thing you had to stand and watch.
- *
- * Three answers, in the layout rather than in a note:
- *
- *   THREE rows, not two. Forty-eight divides by three exactly, so each row
- *   is sixteen marks with no short row. Measured on the export: nine tiles
- *   of each row are inside the frame at 1440, so TWENTY-SEVEN of the
- *   forty-eight are on screen at any instant against the old twelve, and
- *   TWELVE at 390 against the old five.
- *
- *   The loop is 56 seconds and the middle row runs the other way, so a
- *   reader who holds still for a few seconds sees new marks arrive from
- *   both edges rather than watching one river.
- *
- *   It pauses on hover and on keyboard focus, which is the part that makes
- *   it a list you can actually read: stop the row and the mark under the
- *   cursor stays there. `prefers-reduced-motion` stops all three outright
- *   and turns each row into a normal horizontal scroller, so nothing is
- *   unreachable for a reader who has asked for no motion.
- *
- * ── Why each row is duplicated, and what it costs ───────────────────────
- *
- * A seamless loop needs the set twice: translate the track by exactly -50%
- * and the second copy lands where the first began, so the join never shows.
- * The copy is `aria-hidden`, so a screen reader reads forty-eight names
- * once, and every file in it is already in cache from the first set — the
- * cost is DOM nodes, not the 488 KB again.
- *
- * ── The tiles ───────────────────────────────────────────────────────────
- *
- * Each mark keeps its own colours and sits on a white tile, because a
- * monochrome wall was not readable — the full reasoning is in
- * lib/clients.ts. Four of the forty-eight were drawn in pale metallic or
- * white ink and disappear on white, so those cells invert instead; the
- * `dark` flag on the data is what switches them.
- *
- * `loading="lazy"` on every one: the wall sits below the fold and the
- * browser should not fetch forty-eight files to paint the hero.
+ * `slug` is the slug in lib/clients.ts, so a name cannot differ between the
+ * tile and the full list. `wide` tiles take four of the twelve columns and
+ * the rest take two; the order below is what makes each row add up to twelve.
  */
-function ClientCell({ c, dup }: { c: Client; dup?: boolean }) {
-  return (
-    <li className="mh-cl-cell" data-dark={c.dark ? 'true' : undefined}>
-      {/* A plain <img>, not next/image: `output: 'export'` turns the
-          optimiser off, so next/image would ship a wrapper and a srcset
-          for a file that is already the exact size it renders at. */}
-      <img
-        src={clientLogo(c.slug)}
-        alt={dup ? '' : c.name}
-        loading="lazy"
-        decoding="async"
-      />
-    </li>
-  );
-}
+const WALL: readonly { slug: string; wide?: true; w: number; h: number }[] = [
+  { slug: 'modern-fabrics', wide: true, w: 150, h: 55 },
+  { slug: 'sbl-mobile-tyres', w: 118, h: 44 },
+  { slug: 'the-dj-shop', wide: true, w: 124, h: 62 },
+  { slug: 'nobaj', w: 116, h: 37 },
+  { slug: 'al-maha-optical', w: 128, h: 36 },
+  { slug: 'power', wide: true, w: 151, h: 20 },
+  { slug: 'auriga', w: 118, h: 41 },
+  { slug: 'regal', wide: true, w: 58, h: 65 },
+  { slug: 'knectt', w: 70, h: 60 },
+  { slug: 'prozo', w: 106, h: 46 },
+  { slug: 'office-khojo', w: 112, h: 53 },
+];
 
-/** Sixteen marks, twice, in a track that slides its own width. */
-function ClientRow({
-  items,
-  reverse,
-  label,
-}: {
-  items: readonly Client[];
-  reverse?: boolean;
-  label: string;
-}) {
+const clientName = (slug: string) => CLIENTS.find((c) => c.slug === slug)?.name ?? '';
+
+function ClientWall() {
   return (
-    /* Focusable, so a keyboard can stop the row and scroll it. */
-    <div className="mh-cl-row" tabIndex={0} role="group" aria-label={label}>
-      <div className="mh-cl-track" data-reverse={reverse ? 'true' : undefined}>
-        <ul className="mh-cl-set">
-          {items.map((c) => (
-            <ClientCell key={c.slug} c={c} />
+    <>
+      <ul className="mh-wall">
+        {WALL.map((c) => (
+          <li key={c.slug} className="mh-wall-cell" data-wide={c.wide}>
+            {/* Plain <img>: `output: 'export'` turns the optimiser off, and
+                these files are already the size they render at. */}
+            <img
+              className="mh-wall-photo"
+              src={`/assets/home/wall/${c.slug}.webp`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              className="mh-wall-mark"
+              src={`/assets/home/wall/${c.slug}-white.webp`}
+              alt={clientName(c.slug)}
+              width={c.w}
+              height={c.h}
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        ))}
+        <li className="mh-wall-cell mh-wall-count">
+          <b>{CLIENTS.length}</b>
+          <span>brands across India, the UK, the Gulf and Africa</span>
+        </li>
+      </ul>
+
+      {/* Every mark, one press away. `<details>`, so it needs no script. */}
+      <details className="mh-wall-all">
+        <summary className="mh-btn-2">See all {CLIENTS.length} brands</summary>
+        <ul>
+          {CLIENTS.map((c: Client) => (
+            <li key={c.slug} className="mh-cl-cell" data-dark={c.dark ? 'true' : undefined}>
+              <img src={clientLogo(c.slug)} alt={c.name} loading="lazy" decoding="async" />
+            </li>
           ))}
         </ul>
-        {/* The seam copy. `aria-hidden` and empty alts: it is the same
-            sixteen brands a second time and a screen reader must not read
-            the list twice. */}
-        <ul className="mh-cl-set" aria-hidden="true">
-          {items.map((c) => (
-            <ClientCell key={`${c.slug}-dup`} c={c} dup />
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
-function ClientWall({ items }: { items: readonly Client[] }) {
-  /* Three contiguous sixteens. 48 / 3 is exact, which is the same
-     constraint the grid had: a short row is a ragged row. */
-  const per = Math.ceil(items.length / 3);
-  const rows = [items.slice(0, per), items.slice(per, per * 2), items.slice(per * 2)];
-
-  return (
-    <div className="mh-cl-wall">
-      {rows.map((row, i) => (
-        <ClientRow
-          key={i}
-          items={row}
-          reverse={i === 1}
-          label={`Client logos, row ${i + 1} of 3`}
-        />
-      ))}
-    </div>
+      </details>
+    </>
   );
 }
 
@@ -285,444 +238,215 @@ function TechExpertise() {
 
 export function Clients() {
   return (
-    <section id="clients" className="mh-cl yr-rv" aria-labelledby="cl-h">
-      <div className="mh-cl-head">
-        <span aria-hidden="true" className="mh-rule" />
-        {/* An h2: it is this section's title. "Technology expertise"
-            below is now its own <section> at the same level rather than a
-            rung beneath this one — see the note on `TechExpertise` — so
-            this h2 owns the brands wall and its qualifier, and nothing
-            else. Demoting it still breaks the chain from the hero's h1. */}
-        <h2 id="cl-h" className="mh-kick">
-          {CLIENTS_LABEL}
-        </h2>
-        <span aria-hidden="true" className="mh-rule" />
+    <section id="clients" className="mh-sec mh-brands yr-rv" aria-labelledby="cl-h">
+      <div className="mh-in">
+        <div className="mh-head">
+          <h2 id="cl-h" className="mh-h2">
+            Brands I have <span className="mh-em">delivered for.</span>
+          </h2>
+          {/* The heading is a true claim only with this line beside it. See
+              the note over `CLIENTS_NOTE` in lib/clients.ts. */}
+          <p className="mh-lead">{CLIENTS_NOTE}</p>
+        </div>
+        <ClientWall />
       </div>
-
-      <ClientWall items={CLIENTS} />
-
-      {/* The qualifier. The grid above is a true claim only with this line
-          under it — see the warning at the top of lib/clients.ts. */}
-      <p className="mh-cl-note">{CLIENTS_NOTE}</p>
-
-      <TechExpertise />
     </section>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   3 — THE FIGURES — moved into the hero
-   ═══════════════════════════════════════════════════════════════
-
-   `Figures` rendered the same four numbers this page's hero now
-   carries in its right column. Four tiles directly below the first
-   screen meant the strongest evidence on the page sat one scroll
-   BELOW the claim it supports, where a reader who bounces off the
-   hero never reaches it.
-
-   The data did not move: it is still lib/homepage.ts reading
-   lib/career.ts, and components/homepage-sections/hero.tsx takes the
-   same `.slice(0, 4)`. What moved is which component renders it.
-
-   `STATS` is no longer imported here: the About plate that read
-   `STATS[0]` for its years badge is gone, replaced by the design's
-   identity card, and the years figure now appears once on the page,
-   in the metrics strip under the hero. */
+/** What the work is built with. Its own section, so the outline does not
+    file the technologies under the brands. */
+export function Technology() {
+  return (
+    <div className="mh-cl yr-rv">
+      <TechExpertise />
+    </div>
+  );
+}
 
 /* ═══════════════════════════════════════════════════════════════
-   4 — THE PROBLEM
+   3 — THE PROBLEM
    ═══════════════════════════════════════════════════════════════ */
 
-/**
- * The one ink section in the middle of the page, and the only place the
- * page addresses the reader's situation rather than the offer.
- *
- * Two panels with the turn between them: the state they arrived in on the
- * left, what replaces it on the right. Both columns are `grid-auto-rows: 1fr`,
- * so row n on the left lines up with row n on the right at every width — the
- * pairing is the argument, and a card where row three on the left sits beside
- * row four on the right makes it unreadable. The rows are ruled rather than
- * spaced, which is what makes that alignment something a reader can see.
- *
- * Under 900px the card stacks and the two columns become two lists, which is
- * the one width where the pairing is carried by the order rather than by the
- * geometry. That is why the left column's rows name the symptom in bold: read
- * sequentially they still work as "here is the problem, here is the answer".
- */
+/** A photograph from public/assets/home/photo, at the two widths it ships in. */
+function Photo({ name, sizes }: { name: string; sizes: string }) {
+  return (
+    <img
+      src={`/assets/home/photo/${name}-1120.webp`}
+      srcSet={`/assets/home/photo/${name}-640.webp 640w, /assets/home/photo/${name}-1120.webp 1120w`}
+      sizes={sizes}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
+const SPLIT_SIZES = '(max-width: 900px) 92vw, 640px';
+
+/** One symptom per tab: the problem on its photograph, the answer beside it. */
 export function Problems() {
   return (
-    <section className="mh-sec mh-pb yr-rv" aria-labelledby="problem-h">
+    <section className="mh-sec yr-rv" aria-labelledby="problem-h">
       <div className="mh-in">
-        <div className="mh-pb-head">
+        <div className="mh-head">
           <h2 id="problem-h" className="mh-h2">
             What is holding <span className="mh-em">your store back?</span>
           </h2>
+          <p className="mh-lead">Pick the one that sounds like yours.</p>
         </div>
 
-        <div className="mh-pb-card">
-          <div className="mh-pb-col mh-pb-now">
-            <div className="mh-pb-top">
-              <span className="mh-pb-tag">What slows you down</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
-                <path d="M12 9v4" />
-                <path d="M12 17h.01" />
-              </svg>
-            </div>
-            <ul>
-              {BEFORE_AFTER.map((row) => (
-                <li key={row.now.title}>
-                  {/* Drawn, not typed. ✕ and ✓ as text are a 13px string
-                      inside a 26px disc, which is under the page's 14px
-                      floor and is reported as such by the QA sweep — a
-                      glyph nobody reads, failing a rule about reading.
-                      As a stroked path it is the same mark at any size
-                      and matches the panel headers' own icons. */}
-                  <span aria-hidden="true" className="mh-pb-i">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.6"
-                      strokeLinecap="round"
-                    >
-                      <path d="m7 7 10 10M17 7 7 17" />
-                    </svg>
-                  </span>
-                  <span>
-                    <strong>{row.now.title}</strong>
-                    <p>{row.now.note}</p>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* The turn, in the gutter between the two panels.
-
-              The section is called a diagnostic COMPARISON and the two panels
-              said so only by standing next to each other. This is the one
-              mark that says the right-hand column is what the left-hand one
-              becomes, and it costs a 48px column of the grid to say it.
-
-              `aria-hidden`, and not in the DOM order a screen reader needs:
-              the panels' own tags already read "What slows you down" and
-              "What I Do About It", which is the same sentence in words. */}
-          <span className="mh-pb-turn" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 12h13" />
-              <path d="m12.5 6.2 6 5.8-6 5.8" />
-            </svg>
-          </span>
-
-          <div className="mh-pb-col mh-pb-after">
-            <div className="mh-pb-top">
-              <span className="mh-pb-tag">What I Do About It</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="9.2" />
-                <path d="m8.2 12.2 2.6 2.6 5-5.4" />
-              </svg>
-            </div>
-            <ul>
-              {BEFORE_AFTER.map((row) => (
-                <li key={row.after.title}>
-                  <span aria-hidden="true" className="mh-pb-i">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="m6.4 12.4 3.8 3.8L17.6 8" />
-                    </svg>
-                  </span>
-                  <span>
-                    <strong>{row.after.title}</strong>
-                    <p>{row.after.note}</p>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <p className="mh-pb-cta">
-          <Link href="/ecommerce-audit/" className="mh-btn">
-            <span className="mh-roll">
-              <span>
-                <span>Get an eCommerce audit →</span>
-                <span aria-hidden="true">Get an eCommerce audit →</span>
-              </span>
-            </span>
-          </Link>
-        </p>
+        <PhotoTabs
+          id="problem"
+          label="Common store problems"
+          tabs={BEFORE_AFTER.map((row) => ({
+            key: row.photo,
+            tab: row.now.title,
+            panel: (
+              <div className="mh-split">
+                <div className="mh-split-photo">
+                  <Photo name={row.photo} sizes={SPLIT_SIZES} />
+                  <p>{row.now.note}</p>
+                </div>
+                <div className="mh-split-say">
+                  <h3>{row.after.title}</h3>
+                  <p>{row.after.note}</p>
+                  <p>
+                    <Link href="/ecommerce-audit/" className="mh-btn">
+                      Get an eCommerce audit →
+                    </Link>
+                  </p>
+                </div>
+              </div>
+            ),
+          }))}
+        />
       </div>
     </section>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   5 — SERVICES, AS SIX CHAPTERS
+   4 — SERVICES
    ═══════════════════════════════════════════════════════════════ */
 
-/**
- * A sticky intro on the left, six chapters threaded on a rail on the right.
- *
- * The chapters and their links are `CHAPTERS` in lib/homepage.ts; the note
- * there says why the service links sit inside the prose rather than beside
- * it. The rail is server-rendered scroll-snap; see the note on it below.
- *
- * Services is the fifth section and not the twelfth. That is the one
- * ordering decision worth calling out: on the page this replaced a buyer
- * passed the problems, the figures, a four-area capability matrix, a 32-item
- * technology grid, an AI position, six case studies, a belief band and nine
- * reasons before reaching the first list of things that could be bought.
- */
+/** Which chapters of `CHAPTERS` sit under which photograph. */
+const SERVICE_CARDS = [
+  { photo: 'commerce', chapters: CHAPTERS.slice(0, 2) },
+  { photo: 'web', chapters: CHAPTERS.slice(2, 4) },
+  { photo: 'ai', chapters: CHAPTERS.slice(4, 5) },
+  { photo: 'growth', chapters: CHAPTERS.slice(5) },
+] as const;
+
+/** Four photo cards. The links to each service stay inside the sentences. */
 export function Services() {
   return (
-    <section id="services" className="mh-sec mh-sv yr-rv" aria-labelledby="sv-h">
-      <div className="mh-in mh-sg">
-        <div className="mh-sg-intro">
+    <section id="services" className="mh-sec mh-sec--tight yr-rv" aria-labelledby="sv-h">
+      <div className="mh-in">
+        <div className="mh-head">
           <h2 id="sv-h" className="mh-h2">
             What I can <span className="mh-em">build for you.</span>
           </h2>
-          <p className="mh-lead">
-            Start with the part you need now.
-          </p>
           <p>
             <Link href="/services/" className="mh-btn-2">
-              <span className="mh-roll">
-                <span>
-                  <span>See every service →</span>
-                  <span aria-hidden="true">See every service →</span>
-                </span>
-              </span>
+              See every service →
             </Link>
           </p>
         </div>
 
-        {/* ── Six services on a thread ─────────────────────────────
-            A rail that fills as the reader descends. It costs an
-            IntersectionObserver and a state hook. With no script, or under
-            `prefers-reduced-motion`, every item renders at full opacity
-            with the whole rail drawn. */}
-        <StoryRail chapters={CHAPTERS} />
+        <ul className="mh-offer">
+          {SERVICE_CARDS.map((card) => (
+            <li key={card.photo} className="mh-offer-card">
+              <div className="mh-offer-photo">
+                <Photo name={card.photo} sizes="(max-width: 900px) 92vw, 660px" />
+              </div>
+              {card.chapters.map((c) => (
+                <div key={c.title} className="mh-offer-say">
+                  <h3>{c.title}</h3>
+                  <p>
+                    {c.body.map((part, i) =>
+                      typeof part === 'string' ? (
+                        <span key={i}>{part}</span>
+                      ) : (
+                        <Link key={i} href={part.href} className="mh-inlink">
+                          {part.text}
+                        </Link>
+                      ),
+                    )}
+                  </p>
+                </div>
+              ))}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   6 — SELECTED WORK
+   5 — SELECTED WORK
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * Six case studies on a rail that snaps, with the whole card as the link.
- * `PROJECTS` from lib/homepage.ts is the same array /work/ renders in full,
- * so the homepage cannot show a project the case-study index does not have.
+ * One case at a time, large, with the other five on the tabs above it.
  *
- * ── Three versions, and what each one got wrong ─────────────────────────
- *
- * A CAROUSEL first: one project at a time, a 735px cover photo of stock
- * fashion, a name, an industry, and five projects behind two arrows. Six
- * clicks to see a section whose claim is six, and `role`, `stack` and `no`
- * sat unused in the data the whole time.
- *
- * Then a GRID of all six, which answered that and lost the thing the
- * carousel had: at three up the covers are 400px wide, the section is a
- * contact sheet, and on a phone it was six screens of scrolling.
- *
- * This is the rail: a native horizontal scroller with scroll-snap. Cards
- * are big enough to look at (420px at the shell, 86vw on a phone), three
- * and a bit are in view so the fourth peeking past the edge says there are
- * more, and getting to them is a swipe, a trackpad flick, a Tab, or an
- * arrow — not six clicks through a deck that hides five sixths of itself.
- *
- * The arrows are two buttons carrying `data-rail`; the delegated handler at
- * the foot of app/layout.tsx scrolls the rail by one card and one gap. No
- * client component, no slide index, no transform arithmetic — the browser
- * owns the scroll position, which is also why momentum, overscroll and
- * focus-scrolling behave the way a reader expects them to.
- *
- * `industry` and `stack` rather than a result figure. The result chips in
- * `RESULT_CHIPS` are still placeholders flagged as such, and a performance
- * number is the most quotable claim on the page: it does not go on the
- * homepage until it is in the record.
+ * `PROJECTS` is the same array /work/ renders, so the two cannot disagree.
+ * `role` stays on every panel: some of this was delivery-team work, and the
+ * part played is what keeps the claim true.
  */
 export function SelectedWork() {
   return (
-    <section id="work" className="mh-sec mh-sec--tight yr-rv" aria-labelledby="wk-h">
+    <section id="work" className="mh-sec mh-night mh-work yr-rv" aria-labelledby="wk-h">
       <div className="mh-in">
-        {/* The lockup every other section on this page has: a mono
-            eyebrow, then a display line with its last phrase in the
-            italic serif. This was the one `mh-head` with a bare
-            heading and no kicker — 92px of "Selected work" over a
-            lede, which is why it read as the oldest band on the page
-            next to Services and Notes. */}
-        <div className="mh-head mh-wk-head">
-          <div className="mh-head-stack">
-            <h2 id="wk-h" className="mh-h2">
-              Selected <span className="mh-em">work.</span>
-            </h2>
-          </div>
-          <p className="mh-lead">
-            Six projects, with my part in each.
+        <div className="mh-head">
+          <h2 id="wk-h" className="mh-h2">
+            Selected <span className="mh-em">work.</span>
+          </h2>
+          <p>
+            <Link href="/work/" className="mh-btn-2">
+              See all projects →
+            </Link>
           </p>
         </div>
 
-        {/* The rail. `data-rail` and `data-dir` on the arrows below are
-            read by the delegated handler at the foot of app/layout.tsx,
-            which scrolls this element by one card plus one gap — so the
-            arrows cost no client component and no JavaScript of their
-            own, and the rail still works without the script: it is a
-            native scroller, so touch, trackpad and Tab all move it. */}
-        <ul id="wk-rail" className="mh-wk-rail">
-          {PROJECTS.map((p) => (
-            <li key={p.id}>
-              {/* ── The card ──────────────────────────────────────
-                  A 4:5 plate with the cover filling it and the words
-                  ON the photograph, under a scrim, rather than a
-                  landscape photo in the top half of a white box with
-                  three lines of text underneath it.
-
-                  That box is what the section looked like through two
-                  rewrites and it is the shape of a blog teaser, not a
-                  piece of work: the cover sat in its own compartment
-                  doing nothing but filling space, and the card's job
-                  — here is a thing I built, for this kind of business,
-                  on this stack — was three small lines in a tray.
-
-                  Everything on the plate is white against the scrim,
-                  in both themes, because the ground is a photograph in
-                  both themes. The scrim reaches 88% black at the foot,
-                  which is what makes that safe over a cover as pale as
-                  the fashion one and as dark as the nutrition one. */}
-              <Link href={`/work/${p.id}/`} className="mh-wk-card">
-                <span className="mh-wk-shot">
-                  {/* `alt=""`: the industry, the name and the stack are
-                      all text in the same link, so a described cover
-                      would have a screen reader read the card twice. */}
+        <PhotoTabs
+          id="work"
+          label="Selected projects"
+          compact
+          tabs={PROJECTS.map((p) => ({
+            key: p.id,
+            tab: p.industry,
+            panel: (
+              <div className="mh-split mh-split--flip">
+                <div className="mh-split-say">
+                  <h3>{p.name}</h3>
+                  <p>{p.challenge}</p>
+                  <dl>
+                    <div>
+                      <dt>My part</dt>
+                      <dd>{p.role}</dd>
+                    </div>
+                    <div>
+                      <dt>Built with</dt>
+                      <dd>{p.stack}</dd>
+                    </div>
+                  </dl>
+                  <p>
+                    <Link href={`/work/${p.id}/`} className="mh-btn">
+                      Read the case study →
+                    </Link>
+                  </p>
+                </div>
+                <div className="mh-split-photo">
                   {p.cover ? (
-                    <Image
-                      src={p.cover}
-                      alt=""
-                      width={960}
-                      height={1200}
-                      sizes="(max-width: 700px) 80vw, 380px"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <span className="mh-wk-ghost" aria-hidden="true">
-                      {p.short}
-                    </span>
-                  )}
-                </span>
-
-
-                <span className="mh-wk-go" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M7 17 17 7" />
-                    <path d="M8.5 7H17v8.5" />
-                  </svg>
-                </span>
-
-                <span className="mh-wk-body">
-                  <span className="mh-wk-k">{p.industry}</span>
-                  <b>{p.name}</b>
-                  {/* ── The foot: the stack, and the part played ────────
-                      `role` has been in `PROJECTS` since the data was
-                      written and no version of this section has ever
-                      rendered it. It is the field that keeps the card
-                      honest: "Magento 2 · Next.js · Varnish" under a
-                      project name reads as "I built this", and three of
-                      the six were delivery-team work. The brands wall two
-                      sections up already carries that qualifier in
-                      `CLIENTS_NOTE`; this puts it on the individual claim
-                      rather than only on the aggregate one.
-
-                      It is also the thing a buyer is actually scanning
-                      for. "Architecture direction" and "Commerce build"
-                      are different engagements, and which one a project
-                      was is more useful than the third item in its
-                      stack. */}
-                  <span className="mh-wk-stack">
-                    <strong>{p.result ?? `My part: ${p.role}`}</strong>
-                    <span>{p.stack}</span>
-                    {p.result ? <i>{p.role}</i> : null}
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mh-wk-bar">
-          <div className="mh-wk-nav">
-            <button
-              type="button"
-              className="mh-wk-arrow"
-              data-rail="wk-rail"
-              data-dir="-1"
-              aria-label="Scroll to previous projects"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M15 5l-7 7 7 7" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className="mh-wk-arrow"
-              data-rail="wk-rail"
-              data-dir="1"
-              aria-label="Scroll to next projects"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-
-          <Link href="/work/" className="mh-btn-2">
-            <span className="mh-roll">
-              <span>
-                <span>See all projects →</span>
-                <span aria-hidden="true">See all projects →</span>
-              </span>
-            </span>
-          </Link>
-        </div>
+                    <Image src={p.cover} alt="" width={1280} height={960} sizes={SPLIT_SIZES} loading="lazy" />
+                  ) : null}
+                </div>
+              </div>
+            ),
+          }))}
+        />
       </div>
     </section>
   );
