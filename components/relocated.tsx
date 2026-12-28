@@ -14,6 +14,7 @@ import {
   HOME_FAQ_COUNT,
   PROBLEMS,
 } from '../lib/homepage';
+import { STACK_GROUPS, stackIcon } from '../lib/stack';
 import { REMOTE } from '../lib/remote';
 import { Button, Card, Container, Eyebrow, Section, SectionHeading } from './ui';
 import { Rv, RvGroup, RvItem } from './homepage-sections/rv';
@@ -232,58 +233,65 @@ export function CapabilityAreas() {
   );
 }
 
+/** The brand mark for a name in ECOSYSTEM, where lib/stack.ts has one. */
+const MARKS: Readonly<Record<string, string | undefined>> = {
+  ...Object.fromEntries(STACK_GROUPS.flatMap((g) => g.items.map((t) => [t.label, t.icon]))),
+  React: 'react',
+  GA4: 'googleanalytics',
+};
+
 /**
  * The technology stack, grouped by what each layer is for.
  *
  * `ECOSYSTEM` unchanged: five groups, 32 items, each with the route it links
  * to where one exists.
  *
- * Explicitly not a logo wall, which is the note the original carried and the
- * reason it is worth keeping: a grouped list says which layer each technology
- * sits in, and that is the only part a client's own technical reviewer reads
- * closely.
+ * One row per layer, because the layer a technology sits in is the part a
+ * client's own technical reviewer reads closely. A mark is only shown beside
+ * its name.
  */
 export function TechnologyEcosystem() {
   return (
-    <Section id="ecosystem" labelledBy="ecosystem-title" tone="light">
-      <Container>
-        <SectionHeading
-          id="ecosystem-title"
-          emphasis="not a logo wall."
-          intro="Grouped by what each layer is for, because which layer a technology sits in is the part a technical reviewer reads closely."
-        >
-          The stack,
-        </SectionHeading>
-
-        <RvGroup
-          as="ul"
-          className="m-0 mt-12 grid list-none gap-x-12 gap-y-12 p-0 sm:grid-cols-2 lg:grid-cols-3"
-          each={0.05}
-        >
+    <section id="ecosystem" aria-labelledby="ecosystem-title" className="yr-section">
+      <div className="mh-in mh-night theme-band mh-plate st">
+        <div className="st-head">
+          <h2 id="ecosystem-title">
+            The stack, <b>layer by layer.</b>
+          </h2>
+          <p>
+            Grouped by what each layer is for, because which layer a technology sits in is the part
+            a technical reviewer reads closely.
+          </p>
+        </div>
+        <ul className="st-rows">
           {ECOSYSTEM.map((group) => (
-            <RvItem key={group.name} as="li" className="border-t border-line pt-6">
-              <h3 className="m-0 font-heading text-h3 font-bold text-ink">{group.name}</h3>
-              <ul className="m-0 mt-4 flex list-none flex-col gap-2 p-0">
-                {group.items.map((item) => (
-                  <li key={item.name}>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="font-body text-small text-ink-secondary underline decoration-line underline-offset-4 transition-colors hover:text-accent"
-                      >
-                        {item.name}
-                      </a>
-                    ) : (
-                      <span className="font-body text-small text-ink-secondary">{item.name}</span>
-                    )}
-                  </li>
-                ))}
+            <li key={group.name}>
+              <h3>{group.name}</h3>
+              <ul>
+                {group.items.map((item) => {
+                  const mark = MARKS[item.name];
+                  return (
+                    <li key={item.name}>
+                      {mark ? (
+                        <img
+                          src={stackIcon(mark)}
+                          alt=""
+                          width={24}
+                          height={24}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : null}
+                      {item.href ? <a href={item.href}>{item.name}</a> : <span>{item.name}</span>}
+                    </li>
+                  );
+                })}
               </ul>
-            </RvItem>
+            </li>
           ))}
-        </RvGroup>
-      </Container>
-    </Section>
+        </ul>
+      </div>
+    </section>
   );
 }
 

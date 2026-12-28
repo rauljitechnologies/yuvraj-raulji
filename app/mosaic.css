@@ -252,3 +252,282 @@
     transform: none;
   }
 }
+
+/* ── Technology guides on /expertise/ ───────────────────────── */
+.gd {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gd > li {
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.gd-top {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  height: 210px;
+  align-items: flex-end;
+  background: #101113;
+}
+
+.gd-top img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gd-top::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(16 17 19 / 92%), rgb(16 17 19 / 45%) 45%, transparent 80%);
+  content: '';
+}
+
+.gd > li:hover .gd-top img {
+  transform: scale(1.04);
+}
+
+.yr-page main .gd h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 22px 18px;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.gd h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gd-say {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+}
+
+.yr-page main .gd-say p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.yr-page main .gd-say .gd-no {
+  padding-left: 16px;
+  border-left: 3px solid #d92d3a;
+}
+
+.gd-no b {
+  display: block;
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+.gd details {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+}
+
+.gd summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.gd summary::-webkit-details-marker {
+  display: none;
+}
+
+.gd summary svg {
+  transition: transform 0.25s;
+}
+
+.gd details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.gd dl {
+  display: grid;
+  gap: 14px;
+  margin: 4px 0 8px;
+}
+
+.gd dt {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gd dd {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.gd-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-bright);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gd-go:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (width >= 700px) {
+  .gd {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1100px) {
+  .gd {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* An opened card grows by itself; its neighbours keep their height. */
+.gd:has(details[open]) {
+  align-items: start;
+}
+
+/* ── The stack, one row per layer ───────────────────────────── */
+#ecosystem {
+  padding-inline: var(--mh-gutter);
+}
+
+.st-head {
+  display: grid;
+  gap: 14px 48px;
+  margin-bottom: 28px;
+}
+
+.yr-page main .st-head h2 {
+  margin: 0;
+  color: #ffffff;
+}
+
+.st-head h2 b {
+  color: #ff6a74;
+  font-weight: inherit;
+}
+
+.yr-page main .st-head p {
+  max-width: 52ch;
+  margin: 0;
+  color: #c9c9d1;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.st ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-rows > li {
+  display: grid;
+  gap: 14px 32px;
+  padding: 22px 0;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+
+.yr-page main .st h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.st-rows ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.st-rows ul li {
+  position: relative;
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 12px;
+  background: #17191d;
+  color: #f3f0eb;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.st-rows img {
+  width: 24px;
+  height: 24px;
+}
+
+.st-rows a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.st-rows a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.st-rows ul li:has(a:hover) {
+  border-color: #ff6a74;
+}
+
+@media (width >= 900px) {
+  .st-head {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .st-rows > li {
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-top img,
+  .gd summary svg {
+    transition: none;
+  }
+}

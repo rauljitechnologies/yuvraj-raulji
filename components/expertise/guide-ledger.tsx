@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowRight, Plus } from 'lucide-react';
 import { useState } from 'react';
 import {
   GUIDES,
@@ -11,129 +12,105 @@ import {
 } from '../../lib/expertise-guides';
 import { techHref } from '../../lib/technology';
 
-/**
- * ══════════════════════════════════════════════════════════════════════════
- * THE GUIDE LEDGER
- * ══════════════════════════════════════════════════════════════════════════
- *
- * One row per technology, a filter over them, and the four questions each
- * guide answers opening inside the row.
- *
- * ── Why a ledger and not eleven cards ───────────────────────────────────
- *
- * The only reason anyone is in this section is to rule technologies OUT.
- * As a three-column card grid that is a scan across three columns and down
- * four rows, with the line that does the ruling out — the limit — landing
- * at a different height in every cell, because it sits under a summary
- * that is a different length in each one.
- *
- * As a ledger the two things a reader is comparing are two COLUMNS that
- * line up all the way down the page: what it is on the left, where it
- * stops on the right. Taking the right column top to bottom is the
- * fastest path to "not this one". The layout is the page's argument
- * rather than a container for it.
- *
- * ── What the filter does and does not do ────────────────────────────────
- *
- * It hides rows; it does not reorder or paginate them. Eleven is small
- * enough that the whole list is the default and the filter is a
- * convenience, which is why `all` is first and selected. Filtering is
- * state, not a route: a URL per filter would be four more pages in the
- * sitemap saying the same thing, and scripts/check-routes.mjs would be
- * right to complain. Without JavaScript every row renders, which is the
- * useful state anyway.
- *
- * ── The four questions ──────────────────────────────────────────────────
- *
- * `<details>`, so the answers are in the HTML for a reader and for a
- * crawler rather than behind a fetch, and so the ledger keeps its height
- * until someone asks. The summary is the row and it is a real control with
- * its own focus ring; the only other target in the row is the guide link
- * in the opened body, so there is no nested-interactive problem.
- */
-/**
- * Where a guide's page is.
- *
- * Ten of the twelve are technology pages at the root and resolve from the
- * slug; Generative AI is covered by a service page, so it carries its own.
- * The row does not care which, and neither should a reader.
- */
+/** One photograph per guide, by slug. Paths are complete up to the width. */
+const PHOTOS: Readonly<Record<string, readonly [string, number, number]>> = {
+  shopify: ['/assets/hero/bags', 800, 1600],
+  magento: ['/assets/hero/warehouse', 800, 1600],
+  woocommerce: ['/assets/hero/shop', 800, 1600],
+  wordpress: ['/assets/home/photo/web', 640, 1120],
+  'headless-commerce': ['/assets/hero/cables', 800, 1600],
+  'ai-commerce': ['/assets/home/photo/commerce', 640, 1120],
+  'ai-search': ['/assets/home/photo/search', 640, 1120],
+  'ai-automation': ['/assets/home/photo/systems', 640, 1120],
+  'generative-ai': ['/assets/home/photo/ai', 640, 1120],
+  'digital-transformation': ['/assets/hero/train', 800, 1600],
+  nextjs: ['/assets/hero/code', 800, 1600],
+  mixpanel: ['/assets/home/photo/growth', 640, 1120],
+};
+const OTHER = ['/assets/hero/desk', 800, 1600] as const;
+
+/** Generative AI is covered by a service page, so it carries its own link. */
 const guideHref = (g: GuideCard) => g.href ?? techHref(g.slug);
 
+/**
+ * One photo card per technology, with a filter over them.
+ *
+ * Each card names the case against its own subject, so a reader can rule a
+ * technology out without opening the guide. The four questions sit in a
+ * `<details>`: they are in the HTML with or without JavaScript. The filter is
+ * state and not a route, because a page per filter would repeat this one.
+ */
 export function GuideLedger() {
   const [group, setGroup] = useState<GuideGroup | 'all'>('all');
   const shown = GUIDES.filter((g) => group === 'all' || g.group === group);
 
   return (
     <>
-      <div className="yr-gl-tabs" role="group" aria-label="Filter guides by category">
-        {GUIDE_GROUPS.map((t) => {
-          const count =
-            t.id === 'all' ? GUIDES.length : GUIDES.filter((g) => g.group === t.id).length;
-          return (
+      <div className="mz-tools">
+        <div role="toolbar" aria-label="Filter guides by category">
+          {GUIDE_GROUPS.map((t) => (
             <button
               key={t.id}
               type="button"
-              className="yr-gl-tab"
-              data-on={group === t.id}
               aria-pressed={group === t.id}
               onClick={() => setGroup(t.id)}
             >
-              {t.label} <span aria-hidden="true">({count})</span>
+              {t.label}
             </button>
-          );
-        })}
+          ))}
+        </div>
+        <p aria-live="polite">
+          {shown.length} of {GUIDES.length} shown
+        </p>
       </div>
 
-      <ul className="yr-gl">
-        {shown.map((g) => (
-          <li key={g.slug}>
-            <details className="yr-gl-row">
-              <summary className="yr-gl-sum">
-
-                <span className="yr-gl-id">
-                  <h3>{g.name}</h3>
-                  <p>{g.categoryLabel}</p>
-                </span>
-
-                {/* "In one line" and not "What it is", which is what this
-                    key said and what the FIRST of the four questions below
-                    is also called: the row then printed the same label
-                    twice, once over a summary and once over the fuller
-                    answer, and a reader opening the row found the heading
-                    they had just read. */}
-                <span className="yr-gl-col yr-gl-col--for">
-                  <span className="yr-xk yr-xk--plain">In one line</span>
-                  <p>{g.summary}</p>
-                </span>
-
-                <span className="yr-gl-col yr-gl-col--against">
-                  <span className="yr-xk yr-xk--no">Think twice when</span>
-                  <p>{g.thinkTwice}</p>
-                </span>
-
-                <span aria-hidden="true" className="yr-gl-sign">
-                  +
-                </span>
-              </summary>
-
-              <div className="yr-gl-body">
-                <dl className="yr-gl-qs">
-                  {g.questions.map((answer, k) => (
-                    <div key={GUIDE_QUESTIONS[k]}>
-                      <dt>{GUIDE_QUESTIONS[k]}</dt>
-                      <dd>{answer}</dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <p className="yr-gl-go">
-                  <Link href={guideHref(g)}>Read the {g.name} guide →</Link>
-                </p>
+      <ul className="gd">
+        {shown.map((g) => {
+          const [base, small, large] = PHOTOS[g.slug] ?? OTHER;
+          return (
+            <li key={g.slug}>
+              <div className="gd-top">
+                <img
+                  src={`${base}-${small}.webp`}
+                  srcSet={`${base}-${small}.webp ${small}w, ${base}-${large}.webp ${large}w`}
+                  sizes="(max-width: 767px) 92vw, 440px"
+                  alt=""
+                  width={800}
+                  height={450}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3>
+                  <Link href={guideHref(g)}>{g.name}</Link>
+                </h3>
               </div>
-            </details>
-          </li>
-        ))}
+              <div className="gd-say">
+                <p>{g.summary}</p>
+                <p className="gd-no">
+                  <b>Think twice when</b> {g.thinkTwice}
+                </p>
+                <details>
+                  <summary>
+                    Four quick answers
+                    <Plus size={18} aria-hidden="true" />
+                  </summary>
+                  <dl>
+                    {g.questions.map((answer, k) => (
+                      <div key={GUIDE_QUESTIONS[k]}>
+                        <dt>{GUIDE_QUESTIONS[k]}</dt>
+                        <dd>{answer}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
+                <Link href={guideHref(g)} className="gd-go">
+                  Read the {g.name} guide
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </>
   );
