@@ -219,7 +219,7 @@ export function SiteNav({ active }: { active?: string }) {
         Skip to content
       </a>
 
-      <header className="mh-header" data-hidden={hidden && !open}>
+      <header className="mh-header mh-night theme-band" data-hidden={hidden && !open}>
         <div className="mh-bar">
           <Link href="/" aria-label="Yuvraj Raulji, home" className="mh-logo">
             {/* A plain <img>, not next/image: `output: 'export'` turns the

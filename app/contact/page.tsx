@@ -7,6 +7,7 @@ import { contactSchema, type Crumb } from '../../lib/schema';
 import { CONTACT, OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
 import { ROLE_LINE } from '../../lib/identity';
+import { World } from '../../components/chrome/world';
 import { ArrowRight, BriefcaseBusiness, Mail, MessageCircle, Phone } from 'lucide-react';
 import { StudioPortrait } from '../../components/chrome/portrait-frame';
 
@@ -258,6 +259,7 @@ export default function ContactPage() {
           </Rise>
         </Shell>
       </Section>
+      <World />
     </Page>
   );
 }

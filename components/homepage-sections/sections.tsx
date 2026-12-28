@@ -15,6 +15,7 @@ import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
 import Link from 'next/link';
 import { StudioPortrait } from '../chrome/portrait-frame';
+import { Photo as StepPhoto, type PhotoName } from '../chrome/person';
 import { PhotoTabs } from './photo-tabs';
 
 /**
@@ -205,6 +206,9 @@ function ButtonLink({ href, children, quiet }: { href: string; children: string;
     </Link>
   );
 }
+
+/** One photograph per step of APPROACH, in its order. */
+const STEP_PHOTOS: readonly PhotoName[] = ['meeting', 'home:web', 'plan', 'home:software', 'home:growth'];
 
 const TECH = STACK_GROUPS.flatMap((g) => g.items);
 
@@ -548,17 +552,29 @@ export function Process() {
             </ButtonLink>
           </div>
         </div>
-        <ol className="mh-line-steps">
-          {APPROACH.map((step) => (
-            <li key={step.no}>
-              <h3>{step.name}</h3>
-              <p>{step.body}</p>
-              <p className="mh-line-get">
-                <span>You get</span> {APPROACH_DELIVERABLE[step.no]}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <PhotoTabs
+          id="process"
+          label="Steps of a project"
+          look="pills"
+          tabs={APPROACH.map((step, i) => ({
+            key: step.name.toLowerCase(),
+            tab: step.name,
+            panel: (
+              <div className="mh-split mh-split--flip">
+                <div className="mh-split-say hx-step">
+                  <h3>{step.name}</h3>
+                  <p>{step.body}</p>
+                  <p className="hx-step-get">
+                    <b>You get</b> {APPROACH_DELIVERABLE[step.no]}
+                  </p>
+                </div>
+                <div className="mh-split-photo">
+                  <StepPhoto name={STEP_PHOTOS[i % STEP_PHOTOS.length]} sizes={SPLIT_SIZES} />
+                </div>
+              </div>
+            ),
+          }))}
+        />
       </div>
     </section>
   );

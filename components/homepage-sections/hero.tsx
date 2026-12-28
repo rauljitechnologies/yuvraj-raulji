@@ -1,74 +1,26 @@
 import Link from 'next/link';
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  BadgeCheck,
+  Bot,
+  Boxes,
+  Code2,
+  LayoutTemplate,
+  Plug,
+  RefreshCw,
+  Search,
+  ShoppingBag,
+  Sparkles,
+  Store,
+  User,
+  type LucideIcon,
+} from 'lucide-react';
+import type { ReactNode } from 'react';
 import { HERO_METRICS } from '../../lib/homepage';
-import { HEADLINE, NAME, ROLE_TITLE } from '../../lib/identity';
+import { HEADLINE, NAME } from '../../lib/identity';
+import { HeroScenes } from './hero-scenes';
 
-/**
- * ══════════════════════════════════════════════════════════════════════════
- * HOMEPAGE HERO — the first screen, and the only h1 on the site's front page
- * ══════════════════════════════════════════════════════════════════════════
- *
- * The composition and the type are written up over section 1 of app/mh.css.
- * What belongs here is the content decisions, because the shape of this
- * screen has been argued three times and the copy twice.
- *
- * ── The shape ────────────────────────────────────────────────────────────
- *
- * A photographic first screen: the portrait bleeds off the right, the
- * headline and the ask sit on the left, and the four facts run along the
- * foot. It is dark in both themes because the photograph is.
- *
- * ── The copy, and what "SEO friendly" meant here ─────────────────────────
- *
- * The headline was "Commerce platforms that drive growth." It is a good
- * line and it contained no term anybody searches: "commerce platforms" is
- * a category nobody types, and the word a buyer types is "eCommerce".
- *
- * The lede was worse in the other direction — nine platform names in one
- * comma list, which is a keyword dump wearing a sentence, and the reader
- * has to hold the whole list open before the verb pays off.
- *
- * So the headline takes the search term and the outcome, and the platform
- * names come out of the prose entirely. They were a mono row under the
- * headline for one release; the owner removed it, and the first screen is
- * better for it — the headline, one sentence, two buttons and the figures
- * is already four things competing, and a ninth line of uppercase mono was
- * the fifth.
- *
- * The names did not leave the PAGE, which is what matters for search: the
- * stack row under the client wall carries all ten of them in visible text,
- * which is what scripts/check-keywords.mjs reads, and the <title>, the
- * meta keywords and eleven sections of prose carry them again. Nothing was
- * lost but the repetition.
- *
- * ── Where the page's own primary keyword lives ───────────────────────────
- *
- * lib/content-map.ts gives this page `yuvraj raulji`, and a
- * value-proposition h1 does not contain it.
- *
- * A signature line under the calls to action used to carry the name, both
- * halves of the positioning and the location. The owner removed it, and
- * the column is tighter for it — it was a fifth block under four.
- *
- * The name is still in the first viewport: the header wordmark sets
- * "Yuvraj" and "Raulji" either side of the portrait in the brand crimson,
- * and its link carries `aria-label="Yuvraj Raulji, home"`. The <title>,
- * the Person node, the footer and /about/ carry it in full besides, and
- * scripts/check-keywords.mjs matches word by word against the whole page,
- * so the gate holds.
- *
- * It is worth knowing that this is the weakest the homepage's own name
- * signal has been, and that the header is now carrying it alone above the
- * fold, before anything else comes out of this column.
- */
-
-/**
- * The marks inside the hero buttons.
- *
- * Inline paths, not `lucide-react`. The library is a dependency here
- * but importing from it on this screen would pull a component runtime
- * onto the page that decides the LCP; three `<path>` strings cost
- * nothing and render server-side.
- */
 function CardIcon({ d }: { d: readonly string[] }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
@@ -79,14 +31,6 @@ function CardIcon({ d }: { d: readonly string[] }) {
   );
 }
 
-/* The two arrows the design puts inside its buttons: a right arrow on
-   the filled one and an up-right one on the outline, which is the
-   convention for "this goes somewhere else on the site". */
-const ICON_ARROW = ['M5 12h14', 'm13 6 6 6-6 6'] as const;
-
-const ICON_ARROW_UP = ['M7 17 17 7', 'M8 7h9v9'] as const;
-
-/** One per entry in `HERO_METRICS`, in the same order. */
 const METRIC_ICONS = [
   ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z', 'M12 7.5V12l3 2'],
   ['M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z', 'M4.5 20.5a7.5 7.5 0 0 1 15 0'],
@@ -94,132 +38,211 @@ const METRIC_ICONS = [
   ['M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z', 'm8.5 14-1 7.5L12 19l4.5 2.5-1-7.5'],
 ] as const;
 
+type Chip = { icon: LucideIcon; title: string; note: string };
+
+/** The parts every scene shares: the claim, the links, three facts and a card. */
+function Panel({
+  title,
+  lead,
+  primary,
+  chips,
+  card,
+}: {
+  title: ReactNode;
+  lead: ReactNode;
+  primary: { href: string; label: string };
+  chips: readonly Chip[];
+  card: { href: string; title: string; note: string; link: string; image?: string };
+}) {
+  return (
+    <>
+      {title}
+      <p className="hx-lead">{lead}</p>
+      <div className="mh-ctas">
+        <Link
+          href={primary.href}
+          data-event={primary.href === '/contact/' ? 'contact_cta_click' : 'cta_click'}
+          className="mh-btn mh-btn--lg"
+        >
+          {primary.label}
+          <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+        <Link href="/work/" data-event="cta_click" className="mh-btn-2 mh-btn--lg">
+          See selected work
+        </Link>
+      </div>
+      <ul className="hx-chips">
+        {chips.map(({ icon: Icon, title: name, note }) => (
+          <li key={name}>
+            <span aria-hidden="true">
+              <Icon size={17} strokeWidth={2} />
+            </span>
+            <span>
+              <b>{name}</b>
+              {note}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <Link href={card.href} className="hx-card">
+        {card.image ? (
+          <img src={card.image} alt="" width={640} height={328} decoding="async" loading="lazy" />
+        ) : null}
+        <span>
+          <b>{card.title}</b>
+          {card.note}
+          <em>
+            {card.link}
+            <ArrowRight size={15} aria-hidden="true" />
+          </em>
+        </span>
+      </Link>
+    </>
+  );
+}
+
+const scene = (name: string, small: number, large: number) => ({
+  src: `/assets/home/hero/${name}-${large}.webp`,
+  srcSet: `/assets/home/hero/${name}-${small}.webp ${small}w, /assets/home/hero/${name}-${large}.webp ${large}w`,
+});
+
+/**
+ * The homepage's first screen, in four scenes: Yuvraj, then the three kinds of
+ * work. Only the first carries the h1.
+ */
 export function Hero() {
   return (
-    <section id="top" className="mh-hero mh-night" aria-labelledby="hero-title">
-      <div className="mh-hero-inner">
-        <div className="mh-hero-say">
-          {/* ── The lines come from lib/identity.ts ───────────────────
-              They were hard-coded here and said something different from
-              `HEADLINE` in that file, which is the single-source rule that
-              file exists to hold. The note over the constant carries the
-              reasoning for the line itself.
-
-              The trailing space after every line but the last is
-              load-bearing. JSX drops whitespace that spans a newline, so
-              with the spans set to `display: inline` under 560px (see
-              app/mh.css) the lines rendered as one run-together word.
-
-              The two-line break is still a measured decision rather than a
-              default: six patterns were rendered at 152.64px against the
-              1312px shell, and a break here fills it without leaving the
-              sub-50px of air that does not survive the widths between the
-              clamp's stops. */}
-          <h1 id="hero-title" className="mh-h1">
-            {HEADLINE.map((line, i) => {
-              const text = typeof line === 'string' ? line : line.text;
-              const accent = typeof line !== 'string' && line.accent;
-              const last = i === HEADLINE.length - 1;
-              return (
-                <span key={text}>
-                  {accent ? <b>{text}</b> : text}
-                  {last ? null : ' '}
-                </span>
-              );
-            })}
-          </h1>
-
-          {/* ── The foot row ─────────────────────────────────────────
-              The lede and the buttons share one row below the headline,
-              the lede held to its own measure on the left and the buttons
-              pushed to the shell's right edge. That is the reference's
-              composition, measured at 1440: a 500px paragraph at x=64 and
-              the two links ending at x=1376, with the headline running the
-              full 1312 above both. */}
-          <div className="mh-hero-foot">
-            {/* First person, which is what a hero lede on a personal
-                site should be: the page is him, not a company.
-
-                ── Why this is shorter than it was ──────────────────────
-                It ran 72 words with NINE bolded phrases: enterprise
-                eCommerce architecture, headless commerce, applied
-                generative AI, Magento 2 / Adobe Commerce, Shopify Plus,
-                Next.js and React storefronts, Node.js APIs. Every one of
-                those is a true claim and the paragraph was still a keyword
-                list wearing a sentence — nine competing emphases is the
-                same as none, and the reader it was written for is deciding
-                in about eight seconds whether their stack is on the list.
-
-                Three bolds now, and the names that came out did not leave
-                the first screen: the Core Stack row directly below carries
-                Next.js, React, Magento 2, Shopify Plus, Node.js and AWS
-                with their marks, and WooCommerce, the APIs and the rest are
-                in the chapters and the technology grid further down, which
-                is what scripts/check-keywords.mjs reads.
-
-                No em dash anywhere in it: check-prohibited-titles.sh fails
-                the build on one in shipped copy. */}
-            <p className="mh-hero-lead">
-              I’m {NAME}, a Senior Software Developer and Technology Partner. I build online
-              stores on <b>Magento 2, Adobe Commerce, Shopify and WooCommerce</b>, fast storefronts
-              in <b>Next.js and React</b>, and <b>AI tools that work with your own data</b>. I work
-              remotely with businesses in India and around the world.
-            </p>
-
-            <div className="mh-ctas">
-              <Link href="/contact/" data-event="contact_cta_click" className="mh-btn mh-btn--lg">
-                <span className="mh-roll">
-                  <span>
-                    <span>Start a project</span>
-                    <span aria-hidden="true">Start a project</span>
-                  </span>
-                </span>
-                <CardIcon d={ICON_ARROW} />
-              </Link>
-
-              <Link href="/work/" data-event="cta_click" className="mh-btn-2 mh-btn--lg">
-                <span className="mh-roll">
-                  <span>
-                    <span>See selected work</span>
-                    <span aria-hidden="true">See selected work</span>
-                  </span>
-                </span>
-                <CardIcon d={ICON_ARROW_UP} />
-              </Link>
-            </div>
-          </div>
-
-        </div>
-        <figure className="mh-hero-me">
-          <img
-            src="/assets/home/yr-studio-1080.webp"
-            srcSet="/assets/home/yr-studio-480.webp 480w, /assets/home/yr-studio-720.webp 720w, /assets/home/yr-studio-1080.webp 1080w"
-            sizes="(max-width: 1023px) 100vw, 46vw"
-            alt={`${NAME}, ${ROLE_TITLE}, in a dark suit`}
-            width={1080}
-            height={1512}
-            fetchPriority="high"
-            decoding="async"
-          />
-          {/* A store he worked on, so the first screen shows the person and the work. */}
-          <figcaption>
-            <img
-              src="/assets/home/screen-powerlook-640.webp"
-              alt="The Powerlook online store"
-              width={640}
-              height={328}
-              decoding="async"
-            />
-            <span>
-              <b>Powerlook</b> One of the stores I have worked on
-            </span>
-          </figcaption>
-        </figure>
-      </div>
-
-
-      {/* `HERO_METRICS` in lib/homepage.ts: the years, and three facts
-          about working together. */}
+    <section id="top" className="mh-night hx" aria-labelledby="hero-title">
+      <HeroScenes
+        scenes={[
+          {
+            key: 'me',
+            tab: 'Work with me',
+            icon: <User size={16} />,
+            image: scene('me', 1440, 2400),
+            panel: (
+              <Panel
+                title={
+                  <h1 id="hero-title" className="hx-title">
+                    {HEADLINE.map((line) =>
+                      typeof line === 'string' ? `${line} ` : <b key={line.text}>{line.text}</b>,
+                    )}
+                  </h1>
+                }
+                lead={
+                  <>
+                    I’m {NAME}, a Senior Software Developer and Technology Partner. I build online
+                    stores on <b>Magento 2, Adobe Commerce, Shopify and WooCommerce</b>, fast
+                    storefronts in <b>Next.js and React</b>, and{' '}
+                    <b>AI tools that work with your own data</b>. I work remotely with businesses
+                    in India and around the world.
+                  </>
+                }
+                primary={{ href: '/contact/', label: 'Start a project' }}
+                chips={[
+                  { icon: Store, title: 'Magento and Shopify', note: 'Stores, moves and upgrades' },
+                  { icon: Code2, title: 'Next.js and React', note: 'Fast storefronts' },
+                  { icon: BadgeCheck, title: 'Generative AI', note: 'Certified, November 2026' },
+                ]}
+                card={{
+                  href: '/work/',
+                  title: 'Powerlook',
+                  note: 'One of the stores I have worked on',
+                  link: 'See selected work',
+                  image: '/assets/home/screen-powerlook-640.webp',
+                }}
+              />
+            ),
+          },
+          {
+            key: 'stores',
+            tab: 'Online stores',
+            icon: <ShoppingBag size={16} />,
+            image: scene('stores', 960, 1920),
+            panel: (
+              <Panel
+                title={
+                  <h2 className="hx-title">
+                    An online store that <b>fits how you sell.</b>
+                  </h2>
+                }
+                lead="Magento 2, Adobe Commerce, Shopify and WooCommerce. I build new stores, move old ones and fix the ones that have become slow."
+                primary={{ href: '/services/ecommerce-development/', label: 'See store development' }}
+                chips={[
+                  { icon: Boxes, title: 'Magento and Adobe Commerce', note: 'Modules, B2B, upgrades' },
+                  { icon: ShoppingBag, title: 'Shopify and Shopify Plus', note: 'Themes, apps, checkout' },
+                  { icon: ArrowLeftRight, title: 'Platform moves', note: 'Products, orders and URLs' },
+                ]}
+                card={{
+                  href: '/work/fashion-d2c/',
+                  title: 'Headless fashion storefront',
+                  note: 'Magento 2, Next.js and Varnish. My part: architecture and delivery.',
+                  link: 'Read the case study',
+                }}
+              />
+            ),
+          },
+          {
+            key: 'ai',
+            tab: 'AI and automation',
+            icon: <Sparkles size={16} />,
+            image: scene('ai', 960, 1920),
+            panel: (
+              <Panel
+                title={
+                  <h2 className="hx-title">
+                    Less manual work, <b>with you in control.</b>
+                  </h2>
+                }
+                lead="AI search, assistants and workflow automation that use your own catalogue, policies and orders. Your team approves what matters."
+                primary={{ href: '/ai-automation/', label: 'See AI and automation' }}
+                chips={[
+                  { icon: Bot, title: 'AI agents', note: 'Work within fixed limits' },
+                  { icon: RefreshCw, title: 'Workflow automation', note: 'Fewer manual steps' },
+                  { icon: Search, title: 'AI search', note: 'Understands what shoppers mean' },
+                ]}
+                card={{
+                  href: '/certifications/',
+                  title: 'Generative AI certification',
+                  note: 'IBM and AcceleratorX, completed November 2026.',
+                  link: 'See what it covers',
+                }}
+              />
+            ),
+          },
+          {
+            key: 'apps',
+            tab: 'Web apps',
+            icon: <Code2 size={16} />,
+            image: {
+              src: '/assets/hero/code-1600.webp',
+              srcSet: '/assets/hero/code-800.webp 800w, /assets/hero/code-1600.webp 1600w',
+            },
+            panel: (
+              <Panel
+                title={
+                  <h2 className="hx-title">
+                    Software built around <b>your own process.</b>
+                  </h2>
+                }
+                lead="Customer portals, internal tools and integrations in Next.js, React and Node.js, connected to the systems you already use."
+                primary={{ href: '/services/full-stack-development/', label: 'See web app work' }}
+                chips={[
+                  { icon: LayoutTemplate, title: 'Next.js and React', note: 'Portals and storefronts' },
+                  { icon: Plug, title: 'ERP and CRM', note: 'Stock, prices and orders in step' },
+                  { icon: Code2, title: 'Node.js and APIs', note: 'REST and GraphQL' },
+                ]}
+                card={{
+                  href: '/work/b2b-procurement/',
+                  title: 'Procurement and approvals platform',
+                  note: 'Magento 2, workflows and APIs. My part: systems architecture.',
+                  link: 'Read the case study',
+                }}
+              />
+            ),
+          },
+        ]}
+      />
       <div className="mh-hero-strip">
         <ul className="mh-hero-figs">
           {HERO_METRICS.map((m, i) => (

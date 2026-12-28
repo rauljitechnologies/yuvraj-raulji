@@ -148,11 +148,6 @@
   }
 }
 
-/* The header pill is translucent, and paper over a photograph came out grey. */
-body:has(.yr-photo-hero) .mh-bar {
-  background: color-mix(in srgb, var(--mh-bg) 95%, transparent);
-}
-
 /* ── Bands ──────────────────────────────────────────────────────
    White and ivory in turn, so a long page has a rhythm. Cards take whichever
    of the two their band is not. */

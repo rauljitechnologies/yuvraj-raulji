@@ -15,6 +15,7 @@ import {
   Services,
   Technology,
 } from '../components/homepage-sections/sections';
+import { World } from '../components/chrome/world';
 import { FinalCta } from '../components/homepage-sections/closing';
 import { JsonLd } from '../components/json-ld';
 import { brandHomeSchema, HOME_DESCRIPTION } from '../lib/schema-brand';
@@ -206,6 +207,7 @@ export default function Home() {
           <Faq />
           <Notes />
           <FinalCta />
+          <World />
         </main>
 
         {/* No ask in the footer here: `FinalCta` above it is the ask, and
