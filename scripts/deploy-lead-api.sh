@@ -15,7 +15,7 @@
 # ── What it does not do ──────────────────────────────────────────────────────
 #
 # It never creates a deployment. `clasp create-deployment` issues a new /exec
-# URL, which would leave LEAD_ENDPOINT in lib/site.ts pointing at the old one
+# URL, which would leave LEAD_ENDPOINT in lib/contact.ts pointing at the old one
 # and every enquiry posting into a deployment nobody reads. It updates the
 # deployment the site already posts to, in place, so the URL cannot drift.
 #
@@ -36,16 +36,16 @@ if [ ! -x "$CLASP" ]; then
   exit 1
 fi
 
-URL="$(grep -o "https://script\.google\.com/macros/s/[^']*" "$ROOT/lib/site.ts" | head -1)"
+URL="$(grep -o "https://script\.google\.com/macros/s/[^']*" "$ROOT/lib/contact.ts" | head -1)"
 if [ -z "$URL" ]; then
-  echo "FAIL: no LEAD_ENDPOINT found in lib/site.ts"
+  echo "FAIL: no LEAD_ENDPOINT found in lib/contact.ts"
   exit 1
 fi
 
 # https://script.google.com/macros/s/<deploymentId>/exec
 DEPLOYMENT_ID="$(printf '%s' "$URL" | sed -E 's#.*/macros/s/([^/]+)/exec.*#\1#')"
 
-echo "Deployment (from lib/site.ts):"
+echo "Deployment (from lib/contact.ts):"
 echo "  $DEPLOYMENT_ID"
 echo
 

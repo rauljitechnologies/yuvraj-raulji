@@ -15,7 +15,7 @@
 #
 # ── Usage ────────────────────────────────────────────────────────────────────
 #
-#   ./scripts/check-lead-endpoint.sh              # read the URL from lib/site.ts
+#   ./scripts/check-lead-endpoint.sh              # read the URL from lib/contact.ts
 #   ./scripts/check-lead-endpoint.sh <exec-url>   # test a candidate URL first
 #
 # Exit 0 = healthy, exit 1 = broken. Safe to put in cron or CI.
@@ -34,12 +34,12 @@ if [ $# -ge 1 ]; then
   SOURCE="argument"
 else
   # Single source of truth: whatever the site actually posts to.
-  URL="$(grep -o "https://script\.google\.com/macros/s/[^']*" "$ROOT/lib/site.ts" | head -1)"
-  SOURCE="lib/site.ts"
+  URL="$(grep -o "https://script\.google\.com/macros/s/[^']*" "$ROOT/lib/contact.ts" | head -1)"
+  SOURCE="lib/contact.ts"
 fi
 
 if [ -z "${URL:-}" ]; then
-  echo "FAIL: no endpoint URL found in lib/site.ts"
+  echo "FAIL: no endpoint URL found in lib/contact.ts"
   exit 1
 fi
 
