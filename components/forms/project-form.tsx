@@ -81,9 +81,9 @@ const STEPS: readonly { no: Step; badge: string; head: string; sub: string }[] =
   },
   {
     no: 2,
-    badge: 'Say hello',
+    badge: 'Your details',
     head: 'Your details.',
-    sub: 'Name and work email are all I need. The rest lets me answer with something specific rather than a rate.',
+    sub: 'Only your name, email and message are required.',
   },
 ];
 
@@ -273,13 +273,8 @@ export function ProjectForm({
     setResult(r);
     setSending(false);
 
-    if (r === 'sent') {
-      /* Two events on one moment, deliberately. `generate_lead` is the GA4
-         recommended event and the one marked as the conversion;
-         `form_submit_success` is this funnel's last step and is not. The
-         note over `LeadEvent` in lib/analytics.ts has the reasoning. */
-      track('form_submit_success', { form: 'project', form_location: source });
-    } else {
+    /* `submitLead` records `generate_lead` itself, once per accepted enquiry. */
+    if (r !== 'sent') {
       track('form_submit_error', { form: 'project', outcome: r, form_location: source });
     }
   };
@@ -289,15 +284,13 @@ export function ProjectForm({
       <FormResult
         result={result}
         tone={tone}
-        sentHeading="Message received. Let's build."
+        sentHeading="Message received."
         sentBody={
           <>
             {/* The design's own confirmation, with its em dash as a full
                 stop: check-prohibited-titles fails the build on an em
                 dash, and this string is rendered copy like any other. */}
-            Thank you. I have received your brief and will reply directly with initial
-            architectural notes, within 24 hours, including if I think you do not need the project
-            you just described.
+            Thank you. I have your message and will reply by email.
           </>
         }
         email={CONTACT.email}
@@ -477,11 +470,11 @@ export function ProjectForm({
 
         <TextArea
           name="message"
-          label="What are we building or fixing?"
+          label="What do you need?"
           tone={tone}
           required
           rows={4}
-          placeholder="Share a brief note on your platform, catalog size, or bottlenecks."
+          placeholder="Your platform, what you need, and anything you have already tried."
           value={f.message}
           onChange={(v) => set('message', v)}
           error={errors.message}
@@ -605,13 +598,13 @@ export function ProjectForm({
           </button>
         ) : (
           <button key="send" type="submit" disabled={sending} className="yr-form-go">
-            {sending ? 'Sending…' : 'Say hello & send brief'}
+            {sending ? 'Sending…' : 'Send my project'}
           </button>
         )}
 
         <p className="yr-form-note">
           {step === 1 ? (
-            'One short step after this. Replies within 24 hours on business days.'
+            'One short step after this.'
           ) : (
             <>
               Your details go to one inbox and are used only to answer this enquiry. See the{' '}

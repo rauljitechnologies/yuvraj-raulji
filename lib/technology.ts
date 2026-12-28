@@ -23,10 +23,9 @@
  * is an opinion in Yuvraj's own voice, marked as one. Specifically:
  *
  *   - No measured outcome is attached to a technology that has not produced
- *     one. The 60% page-load and 90% automation figures came out of Magento
- *     work at B2B scale, so they appear on the Magento page and are described
- *     as Magento's on every other page that mentions them. The Shopify page
- *     says in as many words that it has no published metric of its own.
+ *     one, and no percentage, catalogue size or traffic figure is printed at
+ *     all. The ones that stood here had no project report behind them. The
+ *     Shopify page says in as many words that it has no published metric.
  *   - No client is named. Cases are described by what was built, per section 4
  *     of BRAND-DESIGN-GUIDELINE.md.
  *   - The AI pages are written as positions, not portfolios, and say so. There
@@ -467,7 +466,7 @@ const SHOPIFY: Technology = {
     },
   ],
   outcomesNote:
-    'I do not have a Shopify project with a published measurement. The measured results on this site, including the 60% cut in page load times and 90% of order and quote processing automated, come from Magento B2B work.',
+    'I do not have a Shopify project with a published measurement. What changes in your store depends on where it starts, so we measure it before and after.',
 
   faqs: [
     {
@@ -768,7 +767,6 @@ const AI_SEARCH: Technology = {
 
   outcomes: [
     {
-      metric: '3x traffic growth and 45% better engagement',
       label: 'A site built to be found',
       body:
         'Search and content work for an engineering manufacturer, on a site built for discovery and enquiries.',
@@ -792,7 +790,7 @@ const AI_SEARCH: Technology = {
     },
   ],
   outcomesNote:
-    'The measured figure here comes from technical SEO and content work. The other items are what I would measure on an AI search project. I do not have one with a published result yet.',
+    'The manufacturer project was technical SEO and content work. The other items are what I would measure on an AI search project. I do not have one with a published result yet.',
 
   faqs: [
     {
@@ -833,7 +831,7 @@ const AI_SEARCH: Technology = {
     },
     {
       q: 'Do you have an AI search case study?',
-      a: 'Not one with a published result. My search work includes 3x traffic growth for an engineering manufacturer, which came from technical SEO. I will publish an AI search project when I have results to share.',
+      a: 'Not one with a published result. My search work so far is technical SEO, including a website for an engineering manufacturer. I will publish an AI search project when I have results to share.',
     },
   ],
 
@@ -876,7 +874,7 @@ const MAGENTO: Technology = {
   cta: 'Discuss your Magento architecture',
   title: 'Magento 2 and Adobe Commerce Consultant | Yuvraj Raulji',
   description:
-    'Magento 2 and Adobe Commerce: multi-store catalogues at 500K+ SKUs, B2B approval workflows, performance engineering and migrations run without going offline.',
+    'Magento 2 and Adobe Commerce: large multi-store catalogues, B2B approval workflows, performance engineering and migrations run without going offline.',
 
   quickAnswer: {
     answer:
@@ -895,14 +893,14 @@ const MAGENTO: Technology = {
       body:
         'Pages take longer to start loading, and real visitors have a slow time even when tests look fine. The cause is usually the cache or the database.',
       opportunity:
-        'Varnish, Redis, full-page cache, a CDN and database work cut page load times by 60% on a busy B2B platform, with no theme changes.',
+        'On a busy B2B platform I used Varnish, Redis, full-page cache, a CDN and database work, with no theme changes.',
     },
     {
       symptom: 'B2B orders need too many people',
       body:
         'Quotes, special prices and approvals go through email and spreadsheets, and everyone waits.',
       opportunity:
-        'I built five-level approvals into Magento for development, B2B orders, quotes and vendor management. That automated 90% of order and quote processing and cut approval time by 40%.',
+        'I built five-level approvals into Magento for development, B2B orders, quotes and vendor management. Orders and quotes then moved through the system and not through email.',
     },
     {
       symptom: 'Each new store is another copy',
@@ -1009,7 +1007,7 @@ const MAGENTO: Technology = {
       title: 'Less manual work',
       what: 'Takes repeated steps out of quotes, approvals and product checks.',
       how: 'Workflows connect to the Magento API and your approval steps. AI is used only where a step has to read a document.',
-      value: 'On a B2B platform, 90% of order and quote processing was automated and approvals became 40% faster. That used fixed rules and no AI.',
+      value: 'On a B2B platform, I automated order and quote approvals with fixed rules and no AI.',
       human: 'A named person still approves prices, credit and promises to customers.',
       limit: 'It cannot fix a step you do not need. Remove that step first.',
     },
@@ -1058,7 +1056,7 @@ const MAGENTO: Technology = {
       { criterion: 'Customization', cells: ['Effectively unlimited', 'Within platform limits', 'Unlimited, at plugin quality'] },
       { criterion: 'Enterprise complexity', cells: ['Where it is strongest', 'Plus, up to a point', 'Rarely the right answer'] },
       { criterion: 'Operations', cells: ['You own the operating cost', 'Managed for you', 'You own the operating cost'] },
-      { criterion: 'Scalability', cells: ['Yours to engineer, proven at 1M+ users', 'Handled by the platform', 'Yours to engineer'] },
+      { criterion: 'Scalability', cells: ['Yours to engineer', 'Handled by the platform', 'Yours to engineer'] },
       { criterion: 'Content ecosystem', cells: ['Adequate', 'Adequate', 'Best of the three'] },
       { criterion: 'Headless capability', cells: ['GraphQL, mature', 'Storefront API, Hydrogen', 'REST, workable'] },
       { criterion: 'AI opportunity', cells: ['Search, catalogue, operations', 'Search and catalogue', 'Search and content'] },
@@ -1085,28 +1083,25 @@ const MAGENTO: Technology = {
 
   outcomes: [
     {
-      metric: '60%',
-      label: 'Cut in page load times',
+      label: 'Shorter page load times',
       body:
         'On a busy B2B platform, where the delay came from the server and database.',
       context:
-        'Achieved through Varnish, Redis, full-page cache, CDN and database tuning on Magento 2 at multi-store scale. It is a caching and query result, not a theme result, and it is the figure this site quotes most often because it is the best measured.',
+        'The work was Varnish, Redis, full-page cache, a CDN and database tuning on Magento 2. The theme was not changed.',
     },
     {
-      metric: '90%',
-      label: 'Of B2B order and quote processing automated',
+      label: 'B2B orders and quotes automated',
       body:
         'Approval steps for development, B2B orders, quotes and vendor management, built into the platform.',
       context:
-        'From the same B2B commerce platform. Approval cycle time fell by 40% alongside it. The automation was deterministic workflow, not AI, which is worth saying plainly.',
+        'From the same B2B platform. It used fixed rules and no AI.',
     },
     {
-      metric: '500K+',
-      label: 'SKUs under management',
+      label: 'Large catalogues that stay manageable',
       body:
         'With this many products, indexing, attributes and search all need careful planning.',
       context:
-        'Across 12+ multi-store Magento 2 platforms serving 1M+ monthly users, led end to end.',
+        'From my work on multi-store Magento 2 platforms.',
     },
     {
       label: 'Running cost',
@@ -1115,7 +1110,7 @@ const MAGENTO: Technology = {
     },
   ],
   outcomesNote:
-    'These figures all come from Magento work and depend on where each platform started. A store that is already fast will not see a 60% improvement.',
+    'This all comes from Magento work, and results depend on where each platform starts. We measure your store first, so you can see what changed.',
 
   faqs: [
     {
@@ -1136,7 +1131,7 @@ const MAGENTO: Technology = {
     },
     {
       q: 'How much Magento experience is behind this?',
-      a: 'I have worked with Magento since 2018, across three commerce teams. Most recently that covers 12+ multi-store Magento 2 platforms with 500K+ SKUs and 1M+ monthly users, first as a senior developer and since 2023 as team lead.',
+      a: 'I have worked with Magento since 2018, across three commerce teams. Most recently that covers multi-store Magento 2 platforms with large catalogues, first as a senior developer and since 2023 as team lead.',
     },
     {
       q: 'Is Adobe Commerce different from Magento 2 for this work?',
@@ -1156,7 +1151,7 @@ const MAGENTO: Technology = {
     },
     {
       q: 'How can Magento performance be improved?',
-      a: 'Start with caching, slow queries and indexing, because they cause most Magento slowness. Varnish, Redis, full-page cache, a CDN and database work gave a 60% improvement on a B2B platform.',
+      a: 'Start with caching, slow queries and indexing, because they cause most Magento slowness. Varnish, Redis, full-page cache, a CDN and database work is what I used on a busy B2B platform.',
     },
     {
       q: 'Magento or Shopify: which is better?',
@@ -2128,7 +2123,7 @@ const AI_COMMERCE: Technology = {
       body:
         'People spend their day on quotes, approvals, product checks and comparing data.',
       opportunity:
-        'On a B2B platform, 90% of order and quote processing was automated and approvals became 40% faster. It used fixed rules and no AI.',
+        'On a B2B platform, I automated order and quote approvals with fixed rules and no AI.',
     },
     {
       symptom: 'Search does not understand your customers',
@@ -2235,7 +2230,7 @@ const AI_COMMERCE: Technology = {
       title: 'Less manual work',
       what: 'Takes repeated steps out of quotes, approvals and product checks.',
       how: 'Workflows connect to your platform and approval steps. AI is used only where a step has to read a document.',
-      value: 'On a B2B platform, 90% of order and quote processing was automated and approvals became 40% faster.',
+      value: 'On a B2B platform, I automated order and quote approvals.',
       human: 'A named person still approves prices, credit and promises to customers.',
       limit: 'It cannot fix a step you do not need. Remove that step first.',
     },
@@ -2289,7 +2284,7 @@ const AI_COMMERCE: Technology = {
       { criterion: 'Right first choice for', cells: ['Enrichment, search', 'Approvals, routing', 'Low volume'] },
     ],
     note:
-      'Start with fixed rules, and use AI only where the input varies too much for them. The 90% automation on the B2B platform came from workflows and approvals, with no AI.',
+      'Start with fixed rules, and use AI only where the input varies too much for them. The automation on my B2B project came from workflows and approvals, with no AI.',
     links: [
       { href: '/ai-search/', label: 'AI search and GEO, the discovery half of this' },
       { href: '/ai-automation/', label: 'AI automation for the operational half' },
@@ -2308,12 +2303,11 @@ const AI_COMMERCE: Technology = {
 
   outcomes: [
     {
-      metric: '90%',
-      label: 'Of B2B order and quote processing automated',
+      label: 'B2B orders and quotes automated',
       body:
         'Approval steps and quotes built into the platform, using fixed rules and no AI.',
       context:
-        'From a high-traffic B2B commerce platform on Magento 2, with a 40% cut in approval cycle time alongside it. This was deterministic workflow automation, not AI. It is quoted here because it is the record this practice stands on, and mislabelling it would be exactly the thing this page argues against.',
+        'From a busy B2B platform on Magento 2. It used fixed rules and no AI.',
     },
     {
       label: 'Complete product data',
@@ -2332,7 +2326,7 @@ const AI_COMMERCE: Technology = {
     },
   ],
   outcomesNote:
-    'The measured figure here comes from workflow automation, without AI. AI is the newest part of my work, and I do not have a delivered AI project with a published result yet.',
+    'The automation above used workflows, without AI. AI is the newest part of my work, and I do not have a delivered AI project with a published result yet.',
 
   faqs: [
     {
@@ -2449,7 +2443,7 @@ const AI_AUTOMATION: Technology = {
       body:
         'Quotes and approvals go through inboxes, with no record of who approved what or how long it took.',
       opportunity:
-        'On a B2B platform, five-level approvals automated 90% of order and quote processing and cut approval time by 40%.',
+        'On a B2B platform, I built five-level approvals that automated orders and quotes.',
     },
     {
       symptom: 'Only a few people know the answers',
@@ -2557,7 +2551,7 @@ const AI_AUTOMATION: Technology = {
       title: 'Fixed workflows, usually the right answer',
       what: 'Rules, routing and approvals, with no AI.',
       how: 'They connect to your platform and business systems through their APIs.',
-      value: 'This is how 90% of B2B order and quote processing was automated, with approvals 40% faster.',
+      value: 'This is how I automated B2B orders and quotes on a Magento platform.',
       human: 'Exceptions go to a named person.',
       limit: 'They cannot handle input that has no fixed format. That is where AI helps.',
     },
@@ -2603,7 +2597,7 @@ const AI_AUTOMATION: Technology = {
       { criterion: 'Try this first', cells: ['Almost always', 'When rules fail', 'Rarely, and last'] },
     ],
     note:
-      'Read the table from left to right and stop at the first option that fits. The 90% automation on this site came from the first column.',
+      'Read the table from left to right and stop at the first option that fits. My B2B approvals project came from the first column.',
     links: [
       { href: '/ai-commerce/', label: 'AI commerce, where this applies to catalogue and search' },
       { href: '/digital-transformation/', label: 'digital transformation, the process work that comes first' },
@@ -2618,27 +2612,24 @@ const AI_AUTOMATION: Technology = {
 
   outcomes: [
     {
-      metric: '90%',
-      label: 'Of order and quote processing automated',
+      label: 'Orders and quotes automated',
       body:
         'Five-level approvals for development, B2B orders, quotes and vendor management, using fixed rules.',
       context:
         'From a busy B2B platform on Magento 2. It used fixed rules and no AI, which shows how much simple automation can do.',
     },
     {
-      metric: '40%',
-      label: 'Cut in approval cycle time',
+      label: 'Shorter wait for approvals',
       body:
         'The time people wait for an approval, which your team and customers both notice.',
-      context: 'Measured on the same B2B platform, alongside the automation figure above.',
+      context: 'This is worth measuring before and after the work.',
     },
     {
-      metric: '30%',
-      label: 'Cut in development cycle time',
+      label: 'Shorter development cycles',
       body:
         'This came from clear workflows and approval steps in the development process.',
       context:
-        'Recorded as part of the same period of work. It required no new platform, which is the part worth noticing.',
+        'It needed no new platform.',
     },
     {
       label: 'Mistakes caught by the human check',
@@ -2647,7 +2638,7 @@ const AI_AUTOMATION: Technology = {
     },
   ],
   outcomesNote:
-    'All three figures come from workflow and approval automation without AI. I do not have a delivered AI project with a published result yet, and I would like you to know that before we talk.',
+    'This work was workflow and approval automation without AI. I do not have a delivered AI project with a published result yet, and I would like you to know that before we talk.',
 
   faqs: [
     {
@@ -2818,7 +2809,7 @@ const DIGITAL_TRANSFORMATION: Technology = {
       title: 'Scale',
       covers: ['Automation', 'AI', 'Analytics', 'Personalization'],
       body:
-        'We automate what is left. On an earlier project, clear workflows and approval steps alone cut development time by 30%.',
+        'We automate what is left. On an earlier project, clear workflows and approval steps alone made development faster.',
     },
   ],
 
@@ -2927,20 +2918,18 @@ const DIGITAL_TRANSFORMATION: Technology = {
 
   outcomes: [
     {
-      metric: '30%',
-      label: 'Cut in development cycle time',
+      label: 'Shorter development cycles',
       body:
         'This came from clear workflows and approval steps in the development process.',
       context:
-        'Recorded during the same period as the B2B commerce work. It required no new platform, which is the argument this page is making in a single number.',
+        'It needed no new platform.',
     },
     {
-      metric: '90%',
-      label: 'Of B2B order and quote processing automated',
+      label: 'B2B orders and quotes automated',
       body:
         'Five-level approvals for development, B2B orders, quotes and vendor management.',
       context:
-        'From a high-traffic B2B commerce platform on Magento 2, with a 40% reduction in approval cycle time alongside it. Process redesign and workflow modelling, not a replatforming.',
+        'From a busy B2B platform on Magento 2. The process changed and the platform stayed.',
     },
     {
       label: 'Running cost',
@@ -2954,7 +2943,7 @@ const DIGITAL_TRANSFORMATION: Technology = {
     },
   ],
   outcomesNote:
-    'Both figures come from process and workflow improvements. No platform was replaced to get them, so it is worth looking at your processes before buying new software.',
+    'Both came from process and workflow improvements. No platform was replaced to get them, so it is worth looking at your processes before buying new software.',
 
   faqs: [
     {

@@ -393,7 +393,7 @@ const CORE: ContentMapRow[] = [
       words, is the Magento developer record: Team Lead and Senior Magento
       Developer at Archer Business Solution, and earlier roles at Magento IT
       Solutions. Nothing else on the site claims the phrase, and the page it
-      used to claim is /hire/, which owns "hire ecommerce consultant" and is
+      used to claim is /hire/, which owns "hire ecommerce developer" and is
       written for that buyer.
     */
     primaryKeyword: 'magento developer experience',

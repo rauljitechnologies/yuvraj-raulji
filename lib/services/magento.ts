@@ -129,10 +129,9 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        metric: '12+',
-        label: 'Multi-store Magento 2 platforms delivered',
+        label: 'Advice from real multi-store work',
         body:
-          'These platforms carried 500K+ SKUs and 1M+ monthly users. Their store and attribute setup is where the advice on this page comes from.',
+          'I have worked on large multi-store Magento 2 platforms. Their store and attribute setup is where the advice on this page comes from.',
         context:
           'From the employment record: multi-store Magento 2 delivery across B2B, B2C and marketplace models since 2018.',
       },
@@ -143,7 +142,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'Advice has no percentage attached to it, so I do not claim one. The figure above describes the platforms I have worked on, which is the experience the advice comes from.',
+      'Advice has no percentage attached to it, so I do not claim one.',
 
     faqs: [
       {
@@ -340,12 +339,11 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        metric: '500K+',
-        label: 'SKUs carried across multi-store catalogues',
+        label: 'Large catalogues moved with care',
         body:
           'With this many products, one badly mapped field can make a whole category unusable, so the mapping is checked carefully.',
         context:
-          'From the employment record: multi-store Magento 2 platforms handling 500K+ SKUs and 1M+ monthly users.',
+          'From my work on multi-store Magento 2 platforms with large catalogues.',
       },
       {
         label: 'Search visibility held through the move',
@@ -354,7 +352,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'I do not publish traffic figures from migrations, because they belong to the businesses I did the work for. The figure above shows the size of catalogue I have worked with. It is not a migration result.',
+      'I do not publish traffic figures from migrations, because they belong to the businesses I did the work for.',
 
     faqs: [
       {
@@ -554,12 +552,11 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        metric: '30%',
-        label: 'Reduction in development cycle time',
+        label: 'Shorter development cycles',
         body:
           'This came from clear workflows and approval steps. The same structure makes upgrades easier, because so much of an upgrade is coordination.',
         context:
-          'From the verified delivery record, while leading Magento 2 platform delivery.',
+          'From my work leading Magento 2 delivery.',
       },
       {
         label: 'The next upgrade is smaller',
@@ -649,7 +646,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     cta: 'Discuss Magento performance',
     title: 'Magento 2 Performance Optimization | Yuvraj Raulji',
     description:
-      'Magento 2 performance: Varnish, Redis, full-page cache, database and index tuning, measured on field data. 60% improvement on a high-traffic B2B platform.',
+      'Magento 2 performance: Varnish, Redis, full-page cache, database and index tuning, measured on field data. Work I have done on a busy B2B platform.',
 
     primaryKeyword: 'magento 2 performance optimization',
     secondaryKeywords: [
@@ -752,12 +749,11 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        metric: '60%',
-        label: 'Improvement in site speed',
+        label: 'A faster store without a new theme',
         body:
           'This came from caching, a CDN and database work on a high-traffic platform. The theme was not changed.',
         context:
-          'From the verified delivery record: site speed improved by 60% through caching, CDN and database optimization.',
+          'From a busy B2B platform on Magento 2.',
       },
       {
         label: 'Core Web Vitals from real visitors',
@@ -766,7 +762,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'This figure comes from one platform. A store that already has Varnish and Redis set up well has less to gain, so please do not read it as a promise for yours.',
+      'A store that already has Varnish and Redis set up well has less to gain. I measure your store first and tell you what is realistic.',
 
     faqs: [
       {
@@ -955,12 +951,11 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        metric: '30%',
-        label: 'Reduction in development cycle time',
+        label: 'Shorter development cycles',
         body:
           'This came from clear workflows and approval steps. A good release process helps with every change you make.',
         context:
-          'From the verified delivery record, while leading Magento 2 platform delivery.',
+          'From my work leading Magento 2 delivery.',
       },
       {
         label: 'Fewer incidents, and shorter ones',
@@ -1245,7 +1240,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     cta: 'Discuss a Magento integration',
     title: 'Magento ERP and CRM Integration | Yuvraj Raulji',
     description:
-      'Magento 2 ERP, PIM, CRM and OMS integration: explicit contract per field, REST and GraphQL APIs, queues and reconciliation. 90% of B2B approvals automated.',
+      'Magento 2 ERP, PIM, CRM and OMS integration: explicit contract per field, REST and GraphQL APIs, queues and reconciliation. B2B approvals included.',
 
     primaryKeyword: 'magento erp integration',
     secondaryKeywords: [
@@ -1348,24 +1343,22 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     outcomes: [
       {
-        metric: '90%',
-        label: 'Of B2B order and quote processing automated',
+        label: 'B2B orders and quotes automated',
         body:
           'Approval steps for development, B2B orders, quotes and vendor management were built into Magento, with fixed rules and no AI.',
         context:
-          'From the verified delivery record on a B2B procurement platform: approximately 90% of B2B order and quote processes automated.',
+          'From a B2B procurement platform.',
       },
       {
-        metric: '40%',
-        label: 'Cut in approval cycle time',
+        label: 'Shorter wait for approvals',
         body:
           'From the same project. B2B customers notice the time spent waiting for approval more than the speed of a page.',
         context:
-          'From the same B2B procurement platform, measured against the approval process it replaced.',
+          'From the same B2B procurement platform.',
       },
     ],
     outcomesNote:
-      'Both figures come from one B2B procurement platform and compare it with the process it replaced. If part of your approval process is already automated, expect a smaller change.',
+      'Both come from one B2B procurement platform. If part of your approval process is already automated, expect a smaller change.',
 
     faqs: [
       {

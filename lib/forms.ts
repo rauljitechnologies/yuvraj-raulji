@@ -206,15 +206,15 @@ export const SERVICE_OPTIONS = [
   'Other',
 ] as const;
 
-/* The bands follow the published prices: stores start at $1,850 and custom
-   builds at $16,250, and monthly work is its own answer. "Not sure yet" stays
+/* The bands are in US dollars and say so, because the pricing page also
+   shows rupee prices. Monthly work is its own answer. "Not sure yet" stays
    because it is the honest answer often enough that removing it only produces
    a wrong one, and Code.gs reads it as an open budget. */
 export const BUDGET_OPTIONS = [
-  'Under $2,000',
-  '$2,000 to $5,000',
-  '$5,000 to $15,000',
-  '$15,000+',
+  'Under US$2,000',
+  'US$2,000 to US$5,000',
+  'US$5,000 to US$15,000',
+  'US$15,000+',
   'Monthly work',
   'Not sure yet',
 ] as const;

@@ -77,15 +77,14 @@ export default function Resume() {
       <PageHero
         lines={RESUME.h1}
         lede={RESUME.lede}
-        /* The record in four figures, read from `CAREER_STATS` rather than
+        /* The record in figures, read from `CAREER_STATS` rather than
            retyped: this page and the stat band on /experience/ print the
-           same array, so the two cannot disagree about how many years or
-           how many SKUs. */
+           same array, so the two cannot disagree about how many years. */
         aside={
           <HeroBrief
             label="The record"
             note={`${RESUME.career.length} roles`}
-            tiles={CAREER_STATS.slice(0, 4).map((stat, i) => ({
+            tiles={CAREER_STATS.map((stat, i) => ({
               label: stat.label,
               value: stat.value,
               accent: i % 3 === 1,

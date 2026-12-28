@@ -571,7 +571,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The 60% speed improvement on this site comes from a Magento platform. I do not have a WooCommerce project with a published measurement, so I do not claim a figure here.',
+      'I do not have a WooCommerce project with a published measurement, so I do not claim a figure here.',
 
     faqs: [
       {
@@ -772,7 +772,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The automation figures on this site, 90% of B2B order and quote processing and 40% off approval time, come from a Magento B2B platform. I do not have a WooCommerce integration with a published measurement.',
+      'The order and quote automation on this site comes from a Magento B2B platform. I do not have a WooCommerce integration with a published measurement.',
 
     faqs: [
       {
@@ -973,7 +973,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'I do not publish uptime or response-time promises here. They depend on your hosting and the cover we agree. The 30% development cycle figure on this site comes from Magento work.',
+      'I do not publish uptime or response-time promises here. They depend on your hosting and the cover we agree.',
 
     faqs: [
       {

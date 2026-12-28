@@ -73,7 +73,7 @@ const CHANNELS = [
     label: 'Email',
     value: CONTACT.email,
     href: `mailto:${CONTACT.email}`,
-    note: 'Best if you have details to share. I reply within 24 hours on IST business days.',
+    note: 'Best if you have details to share.',
   },
   {
     label: 'WhatsApp',
@@ -123,7 +123,7 @@ export default function ContactPage() {
       */}
       <PageHero
         lines={['Have a project in mind?', { text: "Let's build it together.", accent: true }]}
-        lede="Tell me about the new store, migration, slow checkout, integration or AI idea you have in mind. A few lines are enough to start, and I reply within 24 hours on business days."
+        lede="Tell me about the new store, migration, slow checkout, integration or AI idea you have in mind. A few lines are enough to start."
       />
 
       {/* ── The form, on the paper band ───────────────────────────
@@ -136,24 +136,8 @@ export default function ContactPage() {
           </div>
 
           <Rise className="grid gap-px border border-line bg-line lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-            <div className="flex min-w-0 flex-col gap-item bg-[var(--bg)] p-card">
-              <p className="m-0 max-w-[42ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
-                Name the platform, the problem and anything you have already tried. Only three fields
-                are required.
-              </p>
-              <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                What happens next: I reply within 24 hours on business days, we have a short call,
-                and you get a written quote.
-              </p>
-              <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                Your details are never sold. Messages come to one inbox and I read them myself. If I am not the right person, I will tell you.
-              </p>
-              <p className="m-0 max-w-[42ch] font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
-                My hourly, monthly and starting project rates are on the{' '}
-                <InlineLink href="/pricing/">pricing page</InlineLink>. You get an exact figure after I
-                understand the work.
-              </p>
-            </div>
+            {/* The form is first in the source, so on a phone it comes before the
+                explanation. From `lg` the two sit side by side, text on the left. */}
             {/* `tone="dark"`, and the name is the trap. It does not mean
                 "dark": tailwind.config maps that tone's `text-ink` and
                 `bg-ground` to `--text-rgb` and `--bg-rgb`, the page's own ink
@@ -172,8 +156,26 @@ export default function ContactPage() {
                 colour-contrast audit skips text it computes as having no
                 contrast against an identical background rather than flagging
                 it. The guard added for this is in the audit's stage five. */}
-            <div className="min-w-0 bg-[var(--bg)] p-card">
+            <div className="min-w-0 lg:order-2 bg-[var(--bg)] p-card">
               <ProjectForm tone="dark" id="project-form" source="contact-page" />
+            </div>
+            <div className="flex lg:order-1 min-w-0 flex-col gap-item bg-[var(--bg)] p-card">
+              <p className="m-0 max-w-[42ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
+                Name the platform, the problem and anything you have already tried. Only three fields
+                are required.
+              </p>
+              <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
+                What happens next: I read your message and reply by email, we have a short call, and
+                you get a written quote.
+              </p>
+              <p className="m-0 max-w-[42ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
+                Your details are never sold. Messages come to one inbox and I read them myself. If I am not the right person, I will tell you.
+              </p>
+              <p className="m-0 max-w-[42ch] font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
+                My hourly, monthly and starting project rates are on the{' '}
+                <InlineLink href="/pricing/">pricing page</InlineLink>. You get an exact figure after I
+                understand the work.
+              </p>
             </div>
           </Rise>
 

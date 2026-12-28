@@ -3292,7 +3292,9 @@
    written in sentence case in lib/homepage.ts, and tracking out
    "ARCHITECTURE + DELIVERY" costs about 40px the card does not have. */
 .mh-wk-stack strong {
+  margin-bottom: 2px;
   color: #fff;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -4579,6 +4581,11 @@
      theme, and these two tokens already do. */
   --text-rgb: var(--mh-inv-fg-rgb);
   --bg-rgb: var(--mh-inv-bg-rgb);
+  /* The labels and hints too. Left out, light mode drew them in the page's
+     dark grey on this dark card. */
+  --text-secondary: rgb(var(--mh-inv-fg-rgb) / 0.82);
+  --text-muted: rgb(var(--mh-inv-fg-rgb) / 0.68);
+  --text-faint: rgb(var(--mh-inv-fg-rgb) / 0.6);
 }
 
 /* ── Not a red rectangle ────────────────────────────────────────
@@ -6002,4 +6009,85 @@
   .mh-spot::before {
     transition: none;
   }
+}
+
+/* ── Phase 3 ─────────────────────────────────────────────────── */
+.mh-hero-fig-v {
+  white-space: nowrap;
+}
+
+.mh-tech-more {
+  display: none;
+}
+
+.mh-cta-more {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+@media (width <= 700px) {
+  .mh-hero-figs {
+    gap: 12px;
+  }
+
+  .mh-hero-figs > li {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .mh-hero-fig-v {
+    font-size: 24px;
+  }
+
+  .mh-tech-grid[data-open='false'] .mh-tech-item:nth-child(n + 4) {
+    display: none;
+  }
+
+  .mh-tech-more {
+    display: block;
+    margin: 20px 0 0;
+    text-align: center;
+  }
+}
+
+/* Stacked, the form follows the heading and its one paragraph. The points and
+   the other ways to write come after it. */
+@media (width <= 900px) {
+  .mh-cta-ask {
+    display: contents;
+  }
+
+  .mh-cta-ask .mh-cta-sub {
+    margin-top: -14px;
+  }
+
+  .mh-cta-form {
+    order: 1;
+  }
+
+  .mh-cta-more {
+    order: 2;
+  }
+
+  .mh-cta-more .mh-cta-pts {
+    margin-top: 0;
+  }
+}
+
+/* One section gap between neighbours on the same ground. Each section carried
+   its own top and bottom padding, so some gaps were twice the others. */
+.mh-record {
+  padding-bottom: var(--mh-section);
+}
+
+.mh-cl {
+  padding-top: 0;
+  padding-bottom: var(--mh-section);
+}
+
+#about,
+#process,
+#contact {
+  padding-top: 0;
 }

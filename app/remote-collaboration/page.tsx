@@ -263,12 +263,12 @@ export default function RemoteWork() {
           {/* The verified record, as a reassurance strip rather than a hero
               claim. A client reading about remote collaboration wants to know
               it has been done at scale before. */}
-          <dl className="m-0 mt-grid grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-5">
+          <dl className="m-0 mt-grid grid grid-cols-2 gap-px border border-line bg-line">
             {CAREER_STATS.map((s, i) => (
               <Rise
                 key={s.label}
                 delay={i * 0.05}
-                className="flex flex-col bg-[var(--bg)] px-5 py-6 last:col-span-2 sm:px-7 lg:last:col-span-1"
+                className="flex flex-col bg-[var(--bg)] px-5 py-6 sm:px-7"
               >
                 <dd className="m-0 font-manrope text-[clamp(28px,3vw,42px)] font-extralight leading-none tracking-[-0.04em] text-ink">
                   {s.value.replace('+', '')}

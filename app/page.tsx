@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   keywords: [
     'Yuvraj Raulji',
     'Senior Software Developer',
-    'Technology Strategist',
+    'Technology Partner',
     'Magento 2 Developer',
     'Shopify Developer',
     'eCommerce Development Services',
@@ -223,6 +223,7 @@ export default function Home() {
           <Services />
           <About />
           <Process />
+          {/* Renders nothing until a client approves a quote in writing. */}
           <Reviews />
           <Faq />
           <Notes />

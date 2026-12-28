@@ -24,11 +24,9 @@ export const dynamic = 'force-static';
 const BASE = SITE_URL;
 
 /**
- * `lastModified` previously used `new Date()` for every entry, so every URL
- * claimed to have changed at build time — a freshness signal Google discounts,
- * and one that misrepresents articles which have not been touched in months.
- * Articles now report their own publication date; only the hub pages, whose
- * contents genuinely change when posts are added, use the build date.
+ * Only articles carry `lastModified`, because only they have a real date. Every
+ * other page used the build date, so each deployment told Google that all of
+ * them had changed. No date is better than a wrong one.
  *
  * Six routes were missing entirely and are now listed: /work/, /experience/,
  * /expertise/ and the six pillar pages under it. They were real, rendered,
@@ -39,20 +37,19 @@ function postDate(date: string): Date {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const buildDate = new Date();
   /* Referenced so the import is not elided and the gate above actually runs. */
   void CONTENT_MAP.length;
   return [
-    { url: BASE + '/', lastModified: buildDate, changeFrequency: 'weekly', priority: 1 },
-    { url: BASE + '/about/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.9 },
-    { url: BASE + '/work/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.9 },
-    { url: BASE + '/insights/', lastModified: buildDate, changeFrequency: 'weekly', priority: 0.9 },
-    { url: BASE + '/experience/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.7 },
-    { url: BASE + '/expertise/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.7 },
-    { url: BASE + '/contact/', lastModified: buildDate, changeFrequency: 'yearly', priority: 0.7 },
+    { url: BASE + '/', changeFrequency: 'weekly', priority: 1 },
+    { url: BASE + '/about/', changeFrequency: 'monthly', priority: 0.9 },
+    { url: BASE + '/work/', changeFrequency: 'monthly', priority: 0.9 },
+    { url: BASE + '/insights/', changeFrequency: 'weekly', priority: 0.9 },
+    { url: BASE + '/experience/', changeFrequency: 'monthly', priority: 0.7 },
+    { url: BASE + '/expertise/', changeFrequency: 'monthly', priority: 0.7 },
+    { url: BASE + '/contact/', changeFrequency: 'yearly', priority: 0.7 },
     /* /hire/ carries transactional intent, so it sits with the core pages
        rather than with the services below them. */
-    { url: BASE + '/hire/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.9 },
+    { url: BASE + '/hire/', changeFrequency: 'monthly', priority: 0.9 },
     /*
        The three routes created in redesign v2 for sections relocated off the
        homepage.
@@ -63,50 +60,48 @@ export default function sitemap(): MetadataRoute.Sitemap {
        objection rather than being an entry point, and the six questions that
        earn the rich result are on the homepage.
     */
-    { url: BASE + '/how-we-work/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.8 },
-    { url: BASE + '/ai/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.8 },
-    { url: BASE + '/faq/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.6 },
+    { url: BASE + '/how-we-work/', changeFrequency: 'monthly', priority: 0.8 },
+    { url: BASE + '/ai/', changeFrequency: 'monthly', priority: 0.8 },
+    { url: BASE + '/faq/', changeFrequency: 'monthly', priority: 0.6 },
     /* The replatforming decision page. Priority with the technology hubs
        rather than the services: it is an entry point for a query in its own
        right, not a spoke under one of them. */
-    { url: BASE + '/magento-shopify-migration/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.8 },
+    { url: BASE + '/magento-shopify-migration/', changeFrequency: 'monthly', priority: 0.8 },
     /* The agency partner channel. Same priority as the technology hubs: it is
        an entry point for its own audience rather than a spoke under one. */
-    { url: BASE + '/agencies/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.8 },
+    { url: BASE + '/agencies/', changeFrequency: 'monthly', priority: 0.8 },
     /* The one purchasable offer, and the destination the commercial pages
        should be routing toward. Priority with the core pages. */
-    { url: BASE + '/ecommerce-audit/', lastModified: buildDate, changeFrequency: 'monthly', priority: 0.9 },
+    { url: BASE + '/ecommerce-audit/', changeFrequency: 'monthly', priority: 0.9 },
     /* The services hub. Priority with /expertise/, which it is the sibling of:
        both route to the platform pages rather than competing with them. */
-    { url: BASE + SERVICES.path, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.8 },
+    { url: BASE + SERVICES.path, changeFrequency: 'monthly', priority: 0.8 },
     /* The seven service pages. Priority with the platform hubs: these are the
        pages a build query lands on, and they are the strongest commercial
        intent on the site after /pricing/ and /remote-collaboration/. */
     ...SERVICE_PAGES.map((sp) => ({
       url: `${BASE}${servicePageHref(sp.slug)}`,
-      lastModified: buildDate,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
     /* Commercial intent, so with the core pages. */
-    { url: BASE + PRICING.path, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.8 },
+    { url: BASE + PRICING.path, changeFrequency: 'monthly', priority: 0.8 },
     /* Credentials. A verification page rather than an entry point. */
-    { url: BASE + CERTS.path, lastModified: buildDate, changeFrequency: 'yearly', priority: 0.6 },
+    { url: BASE + CERTS.path, changeFrequency: 'yearly', priority: 0.6 },
     /* The employment funnel. Priority with the core pages: /remote-collaboration/ is
        the page the repositioned site is pointed at, and /resume/ is what a
        recruiter opens next. */
-    { url: BASE + PARTNER.path, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.9 },
-    { url: BASE + REMOTE.path, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.9 },
-    { url: BASE + RESUME.path, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.8 },
+    { url: BASE + PARTNER.path, changeFrequency: 'monthly', priority: 0.9 },
+    { url: BASE + REMOTE.path, changeFrequency: 'monthly', priority: 0.9 },
+    { url: BASE + RESUME.path, changeFrequency: 'monthly', priority: 0.8 },
     /* The policy. Lowest priority on the site and `yearly`: it is listed
        because it is a real indexable page and the content-map gate requires
        every route to be here, not because it competes for anything. */
-    { url: BASE + PRIVACY.path, lastModified: buildDate, changeFrequency: 'yearly', priority: 0.2 },
+    { url: BASE + PRIVACY.path, changeFrequency: 'yearly', priority: 0.2 },
     /* The technology landing pages, at the root. Priority above the pillars:
        these are the pages a platform search lands on. */
     ...TECHNOLOGIES.map((t) => ({
       url: `${BASE}${techHref(t.slug)}`,
-      lastModified: buildDate,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
@@ -119,19 +114,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
        pages and they are what a buyer asks for before a call. */
     ...CASES.map((c) => ({
       url: `${BASE}/work/${c.id}/`,
-      lastModified: buildDate,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
     ...ALL_PLATFORM_SERVICES.map((svc) => ({
       url: `${BASE}${serviceHref(svc.platform, svc.slug)}`,
-      lastModified: buildDate,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
     ...PILLARS.map((p) => ({
       url: `${BASE}${pillarHref(p.slug)}`,
-      lastModified: buildDate,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),

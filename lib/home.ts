@@ -115,7 +115,7 @@ export const TIMELINE: TimelineEntry[] = [
     year: '2020',
     title: 'Senior Magento, B2B',
     body:
-      'High-traffic B2B commerce. Automated 90% of order and quote processing, and cut page load times by 60% through Varnish, Redis, full-page cache and database tuning.',
+      'High-traffic B2B commerce. Automated orders and quotes, and made pages faster through Varnish, Redis, full-page cache and database tuning.',
   },
   {
     year: '2023',
@@ -227,7 +227,6 @@ export const WORK_ITEMS: WorkItem[] = [
     category: 'Web platform · Manufacturing',
     summary: 'A modern engineering brand platform built for discovery and enquiry.',
     stack: ['Web platform', 'Technical SEO', 'Content'],
-    outcome: '3x traffic growth and 45% better engagement',
     img: '/assets/case-covers/manufacturing-cover.webp',
     alt: 'Engineering manufacturer platform engineering brand platform',
     imgW: 1920,

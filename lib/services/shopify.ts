@@ -6,13 +6,8 @@ import type { PlatformService } from '../platform-services';
    service terms, one each.
 
    Every outcome on these five pages is descriptive, and none carries
-   a percentage. That is deliberate and it matches what the hub above
-   them already says in its own outcomesNote: the 60% page-load cut
-   and the 90% order-processing automation came out of Magento work at
-   B2B scale and belong to that platform. There is no Shopify
-   engagement on the record with a published measurement, and moving a
-   Magento number onto a Shopify page would cost more credibility than
-   it bought.
+   a percentage. That is deliberate: there is no Shopify engagement on
+   the record with a published measurement.
 
    The two builds on the record are the plant store and the sports
    nutrition store, both D2C catalogues where the checkout and the
@@ -152,7 +147,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'There is no percentage on this page. The measured results on this site come from Magento projects, and I do not have a Shopify project with a published measurement.',
+      'There is no percentage on this page. I do not have a Shopify project with a published measurement.',
 
     faqs: [
       {
@@ -566,7 +561,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'There is no percentage here. The speed figure on this site comes from Magento work, and what a Shopify store can gain depends on how many apps and scripts it carries today.',
+      'There is no percentage here. What a Shopify store can gain depends on how many apps and scripts it carries today.',
 
     faqs: [
       {
@@ -761,7 +756,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The automation figures on this site, 90% of B2B order and quote processing and 40% off approval time, come from a Magento B2B platform. I do not have a Shopify integration with a published measurement.',
+      'The order and quote automation on this site comes from a Magento B2B platform. I do not have a Shopify integration with a published measurement.',
 
     faqs: [
       {

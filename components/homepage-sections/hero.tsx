@@ -132,11 +132,6 @@ const ICON_ARROW = ['M5 12h14', 'm13 6 6 6-6 6'] as const;
 const ICON_ARROW_UP = ['M7 17 17 7', 'M8 7h9v9'] as const;
 
 export function Hero() {
-  /* Four, not five. `CAREER_STATS` has a fifth — "40+ Brands Served" —
-     and the client wall two screens down now shows forty-eight marks,
-     which is the same claim made better. */
-  const figures = STATS.slice(0, 4);
-
   return (
     <>
       <section id="top" className="mh-hero" aria-labelledby="hero-title">
@@ -203,7 +198,7 @@ export function Hero() {
                   No em dash anywhere in it: check-prohibited-titles.sh fails
                   the build on one in shipped copy. */}
               <p className="mh-hero-lead">
-                I’m {NAME}, a Senior Software Developer and Technology Strategist. I build online
+                I’m {NAME}, a Senior Software Developer and Technology Partner. I build online
                 stores on <b>Magento 2, Adobe Commerce, Shopify and WooCommerce</b>, fast storefronts
                 in <b>Next.js and React</b>, and <b>AI tools that work with your own data</b>. I work
                 remotely with businesses in India and around the world.
@@ -318,13 +313,8 @@ export function Hero() {
                 <CardIcon d={ICON_AWARD} />
               </span>
               <span className="mh-hero-card-t">
-                {/* The SKU figure and the certification, both of which
-                    the repo can evidence: STATS[3] is the 500K+ product
-                    count from lib/career.ts, and the certification is
-                    IBM with AcceleratorX, November 2026, recorded in
-                    lib/certifications.ts. */}
-                <b>{STATS[3].value} SKUs Scaled</b>
-                <span>IBM GenAI Certified</span>
+                <b>GenAI Certified</b>
+                <span>IBM & AcceleratorX</span>
               </span>
             </p>
           </div>
@@ -343,9 +333,8 @@ export function Hero() {
           still meets the proof immediately, but on their own quiet band
           where they are read rather than crowded past.
 
-          The four are `HERO_METRICS` in lib/homepage.ts, and every value
-          comes from `CAREER_STATS`, so each one can be checked on
-          /experience/. */}
+          The four are `HERO_METRICS` in lib/homepage.ts: the years, and three
+          facts about working together. */}
       <section className="mh-record yr-rv" aria-label="The record">
         <div className="mh-in">
           <ul className="mh-hero-figs">

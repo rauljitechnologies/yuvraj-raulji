@@ -52,7 +52,7 @@ export const RESUME = {
   /** The href every "download" link uses. Only meaningful when available. */
   /* The version makes a regenerated CV a new address for browsers and the CDN
      that still hold the old file. Change it when the PDF changes. */
-  href: `${RESUME_FILE}?v=20261223`,
+  href: `${RESUME_FILE}?v=20261223b`,
   /** Suggested filename for the download attribute. */
   filename: 'Yuvraj-Raulji-Senior-Software-Developer.pdf',
 

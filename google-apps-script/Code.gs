@@ -632,8 +632,8 @@ function sendClientEmail_(lead) {
   const html = emailShell_(
     'Your message reached me, ' + esc_(firstName_(lead.name)),
     '<p style="margin:0 0 16px;font-size:14px;color:#444;line-height:1.75">' +
-      'It is in my inbox rather than a queue. I read every enquiry myself and reply within ' +
-      '<b style="color:#111">24 hours</b> on IST business days. If it turns out to be a bad fit, ' +
+      'It is in my inbox rather than a queue. I read every enquiry myself and reply ' +
+      'by email. If it turns out to be a bad fit, ' +
       'I will tell you that rather than quote for it.' +
     '</p>' +
     '<p style="margin:0 0 22px;font-size:14px;color:#444;line-height:1.75">' +
@@ -659,7 +659,7 @@ function sendClientEmail_(lead) {
   MailApp.sendEmail({
     to: lead.email,
     replyTo: CONFIG.OWNER_EMAIL,
-    subject: 'Your enquiry reached ' + CONFIG.BRAND_NAME + ', reply within 24 hours',
+    subject: 'Your enquiry reached ' + CONFIG.BRAND_NAME ,
     htmlBody: html,
     name: CONFIG.BRAND_NAME
   });

@@ -84,18 +84,15 @@ export default function ExperiencePage() {
       <Section id="record" labelledBy="record-title">
         <Shell>
           <div className="mb-head">
-            <Lines as="h2" id="record-title" lines={['Five numbers', 'I can point at.']} />
+            <Lines as="h2" id="record-title" lines={['The record', 'in short.']} />
           </div>
 
-          {/* Five cells, not four. At `lg` they sit in one row; below that the
-              two-column grid leaves the fifth spanning nothing, so it takes the
-              full width rather than sitting half-empty next to a gap. */}
-          <dl className="m-0 grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-5">
+          <dl className="m-0 grid gap-px border border-line bg-line sm:grid-cols-2">
             {STATS.map((s, i) => (
               <Rise
                 key={s.label}
                 delay={i * 0.07}
-                className="flex flex-col bg-[var(--bg)] px-5 py-7 last:col-span-2 sm:px-7 sm:py-9 lg:last:col-span-1"
+                className="flex flex-col bg-[var(--bg)] px-5 py-7 sm:px-7 sm:py-9"
               >
                 <dd className="m-0 font-manrope text-[clamp(38px,4.4vw,64px)] font-extralight leading-none tracking-[-0.04em] text-ink">
                   {s.value.replace('+', '')}

@@ -174,7 +174,7 @@ export function ContactModal() {
               </h2>
               <p className="text-[.88rem] leading-[1.8] text-ink-muted max-w-[300px]">
                 Tell me what is in front of you and what it is costing. I read every message myself
-                and reply within 24 hours on IST business days.
+                and reply by email.
               </p>
             </div>
 
@@ -253,7 +253,7 @@ export function ContactModal() {
             <div className="relative z-[1] inline-flex items-center gap-2 px-3.5 py-2.5 border border-line bg-surface">
               <span className="w-1.5 h-1.5 shrink-0 bg-accent" style={{ boxShadow: '0 0 0 0 rgb(var(--accent-rgb) / .5)', animation: 'avP 1.6s infinite' }} />
               <span className="font-mono text-eyebrow font-bold tracking-[.18em] uppercase text-ink-secondary">
-                Responds within 24 hours
+                Replies by email
               </span>
             </div>
           </div>

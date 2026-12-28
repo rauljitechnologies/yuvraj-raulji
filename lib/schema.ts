@@ -1018,6 +1018,10 @@ export function pricingSchema(crumbs: Crumb[]) {
         ].map((t) => ({
           '@type': 'Offer',
           priceCurrency: t.currency,
+          /* Rupee prices are for clients in India only, as the page says. */
+          ...(t.currency === 'INR'
+            ? { eligibleRegion: { '@type': 'Country', name: 'India' } }
+            : {}),
           priceSpecification: t.from
             ? {
                 '@type': 'PriceSpecification',

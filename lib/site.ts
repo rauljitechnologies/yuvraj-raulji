@@ -74,13 +74,13 @@ export const PROFILES: readonly string[] = [
  * downscale to 1200x630.
  */
 export const OG_IMAGE = {
-  url: `${SITE_URL}/assets/og-card.jpg?v=20261223`,
+  url: `${SITE_URL}/assets/og-card.jpg?v=20261223b`,
   width: 1200,
   height: 630,
   /* The alt names the person and the role, matching the card and the Person
      node. It used to say "working across AI, business and eCommerce", which is
      the old brand line the card itself was rebuilt to stop repeating. */
-  alt: 'Yuvraj Raulji, Senior Software Developer and Technology Strategist',
+  alt: 'Yuvraj Raulji, Senior Software Developer and Technology Partner',
 } as const;
 
 /** The same asset in the shape the `twitter.images` field takes. */
@@ -111,7 +111,7 @@ export const OG_EXPERTISE = card(
 );
 
 /** /hire/ */
-export const OG_HIRE = card('og-hire.jpg', 'Hire Yuvraj Raulji, Your Technology Partner');
+export const OG_HIRE = card('og-hire.jpg?v=20261223b', 'Hire Yuvraj Raulji, Senior Software Developer');
 
 /** /insights/ */
 export const OG_INSIGHTS = card('og-insights.jpg', 'Insights written for the people making the decision');
@@ -152,18 +152,6 @@ export const HERO_CHIPS = [
   { label: 'SEO & CRO Specialist', pos: 'top-[36%] right-[8%]' },
   { label: 'Platform Migration', pos: 'bottom-[28%] left-[8%]' },
   { label: '9+ Years Experience', pos: 'bottom-[18%] right-[7%]' },
-];
-
-/**
- * Every figure here must be verifiable. "100% — Precision" was removed: it was
- * not a measurable claim, and an invented metric standing beside real ones
- * undermines all of them. Replaced with catalogue scale, which is evidenced.
- */
-export const HERO_STATS = [
-  { value: '9+', label: 'Years Experience' },
-  { value: '50+', label: 'Projects Delivered' },
-  { value: '500K+', label: 'SKUs Managed' },
-  { value: '1M+', label: 'Monthly Users' },
 ];
 
 export const MARQUEE_ITEMS = [
@@ -663,40 +651,6 @@ export const INSIGHT_CARDS = [
   { t: 'AI-Powered Digital Transformation', c: 'AI', m: '7 min read' },
 ];
 
-export interface Testimonial {
-  q: string;
-  n: string;
-  r: string;
-  m: string;
-}
-
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    q: 'Exceptional technical expertise combined with strong strategic thinking that delivered real business results.',
-    n: 'Growth-Focused Business',
-    r: 'D2C Brand Engagement',
-    m: 'GB',
-  },
-  {
-    q: 'Delivered scalable solutions that significantly improved our digital operations and team velocity.',
-    n: 'Commerce Leadership Team',
-    r: 'Enterprise Retail Group',
-    m: 'CL',
-  },
-  {
-    q: 'A valuable technology partner for complex commerce initiatives with deep understanding of enterprise scale.',
-    n: 'Enterprise Client',
-    r: 'Platform Modernization',
-    m: 'EC',
-  },
-  {
-    q: 'Professional, innovative, and highly focused on results. One of the best technology engagements we have had.',
-    n: 'Transformation Stakeholder',
-    r: 'Global B2B Enterprise',
-    m: 'TS',
-  },
-];
-
 export interface Faq {
   q: string;
   /** Answer may contain a single inline mailto link, hence the parts split. */
@@ -735,7 +689,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'How do I get started?',
-    a: "Simply reach out via the contact form or email {EMAIL}. Describe your project briefly and I'll respond within 24 hours to schedule a no-obligation strategy conversation.",
+    a: "Simply reach out via the contact form or email {EMAIL}. Describe your project briefly and I'll reply by email to schedule a no-obligation strategy conversation.",
     linkEmail: true,
   },
 ];

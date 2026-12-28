@@ -87,8 +87,8 @@ export const CAREER: readonly CareerRole[] = [
     summary:
       'Leading a development team across Magento 2 and multi-platform commerce builds: architecture direction, code review and delivery accountability.',
     points: [
-      'Led delivery of 12+ multi-store Magento 2 platforms handling 500K+ SKUs and 1M+ monthly users',
-      'Cut development cycle time by 30% by introducing structured workflows and approval processes',
+      'Led delivery of multi-store Magento 2 platforms with large catalogues',
+      'Introduced structured workflows and approval processes for the development team',
       'Designed 5-level approval workflows for development, B2B orders, quotes and vendor management',
       'Set architecture direction for multi-store setups, custom modules and B2B workflows',
       'Tuned server, caching, CDN and cloud infrastructure for performance and reliability',
@@ -102,8 +102,8 @@ export const CAREER: readonly CareerRole[] = [
     summary:
       'Full-stack Magento 2 development for high-traffic B2B commerce: custom modules, multi-store setups and end-to-end API integration.',
     points: [
-      'Automated 90% of B2B order and quote processes, reducing approval cycle time by 40%',
-      'Improved site speed by 60% through Varnish, Redis, full-page cache, CDN and database tuning',
+      'Automated B2B order and quote processes with multi-level approvals',
+      'Improved site speed through Varnish, Redis, full-page cache, CDN and database tuning',
       'Built B2B order and quote management with role-based permissions and multi-level approvals',
       'Ran Magento 2 server setup on AWS: EC2, RDS, S3, load balancing and auto-scaling',
       'Integrated payment gateways, logistics, CRM and ERP systems',
@@ -188,7 +188,12 @@ export const RECORD_INDUSTRIES = [
 ] as const;
 
 /**
- * The verified headline figures.
+ * The headline figures that can be checked.
+ *
+ * Projects delivered, monthly users and SKU counts were removed: matching the
+ * career record is not proof, and no project report supports them yet. Put one
+ * back only with the report that shows it. The brand count is the client list
+ * on the homepage, which a reader can count.
  *
  * `context` is required on every one of them. A percentage with no account of
  * where it happened is unsupported, which CONTENT-PRINCIPLES.md section 1
@@ -199,21 +204,6 @@ export const CAREER_STATS = [
     value: '9+',
     label: 'Years Experience',
     context: `Continuous professional engineering since ${CAREER_START_YEAR}, across four employers.`,
-  },
-  {
-    value: '50+',
-    label: 'Projects Delivered',
-    context: 'Across Magento 2, Adobe Commerce, Shopify, WooCommerce and headless builds.',
-  },
-  {
-    value: '1M+',
-    label: 'Monthly Users',
-    context: 'Peak monthly traffic served by the multi-store Magento 2 platforms led from 2023.',
-  },
-  {
-    value: '500K+',
-    label: 'Products',
-    context: 'SKU count across the multi-store catalogues on those same platforms.',
   },
   {
     value: '40+',

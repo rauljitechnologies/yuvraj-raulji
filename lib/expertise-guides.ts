@@ -299,7 +299,7 @@ export interface FitScenario {
 
 export const FIT_SCENARIOS: readonly FitScenario[] = [
   {
-    label: 'Multi-store B2B · 500K SKUs',
+    label: 'Multi-store B2B · large catalogue',
     tag: 'Enterprise B2B',
     recTitle: 'Magento 2 / Adobe Commerce + Redis & Elasticsearch',
     recWhy:

@@ -1,3 +1,4 @@
+import { TechMore } from './tech-more';
 import { LOCATION, NAME } from '../../lib/identity';
 import {
   ABOUT_PILLARS,
@@ -243,7 +244,7 @@ function TechExpertise() {
         <span aria-hidden="true" className="mh-rule" />
       </div>
 
-      <div className="mh-tech-grid yr-rv-group">
+      <TechMore>
         {STACK_GROUPS.map((g) => (
           <section key={g.group} className="mh-tech-group mh-spot yr-rv" aria-labelledby={`tg-${g.group}`}>
             <h3 id={`tg-${g.group}`} className="mh-tech-name">
@@ -277,7 +278,7 @@ function TechExpertise() {
             </ul>
           </section>
         ))}
-      </div>
+      </TechMore>
     </section>
   );
 }
@@ -354,14 +355,14 @@ export function Problems() {
       <div className="mh-in">
         <div className="mh-pb-head">
           <h2 id="problem-h" className="mh-h2">
-            Is your tech stack holding back <span className="mh-em">your revenue?</span>
+            What is holding <span className="mh-em">your store back?</span>
           </h2>
         </div>
 
         <div className="mh-pb-card">
           <div className="mh-pb-col mh-pb-now">
             <div className="mh-pb-top">
-              <span className="mh-pb-tag">Current Bottlenecks</span>
+              <span className="mh-pb-tag">What slows you down</span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -413,7 +414,7 @@ export function Problems() {
               becomes, and it costs a 48px column of the grid to say it.
 
               `aria-hidden`, and not in the DOM order a screen reader needs:
-              the panels' own tags already read "Current Bottlenecks" and
+              the panels' own tags already read "What slows you down" and
               "What I Do About It", which is the same sentence in words. */}
           <span className="mh-pb-turn" aria-hidden="true">
             <svg
@@ -677,9 +678,9 @@ export function SelectedWork() {
                       was is more useful than the third item in its
                       stack. */}
                   <span className="mh-wk-stack">
-                    {p.result ? <strong>{p.result}</strong> : null}
+                    <strong>{p.result ?? `My part: ${p.role}`}</strong>
                     <span>{p.stack}</span>
-                    <i>{p.role}</i>
+                    {p.result ? <i>{p.role}</i> : null}
                   </span>
                 </span>
               </Link>
@@ -777,7 +778,7 @@ export function About() {
                     to two is where a reader starts skimming. Each paragraph
                     answers one thing now: what, how, and whether I am free. */}
                 <p>
-                  I’m a Senior Software Developer and Technology Strategist in{' '}
+                  I’m a Senior Software Developer and Technology Partner in{' '}
                   <strong>Vadodara, India</strong>. I have built online stores since 2018, first as
                   a Magento developer and later{' '}
                   <Link href="/experience/" className="mh-inlink">
@@ -1022,6 +1023,9 @@ export function Reviews() {
   const real = TESTIMONIALS.filter((t) => !t.placeholder);
   const anyReal = real.length > 0;
 
+  /* No approved quotes, no section. See lib/testimonials.ts. */
+  if (!anyReal) return null;
+
   return (
     <section id="reviews" className="mh-sec mh-rv yr-rv" aria-labelledby="rv-h">
       <div className="mh-in">
@@ -1153,9 +1157,9 @@ export function Faq() {
       <div className="mh-fq-in">
         <div className="mh-fq-l">
           <h2 id="fq-h" className="mh-h2">
-            Before you
+            Common
             <br />
-            <span className="mh-em">enquire.</span>
+            <span className="mh-em">questions.</span>
           </h2>
           <p className="mh-lead">
             Message me before you commit to anything. The platform recommendation and the first read

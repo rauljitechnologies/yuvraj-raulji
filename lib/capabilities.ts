@@ -80,7 +80,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
       'Upgrades & Migrations',
     ],
     evidence:
-      '12+ multi-store platforms carrying 500K+ SKUs and 1M+ monthly users, led from 2023. Site speed improved 60% through Varnish, Redis, full-page cache, CDN and database tuning.',
+      'Multi-store platforms with large catalogues, led from 2023. Speed work with Varnish, Redis, full-page cache, CDN and database tuning.',
     href: '/services/magento-development/',
   },
   {
@@ -125,7 +125,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
       'APIs and services behind the storefront, with documentation, security and clear versions.',
     items: ['PHP', 'Node.js', 'GraphQL', 'REST APIs', 'MySQL', 'PostgreSQL', 'MongoDB'],
     evidence:
-      '90% of B2B order and quote processing automated, cutting approval cycle time by 40%.',
+      'B2B orders and quotes automated, with multi-level approvals.',
     href: '/services/api-integration/',
   },
   {

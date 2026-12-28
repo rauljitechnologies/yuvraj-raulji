@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PRICING } from '../../lib/pricing';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise, type DisplayLine } from '../../components/homepage/motion';
@@ -113,11 +114,9 @@ export default function Hire() {
       <PageHero
         lines={accentLastLine(HIRE.h1)}
         lede={HIRE.lede}
-        /* The executive brief. Four figures a buyer can take in before
-           deciding whether to read the page, and every one of them is
-           already on the site: the two scale figures are CAREER_STATS, and
-           the two outcome figures are the 2020 era's `metrics` in
-           lib/brand.ts, which the /about/ timeline prints. */
+        /* The executive brief: four facts a buyer can take in before deciding
+           whether to read the page. The rate is read from lib/pricing.ts, so
+           it cannot differ from the pricing page. */
         aside={
           <HeroBrief
             label="Direct answer"
@@ -129,10 +128,10 @@ export default function Hire() {
               </p>
             }
             tiles={[
-              { label: 'Catalogue scale', value: '500K+ SKUs' },
-              { label: 'Traffic served', value: '1M+ monthly', accent: true },
-              { label: 'B2B automation', value: '90% automated' },
-              { label: 'Speed gains', value: '60% faster', accent: true },
+              { label: 'Experience', value: '9+ years' },
+              { label: 'You work with', value: 'Me, directly', accent: true },
+              { label: 'Working hours', value: 'India (IST)' },
+              { label: 'Hourly from', value: PRICING.hourly.tiers[0].display, accent: true },
             ]}
           />
         }

@@ -63,15 +63,11 @@
  * other change in the audit is measured against the rate this event makes
  * computable, so it is the first thing implemented and not the last.
  *
- * ── Why `generate_lead` stays beside `form_submit_success` ──────────────
+ * ── One enquiry, one event ─────────────────────────────────────────────
  *
- * They fire on the same moment, which normally doubles a conversion count.
- * This pair is the exception: `generate_lead` is a GA4 RECOMMENDED event
- * with reporting built around it, and it is the one marked as the
- * conversion. `form_submit_success` is the funnel's own last step, matching
- * the three events before it, and is NOT marked as a conversion. One is for
- * GA4's reports, the other is for reading the funnel; marking both would be
- * the bug.
+ * `generate_lead` is the only event an accepted enquiry records. A second,
+ * `form_submit_success`, used to fire at the same moment, so one enquiry
+ * looked like two in any report that counted both.
  *
  * ── No personal information in any of them ──────────────────────────────
  *
@@ -87,8 +83,6 @@ export type LeadEvent =
   | 'form_step_completed'
   /** A submit attempt stopped by validation. Carries the field name only. */
   | 'form_validation_error'
-  /** The funnel's last step. Not the conversion; see above. */
-  | 'form_submit_success'
   /** A submission the endpoint did not confirm. Alert on it. */
   | 'form_submit_error'
   /** A submission the endpoint confirmed. Marked as THE conversion in GA4. */

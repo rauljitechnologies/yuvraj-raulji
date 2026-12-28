@@ -567,7 +567,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The 60% speed improvement on this site comes from a Magento platform. I do not have a WordPress project with a published measurement, so I do not claim a figure here.',
+      'I do not have a WordPress project with a published measurement, so I do not claim a figure here.',
 
     faqs: [
       {

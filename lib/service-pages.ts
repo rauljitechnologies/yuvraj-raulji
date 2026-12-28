@@ -258,7 +258,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     cta: 'Discuss Your Magento Project',
     title: 'Magento 2 Development Services | Yuvraj Raulji',
     description:
-      'Magento 2 and Adobe Commerce development: custom modules, multi-store, B2B workflows, ERP integration and performance engineering. 500K+ SKUs on the record.',
+      'Magento 2 and Adobe Commerce development: custom modules, multi-store, B2B workflows, ERP integration and performance engineering. Large catalogues included.',
     primaryKeyword: 'magento development services',
     secondaryKeywords: [
       'magento 2 development company',
@@ -271,7 +271,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What does Magento 2 development involve?',
       answer:
-        'Magento 2 development covers custom modules, multi-store and multi-currency setups, B2B quotes and approvals, connections to ERP, CRM, payment and delivery systems, and the caching and database work that keeps a large catalogue fast. I have worked on 12+ multi-store Magento 2 platforms with 500K+ SKUs and 1M+ monthly users. On that work, site speed improved by 60% and 90% of B2B order and quote processing was automated.',
+        'Magento 2 development covers custom modules, multi-store and multi-currency setups, B2B quotes and approvals, connections to ERP, CRM, payment and delivery systems, and the caching and database work that keeps a large catalogue fast. I have worked on large multi-store Magento 2 platforms, including caching, database tuning and automated B2B orders and quotes.',
     },
     overview: [
       'Magento works well out of the box until the business grows. The catalogue gets too big for the default indexing, a second store is added, or a customer needs an approval step before ordering. From then on you need someone who knows how the platform works inside.',
@@ -1490,7 +1490,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     cta: 'Discuss your store',
     title: 'eCommerce Website Development | Yuvraj Raulji',
     description:
-      'End-to-end eCommerce website development: platform selection, build, integration and launch on Magento, Shopify or a headless stack. Nine years, 50+ projects.',
+      'End-to-end eCommerce website development: platform selection, build, integration and launch on Magento, Shopify or a headless stack. Nine years of experience.',
     primaryKeyword: 'ecommerce website development',
     secondaryKeywords: [
       'ecommerce website developer',
@@ -1869,7 +1869,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'How do you make an eCommerce store faster?',
       answer:
-        'By measuring first. The cause can be the server, the database, the cache, the search index, outside scripts or images, and in most stores one or two of these cause most of the delay. I find those, fix them and measure again. On one Magento platform, site speed improved by 60% through Varnish, Redis, full-page cache, a CDN and database tuning.',
+        'By measuring first. The cause can be the server, the database, the cache, the search index, outside scripts or images, and in most stores one or two of these cause most of the delay. I find those, fix them and measure again. On Magento, that has meant Varnish, Redis, full-page cache, a CDN and database tuning.',
     },
     overview: [
       'By the time I see a slow store, people have usually tried a few things already: compressed images, a CDN, a caching extension. The numbers hardly moved because the cause was somewhere else.',
@@ -1964,7 +1964,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     faqs: [
       {
         q: 'How much faster will our store get?',
-        a: 'I cannot give you a number before I measure. On a large multi-store Magento platform, caching, a CDN and database work gave a 60% improvement. Your store will have its own causes and limits.',
+        a: 'I cannot give you a number before I measure. Your store has its own causes and limits. After measuring, I tell you what is realistic, and we compare the same pages before and after.',
       },
       {
         q: 'Is a performance audit worth it on its own?',
@@ -2761,7 +2761,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     overview: [
       'The first question is who owns what. If the ERP owns stock and the store owns product descriptions, there is no conflict. When nobody has decided, each system overwrites the other and nobody knows which number is right.',
       'The second question is what happens when one side is offline. If the store calls the ERP directly, an outage can lose an order. If the update waits in a queue and tries again, the same outage only causes a short delay and an alert.',
-      'I have done this on a Magento B2B platform where 90% of order and quote processing was automated, with the store connected to the systems behind it.',
+      'I have done this on a Magento B2B platform with automated orders and quotes, where the store was connected to the systems behind it.',
     ],
     boundary: {
       body:
@@ -2931,7 +2931,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'When is a process ready to automate?',
       answer:
-        'When the process is repeated often, can be written down, runs on reliable data, and you know what a mistake would cost. Anything that affects money, contracts or customers should keep a person checking it. On one Magento B2B platform, 90% of order and quote processing was automated this way.',
+        'When the process is repeated often, can be written down, runs on reliable data, and you know what a mistake would cost. Anything that affects money, contracts or customers should keep a person checking it. On one Magento B2B platform, I automated orders and quotes this way.',
     },
     overview: [
       'Most growing businesses have work that exists only because two systems do not talk to each other. Someone copies orders into a spreadsheet, types in a supplier list, or builds the same report every Monday.',
@@ -3236,7 +3236,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
       {
         q: 'What AI work have you actually shipped?',
-        a: 'My generative AI certification with IBM and AcceleratorX is from November 2026, and I have no published AI project with a measured result yet. My nine years and 50+ projects are in eCommerce, which these features depend on.',
+        a: 'My generative AI certification with IBM and AcceleratorX is from November 2026, and I have no published AI project with a measured result yet. My nine years of experience are in eCommerce, which these features depend on.',
       },
       {
         q: 'What does an AI feature cost to keep running?',

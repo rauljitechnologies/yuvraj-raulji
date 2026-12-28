@@ -177,7 +177,7 @@ export const REMOTE = {
     { label: 'Working with clients in', value: MARKETS.join(', ') },
     {
       label: 'Reply time',
-      value: 'Within 24 hours on IST business days',
+      value: 'By email, during IST working hours',
       note: 'Usually faster.',
     },
     { label: 'Languages', value: 'English (professional), Hindi, Gujarati' },
@@ -196,7 +196,7 @@ export const REMOTE = {
     {
       num: '02',
       title: 'A short call or a written reply',
-      body: 'Whichever answers your question faster. I usually reply within 24 hours, and a call takes about 30 minutes.',
+      body: 'Whichever answers your question faster. I reply by email first, and a call takes about 30 minutes.',
     },
     {
       num: '03',

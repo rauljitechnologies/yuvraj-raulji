@@ -20,11 +20,11 @@ export const PARTNER = {
   description:
     'A technology partner for eCommerce businesses: strategy, architecture and hands-on delivery from one senior person, and when you need one.',
   primaryKeyword: 'technology partner for ecommerce',
-  secondaryKeywords: ['ecommerce technology partner', 'technology strategist', 'technology partner vs agency', 'fractional technology lead'],
+  secondaryKeywords: ['ecommerce technology partner', 'technology partner vs agency', 'fractional technology lead'],
   searchIntent: 'Commercial investigation. Someone comparing a partner with an agency, a freelancer or a hire.',
   audience: 'Owners and heads of eCommerce without senior technical judgement in the room.',
   purpose: 'Define the role, compare the alternatives fairly, and route a ready reader to /hire/ or /contact/.',
-  entities: ['Yuvraj Raulji', 'Technology Partner', 'Technology Strategist', 'eCommerce', 'Platform strategy'],
+  entities: ['Yuvraj Raulji', 'Technology Partner', 'Senior Software Developer', 'eCommerce', 'Platform strategy'],
   h1: ['A senior technical', 'person on', { text: 'your side.', accent: true }],
   lede:
     'I work as a technology partner for eCommerce businesses that have agencies, platforms and plenty of advice, but no senior technical person of their own to check the decisions and see the work through.',

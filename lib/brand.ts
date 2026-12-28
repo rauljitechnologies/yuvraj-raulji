@@ -562,21 +562,18 @@ export const ERAS: Era[] = [
       'Decoupling the frontend, and automating the back office.',
     note: 'AWS · Varnish · Redis',
     body:
-      'Headless frontends over REST and GraphQL, and high-traffic B2B commerce: 90% of order and quote processing automated, page load times cut by 60% through Varnish, Redis, full-page cache and database tuning.',
-    metrics: ['90% of quotes and orders automated', '60% faster page loads'],
+      'Headless frontends over REST and GraphQL, and high-traffic B2B commerce: orders and quotes automated, and faster pages through Varnish, Redis, full-page cache and database tuning.',
+    metrics: ['Orders and quotes automated', 'Caching and database tuning'],
   },
   {
     year: '2023',
     shift: 'Transformation',
     title:
-      'Twelve platforms, and the point where the work stops being code.',
-    note: '12+ multi-store platforms',
+      'Many stores, and the point where the work stops being code.',
+    note: 'Multi-store platforms',
     body:
-      'Architecture direction across 12+ multi-store Magento 2 platforms carrying 500K+ SKUs and 1M+ monthly users, with five-level approval workflows for development, B2B orders, quotes and vendor management. The work stopped being code and became process.',
-    /* Not '12+ multi-store platforms', which is the `note` four lines above
-       it in the same row: a tag that repeats the label beside it is a tag
-       that says nothing. */
-    metrics: ['500K+ SKUs', '1M+ monthly users', 'Five-level approval workflows'],
+      'Architecture direction across multi-store Magento 2 platforms, with five-level approval workflows for development, B2B orders, quotes and vendor management. The work stopped being code and became process.',
+    metrics: ['Architecture direction', 'Five-level approval workflows'],
   },
   {
     year: 'Now',
@@ -613,8 +610,8 @@ export const ERAS: Era[] = [
  * `ai` is gone. It was in the list and no case carried it, so the AI button
  * filtered six builds down to none, which is the worst thing a filter can do.
  * CONTENT-PRINCIPLES.md rules out fixing that by tagging a build as AI work it
- * was not. What the record does support is automation: 90% of order and quote
- * processing automated on the procurement platform. So the facet is
+ * was not. What the record does support is automation: orders and
+ * quotes on the procurement platform. So the facet is
  * `automation`, it is labelled for what was actually delivered, and it returns
  * a real result.
  *
@@ -853,7 +850,7 @@ export const CASES: CaseStudy[] = [
     approach:
       'A custom procurement platform built around approvals: purchase requests, quotes and several levels of sign-off, with a role for each person and connections to the existing systems.',
     technology: ['B2B workflows', 'Approvals', 'Role-based permissions', 'Integrations'],
-    outcome: '90% of order and quote processing automated; 40% reduction in approval cycle time',
+    outcome: 'Orders and quotes automated, with multi-level approvals built in',
     role:
       'I did this project from start to finish. I designed the approval steps for orders, quotes and vendor management, built the roles and permissions, and connected the other systems. Automating orders and quotes is what made approvals faster.',
     architecture: [
@@ -915,7 +912,7 @@ export const CASES: CaseStudy[] = [
     posts: ['magento2-seo-technical-audit', 'magento2-checkout-optimization'],
     facets: ['magento'],
     img: '/assets/case-covers/marketplace-cover.webp',
-    alt: 'Magento 2 multi-category marketplace with 500K+ SKUs and complex catalogue architecture',
+    alt: 'Magento 2 multi-category marketplace with a large, complex catalogue',
     imgW: 1920,
     imgH: 1440,
   },
@@ -931,7 +928,6 @@ export const CASES: CaseStudy[] = [
     approach:
       'A website built to be found: technical content that search engines and buyers can follow, and a short way to send an enquiry.',
     technology: ['Web platform', 'Technical SEO', 'Content'],
-    outcome: '3x traffic growth and 45% better engagement',
     role:
       'I built the website and the technical structure behind its content. On a manufacturer’s site that matters most, because buyers have to be able to find the right product.',
     architecture: [

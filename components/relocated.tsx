@@ -535,7 +535,7 @@ export function RemoteCollaboration() {
   const facts = [
     { label: 'Location', value: LOCATION },
     { label: 'Time zone', value: TIMEZONE },
-    { label: 'Reply time', value: 'Within 24 hours on IST business days' },
+    { label: 'Replies', value: 'By email, during IST working hours' },
     { label: 'Markets', value: MARKETS.join(', ') },
   ];
 

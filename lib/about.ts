@@ -39,7 +39,7 @@ export const ABOUT_HERO = {
    * hands-on delivery from the nine reasons on the homepage.
    */
   lede:
-    'I’m Yuvraj Raulji, a Senior Software Developer and Technology Strategist, and I still write code every day. I have spent nine years building and fixing online stores. This page covers how I got here, what I have learned and how I work.',
+    'I’m Yuvraj Raulji, a Senior Software Developer and Technology Partner, and I still write code every day. I have spent nine years building and fixing online stores. This page covers how I got here, what I have learned and how I work.',
   /**
    * The second paragraph, which is where the record goes. Every figure is from
    * the employment history in lib/career.ts: the start year, the platforms
@@ -49,7 +49,7 @@ export const ABOUT_HERO = {
    * before the record begins. The year is interpolated now rather than typed,
    * so this sentence cannot disagree with /experience/ again.
    */
-  record: `Nine years of that, starting with the first Magento role in ${CAREER_START_YEAR}. Since then: Magento and Adobe Commerce, Shopify, WooCommerce and headless architecture, across B2B, B2C, D2C and marketplace models, on catalogues running to 500K+ SKUs and platforms serving 1M+ monthly users.`,
+  record: `Nine years of that, starting with the first Magento role in ${CAREER_START_YEAR}. Since then: Magento and Adobe Commerce, Shopify, WooCommerce and headless architecture, across B2B, B2C, D2C and marketplace models, including large multi-store catalogues.`,
 } as const;
 
 /**
@@ -65,7 +65,7 @@ export const ABOUT_HERO = {
 export const ABOUT_ENTITY = {
   headline: ['Yuvraj Raulji,', 'in short.'] as const,
   definition:
-    'Yuvraj Raulji is a Senior Software Developer and Technology Strategist based in Vadodara, India. He plans, builds and runs eCommerce platforms on Magento 2, Adobe Commerce, Shopify and headless Next.js, and applies generative AI to the operations behind them.',
+    'Yuvraj Raulji is a Senior Software Developer and Technology Partner based in Vadodara, India. He plans, builds and runs eCommerce platforms on Magento 2, Adobe Commerce, Shopify and headless Next.js, and applies generative AI to the operations behind them.',
   facts: [
     {
       label: 'What I do',

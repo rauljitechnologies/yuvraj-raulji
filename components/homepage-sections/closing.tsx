@@ -85,7 +85,7 @@ export function FinalCta() {
                 than scrolling away at step two. */}
             <div className="mh-cta-ask">
               <h2 id="cta-h" className="mh-h2">
-                Your business deserves <span className="mh-em">a better website.</span>
+                Tell me about <span className="mh-em">your project.</span>
               </h2>
 
               <p className="mh-cta-sub">
@@ -101,22 +101,23 @@ export function FinalCta() {
                   each. A reader at the bottom of a long page scans, and
                   three short lines survive a scan where a fourth
                   sentence does not. */}
-              <ul className="mh-cta-pts">
-                <li>The first conversation is free.</li>
-                <li>A reply inside one working day, IST.</li>
-                <li>One inbox, read by me. Nothing is passed on.</li>
-              </ul>
+              <div className="mh-cta-more">
+                <ul className="mh-cta-pts">
+                  <li>The first conversation is free.</li>
+                  <li>One inbox, read by me. Nothing is passed on.</li>
+                </ul>
 
-              <div className="mh-cta-alt">
-                <span className="mh-kick">Prefer not to type?</span>
-                <p>
-                  <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="mh-cta-link">
-                    WhatsApp ↗
-                  </a>
-                  <a href={`mailto:${CONTACT.email}`} className="mh-cta-link">
-                    {CONTACT.email}
-                  </a>
-                </p>
+                <div className="mh-cta-alt">
+                  <span className="mh-kick">Prefer not to type?</span>
+                  <p>
+                    <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="mh-cta-link">
+                      WhatsApp ↗
+                    </a>
+                    <a href={`mailto:${CONTACT.email}`} className="mh-cta-link">
+                      {CONTACT.email}
+                    </a>
+                  </p>
+                </div>
               </div>
             </div>
 

@@ -89,7 +89,7 @@ export const PRICING = {
 
   title: 'Pricing & Engagement Models | Yuvraj Raulji',
   description:
-    'Development from $15/hour, monthly engagements from $1,850/month and fixed-price eCommerce builds from $1,850. Magento, Shopify, Next.js and AI.',
+    'Hourly development from US$15. In India, monthly work and complete online stores start at ₹1.70 lakh. Magento, Shopify, Next.js and AI.',
 
   primaryKeyword: 'ecommerce development engagement models',
   secondaryKeywords: [
@@ -121,7 +121,7 @@ export const PRICING = {
     tiers: [
       {
         name: 'Magento & eCommerce Development',
-        display: '$15',
+        display: 'US$15',
         unit: 'per hour',
         amount: 15,
         currency: 'USD',
@@ -137,7 +137,7 @@ export const PRICING = {
       },
       {
         name: 'Modern Web Development',
-        display: '$20',
+        display: 'US$20',
         unit: 'per hour',
         amount: 20,
         currency: 'USD',
@@ -152,7 +152,7 @@ export const PRICING = {
       },
       {
         name: 'Generative AI Development',
-        display: '$30',
+        display: 'US$30',
         unit: 'per hour',
         amount: 30,
         currency: 'USD',
@@ -177,45 +177,30 @@ export const PRICING = {
     label: 'Dedicated monthly development',
     heading: ['Work with me', 'every month.'],
     body:
-      'For steady development over a longer period, with a plan for each week.',
+      'For steady development over a longer period, with a plan for each week. These prices are for clients in India. If you are outside India, or need monthly AI work, ask me for a quote.',
     tiers: [
       {
         name: 'Magento & Shopify Development',
-        display: '$1,850',
+        display: '₹1.70 lakh',
         unit: 'per month',
-        amount: 1850,
-        currency: 'USD',
+        amount: 170000,
+        currency: 'INR',
         period: 'MONTH',
         note: 'Minimum commitment: 6 months',
         stack: ['Magento 2', 'Adobe Commerce', 'Shopify', 'Shopify Plus', 'WooCommerce'],
       },
       {
         name: 'Modern Web Development',
-        display: '$2,150',
+        display: '₹2 lakh',
         unit: 'per month',
-        amount: 2150,
-        currency: 'USD',
+        amount: 200000,
+        currency: 'INR',
         period: 'MONTH',
         note: 'Minimum commitment: 6 months',
         stack: ['Next.js', 'React.js', 'Node.js', 'Custom web applications'],
       },
-      {
-        name: 'Generative AI Development',
-        display: '$2,700',
-        unit: 'per month',
-        amount: 2700,
-        currency: 'USD',
-        period: 'MONTH',
-        note: 'Minimum commitment: 6 months',
-        stack: [
-          'Generative AI',
-          'LLMs',
-          'AI agents',
-          'RAG',
-          'API integrations',
-          'Workflow automation',
-        ],
-      },
+      /* The monthly Generative AI line is not listed. Its weekly hours and scope
+         are not agreed yet, so the page asks the reader to request a quote. */
     ] as readonly Tier[],
     /** What the monthly fee buys, identical across the three lines. */
     includesLabel: 'Every dedicated engagement includes',
@@ -241,14 +226,14 @@ export const PRICING = {
     label: 'Complete eCommerce website development',
     heading: ['A complete', 'online store.'],
     body:
-      'Four starting points, from a first store to a large custom platform. These are starting prices, and your quote depends on the work.',
+      'Four starting points, from a first store to a large custom platform. These are starting prices for clients in India. If you are outside India, ask me for a quote.',
     tiers: [
       {
         name: 'Basic eCommerce Website',
-        display: '$1,850',
+        display: '₹1.70 lakh',
         unit: 'starting at',
-        amount: 1850,
-        currency: 'USD',
+        amount: 170000,
+        currency: 'INR',
         period: 'PROJECT',
         from: true,
         blurb:
@@ -257,10 +242,10 @@ export const PRICING = {
       },
       {
         name: 'Mid-Level eCommerce Website',
-        display: '$3,250',
+        display: '₹3 lakh',
         unit: 'starting at',
-        amount: 3250,
-        currency: 'USD',
+        amount: 300000,
+        currency: 'INR',
         period: 'PROJECT',
         from: true,
         blurb:
@@ -269,10 +254,10 @@ export const PRICING = {
       },
       {
         name: 'Advanced eCommerce Website',
-        display: '$7,600',
+        display: '₹7 lakh',
         unit: 'starting at',
-        amount: 7600,
-        currency: 'USD',
+        amount: 700000,
+        currency: 'INR',
         period: 'PROJECT',
         from: true,
         blurb:
@@ -281,10 +266,10 @@ export const PRICING = {
       },
       {
         name: 'Enterprise & Fully Customized Development',
-        display: '$16,250+',
+        display: '₹15 lakh',
         unit: 'starting at',
-        amount: 16250,
-        currency: 'USD',
+        amount: 1500000,
+        currency: 'INR',
         period: 'PROJECT',
         from: true,
         blurb:
@@ -330,11 +315,11 @@ export const PRICING = {
   faqs: [
     {
       q: 'Can I hire you on an hourly basis?',
-      a: 'Yes. It suits single tasks, improvements, integrations and technical support. eCommerce work starts at $15 per hour.',
+      a: 'Yes. It suits single tasks, improvements, integrations and technical support. Magento and Shopify work is US$15 per hour, Next.js, React and Node.js is US$20, and generative AI is US$30.',
     },
     {
       q: 'Do you offer long-term development contracts?',
-      a: 'Yes. Monthly work starts at $1,850 per month, with a minimum of six months.',
+      a: 'Yes. In India, Magento, Shopify and WooCommerce work is ₹1.70 lakh per month, and Next.js, React and Node.js work is ₹2 lakh per month. The minimum is six months. For clients outside India, I send a quote.',
     },
     {
       q: 'Do you work with international clients?',

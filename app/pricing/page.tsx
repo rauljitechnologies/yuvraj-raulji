@@ -84,7 +84,7 @@ const LABEL =
  * `PRICING.process` cannot silently shift every footnote by one.
  */
 const STEP_FOOT: Record<string, string> = {
-  '01': 'Reply within one business day',
+  '01': 'A short first conversation',
   '02': 'Thirty minutes, no charge',
   '03': 'Built to the written scope',
   '04': 'Checked before it goes live',
@@ -197,7 +197,7 @@ export default function Pricing() {
         aside={
           <HeroBrief
             label="Where it starts"
-            note="USD"
+            note="US$ and ₹"
             body={
               <p className="m-0">
                 Pick the one that suits how you work. If you are not sure, ask me, because{' '}
@@ -206,9 +206,9 @@ export default function Pricing() {
             }
             tiles={[
               { label: 'Hourly', value: `${PRICING.hourly.tiers[0].display} / hr`, accent: true },
-              { label: 'Monthly', value: PRICING.monthly.tiers[0].display },
-              { label: 'Project', value: `From ${PRICING.projects.tiers[0].display}` },
-              { label: 'Minimum', value: '6 months', accent: true },
+              { label: 'Monthly, India', value: PRICING.monthly.tiers[0].display },
+              { label: 'Project, India', value: `From ${PRICING.projects.tiers[0].display}` },
+              { label: 'Monthly minimum', value: '6 months', accent: true },
             ]}
           />
         }
@@ -245,7 +245,7 @@ export default function Pricing() {
             lines={PRICING.monthly.heading}
             body={PRICING.monthly.body}
           />
-          <ul className="m-0 grid list-none gap-card p-0 lg:grid-cols-3">
+          <ul className="m-0 grid list-none gap-card p-0 lg:grid-cols-2">
             {PRICING.monthly.tiers.map((t, i) => (
               <Rise key={t.name} as="li" delay={Math.min(i, 2) * 0.06} className="flex">
                 <TierCard tier={t} />

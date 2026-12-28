@@ -115,9 +115,9 @@ export function WhatsAppFloat() {
         const r = el.getBoundingClientRect();
         return r.top < window.innerHeight && r.bottom > 0;
       });
-      /* On a phone the first screen is the headline and the two buttons, and
-         this sat on top of the stack row under them. It waits one screen. */
-      const firstScreen = window.innerWidth < 700 && window.scrollY < window.innerHeight * 0.9;
+      /* The first screen holds the headline, the buttons and the four facts, and
+         this sat on top of them. It waits until they have scrolled past. */
+      const firstScreen = window.scrollY < window.innerHeight * 0.9;
       setHidden(onScreen || firstScreen);
     };
     const onScroll = () => {

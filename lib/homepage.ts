@@ -235,7 +235,7 @@ export const WHY_WORK_WITH_ME: readonly Reason[] = [
   {
     num: '04',
     name: 'Scalable architecture',
-    body: 'Multi-store platforms carrying 500K+ SKUs and 1M+ monthly users. Catalogue size is where commerce platforms stop behaving like products, and that is the part I have actually done.',
+    body: 'Multi-store platforms with large catalogues. Catalogue size is where commerce platforms stop behaving like products, and that is the part I have actually done.',
   },
   {
     num: '05',
@@ -333,7 +333,6 @@ export const PROJECTS: readonly Project[] = [
       'B2B buying is not a cart. It is a request, a quote, an approval chain and a budget holder, and a consumer checkout models none of that.',
     role: 'Systems architecture',
     stack: 'Magento 2 · Workflows · API',
-    result: '90% of order and quote processing automated',
     cover: '/assets/case-covers/b2b-procurement-cover.webp',
   },
   {
@@ -358,7 +357,6 @@ export const PROJECTS: readonly Project[] = [
       'An engineering manufacturer whose buyers research for months and never fill in a form, on a site that search could not read.',
     role: 'Technical SEO + build',
     stack: 'WordPress · Schema · GA4',
-    result: '3x traffic growth',
     cover: '/assets/case-covers/manufacturing-cover.webp',
   },
 ];
@@ -490,12 +488,12 @@ export const FAQS: readonly QaBlock[] = [
   {
     no: '01',
     q: 'What does Yuvraj Raulji specialize in?',
-    a: 'eCommerce development, modern web applications and applied AI. The practical work spans commerce platforms and their architecture, the APIs behind storefronts and mobile apps, performance and cloud infrastructure, and AI systems such as agents, retrieval and automation.',
+    a: 'I build online stores on Magento 2, Adobe Commerce, Shopify and WooCommerce, storefronts in Next.js and React, integrations in Node.js, and AI tools such as search, assistants and agents.',
   },
   {
     no: '02',
     q: 'How much does a project cost?',
-    a: 'Hourly work starts at $15. Monthly work starts at $1,850, for at least six months. A new online store starts at $1,850. You get a written quote before anything starts.',
+    a: 'For international clients, hourly work starts at US$15 for Magento and Shopify, US$20 for Next.js, React and Node.js, and US$30 for generative AI. In India, monthly work starts at ₹1.70 lakh a month, for at least six months. A basic online store starts at ₹1.70 lakh. You get a written quote before anything starts.',
     link: { href: '/pricing/', text: 'See all prices' },
   },
   {
@@ -516,7 +514,7 @@ export const FAQS: readonly QaBlock[] = [
   {
     no: '06',
     q: 'How does a business start a project with Yuvraj Raulji?',
-    a: 'Send a short note through the form at the foot of this page, or by email to toyuvrajraulji@gmail.com, naming the platform you are on and the problem you are hitting. The platform read and the first estimate of what the work would take cost nothing, and a reply usually arrives inside one working day, IST.',
+    a: 'Send a short note through the form at the foot of this page, or by email to toyuvrajraulji@gmail.com, naming the platform you are on and the problem you are hitting. The platform read and the first estimate of what the work would take cost nothing.',
   },
   {
     no: '07',
@@ -730,27 +728,27 @@ export const APPROACH: readonly ApproachStep[] = [
   {
     no: '01',
     name: 'Audit',
-    body: 'Understand the business, the technology and the customer experience as they are, not as the last deck described them.',
+    body: 'I look at your store, your systems and how customers use them.',
   },
   {
     no: '02',
     name: 'Diagnose',
-    body: 'Identify the technical and commercial issues actually affecting performance, and separate them from the ones that only look urgent.',
+    body: 'I find what is causing the problem and what it costs you.',
   },
   {
     no: '03',
     name: 'Prioritize',
-    body: 'Focus on the problems that matter most, in the order that pays for the next one.',
+    body: 'We agree what to fix first.',
   },
   {
     no: '04',
     name: 'Optimize',
-    body: 'Implement practical improvements across commerce, technology and growth, and measure whether they moved anything.',
+    body: 'I build the changes and measure the result.',
   },
   {
     no: '05',
     name: 'Scale',
-    body: 'Build systems that support long-term growth, so the next stage does not require starting again.',
+    body: 'I help you add what the business needs next.',
   },
 ];
 
@@ -941,11 +939,6 @@ export const TECH_STACK = [
  * and delete its key here. The card drops the marker as soon as the key is
  * gone.
  */
-export const RESULT_CHIPS: Record<string, string> = {
-  'fashion-d2c': '+38% CR',
-  'plant-store': 'LCP 1.2s',
-  'sports-nutrition': '+24% AOV',
-};
 
 /* ═══════════════════════════════════════════════════════════════
    THE HOME SYSTEM
@@ -981,10 +974,9 @@ export type HeroMetric = {
 /**
  * The strip directly under the hero.
  *
- * Every value is in `CAREER_STATS` (lib/career.ts), so a visitor can check it
- * on /experience/. "< 1.2s Core Web Vitals" and "AI + ERP" stood here: the
- * first had no recorded source and the second was not a figure. Do not add a
- * number here that the record does not hold.
+ * One figure, the years, and three facts about working together. Catalogue
+ * size, traffic and project counts were removed because no project record or
+ * report supports them yet. Do not add a number here without one.
  */
 export const HERO_METRICS: readonly HeroMetric[] = [
   {
@@ -994,23 +986,23 @@ export const HERO_METRICS: readonly HeroMetric[] = [
     count: true,
   },
   {
-    value: '50+',
-    label: 'Projects delivered',
-    note: 'On Magento, Shopify, WooCommerce and headless',
-    count: true,
+    value: 'Direct',
+    label: 'You work with me',
+    note: 'From the first call to launch',
+    count: false,
   },
   {
-    value: '500K+',
-    label: 'Products managed',
-    note: 'Across multi-store Magento catalogues',
-    count: true,
+    value: 'Remote',
+    label: 'Clients in India and abroad',
+    note: 'Project work and long-term contracts',
+    count: false,
     accent: true,
   },
   {
-    value: '1M+',
-    label: 'Monthly users',
-    note: 'At peak, on the Magento stores I led',
-    count: true,
+    value: 'Certified',
+    label: 'Generative AI',
+    note: 'IBM & AcceleratorX, November 2026',
+    count: false,
   },
 ];
 

@@ -56,7 +56,7 @@ export const NAME = 'Yuvraj Raulji';
  * same title on the homepage, the inner pages, llms.txt and the page data.
  * lib/career.ts stays verbatim from the CV.
  */
-export const ROLE = 'Senior Software Developer and Technology Strategist';
+export const ROLE = 'Senior Software Developer & Technology Partner';
 
 /**
  * The occupation, for the places that need a job title rather than a
@@ -152,16 +152,11 @@ export const POSITIONING_LINE = [ROLE, ...ROLES_ADDITIONAL].join(' | ');
 /**
  * The hero's credibility line, verbatim from the brief.
  *
- * Both figures are already on the page: the credibility band below the hero
- * carries "9+ Years Experience" and "50+ Projects Delivered" with the sentence
- * that supports each. This is the same claim in the opening screen, where a
- * visitor decides whether to keep reading, and it states nothing the band
- * cannot already evidence. CONTENT-PRINCIPLES.md section 1 is the reason it
- * repeats the band rather than introducing a third number.
+ * The years are the one figure here. A project count stood beside them and was
+ * removed, because no project list supports it yet.
  */
 export const EXPERTISE_LINE = [
   '9+ Years Experience',
-  '50+ Projects',
   'Magento',
   'Shopify',
   'Next.js',
@@ -243,7 +238,7 @@ export const INTRO_LONG =
 
 /** The one-line description the Person node and the meta descriptions share. */
 export const DESCRIPTION =
-  'Yuvraj Raulji is a Senior Software Developer and Technology Strategist based in Vadodara, India, with 9+ years across Magento 2 and Adobe Commerce, Shopify, headless architecture, full-stack engineering and Generative AI. Available for project work and remote development worldwide.';
+  'Yuvraj Raulji is a Senior Software Developer and Technology Partner based in Vadodara, India, with 9+ years across Magento 2 and Adobe Commerce, Shopify, headless architecture, full-stack engineering and Generative AI. Available for project work and remote development worldwide.';
 
 /* ═══════════════════════════════════════════════════════════════
    AVAILABILITY

@@ -6,7 +6,7 @@
  * "Hire a Magento developer" is a real, high-intent query and the site had no
  * answer to it. The trap is that almost every page written for that query is an
  * agency page: dedicated teams, resource augmentation, developers by the month.
- * yuvrajraulji.com is a personal consultant brand and section 4 of
+ * yuvrajraulji.com is a personal brand and section 4 of
  * BRAND-DESIGN-GUIDELINE.md says in as many words that it must not look like an
  * agency, so a page that answers this query by implying a bench would be a
  * brand failure that happens to rank.
@@ -20,7 +20,7 @@
  *
  * ── Structure ───────────────────────────────────────────────────────────────
  *
- *   /hire/                one page, owning "hire ecommerce consultant"
+ *   /hire/                one page, owning "hire ecommerce developer"
  *   TECH_HIRE[slug]       a section on each of the nine technology pages
  *
  * The sections have no URLs of their own, so they support the "hire <platform>"
@@ -79,22 +79,22 @@ export const HIRE = {
   path: '/hire/',
   label: 'Hire',
   eyebrow: 'Working directly with Yuvraj Raulji',
-  h1: ['Hire Yuvraj Raulji.', 'Your Technology Partner.'],
+  h1: ['Hire Yuvraj Raulji.', 'Senior Software Developer.'],
   lede:
-    'You work directly with me, one senior technology partner. The person you speak to is the person who does the work. If you do not need a project, I will tell you.',
+    'You work directly with me, a senior eCommerce developer and technology partner. The person you speak to is the person who does the work. If you do not need a project, I will tell you.',
   cta: 'Start a Conversation',
 
-  title: 'Hire an eCommerce Developer and Consultant | Yuvraj Raulji',
+  title: 'Hire a Senior eCommerce Developer | Yuvraj Raulji',
   description:
     'Work directly with one senior developer across Magento, Shopify, headless and AI. A written scope and a figure before you commit. No agency, no middle layer.',
 
-  primaryKeyword: 'hire ecommerce consultant',
+  primaryKeyword: 'hire ecommerce developer',
   secondaryKeywords: [
+    'hire senior ecommerce developer',
+    'hire magento developer',
+    'hire shopify developer',
     'hire technology partner',
-    'hire magento consultant',
-    'hire shopify consultant',
-    'ecommerce technology partner',
-    'independent ecommerce consultant',
+    'independent ecommerce developer',
   ],
   searchIntent:
     'Transactional. Someone ready to engage help and deciding what kind of help to engage.',
@@ -105,9 +105,8 @@ export const HIRE = {
   entities: [
     'Yuvraj Raulji',
     'Technology Partner',
-    'eCommerce Consultant',
-    'AI Consultant',
-    'Technology Strategist',
+    'Senior Software Developer',
+    'eCommerce Developer',
     'Magento',
     'Shopify',
     'WooCommerce',
@@ -305,7 +304,7 @@ export const TECH_HIRE: Record<string, TechHire> = {
     slug: 'magento',
     headline: ['Hire a Magento', 'specialist directly.'],
     body:
-      'The early decisions on a Magento store are hard to change once you have data in it. I have made them on multi-store platforms with 500K+ SKUs, and you work with me directly.',
+      'The early decisions on a Magento store are hard to change once you have data in it. I have made them on large multi-store platforms, and you work with me directly.',
     usuallyMeans:
       'It often starts as a slow store or a delayed upgrade. The cause is usually the product setup or an extension.',
     routes: [
