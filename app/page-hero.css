@@ -1,0 +1,402 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   THE INNER PAGES' FIRST SCREEN
+   ══════════════════════════════════════════════════════════════════════════
+   A full screen: the photograph, the claim on the left, a white card of the
+   page's own facts on the right, and a strip that says who does the work.
+   Markup in components/chrome/page.tsx and hero-brief.tsx. The photograph's
+   own rules are in app/inner.css. */
+
+.yr-page main > .yr-photo-hero {
+  min-height: clamp(660px, 100svh, 920px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-block: 0;
+}
+
+.yr-page main > .yr-photo-hero > .yr-shell {
+  padding-block: 128px 56px;
+}
+
+/* Dark enough under the words on a white photograph, clear on the right. */
+.yr-page main > .yr-photo-hero::before {
+  background:
+    linear-gradient(to right, rgb(16 17 19 / 93%), rgb(16 17 19 / 82%) 42%, rgb(16 17 19 / 28%) 78%, rgb(16 17 19 / 22%)),
+    linear-gradient(to top, rgb(16 17 19 / 88%), transparent 34%);
+}
+
+.yr-photo-hero .yr-display--1 {
+  font-size: clamp(38px, 4.7vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.042em;
+}
+
+.yr-photo-hero .yr-hero-grid .yr-display--1 {
+  font-size: clamp(38px, 4.5vw, 70px);
+}
+
+.yr-photo-hero .yr-display--1 .yr-display__accent {
+  color: #ff6a74;
+}
+
+.yr-photo-hero .yr-lede {
+  max-width: 560px;
+  color: #e2dfda;
+}
+
+.ph-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin: 24px 0 0;
+  padding: 0;
+  color: #e2dfda;
+  font-size: 15px;
+  list-style: none;
+}
+
+.ph-notes li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ph-notes li::before {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #ff6a74;
+  content: '';
+}
+
+/* ── The card ───────────────────────────────────────────────── */
+.ph-card {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 44px 90px -30px rgb(0 0 0 / 75%);
+  color: #3a3a42;
+}
+
+.ph-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 24px;
+  background: #101113;
+}
+
+.yr-page main .ph-card-top > :is(p, h2) {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.ph-card-top span {
+  flex: none;
+  color: #ff8a92;
+  font-size: 15px;
+}
+
+.ph-card-body {
+  padding: 20px 24px;
+  color: #3a3a42;
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+.yr-page main .ph-card-body p {
+  margin: 0;
+  color: inherit;
+}
+
+.ph-card-body b {
+  color: #101113;
+  font-weight: 600;
+}
+
+.ph-card dl {
+  margin: 0;
+}
+
+.ph-card dl > div {
+  position: relative;
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 11px 24px;
+}
+
+.ph-card dl > div:nth-child(odd) {
+  background: #f6f4f0;
+}
+
+.ph-card dt {
+  color: #101113;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* A short label keeps one line and the value wraps beside it. */
+.ph-card dl > div:has(dd span) dt {
+  flex: none;
+}
+
+.ph-card dd {
+  margin: 0;
+  color: #55555e;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.ph-card dd[data-accent='true'] span {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fbe4e6;
+  color: #b91f2d;
+  font-weight: 600;
+}
+
+.ph-card dt a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ph-card dt a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.ph-card dl > div:has(a) {
+  transition: background-color 0.2s;
+}
+
+.ph-card dl > div:has(a:hover) {
+  background: #fbe4e6;
+}
+
+.ph-card dl > div:has(a) dd {
+  display: flex;
+  color: #b91f2d;
+}
+
+.ph-card > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 18px 24px 22px;
+  background: #f6f4f0;
+  list-style: none;
+}
+
+.ph-card > ul li {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #101113;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* The fit check on /expertise/ is the tallest card, so its hero is tighter. */
+.yr-page main > .yr-photo-hero > .yr-shell:has(.yr-xhero) {
+  padding-block: 100px 32px;
+}
+
+/* ── Store screens, on /work/ ───────────────────────────────── */
+.ph-screens {
+  display: grid;
+  margin: 0;
+}
+
+.ph-screens img {
+  display: block;
+  width: 86%;
+  height: auto;
+  grid-area: 1 / 1;
+  border: 6px solid #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 34px 70px -24px rgb(0 0 0 / 80%);
+}
+
+.ph-screens img:nth-child(1) {
+  margin-left: 14%;
+}
+
+.ph-screens img:nth-child(2) {
+  margin-top: 28%;
+}
+
+.ph-screens img:nth-child(3) {
+  margin-top: 56%;
+  margin-left: 14%;
+}
+
+/* ── The strip ──────────────────────────────────────────────── */
+.ph-strip {
+  border-top: 1px solid rgb(255 255 255 / 16%);
+  background: rgb(16 17 19 / 62%);
+  backdrop-filter: blur(12px);
+}
+
+.ph-strip > div {
+  display: flex;
+  box-sizing: border-box;
+  max-width: calc(var(--mh-shell) + 2 * var(--mh-gutter));
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 52px;
+  margin: 0 auto;
+  padding: 20px var(--mh-gutter);
+}
+
+.yr-page main .ph-strip :is(p, li) {
+  margin: 0;
+  color: #cfccc6;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.ph-strip b {
+  display: block;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ph-me {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ph-me img {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ph-strip ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 44px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ph-strip a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ph-strip a:hover {
+  color: #ff8a92;
+}
+
+@media (width >= 1024px) {
+  .yr-photo-hero .yr-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    align-items: center;
+    gap: 72px;
+  }
+
+  .yr-photo-hero .yr-hero-aside {
+    margin-top: 0;
+  }
+}
+
+@media (width < 1024px) {
+  .yr-page main > .yr-photo-hero {
+    min-height: 0;
+  }
+
+  .yr-page main > .yr-photo-hero::before {
+    background: linear-gradient(to top, rgb(16 17 19 / 94%), rgb(16 17 19 / 76%));
+  }
+
+  .ph-screens {
+    max-width: 520px;
+  }
+}
+
+@media (width < 700px) {
+  .yr-page main > .yr-photo-hero > .yr-shell {
+    padding-block: 112px 40px;
+  }
+
+  .ph-card-top,
+  .ph-card-body,
+  .ph-card dl > div,
+  .ph-card > ul {
+    padding-inline: 18px;
+  }
+
+  .ph-strip > div {
+    gap: 16px;
+  }
+
+  .ph-strip ul {
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .ph-strip li {
+    max-width: 30%;
+  }
+
+  .ph-strip a {
+    margin-left: 0;
+  }
+}
+
+/* The fit check, on the same white ground as the other cards. */
+.ph-sim {
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+/* A small laptop: the headline needs the room more than the card does. */
+@media (width >= 1024px) and (width < 1280px) {
+  .yr-photo-hero .yr-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 390px);
+    gap: 44px;
+  }
+
+  .yr-photo-hero .yr-hero-grid .yr-display--1 {
+    font-size: 4vw;
+  }
+}
+
+/* An article's strip carries its tags, which sit together. */
+.ph-article .ph-strip ul {
+  width: auto;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.ph-article .ph-strip li {
+  max-width: none;
+}

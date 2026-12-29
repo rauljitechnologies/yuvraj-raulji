@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { HeroCard } from '../../components/chrome/hero-brief';
+import { CAREER } from '../../lib/career';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
@@ -73,6 +75,10 @@ export default function ExperiencePage() {
     <Page crumbs={crumbs} schema={experienceSchema(crumbs)} active="Experience">
       <PageHero
         photo="towers"
+        aside={
+          <HeroCard title="Where I have worked" note="Since 2018" rows={CAREER.map((r) => ({ label: r.title, value: r.period, accent: r.current }))} />
+        }
+
         lines={['Built.', 'Migrated.', { text: 'Scaled.', accent: true }]}
         lede="Nine years building the same thing from different angles: systems a business can actually run on. Four employers since 2018, from the first Magento role to leading a development team, with the Generative AI certification in 2026."
       >

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { HeroCard } from '../../components/chrome/hero-brief';
+import { AI_TRACKS } from '../../lib/homepage';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
@@ -67,7 +69,11 @@ export default function Ai() {
   return (
     <Page crumbs={crumbs} schema={brandAiSchema(crumbs)}>
       <PageHero
-        photo="cables"
+        photo="robot"
+        aside={
+          <HeroCard title="Where I work with AI" rows={AI_TRACKS.slice(0, 5).map((t) => ({ label: t.name, href: t.href }))} />
+        }
+
         lines={['Practical AI', { text: 'for online stores.', accent: true }]}
         lede="AI automation, search, agents and content tools for eCommerce teams. This page shows the eight areas I work in, and each one links to a page with the details."
       />

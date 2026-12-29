@@ -8,6 +8,7 @@ import { Eager, NO_SCRIPT_REVEAL_CSS } from '../homepage-sections/rv';
 import { Shell } from '../homepage/primitives';
 import { SiteFooter } from './footer';
 import { HeroPhoto, type HeroImage, type HeroPhotoName } from './hero-photo';
+import { HeroStrip } from './hero-brief';
 import { WhatsAppFloat } from './whatsapp-float';
 import { SiteNav } from './nav';
 
@@ -148,6 +149,8 @@ export function PageHero({
   photo,
   children,
   aside,
+  next,
+  strip = true,
 }: {
   /** Plain strings, or `{ text, accent: true }` for a line set in the red. */
   lines: readonly DisplayLine[];
@@ -178,6 +181,10 @@ export function PageHero({
    * single column and the measure of the lede is what it always was.
    */
   aside?: ReactNode;
+  /** Where the strip under the hero leads. The work, unless this is the work. */
+  next?: { href: string; label: string };
+  /** Off on a page that is not selling anything. */
+  strip?: boolean;
 }) {
   return (
     <section
@@ -253,6 +260,12 @@ export function PageHero({
             {children}
           </Eager>
         ) : null}
+        {children ? (
+          <ul className="ph-notes">
+            <li>The first conversation is free</li>
+            <li>You talk to me directly</li>
+          </ul>
+        ) : null}
           </div>
 
           {aside ? (
@@ -262,6 +275,7 @@ export function PageHero({
           ) : null}
         </div>
       </Shell>
+      {strip ? <HeroStrip next={next} /> : null}
     </section>
   );
 }

@@ -22,7 +22,24 @@ export type HeroPhotoName =
   | 'shop'
   | 'warehouse'
   | 'compass'
-  | 'code';
+  | 'code'
+  | 'robot'
+  | 'servers'
+  | 'handshake'
+  | 'bridge'
+  | 'skyline'
+  | 'maker'
+  | 'bench'
+  | 'harbour'
+  | 'storehouse'
+  | 'station'
+  | 'lighthouse'
+  | 'road'
+  | 'rails'
+  | 'counter'
+  | 'rocket'
+  | 'offices'
+  | 'paint';
 
 /** The hero photograph for each platform. */
 export const TECH_PHOTOS: Record<string, HeroPhotoName> = {
@@ -32,27 +49,61 @@ export const TECH_PHOTOS: Record<string, HeroPhotoName> = {
   wordpress: 'bricks',
   'headless-commerce': 'cables',
   nextjs: 'code',
-  mixpanel: 'compass',
-  'ai-commerce': 'arcade',
+  mixpanel: 'skyline',
+  'ai-commerce': 'rails',
   'ai-search': 'compass',
-  'ai-automation': 'cables',
+  'ai-automation': 'robot',
   'digital-transformation': 'train',
 };
 
-/** The photograph for a page known only by its slug, matched on its subject. */
-const SUBJECTS: readonly (readonly [RegExp, HeroPhotoName])[] = [
-  [/magento|adobe|erp|b2b|marketplace/, 'warehouse'],
-  [/shopify|conversion/, 'bags'],
-  [/migration/, 'train'],
-  [/module|maintenance|support/, 'toolkit'],
-  [/architecture|strategy|plan/, 'plan'],
-  [/seo|search|geo|analytics|audit|sxo/, 'compass'],
-  [/\bai\b|agent|rag|llm|generative|automation|api/, 'cables'],
-  [/ecommerce|commerce|woo/, 'arcade'],
-];
+/** The photograph for a service or guide, by slug. */
+const PAGE_PHOTOS: Record<string, HeroPhotoName> = {
+  // /services/
+  'technical-seo': 'compass',
+  'ecommerce-seo': 'storehouse',
+  'conversion-rate-optimization': 'counter',
+  'analytics-tracking': 'skyline',
+  'search-experience-optimization': 'road',
+  'geo-aeo-optimization': 'lighthouse',
+  'ai-agents': 'robot',
+  'rag-llm-applications': 'servers',
+  'ecommerce-migration': 'harbour',
+  'nodejs-development': 'station',
+  'magento-development': 'warehouse',
+  'shopify-development': 'bags',
+  'full-stack-development': 'code',
+  'headless-commerce': 'cables',
+  'ecommerce-architecture': 'bridge',
+  'generative-ai': 'paint',
+  'api-integration': 'train',
+  'ecommerce-development': 'rails',
+  'ecommerce-maintenance': 'bench',
+  'performance-optimization': 'rocket',
+  'adobe-commerce-development': 'offices',
+  'shopify-plus-development': 'shop',
+  'nextjs-development': 'towers',
+  'custom-module-development': 'toolkit',
+  'erp-crm-integration': 'handshake',
+  'workflow-automation': 'maker',
+  'ai-ecommerce-development': 'arcade',
+  // the services under each platform
+  architecture: 'bridge',
+  consulting: 'meeting',
+  integrations: 'station',
+  maintenance: 'bench',
+  migration: 'harbour',
+  optimization: 'rocket',
+  performance: 'rocket',
+  security: 'servers',
+  upgrade: 'toolkit',
+  // /expertise/
+  'ecommerce-consulting': 'meeting',
+  'website-management': 'maker',
+  'ecommerce-management': 'storehouse',
+};
 
-export function heroPhotoFor(slug: string): HeroPhotoName {
-  return SUBJECTS.find(([subject]) => subject.test(slug))?.[1] ?? 'code';
+export function heroPhotoFor(slug: string, otherwise: HeroPhotoName = 'code'): HeroPhotoName {
+  return PAGE_PHOTOS[slug] ?? otherwise;
 }
 
 export type HeroImage = { src: string; srcSet?: string; alt?: string };

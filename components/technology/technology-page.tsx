@@ -152,7 +152,7 @@ export function TechnologyPage({ tech }: { tech: Technology }) {
         lines={accentLastLine(tech.h1)}
         lede={tech.lede}
         aside={
-          <AnswerPanel question={`What is ${tech.name}?`} answer={tech.quickAnswer.answer} />
+          <AnswerPanel question={`What is ${tech.name}?`} answer={tech.quickAnswer.answer} tags={tech.capabilities.slice(0, 4).map((c) => c.group)} />
         }
       >
         <ContactButton>{tech.cta}</ContactButton>

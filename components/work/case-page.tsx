@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HeroCard } from '../chrome/hero-brief';
 import { Page, PageHero } from '../chrome/page';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines, Rise, type DisplayLine } from '../homepage/motion';
@@ -85,6 +86,17 @@ export function CasePage({ study }: { study: CaseStudy }) {
         photo={{ src: study.img, srcSet: coverSrcSet(study.img), alt: study.alt }}
         lines={accentLastLine([study.name])}
         lede={study.summary}
+        next={{ href: '/pricing/', label: 'See pricing' }}
+        aside={
+          <HeroCard
+            title="The project"
+            rows={[
+              { label: 'Industry', value: study.industry },
+              { label: 'Built with', value: study.technology.join(', ') },
+              ...(study.outcome ? [{ label: 'Result', value: study.outcome }] : []),
+            ]}
+          />
+        }
       >
         <ContactButton>Discuss a build like this</ContactButton>
         <Btn href="/work/" variant="ghost">

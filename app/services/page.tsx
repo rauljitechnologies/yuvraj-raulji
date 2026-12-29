@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { HeroCard } from '../../components/chrome/hero-brief';
 import { Page, PageHero } from '../../components/chrome/page';
 import { CapabilityAreas } from '../../components/relocated';
 import { Check } from 'lucide-react';
@@ -76,7 +77,11 @@ export default function Services() {
   return (
     <Page crumbs={crumbs} schema={servicesHubSchema(crumbs)} active="Services">
       <PageHero
-        photo="toolkit" lines={SERVICES.h1} lede={SERVICES.lede}>
+        photo="bridge"
+        aside={
+          <HeroCard title="Four kinds of work" rows={SERVICES.groups.map((g) => ({ label: g.name, value: null }))} />
+        }
+ lines={SERVICES.h1} lede={SERVICES.lede}>
         <ContactButton variant="primary">{SERVICES.cta}</ContactButton>
         <Btn href="/pricing/" variant="ghost">
           How engagements work

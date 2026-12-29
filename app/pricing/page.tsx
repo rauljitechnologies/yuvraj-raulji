@@ -7,7 +7,7 @@ import { PRICING, type Tier } from '../../lib/pricing';
 import { pricingSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
-import { HeroBrief } from '../../components/chrome/hero-brief';
+import { HeroCard } from '../../components/chrome/hero-brief';
 import { Check } from 'lucide-react';
 import { ProcessBand } from '../../components/chrome/bands';
 import { FaqBand } from '../../components/chrome/home-sections';
@@ -196,8 +196,8 @@ export default function Pricing() {
            sections print, so a rate cannot be restated in one place and go
            stale in the other. */
         aside={
-          <HeroBrief
-            label="Where it starts"
+          <HeroCard
+            title="Where it starts"
             note="US$ and ₹"
             body={
               <p className="m-0">
@@ -205,7 +205,7 @@ export default function Pricing() {
                 <b>the first conversation is free</b>.
               </p>
             }
-            tiles={[
+            rows={[
               { label: 'Hourly', value: `${PRICING.hourly.tiers[0].display} / hr`, accent: true },
               { label: 'Monthly, India', value: PRICING.monthly.tiers[0].display },
               { label: 'Project, India', value: `From ${PRICING.projects.tiers[0].display}` },

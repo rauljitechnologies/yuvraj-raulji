@@ -1,5 +1,5 @@
 import { Page, PageHero } from '../chrome/page';
-import { TECH_PHOTOS } from '../chrome/hero-photo';
+import { TECH_PHOTOS, heroPhotoFor } from '../chrome/hero-photo';
 import { CapabilityTabs, PostCards } from '../chrome/bands';
 import {
   AnswerPanel,
@@ -98,10 +98,10 @@ export function ServicePage({ service }: { service: PlatformService }) {
     <Page crumbs={crumbs} schema={platformServiceSchema(service, crumbs)} active="Expertise" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
-        photo={TECH_PHOTOS[service.platform] ?? 'code'}
+        photo={heroPhotoFor(service.slug, TECH_PHOTOS[service.platform])}
         lines={accentLastLine(service.h1)}
         lede={service.lede}
-        aside={<AnswerPanel {...service.quickAnswer} />}
+        aside={<AnswerPanel {...service.quickAnswer} tags={service.capabilities.slice(0, 4).map((c) => c.group)} />}
       >
         <ContactButton>{service.cta}</ContactButton>
         <Btn href="#approach" variant="ghost">

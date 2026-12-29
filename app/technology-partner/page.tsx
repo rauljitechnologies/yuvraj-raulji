@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AnswerPanel } from '../../components/chrome/home-sections';
 import { Page, PageHero } from '../../components/chrome/page';
 import { StepCard } from '../../components/chrome/step-card';
 import { ContactButton } from '../../components/homepage/contact-button';
@@ -50,14 +51,7 @@ export default function TechnologyPartnerPage() {
         lines={PARTNER.h1}
         lede={PARTNER.lede}
         aside={
-          <div className="yr-panel">
-            <h2 className="m-0 font-heading text-h4 font-semibold text-ink">
-              {PARTNER.definition.question}
-            </h2>
-            <p className="m-0 mt-4 font-body text-[16px] leading-[1.65] text-ink-secondary">
-              {PARTNER.definition.answer}
-            </p>
-          </div>
+          <AnswerPanel {...PARTNER.definition} />
         }
       >
         <ContactButton>Book a 30-minute consultation</ContactButton>

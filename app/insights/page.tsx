@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroCard } from '../../components/chrome/hero-brief';
 import { Page, PageHero } from '../../components/chrome/page';
 import { WritingList } from '../../components/insights/writing-list';
 import { Lines, Rise } from '../../components/homepage/motion';
@@ -76,6 +77,10 @@ export default function Insights() {
     <Page crumbs={crumbs} schema={blogHubSchema(crumbs)} active="Insights">
       <PageHero
         photo="code"
+        aside={
+          <HeroCard title="The latest articles" note={`${ALL_WRITING.length} in all`} rows={ALL_WRITING.slice(0, 4).map((w) => ({ label: w.title, href: `/insights/${w.slug}/` }))} />
+        }
+
         lines={['Commerce and AI,', 'written for the people', { text: 'making the decision.', accent: true }]}
         lede="Practical articles on Magento 2, Shopify, headless commerce, AWS, analytics and AI. Each one covers what to do, what to measure and what can go wrong."
       >

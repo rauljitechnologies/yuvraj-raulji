@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroCard } from '../../components/chrome/hero-brief';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
@@ -111,6 +112,10 @@ export default function MagentoShopifyMigration() {
     <Page crumbs={crumbs} schema={migrationSchema(crumbs, MIGRATION.faqs)} active="Expertise">
       <PageHero
         photo="train"
+        aside={
+          <HeroCard title="What has to move" note="Both directions" rows={MIGRATION.transfers.map((t) => ({ label: t.title }))} />
+        }
+
         lines={[MIGRATION.h1[0], { text: MIGRATION.h1[1], accent: true }]}
         lede={MIGRATION.lede}
       >

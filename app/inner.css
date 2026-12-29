@@ -61,8 +61,6 @@
   display: grid;
   overflow: hidden;
   align-items: center;
-  min-height: min(78svh, 660px);
-  padding-block: clamp(128px, 15vh, 168px) clamp(48px, 6vw, 80px);
   background: #101113;
   color: var(--text);
 }
@@ -137,16 +135,6 @@
   }
 }
 
-@media (max-width: 767px) {
-  .yr-page main > .yr-photo-hero {
-    min-height: 0;
-    padding-block: 116px 48px;
-  }
-
-  .yr-page main > .yr-photo-hero::before {
-    background: linear-gradient(to top, rgb(16 17 19 / 94%), rgb(16 17 19 / 72%));
-  }
-}
 
 /* ── Bands ──────────────────────────────────────────────────────
    White and ivory in turn, so a long page has a rhythm. Cards take whichever

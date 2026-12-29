@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { HeroStrip } from '../../components/chrome/hero-brief';
 import { Page } from '../../components/chrome/page';
 import { HeroPhoto } from '../../components/chrome/hero-photo';
 import { TechnologyEcosystem } from '../../components/relocated';
@@ -193,11 +194,12 @@ export default function ExpertiseHub() {
               </Eager>
             </div>
 
-            <Eager delay={0.34}>
+            <Eager delay={0.34} className="theme-paper ph-sim">
               <FitSimulator />
             </Eager>
           </div>
         </Shell>
+        <HeroStrip />
       </section>
 
       {/*

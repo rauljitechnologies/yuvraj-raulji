@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { HeroCard } from '../../components/chrome/hero-brief';
+import { Clock } from '../../components/chrome/clock';
 import { Page, PageHero } from '../../components/chrome/page';
 import { Lines, Rise } from '../../components/homepage/motion';
 import { Btn, Section, Shell, Tag } from '../../components/homepage/primitives';
@@ -77,7 +79,21 @@ export default function RemoteWork() {
   return (
     <Page crumbs={crumbs} schema={remoteWorkSchema(crumbs)} active="How we work">
       <PageHero
-        photo="desk" lines={REMOTE.h1} lede={REMOTE.lede}>
+        photo="skyline"
+        aside={
+          <HeroCard
+            title="The time right now"
+            note="24-hour"
+            rows={[
+              { label: 'Vadodara, India', value: <Clock zone="Asia/Kolkata" />, accent: true },
+              { label: 'UAE', value: <Clock zone="Asia/Dubai" /> },
+              { label: 'Europe', value: <Clock zone="Europe/Berlin" /> },
+              { label: 'UK', value: <Clock zone="Europe/London" /> },
+              { label: 'USA, East Coast', value: <Clock zone="America/New_York" /> },
+            ]}
+          />
+        }
+ lines={REMOTE.h1} lede={REMOTE.lede}>
         <Btn href="/contact/" variant="primary">
           {REMOTE.cta}
         </Btn>

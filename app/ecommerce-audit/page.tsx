@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroCard } from '../../components/chrome/hero-brief';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
@@ -81,6 +82,10 @@ export default function EcommerceAudit() {
     <Page crumbs={crumbs} schema={auditSchema(crumbs, AUDIT.faqs)} active="Expertise">
       <PageHero
         photo="compass"
+        aside={
+          <HeroCard title="What I check" note={`${AUDIT.covers.length} areas`} rows={AUDIT.covers.map((c) => ({ label: c.title }))} />
+        }
+
         lines={[AUDIT.h1[0], { text: AUDIT.h1[1], accent: true }]}
         lede={AUDIT.lede}
       >

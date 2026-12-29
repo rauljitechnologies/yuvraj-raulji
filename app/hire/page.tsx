@@ -15,7 +15,7 @@ import { ProcessBand, ServicePanel } from '../../components/chrome/bands';
 import { AccordionBand } from '../../components/chrome/home-sections';
 import { Points } from '../../components/chrome/person';
 import { StudioPortrait } from '../../components/chrome/portrait-frame';
-import { HeroBrief } from '../../components/chrome/hero-brief';
+import { HeroCard } from '../../components/chrome/hero-brief';
 import { StepCard } from '../../components/chrome/step-card';
 
 /**
@@ -117,15 +117,15 @@ export default function Hire() {
     <Page crumbs={crumbs} schema={hireSchema(crumbs)} active="Hire" scope="yr-paper">
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
-        photo="meeting"
+        photo="bench"
         lines={accentLastLine(HIRE.h1)}
         lede={HIRE.lede}
         /* The executive brief: four facts a buyer can take in before deciding
            whether to read the page. The rate is read from lib/pricing.ts, so
            it cannot differ from the pricing page. */
         aside={
-          <HeroBrief
-            label="Direct answer"
+          <HeroCard
+            title="Direct answer"
             note="IST · GMT+5:30"
             body={
               <p className="m-0">
@@ -133,7 +133,7 @@ export default function Hire() {
                 person</b> from start to finish.
               </p>
             }
-            tiles={[
+            rows={[
               { label: 'Experience', value: '9+ years' },
               { label: 'You work with', value: 'Me, directly', accent: true },
               { label: 'Working hours', value: 'India (IST)' },

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { HeroCard } from '../../../components/chrome/hero-brief';
 import { Page, PageHero } from '../../../components/chrome/page';
 import { heroPhotoFor } from '../../../components/chrome/hero-photo';
 import { ContactButton } from '../../../components/homepage/contact-button';
@@ -144,6 +145,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
         photo={heroPhotoFor(slug)}
         lines={pillar.h1}
         lede={pillar.lede}
+        aside={<HeroCard title="What I work on" rows={pillar.stack.slice(0, 5).map((t) => ({ label: t }))} />}
       >
         <ContactButton>{pillar.cta}</ContactButton>
         <Btn href="#approach" variant="ghost">

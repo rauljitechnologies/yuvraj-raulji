@@ -52,7 +52,8 @@ export default function PrivacyPolicy() {
   return (
     <Page crumbs={crumbs} schema={privacySchema(crumbs)}>
       <PageHero
-        photo="towers"
+        photo="offices"
+        strip={false}
         lines={PRIVACY.h1}
         lede={PRIVACY.lede}
       />

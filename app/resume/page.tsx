@@ -9,7 +9,7 @@ import { resumeSchema, type Crumb } from '../../lib/schema';
 import { OG_HIRE, SITE_URL } from '../../lib/site';
 import '../home.css';
 import { ROLE } from '../../lib/identity';
-import { HeroBrief } from '../../components/chrome/hero-brief';
+import { HeroCard } from '../../components/chrome/hero-brief';
 import { CAREER_STATS } from '../../lib/career';
 
 /**
@@ -82,10 +82,10 @@ export default function Resume() {
            retyped: this page and the stat band on /experience/ print the
            same array, so the two cannot disagree about how many years. */
         aside={
-          <HeroBrief
-            label="The record"
+          <HeroCard
+            title="The record"
             note={`${RESUME.career.length} roles`}
-            tiles={CAREER_STATS.map((stat, i) => ({
+            rows={CAREER_STATS.map((stat, i) => ({
               label: stat.label,
               value: stat.value,
               accent: i % 3 === 1,

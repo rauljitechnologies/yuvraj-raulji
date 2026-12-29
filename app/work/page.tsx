@@ -65,6 +65,22 @@ export default function WorkPage() {
     <Page crumbs={crumbs} schema={brandWorkSchema(crumbs)} active="Work">
       <PageHero
         photo="arcade"
+        next={{ href: '/how-we-work/', label: 'See how I work' }}
+        aside={
+          <div className="ph-screens">
+            {STORES.map((s) => (
+              <img
+                key={s.file}
+                src={`/assets/home/screen-${s.file}-640.webp`}
+                alt=""
+                width={640}
+                height={328}
+                decoding="async"
+              />
+            ))}
+          </div>
+        }
+
         lines={['Digital commerce,', 'technology and', { text: 'transformation.', accent: true }]}
         lede="Six case studies, with the business problem, what I built and the decisions behind each one."
       >

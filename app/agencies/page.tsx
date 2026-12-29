@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroCard } from '../../components/chrome/hero-brief';
 import { Page, PageHero } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
@@ -91,7 +92,11 @@ export default function Agencies() {
   return (
     <Page crumbs={crumbs} schema={agenciesSchema(crumbs, AGENCIES.faqs)} active="Hire">
       <PageHero
-        photo="meeting"
+        photo="handshake"
+        aside={
+          <HeroCard title="What I promise your agency" rows={AGENCIES.commitments.map((c) => ({ label: c.title }))} />
+        }
+
         lines={[AGENCIES.h1[0], { text: AGENCIES.h1[1], accent: true }]}
         lede={AGENCIES.lede}
       >

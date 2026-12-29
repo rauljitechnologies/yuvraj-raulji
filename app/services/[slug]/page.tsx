@@ -110,7 +110,7 @@ export default async function ServiceDetail({ params }: Props) {
           /* The question a searcher arrives with and its answer, in the first
              screen. It is also the first entry in the page's FAQPage node, so
              it has to stay visible text. */
-          <AnswerPanel {...service.quickAnswer} />
+          <AnswerPanel {...service.quickAnswer} tags={service.solutions.slice(0, 4).map((x) => x.name)} />
         }
       >
         <ContactButton variant="primary">{service.cta}</ContactButton>

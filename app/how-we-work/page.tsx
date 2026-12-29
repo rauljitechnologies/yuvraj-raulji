@@ -8,7 +8,7 @@ import {
 import { brandHowWeWorkSchema, HOW_WE_WORK_DESCRIPTION } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
-import { HeroBrief } from '../../components/chrome/hero-brief';
+import { HeroCard } from '../../components/chrome/hero-brief';
 import { LOCATION, MARKETS, TIMEZONE } from '../../lib/identity';
 
 const crumbs: Crumb[] = [
@@ -81,7 +81,7 @@ export default function HowWeWork() {
   return (
     <Page crumbs={crumbs} schema={brandHowWeWorkSchema(crumbs)} active="How we work">
       <PageHero
-        photo="plan"
+        photo="maker"
         lines={['How the work', { text: 'is bought.', accent: true }]}
         lede="Seven ways to hire me, how remote work runs across time zones, and who you deal with. You talk to me directly and not to an account manager."
         /* The practical facts, in the hero rather than three sections down.
@@ -89,10 +89,10 @@ export default function HowWeWork() {
            answering it before the models are weighed is the whole reason
            the section below exists at all. */
         aside={
-          <HeroBrief
-            label="The practical facts"
+          <HeroCard
+            title="The practical facts"
             note={`${MARKETS.length} markets`}
-            tiles={[
+            rows={[
               { label: 'Based in', value: LOCATION.split(',')[0] },
               { label: 'Time zone', value: TIMEZONE, accent: true },
               { label: 'Markets', value: MARKETS.slice(0, 3).join(' · ') },

@@ -137,7 +137,7 @@ export default async function Article({ params }: Props) {
           a viewport on its own. */}
       <section
         aria-labelledby="article-title"
-        className="yr-section yr-section--open yr-photo-hero theme-band"
+        className="yr-section yr-section--open yr-photo-hero ph-article theme-band"
       >
         <HeroPhoto photo={{ src: p.img, srcSet: articleSrcSet(p.img) }} />
         <Shell>          <Lines as="h1" id="article-title" size="2" lines={[p.title]} />
@@ -146,11 +146,13 @@ export default async function Article({ params }: Props) {
             <p className="yr-lede max-w-[58ch]">{p.excerpt}</p>
           </Rise>
 
+        </Shell>
           {/* The byline. A <time> with a machine-readable datetime, which the
               uppercase span it replaces was not, so the date a reader sees and
               the date in the Article markup are now the same value in the same
               format. */}
-          <Rise delay={0.4} className="mt-head border-t border-ink/10 pt-6">
+          <div className="ph-strip">
+          <div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
               <p className="m-0">
                 {/* The byline name is a link rather than a string. /about/ and
@@ -183,8 +185,8 @@ export default async function Article({ params }: Props) {
                 ))}
               </ul>
             </div>
-          </Rise>
-        </Shell>
+          </div>
+          </div>
       </section>
 
       {/* ── Body and aside ────────────────────────────────────────

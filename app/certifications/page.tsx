@@ -8,7 +8,7 @@ import { CERT_IMAGE, CERTS } from '../../lib/certifications';
 import { certificationsSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
-import { HeroBrief } from '../../components/chrome/hero-brief';
+import { HeroCard } from '../../components/chrome/hero-brief';
 
 /**
  * /certifications/
@@ -61,7 +61,7 @@ export default function Certifications() {
   return (
     <Page crumbs={crumbs} schema={certificationsSchema(crumbs)}>
       <PageHero
-        photo="code"
+        photo="lighthouse"
         lines={CERTS.h1}
         lede={CERTS.lede}
         /* The headline credential, in the hero. It is what this page exists
@@ -69,8 +69,8 @@ export default function Certifications() {
            the hero into the first section. `topics.length` rather than
            "five", so the count cannot drift from the syllabus below. */
         aside={
-          <HeroBrief
-            label="Headline credential"
+          <HeroCard
+            title="Headline credential"
             note={`${CERTS.feature.topics.length} competencies`}
             body={
               <p className="m-0">
@@ -79,7 +79,7 @@ export default function Certifications() {
                 workflow that runs.
               </p>
             }
-            tiles={[
+            rows={[
               { label: 'Issued by', value: CERTS.feature.issuer },
               { label: 'Completed', value: 'November 2026', accent: true },
             ]}

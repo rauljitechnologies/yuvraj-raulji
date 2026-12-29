@@ -19,6 +19,7 @@ import './bands.css';
 import './person.css';
 import './hero.css';
 import './mosaic.css';
+import './page-hero.css';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════

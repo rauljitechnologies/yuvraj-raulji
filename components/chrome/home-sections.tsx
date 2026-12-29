@@ -1,3 +1,4 @@
+import { HeroCard } from './hero-brief';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -23,13 +24,17 @@ export function HomeHeading({ id, lines }: { id: string; lines: readonly string[
 }
 
 /** The definition an answer engine lifts, beside the hero. */
-export function AnswerPanel({ question, answer }: { question: string; answer: string }) {
-  return (
-    <div className="yr-panel">
-      <h2 className="m-0 font-heading text-h4 font-semibold text-ink">{question}</h2>
-      <p className="m-0 mt-4 font-body text-[16px] leading-[1.65] text-ink-secondary">{answer}</p>
-    </div>
-  );
+export function AnswerPanel({
+  question,
+  answer,
+  tags,
+}: {
+  question: string;
+  answer: string;
+  /** What the page covers, named by its own sections. */
+  tags?: readonly string[];
+}) {
+  return <HeroCard heading title={question} body={<p>{answer}</p>} tags={tags} />;
 }
 
 function PanelIcon({ d }: { d: string }) {
