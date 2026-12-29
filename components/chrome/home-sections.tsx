@@ -1,3 +1,4 @@
+import { AskMe } from '../homepage-sections/personal';
 import { HeroCard } from './hero-brief';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -210,11 +211,14 @@ export function AccordionBand({
   lines,
   lede,
   items,
+  ask,
 }: {
   id: string;
   lines: readonly string[];
   lede: string;
   items: readonly { title: string; body: ReactNode }[];
+  /** On a list of questions: Yuvraj, and a way to ask one that is missing. */
+  ask?: string;
 }) {
   return (
     <section id={id} className="mh-sec mh-fq yr-rv" aria-labelledby={`${id}-title`}>
@@ -222,6 +226,7 @@ export function AccordionBand({
         <div className="mh-fq-l">
           <HomeHeading id={`${id}-title`} lines={lines} />
           <p className="mh-lead">{lede}</p>
+          {ask ? <AskMe line={ask} /> : null}
         </div>
         <div className="mh-fq-r">
           {items.map((f) => (
@@ -253,6 +258,7 @@ export function FaqBand({
       id="questions"
       lines={['Questions about', `${about}.`]}
       lede="If yours is not here, send it to me. The first conversation is free."
+      ask="Not on the list? Ask me."
       items={faqs.map((f) => ({ title: f.q, body: f.a }))}
     />
   );

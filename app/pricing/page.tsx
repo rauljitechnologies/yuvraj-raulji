@@ -11,7 +11,11 @@ import { HeroCard } from '../../components/chrome/hero-brief';
 import { Check } from 'lucide-react';
 import { ProcessBand } from '../../components/chrome/bands';
 import { FaqBand } from '../../components/chrome/home-sections';
-import { Photo } from '../../components/chrome/person';
+import { ClosingPerson } from '../../components/chrome/closing-person';
+import { Photo, type PhotoName } from '../../components/chrome/person';
+
+const HOURLY_PHOTOS: readonly PhotoName[] = ['warehouse', 'code', 'robot'];
+const PROJECT_PHOTOS: readonly PhotoName[] = ['shop', 'bags', 'storehouse', 'towers'];
 
 /**
  * /pricing/
@@ -102,8 +106,8 @@ const STEP_FOOT: Record<string, string> = {
  * the reader has to join up. On a floor it leads instead, because that is
  * where English puts it. See the note at the call site.
  */
-function TierCard({ tier }: { tier: Tier }) {
-  return (
+function TierCard({ tier, photo }: { tier: Tier; photo?: PhotoName }) {
+  const card = (
     <div className="yr-panel flex h-full w-full flex-col">
       <p className={LABEL}>{tier.name}</p>
 
@@ -155,6 +159,15 @@ function TierCard({ tier }: { tier: Tier }) {
       ) : null}
     </div>
   );
+
+  return photo ? (
+    <div className="hp-tier">
+      <Photo name={photo} sizes="(max-width: 639px) 92vw, 420px" />
+      {card}
+    </div>
+  ) : (
+    card
+  );
 }
 
 /** The shared section header: mono marker, two-tone heading, support line. */
@@ -183,7 +196,7 @@ function Head({
 
 export default function Pricing() {
   return (
-    <Page crumbs={crumbs} schema={pricingSchema(crumbs)}>
+    <Page crumbs={crumbs} schema={pricingSchema(crumbs)} footerAsk={false}>
       <PageHero
         photo="plan"
         lines={PRICING.h1}
@@ -231,7 +244,7 @@ export default function Pricing() {
           <ul className="m-0 grid list-none gap-card p-0 lg:grid-cols-3">
             {PRICING.hourly.tiers.map((t, i) => (
               <Rise key={t.name} as="li" delay={Math.min(i, 2) * 0.06} className="flex">
-                <TierCard tier={t} />
+                <TierCard tier={t} photo={HOURLY_PHOTOS[i % HOURLY_PHOTOS.length]} />
               </Rise>
             ))}
           </ul>
@@ -286,7 +299,7 @@ export default function Pricing() {
           <ul className="m-0 grid list-none gap-card p-0 sm:grid-cols-2 xl:grid-cols-4">
             {PRICING.projects.tiers.map((t, i) => (
               <Rise key={t.name} as="li" delay={Math.min(i, 3) * 0.05} className="flex">
-                <TierCard tier={t} />
+                <TierCard tier={t} photo={PROJECT_PHOTOS[i % PROJECT_PHOTOS.length]} />
               </Rise>
             ))}
           </ul>
@@ -324,24 +337,15 @@ export default function Pricing() {
       <FaqBand about="pricing" faqs={PRICING.faqs} />
 
       {/* ── 07 Closing ask ────────────────────────────────────────── */}
-      <Section id="quote" labelledBy="quote-title">
-        <Shell>
-          <div className="grid gap-x-12 gap-y-item lg:grid-cols-2">
-            <Lines as="h2" id="quote-title" lines={PRICING.closing.headline} />
-            <Rise delay={0.14}>
-              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                {PRICING.closing.body}
-              </p>
-              <div className="mt-block flex flex-wrap gap-3 sm:gap-4">
-                <ContactButton variant="primary">{PRICING.cta}</ContactButton>
-                <Btn href="/services/" variant="ghost">
-                  See my services
-                </Btn>
-              </div>
-            </Rise>
-          </div>
-        </Shell>
-      </Section>
+      <ClosingPerson id="quote" heading={<Lines as="h2" id="quote-title" lines={PRICING.closing.headline} />}>
+        <p>{PRICING.closing.body}</p>
+        <div className="cp-acts">
+          <ContactButton variant="primary">{PRICING.cta}</ContactButton>
+          <Btn href="/services/" variant="ghost">
+            See my services
+          </Btn>
+        </div>
+      </ClosingPerson>
     </Page>
   );
 }

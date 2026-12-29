@@ -79,7 +79,7 @@ export const metadata: Metadata = {
  */
 export default function HowWeWork() {
   return (
-    <Page crumbs={crumbs} schema={brandHowWeWorkSchema(crumbs)} active="How we work">
+    <Page crumbs={crumbs} schema={brandHowWeWorkSchema(crumbs)} active="How we work" footerAsk={false}>
       <PageHero
         photo="maker"
         lines={['How the work', { text: 'is bought.', accent: true }]}

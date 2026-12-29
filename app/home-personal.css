@@ -490,3 +490,177 @@
     transition: none;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE SAME IDEAS ON THE INNER PAGES
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── The closing band, components/chrome/closing-person.tsx ─── */
+.cp {
+  padding: clamp(56px, 7vw, 104px) var(--mh-gutter, clamp(20px, 4.4vw, 64px));
+}
+
+.cp-card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  max-width: 1376px;
+  margin-inline: auto;
+  border-radius: 28px;
+  background: radial-gradient(70% 120% at 88% 60%, #6d1720, #2a1216 52%, #101113);
+}
+
+.cp-say {
+  padding: clamp(28px, 5vw, 72px);
+}
+
+.yr-page main .cp-say h2 {
+  color: #ffffff;
+  font-size: clamp(34px, 4.2vw, 62px);
+  line-height: 1.06;
+}
+
+.cp-say p {
+  max-width: 54ch;
+  margin: 22px 0 0;
+  color: #dcd9d4;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.cp-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.cp-card > img {
+  display: block;
+  width: 70%;
+  max-width: 340px;
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (width >= 900px) {
+  .cp-card {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    min-height: 500px;
+    align-items: center;
+  }
+
+  .cp-card > img {
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    width: auto;
+    max-width: 38%;
+    height: 94%;
+    margin: 0;
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+}
+
+/* ── Seven photo cards: four, then three ────────────────────── */
+.ps-cards[data-n='7'] > li {
+  min-height: 320px;
+}
+
+@media (width >= 640px) {
+  .ps-cards[data-n='7'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ps-cards[data-n='7'] > li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 1100px) {
+  .ps-cards[data-n='7'] {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .ps-cards[data-n='7'] > li {
+    grid-column: span 3;
+  }
+
+  .ps-cards[data-n='7'] > li:nth-child(n + 5) {
+    grid-column: span 4;
+  }
+}
+
+/* Cards that carry a list of their own stay two across. */
+@media (width >= 1100px) {
+  .hp-two .ps-cards[data-n='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hp-two .ps-tags {
+  margin-top: 10px;
+}
+
+.ps-cards .bd-checks {
+  margin-top: 10px;
+}
+
+/* ── A price under a photograph ─────────────────────────────── */
+.hp-tier {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  flex-direction: column;
+  border-radius: 20px;
+}
+
+.hp-tier .ps-photo {
+  height: 170px;
+  flex: none;
+}
+
+.hp-tier > .yr-panel {
+  height: auto;
+  flex: 1;
+  border-radius: 0 0 20px 20px;
+}
+
+/* ── Two lists of facts ─────────────────────────────────────── */
+.hp-facts {
+  display: grid;
+  gap: 0 40px;
+  margin: 36px 0 0;
+}
+
+.hp-facts > div {
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+
+.hp-facts dt {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.hp-facts dd {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.hp-facts dd + dd {
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+@media (width >= 700px) {
+  .hp-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

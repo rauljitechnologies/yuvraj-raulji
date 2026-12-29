@@ -42,9 +42,11 @@ export function PhotoCards({
 }: {
   items: readonly {
     title: string;
-    body: string;
+    body?: string;
     photo: PhotoName;
     link?: { href: string; label: string };
+    /** Anything under the body, such as a list. */
+    more?: ReactNode;
   }[];
   over?: boolean;
 }) {
@@ -55,7 +57,8 @@ export function PhotoCards({
           <Photo name={it.photo} sizes="(max-width: 767px) 92vw, 640px" />
           <div>
             <h3>{it.title}</h3>
-            <p>{it.body}</p>
+            {it.body ? <p>{it.body}</p> : null}
+            {it.more}
             {it.link ? (
               <Link href={it.link.href}>
                 {it.link.label}

@@ -4,13 +4,22 @@ import { HeroCard } from '../../components/chrome/hero-brief';
 import { Clock } from '../../components/chrome/clock';
 import { Page, PageHero } from '../../components/chrome/page';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Section, Shell, Tag } from '../../components/homepage/primitives';
+import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { CAREER_STATS } from '../../lib/career';
-import { AVAILABILITY, SPECIALTIES } from '../../lib/identity';
+import { SPECIALTIES } from '../../lib/identity';
 import { REMOTE } from '../../lib/remote';
 import { remoteWorkSchema, type Crumb } from '../../lib/schema';
 import { CONTACT, OG_HIRE, SITE_URL } from '../../lib/site';
 import '../home.css';
+import { X } from 'lucide-react';
+import { ClosingPerson } from '../../components/chrome/closing-person';
+import { FaqBand } from '../../components/chrome/home-sections';
+import { Photo, PhotoCards, type PhotoName } from '../../components/chrome/person';
+import { StudioPortrait } from '../../components/chrome/portrait-frame';
+import { MODEL_PHOTOS } from '../../components/relocated';
+
+const CLIENT_PHOTOS: readonly PhotoName[] = ['bags', 'storehouse', 'offices', 'rocket', 'toolkit'];
+const START_PHOTOS: readonly PhotoName[] = ['telephone', 'meeting', 'plan', 'code'];
 
 /**
  * /remote-collaboration/ : working with clients worldwide.
@@ -72,12 +81,9 @@ export const metadata: Metadata = {
   },
 };
 
-const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
-
 export default function RemoteWork() {
   return (
-    <Page crumbs={crumbs} schema={remoteWorkSchema(crumbs)} active="How we work">
+    <Page crumbs={crumbs} schema={remoteWorkSchema(crumbs)} active="How we work" footerAsk={false}>
       <PageHero
         photo="skyline"
         aside={
@@ -102,51 +108,29 @@ export default function RemoteWork() {
         </Btn>
       </PageHero>
 
-      {/* ── 02 Direct answer ──────────────────────────────────────── */}
+      {/* ── 02 Direct answer and logistics ────────────────────────── */}
       <Section id="how" labelledBy="how-title">
         <Shell>
-          <div className="grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.4fr]">
-            <Lines as="h2" id="how-title" lines={['How remote work', 'runs with me.']} />
-            <Rise delay={0.12}>
-              <p className="m-0 flex items-center gap-3.5">
-                <span
-                  aria-hidden="true"
-                  className="h-[7px] w-[7px] shrink-0 rounded-full bg-accent animate-yr-blink"
-                />
-                <span className="font-mono text-eyebrow font-medium uppercase leading-[1.5] tracking-[0.2em] text-accent-bright">
-                  {AVAILABILITY}
-                </span>
-              </p>
+          <div className="ps-split">
+            <div className="ps-stay">
+              <StudioPortrait pose="yr-studio-hands" />
+            </div>
+            <div>
+              <Lines as="h2" id="how-title" lines={['How remote work', { text: 'runs with me.', accent: true }]} />
               <p className="m-0 mt-item max-w-[60ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
                 {REMOTE.quickAnswer.answer}
               </p>
-            </Rise>
+              <dl className="hp-facts">
+                {REMOTE.facts.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                    {f.note ? <dd>{f.note}</dd> : null}
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
-        </Shell>
-      </Section>
-
-      {/* ── 03 Logistics ─────────────────────────────────────────── */}
-      <Section id="logistics" labelledBy="logistics-title">
-        <Shell>
-          <div className="mb-grid">
-            <Lines as="h2" id="logistics-title" lines={['Time zone, tools', 'and languages.']} />
-          </div>
-
-          <dl className="m-0 grid gap-x-12 border-t border-line sm:grid-cols-2">
-            {REMOTE.facts.map((f, i) => (
-              <Rise key={f.label} delay={Math.min(i, 5) * 0.05} className="border-b border-line py-6">
-                <dt className={LABEL}>{f.label}</dt>
-                <dd className="m-0 mt-tight font-manrope text-[18px] font-normal leading-[1.5] text-ink">
-                  {f.value}
-                </dd>
-                {f.note ? (
-                  <dd className="m-0 mt-tight max-w-[46ch] font-manrope text-[14px] font-normal leading-[1.6] text-ink-secondary">
-                    {f.note}
-                  </dd>
-                ) : null}
-              </Rise>
-            ))}
-          </dl>
         </Shell>
       </Section>
 
@@ -167,87 +151,54 @@ export default function RemoteWork() {
             </Rise>
           </div>
 
-          <ol className="m-0 list-none border-t border-line p-0">
-            {REMOTE.engagementModels.map((m, i) => (
-              <Rise
-                key={m.name}
-                as="li"
-                delay={Math.min(i, 6) * 0.04}
-                className="grid gap-x-10 gap-y-2 border-b border-line py-item"
-              >
-                <div className="grid gap-x-10 gap-y-2 lg:grid-cols-[1fr_1.2fr]">
-                  <div>
-                    <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
-                      {m.name}
-                    </h3>
-                    <p className="m-0 mt-2 max-w-[42ch] font-manrope text-[15px] font-normal leading-[1.6] text-accent-bright">
-                      {m.shape}
-                    </p>
-                  </div>
-                  <p className="m-0 max-w-[56ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                    {m.bestFor}
-                  </p>
-                </div>
-              </Rise>
-            ))}
-          </ol>
+          <PhotoCards
+            over
+            items={REMOTE.engagementModels.map((m, i) => ({
+              title: m.name,
+              body: `${m.shape} ${m.bestFor}`,
+              photo: MODEL_PHOTOS[i],
+            }))}
+          />
         </Shell>
       </Section>
 
       {/* ── 05 Who I work with ───────────────────────────────────── */}
       <Section id="clients" labelledBy="clients-title">
         <Shell>
-          <div className="grid gap-x-12 gap-y-grid lg:grid-cols-2">
+          <div className="mb-grid">
+            <Lines as="h2" id="clients-title" lines={['Businesses,', { text: 'agencies and brands.', accent: true }]} />
+          </div>
+          <PhotoCards
+            over
+            items={REMOTE.clients.map((c, i) => ({ title: c, photo: CLIENT_PHOTOS[i % CLIENT_PHOTOS.length] }))}
+          />
+          <div className="mt-grid grid gap-x-12 gap-y-item lg:grid-cols-2">
             <div>
-              <Lines as="h2" id="clients-title" lines={['Businesses,', 'agencies and brands.']} />
-              <Rise delay={0.16} className="mt-head">
-                <ul className="m-0 list-none border-t border-line p-0">
-                  {REMOTE.clients.map((c) => (
-                    <li
-                      key={c}
-                      className="border-b border-line py-3.5 font-manrope text-[16px] font-normal leading-[1.5] text-ink-secondary"
-                    >
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              </Rise>
-            </div>
-
-            <Rise delay={0.24}>
-              <p className={LABEL}>Sectors on the record</p>
-              <ul className="m-0 mt-tight list-none border-t border-line p-0">
-                {REMOTE.industries.map((s) => (
-                  <li
-                    key={s}
-                    className="border-b border-line py-3 font-manrope text-[15px] font-normal leading-[1.5] text-ink-secondary"
-                  >
-                    {s}
-                  </li>
+              <h3 className="m-0 mb-4 font-manrope text-h4 font-semibold">Industries I have worked in</h3>
+              <ul className="ps-tags">
+                {REMOTE.industries.map((x) => (
+                  <li key={x}>{x}</li>
                 ))}
               </ul>
-
-              <div className="mt-grid">
-                <p className={LABEL}>Built with</p>
-                <ul className="m-0 mt-tight flex list-none flex-wrap gap-2 p-0">
-                  {SPECIALTIES.map((t) => (
-                    <li key={t}>
-                      <Tag>{t}</Tag>
-                    </li>
-                  ))}
-                </ul>
-                <p className="m-0 mt-item max-w-[46ch] font-manrope text-[15px] font-normal leading-[1.7] text-ink-secondary">
-                  The short list. The{' '}
-                  <Link
-                    href="/expertise/"
-                    className="text-accent-bright underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-                  >
-                    full capability set is on the expertise page
-                  </Link>
-                  .
-                </p>
-              </div>
-            </Rise>
+            </div>
+            <div>
+              <h3 className="m-0 mb-4 font-manrope text-h4 font-semibold">Built with</h3>
+              <ul className="ps-tags">
+                {SPECIALTIES.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <p className="m-0 mt-item max-w-[46ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
+                This is the short list. The{' '}
+                <Link
+                  href="/expertise/"
+                  className="text-accent-bright underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                >
+                  full capability set is on the expertise page
+                </Link>
+                .
+              </p>
+            </div>
           </div>
         </Shell>
       </Section>
@@ -264,18 +215,13 @@ export default function RemoteWork() {
             </Rise>
           </div>
 
-          <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 lg:grid-cols-4">
-            {REMOTE.process.map((p, i) => (
-              <Rise key={p.num} as="li" delay={i * 0.06} className="bg-[var(--bg)] p-card">
-                <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
-                  {p.title}
-                </h3>
-                <p className="m-0 mt-tight font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
-                  {p.body}
-                </p>
-              </Rise>
-            ))}
-          </ol>
+          <PhotoCards
+            items={REMOTE.process.map((p, i) => ({
+              title: p.title,
+              body: p.body,
+              photo: START_PHOTOS[i % START_PHOTOS.length],
+            }))}
+          />
 
           {/* The verified record, as a reassurance strip rather than a hero
               claim. A client reading about remote collaboration wants to know
@@ -303,95 +249,50 @@ export default function RemoteWork() {
       {/* ── 07 Not a fit ─────────────────────────────────────────── */}
       <Section id="not-a-fit" labelledBy="not-a-fit-title">
         <Shell>
-          <div className="grid gap-x-12 gap-y-grid lg:grid-cols-[1fr_1.25fr]">
-            <Lines as="h2" id="not-a-fit-title" lines={['What I am', 'not right for.']} />
-            <ul className="m-0 grid list-none gap-item p-0">
-              {REMOTE.notAFit.map((n, i) => (
-                <Rise key={n} as="li" delay={Math.min(i, 3) * 0.05} className="flex gap-4">
-                  <span aria-hidden="true" className="mt-[13px] h-px w-4 shrink-0 bg-accent/50" />
-                  <span className="max-w-[58ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                    {n}
-                  </span>
-                </Rise>
-              ))}
-            </ul>
+          <div className="ps-split">
+            <div className="ps-framed">
+              <Photo name="road" sizes="(max-width: 1023px) 92vw, 520px" />
+            </div>
+            <div>
+              <Lines as="h2" id="not-a-fit-title" lines={['What I am', { text: 'not right for.', accent: true }]} />
+              <ul className="m-0 mt-block grid list-none gap-item p-0">
+                {REMOTE.notAFit.map((n) => (
+                  <li key={n} className="flex gap-4">
+                    <X size={20} aria-hidden="true" className="mt-1 shrink-0 text-accent-bright" />
+                    <span className="max-w-[58ch] font-manrope text-[17px] font-normal leading-[1.65] text-ink-secondary">
+                      {n}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Shell>
       </Section>
 
       {/* ── 08 FAQ ───────────────────────────────────────────────── */}
-      <Section id="questions" labelledBy="questions-title">
-        <Shell>
-          <div className="mb-grid">
-            <Lines as="h2" id="questions-title" lines={['Questions about', 'remote work.']} />
-          </div>
-
-          {/* Open text, not an accordion. The FAQPage markup is only
-              legitimate while the answers are visible without interaction. */}
-          <dl className="m-0 border-t border-line">
-            {REMOTE.faqs.map((f, i) => (
-              <Rise
-                key={f.q}
-                delay={Math.min(i, 5) * 0.04}
-                className="grid gap-x-12 gap-y-tight border-b border-line py-item lg:grid-cols-[1fr_1.4fr]"
-              >
-                <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.25] tracking-[-0.02em]">
-                  {f.q}
-                </dt>
-                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                  {f.a}
-                </dd>
-              </Rise>
-            ))}
-          </dl>
-        </Shell>
-      </Section>
+      <FaqBand about="remote work" faqs={REMOTE.faqs} />
 
       {/* ── 09 CTA ───────────────────────────────────────────────── */}
-      <Section id="contact" labelledBy="contact-title">
-        <Shell>
-          <div className="grid gap-x-12 gap-y-item lg:grid-cols-2">
-            <Lines as="h2" id="contact-title" lines={REMOTE.finalHeadline} />
-            <Rise delay={0.14}>
-              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                Tell me what you want to build or fix. You get a written scope and a price, usually within a few days of a short call.
-              </p>
-              <div className="mt-block flex flex-wrap gap-3 sm:gap-4">
-                <Btn href="/contact/" variant="primary">
-                  {REMOTE.cta}
-                </Btn>
-                <Btn href={CONTACT.whatsapp} variant="ghost" external>
-                  WhatsApp
-                </Btn>
-              </div>
-              <dl className="m-0 mt-grid grid gap-item border-t border-line pt-item">
-                <div>
-                  <dt className={LABEL}>Email</dt>
-                  <dd className="m-0 mt-2">
-                    <a
-                      href={`mailto:${CONTACT.email}`}
-                      className="font-manrope text-[17px] font-normal text-ink transition-colors hover:text-accent-bright"
-                    >
-                      {CONTACT.email}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className={LABEL}>Phone</dt>
-                  <dd className="m-0 mt-2">
-                    <a
-                      href={`tel:${CONTACT.phoneE164}`}
-                      className="font-manrope text-[17px] font-normal text-ink transition-colors hover:text-accent-bright"
-                    >
-                      {CONTACT.phoneDisplay}
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </Rise>
-          </div>
-        </Shell>
-      </Section>
+      <ClosingPerson id="contact" heading={<Lines as="h2" id="contact-title" lines={REMOTE.finalHeadline} />}>
+        <p>
+          Tell me what you want to build or fix. You get a written scope and a price, usually within a
+          few days of a short call.
+        </p>
+        <div className="cp-acts">
+          <Btn href="/contact/" variant="primary">
+            {REMOTE.cta}
+          </Btn>
+          <Btn href={CONTACT.whatsapp} variant="ghost" external>
+            WhatsApp
+          </Btn>
+        </div>
+        <p>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <br />
+          <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>
+        </p>
+      </ClosingPerson>
     </Page>
   );
 }

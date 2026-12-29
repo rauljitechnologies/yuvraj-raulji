@@ -32,6 +32,7 @@ export function Page({
   active,
   scope,
   crumbs,
+  footerAsk = true,
 }: {
   children: ReactNode;
   /** The page's JSON-LD graph. `object`, not `unknown`: JsonLd serialises it,
@@ -49,6 +50,8 @@ export function Page({
   /** The breadcrumb trail, drawn at the foot of the page. It is not above the
       h1: nothing sits above a headline on this site, at the owner's request. */
   crumbs?: Crumb[];
+  /** False on a page that closes with `ClosingPerson`, which is the same ask. */
+  footerAsk?: boolean;
 }) {
   return (
     <>
@@ -83,7 +86,7 @@ export function Page({
         ) : null}
         {/* The footer's closing ask, except on /contact/, where the next
             step is the form the reader is already looking at. */}
-        <SiteFooter cta={active !== 'Contact'} />
+        <SiteFooter cta={footerAsk && active !== 'Contact'} />
         <WhatsAppFloat />
       </div>
       <ContactModalLazy />

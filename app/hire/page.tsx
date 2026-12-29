@@ -16,7 +16,11 @@ import { AccordionBand } from '../../components/chrome/home-sections';
 import { Points } from '../../components/chrome/person';
 import { StudioPortrait } from '../../components/chrome/portrait-frame';
 import { HeroCard } from '../../components/chrome/hero-brief';
-import { StepCard } from '../../components/chrome/step-card';
+
+import { ClosingPerson } from '../../components/chrome/closing-person';
+import { PhotoCards, type PhotoName } from '../../components/chrome/person';
+
+const MODEL_PHOTOS: readonly PhotoName[] = ['compass', 'plan', 'lighthouse'];
 
 /**
  * /hire/
@@ -77,9 +81,6 @@ const crumbs: Crumb[] = [
 const accentLastLine = (lines: readonly string[]): readonly DisplayLine[] =>
   lines.map((text, i) => (i === lines.length - 1 ? { text, accent: true } : text));
 
-const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
-
 const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
 
 function Head({
@@ -114,7 +115,7 @@ export default function Hire() {
     .filter((p) => Boolean(p.tech));
 
   return (
-    <Page crumbs={crumbs} schema={hireSchema(crumbs)} active="Hire" scope="yr-paper">
+    <Page crumbs={crumbs} schema={hireSchema(crumbs)} active="Hire" scope="yr-paper" footerAsk={false}>
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
       <PageHero
         photo="bench"
@@ -198,45 +199,28 @@ export default function Hire() {
             lines={['Three ways', 'to work together.']}
             lede="You do not have to choose now. We work out which one fits on the first call."
           />
-          {/* The supplied design draws this exact section as three pill-
-              badged cards with the last one inverted, and that is what this
-              is now.
-
-              ── The one thing NOT taken from it ────────────────────────
-
-              Its middle card carries a crimson rule and a "MOST COMMON"
-              tag. There is no record of which of these three is most
-              common, and a coloured edge is a claim whether or not a word
-              is printed next to it, so no card is marked here. The
-              inversion stays, because that one is not a claim: 03 is the
-              ongoing arrangement, and every dark card on this site marks
-              the thing that does not end. */}
-          <ol className="m-0 grid list-none gap-card p-0 lg:grid-cols-3">
-            {HIRE.models.map((m, i) => (
-              <Rise key={m.num} as="li" delay={Math.min(i, 3) * 0.07} className="flex">
-                <StepCard
-                  title={m.name}
-                  tone={i === HIRE.models.length - 1 ? 'inverted' : 'default'}
-                >
-                  <p className="m-0 max-w-[40ch] font-medium text-ink/85">{m.summary}</p>
-                  <p className="m-0 mt-item max-w-[46ch]">{m.body}</p>
-
-                  <p className={`${LABEL} mt-grid mb-3 block`}>Fits when</p>
-                  <ul className="m-0 grid list-none gap-2.5 p-0">
+          <PhotoCards
+            items={HIRE.models.map((m, i) => ({
+              title: m.name,
+              body: `${m.summary} ${m.body}`,
+              photo: MODEL_PHOTOS[i],
+              more: (
+                <>
+                  <p className="font-semibold">
+                    <b>It fits when</b>
+                  </p>
+                  <ul className="bd-checks">
                     {m.fitsWhen.map((f) => (
-                      <li key={f} className="flex gap-3 text-[15px] leading-[1.55]">
-                        <span
-                          aria-hidden="true"
-                          className="mt-[10px] h-px w-2.5 shrink-0 bg-accent/60"
-                        />
-                        <span>{f}</span>
+                      <li key={f}>
+                        <Check size={18} strokeWidth={2.4} aria-hidden="true" />
+                        {f}
                       </li>
                     ))}
                   </ul>
-                </StepCard>
-              </Rise>
-            ))}
-          </ol>
+                </>
+              ),
+            }))}
+          />
         </Shell>
       </Section>
 
@@ -293,47 +277,34 @@ export default function Hire() {
         id="questions"
         lines={['What people ask', 'before the first call.']}
         lede="If yours is not here, send it to me. The first conversation is free."
+        ask="Not on the list? Ask me."
         items={HIRE.faqs.map((f) => ({ title: f.q, body: f.a }))}
       />
 
       {/* ── 09 Final CTA ────────────────────────────────────────── */}
-      <Section id="next" labelledBy="next-title" tall>
-        <Shell>
-          <Lines as="h2" id="next-title" lines={accentLastLine(HIRE.finalHeadline)} />
-          <Rise delay={0.16} className="mt-block max-w-[62ch]">
-            <p className={`m-0 ${BODY}`}>
-              Tell me what is happening, what it costs you and what you have tried. A 30-minute call is
-              usually enough to see what to do next, even if that turns out to be nothing.
-            </p>
-          </Rise>
-          {/* The one audience /hire/ does not serve. An agency reading this page
-              is reading the wrong one, and saying so is cheaper than letting
-              them self-select out of the site entirely. */}
-          {/* The smaller first step. Most people arriving here are not ready to
-              commit to an engagement, and an audit is the version of this that
-              produces something they keep whether or not anything follows. */}
-          <Rise delay={0.18} className="mt-block">
-            <p className={`m-0 max-w-[62ch] ${BODY}`}>
-              Want to start with something smaller?{' '}
-              <InlineLink href="/ecommerce-audit/">Start with a technical audit</InlineLink>, which
-              has a fixed scope and gives you a written report.
-            </p>
-          </Rise>
-          <Rise delay={0.2} className="mt-block">
-            <p className={`m-0 max-w-[62ch] ${BODY}`}>
-              Do you work at an agency?{' '}
-              <InlineLink href="/agencies/">See the page for agencies</InlineLink>, which
-              explains how I work under your brand.
-            </p>
-          </Rise>
-          <Rise delay={0.24} className="mt-block flex flex-wrap gap-3 sm:gap-4">
-            <ContactButton>{HIRE.cta}</ContactButton>
-            <Btn href="/work/" variant="ghost">
-              See the work first
-            </Btn>
-          </Rise>
-        </Shell>
-      </Section>
+      <ClosingPerson
+        id="next"
+        heading={<Lines as="h2" id="next-title" lines={accentLastLine(HIRE.finalHeadline)} />}
+      >
+        <p>
+          Tell me what is happening, what it costs you and what you have tried. A 30-minute call is
+          usually enough to see what to do next, even if that turns out to be nothing.
+        </p>
+        <div className="cp-acts">
+          <ContactButton>{HIRE.cta}</ContactButton>
+          <Btn href="/work/" variant="ghost">
+            See the work first
+          </Btn>
+        </div>
+        {/* The smaller first step, and the one audience this page does not serve. */}
+        <p>
+          Want to start with something smaller?{' '}
+          <InlineLink href="/ecommerce-audit/">Start with a technical audit</InlineLink>, which has a
+          fixed scope and gives you a written report. Do you work at an agency?{' '}
+          <InlineLink href="/agencies/">See the page for agencies</InlineLink>, which explains how I
+          work under your brand.
+        </p>
+      </ClosingPerson>
     </Page>
   );
 }

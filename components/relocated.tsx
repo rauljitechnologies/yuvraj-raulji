@@ -1,3 +1,8 @@
+import { Lines } from './homepage/motion';
+import { ClosingPerson } from './chrome/closing-person';
+import { AccordionBand } from './chrome/home-sections';
+import { PhotoCards, Points, type PhotoName } from './chrome/person';
+import { StudioPortrait } from './chrome/portrait-frame';
 import {
   AVAILABILITY,
   CLIENT_TYPES,
@@ -16,9 +21,8 @@ import {
 } from '../lib/homepage';
 import { STACK_GROUPS, stackIcon } from '../lib/stack';
 import { REMOTE } from '../lib/remote';
-import { Button, Card, Container, Eyebrow, Section, SectionHeading } from './ui';
-import { Rv, RvGroup, RvItem } from './homepage-sections/rv';
-import { StepCard } from './chrome/step-card';
+import { Button, Card, Container, Section, SectionHeading } from './ui';
+import { RvGroup, RvItem } from './homepage-sections/rv';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -192,6 +196,8 @@ export function OperationsProblems() {
  * homepage it was section 8 of 19, after the case studies, and it is a
  * capability matrix: the thing a reader opens /expertise/ to find.
  */
+const AREA_PHOTOS: readonly PhotoName[] = ['compass', 'rails', 'rocket', 'robot'];
+
 export function CapabilityAreas() {
   return (
     <Section id="areas" labelledBy="areas-title" className="border-t border-line">
@@ -204,30 +210,22 @@ export function CapabilityAreas() {
           Four areas,
         </SectionHeading>
 
-        <RvGroup
-          as="ul"
-          className="m-0 mt-12 grid list-none gap-6 p-0 sm:grid-cols-2"
-          each={0.05}
-        >
-          {CAPABILITIES.map((area) => (
-            <RvItem key={area.no} as="li" className="h-full">
-              <Card>
-                <h3 className="m-0 font-heading text-h3 font-bold text-ink">{area.name}</h3>
-                <p className="m-0 mt-3 font-body text-small text-ink-secondary">{area.body}</p>
-                <ul className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0">
+        <div className="hp-two mt-12">
+          <PhotoCards
+            items={CAPABILITIES.map((area, i) => ({
+              title: area.name,
+              body: area.body,
+              photo: AREA_PHOTOS[i % AREA_PHOTOS.length],
+              more: (
+                <ul className="ps-tags">
                   {area.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded border border-line px-3 py-2 font-mono text-eyebrow uppercase text-ink-muted"
-                    >
-                      {item}
-                    </li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </Card>
-            </RvItem>
-          ))}
-        </RvGroup>
+              ),
+            }))}
+          />
+        </div>
       </Container>
     </Section>
   );
@@ -312,6 +310,17 @@ export function TechnologyEcosystem() {
  * heading was "Let's work together". Two headings saying the same thing, one
  * inside the other.
  */
+/** One photograph per way of working. /remote-collaboration/ uses them too. */
+export const MODEL_PHOTOS: readonly PhotoName[] = [
+  'maker',
+  'plan',
+  'toolkit',
+  'desk',
+  'offices',
+  'handshake',
+  'lighthouse',
+];
+
 export function EngagementModels() {
   return (
     <Section id="models" labelledBy="models-title" className="border-t border-line">
@@ -324,37 +333,17 @@ export function EngagementModels() {
           Choose the model
         </SectionHeading>
 
-        {/* A grid of cards, not seven full-width rules.
-
-            Each of these rows was one short name and an ordinal, drawn
-            across the whole shell: at 1440 that is a four-word label with
-            900px of empty ivory after it, seven times. A card sized to its
-            own content says the same thing and lets the seven be compared
-            at a glance, which is what a list of shapes is for. */}
-        {/* The supplied design's card: a mono pill carrying the ordinal, the
-            name as the heading, and the last card inverted.
-
-            The inversion is not decoration here either. Seven is the
-            ongoing one, and the design reserves its dark card for exactly
-            that position in every row it draws — the thing that does not
-            end. Same reasoning as the live entry on the /about/ timeline. */}
-        <RvGroup
-          as="ol"
-          className="m-0 mt-12 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3"
-          each={0.04}
-        >
-          {ENGAGEMENT_MODELS.map((model, i) => (
-            <RvItem key={model} as="li" className="flex">
-              <StepCard
-                title={model}
-                tone={i === ENGAGEMENT_MODELS.length - 1 ? 'inverted' : 'default'}
-              >
-                {/* Same seven, same order, as `REMOTE.engagementModels`. */}
-                <p className="m-0">{REMOTE.engagementModels[i].bestFor}</p>
-              </StepCard>
-            </RvItem>
-          ))}
-        </RvGroup>
+        <div className="mt-12">
+          <PhotoCards
+            over
+            items={ENGAGEMENT_MODELS.map((model, i) => ({
+              title: model,
+              /* Same seven, same order, as `REMOTE.engagementModels`. */
+              body: REMOTE.engagementModels[i].bestFor,
+              photo: MODEL_PHOTOS[i],
+            }))}
+          />
+        </div>
 
         <div className="mt-12">
           <Button href="/pricing/" variant="text">
@@ -389,27 +378,35 @@ export function RemoteCollaboration() {
   return (
     <Section id="remote" labelledBy="remote-title" tone="light">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="ps-split">
+          <div className="ps-stay">
+            <StudioPortrait pose="yr-studio-hands" />
+          </div>
           <div>
-            <SectionHeading
-              id="remote-title"
-              emphasis="is the default."
-              intro={REMOTE.lede}
-            >
+            <SectionHeading id="remote-title" emphasis="is the default." intro={REMOTE.lede}>
               Remote
             </SectionHeading>
+            <p className="m-0 mt-6 font-body text-body font-semibold text-ink">{AVAILABILITY}</p>
 
-            <p className="m-0 mt-8 flex items-start gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-[6px] h-[7px] w-[7px] shrink-0 rounded-full bg-accent animate-yr-blink"
-              />
-              <span className="font-mono text-eyebrow font-medium uppercase text-accent-bright">
-                {AVAILABILITY}
-              </span>
-            </p>
+            <dl className="hp-facts">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6">
+            <h3 className="m-0 mb-4 mt-12 font-heading text-h4 font-semibold text-ink">
+              Who the work is for
+            </h3>
+            <ul className="ps-tags">
+              {CLIENT_TYPES.map((type) => (
+                <li key={type}>{type}</li>
+              ))}
+            </ul>
+
+            <div className="mt-12 flex flex-wrap items-center gap-6">
               <Button href="/contact/" data-event="contact_cta_click">
                 Discuss your project
               </Button>
@@ -417,37 +414,6 @@ export function RemoteCollaboration() {
                 How remote collaboration runs
               </Button>
             </div>
-          </div>
-
-          <div>
-            <Eyebrow className="mb-6">The practical facts</Eyebrow>
-            {/* Four cards rather than four hairlines floating in a column.
-                A label and a value is normally the one thing that should
-                STAY a hairline row — but these four are not a row, they are
-                a 2x2 block of facts with nothing around them, and on a page
-                of cards they read as something that failed to load. */}
-            <dl className="m-0 grid gap-3 sm:grid-cols-2">
-              {facts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="rounded border border-line bg-surface p-6"
-                >
-                  <dt className="font-mono text-eyebrow font-medium uppercase text-ink-muted">
-                    {fact.label}
-                  </dt>
-                  <dd className="m-0 mt-2 font-body text-small text-ink">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <Eyebrow className="mb-4 mt-12">Who the work is for</Eyebrow>
-            <ul className="m-0 flex list-none flex-col gap-2 p-0">
-              {CLIENT_TYPES.map((type) => (
-                <li key={type} className="font-body text-small text-ink-secondary">
-                  {type}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </Container>
@@ -481,45 +447,39 @@ export function TechnologyPartner() {
   ];
 
   return (
-    <Section id="partner" labelledBy="partner-title" className="border-t border-line">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionHeading
-              id="partner-title"
-              emphasis="not another vendor?"
-              intro="Sometimes you do not need another agency or a larger team. You need one experienced person who can understand the problem and make the technology decision."
-            >
-              Need a technology partner,
-            </SectionHeading>
-
-            <p className="m-0 mt-6 font-mono text-eyebrow font-medium uppercase text-ink-muted">
-              Direct access. Senior judgement. One point of accountability.
-            </p>
-
-            <div className="mt-8">
-              <Button href="/hire/">Hire me for your project</Button>
-            </div>
+    <>
+      <Section id="partner-points" labelledBy="partner-points-title" className="border-t border-line">
+        <Container>
+          <SectionHeading id="partner-points-title" emphasis="who does the work.">
+            You talk to the person
+          </SectionHeading>
+          <div className="mt-12">
+            <Points
+              columns={3}
+              items={points.map((point) => ({ title: point.label, body: point.note }))}
+            />
           </div>
-
-          {/* Three cards, the last inverted. The label moves into the pill
-              and the note becomes the body, which is the shape the supplied
-              design draws this exact block in. */}
-          <RvGroup as="ul" className="m-0 grid list-none gap-6 p-0" each={0.06}>
-            {points.map((point, i) => (
-              <RvItem key={point.label} as="li" className="flex">
-                <StepCard
-                  title={point.label}
-                  tone={i === points.length - 1 ? 'inverted' : 'default'}
-                >
-                  <p className="m-0 max-w-measure">{point.note}</p>
-                </StepCard>
-              </RvItem>
-            ))}
-          </RvGroup>
+        </Container>
+      </Section>
+      <ClosingPerson
+        id="partner"
+        heading={
+          <Lines
+            as="h2"
+            id="partner-title"
+            lines={['Need a technology partner,', { text: 'not another vendor?', accent: true }]}
+          />
+        }
+      >
+        <p>
+          Sometimes you do not need another agency or a larger team. You need one experienced person
+          who can understand the problem and make the technology decision.
+        </p>
+        <div className="cp-acts">
+          <Button href="/hire/">Hire me for your project</Button>
         </div>
-      </Container>
-    </Section>
+      </ClosingPerson>
+    </>
   );
 }
 
@@ -555,62 +515,12 @@ export function RemainingFaqs() {
   const shown = FAQS.slice(HOME_FAQ_COUNT);
 
   return (
-    <Section id="questions" labelledBy="questions-title" className="border-t border-line">
-      <Container>
-        <SectionHeading
-          id="questions-title"
-          emphasis="before the first call."
-          intro="Open a question to read the answer."
-        >
-          What people ask
-        </SectionHeading>
-
-        {/* Cards, not hairline rows. The homepage's own FAQ made this call
-            first and the note above `.mh-fq-r` in app/mh.css argues it: on a
-            page built out of lifted cards, a stack of bare rules reads as an
-            unstyled list rather than as a deliberate change of texture. The
-            same was true of this page against the rest of the site.
-
-            `.yr-ac` carries the card and the open state; the padding stays
-            here because it belongs to this row's type, not to the shape. */}
-        <RvGroup as="ul" className="m-0 mt-12 grid list-none gap-3 p-0" each={0.03}>
-          {shown.map((item) => (
-            <RvItem key={item.no} as="li">
-              <details className="yr-ac group">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 px-6 py-6 [&::-webkit-details-marker]:hidden sm:px-8">
-                  <h3 className="m-0 font-heading text-h3 font-bold text-ink transition-colors duration-200 group-hover:text-accent-bright">
-                    {item.q}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="relative mt-1 block h-4 w-4 shrink-0 text-accent"
-                  >
-                    <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-current" />
-                    <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-current transition-transform duration-200 group-open:scale-y-0" />
-                  </span>
-                </summary>
-                <p className="m-0 max-w-measure px-6 pb-6 font-body text-body text-ink-secondary sm:px-8">
-                  {item.a}
-                </p>
-              </details>
-            </RvItem>
-          ))}
-        </RvGroup>
-
-        <Rv className="mt-16 rounded border border-line bg-surface p-6 md:p-8">
-          <h2 className="m-0 max-w-measure-sm font-heading text-h2 font-medium text-ink">
-            Still have a question? <span className="font-extrabold text-accent">Ask it.</span>
-          </h2>
-          <p className="m-0 mt-6 max-w-measure-md font-body text-body text-ink-secondary">
-            A first conversation is 30 minutes and costs nothing.
-          </p>
-          <div className="mt-8">
-            <Button href="/contact/" data-event="contact_cta_click">
-              Discuss your project
-            </Button>
-          </div>
-        </Rv>
-      </Container>
-    </Section>
+    <AccordionBand
+      id="questions"
+      lines={['What people ask', 'before a project starts.']}
+      lede="Open a question to read the answer. A first conversation is 30 minutes and costs nothing."
+      ask="Still have a question? Ask me."
+      items={shown.map((item) => ({ title: item.q, body: item.a }))}
+    />
   );
 }
