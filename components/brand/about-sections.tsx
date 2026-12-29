@@ -1,113 +1,349 @@
-import {
-  ABOUT_ENTITY,
-  ABOUT_HERO,
-  BELIEFS,
-  BELIEFS_INTRO,
-  FOCUS,
-  FOCUS_INTRO,
-  JOURNEY,
-  PERSONAL,
-  PROCESS,
-  PROCESS_INTRO,
-} from '../../lib/about';
-import { CERTS } from '../../lib/certifications';
-import { WHY_WORK_WITH_ME } from '../../lib/homepage';
-import { ProcessBand } from '../chrome/bands';
-import {
-  Photo,
-  PhotoCards,
-  Points,
-  SubjectTiles,
-  YearList,
-  type PhotoName,
-} from '../chrome/person';
-import { StudioPortrait } from '../chrome/portrait-frame';
+import Link from 'next/link';
+import { ArrowRight, Check } from 'lucide-react';
+import { BELIEFS, KNOWS, PROCESS, STEPS } from '../../lib/about';
+import { CAREER } from '../../lib/career';
+import { EDUCATION } from '../../lib/site';
+import { NAME, ROLE_TITLE } from '../../lib/identity';
+import { PhotoCards, type PhotoName } from '../chrome/person';
 import { ContactButton } from '../homepage/contact-button';
-import { Lines, Rise } from '../homepage/motion';
-import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
+import { Btn, InlineLink, Shell } from '../homepage/primitives';
 
 /**
- * The sections of /about/, in the order the page renders them.
- *
- * The copy is lib/about.ts, lib/brand.ts and lib/homepage.ts unchanged. Each
- * photograph is matched by position to the entry it sits beside.
+ * /about/, told as one story: a photograph of Yuvraj and a year at a time.
+ * Styles are in app/about.css. Roles and dates come from lib/career.ts.
  */
 
-const FACT_PHOTOS: readonly PhotoName[] = ['plan', 'shop', 'home:web', 'compass'];
-const ERA_PHOTOS: readonly PhotoName[] = [
-  'desk', 'home:store', 'toolkit', 'home:commerce', 'cables', 'towers', 'home:ai',
-];
-const BELIEF_PHOTOS: readonly PhotoName[] = [
-  'home:growth', 'meeting', 'home:convert', 'home:systems', 'mountains',
-];
-const PERSONAL_PHOTOS: readonly PhotoName[] = ['desk', 'bricks', 'home:manual'];
+const ME = '/assets/home/me';
 
-const LEDE = 'm-0 mt-6 max-w-[52ch] font-body text-body text-ink-secondary';
+const YEARS = [
+  { year: '2010', label: 'Studying IT' },
+  { year: '2018', label: 'First job' },
+  { year: '2020', label: 'Bigger stores' },
+  { year: '2023', label: 'Team lead' },
+  { year: '2026', label: 'Generative AI' },
+] as const;
 
-export function Opening() {
+export function Hero({ lede }: { lede: string }) {
   return (
-    <Section id="opening" labelledBy="opening-title">
+    <section className="ay-hero theme-band" aria-labelledby="page-title">
+      <img
+        className="ay-hero-pic"
+        src={`${ME}/cap-1500.webp`}
+        srcSet={`${ME}/cap-800.webp 800w, ${ME}/cap-1500.webp 1500w`}
+        sizes="(max-width: 899px) 100vw, 58vw"
+        alt={`${NAME} in a blue cap, looking to one side`}
+        width={1500}
+        height={1699}
+        fetchPriority="high"
+      />
+      <div className="ay-hero-in">
+        <h1 id="page-title">
+          Yuvraj <span>Raulji</span>
+        </h1>
+        <p className="ay-role">{ROLE_TITLE}</p>
+        <p className="ay-lede">{lede}</p>
+        <div className="ay-acts">
+          <ContactButton>Work with me</ContactButton>
+          <Btn href="/work/" variant="ghost">
+            See the work
+          </Btn>
+        </div>
+        <ol className="ay-line">
+          {YEARS.map((y) => (
+            <li key={y.year}>
+              <a href={`#y${y.year}`}>
+                <b>{y.year}</b>
+                {y.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Year({ year, children }: { year: string; children: string }) {
+  return (
+    <h2 id={`y${year}-title`} className="ay-h">
+      <time dateTime={year}>{year}</time> {children}
+    </h2>
+  );
+}
+
+export function Studies() {
+  return (
+    <section id="y2010" className="ay-night theme-band" aria-labelledby="y2010-title">
+      <img
+        src={`${ME}/early-630.webp`}
+        alt={`${NAME} at night in a blue jacket, with a backpack`}
+        width={630}
+        height={680}
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="ay-say">
+        <Year year="2010">Learning how it all works</Year>
+        <p>
+          I started with six years of study in information technology. In between, I built my first
+          websites and online stores for other people.
+        </p>
+        <p>
+          Then I found Magento. I took its modules apart to see how the platform worked, before
+          it was my job.
+        </p>
+        <dl>
+          {[...EDUCATION].reverse().map((e) => (
+            <div key={e.qualification}>
+              <dt>{e.period}</dt>
+              <dd>{e.qualification}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/** The three roles that began in 2018, oldest first. */
+const FIRST_ROLES = CAREER.filter((r) => r.period.includes('2018')).reverse();
+
+export function FirstJobs() {
+  return (
+    <section id="y2018" className="ay-red" aria-labelledby="y2018-title">
       <Shell>
-        <div className="mb-grid grid items-end gap-x-16 gap-y-8 lg:grid-cols-2">
+        <div className="ay-top">
+          <Year year="2018">Three jobs, and a lot of stores</Year>
+          <p>
+            My first job was Magento: modules and store builds. Then I built Shopify stores for
+            skincare brands. In July I moved on to stores for Saudi Arabia: groceries, kitchen
+            equipment and fashion.
+          </p>
+        </div>
+        <ol className="ay-roles">
+          {FIRST_ROLES.map((r) => (
+            <li key={r.org}>
+              <p>{r.period}</p>
+              <h3>{r.title}</h3>
+              <p>{r.org}</p>
+              <p>{r.summary}</p>
+            </li>
+          ))}
+        </ol>
+      </Shell>
+    </section>
+  );
+}
+
+export function BigStores() {
+  return (
+    <section id="y2020" className="ay-big" aria-labelledby="y2020-title">
+      <img
+        src={`${ME}/arms-900.webp`}
+        srcSet={`${ME}/arms-480.webp 480w, ${ME}/arms-900.webp 900w`}
+        sizes="(max-width: 899px) 80vw, 520px"
+        alt={`${NAME} with folded arms, in a dark suit`}
+        width={900}
+        height={1289}
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="ay-say">
+        <Year year="2020">The stores got bigger</Year>
+        <p>
+          As a senior developer I moved to busy B2B stores. Their orders and quotes needed several
+          approvals, so I built that into the store.
+        </p>
+        <p>
+          I also looked after the servers on AWS, and made slow pages faster with Varnish, Redis and
+          database tuning.
+        </p>
+        <InlineLink href="/experience/" lead>
+          Every role in detail
+        </InlineLink>
+      </div>
+    </section>
+  );
+}
+
+const TESTS = ['Add to cart', 'Pay by card', 'Order in the ERP', 'Confirmation email'] as const;
+
+export function FourJobs() {
+  return (
+    <section className="ay-jobs" aria-labelledby="jobs-title">
+      <Shell>
+        <div className="ay-top">
+          <h2 id="jobs-title" className="ay-h">
+            One person, <em>four jobs</em>
+          </h2>
+          <p>On a project with me there is no department to be passed to. I do all four.</p>
+        </div>
+        <div className="ay-desks">
+          <figure>
+            <img
+              src={`${ME}/stand-523.webp`}
+              alt={`${NAME} standing in a blue velvet jacket`}
+              width={523}
+              height={1213}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <article data-tone="white">
+            <div className="ay-doc" aria-hidden="true">
+              <b>Written scope</b>
+              <span>What is included</span>
+              <span>What is not</span>
+              <span>Price and dates</span>
+            </div>
+            <h3>Planning</h3>
+            <p>I find the real problem, then write down what we will do and what it costs.</p>
+          </article>
+          <article data-tone="ink">
+            <div className="ay-term" aria-hidden="true">
+              <span>$ bin/magento setup:upgrade</span>
+              <span>$ bin/magento cache:flush</span>
+              <span>Flushed cache types:</span>
+            </div>
+            <h3>Code</h3>
+            <p>I write it myself, in your repository, where your team can read it.</p>
+          </article>
+          <article data-tone="red">
+            <div className="ay-flow" aria-hidden="true">
+              <span>Store</span>
+              <i />
+              <span>ERP</span>
+              <i />
+              <span>Warehouse</span>
+            </div>
+            <h3>Connections</h3>
+            <p>Payments, shipping, ERP and CRM, so nobody types an order twice.</p>
+          </article>
+          <article data-tone="white">
+            <ul className="ay-tests" aria-hidden="true">
+              {TESTS.map((t) => (
+                <li key={t}>
+                  <Check size={15} strokeWidth={3} />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <h3>Testing</h3>
+            <p>I test the whole way from cart to warehouse before it goes live.</p>
+          </article>
+        </div>
+      </Shell>
+    </section>
+  );
+}
+
+export function Lead() {
+  return (
+    <section id="y2023" className="ay-lead theme-band" aria-labelledby="y2023-title">
+      <div className="ay-say">
+        <Year year="2023">From writing code to leading a team</Year>
+        <p>
+          As team lead I decide how the stores are built, review the code and answer for the result. I
+          set up approval steps for the development team as well.
+        </p>
+        <p>I still write code every day. It keeps my advice honest.</p>
+      </div>
+      <img
+        src="/assets/home/yr-cut-seated-900.webp"
+        srcSet="/assets/home/yr-cut-seated-480.webp 458w, /assets/home/yr-cut-seated-900.webp 858w"
+        sizes="(max-width: 899px) 80vw, 500px"
+        alt={`${NAME}, seated, in a dark suit`}
+        width={858}
+        height={1239}
+        loading="lazy"
+        decoding="async"
+      />
+    </section>
+  );
+}
+
+export function Now() {
+  return (
+    <section id="y2026" className="ay-now" aria-labelledby="y2026-title">
+      <Shell>
+        <div className="ay-top">
+          <Year year="2026">AI joins the work</Year>
+          <p>
+            Each step came from a problem I could not solve with what I knew before. The latest one is
+            generative AI.{' '}
+            <InlineLink href="/certifications/">See what the certificate covers</InlineLink>.
+          </p>
+        </div>
+        <ol className="ay-steps">
+          {STEPS.map((s) => (
+            <li key={s.title}>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Shell>
+    </section>
+  );
+}
+
+export function Knows() {
+  return (
+    <section className="ay-knows" aria-labelledby="knows-title">
+      <Shell>
+        <div className="ay-knows-in">
+          <figure>
+            <img
+              src="/assets/home/yr-studio-hands-720.webp"
+              srcSet="/assets/home/yr-studio-hands-480.webp 480w, /assets/home/yr-studio-hands-720.webp 720w, /assets/home/yr-studio-hands-1080.webp 1080w"
+              sizes="(max-width: 899px) 92vw, 500px"
+              alt={`${NAME}, explaining with both hands`}
+              width={1080}
+              height={1512}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
           <div>
-            <Lines as="h2" id="opening-title" lines={ABOUT_ENTITY.headline} />
-            <p className={LEDE}>{ABOUT_HERO.record}</p>
+            <h2 id="knows-title" className="ay-h">
+              What I <em>know best</em>
+            </h2>
+            <p>Online stores, mostly, and the systems behind them.</p>
+            <ul>
+              {KNOWS.map((k) => (
+                <li key={k.href}>
+                  <Link href={k.href}>
+                    <b>{k.title}</b>
+                    <span>{k.body}</span>
+                    <ArrowRight size={20} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <Rise delay={0.1}>
-            <p className="m-0 max-w-[46ch] font-heading text-h4 font-medium leading-[1.5] text-ink">
-              {ABOUT_ENTITY.definition}
-            </p>
-          </Rise>
         </div>
-        <PhotoCards
-          items={ABOUT_ENTITY.facts.map((f, i) => ({
-            title: f.label,
-            body: f.value,
-            photo: FACT_PHOTOS[i],
-            link: { href: f.href, label: f.link },
-          }))}
-        />
       </Shell>
-    </Section>
+    </section>
   );
 }
 
-export function Journey() {
-  return (
-    <Section id="journey" labelledBy="journey-title">
-      <Shell>
-        <div className="ps-split">
-          <div className="ps-stay">
-            <Lines as="h2" id="journey-title" lines={JOURNEY.headline} />
-            <p className={LEDE}>{JOURNEY.body}</p>
-            <p className="m-0 mt-8">
-              <InlineLink href="/experience/" lead>
-                The full employment record, role by role
-              </InlineLink>
-            </p>
-          </div>
-          <YearList
-            items={JOURNEY.eras.map((era, i) => ({
-              year: era.year,
-              title: era.title,
-              body: era.body,
-              note: era.shift,
-              tags: [...era.note.split(' · '), ...(era.metrics ?? [])],
-              photo: ERA_PHOTOS[i % ERA_PHOTOS.length],
-            }))}
-          />
-        </div>
-      </Shell>
-    </Section>
-  );
-}
+const BELIEF_PHOTOS: readonly PhotoName[] = [
+  'home:growth',
+  'meeting',
+  'home:convert',
+  'home:systems',
+  'mountains',
+];
 
 export function Beliefs() {
   return (
-    <Section id="beliefs" labelledBy="beliefs-title">
+    <section className="ay-beliefs" aria-labelledby="beliefs-title">
       <Shell>
-        <div className="mb-grid">
-          <Lines as="h2" id="beliefs-title" lines={BELIEFS_INTRO.headline} />
+        <div className="ay-top">
+          <h2 id="beliefs-title" className="ay-h">
+            What <em>I believe</em>
+          </h2>
+          <p>Technology changes. How we think about it matters more.</p>
         </div>
         <PhotoCards
           over
@@ -117,139 +353,18 @@ export function Beliefs() {
             photo: BELIEF_PHOTOS[i % BELIEF_PHOTOS.length],
           }))}
         />
+        <h3 className="ay-think">How I think through a project</h3>
+        <ol className="ay-order">
+          {PROCESS.map((s) => (
+            <li key={s.verb}>
+              <b>
+                {s.verb} {s.object}
+              </b>
+              <span>{s.body}</span>
+            </li>
+          ))}
+        </ol>
       </Shell>
-    </Section>
-  );
-}
-
-export function Process() {
-  return (
-    <Section id="process" labelledBy="process-title">
-      <Shell>
-        <ProcessBand
-          heading={<Lines as="h2" id="process-title" lines={PROCESS_INTRO.headline} />}
-          lede={PROCESS_INTRO.body}
-          photo="plan"
-          steps={PROCESS.map((s) => ({ title: `${s.verb} ${s.object}`, body: s.body }))}
-        />
-      </Shell>
-    </Section>
-  );
-}
-
-export function Focus() {
-  return (
-    <Section id="focus" labelledBy="focus-title" className="theme-band yr-night">
-      <Shell>
-        <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-          <Lines as="h2" id="focus-title" lines={FOCUS_INTRO.headline} />
-          <p className="m-0 max-w-[44ch] font-body text-body text-ink-secondary">
-            {FOCUS_INTRO.body}
-          </p>
-        </div>
-        <SubjectTiles
-          items={FOCUS.map((f) => ({ href: f.href, title: f.label, body: f.body }))}
-        >
-          <p>Working on one of these?</p>
-          <ContactButton variant="primary">Tell me about it</ContactButton>
-        </SubjectTiles>
-      </Shell>
-    </Section>
-  );
-}
-
-export function Why() {
-  return (
-    <Section id="why-me" labelledBy="why-me-title">
-      <Shell>
-        <div className="ps-split">
-          <div className="ps-stay">
-            <StudioPortrait />
-          </div>
-          <div>
-            <Lines as="h2" id="why-me-title" lines={['The reasons', 'behind the position.']} />
-            <p className={LEDE}>Nine reasons, with the facts behind each one.</p>
-            <Points items={WHY_WORK_WITH_ME.map((r) => ({ title: r.name, body: r.body }))} />
-          </div>
-        </div>
-      </Shell>
-    </Section>
-  );
-}
-
-export function Position() {
-  return (
-    <Section id="position" labelledBy="position-title" className="theme-band ps-statement">
-      <Photo name="mountains" sizes="100vw" />
-      <Shell>
-        <Lines
-          as="h2"
-          id="position-title"
-          lines={['Technology decisions should', 'make business sense.']}
-        />
-        <div className="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-2">
-          <p className="m-0 max-w-[34ch] font-heading text-h3 font-medium text-ink">
-            Technology is not valuable simply because it is new.
-          </p>
-          <div>
-            <p className="m-0 max-w-[58ch] font-body text-body text-ink-secondary">
-              The right technology should improve performance, reduce friction, simplify
-              operations, improve customer experience and create measurable business value. Every
-              recommendation is judged against that, which is also why some of the advice is to
-              leave a system alone.
-            </p>
-            <div className="mt-8">
-              <Btn href="/hire/">Work with me on one decision</Btn>
-            </div>
-          </div>
-        </div>
-      </Shell>
-    </Section>
-  );
-}
-
-export function Certification() {
-  const f = CERTS.feature;
-  return (
-    <Section id="certification" labelledBy="certification-title">
-      <Shell>
-        <div className="ps-split">
-          <div className="ps-stay ps-framed">
-            <Photo name="home:software" sizes="(max-width: 1023px) 92vw, 520px" />
-            <p>{f.completed}</p>
-          </div>
-          <div>
-            <Lines as="h2" id="certification-title" lines={['Generative AI', 'Certification.']} />
-            <p className={LEDE}>{f.body}</p>
-            <Points items={f.topics.map((t) => ({ title: t.name, body: t.body }))} />
-            <p className="m-0 mt-8">
-              <InlineLink href="/certifications/" lead>
-                The full credential record
-              </InlineLink>
-            </p>
-          </div>
-        </div>
-      </Shell>
-    </Section>
-  );
-}
-
-export function Personal() {
-  return (
-    <Section id="personal" labelledBy="personal-title">
-      <Shell>
-        <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-          <Lines as="h2" id="personal-title" lines={PERSONAL.headline} />
-          <p className="m-0 max-w-[48ch] font-body text-body text-ink-secondary">{PERSONAL.body}</p>
-        </div>
-        <PhotoCards
-          items={PERSONAL.facets.map((f, i) => ({
-            title: f.label,
-            body: f.body,
-            photo: PERSONAL_PHOTOS[i],
-          }))}
-        />
-      </Shell>
-    </Section>
+    </section>
   );
 }

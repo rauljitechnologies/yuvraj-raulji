@@ -267,7 +267,7 @@ export default function Services() {
       <FaqBand about="my services" faqs={SERVICES.faqs} />
 
       {/* ── 07 CTA ───────────────────────────────────────────────── */}
-      <ClosingPerson id="start" heading={<Lines as="h2" id="start-title" lines={SERVICES.finalHeadline} />}>
+      <ClosingPerson pose="stand" id="start" heading={<Lines as="h2" id="start-title" lines={SERVICES.finalHeadline} />}>
         <p>Tell me what is going wrong. I will tell you which service fits in my first reply.</p>
         <div className="cp-acts">
           <ContactButton variant="primary">{SERVICES.cta}</ContactButton>

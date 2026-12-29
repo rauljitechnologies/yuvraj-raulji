@@ -273,8 +273,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 0;
-  mix-blend-mode: multiply;
+  object-position: 62% 0;
 }
 
 .hp-answers > .hp-answers-me::before {
@@ -543,6 +542,14 @@
   margin-inline: auto;
 }
 
+@media (width < 900px) {
+  .cp-card > img[data-pose='stand'] {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
+
 @media (width >= 900px) {
   .cp-card {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -560,6 +567,15 @@
     margin: 0;
     object-fit: contain;
     object-position: 50% 100%;
+  }
+
+  /* The full-length photograph is cut at the waist, so the face is the same
+     size as in the other poses. */
+  .cp-card > img[data-pose='stand'] {
+    right: 9%;
+    width: 330px;
+    object-fit: cover;
+    object-position: 50% 0;
   }
 }
 

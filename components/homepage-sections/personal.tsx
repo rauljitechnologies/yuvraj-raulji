@@ -210,12 +210,12 @@ export function Answers() {
         <ul className="hp-answers">
           <li className="hp-answers-me">
             <img
-              src="/assets/home/yr-studio-hands-720.webp"
-              srcSet="/assets/home/yr-studio-hands-480.webp 480w, /assets/home/yr-studio-hands-720.webp 720w, /assets/home/yr-studio-hands-1080.webp 1080w"
-              sizes="(max-width: 700px) 92vw, 440px"
+              src="/assets/home/me/cap-800.webp"
+              srcSet="/assets/home/me/cap-800.webp 800w, /assets/home/me/cap-1500.webp 1500w"
+              sizes="(max-width: 700px) 150vw, 640px"
               alt={NAME}
-              width={720}
-              height={1008}
+              width={800}
+              height={906}
               loading="lazy"
               decoding="async"
             />

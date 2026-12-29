@@ -1,293 +1,773 @@
-/**
- * ══════════════════════════════════════════════════════════════════════════
- * /about/ — the timeline
- * ══════════════════════════════════════════════════════════════════════════
- *
- * The rest of this page needs no stylesheet of its own: the beliefs, the
- * method, the focus row and the nine reasons are all card grids, and those
- * took the homepage's card language site-wide in app/home.css. The journey
- * is the one section that is not a grid of anything, and it was the one
- * section still rendering as a flat list of paragraphs with a date in the
- * margin.
- *
- * ── What a timeline has to do that a list does not ──────────────────────
- *
- * Carry the arc without being read. Seven entries in date order is already
- * a sequence; what the list was missing is a reader's ability to see it as
- * one. So three things are added and one is taken away:
- *
- *   A SPINE. One continuous rule from 2010 to now with a node at each
- *   entry. The list had a hairline per entry, which draws six separations
- *   rather than one continuity.
- *
- *   THE YEAR AT DISPLAY SIZE. It was a 12px mono label in the margin. It is
- *   the thing being scanned, so it is set as a figure.
- *
- *   A SENTENCE PER ENTRY. `Era.title`. Reading the seven headings in order
- *   is the whole career; before, the heading was `shift` and "Magento" on
- *   its own is not a story.
- *
- *   AND NO ERA FILTER. The design puts four filter pills over this. Seven
- *   entries in chronological order are read top to bottom, and a control
- *   that hides four of them is furniture over a list short enough to take
- *   in at once. The filter earns its place on /expertise/, where twelve
- *   guides are compared rather than read in order.
- *
- * Two more of the design's devices arrived afterwards and are at the foot
- * of this file: the outcome tags under the two eras that have measured
- * results, and the inversion of the entry that is still happening.
- *
- * Classes are `yr-` prefixed; geometry and colour come from the tokens in
- * app/home.css and app/globals.css, so nothing here declares a hex.
- */
-
-/* ── The spine ───────────────────────────────────────────────────────────
-   Drawn on the <ol> rather than per entry, so it is one line. It stops
-   short at both ends: a rule that runs past the first and last node reads
-   as a list that continues off the page in both directions, and this one
-   starts at a date and ends at now. */
-.yr-tl {
-  display: grid;
-  position: relative;
-  gap: 0;
-  margin: 0;
-  padding: 0 0 0 clamp(24px, 3vw, 38px);
-  list-style: none;
-}
-
-.yr-tl::before {
-  position: absolute;
-  top: clamp(14px, 1.6vw, 22px);
-  bottom: clamp(14px, 1.6vw, 22px);
-  left: 0;
-  width: 1px;
-  background: var(--border);
-  content: '';
-}
-
-.yr-tl > li {
-  position: relative;
-  padding-block: clamp(22px, 2.6vw, 34px);
-}
-
-.yr-tl > li + li {
-  border-top: 1px solid var(--border);
-}
-
-/* The node. A filled square on the spine, in the accent, with the page
-   ground punched around it so the rule does not run through it. */
-.yr-tl > li::before {
-  position: absolute;
-  top: clamp(30px, 3.4vw, 44px);
-  left: calc(clamp(24px, 3vw, 38px) * -1);
-  width: 7px;
-  height: 7px;
-  box-sizing: content-box;
-  border: 4px solid var(--bg);
-  background: var(--accent);
-  content: '';
-  transform: translateX(-3px);
-}
-
-/* The last node is the live one, so it takes the status green and a ring
-   rather than the accent: everything above it happened, and this one is
-   still happening. */
-.yr-tl > li:last-child::before {
-  background: var(--x-live, #12c08a);
-}
-
-.yr-tl-row {
-  display: grid;
-  gap: 10px clamp(24px, 3.5vw, 56px);
-  align-items: start;
-}
-
-@media (width >= 860px) {
-  .yr-tl-row {
-    grid-template-columns: minmax(170px, 15rem) minmax(0, 1fr);
-  }
-}
-
-/* ── The year block ───────────────────────────────────────────────────── */
-.yr-tl-when {
-  display: grid;
-  gap: 4px;
-  justify-items: start;
-}
-
-/* The figure. `--fs-h3` rather than a size of its own: a year is a heading
-   in everything but tag, and the scale already has a level for a line this
-   size. Tabular, so seven of them line up down the column. */
-.yr-tl-year {
-  margin: 0;
-  color: var(--accent-bright);
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: var(--fs-h3);
-  font-variant-numeric: tabular-nums;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.yr-tl-shift {
-  color: var(--text);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.yr-tl-note {
-  color: var(--text-faint);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-}
-
-/* ── What changed ─────────────────────────────────────────────────────── */
-.yr-tl-what h3 {
-  margin: 0;
-  max-width: 34ch;
-}
-
-.yr-tl-what p {
-  margin: 12px 0 0;
-  max-width: 66ch;
-  color: var(--text-muted);
-  font-size: var(--fs-body);
-  font-weight: 400;
-  line-height: 1.7;
-}
-
 /* ══════════════════════════════════════════════════════════════════════════
-   WHAT THE SUPPLIED DESIGN WAS RIGHT ABOUT
+   /about/
    ══════════════════════════════════════════════════════════════════════════
+   One story: a photograph and a year at a time, each on its own ground.
+   Markup in components/brand/about-sections.tsx. */
 
-   Two of its timeline devices are kept. The era filter above it is still
-   not, for the reason in the header note.
-   ══════════════════════════════════════════════════════════════════════════ */
+.yr-page main .ay-h {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
 
-/* ── The outcome tags ────────────────────────────────────────────────────
-   `Era.metrics`, under the two entries that have measured results against
-   them. Until now those results were a clause in the middle of a paragraph;
-   lifted out, the timeline can be scanned for evidence as well as read for
-   narrative, and the two eras that have numbers look different from the
-   five that do not — which is the honest shape of a career rather than a
-   flattened one.
+.ay-h em {
+  display: block;
+  color: var(--accent-bright);
+  font-style: normal;
+}
 
-   Mono, because every other short factual label in this column is mono:
-   `.yr-tl-shift`, `.yr-tl-note` and the section markers. Not pills. The
-   page carries exactly one pill, the availability chip, and a pill that is
-   not a status would cost the one that is. */
-.yr-tl-metrics {
+/* The year is the first word of the heading, not a label over it. */
+.ay-h time {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--accent-bright);
+  font-size: clamp(84px, 10.5vw, 160px);
+  line-height: 0.92;
+  letter-spacing: -0.065em;
+}
+
+:is(.ay-night, .ay-big, .ay-lead, .ay-red, .ay-now, .ay-jobs, .ay-knows, .ay-beliefs) {
+  scroll-margin-top: 0;
+}
+
+:is(.ay-red, .ay-now, .ay-jobs, .ay-knows, .ay-beliefs) {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+.ay-say p,
+.ay-top > p,
+.ay-knows-in > div > p {
+  max-width: 54ch;
+  margin: 20px 0 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.ay-top {
+  display: grid;
+  gap: 12px 64px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+/* ── First screen ───────────────────────────────────────────── */
+.ay-hero {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  min-height: clamp(660px, 100svh, 960px);
+  align-items: flex-end;
+  background: #101113;
+  isolation: isolate;
+}
+
+.ay-hero-pic {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 0;
+}
+
+.ay-hero-in {
+  width: 100%;
+  max-width: 1504px;
+  margin-inline: auto;
+  padding: 112px clamp(20px, 4.5vw, 64px) 44px;
+}
+
+.yr-page main .ay-hero h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(76px, 10.4vw, 168px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+
+.ay-hero h1 span {
+  display: block;
+  color: #ff5a66;
+}
+
+.ay-hero p {
+  margin: 0;
+  color: #dcd9d4;
+}
+
+.ay-hero .ay-role {
+  margin-top: 26px;
+  color: #ffffff;
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 600;
+}
+
+.ay-hero .ay-lede {
+  max-width: 50ch;
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.ay-acts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 18px 0 0;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.ay-line {
+  display: grid;
+  max-width: 720px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 14px;
+  margin: 44px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.yr-tl-metrics > li {
-  padding: 6px 11px;
-  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
-  color: var(--text-muted);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-eyebrow);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.25;
+.ay-line a {
+  display: block;
+  padding-top: 14px;
+  border-top: 2px solid rgb(255 255 255 / 34%);
+  color: #dcd9d4;
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: border-color 0.2s;
 }
 
-/* ── The live entry ──────────────────────────────────────────────────────
-   The design draws "Now" as a black card in a light column, and it is right
-   that the entry still happening should not look like the six that have
-   finished. A 7px green node was the only thing saying so.
-
-   The inversion re-declares the scope's role tokens rather than painting a
-   dark card and then recolouring six descendants: `--text`, `--text-muted`
-   and `--text-faint` are what the year, the shift, the note, the heading
-   and the paragraph already read. It is the move `.yr-paper` makes for a
-   whole section, at the scale of one row.
-
-   `--accent-bright` goes back to the bright red with it. On the ivory scope
-   that token points at `--primary-deep`, which is 2.95:1 on charcoal and
-   therefore illegal even for a figure, where 3:1 is the floor. The dark
-   scope's own value is 5.79:1. One rule, two directions, same as the token
-   block in app/globals.css explains.
-
-   It is set on the ROW and not on the <li>: the node on the spine is drawn
-   by `.yr-tl > li::before` with a 4px ring punched in `var(--bg)`, so
-   overriding `--bg` on the li would paint that ring charcoal and leave a
-   dark notch sitting on the ivory ground beside the panel. */
-.yr-tl-live {
-  border-top-color: transparent;
+.ay-line a:is(:hover, :focus-visible) {
+  border-color: #ff5a66;
 }
 
-.yr-tl-live .yr-tl-row {
-  --text: var(--off-white);
-  --text-secondary: #c9c9d1;
-  --text-muted: var(--ink-muted);
-  --text-faint: rgb(var(--off-white-rgb) / 0.58);
-  --border: var(--ink-line);
-  --accent-bright: var(--primary-bright);
+.ay-line b {
+  display: block;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
 
-  padding: clamp(22px, 2.6vw, 32px) clamp(20px, 2.4vw, 32px);
-  border-radius: var(--r-card);
-  background: var(--ink);
+@media (width < 900px) {
+  .ay-hero-pic {
+    height: 520px;
+    mask-image: linear-gradient(#000 58%, transparent);
+  }
+
+  .ay-hero-in {
+    padding-top: 400px;
+  }
+}
+
+/* The photograph is the right of the screen and fades into the ground. */
+@media (width >= 900px) {
+  .ay-hero-pic {
+    width: 58%;
+    object-position: 50% 8%;
+    mask-image: linear-gradient(to right, transparent, #000 34%);
+  }
+
+  .ay-line {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ── 2010, at night ─────────────────────────────────────────── */
+.yr-page main > .ay-night {
+  position: relative;
+  overflow: hidden;
+  background: #0b0c12;
+}
+
+.ay-night > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.ay-night .ay-say,
+.ay-big .ay-say,
+.ay-lead .ay-say {
+  padding: 28px clamp(20px, 4.5vw, 64px) 64px;
+}
+
+.ay-night dl {
+  display: grid;
+  gap: 14px 32px;
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+.ay-night dt {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.ay-night dd {
+  margin: 2px 0 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+@media (width >= 900px) {
+  .ay-night,
+  .ay-big,
+  .ay-lead {
+    display: grid;
+    min-height: 720px;
+    align-items: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ay-night > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    mask-image: linear-gradient(to right, #000 62%, transparent);
+  }
+
+  .ay-night .ay-say {
+    grid-column: 2;
+    padding-block: 72px;
+  }
+
+  .ay-night dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ay-top {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+/* ── 2018, on crimson ───────────────────────────────────────── */
+.yr-page main > .ay-red {
+  background: #a51926;
+}
+
+.ay-red :is(.ay-h, .ay-h time, h3) {
+  color: #ffffff;
+}
+
+.yr-page main .ay-red .ay-h {
+  color: #ffffff;
+}
+
+.ay-red .ay-top > p {
+  color: #ffe9e6;
+}
+
+.ay-roles {
+  display: grid;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ay-roles > li {
+  padding-top: 20px;
+  border-top: 2px solid rgb(255 255 255 / 40%);
+}
+
+.ay-roles p {
+  margin: 0;
+  color: #ffe9e6;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.yr-page main .ay-roles h3 {
+  margin: 8px 0 2px;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.ay-roles h3 + p {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ay-roles p:last-child {
+  margin-top: 12px;
+}
+
+@media (width >= 768px) {
+  .ay-roles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── 2020 and 2023, a figure standing on the edge ───────────── */
+.yr-page main#main > section.ay-big {
+  overflow: hidden;
+  background: radial-gradient(60% 90% at 25% 45%, #e9e0d6, #cbbfb2);
+}
+
+.ay-big :is(.ay-h, a) {
+  color: #101113;
+}
+
+.yr-page main .ay-big .ay-h {
+  color: #101113;
+}
+
+.ay-big .ay-h time {
+  color: #a51926;
+}
+
+.ay-big .ay-say p {
+  color: #3b3835;
+}
+
+.ay-big .ay-say a {
+  display: inline-block;
+  margin-top: 24px;
+}
+
+.yr-page main > .ay-lead {
+  overflow: hidden;
+  background: radial-gradient(60% 90% at 76% 50%, #54504b, #191a1d 78%);
+}
+
+:is(.ay-big, .ay-lead) > img {
+  display: block;
+  width: 80%;
+  max-width: 420px;
+  height: auto;
+  margin: 48px auto 0;
+}
+
+@media (width >= 900px) {
+  :is(.ay-big, .ay-lead) > img {
+    width: auto;
+    max-width: 88%;
+    height: 670px;
+    align-self: end;
+    margin: 50px auto 0;
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+
+  :is(.ay-big, .ay-lead) .ay-say {
+    padding-block: 72px;
+  }
+}
+
+@media (width < 900px) {
+  .ay-lead {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ay-lead .ay-say {
+    padding-block: 64px 0;
+  }
+
+  .ay-big .ay-say {
+    padding-top: 40px;
+    background: #efe8e0;
+  }
+}
+
+/* ── One person, four jobs ──────────────────────────────────── */
+.ay-desks {
+  display: grid;
+  gap: 16px;
+}
+
+.ay-desks > figure {
+  display: flex;
+  overflow: hidden;
+  height: 520px;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 0;
+  padding-top: 28px;
+  border-radius: 24px;
+  background: radial-gradient(80% 60% at 50% 35%, #efe7de, #b9ad9f);
+}
+
+.ay-desks > figure img {
+  width: 300px;
+  height: auto;
+}
+
+.ay-desks > article {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px 24px 26px;
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.ay-desks > article > :first-child {
+  margin-bottom: auto;
+}
+
+.yr-page main .ay-desks h3 {
+  margin: 24px 0 6px;
   color: var(--text);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   THE FOCUS ROWS
-   ══════════════════════════════════════════════════════════════════════════
+.ay-desks > article > p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.55;
+}
 
-   Seven subjects, each linking to the page that carries it at length. The
-   heading IS the link, so the accessible name of the link is the subject;
-   what it must not do is draw seven permanent underlines at h3 size down
-   the section. Quiet at rest, underlined on hover and on focus. */
-.yr-focus-a {
+.yr-page main .ay-desks > :is([data-tone='ink'], [data-tone='red']) h3 {
+  color: #ffffff;
+}
+
+.ay-desks > [data-tone='ink'] {
+  background: #17181b;
+}
+
+.ay-desks > [data-tone='red'] {
+  background: #a51926;
+}
+
+.ay-desks > [data-tone='ink'] > p {
+  color: #d3d0cb;
+}
+
+.ay-desks > [data-tone='red'] > p {
+  color: #ffe9e6;
+}
+
+.ay-doc,
+.ay-term,
+.ay-tests {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #3b3835;
+  font-size: 15px;
+  list-style: none;
+}
+
+.ay-doc b {
+  color: #101113;
+}
+
+.ay-doc span {
+  padding-top: 9px;
+  border-top: 1px solid #e3e0d9;
+}
+
+.ay-term {
+  background: #08090a;
+  color: #e6e3de;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 14px;
+}
+
+.ay-term span:last-child {
+  color: #a5a19b;
+}
+
+.ay-flow {
+  display: flex;
+  align-items: center;
+  padding: 36px 0;
+}
+
+.ay-flow span {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #101113;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ay-flow i {
+  height: 2px;
+  min-width: 12px;
+  flex: 1;
+  background: rgb(255 255 255 / 60%);
+}
+
+.ay-tests li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ay-tests svg {
+  color: #a51926;
+}
+
+@media (width >= 640px) {
+  .ay-desks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ay-desks > figure {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 1000px) {
+  .ay-desks {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-template-rows: repeat(2, 354px);
+  }
+
+  .ay-desks > figure {
+    height: auto;
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .ay-desks > figure img {
+    width: min(88%, 330px);
+  }
+
+  .ay-desks > article:nth-of-type(odd) {
+    grid-column: 1;
+  }
+
+  .ay-desks > article:nth-of-type(even) {
+    grid-column: 3;
+  }
+}
+
+/* ── 2026, steps going up ───────────────────────────────────── */
+.ay-now {
+  overflow: hidden;
+  padding-bottom: 0;
+  background: var(--surface);
+}
+
+.ay-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 64px;
+  list-style: none;
+}
+
+.ay-steps > li {
+  padding: 26px 26px 32px;
+  border-radius: 22px;
+  background: #ddd3c8;
+  color: #3b3835;
+}
+
+.yr-page main .ay-steps h3 {
+  margin: 0 0 10px;
+  color: #101113;
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.ay-steps p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ay-steps > li:nth-child(2) {
+  background: #bfb2a4;
+  color: #26231f;
+}
+
+.ay-steps > li:nth-child(3) {
+  background: #a51926;
+  color: #ffe9e6;
+}
+
+.ay-steps > li:nth-child(4) {
+  background: #101113;
+  color: #d3d0cb;
+}
+
+.yr-page main .ay-steps > li:nth-child(n + 3) h3 {
+  color: #ffffff;
+}
+
+@media (width >= 900px) {
+  .ay-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    padding: 0;
+  }
+
+  .ay-steps > li {
+    min-height: 210px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .ay-steps > li:nth-child(2) {
+    min-height: 270px;
+  }
+
+  .ay-steps > li:nth-child(3) {
+    min-height: 330px;
+  }
+
+  .ay-steps > li:nth-child(4) {
+    min-height: 390px;
+  }
+}
+
+/* ── What I know best ───────────────────────────────────────── */
+.ay-knows-in {
+  display: grid;
+  gap: 40px;
+}
+
+.ay-knows figure {
+  overflow: hidden;
+  margin: 0;
+  border-radius: 28px;
+  background: radial-gradient(80% 70% at 50% 35%, #ebe2d8, #b9ad9f);
+}
+
+.ay-knows figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.ay-knows ul {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ay-knows li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text);
   text-decoration: none;
 }
 
-.yr-focus-a:hover,
-.yr-focus-a:focus-visible {
-  text-decoration: underline;
-  text-decoration-color: var(--accent-bright);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+.ay-knows li b {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   THE HERO HEADLINE, SOLID
-   ══════════════════════════════════════════════════════════════════════════
+.ay-knows li span {
+  max-width: 52ch;
+  grid-row: 2;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.55;
+}
 
-   "Technology changes. / How we think about it" in the page's full ink,
-   with "matters more." keeping the crimson-into-orange ramp.
+.ay-knows li svg {
+  align-self: center;
+  grid-area: 1 / 2 / 3 / 3;
+  color: var(--accent-bright);
+  transition: transform 0.2s;
+}
 
-   `.yr-display__soft` paints the lines before the turn at 78% of `--text`,
-   which is the two-tone device every interior headline on the site is built
-   out of. It is the right default: a headline that leans into its last line
-   needs the lines before it to step back, and at 78% on ivory those lines are
-   a warm charcoal rather than a grey.
+.ay-knows li a:hover svg {
+  transform: translateX(5px);
+}
 
-   On this page the owner wants them black. The weight contrast that carries
-   the turn is untouched — 700 against 800, and the accent on the third line
-   is doing most of the work anyway — so what is lost is a tonal step the red
-   already makes without it.
+.ay-knows li a:hover b {
+  color: var(--accent-bright);
+}
 
-   Scoped to `.yr-about` on <main>, not written bare: app/about.css is a
-   global stylesheet, and an unscoped `.yr-display__soft` here would repaint
-   the opening lines of every headline on all 86 interior pages.
+@media (width >= 900px) {
+  .ay-knows-in {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(48px, 6vw, 96px);
+  }
+}
 
-   16.62:1 on the ivory ground, up from 12.6:1. */
-.yr-about .yr-display--1 .yr-display__soft {
+/* ── What I believe ─────────────────────────────────────────── */
+.ay-beliefs {
+  background: var(--surface);
+}
+
+.yr-page main .ay-think {
+  margin: 64px 0 24px;
   color: var(--text);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
-/* The portrait's floating card hangs past the frame, as it does on the
-   homepage, whose hero clips it. Without this it widens the page. */
-.yr-about > .yr-section--open {
-  overflow: hidden;
+.ay-order {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ay-order > li {
+  padding-top: 18px;
+  border-top: 2px solid var(--accent-bright);
+}
+
+.ay-order b {
+  display: block;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ay-order span {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (width >= 768px) {
+  .ay-order {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 768px) and (width < 1100px) {
+  .ay-order {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ay-line a,
+  .ay-knows li svg {
+    transition: none;
+  }
 }

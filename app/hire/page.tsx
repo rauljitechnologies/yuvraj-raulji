@@ -284,6 +284,7 @@ export default function Hire() {
       {/* ── 09 Final CTA ────────────────────────────────────────── */}
       <ClosingPerson
         id="next"
+        pose="arms"
         heading={<Lines as="h2" id="next-title" lines={accentLastLine(HIRE.finalHeadline)} />}
       >
         <p>
