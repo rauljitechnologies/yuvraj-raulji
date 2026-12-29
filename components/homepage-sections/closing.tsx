@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AskMe } from './personal';
 import { ProjectForm } from '../forms/project-form';
 import { CONTACT } from '../../lib/homepage';
 
@@ -106,6 +107,8 @@ export function FinalCta() {
                   <li>The first conversation is free.</li>
                   <li>One inbox, read by me. Nothing is passed on.</li>
                 </ul>
+
+                <AskMe line="I read every message myself." />
 
                 <div className="mh-cta-alt">
                   <span className="mh-kick">Prefer not to type?</span>

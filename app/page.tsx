@@ -4,7 +4,6 @@ import { WhatsAppFloat } from '../components/chrome/whatsapp-float';
 import { SiteNav } from '../components/chrome/nav';
 import { Hero } from '../components/homepage-sections/hero';
 import {
-  About,
   Clients,
   Faq,
   Notes,
@@ -15,6 +14,7 @@ import {
   Services,
   Technology,
 } from '../components/homepage-sections/sections';
+import { Answers, Stores, Story } from '../components/homepage-sections/personal';
 import { World } from '../components/chrome/world';
 import { FinalCta } from '../components/homepage-sections/closing';
 import { JsonLd } from '../components/json-ld';
@@ -119,8 +119,9 @@ export const metadata: Metadata = {
  * what can I buy, has he built it before, and what do I do next. The
  * sections, each answering one of those or removing one objection to it:
  *
- *    Hero, Clients, Problems, Services, Work, Process, About, Technology,
- *    Reviews (empty until a quote is approved), FAQ, Notes, Closing band.
+ *    Hero, Clients, Story, Problems, Services, Stores, Work, Process,
+ *    Answers, Technology, Reviews (empty until a quote is approved), FAQ,
+ *    Notes, Closing band, World.
  *
  * ── THE GROUND ───────────────────────────────────────────────────────────
  *
@@ -196,11 +197,13 @@ export default function Home() {
         <main id="main">
           <Hero />
           <Clients />
+          <Story />
           <Problems />
           <Services />
+          <Stores />
           <SelectedWork />
           <Process />
-          <About />
+          <Answers />
           <Technology />
           {/* Renders nothing until a client approves a quote in writing. */}
           <Reviews />

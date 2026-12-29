@@ -1,5 +1,4 @@
 import {
-  ABOUT_PILLARS,
   APPROACH,
   APPROACH_DELIVERABLE,
   BEFORE_AFTER,
@@ -14,8 +13,8 @@ import { TESTIMONIALS } from '../../lib/testimonials';
 import { WRITING } from '../../lib/brand';
 import Image from 'next/image';
 import Link from 'next/link';
-import { StudioPortrait } from '../chrome/portrait-frame';
 import { Photo as StepPhoto, type PhotoName } from '../chrome/person';
+import { AskMe } from './personal';
 import { PhotoTabs } from './photo-tabs';
 
 /**
@@ -207,6 +206,13 @@ function ButtonLink({ href, children, quiet }: { href: string; children: string;
   );
 }
 
+/** The photograph on each service tab. The panel under it has its own. */
+const AREA_PHOTOS: Readonly<Record<string, PhotoName>> = {
+  commerce: 'rails',
+  web: 'code',
+  ai: 'robot',
+};
+
 /** One photograph per step of APPROACH, in its order. */
 const STEP_PHOTOS: readonly PhotoName[] = ['meeting', 'home:web', 'plan', 'home:software', 'home:growth'];
 
@@ -282,7 +288,7 @@ const SPLIT_SIZES = '(max-width: 900px) 92vw, 640px';
 /** One symptom per tab: the problem on its photograph, the answer beside it. */
 export function Problems() {
   return (
-    <section className="mh-sec mh-white yr-rv" aria-labelledby="problem-h">
+    <section className="mh-sec yr-rv" aria-labelledby="problem-h">
       <div className="mh-in">
         <div className="mh-head">
           <h2 id="problem-h" className="mh-h2">
@@ -346,7 +352,7 @@ export function Problems() {
 /** Four areas on tabs. Every item is the link to the page that explains it. */
 export function Services() {
   return (
-    <section id="services" className="mh-sec yr-rv" aria-labelledby="sv-h">
+    <section id="services" className="mh-sec mh-white hp-services yr-rv" aria-labelledby="sv-h">
       <div className="mh-in">
         <div className="mh-head mh-head--mid">
           <h2 id="sv-h" className="mh-h2">
@@ -357,10 +363,14 @@ export function Services() {
         <PhotoTabs
           id="service"
           label="Service areas"
-          look="pills"
           tabs={SERVICE_AREAS.map((area) => ({
             key: area.id,
-            tab: area.tab,
+            tab: (
+              <>
+                <StepPhoto name={AREA_PHOTOS[area.id] ?? 'home:web'} sizes="(max-width: 700px) 46vw, 340px" />
+                {area.tab}
+              </>
+            ),
             panel: (
               <div className="mh-area">
                 <div className="mh-area-say">
@@ -467,67 +477,6 @@ export function SelectedWork() {
             }))}
           />
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   7 — ABOUT
-   ═══════════════════════════════════════════════════════════════ */
-
-/** The seated portrait beside a short introduction, over the three terms. */
-export function About() {
-  return (
-    <section id="about" className="mh-sec mh-white yr-rv" aria-labelledby="ab-h">
-      <div className="mh-in">
-        <div className="mh-me">
-          <StudioPortrait />
-
-          <div className="mh-me-say">
-            <h2 id="ab-h" className="mh-h2">
-              One person, <span className="mh-em">from plan to launch</span>
-            </h2>
-            <p>
-              I’m a Senior Software Developer and Technology Partner. I have built online stores
-              since 2018, first as a Magento developer and later{' '}
-              <Link href="/experience/" className="mh-inlink">
-                leading a development team
-              </Link>
-              . I am also{' '}
-              <Link href="/certifications/" className="mh-inlink">
-                certified in generative AI
-              </Link>
-              .
-            </p>
-            <blockquote>
-              “The platform decision is the one a business cannot easily reverse. That is the part
-              worth getting right.”
-            </blockquote>
-            <p>Available for project work, remote development and long-term contracts, worldwide.</p>
-            <div className="mh-ctas">
-              <Link href="/contact/" data-event="contact_cta_click" className="mh-btn">
-                Start a project
-                <Icon d={ARROW} />
-              </Link>
-              <ButtonLink href="/about/" quiet>
-                More about me
-              </ButtonLink>
-            </div>
-          </div>
-        </div>
-
-        <ul className="mh-terms">
-          {ABOUT_PILLARS.map((p) => (
-            <li key={p.no}>
-              <span className="mh-ico">
-                <Icon d={p.icon} />
-              </span>
-              <h3>{p.title}</h3>
-              <p>{p.body}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -751,6 +700,7 @@ export function Faq() {
               All questions
             </ButtonLink>
           </p>
+          <AskMe line="Not on the list? Ask me." />
         </div>
 
         <div className="mh-fq-r">

@@ -1,0 +1,492 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   THE HOMEPAGE'S PERSONAL SECTIONS
+   ══════════════════════════════════════════════════════════════════════════
+   Markup in components/homepage-sections/personal.tsx. */
+
+/* ── Who I am ───────────────────────────────────────────────── */
+.hp-me {
+  display: grid;
+  gap: 32px;
+}
+
+.hp-me-photo {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0;
+  padding-top: 40px;
+  border-radius: 28px;
+  background: radial-gradient(90% 80% at 50% 30%, #d9cfc4, #a4988b 70%, #887c70);
+}
+
+.hp-me-photo img {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+}
+
+.hp-me-photo figcaption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #55555e;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.hp-me-photo b {
+  display: block;
+  color: #101113;
+  font-size: 17px;
+}
+
+.mh-home .hp-me-say .mh-h2 {
+  font-size: clamp(38px, 4.6vw, 72px);
+  line-height: 1.05;
+}
+
+.hp-me-say .mh-em {
+  display: block;
+}
+
+.hp-me-say > p {
+  max-width: 56ch;
+  margin: 24px 0 0;
+  color: var(--mh-dim);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.hp-me-say blockquote {
+  max-width: 30em;
+  margin: 28px 0 0;
+  padding-left: 22px;
+  border-left: 3px solid #d92d3a;
+  color: var(--mh-fg);
+  font-size: clamp(19px, 1.6vw, 23px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.hp-me-say .mh-ctas {
+  margin-top: 32px;
+}
+
+.hp-years,
+.hp-stores,
+.hp-answers {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-years {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+/* A photograph with its words on the dark foot of it. */
+.hp-years > li,
+.hp-answers > li {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  min-height: 340px;
+  align-items: flex-end;
+  border-radius: 22px;
+  background: #101113;
+  isolation: isolate;
+}
+
+:is(.hp-years, .hp-answers) .ps-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:is(.hp-years, .hp-answers) > li:hover .ps-photo {
+  transform: scale(1.04);
+}
+
+:is(.hp-years, .hp-answers) > li::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(16 17 19 / 96%), rgb(16 17 19 / 80%) 44%, rgb(16 17 19 / 10%) 86%);
+  content: '';
+}
+
+:is(.hp-years, .hp-answers) > li > div {
+  padding: 110px 24px 24px;
+}
+
+.mh-home :is(.hp-years, .hp-answers) h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+:is(.hp-years, .hp-answers) p {
+  margin: 8px 0 0;
+  color: #dcd9d4;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.hp-years b {
+  display: block;
+  margin-bottom: 6px;
+  color: #ff8a92;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* ── Stores on a laptop ─────────────────────────────────────── */
+.hp-stores > li {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(24px, 3vw, 44px) clamp(18px, 3vw, 44px) 24px;
+  border-radius: 24px;
+  background: #101113;
+  isolation: isolate;
+}
+
+.hp-stores-bg {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hp-stores > li::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(16 17 19 / 90%), rgb(16 17 19 / 30%) 46%, rgb(16 17 19 / 30%));
+  content: '';
+}
+
+.hp-laptop {
+  position: relative;
+  padding: 9px 9px 11px;
+  border-radius: 16px 16px 4px 4px;
+  background: #1b1d21;
+  box-shadow: 0 40px 70px -22px rgb(0 0 0 / 85%);
+}
+
+.hp-laptop::after {
+  position: absolute;
+  right: -5%;
+  bottom: -11px;
+  left: -5%;
+  height: 12px;
+  border-radius: 2px 2px 14px 14px;
+  background: linear-gradient(#d7d4cf, #8f8b85);
+  content: '';
+}
+
+.hp-laptop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px 8px 0 0;
+}
+
+.mh-home .hp-stores h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.hp-stores h3 span {
+  color: #dcd9d4;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ── Questions ──────────────────────────────────────────────── */
+.hp-answers a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hp-answers a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.hp-answers > li:hover a {
+  color: #ff8a92;
+}
+
+.hp-answers > li:focus-within {
+  outline: 2px solid #d92d3a;
+  outline-offset: 3px;
+}
+
+.hp-answers > .hp-answers-me {
+  min-height: 560px;
+  background: radial-gradient(90% 70% at 50% 25%, #ded5cb, #a4988b 75%);
+}
+
+.hp-answers-me > img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  mix-blend-mode: multiply;
+}
+
+.hp-answers > .hp-answers-me::before {
+  background: linear-gradient(to top, rgb(16 17 19 / 96%), rgb(16 17 19 / 84%) 26%, transparent 52%);
+}
+
+.mh-home .hp-answers-me h3 {
+  font-size: 28px;
+}
+
+/* ── Four photo tabs over the services ──────────────────────── */
+.hp-services .mh-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hp-services .mh-tab {
+  position: relative;
+  overflow: hidden;
+  min-height: 190px;
+  justify-content: flex-end;
+  padding: 18px 20px;
+  background: #101113;
+  color: #ffffff;
+  font-size: 20px;
+  isolation: isolate;
+  text-indent: 0;
+}
+
+.hp-services .mh-tab > img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hp-services .mh-tab:hover > img {
+  transform: scale(1.05);
+}
+
+.hp-services .mh-tab::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(16 17 19 / 92%), rgb(16 17 19 / 20%) 80%);
+  content: '';
+}
+
+.hp-services .mh-tab[aria-selected='true']::before {
+  background: linear-gradient(to top, rgb(185 31 45 / 96%), rgb(185 31 45 / 45%));
+}
+
+/* ── The person, beside a list or a form ────────────────────── */
+.hp-ask {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  min-height: 190px;
+  align-items: center;
+  margin-top: 32px;
+  padding: 24px 46% 24px 24px;
+  border-radius: 22px;
+  background: radial-gradient(80% 120% at 85% 40%, #c9beb2, #8d8175);
+}
+
+.hp-ask img {
+  position: absolute;
+  top: 12px;
+  right: 0;
+  width: 46%;
+  max-width: 230px;
+  height: auto;
+}
+
+.hp-ask p {
+  position: relative;
+  margin: 0;
+  color: #101113;
+  font-size: 16px;
+}
+
+.hp-ask b {
+  display: block;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.hp-ask a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: #101113;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (width >= 600px) {
+  .hp-years,
+  .hp-answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hp-answers > .hp-answers-me {
+    grid-row: span 2;
+  }
+
+  .hp-answers > li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 901px) {
+  .hp-me {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(40px, 5vw, 80px);
+  }
+
+  .hp-years {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hp-stores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hp-stores > li:first-child {
+    grid-row: span 2;
+    justify-content: center;
+    gap: 60px;
+  }
+
+  .hp-stores > li:not(:first-child) {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* The name sits beside the laptop here, so the shade comes from the left. */
+  .hp-stores > li:not(:first-child)::before {
+    background: linear-gradient(to right, rgb(16 17 19 / 88%), rgb(16 17 19 / 62%) 36%, rgb(16 17 19 / 20%));
+  }
+
+  .hp-stores > li:not(:first-child) .hp-laptop {
+    width: 62%;
+    flex: none;
+    order: 2;
+  }
+
+  .hp-stores > li:not(:first-child) h3 {
+    display: block;
+  }
+
+  .hp-stores > li:not(:first-child) h3 span {
+    display: block;
+    margin-top: 6px;
+  }
+
+  .hp-answers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hp-answers > li:last-child {
+    min-height: 280px;
+  }
+}
+
+/* One row to swipe on a phone, instead of four screens to scroll. */
+@media (width < 600px) {
+  .hp-years {
+    display: flex;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--mh-gutter));
+    padding-inline: var(--mh-gutter);
+    scroll-padding-inline: var(--mh-gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .hp-years > li {
+    width: 78%;
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .hp-answers > li:not(.hp-answers-me) {
+    min-height: 280px;
+  }
+}
+
+@media (width <= 700px) {
+  .hp-services .mh-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hp-services .mh-tab {
+    min-height: 130px;
+    padding: 14px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.hp-years, .hp-answers) .ps-photo,
+  .hp-services .mh-tab > img {
+    transition: none;
+  }
+}
