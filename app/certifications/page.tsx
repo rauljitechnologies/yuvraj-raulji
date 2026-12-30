@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { Lines, Rise } from '../../components/homepage/motion';
 import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { certImageAvailable } from '../../lib/cert-file';
@@ -8,7 +8,8 @@ import { CERT_IMAGE, CERTS } from '../../lib/certifications';
 import { certificationsSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
-import { HeroCard } from '../../components/chrome/hero-brief';
+import { FactRow, Questions, ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 /**
  * /certifications/
@@ -59,32 +60,26 @@ export default function Certifications() {
   const f = CERTS.feature;
 
   return (
-    <Page crumbs={crumbs} schema={certificationsSchema(crumbs)}>
-      <PageHero
-        photo="lighthouse"
-        lines={CERTS.h1}
-        lede={CERTS.lede}
-        /* The headline credential, in the hero. It is what this page exists
-           to verify, and it was previously only reachable by scrolling past
-           the hero into the first section. `topics.length` rather than
-           "five", so the count cannot drift from the syllabus below. */
-        aside={
-          <HeroCard
-            title="Headline credential"
-            note={`${CERTS.feature.topics.length} competencies`}
-            body={
-              <p className="m-0">
-                {CERTS.feature.name}, covering the applied end of generative AI: how models
-                behave, how to ground them in your own data, and how to put the result into a
-                workflow that runs.
-              </p>
-            }
-            rows={[
-              { label: 'Issued by', value: CERTS.feature.issuer },
-              { label: 'Completed', value: 'November 2026', accent: true },
-            ]}
-          />
-        }
+    <Page
+      crumbs={crumbs}
+      schema={certificationsSchema(crumbs)}
+      scope="yr-paper pf pf--indigo"
+    >
+      <ToneHero lines={CERTS.h1} lede={CERTS.lede} photo="suit">
+        <Btn href="#all" variant="primary">
+          All certifications
+        </Btn>
+        <Btn href="/resume/" variant="ghost">
+          The full resume
+        </Btn>
+      </ToneHero>
+      <FactRow
+        rows={[
+          ['Latest', CERTS.feature.name],
+          ['Issued by', CERTS.feature.issuer],
+          ['Completed', 'November 2026'],
+          ['Core modules', CERTS.feature.topics.length],
+        ]}
       />
 
       {/* ── The headline credential ──────────────────────────────────
@@ -233,38 +228,7 @@ export default function Certifications() {
       </Section>
 
       {/* ── FAQ ───────────────────────────────────────────────────── */}
-      <Section id="questions" labelledBy="questions-title">
-        <Shell>
-          <div className="mb-grid">
-            <Lines as="h2" id="questions-title" lines={['Questions about', 'certifications.']} />
-          </div>
-          <dl className="m-0 border-t border-line">
-            {CERTS.faqs.map((q, i) => (
-              <Rise
-                key={q.q}
-                delay={Math.min(i, 3) * 0.05}
-                className="grid gap-x-12 gap-y-tight border-b border-line py-item lg:grid-cols-[1fr_1.4fr]"
-              >
-                <dt className="m-0 font-manrope text-[clamp(18px,1.8vw,23px)] font-semibold leading-[1.25] tracking-[-0.02em]">
-                  {q.q}
-                </dt>
-                <dd className="m-0 max-w-[62ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                  {q.a}
-                </dd>
-              </Rise>
-            ))}
-          </dl>
-
-          <Rise delay={0.2} className="mt-block flex flex-wrap gap-3 sm:gap-4">
-            <Btn href="/resume/" variant="primary">
-              The full resume
-            </Btn>
-            <Btn href="/remote-collaboration/" variant="ghost">
-              Remote opportunities
-            </Btn>
-          </Rise>
-        </Shell>
-      </Section>
+      <Questions lines={['Questions about', 'certifications.']} faqs={CERTS.faqs} />
     </Page>
   );
 }

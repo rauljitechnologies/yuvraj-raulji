@@ -43,3 +43,10 @@ take the colour of their subject, set in `components/platform/service-looks.ts`.
 `/services/` is graphite and `/hire/` is blue. They have no example screens; the
 problem picker shows a photograph instead. The shared pieces are in
 `components/platform/parts.tsx`.
+
+**Every other inner page (2026-12-30)**
+
+Work, insights, pricing, contact, expertise and the rest use the same hero,
+answer band, cards, process tabs and form, from `components/platform/parts.tsx`.
+Project and article pages show their own picture in the hero in place of the
+portrait. The homepage and /about/ keep their own designs.

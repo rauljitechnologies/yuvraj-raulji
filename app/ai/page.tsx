@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
-import { HeroCard } from '../../components/chrome/hero-brief';
-import { AI_TRACKS } from '../../lib/homepage';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
-import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Section, Shell } from '../../components/homepage/primitives';
+import { Btn } from '../../components/homepage/primitives';
 import { AiTracks, OperationsProblems } from '../../components/relocated';
 import { AI_DESCRIPTION, brandAiSchema } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
+import { AskBand, ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -67,41 +66,30 @@ export const metadata: Metadata = {
  */
 export default function Ai() {
   return (
-    <Page crumbs={crumbs} schema={brandAiSchema(crumbs)}>
-      <PageHero
-        photo="robot"
-        aside={
-          <HeroCard title="Where I work with AI" rows={AI_TRACKS.slice(0, 5).map((t) => ({ label: t.name, href: t.href }))} />
-        }
-
-        lines={['Practical AI', { text: 'for online stores.', accent: true }]}
+    <Page
+      crumbs={crumbs}
+      schema={brandAiSchema(crumbs)}
+      scope="yr-paper pf pf--royal"
+      footerAsk={false}
+    >
+      <ToneHero
+        lines={['Practical AI', 'for online stores.']}
         lede="AI automation, search, agents and content tools for eCommerce teams. This page shows the eight areas I work in, and each one links to a page with the details."
-      />
+        photo="dusk"
+      >
+        <ContactButton>Discuss your project</ContactButton>
+        <Btn href="/services/" variant="ghost">
+          All services
+        </Btn>
+      </ToneHero>
       <AiTracks />
       <OperationsProblems />
-      <Section id="next" labelledBy="next-title">
-        <Shell>
-          <div className="grid gap-x-12 gap-y-4 lg:grid-cols-[1fr_1.1fr]">
-            <Lines
-              as="h2"
-              id="next-title"
-              lines={['Not sure AI is', { text: 'the right tool?', accent: true }]}
-            />
-            <Rise delay={0.12}>
-              <p className="m-0 max-w-measure-md font-body text-body text-ink-secondary">
-                Tell me about the process and what it costs you. If a simpler fix will do the job, I
-                will say so.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
-                <ContactButton>Discuss your project</ContactButton>
-                <Btn href="/services/" variant="ghost">
-                  All services
-                </Btn>
-              </div>
-            </Rise>
-          </div>
-        </Shell>
-      </Section>
+      <AskBand lines={['Not sure AI is', 'the right tool?']}>
+        <p>
+          Tell me about the process and what it costs you. If a simpler fix will do the job, I will
+          say so.
+        </p>
+      </AskBand>
     </Page>
   );
 }

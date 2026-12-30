@@ -326,6 +326,12 @@
   margin-top: 30px;
 }
 
+/* An article's title is a sentence. */
+.pf-hero[data-long='true'] .yr-display--1 {
+  font-size: clamp(32px, 3.5vw, 54px);
+  line-height: 1.08;
+}
+
 /* Words on the left, Yuvraj on the right. */
 .pf-open {
   display: grid;
@@ -379,6 +385,11 @@
   z-index: 3;
   background: var(--pf-deep);
   text-align: left;
+}
+
+.yr-page main .pf-hero .ph-strip ul:has(.yr-tag) {
+  justify-content: flex-start;
+  gap: 8px;
 }
 
 .pf-hero .ph-strip a:hover {
@@ -1286,6 +1297,226 @@
   line-height: 1.7;
 }
 
+/* The same cards on paper. */
+.pf-words[data-light='true'] > li {
+  border-color: transparent;
+  background: var(--pf-tint);
+}
+
+.yr-page main .pf-words[data-light='true'] > li > h3 {
+  color: var(--text);
+}
+
+.pf-lines {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-lines li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 14px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--pf-tint);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.pf-lines svg {
+  margin-top: 4px;
+  color: var(--accent-bright);
+}
+
+.theme-band .pf-lines li {
+  border: 1px solid var(--pf-line);
+  background: rgb(255 255 255 / 7%);
+}
+
+/* A row of facts under a hero. */
+.yr-page main.pf > .pf-facts {
+  background: var(--pf-deep);
+}
+
+.pf-facts dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  margin: 0;
+  padding-block: 36px;
+}
+
+.pf-facts dt {
+  color: var(--pf-soft);
+  font-size: 15px;
+}
+
+.pf-facts dd {
+  margin: 4px 0 0;
+  color: #ffffff;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Two panels side by side, each with its own heading. */
+.pf-duo {
+  display: grid;
+  gap: 20px;
+}
+
+.pf-duo > div {
+  padding: clamp(28px, 3.6vw, 56px);
+  border-radius: 28px;
+  background: var(--pf);
+  --accent-bright: var(--pf-lime);
+  --accent-bright-rgb: var(--pf-lime-rgb);
+  --text: #ffffff;
+  --text-secondary: var(--pf-soft);
+  color: #ffffff;
+}
+
+.pf-duo > [data-pale='true'] {
+  background: var(--pf-lime);
+  --accent-bright: var(--pf-ink);
+  --accent-bright-rgb: var(--pf-ink-rgb);
+  --text: var(--pf-on);
+  --text-secondary: var(--pf-on);
+  color: var(--pf-on);
+}
+
+.yr-page main .pf-duo p {
+  max-width: 60ch;
+  margin: 24px 0 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.pf-duo dl {
+  display: grid;
+  gap: 22px;
+  margin: 28px 0 0;
+}
+
+.pf-duo dt {
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.pf-duo dd {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* One sentence that carries a section. */
+.yr-page main .pf-said {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--pf-lime);
+  font-size: clamp(28px, 3.2vw, 48px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.pf-more {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-more a {
+  display: block;
+  overflow: hidden;
+  height: 100%;
+  border-radius: 24px;
+  background: var(--pf-tint);
+  color: var(--text);
+}
+
+.pf-more img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.pf-more :is(b, span) {
+  display: block;
+  margin: 22px 22px 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pf-more span {
+  margin-block: 6px 24px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.pf-more a:hover b {
+  color: var(--accent-bright);
+}
+
+.pf-fit {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.pf-asks {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0 0;
+  padding: 0;
+  color: var(--pf-soft);
+  font-size: 16px;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.pf-asks b {
+  display: block;
+  color: #ffffff;
+}
+
+.pf-links--gap {
+  margin-top: 32px;
+}
+
+/* Panels other files draw in crimson or black. */
+.pf .cp-card,
+.pf .ps-includes {
+  background: linear-gradient(120deg, var(--pf-deep), var(--pf));
+}
+
+.yr-page main.pf .cp-card {
+  --accent-bright: var(--pf-lime);
+}
+
+.yr-page main.pf .theme-ink {
+  --accent-bright: var(--pf-lime);
+  --accent-bright-rgb: var(--pf-lime-rgb);
+}
+
+.pf .yr-cred {
+  --accent-bright: var(--pf-lime);
+  --accent-bright-rgb: var(--pf-lime-rgb);
+  background: var(--pf-deep);
+}
+
 /* ── The shared sections, in the page's colour ──────────────── */
 .pf .bd-panel {
   background: var(--pf-tint);
@@ -1583,6 +1814,20 @@
 }
 
 @media (width >= 768px) {
+  .pf-facts dl {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+
+  .pf-lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .pf-what ul,
   .pf-out {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1600,6 +1845,16 @@
 
 @media (width >= 900px) {
   .pf-what,
+  .pf-duo {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .pf-fit {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 72px;
+  }
+
   .pf-about {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
     gap: 72px;

@@ -1,13 +1,21 @@
 import type { Metadata } from 'next';
-import { HeroCard } from '../../components/chrome/hero-brief';
-import { Page, PageHero } from '../../components/chrome/page';
-import { ContactButton } from '../../components/homepage/contact-button';
-import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { AGENCIES } from '../../lib/agencies';
 import { agenciesSchema, type Crumb } from '../../lib/schema';
 import { OG_EXPERTISE, SITE_URL } from '../../lib/site';
 import '../home.css';
+import { Page } from '../../components/chrome/page';
+import { ContactButton } from '../../components/homepage/contact-button';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
+import {
+  AnswerBand,
+  AskBand,
+  Head,
+  Questions,
+  ToneHero,
+  WordCards,
+} from '../../components/platform/parts';
+import { ProcessTabs } from '../../components/platform/platform-bands';
+import '../platform.css';
 
 /**
  * /agencies/
@@ -64,8 +72,6 @@ export const metadata: Metadata = {
   },
 };
 
-const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
-
 const PLATFORMS = [
   { href: '/magento/', label: 'Magento 2 and Adobe Commerce' },
   { href: '/shopify/', label: 'Shopify and Shopify Plus' },
@@ -75,89 +81,67 @@ const PLATFORMS = [
   { href: '/nextjs/', label: 'Next.js' },
 ] as const;
 
-function Cell({ title, body }: { title: string; body: string }) {
-  return (
-    <li className="bg-[var(--bg)]">
-      <div className="flex h-full flex-col p-6 sm:p-8 lg:p-10">
-        <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
-          {title}
-        </h3>
-        <p className={`m-0 mt-4 max-w-[46ch] ${BODY}`}>{body}</p>
-      </div>
-    </li>
-  );
-}
-
 export default function Agencies() {
   return (
-    <Page crumbs={crumbs} schema={agenciesSchema(crumbs, AGENCIES.faqs)} active="Hire">
-      <PageHero
-        photo="handshake"
-        aside={
-          <HeroCard title="What I promise your agency" rows={AGENCIES.commitments.map((c) => ({ label: c.title }))} />
-        }
-
-        lines={[AGENCIES.h1[0], { text: AGENCIES.h1[1], accent: true }]}
-        lede={AGENCIES.lede}
-      >
+    <Page
+      crumbs={crumbs}
+      schema={agenciesSchema(crumbs, AGENCIES.faqs)}
+      active="Hire"
+      scope="yr-paper pf pf--teal"
+      footerAsk={false}
+    >
+      <ToneHero lines={AGENCIES.h1} lede={AGENCIES.lede} photo="glass">
         <ContactButton>{AGENCIES.cta}</ContactButton>
-      </PageHero>
+        <Btn href="/hire/" variant="ghost">
+          How engagements work
+        </Btn>
+      </ToneHero>
 
-      {/* The objection, answered before anything is asked of the reader. */}
-      <Section id="commitments" labelledBy="commitments-title" className="yr-paper">
+      <AnswerBand
+        lines={['What does a technical', 'commerce partner do?']}
+        answer={AGENCIES.quickAnswer.answer}
+        title="Usually brought in for"
+      >
+        {AGENCIES.quickAnswer.bestFor.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </AnswerBand>
+
+      <Section id="commitments" labelledBy="commitments-title">
         <Shell>
-          <div className="mb-head">
-            <Lines
-              as="h2"
-              id="commitments-title"
-              lines={['Four promises', 'to your agency.']}
-            />
-          </div>
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
-            {AGENCIES.commitments.map((c) => (
-              <Cell key={c.title} title={c.title} body={c.body} />
-            ))}
-          </ul>
+          <Head id="commitments-title" lines={['Four promises', 'to your agency.']} />
+          <WordCards light items={AGENCIES.commitments} />
         </Shell>
       </Section>
 
-      <Section id="answer" labelledBy="answer-title">
+      <Section id="scope" labelledBy="scope-title" className="theme-band pf-deep">
         <Shell>
-          <div className="mb-block">
-            <Lines
-              as="h2"
-              id="answer-title"
-              lines={['What does a technical', 'commerce partner do?']}
-            />
-          </div>
-          <Rise>
-            <p className="m-0 max-w-[60ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary">
-              {AGENCIES.quickAnswer.answer}
-            </p>
-          </Rise>
-          <Rise delay={0.12} className="mt-block border-t border-line pt-7">
-            <p className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted">
-              Usually brought in for
-            </p>
-            <ul className="m-0 mt-4 flex list-none flex-col gap-2 p-0">
-              {AGENCIES.quickAnswer.bestFor.map((b) => (
-                <li key={b} className={`m-0 max-w-[56ch] ${BODY}`}>
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </Rise>
+          <Head id="scope-title" lines={['The technical work', 'I can take on.']}>
+            <Btn href="/work/" variant="ghost">
+              See the technical work
+            </Btn>
+          </Head>
+          <WordCards items={AGENCIES.takesOn} />
         </Shell>
       </Section>
 
-      <Section id="scope" labelledBy="scope-title" className="yr-paper">
+      <Section id="process" labelledBy="process-title">
         <Shell>
-          <div className="mb-head">
-            <Lines as="h2" id="scope-title" lines={['The technical work', 'I can take on.']} />
-          </div>
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
-            {AGENCIES.takesOn.map((t) => (
-              <Cell key={t.title} title={t.title} body={t.body} />
+          <Head id="process-title" centre lines={['Four steps from', 'first call to delivery.']} />
+          <ProcessTabs steps={AGENCIES.howItWorks} />
+        </Shell>
+      </Section>
+
+      <Section id="platforms" labelledBy="platforms-title">
+        <Shell>
+          <Head id="platforms-title" lines={['Platforms I', 'work with.']} />
+          <ul className="pf-links">
+            {PLATFORMS.map((p) => (
+              <li key={p.href}>
+                <InlineLink href={p.href} lead>
+                  {p.label}
+                </InlineLink>
+              </li>
             ))}
           </ul>
         </Shell>
@@ -165,94 +149,19 @@ export default function Agencies() {
 
       <Section id="not" labelledBy="not-title">
         <Shell>
-          <div className="mb-head">
-            <Lines as="h2" id="not-title" lines={['When someone else', 'is a better choice.']} />
-          </div>
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
-            {AGENCIES.notFor.map((n) => (
-              <Cell key={n.title} title={n.title} body={n.body} />
-            ))}
-          </ul>
+          <Head id="not-title" lines={['When someone else', 'is a better choice.']} />
+          <WordCards light items={AGENCIES.notFor} />
         </Shell>
       </Section>
 
-      <Section id="process" labelledBy="process-title" className="yr-paper">
-        <Shell>
-          <div className="mb-head">
-            <Lines as="h2" id="process-title" lines={['Four steps from', 'first call to delivery.']} />
-          </div>
-          <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-4">
-            {AGENCIES.howItWorks.map((s, i) => (
-              <li key={s.num} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8 lg:p-10">
-                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
-                    {s.title}
-                  </h3>
-                  <p className={`m-0 mt-4 max-w-[42ch] ${BODY}`}>{s.body}</p>
-                </Rise>
-              </li>
-            ))}
-          </ol>
-        </Shell>
-      </Section>
+      <Questions id="faq" lines={['What agencies ask', 'before the first project.']} faqs={AGENCIES.faqs} />
 
-      <Section id="platforms" labelledBy="platforms-title">
-        <Shell>
-          <div className="mb-block">
-            <Lines as="h2" id="platforms-title" lines={['Platforms I', 'work with.']} />
-          </div>
-          <Rise className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-10">
-            {PLATFORMS.map((p) => (
-              <InlineLink key={p.href} href={p.href}>
-                {p.label}
-              </InlineLink>
-            ))}
-          </Rise>
-        </Shell>
-      </Section>
-
-      <Section id="faq" labelledBy="faq-title" className="yr-paper">
-        <Shell>
-          <div className="mb-head">
-            <Lines as="h2" id="faq-title" lines={['What agencies ask', 'before the first project.']} />
-          </div>
-          <dl className="m-0 grid gap-px border border-line bg-line md:grid-cols-2">
-            {AGENCIES.faqs.map((f) => (
-              <div key={f.q} className="bg-[var(--bg)] p-6 sm:p-8 lg:p-10">
-                <dt className="m-0 font-manrope text-[clamp(17px,1.5vw,20px)] font-semibold leading-[1.25] tracking-[-0.02em]">
-                  {f.q}
-                </dt>
-                <dd className={`m-0 mt-4 max-w-[52ch] ${BODY}`}>{f.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </Shell>
-      </Section>
-
-      <Section id="next" labelledBy="next-title" tall>
-        <Shell>
-          <Lines
-            as="h2"
-            id="next-title"
-            lines={[AGENCIES.finalHeadline[0], { text: AGENCIES.finalHeadline[1], accent: true }]}
-          />
-          <Rise delay={0.16} className="mt-block max-w-[62ch]">
-            <p className={`m-0 ${BODY}`}>
-              Tell me the platform, what you have promised your client and what you are unsure about. If I
-              am not the right person, I will say so on the first call.
-            </p>
-          </Rise>
-          <Rise delay={0.24} className="mt-block flex flex-wrap gap-3 sm:gap-4">
-            <ContactButton>{AGENCIES.cta}</ContactButton>
-            <Btn href="/hire/" variant="ghost">
-              How engagements work
-            </Btn>
-            <Btn href="/work/" variant="ghost">
-              See the technical work
-            </Btn>
-          </Rise>
-        </Shell>
-      </Section>
+      <AskBand lines={AGENCIES.finalHeadline}>
+        <p>
+          Tell me the platform, what you have promised your client and what you are unsure about. If
+          I am not the right person, I will say so on the first call.
+        </p>
+      </AskBand>
     </Page>
   );
 }

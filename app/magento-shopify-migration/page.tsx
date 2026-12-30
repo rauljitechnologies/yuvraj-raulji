@@ -1,13 +1,23 @@
 import type { Metadata } from 'next';
-import { HeroCard } from '../../components/chrome/hero-brief';
-import { Page, PageHero } from '../../components/chrome/page';
-import { ContactButton } from '../../components/homepage/contact-button';
-import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { MIGRATION } from '../../lib/migration';
 import { migrationSchema, type Crumb } from '../../lib/schema';
 import { OG_EXPERTISE, SITE_URL } from '../../lib/site';
 import '../home.css';
+import { Page } from '../../components/chrome/page';
+import { ContactButton } from '../../components/homepage/contact-button';
+import { Lines } from '../../components/homepage/motion';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
+import {
+  AnswerBand,
+  AskBand,
+  Head,
+  Questions,
+  ToneHero,
+  WordCards,
+  accentLast,
+} from '../../components/platform/parts';
+import { ProcessTabs } from '../../components/platform/platform-bands';
+import '../platform.css';
 
 /**
  * /magento-shopify-migration/
@@ -66,220 +76,138 @@ export const metadata: Metadata = {
   },
 };
 
-const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
-
-/** A titled block of prose. Used by the four signal sections. */
-function Cell({ title, body }: { title: string; body: string }) {
-  return (
-    <li className="bg-[var(--bg)]">
-      <div className="flex h-full flex-col p-6 sm:p-8 lg:p-10">
-        <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
-          {title}
-        </h3>
-        <p className={`m-0 mt-4 max-w-[46ch] ${BODY}`}>{body}</p>
-      </div>
-    </li>
-  );
-}
-
-function SignalSection({
+/** The signs for one platform, on that platform's own colour. */
+function Signs({
   id,
+  tone,
   lines,
   items,
 }: {
   id: string;
+  tone: 'green' | 'orange';
   lines: readonly string[];
   items: readonly { title: string; body: string }[];
 }) {
   return (
-    <Section id={id} labelledBy={`${id}-title`}>
-      <Shell>
-        <div className="mb-head">
-          <Lines as="h2" id={`${id}-title`} lines={lines} />
-        </div>
-        <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
-          {items.map((s) => (
-            <Cell key={s.title} title={s.title} body={s.body} />
-          ))}
-        </ul>
-      </Shell>
-    </Section>
+    <div id={id} className={`pf--${tone}`}>
+      <Lines as="h2" id={`${id}-title`} lines={accentLast(lines)} />
+      <dl>
+        {items.map((s) => (
+          <div key={s.title}>
+            <dt>{s.title}</dt>
+            <dd>{s.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
 export default function MagentoShopifyMigration() {
   return (
-    <Page crumbs={crumbs} schema={migrationSchema(crumbs, MIGRATION.faqs)} active="Expertise">
-      <PageHero
-        photo="train"
-        aside={
-          <HeroCard title="What has to move" note="Both directions" rows={MIGRATION.transfers.map((t) => ({ label: t.title }))} />
-        }
-
-        lines={[MIGRATION.h1[0], { text: MIGRATION.h1[1], accent: true }]}
-        lede={MIGRATION.lede}
-      >
+    <Page
+      crumbs={crumbs}
+      schema={migrationSchema(crumbs, MIGRATION.faqs)}
+      active="Expertise"
+      scope="yr-paper pf pf--royal"
+      footerAsk={false}
+    >
+      <ToneHero lines={MIGRATION.h1} lede={MIGRATION.lede} photo="glass">
         <ContactButton>{MIGRATION.cta}</ContactButton>
-      </PageHero>
+        <Btn href="#process" variant="ghost">
+          How a move runs
+        </Btn>
+      </ToneHero>
 
-      {/* The answer, before the argument. An answer engine extracting the first
-          substantive passage after the H1 should find a definition here rather
-          than a position it has to infer one from. */}
-      <Section id="answer" labelledBy="answer-title" className="yr-paper">
+      {/* The answer comes before the argument, so an answer engine finds a
+          definition in the first passage after the h1. */}
+      <AnswerBand
+        lines={['When should a business', 'migrate from Magento to Shopify?']}
+        answer={MIGRATION.quickAnswer.answer}
+        title="Usually the right move for"
+      >
+        {MIGRATION.quickAnswer.bestFor.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </AnswerBand>
+
+      <Section id="signs" labelledBy="to-shopify-title">
         <Shell>
-          <div className="mb-block">
-            <Lines
-              as="h2"
-              id="answer-title"
-              lines={['When should a business', 'migrate from Magento to Shopify?']}
+          <div className="pf-duo">
+            <Signs
+              id="to-shopify"
+              tone="green"
+              lines={['Three signs that', 'Shopify fits better.']}
+              items={MIGRATION.toShopify}
+            />
+            <Signs
+              id="to-magento"
+              tone="orange"
+              lines={['Three signs that', 'Magento fits better.']}
+              items={MIGRATION.toMagento}
             />
           </div>
-          <Rise>
-            <p className={`m-0 max-w-[60ch] font-manrope text-[19px] font-normal leading-[1.7] text-ink-secondary`}>
-              {MIGRATION.quickAnswer.answer}
-            </p>
-          </Rise>
-          <Rise delay={0.12} className="mt-block border-t border-line pt-7">
-            <p className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted">
-              Usually the right move for
-            </p>
-            <ul className="m-0 mt-4 flex list-none flex-col gap-2 p-0">
-              {MIGRATION.quickAnswer.bestFor.map((b) => (
-                <li key={b} className={`m-0 max-w-[56ch] ${BODY}`}>
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </Rise>
         </Shell>
       </Section>
 
-      <SignalSection
-        id="to-shopify"
-        lines={['Three signs that', 'Shopify fits better.']}
-        items={MIGRATION.toShopify}
-      />
-
-      <SignalSection
-        id="to-magento"
-        lines={['Three signs that', 'Magento fits better.']}
-        items={MIGRATION.toMagento}
-      />
-
-      <SignalSection
-        id="stay"
-        lines={['Three problems a move', 'will not fix.']}
-        items={MIGRATION.stayPut}
-      />
-
-      <Section id="transfers" labelledBy="transfers-title" className="yr-paper">
+      <Section id="stay" labelledBy="stay-title" className="theme-band pf-deep">
         <Shell>
-          <div className="mb-head">
-            <Lines
-              as="h2"
-              id="transfers-title"
-              lines={['What moves,', 'and what needs care.']}
-            />
-          </div>
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
-            {MIGRATION.transfers.map((t) => (
-              <Cell key={t.title} title={t.title} body={t.body} />
-            ))}
-          </ul>
+          <Head id="stay-title" lines={['Three problems a move', 'will not fix.']} />
+          <WordCards items={MIGRATION.stayPut} />
+        </Shell>
+      </Section>
+
+      <Section id="transfers" labelledBy="transfers-title">
+        <Shell>
+          <Head id="transfers-title" lines={['What moves,', 'and what needs care.']} />
+          <WordCards light items={MIGRATION.transfers} />
         </Shell>
       </Section>
 
       <Section id="process" labelledBy="process-title">
         <Shell>
-          <div className="mb-head">
-            <Lines
-              as="h2"
-              id="process-title"
-              lines={['Six steps from', 'decision to launch.']}
-            />
-          </div>
-          <ol className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2 lg:grid-cols-3">
-            {MIGRATION.steps.map((s, i) => (
-              <li key={s.num} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8 lg:p-10">
-                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
-                    {s.title}
-                  </h3>
-                  <p className={`m-0 mt-4 max-w-[44ch] ${BODY}`}>{s.body}</p>
-                </Rise>
-              </li>
-            ))}
-          </ol>
+          <Head id="process-title" centre lines={['Six steps from', 'decision to launch.']} />
+          <ProcessTabs steps={MIGRATION.steps} />
         </Shell>
       </Section>
 
-      {/* The hand-off. This page owns the decision; the two platform migration
-          pages own the delivery, and saying so in visible copy is what stops
-          three pages competing for the same queries. */}
-      <Section id="boundary" labelledBy="boundary-title" className="yr-paper">
+      {/* This page owns the decision and the platform pages own the delivery.
+          Saying so keeps the three from competing for the same queries. */}
+      <Section id="boundary" labelledBy="boundary-title">
         <Shell>
-          <div className="mb-block">
-            <Lines
-              as="h2"
-              id="boundary-title"
-              lines={['Read more about', 'each platform.']}
-            />
-          </div>
-          <Rise>
-            <p className={`m-0 max-w-[62ch] ${BODY}`}>
-              When you know which way to go, these pages explain the work on each platform.
-            </p>
-          </Rise>
-          <Rise delay={0.12} className="mt-block flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-10">
-            <InlineLink href="/shopify/migration/">Moving on to Shopify, in detail</InlineLink>
-            <InlineLink href="/magento/migration/">Moving on to Magento, in detail</InlineLink>
-            <InlineLink href="/expertise/ecommerce-consulting/">
-              Deciding before either, with no platform in mind
-            </InlineLink>
-          </Rise>
-        </Shell>
-      </Section>
-
-      {/* Open text, not an accordion. The FAQPage node emits exactly these
-          strings, so they have to be present as visible content. */}
-      <Section id="faq" labelledBy="faq-title">
-        <Shell>
-          <div className="mb-head">
-            <Lines as="h2" id="faq-title" lines={['What people ask', 'before replatforming.']} />
-          </div>
-          <dl className="m-0 grid gap-px border border-line bg-line md:grid-cols-2">
-            {MIGRATION.faqs.map((f) => (
-              <div key={f.q} className="bg-[var(--bg)] p-6 sm:p-8 lg:p-10">
-                <dt className="m-0 font-manrope text-[clamp(17px,1.5vw,20px)] font-semibold leading-[1.25] tracking-[-0.02em]">
-                  {f.q}
-                </dt>
-                <dd className={`m-0 mt-4 max-w-[52ch] ${BODY}`}>{f.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </Shell>
-      </Section>
-
-      <Section id="next" labelledBy="next-title" tall>
-        <Shell>
-          <Lines
-            as="h2"
-            id="next-title"
-            lines={[MIGRATION.finalHeadline[0], { text: MIGRATION.finalHeadline[1], accent: true }]}
+          <Head
+            id="boundary-title"
+            lines={['Read more about', 'each platform.']}
+            lede="When you know which way to go, these pages explain the work on each platform."
           />
-          <Rise delay={0.16} className="mt-block max-w-[62ch]">
-            <p className={`m-0 ${BODY}`}>
-              Tell me what is going wrong and what it costs you. A 30-minute call is usually enough to see whether the platform is the problem.
-            </p>
-          </Rise>
-          <Rise delay={0.24} className="mt-block flex flex-wrap gap-3 sm:gap-4">
-            <ContactButton>{MIGRATION.cta}</ContactButton>
-            <Btn href="/work/" variant="ghost">
-              See the work first
-            </Btn>
-          </Rise>
+          <ul className="pf-links">
+            <li>
+              <InlineLink href="/shopify/migration/" lead>
+                Moving on to Shopify, in detail
+              </InlineLink>
+            </li>
+            <li>
+              <InlineLink href="/magento/migration/" lead>
+                Moving on to Magento, in detail
+              </InlineLink>
+            </li>
+            <li>
+              <InlineLink href="/expertise/ecommerce-consulting/" lead>
+                Deciding before either, with no platform in mind
+              </InlineLink>
+            </li>
+          </ul>
         </Shell>
       </Section>
+
+      <Questions id="faq" lines={['What people ask', 'before replatforming.']} faqs={MIGRATION.faqs} />
+
+      <AskBand lines={MIGRATION.finalHeadline}>
+        <p>
+          Tell me what is going wrong and what it costs you. A 30-minute call is usually enough to
+          see whether the platform is the problem.
+        </p>
+      </AskBand>
     </Page>
   );
 }

@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { RemainingFaqs } from '../../components/relocated';
 import { brandFaqSchema, FAQ_DESCRIPTION } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
+import { HeroStrip } from '../../components/chrome/hero-brief';
+import { ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -55,12 +58,16 @@ export const metadata: Metadata = {
  */
 export default function Faq() {
   return (
-    <Page crumbs={crumbs} schema={brandFaqSchema(crumbs)}>
-      <PageHero
-        photo="counter"
-        next={{ href: '/contact/', label: 'Ask your own question' }}
-        lines={['Straight', { text: 'answers.', accent: true }]}
+    <Page
+      crumbs={crumbs}
+      schema={brandFaqSchema(crumbs)}
+      scope="yr-paper pf pf--blue"
+    >
+      <ToneHero
+        lines={['Straight', 'answers.']}
         lede="Clear answers about platforms, AI, audits and consulting. The six most common questions are on the homepage. If yours is missing, send it to me."
+        photo="olive"
+        foot={<HeroStrip next={{ href: '/contact/', label: 'Ask your own question' }} />}
       />
       <RemainingFaqs />
     </Page>

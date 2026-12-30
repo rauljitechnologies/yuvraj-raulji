@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { HeroCard } from '../../components/chrome/hero-brief';
 import { Clock } from '../../components/chrome/clock';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { Lines, Rise } from '../../components/homepage/motion';
 import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { CAREER_STATS } from '../../lib/career';
@@ -12,11 +11,12 @@ import { remoteWorkSchema, type Crumb } from '../../lib/schema';
 import { CONTACT, OG_HIRE, SITE_URL } from '../../lib/site';
 import '../home.css';
 import { X } from 'lucide-react';
-import { ClosingPerson } from '../../components/chrome/closing-person';
 import { FaqBand } from '../../components/chrome/home-sections';
 import { Photo, PhotoCards, type PhotoName } from '../../components/chrome/person';
 import { StudioPortrait } from '../../components/chrome/portrait-frame';
 import { MODEL_PHOTOS } from '../../components/relocated';
+import { AskBand, FactRow, ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 const CLIENT_PHOTOS: readonly PhotoName[] = ['bags', 'storehouse', 'offices', 'rocket', 'toolkit'];
 const START_PHOTOS: readonly PhotoName[] = ['telephone', 'meeting', 'plan', 'code'];
@@ -83,30 +83,31 @@ export const metadata: Metadata = {
 
 export default function RemoteWork() {
   return (
-    <Page crumbs={crumbs} schema={remoteWorkSchema(crumbs)} active="How we work" footerAsk={false}>
-      <PageHero
-        photo="skyline"
-        aside={
-          <HeroCard
-            title="The time right now"
-            note="24-hour"
-            rows={[
-              { label: 'Vadodara, India', value: <Clock zone="Asia/Kolkata" />, accent: true },
-              { label: 'UAE', value: <Clock zone="Asia/Dubai" /> },
-              { label: 'Europe', value: <Clock zone="Europe/Berlin" /> },
-              { label: 'UK', value: <Clock zone="Europe/London" /> },
-              { label: 'USA, East Coast', value: <Clock zone="America/New_York" /> },
-            ]}
-          />
-        }
- lines={REMOTE.h1} lede={REMOTE.lede}>
+    <Page
+      crumbs={crumbs}
+      schema={remoteWorkSchema(crumbs)}
+      active="How we work"
+      scope="yr-paper pf pf--teal"
+      footerAsk={false}
+    >
+      <ToneHero lines={REMOTE.h1} lede={REMOTE.lede} photo="olive">
         <Btn href="/contact/" variant="primary">
           {REMOTE.cta}
         </Btn>
         <Btn href={CONTACT.whatsapp} variant="ghost" external>
           Message on WhatsApp
         </Btn>
-      </PageHero>
+      </ToneHero>
+      {/* The time right now in each place, on a 24-hour clock. */}
+      <FactRow
+        rows={[
+          ['Vadodara, India', <Clock key="in" zone="Asia/Kolkata" />],
+          ['UAE', <Clock key="ae" zone="Asia/Dubai" />],
+          ['Europe', <Clock key="eu" zone="Europe/Berlin" />],
+          ['UK', <Clock key="uk" zone="Europe/London" />],
+          ['USA, East Coast', <Clock key="us" zone="America/New_York" />],
+        ]}
+      />
 
       {/* ── 02 Direct answer and logistics ────────────────────────── */}
       <Section id="how" labelledBy="how-title">
@@ -274,25 +275,13 @@ export default function RemoteWork() {
       <FaqBand about="remote work" faqs={REMOTE.faqs} />
 
       {/* ── 09 CTA ───────────────────────────────────────────────── */}
-      <ClosingPerson pose="stand" id="contact" heading={<Lines as="h2" id="contact-title" lines={REMOTE.finalHeadline} />}>
+      <AskBand id="contact" lines={REMOTE.finalHeadline}>
         <p>
           Tell me what you want to build or fix. You get a written scope and a price, usually within a
-          few days of a short call.
+          few days of a short call. You can also ring{' '}
+          <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>.
         </p>
-        <div className="cp-acts">
-          <Btn href="/contact/" variant="primary">
-            {REMOTE.cta}
-          </Btn>
-          <Btn href={CONTACT.whatsapp} variant="ghost" external>
-            WhatsApp
-          </Btn>
-        </div>
-        <p>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <br />
-          <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>
-        </p>
-      </ClosingPerson>
+      </AskBand>
     </Page>
   );
 }

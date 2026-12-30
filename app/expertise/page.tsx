@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { HeroStrip } from '../../components/chrome/hero-brief';
 import { Page } from '../../components/chrome/page';
-import { HeroPhoto } from '../../components/chrome/hero-photo';
 import { TechnologyEcosystem } from '../../components/relocated';
 import { Lines } from '../../components/homepage/motion';
-import { Eager, Rv } from '../../components/homepage-sections/rv';
+import { Rv } from '../../components/homepage-sections/rv';
 import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { ContactButton } from '../../components/homepage/contact-button';
+import { AskBand, Head, ToneHero } from '../../components/platform/parts';
 import { PhotoTabs } from '../../components/homepage-sections/photo-tabs';
 import { Photo, type PhotoName } from '../../components/chrome/person';
 import { FitSimulator } from '../../components/expertise/fit-simulator';
@@ -20,6 +19,7 @@ import { expertiseHubSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
 import '../expertise.css';
+import '../platform.css';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -137,70 +137,42 @@ const STEPS: readonly { k: string; title: string; body: string }[] = [
  */
 export default function ExpertiseHub() {
   return (
-    <Page crumbs={crumbs} schema={expertiseHubSchema(crumbs)} active="Expertise">
-      {/*
-        ── The hero ──────────────────────────────────────────────────────
+    <Page crumbs={crumbs} schema={expertiseHubSchema(crumbs)} active="Expertise"
+      scope="yr-paper pf pf--cocoa"
+      footerAsk={false}
+    >
+      <ToneHero lines={EXPERTISE_HUB.h1} lede={EXPERTISE_HUB.lede} photo="glass">
+        <ContactButton>Discuss a project</ContactButton>
+        <Btn href="/work/" variant="ghost">
+          See the work
+        </Btn>
+      </ToneHero>
 
-        Not `PageHero`, which is one column: the claim needs the fit
-        simulator beside it, because the simulator is the argument the
-        headline is making and a reader who scrolls past it has only read
-        the claim. Everything else about this hero is `PageHero`'s — the
-        same top padding under the fixed nav, the same breadcrumb, the same
-        `Lines instant` headline and the same CSS-only entrance.
-
-        `Eager`, not `Rv`, for the same reason it is used there: a reveal
-        that waits on hydration leaves the first screen painted and empty
-        for seconds on a throttled phone, and this is the first screen.
-      */}
-      <section
-        aria-labelledby="page-title"
-        className="yr-section yr-section--open yr-photo-hero theme-band"
-      >
-        <HeroPhoto photo="toolkit" />
+      {/* The simulator is the argument the headline makes, so it comes first. */}
+      <Section id="fit" labelledBy="fit-title" className="theme-band pf-deep">
         <Shell>
-
-          <div className="yr-xhero">
+          <div className="pf-fit">
             <div>
-              <Lines
-                as="h1"
-                id="page-title"
-                size="1"
-                lines={EXPERTISE_HUB.h1}
-                instant
-                delay={0.08}
+              <Head
+                id="fit-title"
+                lines={['What should', 'you build on?']}
+                lede="Pick the line that sounds like your business. The card shows what I would reach for, and what I would not."
               />
-
-              <Eager delay={0.28} className="mt-head">
-                <p className="yr-lede max-w-[54ch]">{EXPERTISE_HUB.lede}</p>
-              </Eager>
-
-              <Eager delay={0.4} className="mt-head flex flex-wrap gap-3 sm:gap-4">
-                <ContactButton>Discuss a project</ContactButton>
-                <Btn href="/work/" variant="ghost">
-                  See the work
-                </Btn>
-              </Eager>
-
-              {/* The jump row. The design's own device, and the one thing
-                  that makes a page this long navigable without a second
-                  sticky bar. */}
-              <Eager delay={0.5} className="yr-xjump">
+              <p className="yr-xjump">
                 <span>Jump to</span>
                 {JUMPS.map((j) => (
                   <a key={j.href} href={j.href}>
                     {j.label}
                   </a>
                 ))}
-              </Eager>
+              </p>
             </div>
-
-            <Eager delay={0.34} className="theme-paper ph-sim">
+            <div className="theme-paper ph-sim">
               <FitSimulator />
-            </Eager>
+            </div>
           </div>
         </Shell>
-        <HeroStrip />
-      </section>
+      </Section>
 
       {/*
         ── The stack ─────────────────────────────────────────────────────
@@ -370,43 +342,20 @@ export default function ExpertiseHub() {
       */}
       <TechnologyEcosystem />
 
-      {/*
-        ── The closing ask ───────────────────────────────────────────────
-
-        On the ink ground, which is the one inversion in the page's lower
-        half and the design's own call: the sections above it alternate
-        between the ground and a lifted band, so the only way for the last
-        one to read as an end rather than as a sixth band is to invert.
-      */}
-      <Section id="next" labelledBy="next-title" tall>
-        <Shell>
-          <Rv>
-            <div className="yr-xnext theme-ink">
-              <h2 id="next-title">Is your platform holding you back?</h2>
-
-              <p>
-                A 30-minute call is usually enough to find out what is slowing you down and what to change first.
-              </p>
-
-              <ul className="yr-xsteps">
-                {STEPS.map((s) => (
-                  <li key={s.k} className="yr-xstep">
-                    <b>{s.title}</b>
-                    <p>{s.body}</p>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="yr-xnext-ctas">
-                <ContactButton>Bring the problem</ContactButton>
-                <Btn href="/about/" variant="ghost">
-                  About Yuvraj Raulji
-                </Btn>
-              </div>
-            </div>
-          </Rv>
-        </Shell>
-      </Section>
+      <AskBand lines={['Is your platform', 'holding you back?']}>
+        <p>
+          A 30-minute call is usually enough to find out what is slowing you down and what to change
+          first.
+        </p>
+        <ul className="pf-asks">
+          {STEPS.map((s) => (
+            <li key={s.k}>
+              <b>{s.title}</b>
+              {s.body}
+            </li>
+          ))}
+        </ul>
+      </AskBand>
     </Page>
   );
 }

@@ -1,5 +1,4 @@
 import { AskMe } from '../homepage-sections/personal';
-import { HeroCard } from './hero-brief';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
@@ -18,20 +17,6 @@ export function HomeHeading({ id, lines }: { id: string; lines: readonly string[
       {lines.slice(0, -1).join(' ')} <span className="mh-em">{lines[lines.length - 1]}</span>
     </h2>
   );
-}
-
-/** The definition an answer engine lifts, beside the hero. */
-export function AnswerPanel({
-  question,
-  answer,
-  tags,
-}: {
-  question: string;
-  answer: string;
-  /** What the page covers, named by its own sections. */
-  tags?: readonly string[];
-}) {
-  return <HeroCard heading title={question} body={<p>{answer}</p>} tags={tags} />;
 }
 
 /** The two-column accordion band the homepage's FAQ uses. */

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
 import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
@@ -7,12 +7,12 @@ import { PRICING, type Tier } from '../../lib/pricing';
 import { pricingSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
-import { HeroCard } from '../../components/chrome/hero-brief';
 import { Check } from 'lucide-react';
 import { ProcessBand } from '../../components/chrome/bands';
 import { FaqBand } from '../../components/chrome/home-sections';
-import { ClosingPerson } from '../../components/chrome/closing-person';
 import { Photo, type PhotoName } from '../../components/chrome/person';
+import { AskBand, FactRow, ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 const HOURLY_PHOTOS: readonly PhotoName[] = ['warehouse', 'code', 'robot'];
 const PROJECT_PHOTOS: readonly PhotoName[] = ['shop', 'bags', 'storehouse', 'towers'];
@@ -196,42 +196,29 @@ function Head({
 
 export default function Pricing() {
   return (
-    <Page crumbs={crumbs} schema={pricingSchema(crumbs)} footerAsk={false}>
-      <PageHero
-        photo="plan"
-        lines={PRICING.h1}
-        lede={PRICING.lede}
-        /* The three floors, in the hero.
-
-           The page states every rate in full further down; this answers the
-           only question a reader arrives with, which is roughly "what does
-           the cheapest version of this cost". Read from the same arrays the
-           sections print, so a rate cannot be restated in one place and go
-           stale in the other. */
-        aside={
-          <HeroCard
-            title="Where it starts"
-            note="US$ and ₹"
-            body={
-              <p className="m-0">
-                Pick the one that suits how you work. If you are not sure, ask me, because{' '}
-                <b>the first conversation is free</b>.
-              </p>
-            }
-            rows={[
-              { label: 'Hourly', value: `${PRICING.hourly.tiers[0].display} / hr`, accent: true },
-              { label: 'Monthly, India', value: PRICING.monthly.tiers[0].display },
-              { label: 'Project, India', value: `From ${PRICING.projects.tiers[0].display}` },
-              { label: 'Monthly minimum', value: '6 months', accent: true },
-            ]}
-          />
-        }
-      >
+    <Page
+      crumbs={crumbs}
+      schema={pricingSchema(crumbs)}
+      scope="yr-paper pf pf--cocoa"
+      footerAsk={false}
+    >
+      <ToneHero lines={PRICING.h1} lede={PRICING.lede} photo="suit">
         <ContactButton variant="primary">{PRICING.cta}</ContactButton>
         <Btn href="#hourly" variant="ghost">
           See the rates
         </Btn>
-      </PageHero>
+      </ToneHero>
+      {/* What the cheapest version costs, read from the arrays the sections
+          below print, so a rate cannot go stale in one place. */}
+      <FactRow
+        rows={[
+          ['Hourly from', `${PRICING.hourly.tiers[0].display} / hr`],
+          ['Monthly, India', PRICING.monthly.tiers[0].display],
+          ['Project, India', `From ${PRICING.projects.tiers[0].display}`],
+          ['Monthly minimum', '6 months'],
+          ['First conversation', 'Free'],
+        ]}
+      />
 
       {/* ── 02 Hourly ─────────────────────────────────────────────── */}
       <Section id="hourly" labelledBy="hourly-title">
@@ -337,15 +324,9 @@ export default function Pricing() {
       <FaqBand about="pricing" faqs={PRICING.faqs} />
 
       {/* ── 07 Closing ask ────────────────────────────────────────── */}
-      <ClosingPerson id="quote" heading={<Lines as="h2" id="quote-title" lines={PRICING.closing.headline} />}>
+      <AskBand id="quote" lines={PRICING.closing.headline}>
         <p>{PRICING.closing.body}</p>
-        <div className="cp-acts">
-          <ContactButton variant="primary">{PRICING.cta}</ContactButton>
-          <Btn href="/services/" variant="ghost">
-            See my services
-          </Btn>
-        </div>
-      </ClosingPerson>
+      </AskBand>
     </Page>
   );
 }

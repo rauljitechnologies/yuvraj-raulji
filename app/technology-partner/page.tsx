@@ -1,13 +1,23 @@
+import { X } from 'lucide-react';
 import type { Metadata } from 'next';
-import { AnswerPanel } from '../../components/chrome/home-sections';
-import { Page, PageHero } from '../../components/chrome/page';
-import { StepCard } from '../../components/chrome/step-card';
-import { ContactButton } from '../../components/homepage/contact-button';
-import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { partnerSchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import { PARTNER } from '../../lib/technology-partner';
+import { Page } from '../../components/chrome/page';
+import { ContactButton } from '../../components/homepage/contact-button';
+import { CompareTable } from '../../components/chrome/bands';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
+import {
+  AnswerBand,
+  AskBand,
+  Head,
+  LineCards,
+  Questions,
+  ToneHero,
+  halves,
+} from '../../components/platform/parts';
+import { ProcessTabs } from '../../components/platform/platform-bands';
+import '../platform.css';
 
 /**
  * /technology-partner/. The reasoning for the page, and how it stays off the
@@ -41,181 +51,80 @@ export const metadata: Metadata = {
   },
 };
 
-const BODY = 'm-0 font-body text-body text-ink-secondary';
-
 export default function TechnologyPartnerPage() {
   return (
-    <Page crumbs={crumbs} schema={partnerSchema(crumbs)}>
-      <PageHero
-        photo="mountains"
-        lines={PARTNER.h1}
-        lede={PARTNER.lede}
-        aside={
-          <AnswerPanel {...PARTNER.definition} />
-        }
-      >
+    <Page
+      crumbs={crumbs}
+      schema={partnerSchema(crumbs)}
+      scope="yr-paper pf pf--indigo"
+      footerAsk={false}
+    >
+      <ToneHero lines={PARTNER.h1} lede={PARTNER.lede} photo="dusk">
         <ContactButton>Book a 30-minute consultation</ContactButton>
         <Btn href="/work/" variant="ghost">
           Explore related work
         </Btn>
-      </PageHero>
+      </ToneHero>
 
-      <Section id="role" labelledBy="role-title">
-        <Shell>
-          <div className="mb-grid">
-            <Lines as="h2" id="role-title" lines={['Four moments when', 'it earns its place.']} />
-          </div>
-          <dl className="m-0 border-t border-line">
-            {PARTNER.duties.map((d, i) => (
-              <Rise
-                key={d.name}
-                delay={i * 0.05}
-                className="grid gap-x-12 gap-y-3 border-b border-line py-8 lg:grid-cols-[1fr_1.4fr]"
-              >
-                <dt className="m-0 font-heading text-h3 font-semibold text-ink">{d.name}</dt>
-                <dd className={`${BODY} max-w-measure`}>{d.body}</dd>
-              </Rise>
-            ))}
-          </dl>
-        </Shell>
-      </Section>
+      <AnswerBand
+        lines={halves(PARTNER.definition.question)}
+        answer={PARTNER.definition.answer}
+        title="Four moments when it earns its place"
+      >
+        {PARTNER.duties.map((d) => (
+          <li key={d.name}>
+            <span>
+              <b>{d.name}</b>
+              {d.body}
+            </span>
+          </li>
+        ))}
+      </AnswerBand>
 
-      <Section id="compare" labelledBy="compare-title" className="yr-band">
+      <Section id="compare" labelledBy="compare-title">
         <Shell>
-          <div className="mb-grid">
-            <Lines as="h2" id="compare-title" lines={['Partner, agency,', 'freelancer or hire?']} />
-          </div>
-          <div
-            role="region"
-            aria-labelledby="compare-title"
-            tabIndex={0}
-            className="overflow-x-auto border-t border-line"
-          >
-            <table className="w-full min-w-[860px] border-collapse text-left">
-              <thead>
-                <tr>
-                  {PARTNER.compare.columns.map((c, i) =>
-                    c ? (
-                      <th
-                        key={c}
-                        scope="col"
-                        className={`border-b border-line py-6 pr-8 font-heading text-h5 font-semibold ${i === 1 ? 'text-accent-bright' : 'text-ink'}`}
-                      >
-                        {c}
-                      </th>
-                    ) : (
-                      <td key="corner" className="border-b border-line" />
-                    ),
-                  )}
-                </tr>
-              </thead>
-              <tbody>
-                {PARTNER.compare.rows.map(([head, ...cells]) => (
-                  <tr key={head} className="border-b border-line align-top">
-                    <th
-                      scope="row"
-                      className="py-6 pr-8 font-mono text-eyebrow font-medium uppercase text-ink-muted"
-                    >
-                      {head}
-                    </th>
-                    {cells.map((c, i) => (
-                      <td
-                        key={PARTNER.compare.columns[i + 1]}
-                        className={`py-6 pr-8 font-body text-[16px] leading-[1.55] ${i === 0 ? 'text-ink' : 'text-ink-secondary'}`}
-                      >
-                        {c}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <Rise delay={0.1} className="mt-8">
-            <InlineLink href="/how-we-work/" lead>
-              The engagement models, and how each one is structured
-            </InlineLink>
-          </Rise>
+          <Head id="compare-title" centre lines={['Partner, agency,', 'freelancer or hire?']} />
+          <CompareTable
+            caption="A technology partner compared with the other ways to get the work done"
+            first="Compare"
+            columns={PARTNER.compare.columns.slice(1)}
+            rows={PARTNER.compare.rows.map(([head, ...cells]) => ({ head, cells }))}
+            lead
+          />
+          <ul className="pf-links pf-links--gap">
+            <li>
+              <InlineLink href="/how-we-work/" lead>
+                The engagement models, and how each one is structured
+              </InlineLink>
+            </li>
+          </ul>
         </Shell>
       </Section>
 
       <Section id="first-month" labelledBy="month-title">
         <Shell>
-          <div className="mb-grid">
-            <Lines as="h2" id="month-title" lines={['What the first month', 'looks like.']} />
-          </div>
-          <ol className="m-0 grid list-none gap-6 p-0 md:grid-cols-2 xl:grid-cols-4">
-            {PARTNER.month.map((s, i) => (
-              <Rise key={s.num} as="li" delay={i * 0.05} className="flex">
-                <StepCard
-                  title={s.title}
-                  tone={i === PARTNER.month.length - 1 ? 'inverted' : 'default'}
-                >
-                  <p className="m-0">{s.body}</p>
-                </StepCard>
-              </Rise>
-            ))}
-          </ol>
+          <Head id="month-title" centre lines={['What the first month', 'looks like.']} />
+          <ProcessTabs steps={PARTNER.month} />
         </Shell>
       </Section>
 
-      <Section id="not-for" labelledBy="not-title">
+      <Section id="not-for" labelledBy="not-title" className="theme-band pf-deep">
         <Shell>
-          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.4fr]">
-            <div>
-              <Lines as="h2" id="not-title" lines={['When I am', 'the wrong choice.']} />
-            </div>
-            <ul className="m-0 list-none border-t border-line p-0">
-              {PARTNER.notFor.map((n, i) => (
-                <Rise key={n} as="li" delay={i * 0.05} className={`${BODY} border-b border-line py-6`}>
-                  {n}
-                </Rise>
-              ))}
-            </ul>
-          </div>
+          <Head id="not-title" lines={['When I am', 'the wrong choice.']} />
+          <LineCards items={PARTNER.notFor} icon={X} />
         </Shell>
       </Section>
 
-      <Section id="questions" labelledBy="questions-title" className="yr-band">
-        <Shell>
-          <div className="mb-grid">
-            <Lines as="h2" id="questions-title" lines={['Asked before', 'the first call.']} />
-          </div>
-          <dl className="m-0 border-t border-line">
-            {PARTNER.faqs.map((f, i) => (
-              <Rise
-                key={f.q}
-                delay={i * 0.04}
-                className="grid gap-x-12 gap-y-3 border-b border-line py-8 lg:grid-cols-[1fr_1.4fr]"
-              >
-                <dt className="m-0 font-heading text-h4 font-semibold text-ink">{f.q}</dt>
-                <dd className={`${BODY} max-w-measure`}>{f.a}</dd>
-              </Rise>
-            ))}
-          </dl>
-        </Shell>
-      </Section>
+      <Questions lines={['Asked before', 'the first call.']} faqs={PARTNER.faqs} />
 
-      <Section id="start" labelledBy="start-title">
-        <Shell>
-          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
-            <Lines as="h2" id="start-title" lines={PARTNER.finalHeadline} />
-            <Rise delay={0.12}>
-              <p className={`${BODY} max-w-measure`}>
-                Tell me what you are deciding and what is making it difficult. More about{' '}
-                <InlineLink href="/about/">how I think and where I have worked</InlineLink>, or the{' '}
-                <InlineLink href="/expertise/ecommerce-consulting/">
-                  eCommerce strategy work
-                </InlineLink>{' '}
-                if you want the consulting on its own.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <ContactButton>Book a 30-minute consultation</ContactButton>
-              </div>
-            </Rise>
-          </div>
-        </Shell>
-      </Section>
+      <AskBand id="start" lines={PARTNER.finalHeadline}>
+        <p>
+          Tell me what you are deciding and what is making it difficult. More about{' '}
+          <InlineLink href="/about/">how I think and where I have worked</InlineLink>, or the{' '}
+          <InlineLink href="/expertise/ecommerce-consulting/">eCommerce strategy work</InlineLink> if
+          you want the consulting on its own.
+        </p>
+      </AskBand>
     </Page>
   );
 }

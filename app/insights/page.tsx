@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import { HeroCard } from '../../components/chrome/hero-brief';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { WritingList } from '../../components/insights/writing-list';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { ALL_WRITING } from '../../lib/brand';
 import { blogHubSchema, type Crumb } from '../../lib/schema';
 import { OG_INSIGHTS, SITE_URL } from '../../lib/site';
+import { AskBand, ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 const TITLE = 'Insights on eCommerce Technology and AI | Yuvraj Raulji';
 const DESCRIPTION =
@@ -74,21 +75,23 @@ const crumbs: Crumb[] = [
  */
 export default function Insights() {
   return (
-    <Page crumbs={crumbs} schema={blogHubSchema(crumbs)} active="Insights">
-      <PageHero
-        photo="code"
-        aside={
-          <HeroCard title="The latest articles" note={`${ALL_WRITING.length} in all`} rows={ALL_WRITING.slice(0, 4).map((w) => ({ label: w.title, href: `/insights/${w.slug}/` }))} />
-        }
-
-        lines={['Commerce and AI,', 'written for the people', { text: 'making the decision.', accent: true }]}
+    <Page
+      crumbs={crumbs}
+      schema={blogHubSchema(crumbs)}
+      active="Insights"
+      scope="yr-paper pf pf--graphite"
+      footerAsk={false}
+    >
+      <ToneHero
+        lines={['Commerce and AI,', 'written for the people', 'making the decision.']}
         lede="Practical articles on Magento 2, Shopify, headless commerce, AWS, analytics and AI. Each one covers what to do, what to measure and what can go wrong."
+        photo="laptop"
       >
         <Btn href="#archive">Read the archive</Btn>
         <Btn href="/ecommerce-audit/" variant="ghost">
           Get this done on your store
         </Btn>
-      </PageHero>
+      </ToneHero>
 
       {/* ── The archive ───────────────────────────────────────────
           Every article, newest first. The newest is the large tile. */}
@@ -109,27 +112,12 @@ export default function Insights() {
       {/* ── Closing ───────────────────────────────────────────────
           The interior pages end by naming the next step. This one used to end
           on a newsletter signup, and there is no newsletter. */}
-      <Section id="next" labelledBy="next-title" tall>
-        <Shell>
-          <Lines
-            as="h2"
-            id="next-title"
-            lines={['Reading about it is', { text: 'not the same as knowing.', accent: true }]}
-          />
-          <Rise delay={0.28} className="mt-block">
-            <p className="yr-lede max-w-[54ch]">
-              These articles cover common problems. An audit looks at your own store and tells you which
-              of them apply to it.
-            </p>
-          </Rise>
-          <Rise delay={0.4} className="mt-block flex flex-wrap gap-3 sm:gap-4">
-            <Btn href="/ecommerce-audit/">See what an audit covers</Btn>
-            <Btn href="/contact/" variant="ghost">
-              Describe the problem
-            </Btn>
-          </Rise>
-        </Shell>
-      </Section>
+      <AskBand lines={['Reading about it is', 'not the same as knowing.']}>
+        <p>
+          These articles cover common problems. An audit looks at your own store and tells you which
+          of them apply to it. <InlineLink href="/ecommerce-audit/">See what an audit covers</InlineLink>.
+        </p>
+      </AskBand>
     </Page>
   );
 }

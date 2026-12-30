@@ -222,11 +222,19 @@ export function ServicePanel({
 }
 
 /** Where a technology fits, and where it does not, at the same size. */
-export function FitCards({ good, twice }: { good: readonly string[]; twice: readonly string[] }) {
+export function FitCards({
+  good,
+  twice,
+  titles = ['Good fit', 'Think twice'],
+}: {
+  good: readonly string[];
+  twice: readonly string[];
+  titles?: readonly [string, string];
+}) {
   return (
     <div className="bd-fit">
       <div>
-        <h3>Good fit</h3>
+        <h3>{titles[0]}</h3>
         <ul className="bd-checks">
           {good.map((g) => (
             <li key={g}>
@@ -237,7 +245,7 @@ export function FitCards({ good, twice }: { good: readonly string[]; twice: read
         </ul>
       </div>
       <div className="bd-dark">
-        <h3>Think twice</h3>
+        <h3>{titles[1]}</h3>
         <ul className="bd-checks">
           {twice.map((t) => (
             <li key={t}>

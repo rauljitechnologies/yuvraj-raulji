@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { Rise } from '../../components/homepage/motion';
 import { Section, Shell } from '../../components/homepage/primitives';
 import { PRIVACY } from '../../lib/legal';
 import { privacySchema, type Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
+import { ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 /**
  * /privacy-policy/
@@ -50,13 +52,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <Page crumbs={crumbs} schema={privacySchema(crumbs)}>
-      <PageHero
-        photo="offices"
-        strip={false}
-        lines={PRIVACY.h1}
-        lede={PRIVACY.lede}
-      />
+    <Page
+      crumbs={crumbs}
+      schema={privacySchema(crumbs)}
+      scope="yr-paper pf pf--graphite"
+    >
+      <ToneHero lines={PRIVACY.h1} lede={PRIVACY.lede} photo="polo" foot={null} />
 
       <Section id="policy" labelledBy="policy-title">
         <Shell>

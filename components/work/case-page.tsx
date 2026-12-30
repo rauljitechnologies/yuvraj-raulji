@@ -1,12 +1,15 @@
 import Link from 'next/link';
-import { HeroCard } from '../chrome/hero-brief';
-import { Page, PageHero } from '../chrome/page';
-import { ContactButton } from '../homepage/contact-button';
-import { Lines, Rise, type DisplayLine } from '../homepage/motion';
-import { Btn, InlineLink, Section, Shell, Tag } from '../homepage/primitives';
 import { CASES, coverSrcSet, type CaseStudy } from '../../lib/brand';
-import { POSTS } from '../../lib/posts';
 import { caseStudySchema, type Crumb } from '../../lib/schema';
+import { PostCards } from '../chrome/bands';
+import { HeroStrip } from '../chrome/hero-brief';
+import { ReadNext } from '../chrome/home-sections';
+import { Page } from '../chrome/page';
+import { ContactButton } from '../homepage/contact-button';
+import { Lines } from '../homepage/motion';
+import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
+import { AnswerBand, AskBand, Head, LineCards, ToneHero, accentLast, halves } from '../platform/parts';
+import '../../app/platform.css';
 
 /**
  * A case-study page. One component, six pages.
@@ -27,74 +30,52 @@ import { caseStudySchema, type Crumb } from '../../lib/schema';
  *    is the whole argument of WORK_NOTE on /work/, applied to the detail pages:
  *    five plausible percentages would cost more credibility than the one real
  *    figure buys.
- *
- * ── Why the page is short ──────────────────────────────────────────────────
- *
- * Because the record is short. `challenge`, `approach` and `technology` are
- * what lib/brand.ts can support, and inventing a timeline, a team size or a
- * constraint to fill a longer template is exactly what CONTENT-PRINCIPLES.md
- * forbids. A brief page that is entirely true is worth more here than a full
- * one that is partly furniture.
- *
- * Section order: hero, challenge, approach, technology, outcome, related, next.
- * One H1, every section opens an H2, repeated items are H3.
  */
 
-const accentLastLine = (lines: readonly string[]): readonly DisplayLine[] =>
-  lines.map((text, i) => (i === lines.length - 1 ? { text, accent: true } : text));
-
-const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
-
-const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
-
-function Head({ id, lines }: { id: string; lines: readonly string[] }) {
-  return (
-    <>
-      <div className="mb-head">
-        <Lines as="h2" id={id} lines={accentLastLine(lines)} />
-      </div>
-    </>
-  );
-}
-
-/** One question and its short answer: side by side from `lg`, stacked below it.
-    Full width, a two-line answer left the right half of the page empty. */
-const SPLIT =
-  'lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-12 lg:[&>.mb-head]:mb-0';
+const TONES: Record<string, string> = {
+  'plant-store': 'green',
+  marketplace: 'orange',
+  'b2b-procurement': 'steel',
+  manufacturing: 'bronze',
+  'fashion-d2c': 'cocoa',
+  'sports-nutrition': 'indigo',
+};
 
 export function CasePage({ study }: { study: CaseStudy }) {
-  const path = `/work/${study.id}/`;
   const crumbs: Crumb[] = [
     { name: 'Home', href: '/' },
     { name: 'Work', href: '/work/' },
-    { name: study.name, href: path },
+    { name: study.name, href: `/work/${study.id}/` },
+  ];
+  const others = CASES.filter((c) => c.id !== study.id).slice(0, 3);
+  const facts = [
+    ['Industry', study.industry],
+    ['Built with', study.technology.join(', ')],
+    ...(study.outcome ? [['Result', study.outcome]] : []),
   ];
 
-  const posts = study.posts
-    .map((s) => (POSTS[s] ? { slug: s, ...POSTS[s] } : null))
-    .filter((p): p is { slug: string } & (typeof POSTS)[string] => Boolean(p));
-
-  /* The other five, for the foot of the page. Resolved from the same array the
-     /work/ index renders, so a case renamed there is renamed here too. */
-  const others = CASES.filter((c) => c.id !== study.id).slice(0, 3);
-
   return (
-    <Page crumbs={crumbs} schema={caseStudySchema(study, crumbs)} active="Work" scope="yr-paper">
-      {/* ── 01 Hero ─────────────────────────────────────────────── */}
-      <PageHero
-        photo={{ src: study.img, srcSet: coverSrcSet(study.img), alt: study.alt }}
-        lines={accentLastLine([study.name])}
+    <Page
+      crumbs={crumbs}
+      schema={caseStudySchema(study, crumbs)}
+      active="Work"
+      scope={`yr-paper pf pf--${TONES[study.id] ?? 'graphite'}`}
+      footerAsk={false}
+    >
+      <ToneHero
+        lines={halves(study.name)}
         lede={study.summary}
-        next={{ href: '/pricing/', label: 'See pricing' }}
-        aside={
-          <HeroCard
-            title="The project"
-            rows={[
-              { label: 'Industry', value: study.industry },
-              { label: 'Built with', value: study.technology.join(', ') },
-              ...(study.outcome ? [{ label: 'Result', value: study.outcome }] : []),
-            ]}
+        foot={<HeroStrip next={{ href: '/pricing/', label: 'See pricing' }} />}
+        media={
+          <img
+            src={study.img}
+            srcSet={coverSrcSet(study.img)}
+            sizes="(max-width: 899px) 92vw, 620px"
+            alt={study.alt}
+            width={study.imgW}
+            height={study.imgH}
+            fetchPriority="high"
+            decoding="async"
           />
         }
       >
@@ -102,225 +83,117 @@ export function CasePage({ study }: { study: CaseStudy }) {
         <Btn href="/work/" variant="ghost">
           All six builds
         </Btn>
-      </PageHero>
+      </ToneHero>
 
-      {/* ── 03 The challenge ────────────────────────────────────── */}
-      <Section id="challenge" labelledBy="challenge-title">
-        <Shell className={SPLIT}>
-          <Head id="challenge-title" lines={['What the business', 'was up against.']} />
-          <Rise>
-            <p className="m-0 max-w-[62ch] font-manrope text-[clamp(19px,2vw,26px)] font-normal leading-[1.5] tracking-[-0.02em] text-ink/85">
-              {study.challenge}
-            </p>
-          </Rise>
-        </Shell>
-      </Section>
+      <AnswerBand
+        lines={['What the business', 'was up against.']}
+        answer={study.challenge}
+        title="The project"
+      >
+        {facts.map(([term, value]) => (
+          <li key={term}>
+            <span>
+              <b>{term}</b>
+              {value}
+            </span>
+          </li>
+        ))}
+      </AnswerBand>
 
-      {/* ── 04 The approach ────────────────────────────────────────
-          The decision, not the deliverable. Every one of these six is on the
-          site because of the choice made before the code, which is what the
-          /work/ intro says the six are for. */}
       <Section id="approach" labelledBy="approach-title">
-        <Shell className={SPLIT}>
-          <Head id="approach-title" lines={['What we', 'decided.']} />
-          <Rise>
-            <p className={`m-0 max-w-[60ch] ${BODY}`}>{study.approach}</p>
-          </Rise>
+        <Shell>
+          <div className="pf-duo">
+            <div data-pale="true">
+              <Lines as="h2" id="approach-title" lines={accentLast(['What we', 'decided.'])} />
+              <p>{study.approach}</p>
+            </div>
+            {study.role ? (
+              <div id="role">
+                <Lines as="h2" id="role-title" lines={accentLast(['What I', 'did.'])} />
+                <p>{study.role}</p>
+              </div>
+            ) : null}
+          </div>
         </Shell>
       </Section>
 
-      {/* ── 05 Architecture, role and implementation ──────────────────
-          The three sections brief section 9 asks for. Each renders only when
-          its field is populated in lib/brand.ts, so a case that has not been
-          written up yet ships short rather than padded.
-
-          See the note on the CaseStudy interface for what each field wants
-          and for the rule on what a bullet is allowed to claim. */}
       {study.architecture?.length ? (
         <Section id="architecture" labelledBy="architecture-title">
-          <Shell className={SPLIT}>
+          <Shell>
             <Head id="architecture-title" lines={['How it', 'fits together.']} />
-            <ul className="m-0 grid list-none gap-2.5 p-0">
-              {study.architecture.map((a) => (
-                <li
-                  key={a}
-                  className="flex gap-3.5 font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary"
-                >
-                  <span aria-hidden="true" className="mt-[12px] h-px w-3 shrink-0 bg-accent/50" />
-                  <span className="max-w-[60ch]">{a}</span>
-                </li>
-              ))}
-            </ul>
+            <LineCards items={study.architecture} />
           </Shell>
         </Section>
       ) : null}
 
-      {study.role ? (
-        <Section id="role" labelledBy="role-title">
-          <Shell className={SPLIT}>
-            <Head id="role-title" lines={['What I', 'did.']} />
-            <p className="m-0 max-w-[60ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
-              {study.role}
-            </p>
-          </Shell>
-        </Section>
-      ) : null}
+      {/* A project with no published measurement says so. */}
+      <Section id="outcome" labelledBy="outcome-title" className="theme-band pf-deep">
+        <Shell>
+          <Head
+            id="outcome-title"
+            lines={['What', 'changed.']}
+            lede={
+              study.outcome
+                ? 'This is the result on this project.'
+                : 'There is no published figure for this project, so this page describes what was built.'
+            }
+          />
+          {study.outcome ? <p className="pf-said">{study.outcome}</p> : null}
+        </Shell>
+      </Section>
 
       {study.implementation?.length ? (
         <Section id="implementation" labelledBy="implementation-title">
-          <Shell className={SPLIT}>
+          <Shell>
             <Head id="implementation-title" lines={['Decisions and', 'their trade-offs.']} />
-            <ul className="m-0 grid list-none gap-2.5 p-0">
-              {study.implementation.map((x) => (
-                <li
-                  key={x}
-                  className="flex gap-3.5 font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary"
-                >
-                  <span aria-hidden="true" className="mt-[12px] h-px w-3 shrink-0 bg-accent/50" />
-                  <span className="max-w-[60ch]">{x}</span>
-                </li>
-              ))}
-            </ul>
+            <LineCards items={study.implementation} />
           </Shell>
         </Section>
       ) : null}
 
-      {/* ── 06 Technology ──────────────────────────────────────── */}
-      <Section id="technology" labelledBy="technology-title">
-        <Shell className={SPLIT}>
-          <Head id="technology-title" lines={['What it', 'was built on.']} />
-          <Rise>
-            <p className="m-0 flex flex-wrap gap-2">
-              {study.technology.map((t) => (
-                <Tag key={t}>{t}</Tag>
-              ))}
-            </p>
-          </Rise>
-        </Shell>
-      </Section>
-
-      {/* ── 07 Outcome ──────────────────────────────────────────────
-          Two states, and the second one is the point. Only the manufacturer
-          platform has a published measurement; the other five render the note
-          instead of a number, which is the same position /work/ takes and the
-          reason it is credible there. */}
-      <Section id="outcome" labelledBy="outcome-title">
-        <Shell className={SPLIT}>
-          <Head id="outcome-title" lines={['What', 'changed.']} />
-          {study.outcome ? (
-            <Rise>
-              <p className="m-0 font-manrope text-[clamp(26px,3vw,42px)] font-semibold leading-[1.1] tracking-[-0.03em] text-accent-bright">
-                {study.outcome}
-              </p>
-              <p className={`m-0 mt-6 max-w-[62ch] ${BODY}`}>
-                These figures were measured on this project.
-              </p>
-            </Rise>
-          ) : (
-            <Rise>
-              <p className={`m-0 max-w-[60ch] ${BODY}`}>
-                There is no published figure for this project, so this page describes what was built.
-              </p>
-            </Rise>
-          )}
-        </Shell>
-      </Section>
-
-      {/* ── 08 Related ─────────────────────────────────────────────
-          The pages this build actually used, authored per case rather than
-          guessed from the technology tags. */}
-      <Section id="related" labelledBy="related-title">
-        <Shell>
-          <Head id="related-title" lines={['Related', 'reading.']} />
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
-            {study.related.map((r, i) => (
-              <li key={r.href} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
-                    <InlineLink href={r.href} lead>
-                      {r.label}
-                    </InlineLink>
-                  </h3>
-                </Rise>
-              </li>
-            ))}
-          </ul>
-
-          {posts.length ? (
-            <Rise delay={0.2} className="mt-tail border-t border-line pt-8">
-              <p className={LABEL}>Written out in full</p>
-              <ul className="m-0 mt-2 list-none p-0">
-                {posts.map((p) => (
-                  <li key={p.slug} className="border-b border-line">
-                    <Link
-                      href={`/insights/${p.slug}/`}
-                      className="group grid gap-x-10 gap-y-2 py-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto]"
-                    >
-                      <h4 className="m-0 max-w-[30ch] font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent-bright">
-                        {p.title}
-                      </h4>
-                      <p className="m-0 max-w-[52ch] font-manrope text-[15px] font-normal leading-[1.65] text-ink-secondary">
-                        {p.excerpt}
-                      </p>
-                      <p className={`${LABEL} self-center whitespace-nowrap`}>{p.readTime}</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Rise>
-          ) : null}
-        </Shell>
-      </Section>
-
-      {/* ── 09 The other builds ─────────────────────────────────── */}
       <Section id="more" labelledBy="more-title">
         <Shell>
           <Head id="more-title" lines={['Other', 'projects.']} />
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3">
-            {others.map((c, i) => (
-              <li key={c.id} className="bg-[var(--bg)]">
-                <Rise delay={Math.min(i, 3) * 0.06} className="flex h-full flex-col p-6 sm:p-8">
-                  <p className={LABEL}>{c.industry}</p>
-                  <h3 className="m-0 mt-4 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em]">
-                    <InlineLink href={`/work/${c.id}/`} lead>
-                      {c.name}
-                    </InlineLink>
-                  </h3>
-                </Rise>
+          <ul className="pf-more">
+            {others.map((c) => (
+              <li key={c.id}>
+                <Link href={`/work/${c.id}/`}>
+                  <img
+                    src={c.img}
+                    srcSet={coverSrcSet(c.img)}
+                    sizes="(max-width: 767px) 92vw, 440px"
+                    alt=""
+                    width={c.imgW}
+                    height={c.imgH}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <b>{c.name}</b>
+                  <span>{c.industry}</span>
+                </Link>
               </li>
             ))}
           </ul>
         </Shell>
       </Section>
 
-      {/* ── 10 Next ─────────────────────────────────────────────── */}
-      <Section id="next" labelledBy="next-title" tall>
+      <AskBand lines={['Have a', 'similar problem?']}>
+        <p>
+          Tell me about the problem and what it costs you. A 30-minute call is usually enough to
+          find the next step, and I will tell you if you do not need a project.
+        </p>
+        <p>
+          If the problem is on a store that is already live, an{' '}
+          <InlineLink href="/ecommerce-audit/">eCommerce technical audit</InlineLink> is the defined
+          version of that: the same review, delivered in writing.
+        </p>
+      </AskBand>
+
+      <Section id="related" labelledBy="reading-title">
         <Shell>
-          <Lines
-            as="h2"
-            id="next-title"
-            lines={accentLastLine(['Have a', 'similar problem?'])}
-          />
-          <Rise delay={0.16} className="mt-block max-w-[62ch]">
-            <p className={`m-0 ${BODY}`}>
-              Tell me about the problem and what it costs you. A 30-minute call is usually enough to find the next step, and I will tell you if you do not need a project.
-            </p>
-            {/* A case study is read by someone checking whether their own problem
-                has been solved before, which is the closest thing on this site to
-                a buying moment. It offered only an open-ended conversation until
-                this link existed. */}
-            <p className={`m-0 mt-5 ${BODY}`}>
-              If the problem is on a store that is already live, an{' '}
-              <InlineLink href="/ecommerce-audit/">eCommerce technical audit</InlineLink> is the
-              defined version of that: the same review, delivered in writing.
-            </p>
-          </Rise>
-          <Rise delay={0.24} className="mt-block flex flex-wrap gap-3 sm:gap-4">
-            <ContactButton>Book a 30-minute consultation</ContactButton>
-            <Btn href="/hire/" variant="ghost">
-              How engagements work
-            </Btn>
-          </Rise>
+          <Head id="reading-title" lines={['Related', 'reading.']} />
+          <ReadNext links={study.related} />
+          <PostCards slugs={study.posts} />
         </Shell>
       </Section>
     </Page>

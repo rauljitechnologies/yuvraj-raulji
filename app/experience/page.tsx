@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import { HeroCard } from '../../components/chrome/hero-brief';
-import { CAREER } from '../../lib/career';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
 import { Btn, InlineLink, Section, Shell, Tag } from '../../components/homepage/primitives';
@@ -19,6 +17,8 @@ import '../home.css';
 import { ROLE_LINE } from '../../lib/identity';
 import { YearList, type PhotoName } from '../../components/chrome/person';
 import { StudioPortrait } from '../../components/chrome/portrait-frame';
+import { AskBand, ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -72,21 +72,23 @@ const LABEL =
 
 export default function ExperiencePage() {
   return (
-    <Page crumbs={crumbs} schema={experienceSchema(crumbs)} active="Experience">
-      <PageHero
-        photo="towers"
-        aside={
-          <HeroCard title="Where I have worked" note="Since 2018" rows={CAREER.map((r) => ({ label: r.title, value: r.period, accent: r.current }))} />
-        }
-
-        lines={['Built.', 'Migrated.', { text: 'Scaled.', accent: true }]}
+    <Page
+      crumbs={crumbs}
+      schema={experienceSchema(crumbs)}
+      active="Experience"
+      scope="yr-paper pf pf--graphite"
+      footerAsk={false}
+    >
+      <ToneHero
+        lines={['Built.', 'Migrated.', 'Scaled.']}
         lede="Nine years building the same thing from different angles: systems a business can actually run on. Four employers since 2018, from the first Magento role to leading a development team, with the Generative AI certification in 2026."
+        photo="mono"
       >
         <ContactButton>Work with me</ContactButton>
         <Btn href="/work/" variant="ghost">
           See the work
         </Btn>
-      </PageHero>
+      </ToneHero>
 
       {/* ── The four figures ────────────────────────────────────────
           The homepage's stat band, cell for cell: a 1px gap draws the
@@ -139,7 +141,7 @@ export default function ExperiencePage() {
                 Six points where the work changed shape, most recent first, back to a diploma in
                 information technology.
               </p>
-              <StudioPortrait pose="mono" />
+              <StudioPortrait pose="glass" />
             </div>
             <YearList
               items={TIMELINE.toReversed().map((t, i) => ({
@@ -319,6 +321,12 @@ export default function ExperiencePage() {
         </Shell>
       </Section>
 
+      <AskBand lines={['Need this experience', 'on your project?']}>
+        <p>
+          Tell me what is happening and what you already run. We work out together whether I am the
+          right person for it.
+        </p>
+      </AskBand>
       {/* The page used to close with its own call to action. That is the
           footer's job on every route now, and the page's own CTA is in the
           hero, where it carries this page's wording. */}

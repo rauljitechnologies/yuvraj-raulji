@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { ProjectForm } from '../../components/forms/project-form';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { InlineLink, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { contactSchema, type Crumb } from '../../lib/schema';
 import { CONTACT, OG_IMAGE, SITE_URL } from '../../lib/site';
 import '../home.css';
 import { ROLE_LINE } from '../../lib/identity';
 import { ArrowRight, BriefcaseBusiness, Mail, MessageCircle, Phone } from 'lucide-react';
 import { StudioPortrait } from '../../components/chrome/portrait-frame';
+import { ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -111,7 +113,13 @@ const NEXT_STEPS = [
 
 export default function ContactPage() {
   return (
-    <Page crumbs={crumbs} schema={contactSchema(crumbs)} active="Contact">
+    <Page
+      crumbs={crumbs}
+      schema={contactSchema(crumbs)}
+      active="Contact"
+      scope="yr-paper pf pf--steel"
+      footerAsk={false}
+    >
       {/*
         The headline and the supporting line are the brief's own words, in
         section 12, rather than a rewrite of them.
@@ -127,16 +135,21 @@ export default function ContactPage() {
         categories and a reader recognises their own situation faster than a
         category.
       */}
-      <PageHero
-        photo="telephone"
-        lines={['Have a project in mind?', { text: "Let's build it together.", accent: true }]}
+      <ToneHero
+        lines={['Have a project in mind?', "Let's build it together."]}
         lede="Tell me about the new store, migration, slow checkout, integration or AI idea you have in mind. A few lines are enough to start."
-      />
+        photo="laptop"
+      >
+        <Btn href="#project">Write to me</Btn>
+        <Btn href={CONTACT.whatsapp} variant="ghost" external>
+          Message on WhatsApp
+        </Btn>
+      </ToneHero>
 
       {/* ── The form, on the paper band ───────────────────────────
           The main action on this page, so it comes first. The direct channels
           are below it. */}
-      <Section id="project" labelledBy="project-title" className="yr-paper">
+      <Section id="project" labelledBy="project-title">
         <Shell>
           <div className="mb-grid">
             <Lines as="h2" id="project-title" lines={['Tell me about', { text: 'your project.', accent: true }]} />

@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArticleAside, ReadingProgress, TocList } from '../../../components/insights/article-aside';
 import { Page } from '../../../components/chrome/page';
-import { HeroPhoto } from '../../../components/chrome/hero-photo';
-import { Lines, Rise } from '../../../components/homepage/motion';
-import { Btn, Section, Shell } from '../../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell } from '../../../components/homepage/primitives';
 import { getArticle } from '../../../lib/articles';
 import { ARTICLE_FAQS } from '../../../lib/article-faqs';
 import { ROLE } from '../../../lib/identity';
@@ -13,6 +11,19 @@ import { POSTS, postDateISO } from '../../../lib/posts';
 import { SITE_URL } from '../../../lib/site';
 import { TAGS } from '../../../lib/tags';
 import { articleSrcSet } from '../../../lib/images';
+import { AskBand, Head, Questions, ToneHero, halves } from '../../../components/platform/parts';
+import '../../platform.css';
+
+const TONES: Record<string, string> = {
+  'ai-ecommerce-revenue-2026': 'royal',
+  'aws-magento2-server-setup': 'steel',
+  'cro-double-conversion': 'purple',
+  'magento2-checkout-optimization': 'orange',
+  'magento2-pwa-studio-headless': 'teal',
+  'magento2-seo-technical-audit': 'bronze',
+  'shopify-headless-nextjs-guide': 'green',
+  'shopify-plus-vs-magento2-2026': 'cocoa',
+};
 
 export const dynamicParams = false;
 
@@ -126,31 +137,32 @@ export default async function Article({ params }: Props) {
   const ld = articleSchema({ slug, crumbs: articleCrumbs(p.title, url), keywords: tags, faqs });
 
   return (
-    <Page crumbs={articleCrumbs(p.title, url)} schema={ld} active="Insights">
+    <Page crumbs={articleCrumbs(p.title, url)} schema={ld} active="Insights"
+      scope={`yr-paper pf pf--${TONES[slug] ?? 'graphite'}`}
+      footerAsk={false}
+    >
       <ReadingProgress />
 
-      {/* ── Head ──────────────────────────────────────────────────
-          The interior hero's shape: breadcrumbs, the red hairline eyebrow, the
-          H1, the lede. Set at the `--2` display size rather than `--1` because
-          an article title runs to fifty or sixty characters where a page
-          headline runs to twenty, and the page scale set on one of these fills
-          a viewport on its own. */}
-      <section
-        aria-labelledby="article-title"
-        className="yr-section yr-section--open yr-photo-hero ph-article theme-band"
-      >
-        <HeroPhoto photo={{ src: p.img, srcSet: articleSrcSet(p.img) }} />
-        <Shell>          <Lines as="h1" id="article-title" size="2" lines={[p.title]} />
-
-          <Rise delay={0.28} className="mt-block">
-            <p className="yr-lede max-w-[58ch]">{p.excerpt}</p>
-          </Rise>
-
-        </Shell>
-          {/* The byline. A <time> with a machine-readable datetime, which the
-              uppercase span it replaces was not, so the date a reader sees and
-              the date in the Article markup are now the same value in the same
-              format. */}
+      {/* The title and the article's own picture. The byline name is a link
+          because /about/ needs links from page bodies, and the date is a
+          <time> that agrees with the Article markup. */}
+      <ToneHero
+        long
+        lines={halves(p.title)}
+        lede={p.excerpt}
+        media={
+          <img
+            src={p.img}
+            srcSet={articleSrcSet(p.img)}
+            sizes="(max-width: 899px) 92vw, 620px"
+            alt=""
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            decoding="async"
+          />
+        }
+        foot={
           <div className="ph-strip">
           <div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -187,7 +199,8 @@ export default async function Article({ params }: Props) {
             </div>
           </div>
           </div>
-      </section>
+        }
+      />
 
       {/* ── Body and aside ────────────────────────────────────────
           The cover carries `alt=""`: it is a decorative lead image directly
@@ -208,80 +221,36 @@ export default async function Article({ params }: Props) {
         </div>
       </div>
 
-      {/* ── Questions ─────────────────────────────────────────────
-          Rendered only where lib/article-faqs.ts has answers for this slug,
-          and rendered as open text, which is the only condition the FAQPage
-          markup in the graph above is legitimate under. */}
-      {faqs.length ? (
-        <Section id="questions" labelledBy="faq-title">
-          <Shell>
-            <div className="mb-head">
-              <Lines as="h2" id="faq-title" lines={['The questions', 'people ask.']} />
-            </div>
-            <ul className="m-0 grid list-none gap-0 p-0 border-t border-ink/10">
-              {faqs.map((f) => (
-                <li key={f.q} className="border-b border-ink/10 py-7">
-                  <h3 className="m-0 max-w-[60ch] font-manrope text-h4 font-semibold leading-[1.35] tracking-[-0.02em]">
-                    {f.q}
-                  </h3>
-                  <p className="m-0 mt-3 max-w-[60ch] font-manrope text-[16px] font-normal leading-[1.7] text-ink-secondary">
-                    {f.a}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </Shell>
-        </Section>
-      ) : null}
+      {/* Rendered only where lib/article-faqs.ts has answers for this slug. */}
+      {faqs.length ? <Questions lines={['The questions', 'people ask.']} faqs={faqs} /> : null}
 
-      {/* ── Related ───────────────────────────────────────────────
-          The hub's card, at the hub's proportions. */}
       {related.length > 0 ? (
         <Section id="related" labelledBy="related-title">
           <Shell>
-            <div className="mb-head">
-              <Lines as="h2" id="related-title" lines={['Related', 'writing.']} />
-            </div>
-
-            <ul className="grid list-none gap-4 sm:gap-6 md:grid-cols-3">
-              {related.map((r, i) => (
-                <li key={r.slug} className="flex">
-                  <Rise
-                    delay={i * 0.08}
-                    className="group flex w-full flex-col border border-ink/15 bg-surface transition-[transform,border-color] duration-300 hover:-translate-y-2 hover:border-accent/60 motion-reduce:hover:translate-y-0"
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden border-b border-ink/10 bg-[#111]">
-                      <img
-                        src={r.img}
-                        /* Without this the `sizes` below is inert and every phone
-                           downloads the full 1600px cut. See lib/images.ts. */
-                        srcSet={articleSrcSet(r.img)}
-                        alt=""
-                        width={1600}
-                        height={900}
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(max-width: 768px) 92vw, 30vw"
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
-                      />
-                      <span className="absolute bottom-5 left-5 rounded-full bg-[var(--surface)] px-3 py-2 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.12em] text-ink">
-                        {r.cat}
-                      </span>
-                    </div>
-                    <div className="flex flex-1 flex-col p-6">
-                      <h3 className="m-0 font-manrope text-h4 font-semibold leading-[1.2] tracking-[-0.02em]">
-                        <Link
-                          href={`/insights/${r.slug}/`}
-                          className="transition-colors duration-200 hover:text-accent-bright"
-                        >
-                          {r.title}
-                        </Link>
-                      </h3>
-                      <p className="mt-auto pt-6 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-faint">
-                        {r.date} <span aria-hidden="true"> · </span> {r.readTime}
-                      </p>
-                    </div>
-                  </Rise>
+            <Head id="related-title" lines={['Related', 'writing.']}>
+              <Btn href="/insights/" variant="ghost">
+                Read the rest
+              </Btn>
+            </Head>
+            <ul className="pf-more">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/insights/${r.slug}/`}>
+                    <img
+                      src={r.img}
+                      srcSet={articleSrcSet(r.img)}
+                      sizes="(max-width: 767px) 92vw, 440px"
+                      alt=""
+                      width={1600}
+                      height={900}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <b>{r.title}</b>
+                    <span>
+                      {r.cat}, {r.readTime}
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -289,37 +258,13 @@ export default async function Article({ params }: Props) {
         </Section>
       ) : null}
 
-      {/* ── Closing ───────────────────────────────────────────────
-          The same close the hub carries, for the same reason: the piece
-          describes what usually goes wrong, and the next step is finding out
-          what is wrong here. */}
-      <Section id="next" labelledBy="next-title" tall>
-        <Shell>
-          <Lines
-            as="h2"
-            id="next-title"
-            lines={['Got this problem', { text: 'on a live store?', accent: true }]}
-          />
-          <Rise delay={0.28} className="mt-block">
-            <p className="yr-lede max-w-[54ch]">
-              This article covers the general case. An audit looks at your own store and tells you what applies
-              to it.
-            </p>
-          </Rise>
-          <Rise delay={0.4} className="mt-block flex flex-wrap gap-3 sm:gap-4">
-            <Btn href="/ecommerce-audit/">See what an audit covers</Btn>
-            {/* The one in-content link to /contact/ on an article. Same reason
-                as the byline link above, and it is the step a reader who has
-                read to the end is closest to taking. */}
-            <Btn href="/contact/" variant="ghost">
-              Discuss Your Project
-            </Btn>
-            <Btn href="/insights/" variant="ghost">
-              Read the rest
-            </Btn>
-          </Rise>
-        </Shell>
-      </Section>
+      <AskBand lines={['Got this problem', 'on a live store?']}>
+        <p>
+          This article covers the general case. An audit looks at your own store and tells you what
+          applies to it. <InlineLink href="/ecommerce-audit/">See what an audit covers</InlineLink>,
+          or <InlineLink href="/contact/">discuss your project</InlineLink>.
+        </p>
+      </AskBand>
     </Page>
   );
 }

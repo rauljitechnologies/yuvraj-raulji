@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { Lines, Rise } from '../../components/homepage/motion';
-import { Btn, Section, Shell, Tag } from '../../components/homepage/primitives';
+import { Btn, InlineLink, Section, Shell, Tag } from '../../components/homepage/primitives';
 import { RESUME } from '../../lib/resume';
 import { resumeAvailable } from '../../lib/resume-file';
 import { resumeSchema, type Crumb } from '../../lib/schema';
 import { OG_HIRE, SITE_URL } from '../../lib/site';
 import '../home.css';
 import { ROLE } from '../../lib/identity';
-import { HeroCard } from '../../components/chrome/hero-brief';
 import { CAREER_STATS } from '../../lib/career';
+import { AskBand, FactRow, ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 /**
  * /resume/
@@ -73,26 +74,14 @@ const available = resumeAvailable();
 
 export default function Resume() {
   return (
-    <Page crumbs={crumbs} schema={resumeSchema(crumbs, available)} active="Resume">
-      <PageHero
-        photo="desk"
-        lines={RESUME.h1}
-        lede={RESUME.lede}
-        /* The record in figures, read from `CAREER_STATS` rather than
-           retyped: this page and the stat band on /experience/ print the
-           same array, so the two cannot disagree about how many years. */
-        aside={
-          <HeroCard
-            title="The record"
-            note={`${RESUME.career.length} roles`}
-            rows={CAREER_STATS.map((stat, i) => ({
-              label: stat.label,
-              value: stat.value,
-              accent: i % 3 === 1,
-            }))}
-          />
-        }
-      >
+    <Page
+      crumbs={crumbs}
+      schema={resumeSchema(crumbs, available)}
+      active="Resume"
+      scope="yr-paper pf pf--graphite"
+      footerAsk={false}
+    >
+      <ToneHero lines={RESUME.h1} lede={RESUME.lede} photo="suit">
         {available ? (
           <>
             {/*
@@ -131,7 +120,14 @@ export default function Resume() {
             Send me a remote opportunity
           </Btn>
         )}
-      </PageHero>
+      </ToneHero>
+      {/* Read from CAREER_STATS, as /experience/ does, so the two agree. */}
+      <FactRow
+        rows={[
+          ['Roles', RESUME.career.length],
+          ...CAREER_STATS.map((stat) => [stat.label, stat.value] as const),
+        ]}
+      />
 
       {/* ── Header block ───────────────────────────────────────────── */}
       <Section id="summary" labelledBy="summary-title">
@@ -376,32 +372,13 @@ export default function Resume() {
         </Shell>
       </Section>
 
-      {/* ── Close ──────────────────────────────────────────────────── */}
-      <Section id="next" labelledBy="next-title">
-        <Shell>
-          <div className="grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1fr]">
-            {/* This read "Hiring for a remote team?", which is the one
-                question this site is explicitly not asking for. The resume is
-                here as evidence for a client deciding whether to engage, so
-                the close points at that decision. */}
-            <Lines as="h2" id="next-title" lines={['Project that needs', { text: 'this record behind it?', accent: true }]} />
-            <Rise delay={0.14}>
-              <p className="m-0 max-w-[48ch] font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary">
-                The remote collaboration page has the engagement models, the time zone overlap and
-                how a project actually starts, so a first reply can be a straight yes or no.
-              </p>
-              <div className="mt-block flex flex-wrap gap-3 sm:gap-4">
-                <Btn href="/remote-collaboration/" variant="primary">
-                  How we work together
-                </Btn>
-                <Btn href="/experience/" variant="ghost">
-                  Full experience
-                </Btn>
-              </div>
-            </Rise>
-          </div>
-        </Shell>
-      </Section>
+      <AskBand lines={['Project that needs', 'this record behind it?']}>
+        <p>
+          The <InlineLink href="/remote-collaboration/">remote collaboration page</InlineLink> has the
+          engagement models, the time zone overlap and how a project actually starts. The{' '}
+          <InlineLink href="/experience/">full experience</InlineLink> has the story behind each role.
+        </p>
+      </AskBand>
     </Page>
   );
 }

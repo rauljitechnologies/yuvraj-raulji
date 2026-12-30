@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import { WorkCases } from '../../components/brand/work-cases';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { Lines, Rise } from '../../components/homepage/motion';
 import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { WORK_NOTE } from '../../lib/brand';
 import { brandWorkSchema, WORK_DESCRIPTION } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
+import { HeroStrip } from '../../components/chrome/hero-brief';
+import { AskBand, ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -62,33 +65,24 @@ const STORES = [
  */
 export default function WorkPage() {
   return (
-    <Page crumbs={crumbs} schema={brandWorkSchema(crumbs)} active="Work">
-      <PageHero
-        photo="arcade"
-        next={{ href: '/how-we-work/', label: 'See how I work' }}
-        aside={
-          <div className="ph-screens">
-            {STORES.map((s) => (
-              <img
-                key={s.file}
-                src={`/assets/home/screen-${s.file}-640.webp`}
-                alt=""
-                width={640}
-                height={328}
-                decoding="async"
-              />
-            ))}
-          </div>
-        }
-
-        lines={['Digital commerce,', 'technology and', { text: 'transformation.', accent: true }]}
+    <Page
+      crumbs={crumbs}
+      schema={brandWorkSchema(crumbs)}
+      active="Work"
+      scope="yr-paper pf pf--purple"
+      footerAsk={false}
+    >
+      <ToneHero
+        lines={['Digital commerce,', 'technology and', 'transformation.']}
         lede="Six case studies, with the business problem, what I built and the decisions behind each one."
+        photo="dusk"
+        foot={<HeroStrip next={{ href: '/how-we-work/', label: 'See how I work' }} />}
       >
         <Btn href="#cases">See the six</Btn>
         <Btn href="/about/" variant="ghost">
           How I approach a build
         </Btn>
-      </PageHero>
+      </ToneHero>
 
       <Section id="cases" labelledBy="cases-title">
         <Shell>
@@ -144,6 +138,12 @@ export default function WorkPage() {
         </Shell>
       </Section>
 
+      <AskBand lines={['Have a', 'similar problem?']}>
+        <p>
+          Tell me about the problem and what it costs you. A 30-minute call is usually enough to
+          find the next step, and I will tell you if you do not need a project.
+        </p>
+      </AskBand>
     </Page>
   );
 }

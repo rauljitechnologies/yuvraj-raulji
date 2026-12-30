@@ -1,11 +1,14 @@
+import { Check, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { HeroStrip } from '../chrome/hero-brief';
+import { AccordionBand } from '../chrome/home-sections';
 import { Portrait, type PortraitName } from '../chrome/portrait-frame';
 import { Eager } from '../homepage-sections/rv';
 import { Lines, type DisplayLine } from '../homepage/motion';
 import { InlineLink, Section, Shell } from '../homepage/primitives';
+import { AskForm } from './platform-bands';
 
-/** The pieces the platform, service and hire pages share. */
+/** The pieces the inner pages share. */
 
 /** The last line takes the page's colour. Lines that say so already are kept. */
 export const accentLast = (lines: readonly DisplayLine[]): readonly DisplayLine[] =>
@@ -49,20 +52,33 @@ export function Head({
   );
 }
 
-/** The first screen: words and two buttons beside one clear photograph. */
+/** The first screen: words and two buttons beside one clear picture. */
 export function ToneHero({
   lines,
   lede,
-  photo,
+  photo = 'suit',
+  media,
+  long = false,
+  foot = <HeroStrip />,
   children,
 }: {
   lines: readonly DisplayLine[];
   lede: string;
-  photo: PortraitName;
-  children: ReactNode;
+  photo?: PortraitName;
+  /** Stands in for the portrait: a project's or an article's own picture. */
+  media?: ReactNode;
+  /** A headline as long as a sentence, set smaller. */
+  long?: boolean;
+  /** The bar under the hero. Null on a page that sells nothing. */
+  foot?: ReactNode;
+  children?: ReactNode;
 }) {
   return (
-    <section aria-labelledby="page-title" className="yr-section pf-hero theme-band">
+    <section
+      aria-labelledby="page-title"
+      className="yr-section pf-hero theme-band"
+      data-long={long}
+    >
       <Shell>
         <div className="pf-open">
           <div>
@@ -70,17 +86,37 @@ export function ToneHero({
             <Eager delay={0.2}>
               <p className="pf-lede">{lede}</p>
             </Eager>
-            <Eager delay={0.3} className="pf-acts">
-              {children}
-            </Eager>
+            {children ? (
+              <Eager delay={0.3} className="pf-acts">
+                {children}
+              </Eager>
+            ) : null}
           </div>
           <figure className="pf-me">
-            <Portrait of={photo} sizes="(max-width: 899px) 92vw, 620px" eager />
+            {media ?? <Portrait of={photo} sizes="(max-width: 899px) 92vw, 620px" eager />}
           </figure>
         </div>
       </Shell>
-      <HeroStrip />
+      {foot}
     </section>
+  );
+}
+
+/** A page's own facts in one row under the hero. */
+export function FactRow({ rows }: { rows: readonly (readonly [string, ReactNode])[] }) {
+  return (
+    <div className="pf-facts theme-band">
+      <Shell>
+      <dl>
+        {rows.map(([term, value]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      </Shell>
+    </div>
   );
 }
 
@@ -92,7 +128,7 @@ export function AnswerBand({
   children,
 }: {
   lines: readonly DisplayLine[];
-  answer: string;
+  answer: ReactNode;
   title: string;
   /** The `li` elements. */
   children: ReactNode;
@@ -103,7 +139,7 @@ export function AnswerBand({
         <div className="pf-what">
           <div>
             <Lines as="h2" id="what-title" lines={accentLast(lines)} />
-            <p>{answer}</p>
+            {typeof answer === 'string' ? <p>{answer}</p> : answer}
           </div>
           <div>
             <h3>{title}</h3>
@@ -127,14 +163,16 @@ export function Boundary({ body, href, label }: { body: string; href: string; la
   );
 }
 
-/** Cards of plain words on the deep ground. */
+/** Cards of plain words, for the deep ground or, with `light`, for paper. */
 export function WordCards({
   items,
+  light = false,
 }: {
+  light?: boolean;
   items: readonly { title: string; body: string; metric?: string; context?: string }[];
 }) {
   return (
-    <ul className="pf-out pf-words" data-n={items.length}>
+    <ul className="pf-out pf-words" data-n={items.length} data-light={light}>
       {items.map((it) => (
         <li key={it.title}>
           {it.metric ? <b>{it.metric}</b> : null}
@@ -144,5 +182,61 @@ export function WordCards({
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Statements that need no title, each on its own card. */
+export function LineCards({ items, icon: Icon = Check }: { items: readonly string[]; icon?: LucideIcon }) {
+  return (
+    <ul className="pf-lines">
+      {items.map((x) => (
+        <li key={x}>
+          <Icon size={20} strokeWidth={2.4} aria-hidden="true" />
+          {x}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The page's questions, folded, with Yuvraj beside them. */
+export function Questions({
+  id = 'questions',
+  lines,
+  faqs,
+}: {
+  id?: string;
+  lines: readonly string[];
+  faqs: readonly { q: string; a: string }[];
+}) {
+  return (
+    <AccordionBand
+      id={id}
+      lines={lines}
+      lede="If yours is not here, send it to me. The first conversation is free."
+      ask="Not on the list? Ask me."
+      items={faqs.map((f) => ({ title: f.q, body: f.a }))}
+    />
+  );
+}
+
+/** The close of a page: the ask on the page's colour, beside the form. */
+export function AskBand({
+  id = 'next',
+  lines,
+  children,
+}: {
+  id?: string;
+  lines: readonly DisplayLine[];
+  children: ReactNode;
+}) {
+  return (
+    <Section id={id} labelledBy={`${id}-title`}>
+      <Shell>
+        <AskForm heading={<Lines as="h2" id={`${id}-title`} lines={accentLast(lines)} />}>
+          {children}
+        </AskForm>
+      </Shell>
+    </Section>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import {
   EngagementModels,
   RemoteCollaboration,
@@ -8,8 +8,10 @@ import {
 import { brandHowWeWorkSchema, HOW_WE_WORK_DESCRIPTION } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
-import { HeroCard } from '../../components/chrome/hero-brief';
 import { LOCATION, MARKETS, TIMEZONE } from '../../lib/identity';
+import { Btn } from '../../components/homepage/primitives';
+import { FactRow, ToneHero } from '../../components/platform/parts';
+import '../platform.css';
 
 const crumbs: Crumb[] = [
   { name: 'Home', href: '/' },
@@ -79,27 +81,34 @@ export const metadata: Metadata = {
  */
 export default function HowWeWork() {
   return (
-    <Page crumbs={crumbs} schema={brandHowWeWorkSchema(crumbs)} active="How we work" footerAsk={false}>
-      <PageHero
-        photo="maker"
-        lines={['How the work', { text: 'is bought.', accent: true }]}
+    <Page
+      crumbs={crumbs}
+      schema={brandHowWeWorkSchema(crumbs)}
+      active="How we work"
+      scope="yr-paper pf pf--blue"
+      footerAsk={false}
+    >
+      <ToneHero
+        lines={['How the work', 'is bought.']}
         lede="Seven ways to hire me, how remote work runs across time zones, and who you deal with. You talk to me directly and not to an account manager."
-        /* The practical facts, in the hero rather than three sections down.
-           Time zone is the first objection a remote engagement meets, and
-           answering it before the models are weighed is the whole reason
-           the section below exists at all. */
-        aside={
-          <HeroCard
-            title="The practical facts"
-            note={`${MARKETS.length} markets`}
-            rows={[
-              { label: 'Based in', value: LOCATION.split(',')[0] },
-              { label: 'Time zone', value: TIMEZONE, accent: true },
-              { label: 'Markets', value: MARKETS.slice(0, 3).join(' · ') },
-              { label: 'Account layer', value: 'None', accent: true },
-            ]}
-          />
-        }
+        photo="dusk"
+      >
+        <Btn href="/contact/" variant="primary">
+          Discuss your project
+        </Btn>
+        <Btn href="/pricing/" variant="ghost">
+          See pricing
+        </Btn>
+      </ToneHero>
+      {/* Time zone is the first objection remote work meets, so it is answered
+          before the models. */}
+      <FactRow
+        rows={[
+          ['Based in', LOCATION.split(',')[0]],
+          ['Time zone', TIMEZONE],
+          ['Markets', MARKETS.slice(0, 3).join(', ')],
+          ['Account layer', 'None'],
+        ]}
       />
       <EngagementModels />
       <RemoteCollaboration />

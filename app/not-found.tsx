@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { Page } from '../components/chrome/page';
-import { Btn, Lede, Section, Shell } from '../components/homepage/primitives';
-import { Lines } from '../components/homepage/motion';
+import { Btn, Section, Shell } from '../components/homepage/primitives';
 import './home.css';
+import { ReadNext } from '../components/chrome/home-sections';
+import { Head, ToneHero } from '../components/platform/parts';
+import './platform.css';
 
 /**
  * The page a reader lands on when a URL does not exist.
@@ -61,35 +63,21 @@ const EXITS = [
 
 export default function NotFound() {
   return (
-    <Page schema={{}}>
-      <Section id="not-found" labelledBy="page-title" open className="!pt-[118px] md:!pt-[146px]">
+    <Page schema={{}} scope="yr-paper pf pf--graphite">
+      <ToneHero
+        lines={['That page does not exist.', 'These do.']}
+        lede="The address may have changed, or it may never have been one. Nothing is lost: the four places below cover everything on this site, and the footer carries every platform page."
+        photo="polo"
+      >
+        <Btn href="/">Go to the homepage</Btn>
+        <Btn href="/contact/" variant="ghost">
+          Ask me
+        </Btn>
+      </ToneHero>
+      <Section id="exits" labelledBy="exits-title">
         <Shell>
-          <Lines
-            as="h1"
-            id="page-title"
-            size="1"
-            lines={['That page does not exist.', { text: 'These do.', accent: true }]}
-          />
-
-          <Lede className="mt-item max-w-[52ch]">
-            The address may have changed, or it may never have been one. Nothing is lost: the four
-            places below cover everything on this site, and the footer carries every platform page.
-          </Lede>
-
-          {/* A list, because that is what it is: four destinations of equal
-              weight, not a hero with a primary action. */}
-          <ul className="m-0 mt-head grid list-none gap-px border border-line bg-line p-0 sm:grid-cols-2">
-            {EXITS.map((x) => (
-              <li key={x.href} className="bg-ground p-6 sm:p-8">
-                <Btn href={x.href} variant="ghost" arrow>
-                  {x.label}
-                </Btn>
-                <p className="m-0 mt-2 max-w-[34ch] font-manrope text-[15px] font-normal leading-[1.6] text-ink-secondary">
-                  {x.note}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <Head id="exits-title" lines={['Start from', 'one of these.']} />
+          <ReadNext links={EXITS} />
         </Shell>
       </Section>
     </Page>
