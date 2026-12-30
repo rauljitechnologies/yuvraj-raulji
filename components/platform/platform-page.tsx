@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { technologySchema, type Crumb } from '../../lib/schema';
 import { serviceHref, servicesFor } from '../../lib/platform-services';
 import { hireFor } from '../../lib/hire';
@@ -12,16 +11,15 @@ import {
   PostCards,
   ServicePanel,
 } from '../chrome/bands';
-import { HeroStrip } from '../chrome/hero-brief';
 import { AccordionBand, FaqBand, ReadNext } from '../chrome/home-sections';
 import { MarketsNote } from '../chrome/markets-note';
 import { Page } from '../chrome/page';
-import { Portrait, StudioPortrait } from '../chrome/portrait-frame';
-import { Eager } from '../homepage-sections/rv';
+import { StudioPortrait } from '../chrome/portrait-frame';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines } from '../homepage/motion';
 import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
 import { LOOKS } from './looks';
+import { Head, ToneHero, accentLast } from './parts';
 import { AskForm, OutcomeCards, ProblemPicker, ProcessTabs, ProjectShowcase } from './platform-bands';
 import { StoreStage } from './store-stage';
 
@@ -32,33 +30,6 @@ import { StoreStage } from './store-stage';
  * and drawings come from looks.ts. Buttons, header and footer stay in the
  * site's crimson on every colour.
  */
-
-const accentLast = (lines: readonly string[]) =>
-  lines.map((text, i) => (i === lines.length - 1 ? { text, accent: true } : text));
-
-function Head({
-  id,
-  lines,
-  lede,
-  centre = false,
-  children,
-}: {
-  id: string;
-  lines: readonly string[];
-  lede?: string;
-  centre?: boolean;
-  children?: ReactNode;
-}) {
-  return (
-    <div className="pf-head" data-centre={centre}>
-      <div>
-        <Lines as="h2" id={id} lines={accentLast(lines)} />
-        {lede ? <p>{lede}</p> : null}
-      </div>
-      {children}
-    </div>
-  );
-}
 
 export function PlatformPage({ tech }: { tech: Technology }) {
   const look = LOOKS[tech.slug];
@@ -78,28 +49,12 @@ export function PlatformPage({ tech }: { tech: Technology }) {
       scope={`yr-paper pf pf--${look.tone}`}
       footerAsk={false}
     >
-      <section aria-labelledby="page-title" className="yr-section pf-hero theme-band">
-        <Shell>
-          <div className="pf-open">
-            <div>
-              <Lines as="h1" id="page-title" size="1" lines={accentLast(tech.h1)} instant delay={0.08} />
-              <Eager delay={0.2}>
-                <p className="pf-lede">{tech.lede}</p>
-              </Eager>
-              <Eager delay={0.3} className="pf-acts">
-                <ContactButton>{tech.cta}</ContactButton>
-                <Btn href={hasCases ? '#work' : '/work/'} variant="ghost">
-                  {hasCases ? 'View relevant work' : 'See the case studies'}
-                </Btn>
-              </Eager>
-            </div>
-            <figure className="pf-me">
-              <Portrait of={look.photo} sizes="(max-width: 899px) 92vw, 620px" eager />
-            </figure>
-          </div>
-        </Shell>
-        <HeroStrip />
-      </section>
+      <ToneHero lines={tech.h1} lede={tech.lede} photo={look.photo}>
+        <ContactButton>{tech.cta}</ContactButton>
+        <Btn href={hasCases ? '#work' : '/work/'} variant="ghost">
+          {hasCases ? 'View relevant work' : 'See the case studies'}
+        </Btn>
+      </ToneHero>
 
       <Section id="what" labelledBy="what-title" className="theme-band pf-deep">
         <Shell>

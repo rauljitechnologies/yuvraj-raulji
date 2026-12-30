@@ -1,17 +1,13 @@
 import { AskMe } from '../homepage-sections/personal';
 import { HeroCard } from './hero-brief';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { PROJECTS } from '../../lib/homepage';
-import { ProcessBand } from './bands';
 
 /**
  * The homepage's sections, for inner pages.
  *
- * Every class here is an `mh-` class from app/mh.css, so the comparison panel,
- * the rail, the work cards and the accordion are the homepage's own and change
- * with it. Only the content and the headings differ from page to page. The
+ * Every class here is an `mh-` class from app/mh.css, so the accordion
+ * is the homepage's own and changes with it. Only the content and the headings differ from page to page. The
  * service, platform and technology templates all render from this file.
  */
 
@@ -36,173 +32,6 @@ export function AnswerPanel({
   tags?: readonly string[];
 }) {
   return <HeroCard heading title={question} body={<p>{answer}</p>} tags={tags} />;
-}
-
-function PanelIcon({ d }: { d: string }) {
-  return (
-    <span aria-hidden="true" className="mh-pb-i">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d={d} />
-      </svg>
-    </span>
-  );
-}
-
-export interface CompareRow {
-  title?: string;
-  body: string;
-}
-
-function CompareColumn({
-  tone,
-  tag,
-  rows,
-}: {
-  tone: 'now' | 'after';
-  tag: string;
-  rows: readonly CompareRow[];
-}) {
-  return (
-    <div className={`mh-pb-col mh-pb-${tone}`}>
-      <div className="mh-pb-top">
-        <span className="mh-pb-tag">{tag}</span>
-      </div>
-      <ul>
-        {rows.map((r) => (
-          <li key={r.title ?? r.body}>
-            <PanelIcon d={tone === 'now' ? 'm7 7 10 10M17 7 7 17' : 'm6.4 12.4 3.8 3.8L17.6 8'} />
-            <div>
-              {r.title ? <h3>{r.title}</h3> : null}
-              <p>{r.body}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** Problems on the left, what gets done about them on the right. */
-export function Compare({
-  lines,
-  before,
-  after,
-  beforeTag = 'What you may be seeing',
-  afterTag = 'What I do about it',
-}: {
-  lines: readonly string[];
-  before: readonly CompareRow[];
-  after: readonly CompareRow[];
-  beforeTag?: string;
-  afterTag?: string;
-}) {
-  return (
-    <section id="problems" className="mh-sec mh-pb yr-rv" aria-labelledby="problems-title">
-      <div className="mh-in">
-        <div className="mh-pb-head">
-          <HomeHeading id="problems-title" lines={lines} />
-        </div>
-        <div className="mh-pb-card">
-          <CompareColumn tone="now" tag={beforeTag} rows={before} />
-          <span className="mh-pb-turn" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 12h13" />
-              <path d="m12.5 6.2 6 5.8-6 5.8" />
-            </svg>
-          </span>
-          <CompareColumn tone="after" tag={afterTag} rows={after} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** The process, beside a photograph. */
-export function StepRail({
-  lines,
-  steps,
-  lede = 'You deal with me at every step. If a step shows the work is not worth doing, I tell you then.',
-}: {
-  lines: readonly string[];
-  steps: readonly { title: string; body: string }[];
-  lede?: string;
-}) {
-  return (
-    <section id="approach" className="mh-sec yr-rv" aria-labelledby="approach-title">
-      <div className="mh-in">
-        <ProcessBand
-          heading={<HomeHeading id="approach-title" lines={lines} />}
-          lede={lede}
-          photo="plan"
-          steps={steps}
-        />
-      </div>
-    </section>
-  );
-}
-
-/**
- * Work cards for the given case ids. An id with no published build is dropped,
- * and a page with none renders no section rather than borrowing another's.
- */
-export function WorkCards({ ids, note }: { ids: readonly string[]; note?: string }) {
-  const cases = ids
-    .map((id) => PROJECTS.find((p) => p.id === id))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
-  if (!cases.length) return null;
-  return (
-    <section id="work" className="mh-sec mh-sec--tight yr-rv" aria-labelledby="work-title">
-      <div className="mh-in">
-        <div className="mh-head mh-wk-head">
-          <div className="mh-head-stack">
-            <HomeHeading id="work-title" lines={['Related', 'work.']} />
-          </div>
-          {note ? <p className="mh-lead">{note}</p> : null}
-        </div>
-        <div className="bd-builds">
-          <ul className="bd-grid" data-n={cases.length}>
-            {cases.map((p) => (
-              <li key={p.id}>
-                <Link href={`/work/${p.id}/`} className="bd-build">
-                  {p.cover ? (
-                    <Image
-                      src={p.cover}
-                      alt=""
-                      width={1280}
-                      height={800}
-                      sizes="(max-width: 767px) 92vw, 640px"
-                      loading="lazy"
-                    />
-                  ) : null}
-                  <span>
-                    <i>{p.industry}</i>
-                    <b>{p.name}</b>
-                    <span>{p.stack}</span>
-                    <i>My part: {p.role}</i>
-                    <em>Read the case study</em>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
 }
 
 /** The two-column accordion band the homepage's FAQ uses. */

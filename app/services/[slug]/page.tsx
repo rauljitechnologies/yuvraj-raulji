@@ -1,24 +1,33 @@
 import type { Metadata } from 'next';
-import { Page, PageHero } from '../../../components/chrome/page';
 import { CompareTable } from '../../../components/chrome/bands';
 import { heroPhotoFor } from '../../../components/chrome/hero-photo';
-import {
-  AnswerPanel,
-  Compare,
-  FaqBand,
-  ReadNext,
-  StepRail,
-  WorkCards,
-} from '../../../components/chrome/home-sections';
+import { FaqBand, ReadNext } from '../../../components/chrome/home-sections';
+import { Page } from '../../../components/chrome/page';
 import { ContactButton } from '../../../components/homepage/contact-button';
-import { Lines, Rise } from '../../../components/homepage/motion';
-import { Btn, InlineLink, Section, Shell, Tag } from '../../../components/homepage/primitives';
+import { Lines } from '../../../components/homepage/motion';
+import { Btn, Section, Shell } from '../../../components/homepage/primitives';
+import {
+  AnswerBand,
+  Boundary,
+  Head,
+  ToneHero,
+  WordCards,
+  accentLast,
+  halves,
+} from '../../../components/platform/parts';
+import {
+  AskForm,
+  ProblemPicker,
+  ProcessTabs,
+  ProjectShowcase,
+} from '../../../components/platform/platform-bands';
+import { SERVICE_LOOKS } from '../../../components/platform/service-looks';
 import { servicePageSchema, type Crumb } from '../../../lib/schema';
 import { SERVICE_HEADINGS } from '../../../lib/service-headings';
 import { SERVICE_PAGES, SERVICE_PAGES_BY_SLUG, servicePageHref } from '../../../lib/service-pages';
 import { SERVICES } from '../../../lib/services-hub';
 import { OG_IMAGE, SITE_URL } from '../../../lib/site';
-import '../../home.css';
+import '../../platform.css';
 
 /**
  * /services/{slug}/
@@ -33,18 +42,14 @@ import '../../home.css';
  * error rather than an empty page. Under `output: 'export'` there is no
  * request-time fallback to catch it later.
  *
- * The homepage is the design source, so the sections are its sections and use
- * its `mh-` classes: the comparison panel, the step rail, the work cards and
- * the accordion. A change to one of those on the homepage changes it here.
+ * The design is the platform pages', from components/platform/. The colour and
+ * portrait of each page are in service-looks.ts.
  *
- *   01 Hero        H1, lede, and the short answer in the side panel
- *   02 Comparison  the problems, beside the work that answers them
- *   03 About       the explanation, the stack, and what this page excludes
- *   04 Guide       the table only this page carries, where it has one
- *   05 Process     the step rail
- *   06 Work        real builds only, or the section does not render
- *   07 FAQ         visible text, because the FAQPage markup must match it
- *   08 Ask         the call to action, with related pages beside it
+ *   Hero       H1, lede, portrait
+ *   Answer     the short answer, visible because the FAQPage markup carries it
+ *   Problems, the work that answers them, the explanation and its boundary
+ *   Guide      the table only this page carries, where it has one
+ *   Process, real builds only, FAQ, the form, related pages
  */
 
 export const dynamicParams = false;
@@ -83,9 +88,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
-
 export default async function ServiceDetail({ params }: Props) {
   const { slug } = await params;
   /* Non-null: `dynamicParams = false` means only the slugs above ever render. */
@@ -99,94 +101,86 @@ export default async function ServiceDetail({ params }: Props) {
 
   const headings = SERVICE_HEADINGS[slug];
   if (!headings) throw new Error(`lib/service-headings.ts has no entry for ${slug}`);
+  const look = SERVICE_LOOKS[slug];
+  if (!look) throw new Error(`service-looks.ts has no entry for ${slug}`);
 
   return (
-    <Page crumbs={crumbs} schema={servicePageSchema(service, crumbs)} active="Services">
-      <PageHero
-        photo={heroPhotoFor(slug)}
-        lines={service.h1}
-        lede={service.lede}
-        aside={
-          /* The question a searcher arrives with and its answer, in the first
-             screen. It is also the first entry in the page's FAQPage node, so
-             it has to stay visible text. */
-          <AnswerPanel {...service.quickAnswer} tags={service.solutions.slice(0, 4).map((x) => x.name)} />
-        }
-      >
+    <Page
+      crumbs={crumbs}
+      schema={servicePageSchema(service, crumbs)}
+      active="Services"
+      scope={`yr-paper pf pf--${look.tone}`}
+      footerAsk={false}
+    >
+      <ToneHero lines={service.h1} lede={service.lede} photo={look.photo}>
         <ContactButton variant="primary">{service.cta}</ContactButton>
         <Btn href="/pricing/" variant="ghost">
           See pricing
         </Btn>
-      </PageHero>
+      </ToneHero>
 
-      {/* ── 02 The comparison ─────────────────────────────────────
-          The homepage's panel, with this page's problems on the left and
-          the work that answers them on the right. */}
-      <Compare
-        lines={headings.problems}
-        before={service.challenges.map((c) => ({ title: c.symptom, body: c.impact }))}
-        after={service.solutions.map((x) => ({ title: x.name, body: x.body }))}
-      />
+      <AnswerBand
+        lines={halves(service.quickAnswer.question)}
+        answer={service.quickAnswer.answer}
+        title="What I use"
+      >
+        {service.technologies.map((g) => (
+          <li key={g.group}>
+            <span>
+              <b>{g.group}</b>
+              {g.items.join(', ')}
+            </span>
+          </li>
+        ))}
+      </AnswerBand>
 
-      {/* ── 03 The explanation, the boundary and the stack ────────── */}
-      <Section id="overview" labelledBy="overview-title">
+      <Section id="problems" labelledBy="problems-title">
         <Shell>
-          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.25fr]">
-            <div>
-              <Lines as="h2" id="overview-title" lines={headings.about} />
-              <dl className="m-0 mt-12">
-                {service.technologies.map((g) => (
-                  <div key={g.group} className="border-t border-line py-4">
-                    <dt className={LABEL}>{g.group}</dt>
-                    <dd className="m-0 mt-3 flex flex-wrap gap-2">
-                      {g.items.map((it) => (
-                        <Tag key={it}>{it}</Tag>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <Rise delay={0.12}>
-              {service.overview.map((para) => (
-                <p
-                  key={para}
-                  className="m-0 mb-item max-w-[62ch] font-body text-body text-ink-secondary"
-                >
-                  {para}
-                </p>
-              ))}
-              {/* What stops this page and its neighbour merging: each says
-                  what it does not cover and links to the one that does. */}
-              <div className="mt-12 max-w-[62ch] border-l-2 border-accent/40 pl-6">
-                <p className="m-0 font-body text-[16px] leading-[1.7] text-ink-secondary">
-                  {service.boundary.body}
-                </p>
-                <p className="m-0 mt-4">
-                  <InlineLink href={service.boundary.link.href}>
-                    {service.boundary.link.label}
-                  </InlineLink>
-                </p>
-              </div>
-            </Rise>
-          </div>
+          <Head
+            id="problems-title"
+            centre
+            lines={headings.problems}
+            lede="Pick the one that sounds like yours."
+          />
+          <ProblemPicker
+            problems={service.challenges.map((c) => ({ symptom: c.symptom, body: c.impact }))}
+            photo={heroPhotoFor(slug)}
+          />
         </Shell>
       </Section>
 
-      {/* ── 04 The table only this page carries ──────────────────────
-          Scrolls inside its own box on a phone, focusable so the keyboard
-          can reach the columns that are off screen. */}
-      {service.feature ? (
-        <Section id="guide" labelledBy="guide-title" className="yr-band">
-          <Shell>
-            <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-              <Lines as="h2" id="guide-title" lines={service.feature.headline} />
-              <Rise delay={0.12}>
-                <p className="m-0 max-w-[52ch] font-body text-body text-ink-secondary">
-                  {service.feature.intro}
-                </p>
-              </Rise>
+      <Section id="solutions" labelledBy="solutions-title" className="theme-band pf-deep">
+        <Shell>
+          <Head id="solutions-title" lines={['What the work', 'covers.']}>
+            <ContactButton variant="primary">{service.cta}</ContactButton>
+          </Head>
+          <WordCards items={service.solutions.map((x) => ({ title: x.name, body: x.body }))} />
+        </Shell>
+      </Section>
+
+      <Section id="overview" labelledBy="overview-title">
+        <Shell>
+          <div className="pf-about">
+            <Lines as="h2" id="overview-title" lines={accentLast(headings.about)} />
+            <div>
+              {service.overview.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
             </div>
+          </div>
+          <Boundary body={service.boundary.body} {...service.boundary.link} />
+        </Shell>
+      </Section>
+
+      {service.feature ? (
+        <Section id="guide" labelledBy="guide-title">
+          <Shell>
+            <Head
+              id="guide-title"
+              centre
+              lines={service.feature.headline}
+              lede={service.feature.intro}
+            />
             <CompareTable
               caption={service.feature.headline.join(' ')}
               first={service.feature.columns[0]}
@@ -197,34 +191,54 @@ export default async function ServiceDetail({ params }: Props) {
         </Section>
       ) : null}
 
-      {/* ── 05 Process, on the homepage's rail ────────────────────── */}
-      <StepRail lines={headings.process} steps={service.process} />
+      <Section id="approach" labelledBy="approach-title">
+        <Shell>
+          <Head
+            id="approach-title"
+            centre
+            lines={headings.process}
+            lede="You deal with me at every step. If a step shows the work is not worth doing, I tell you then."
+          />
+          <ProcessTabs steps={service.process} />
+        </Shell>
+      </Section>
 
-      {/* ── 06 Related builds, on the homepage's work cards ───────── */}
-      <WorkCards ids={service.cases} />
+      {service.cases.length ? (
+        <Section id="work" labelledBy="work-title">
+          <Shell>
+            <Head id="work-title" lines={['Related', 'work.']}>
+              <Btn href="/work/" variant="ghost">
+                All case studies
+              </Btn>
+            </Head>
+            <ProjectShowcase ids={service.cases} />
+          </Shell>
+        </Section>
+      ) : null}
 
-      {/* ── 07 FAQ, the homepage's accordion ──────────────────────── */}
       <FaqBand about={service.navLabel} faqs={service.faqs} />
 
-      {/* ── 08 The ask, with the next places to read beside it ────── */}
       <Section id="start" labelledBy="start-title">
         <Shell>
-          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
-            <div>
-              <Lines as="h2" id="start-title" lines={service.finalHeadline} />
-              <p className="m-0 mt-6 max-w-[48ch] font-body text-body text-ink-secondary">
-                Tell me what is happening. After a short call I send a written scope and a price,
-                usually within a few days, and neither costs you anything.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
-                <ContactButton variant="primary">{service.cta}</ContactButton>
-                <Btn href={SERVICES.path} variant="ghost">
-                  All services
-                </Btn>
-              </div>
-            </div>
-            <ReadNext links={service.related} />
-          </div>
+          <AskForm
+            heading={<Lines as="h2" id="start-title" lines={accentLast(service.finalHeadline)} />}
+          >
+            <p>
+              Tell me what is happening. After a short call I send a written scope and a price,
+              usually within a few days, and neither costs you anything.
+            </p>
+          </AskForm>
+        </Shell>
+      </Section>
+
+      <Section id="next" labelledBy="next-title">
+        <Shell>
+          <Head id="next-title" lines={['More on', 'this subject.']}>
+            <Btn href={SERVICES.path} variant="ghost">
+              All services
+            </Btn>
+          </Head>
+          <ReadNext links={service.related} />
         </Shell>
       </Section>
     </Page>

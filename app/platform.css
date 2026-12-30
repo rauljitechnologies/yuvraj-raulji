@@ -805,6 +805,11 @@
   white-space: nowrap;
 }
 
+/* The shared headings take the page's colour too. */
+.yr-page main.pf .mh-em {
+  color: var(--accent-bright);
+}
+
 /* ── Section headings ───────────────────────────────────────── */
 .pf-head {
   display: flex;
@@ -876,6 +881,11 @@
   line-height: 1.4;
 }
 
+/* An odd last row fills the line. */
+.pf-what li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 /* ── Projects ───────────────────────────────────────────────── */
 .pf-show {
   padding: clamp(14px, 2.6vw, 40px);
@@ -899,6 +909,11 @@
   border-color: var(--pf);
   background: var(--pf);
   color: #ffffff;
+}
+
+/* One project needs no tab. */
+.yr-page main .pf-show .mh-tabs:not(:has(> :nth-child(2))) {
+  display: none;
 }
 
 /* On a phone the shared pills run past the page edge; here they stay in. */
@@ -1215,6 +1230,62 @@
   line-height: 1.65;
 }
 
+/* Cards of words alone, on the service and hire pages. */
+.pf-words > li {
+  padding: 8px 18px 28px;
+}
+
+.pf-words b {
+  margin: 20px 10px 0;
+  color: var(--pf-lime);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.pf-what li b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--pf-lime);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pf-answer > img {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+}
+
+.pf-boundary {
+  margin-top: 28px;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 24px;
+  background: var(--pf-tint);
+}
+
+.yr-page main .pf-boundary p {
+  max-width: 74ch;
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.pf-about {
+  display: grid;
+  gap: 32px;
+}
+
+.yr-page main .pf-about p {
+  max-width: 64ch;
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
 /* ── The shared sections, in the page's colour ──────────────── */
 .pf .bd-panel {
   background: var(--pf-tint);
@@ -1261,7 +1332,9 @@
 
 /* ── The process ────────────────────────────────────────────── */
 .pf-steps .mh-tabs {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-template-columns: none;
   gap: 0;
   margin-bottom: 26px;
 }
@@ -1527,6 +1600,11 @@
 
 @media (width >= 900px) {
   .pf-what,
+  .pf-about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 72px;
+  }
+
   .pf-hire,
   .pf-next {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1552,7 +1630,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .pf-out[data-n='3'] {
+  .pf-out:is([data-n='3'], [data-n='5'], [data-n='6'], [data-n='9']) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 

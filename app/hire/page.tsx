@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { PRICING } from '../../lib/pricing';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
-import { Lines, Rise, type DisplayLine } from '../../components/homepage/motion';
+import { Lines } from '../../components/homepage/motion';
 import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
 import { HIRE, TECH_HIRE } from '../../lib/hire';
 import { NumberWord } from '../../lib/numbers';
@@ -10,14 +10,22 @@ import { hireSchema, type Crumb } from '../../lib/schema';
 import { OG_HIRE, SITE_URL } from '../../lib/site';
 import { TECHNOLOGIES_BY_SLUG, techHref } from '../../lib/technology';
 import '../home.css';
+import '../platform.css';
 import { Check } from 'lucide-react';
-import { ProcessBand, ServicePanel } from '../../components/chrome/bands';
+import { ServicePanel } from '../../components/chrome/bands';
 import { AccordionBand } from '../../components/chrome/home-sections';
 import { Points } from '../../components/chrome/person';
 import { StudioPortrait } from '../../components/chrome/portrait-frame';
-import { HeroCard } from '../../components/chrome/hero-brief';
+import {
+  AnswerBand,
+  Head,
+  ToneHero,
+  WordCards,
+  accentLast,
+  halves,
+} from '../../components/platform/parts';
+import { AskForm, ProcessTabs } from '../../components/platform/platform-bands';
 
-import { ClosingPerson } from '../../components/chrome/closing-person';
 import { PhotoCards, type PhotoName } from '../../components/chrome/person';
 
 const MODEL_PHOTOS: readonly PhotoName[] = ['compass', 'plan', 'lighthouse'];
@@ -78,34 +86,6 @@ const crumbs: Crumb[] = [
   { name: 'Hire', href: HIRE.path },
 ];
 
-const accentLastLine = (lines: readonly string[]): readonly DisplayLine[] =>
-  lines.map((text, i) => (i === lines.length - 1 ? { text, accent: true } : text));
-
-const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
-
-function Head({
-  id,
-  lines,
-  lede,
-}: {
-  id: string;
-  lines: readonly string[];
-  lede?: string;
-}) {
-  return (
-    <>
-      <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-        <Lines as="h2" id={id} lines={accentLastLine(lines)} />
-        {lede ? (
-          <Rise delay={0.18}>
-            <p className={`m-0 max-w-[520px] ${BODY}`}>{lede}</p>
-          </Rise>
-        ) : null}
-      </div>
-    </>
-  );
-}
-
 export default function Hire() {
   /* The technologies, resolved through their hire sections so this list
      and those sections cannot describe a different set of platforms. The
@@ -115,55 +95,44 @@ export default function Hire() {
     .filter((p) => Boolean(p.tech));
 
   return (
-    <Page crumbs={crumbs} schema={hireSchema(crumbs)} active="Hire" scope="yr-paper" footerAsk={false}>
+    <Page crumbs={crumbs} schema={hireSchema(crumbs)} active="Hire" scope="yr-paper pf pf--blue" footerAsk={false}>
       {/* ── 01 Hero ─────────────────────────────────────────────── */}
-      <PageHero
-        photo="bench"
-        lines={accentLastLine(HIRE.h1)}
-        lede={HIRE.lede}
-        /* The executive brief: four facts a buyer can take in before deciding
-           whether to read the page. The rate is read from lib/pricing.ts, so
-           it cannot differ from the pricing page. */
-        aside={
-          <HeroCard
-            title="Direct answer"
-            note="IST · GMT+5:30"
-            body={
-              <p className="m-0">
-                I plan the work, build it and check the results after launch. <b>You deal with one
-                person</b> from start to finish.
-              </p>
-            }
-            rows={[
-              { label: 'Experience', value: '9+ years' },
-              { label: 'You work with', value: 'Me, directly', accent: true },
-              { label: 'Working hours', value: 'India (IST)' },
-              { label: 'Hourly from', value: PRICING.hourly.tiers[0].display, accent: true },
-            ]}
-          />
-        }
-      >
+      <ToneHero lines={HIRE.h1} lede={HIRE.lede} photo="suit">
         <ContactButton>{HIRE.cta}</ContactButton>
         <Btn href="#models" variant="ghost">
           See how it works
         </Btn>
-      </PageHero>
+      </ToneHero>
 
-      {/* ── 02 Direct answer ────────────────────────────────────── */}
-      <Section id="what" labelledBy="what-title">
+      {/* ── 02 Direct answer ────────────────────────────────────────
+          The rate is read from lib/pricing.ts, so it cannot differ from the
+          pricing page. */}
+      <AnswerBand
+        lines={halves(HIRE.quickAnswer.question)}
+        answer={HIRE.quickAnswer.answer}
+        title="In short"
+      >
+        {[
+          ['Experience', '9+ years'],
+          ['You work with', 'Me, directly, from start to finish'],
+          ['Working hours', 'India (IST, GMT+5:30)'],
+          ['Hourly from', PRICING.hourly.tiers[0].display],
+        ].map(([term, value]) => (
+          <li key={term}>
+            <span>
+              <b>{term}</b>
+              {value}
+            </span>
+          </li>
+        ))}
+      </AnswerBand>
+
+      <Section id="when" labelledBy="when-title">
         <Shell>
-          <div className="ps-split">
-            <div className="ps-stay">
-              <StudioPortrait pose="glass" />
-            </div>
+          <div className="pf-hire">
+            <StudioPortrait pose="glass" />
             <div>
-              <Head id="what-title" lines={[HIRE.quickAnswer.question]} />
-              <p className="m-0 max-w-[62ch] font-heading text-h4 font-medium leading-[1.5] text-ink">
-                {HIRE.quickAnswer.answer}
-              </p>
-              <h3 className="m-0 mb-4 mt-12 font-heading text-h4 font-semibold text-ink">
-                Worth a conversation when
-              </h3>
+              <Head id="when-title" lines={['Worth a', 'conversation when']} />
               <ul className="bd-checks">
                 {HIRE.quickAnswer.bestFor.map((b) => (
                   <li key={b}>
@@ -181,13 +150,10 @@ export default function Hire() {
           Third, not last. The wrong-fit reader should leave here rather than
           after a call, and the right-fit reader is being told the thing they
           were hoping was true. */}
-      <Section id="not" labelledBy="not-title" className="theme-band yr-night">
+      <Section id="not" labelledBy="not-title" className="theme-band pf-deep">
         <Shell>
-          <Head id="not-title" lines={HIRE.notThis.headline} />
-          <p className="m-0 max-w-[60ch] font-heading text-h4 font-medium leading-[1.5] text-ink">
-            {HIRE.notThis.body}
-          </p>
-          <Points items={HIRE.notThis.points} columns={3} />
+          <Head id="not-title" lines={HIRE.notThis.headline} lede={HIRE.notThis.body} />
+          <WordCards items={HIRE.notThis.points} />
         </Shell>
       </Section>
 
@@ -227,12 +193,13 @@ export default function Hire() {
       {/* ── 05 How it starts ────────────────────────────────────── */}
       <Section id="process" labelledBy="process-title">
         <Shell>
-          <ProcessBand
-            heading={<Lines as="h2" id="process-title" lines={accentLastLine(['Start with', 'the problem.'])} />}
+          <Head
+            id="process-title"
+            centre
+            lines={['Start with', 'the problem.']}
             lede="Tell me what is going wrong. We can choose the technology later."
-            photo="meeting"
-            steps={HIRE.process}
           />
+          <ProcessTabs steps={HIRE.process} />
         </Shell>
       </Section>
 
@@ -282,30 +249,29 @@ export default function Hire() {
       />
 
       {/* ── 09 Final CTA ────────────────────────────────────────── */}
-      <ClosingPerson
-        id="next"
-        pose="arms"
-        heading={<Lines as="h2" id="next-title" lines={accentLastLine(HIRE.finalHeadline)} />}
-      >
-        <p>
-          Tell me what is happening, what it costs you and what you have tried. A 30-minute call is
-          usually enough to see what to do next, even if that turns out to be nothing.
-        </p>
-        <div className="cp-acts">
-          <ContactButton>{HIRE.cta}</ContactButton>
-          <Btn href="/work/" variant="ghost">
-            See the work first
-          </Btn>
-        </div>
-        {/* The smaller first step, and the one audience this page does not serve. */}
-        <p>
-          Want to start with something smaller?{' '}
-          <InlineLink href="/ecommerce-audit/">Start with a technical audit</InlineLink>, which has a
-          fixed scope and gives you a written report. Do you work at an agency?{' '}
-          <InlineLink href="/agencies/">See the page for agencies</InlineLink>, which explains how I
-          work under your brand.
-        </p>
-      </ClosingPerson>
+      <Section id="next" labelledBy="next-title">
+        <Shell>
+          <AskForm heading={<Lines as="h2" id="next-title" lines={accentLast(HIRE.finalHeadline)} />}>
+            <p>
+              Tell me what is happening, what it costs you and what you have tried. A 30-minute call
+              is usually enough to see what to do next, even if that turns out to be nothing.
+            </p>
+          </AskForm>
+          {/* The smaller first step, and the one audience this page does not serve. */}
+          <div className="pf-boundary">
+            <p>
+              Want to start with something smaller?{' '}
+              <InlineLink href="/ecommerce-audit/">Start with a technical audit</InlineLink>, which
+              has a fixed scope and gives you a written report. Do you work at an agency?{' '}
+              <InlineLink href="/agencies/">See the page for agencies</InlineLink>, which explains
+              how I work under your brand.
+            </p>
+            <Btn href="/work/" variant="ghost">
+              See the work first
+            </Btn>
+          </div>
+        </Shell>
+      </Section>
     </Page>
   );
 }

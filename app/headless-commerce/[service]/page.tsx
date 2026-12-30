@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ServicePage } from '../../../components/platform/service-page';
 import { serviceMetadata, serviceParams, type ServiceRouteProps } from '../../../lib/platform-route';
 import { findService } from '../../../lib/platform-services';
+import '../../platform.css';
 
 /**
  * /headless-commerce/{service}/

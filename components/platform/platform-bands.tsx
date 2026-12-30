@@ -83,7 +83,14 @@ export function ProjectShowcase({ ids }: { ids: readonly string[] }) {
 }
 
 /** Pick the problem you have, read what can be done about it. */
-export function ProblemPicker({ problems }: { problems: Technology['problems'] }) {
+export function ProblemPicker({
+  problems,
+  photo,
+}: {
+  problems: readonly { symptom: string; body: string; opportunity?: string }[];
+  /** Stands beside a problem that has no answer of its own. */
+  photo?: HeroPhotoName;
+}) {
   return (
     <div className="pf-pick">
       <PhotoTabs
@@ -98,12 +105,25 @@ export function ProblemPicker({ problems }: { problems: Technology['problems'] }
                 <h3>{p.symptom}</h3>
                 <p>{p.body}</p>
               </div>
-              <div>
-                <span aria-hidden="true">
-                  <Check size={20} strokeWidth={3} />
-                </span>
-                <p>{p.opportunity}</p>
-              </div>
+              {p.opportunity ? (
+                <div>
+                  <span aria-hidden="true">
+                    <Check size={20} strokeWidth={3} />
+                  </span>
+                  <p>{p.opportunity}</p>
+                </div>
+              ) : photo ? (
+                <img
+                  src={`/assets/hero/${photo}-800.webp`}
+                  srcSet={`/assets/hero/${photo}-800.webp 800w, /assets/hero/${photo}-1600.webp 1600w`}
+                  sizes="(max-width: 899px) 92vw, 700px"
+                  alt=""
+                  width={800}
+                  height={450}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : null}
             </div>
           ),
         }))}
@@ -184,7 +204,11 @@ const STEP_PHOTOS: readonly HeroPhotoName[] = ['meeting', 'plan', 'code', 'desk'
 const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 
 /** The process on tabs: the step, a photograph, and the whole plan on a card. */
-export function ProcessTabs({ steps }: { steps: Technology['approach'] }) {
+export function ProcessTabs({
+  steps,
+}: {
+  steps: readonly { title: string; body: string; covers?: readonly string[] }[];
+}) {
   return (
     <div className="pf-steps">
       <PhotoTabs
@@ -200,14 +224,16 @@ export function ProcessTabs({ steps }: { steps: Technology['approach'] }) {
                 <div>
                   <h3>{sentence(s.title)}</h3>
                   <p>{s.body}</p>
-                  <ul>
-                    {s.covers.map((c) => (
-                      <li key={c}>
-                        <Check size={18} strokeWidth={2.6} aria-hidden="true" />
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
+                  {s.covers ? (
+                    <ul>
+                      {s.covers.map((c) => (
+                        <li key={c}>
+                          <Check size={18} strokeWidth={2.6} aria-hidden="true" />
+                          {c}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
                 <div className="pf-step-photo" aria-hidden="true">
                   <img

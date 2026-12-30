@@ -1,90 +1,33 @@
-import { Page, PageHero } from '../chrome/page';
+import { platformServiceSchema, type Crumb } from '../../lib/schema';
+import { serviceHref, servicesFor, type PlatformService } from '../../lib/platform-services';
+import { TECHNOLOGIES_BY_SLUG, techHref } from '../../lib/technology';
 import { TECH_PHOTOS, heroPhotoFor } from '../chrome/hero-photo';
 import { CapabilityTabs, PostCards } from '../chrome/bands';
-import {
-  AnswerPanel,
-  Compare,
-  FaqBand,
-  ReadNext,
-  StepRail,
-  WorkCards,
-} from '../chrome/home-sections';
+import { FaqBand, ReadNext } from '../chrome/home-sections';
 import { MarketsNote } from '../chrome/markets-note';
+import { Page } from '../chrome/page';
 import { ContactButton } from '../homepage/contact-button';
-import { Lines, Rise, type DisplayLine } from '../homepage/motion';
+import { Lines } from '../homepage/motion';
 import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
-import { serviceHref, type PlatformService } from '../../lib/platform-services';
-import { platformServiceSchema, type Crumb } from '../../lib/schema';
-import { TECHNOLOGIES_BY_SLUG, techHref } from '../../lib/technology';
+import { AnswerBand, Boundary, Head, ToneHero, WordCards, accentLast, halves } from './parts';
+import { AskForm, ProblemPicker, ProcessTabs, ProjectShowcase } from './platform-bands';
+import { platformServiceLook } from './service-looks';
 
 /**
- * A platform service page. One component, seven Magento pages today and the
- * Shopify, WooCommerce, WordPress and headless clusters on the same file later.
+ * A service under a platform, such as /magento/consulting/, in the platform's
+ * colour. The words come from lib/services/.
  *
- * ── Why the section order is what it is ─────────────────────────────────────
- *
- * The comparison, process, work cards and FAQ are the homepage's sections,
- * from components/chrome/home-sections.tsx. In order:
- *
- *   Hero, with the extractable definition beside it
- *   Problems against the scope that answers them
- *   Who it suits, and what this page is not
- *   Process, work (real builds only), outcomes, FAQ
- *   The ask, with related pages and articles
- *
- * The boundary has no equivalent on the technology pages and it matters most
- * here. Migration and upgrade are the same word to most buyers. A page that
- * does not say what it is not merges with its neighbour in a search engine's
- * eyes, so the boundary is visible copy carrying a real link.
- *
- * ── Ground and headings ─────────────────────────────────────────────────────
- *
- * Paper end to end, via `scope="yr-paper"` on `Page`, matching the technology
- * hub above it so moving from /magento/ to /magento/consulting/ does not change
- * ground mid-journey. Nothing here styles for a ground: colours come from
- * tokens, which is what lets the whole page invert from one prop.
- *
- * One H1, in the hero. Every section opens an H2, repeated items inside a
- * section are H3, and a named sub-part of one of those is an H4. No level is
- * skipped on any of the seven pages.
+ * The boundary is visible copy with a real link on purpose. Migration and
+ * upgrade are the same word to most buyers, and two pages that never say where
+ * one ends get treated as one page by a search engine.
  */
-
-/* Headlines land in the red on the last line, the same treatment the technology
-   pages use, applied here so the authored strings stay plain. */
-const accentLastLine = (lines: readonly string[]): readonly DisplayLine[] =>
-  lines.map((text, i) => (i === lines.length - 1 ? { text, accent: true } : text));
-
-const LABEL =
-  'm-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted';
-
-const BODY = 'font-manrope text-[17px] font-normal leading-[1.7] text-ink-secondary';
-
-function Head({
-  id,
-  lines,
-  lede,
-}: {
-  id: string;
-  lines: readonly string[];
-  lede?: string;
-}) {
-  return (
-    <>
-      <div className="mb-grid flex flex-wrap items-end justify-between gap-8">
-        <Lines as="h2" id={id} lines={accentLastLine(lines)} />
-        {lede ? (
-          <Rise delay={0.18}>
-            <p className={`m-0 max-w-[520px] ${BODY}`}>{lede}</p>
-          </Rise>
-        ) : null}
-      </div>
-    </>
-  );
-}
-
 export function ServicePage({ service }: { service: PlatformService }) {
   const platform = TECHNOLOGIES_BY_SLUG[service.platform];
   const path = serviceHref(service.platform, service.slug);
+  const look = platformServiceLook(
+    service.platform,
+    servicesFor(service.platform).findIndex((s) => s.slug === service.slug),
+  );
   /* The label mid-sentence: a product name keeps its capital, "headless" does not. */
   const name = service.label.replace(/^Headless/, 'headless');
 
@@ -95,139 +38,123 @@ export function ServicePage({ service }: { service: PlatformService }) {
   ];
 
   return (
-    <Page crumbs={crumbs} schema={platformServiceSchema(service, crumbs)} active="Expertise" scope="yr-paper">
-      {/* ── 01 Hero ─────────────────────────────────────────────── */}
-      <PageHero
-        photo={heroPhotoFor(service.slug, TECH_PHOTOS[service.platform])}
-        lines={accentLastLine(service.h1)}
-        lede={service.lede}
-        aside={<AnswerPanel {...service.quickAnswer} tags={service.capabilities.slice(0, 4).map((c) => c.group)} />}
-      >
+    <Page
+      crumbs={crumbs}
+      schema={platformServiceSchema(service, crumbs)}
+      active="Expertise"
+      scope={`yr-paper pf pf--${look.tone}`}
+      footerAsk={false}
+    >
+      <ToneHero lines={service.h1} lede={service.lede} photo={look.photo}>
         <ContactButton>{service.cta}</ContactButton>
         <Btn href="#approach" variant="ghost">
           How the work runs
         </Btn>
-      </PageHero>
+      </ToneHero>
 
-      {/* ── Problems against the scope that answers them ──────────── */}
-      <Compare
-        lines={['When you need', `${name}.`]}
-        before={service.problems.map((p) => ({ title: p.symptom, body: p.impact }))}
-        after={service.capabilities.map((c) => ({ title: c.group, body: c.items.join(' · ') }))}
-        afterTag="What the work covers"
-      />
+      <AnswerBand
+        lines={halves(service.quickAnswer.question)}
+        answer={service.quickAnswer.answer}
+        title="It suits"
+      >
+        {service.quickAnswer.bestFor.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </AnswerBand>
+
+      <Section id="problems" labelledBy="problems-title">
+        <Shell>
+          <Head
+            id="problems-title"
+            centre
+            lines={['When you need', `${name}.`]}
+            lede="Pick the one that sounds like yours."
+          />
+          <ProblemPicker
+            problems={service.problems.map((p) => ({ symptom: p.symptom, body: p.impact }))}
+            photo={heroPhotoFor(service.slug, TECH_PHOTOS[service.platform])}
+          />
+        </Shell>
+      </Section>
 
       <Section id="scope" labelledBy="scope-title">
         <Shell>
-          <Head id="scope-title" lines={['What the work', 'covers.']} />
+          <Head id="scope-title" centre lines={['What the work', 'covers.']} />
           <CapabilityTabs name={service.label} groups={service.capabilities} />
+          {service.boundary ? <Boundary {...service.boundary} /> : null}
         </Shell>
       </Section>
 
-      {/* ── Who it suits, and what this page is not ─────────────────
-          The boundary is rendered because two adjacent service pages that never
-          say where one ends get treated as one page by a search engine. */}
-      <Section id="fit" labelledBy="fit-title">
+      <Section id="approach" labelledBy="approach-title">
         <Shell>
-          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.25fr]">
-            <Lines as="h2" id="fit-title" lines={['Who this', { text: 'suits.', accent: true }]} />
-            <div>
-              <ul className="m-0 list-none border-t border-line p-0">
-                {service.quickAnswer.bestFor.map((b) => (
-                  <li key={b} className={`border-b border-line py-4 ${BODY}`}>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              {service.boundary ? (
-                <div className="mt-10 max-w-[62ch] border-l-2 border-accent/40 pl-6">
-                  <p className="m-0 font-body text-[16px] leading-[1.7] text-ink-secondary">
-                    {service.boundary.body}
-                  </p>
-                  <p className="m-0 mt-4">
-                    <InlineLink href={service.boundary.href}>{service.boundary.label}</InlineLink>
-                  </p>
-                </div>
-              ) : null}
-            </div>
-          </div>
+          <Head
+            id="approach-title"
+            centre
+            lines={['How I handle', `${name}.`]}
+            lede="You deal with me at every step. If a step shows the work is not worth doing, I tell you then."
+          />
+          <ProcessTabs steps={service.approach} />
         </Shell>
       </Section>
 
-      {/* ── Process, on the homepage's rail ───────────────────────── */}
-      <StepRail lines={['How I handle', `${name}.`]} steps={service.approach} />
-
-      {/* ── Related builds ────────────────────────────────────────── */}
-      <WorkCards ids={service.cases} note={service.casesNote} />
-
-      {/* ── 08 Outcomes ─────────────────────────────────────────────
-          A figure appears only when it is in the verified record, and it always
-          carries the context saying where it came from. The closing note is not
-          a disclaimer; it is the section refusing to over-claim. */}
-      <Section id="outcomes" labelledBy="outcomes-title" className="theme-band yr-night">
+      <Section id="outcomes" labelledBy="outcomes-title" className="theme-band pf-deep">
         <Shell>
-          <Head id="outcomes-title" lines={['What changes,', 'and what does not.']} />
-          <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-2">
-            {service.outcomes.map((o, i) => (
-              <li key={o.label} className="bg-[var(--bg)]">
-                <Rise
-                  delay={Math.min(i, 3) * 0.07}
-                  className="flex h-full flex-col p-6 sm:p-8 lg:p-10"
-                >
-                  {o.metric ? (
-                    <p className="m-0 font-manrope text-[clamp(26px,3vw,42px)] font-semibold leading-[1.05] tracking-[-0.03em] text-accent-bright">
-                      {o.metric}
-                    </p>
-                  ) : null}
-                  <h3
-                    className={`m-0 font-manrope text-h4 font-semibold leading-[1.25] tracking-[-0.02em] ${
-                      o.metric ? 'mt-5' : ''
-                    }`}
-                  >
-                    {o.label}
-                  </h3>
-                  <p className={`m-0 mt-4 max-w-[52ch] ${BODY}`}>{o.body}</p>
-                  {o.context ? (
-                    <div className="mt-auto pt-6">
-                      <p className={`${LABEL} mb-2 block`}>Where this came from</p>
-                      <p className="m-0 font-manrope text-[14px] font-normal leading-[1.6] text-ink-secondary">
-                        {o.context}
-                      </p>
-                    </div>
-                  ) : null}
-                </Rise>
-              </li>
-            ))}
-          </ul>
-          <Rise delay={0.28} className="mt-tail border-t border-line pt-8">
-            <p className={`m-0 max-w-[60ch] ${BODY}`}>{service.outcomesNote}</p>
-          </Rise>
+          <Head id="outcomes-title" lines={['What changes,', 'and what does not.']}>
+            <ContactButton>{service.cta}</ContactButton>
+          </Head>
+          <WordCards
+            items={service.outcomes.map((o) => ({
+              title: o.label,
+              body: o.body,
+              metric: o.metric,
+              context: o.context,
+            }))}
+          />
+          <p className="pf-note">{service.outcomesNote}</p>
         </Shell>
       </Section>
 
-      {/* ── FAQ ───────────────────────────────────────────────────── */}
+      {service.cases.length ? (
+        <Section id="work" labelledBy="work-title">
+          <Shell>
+            <Head id="work-title" lines={['Related', 'work.']} lede={service.casesNote}>
+              <Btn href="/work/" variant="ghost">
+                All case studies
+              </Btn>
+            </Head>
+            <ProjectShowcase ids={service.cases} />
+          </Shell>
+        </Section>
+      ) : null}
+
       <FaqBand about={name} faqs={service.faqs} />
 
-      {/* ── The ask, with the next places to read beside it ───────── */}
+      <Section id="start" labelledBy="start-title">
+        <Shell>
+          <AskForm
+            heading={<Lines as="h2" id="start-title" lines={accentLast(service.finalHeadline)} />}
+          >
+            <p>
+              Tell me what is happening and what you already run. We work out together whether this
+              is the right piece of work, and if you do not need the project I will say so.
+            </p>
+          </AskForm>
+        </Shell>
+      </Section>
+
       <Section id="next" labelledBy="next-title">
         <Shell>
-          <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
+          <Head id="next-title" lines={['More on', 'this subject.']}>
+            <Btn href={techHref(service.platform)} variant="ghost">
+              {platform.label} overview
+            </Btn>
+          </Head>
+          <div className="pf-next">
             <div>
-              <Lines as="h2" id="next-title" lines={accentLastLine(service.finalHeadline)} />
-              <p className={`m-0 mt-6 max-w-[52ch] ${BODY}`}>
-                Tell me what is happening and what you already run. We work out together whether
-                this is the right piece of work, and if you do not need the project I will say so.
-              </p>
-              <p className={`m-0 mt-5 max-w-[52ch] ${BODY}`}>
+              <p>
                 If you want the current state checked and written down first, start with an{' '}
                 <InlineLink href="/ecommerce-audit/">eCommerce technical audit</InlineLink>.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
-                <ContactButton>{service.cta}</ContactButton>
-                <Btn href={techHref(service.platform)} variant="ghost">
-                  {platform.label} overview
-                </Btn>
-              </div>
               <MarketsNote />
             </div>
             <ReadNext links={service.related} />

@@ -1,8 +1,6 @@
-import { ClosingPerson } from '../../components/chrome/closing-person';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { HeroCard } from '../../components/chrome/hero-brief';
-import { Page, PageHero } from '../../components/chrome/page';
+import { Page } from '../../components/chrome/page';
 import { CapabilityAreas } from '../../components/relocated';
 import { Check } from 'lucide-react';
 import { ServicePanel, SubjectIcon } from '../../components/chrome/bands';
@@ -11,12 +9,15 @@ import { FaqBand } from '../../components/chrome/home-sections';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines, Rise } from '../../components/homepage/motion';
 import { Btn, Section, Shell, Tag } from '../../components/homepage/primitives';
+import { AnswerBand, ToneHero, accentLast } from '../../components/platform/parts';
+import { AskForm } from '../../components/platform/platform-bands';
 import { servicesHubSchema, type Crumb } from '../../lib/schema';
 import { SERVICE_COUNT_WORD_CAP, SERVICE_PAGE_GROUPS, servicePageHref } from '../../lib/service-pages';
 import { ALL_TECH_LINKS, SERVICES } from '../../lib/services-hub';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
 import { TECHNOLOGIES_BY_SLUG } from '../../lib/technology';
 import '../home.css';
+import '../platform.css';
 
 /**
  * /services/
@@ -76,32 +77,29 @@ const GROUP_PHOTOS = ['arcade', 'cables', 'compass', 'code'] as const;
 
 export default function Services() {
   return (
-    <Page crumbs={crumbs} schema={servicesHubSchema(crumbs)} active="Services" footerAsk={false}>
-      <PageHero
-        photo="bridge"
-        aside={
-          <HeroCard title="Four kinds of work" rows={SERVICES.groups.map((g) => ({ label: g.name, value: null }))} />
-        }
- lines={SERVICES.h1} lede={SERVICES.lede}>
+    <Page
+      crumbs={crumbs}
+      schema={servicesHubSchema(crumbs)}
+      active="Services"
+      scope="yr-paper pf pf--graphite"
+      footerAsk={false}
+    >
+      <ToneHero lines={SERVICES.h1} lede={SERVICES.lede} photo="olive">
         <ContactButton variant="primary">{SERVICES.cta}</ContactButton>
         <Btn href="/pricing/" variant="ghost">
           How engagements work
         </Btn>
-      </PageHero>
+      </ToneHero>
 
-      {/* ── 02 Direct answer ──────────────────────────────────────── */}
-      <Section id="everything" labelledBy="everything-title">
-        <Shell>
-          <div className="grid gap-x-12 gap-y-item lg:grid-cols-[1fr_1.4fr]">
-            <Lines as="h2" id="everything-title" lines={['Everything,', 'in one answer.']} />
-            <Rise delay={0.12}>
-              <p className="m-0 max-w-[60ch] font-manrope text-[18px] font-normal leading-[1.7] text-ink-secondary">
-                {SERVICES.quickAnswer.answer}
-              </p>
-            </Rise>
-          </div>
-        </Shell>
-      </Section>
+      <AnswerBand
+        lines={['Everything,', 'in one answer.']}
+        answer={SERVICES.quickAnswer.answer}
+        title="Four kinds of work"
+      >
+        {SERVICES.groups.map((g) => (
+          <li key={g.name}>{g.name}</li>
+        ))}
+      </AnswerBand>
 
       {/* ── 03 The service pages ──────────────────────────────────
           Above the four groups, because this is what a reader opening
@@ -267,15 +265,15 @@ export default function Services() {
       <FaqBand about="my services" faqs={SERVICES.faqs} />
 
       {/* ── 07 CTA ───────────────────────────────────────────────── */}
-      <ClosingPerson pose="stand" id="start" heading={<Lines as="h2" id="start-title" lines={SERVICES.finalHeadline} />}>
-        <p>Tell me what is going wrong. I will tell you which service fits in my first reply.</p>
-        <div className="cp-acts">
-          <ContactButton variant="primary">{SERVICES.cta}</ContactButton>
-          <Btn href="/work/" variant="ghost">
-            See the case studies
-          </Btn>
-        </div>
-      </ClosingPerson>
+      <Section id="start" labelledBy="start-title">
+        <Shell>
+          <AskForm
+            heading={<Lines as="h2" id="start-title" lines={accentLast(SERVICES.finalHeadline)} />}
+          >
+            <p>Tell me what is going wrong. I will tell you which service fits in my first reply.</p>
+          </AskForm>
+        </Shell>
+      </Section>
     </Page>
   );
 }

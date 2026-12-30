@@ -35,3 +35,11 @@ headless teal, Next.js graphite, Mixpanel indigo, AI commerce royal blue, AI
 search bronze, AI automation steel, digital transformation cocoa. A page's
 colour, portraits, example screens and drawings are one entry in
 `components/platform/looks.ts`; its palette is one block in `app/platform.css`.
+
+**Service and hire pages (2026-12-30)**
+
+The services under a platform take the platform's colour. The `/services/` pages
+take the colour of their subject, set in `components/platform/service-looks.ts`.
+`/services/` is graphite and `/hire/` is blue. They have no example screens; the
+problem picker shows a photograph instead. The shared pieces are in
+`components/platform/parts.tsx`.
