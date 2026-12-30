@@ -10,40 +10,14 @@
 }
 
 .hp-me-photo {
-  position: relative;
-  display: flex;
-  overflow: hidden;
-  align-items: flex-end;
-  justify-content: center;
   margin: 0;
-  padding-top: 40px;
-  border-radius: 28px;
-  background: radial-gradient(90% 80% at 50% 30%, #d9cfc4, #a4988b 70%, #887c70);
 }
 
 .hp-me-photo img {
   display: block;
   width: 100%;
-  max-width: 560px;
   height: auto;
-}
-
-.hp-me-photo figcaption {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  padding: 12px 18px;
-  border-radius: 14px;
-  background: #ffffff;
-  color: #55555e;
-  font-size: 15px;
-  line-height: 1.4;
-}
-
-.hp-me-photo b {
-  display: block;
-  color: #101113;
-  font-size: 17px;
+  border-radius: 28px;
 }
 
 .mh-home .hp-me-say .mh-h2 {
@@ -330,51 +304,33 @@
 
 /* ── The person, beside a list or a form ────────────────────── */
 .hp-ask {
-  position: relative;
-  display: flex;
   overflow: hidden;
-  min-height: 190px;
-  align-items: center;
-  margin-top: 32px;
-  padding: 24px 46% 24px 24px;
+  margin-top: 28px;
   border-radius: 22px;
-  background: radial-gradient(80% 120% at 85% 40%, #c9beb2, #8d8175);
+  background: #101113;
 }
 
 .hp-ask img {
-  position: absolute;
-  top: 12px;
-  right: 0;
-  width: 46%;
-  max-width: 230px;
+  display: block;
+  width: 100%;
   height: auto;
 }
 
-.hp-ask p {
-  position: relative;
-  margin: 0;
-  color: #101113;
-  font-size: 16px;
+.hp-ask > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px 22px;
 }
 
 .hp-ask b {
-  display: block;
+  color: #ffffff;
   font-size: 21px;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.025em;
-}
-
-.hp-ask a {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 7px;
-  margin-top: 8px;
-  color: #101113;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 @media (width >= 600px) {

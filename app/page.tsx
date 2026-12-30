@@ -15,7 +15,6 @@ import {
   Technology,
 } from '../components/homepage-sections/sections';
 import { Answers, Stores, Story } from '../components/homepage-sections/personal';
-import { World } from '../components/chrome/world';
 import { FinalCta } from '../components/homepage-sections/closing';
 import { JsonLd } from '../components/json-ld';
 import { brandHomeSchema, HOME_DESCRIPTION } from '../lib/schema-brand';
@@ -121,7 +120,7 @@ export const metadata: Metadata = {
  *
  *    Hero, Clients, Story, Problems, Services, Stores, Work, Process,
  *    Answers, Technology, Reviews (empty until a quote is approved), FAQ,
- *    Notes, Closing band, World.
+ *    Notes, Closing band.
  *
  * ── THE GROUND ───────────────────────────────────────────────────────────
  *
@@ -210,7 +209,6 @@ export default function Home() {
           <Faq />
           <Notes />
           <FinalCta />
-          <World />
         </main>
 
         {/* No ask in the footer here: `FinalCta` above it is the ask, and

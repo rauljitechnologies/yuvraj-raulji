@@ -96,7 +96,7 @@
   margin-top: 30px;
 }
 
-/* Yuvraj on the right, with the store screens standing in front. */
+/* Words on the left, Yuvraj on the right. */
 .pf-open {
   display: grid;
   gap: 36px;
@@ -117,64 +117,30 @@
   object-position: 50% 0;
 }
 
-.pf-me figcaption {
-  position: absolute;
-  top: 46%;
-  left: -56px;
-  padding: 14px 20px;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 24px 48px -18px rgb(0 0 0 / 55%);
-  color: #3a4540;
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.pf-me b {
-  display: block;
-  color: #101815;
-  font-size: 17px;
-  font-weight: 600;
-}
-
 .pf .ss {
-  position: relative;
-  z-index: 1;
+  margin-top: clamp(40px, 5vw, 72px);
 }
 
 @media (width >= 900px) {
   .pf-open {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    align-items: center;
     gap: 72px;
-  }
-
-  .pf-open > div {
-    padding: 28px 0 178px;
+    padding-bottom: 72px;
   }
 
   .pf-me {
-    height: 600px;
-  }
-
-  .pf .ss {
-    margin-top: -150px;
-  }
-
-  .pf .ss .mh-tabs[data-look='line'] {
-    width: fit-content;
-    margin-top: 0;
+    height: clamp(480px, calc(100svh - 300px), 640px);
   }
 }
 
 @media (width < 900px) {
-  .pf-me {
-    height: min(96vw, 460px);
+  .pf-open {
+    padding-bottom: 36px;
   }
 
-  .pf-me figcaption {
-    top: auto;
-    bottom: 16px;
-    left: 16px;
+  .pf-me {
+    height: min(100vw, 520px);
   }
 }
 
@@ -220,6 +186,7 @@
 }
 
 .yr-page main .ss .ss-says {
+  text-align: center;
   margin: 14px 0 0;
   color: #d5e5dd;
   font-size: 15px;

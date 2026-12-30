@@ -102,13 +102,8 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: 'green' }
                 fetchPriority="high"
                 decoding="async"
               />
-              <figcaption>
-                <b>You talk to me directly</b>
-                The first conversation is free
-              </figcaption>
             </figure>
           </div>
-          <StoreStage />
         </Shell>
         <HeroStrip />
       </section>
@@ -129,6 +124,7 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: 'green' }
               </ul>
             </div>
           </div>
+          <StoreStage />
         </Shell>
       </Section>
 

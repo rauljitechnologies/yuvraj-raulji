@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CONTACT } from '../../lib/homepage';
-import { LOCATION, NAME, ROLE_TITLE } from '../../lib/identity';
+import { NAME, ROLE_TITLE } from '../../lib/identity';
 import { Photo, type PhotoName } from '../chrome/person';
 
 /**
@@ -45,19 +45,15 @@ export function Story() {
         <div className="hp-me">
           <figure className="hp-me-photo">
             <img
-              src="/assets/home/yr-cut-seated-900.webp"
-              srcSet="/assets/home/yr-cut-seated-480.webp 458w, /assets/home/yr-cut-seated-900.webp 858w"
-              sizes="(max-width: 900px) 92vw, 600px"
-              alt={`${NAME}, ${ROLE_TITLE}, seated, in a dark suit`}
-              width={858}
-              height={1239}
+              src="/assets/home/me/office-928.webp"
+              srcSet="/assets/home/me/office-560.webp 560w, /assets/home/me/office-928.webp 928w"
+              sizes="(max-width: 900px) 92vw, 640px"
+              alt={`${NAME}, ${ROLE_TITLE}`}
+              width={928}
+              height={1000}
               loading="lazy"
               decoding="async"
             />
-            <figcaption>
-              <b>{NAME}</b>
-              {LOCATION}
-            </figcaption>
           </figure>
           <div className="hp-me-say">
             <h2 id="ab-h" className="mh-h2">
@@ -247,25 +243,25 @@ export function Answers() {
   );
 }
 
-/** A small card that offers the person instead of the page. */
+/** Yuvraj at his desk, with a button that opens WhatsApp. */
 export function AskMe({ line }: { line: string }) {
   return (
     <div className="hp-ask">
       <img
-        src="/assets/home/yr-cut-front-480.webp"
-        alt=""
-        width={480}
-        height={639}
+        src="/assets/home/me/desk-630.webp"
+        alt={NAME}
+        width={630}
+        height={445}
         loading="lazy"
         decoding="async"
       />
-      <p>
+      <div>
         <b>{line}</b>
-        <a href={CONTACT.whatsapp} target="_blank" rel="noopener">
+        <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="mh-btn">
           WhatsApp me
-          <ArrowRight size={16} aria-hidden="true" />
+          <ArrowRight size={17} aria-hidden="true" />
         </a>
-      </p>
+      </div>
     </div>
   );
 }
