@@ -15,6 +15,42 @@
   --pf-lift: #7fd6ad;
   --pf-lift-rgb: 127 214 173;
   --pf-tint: #e3f0e6;
+  --pf-tint-dark: #17302a;
+  --pf-wash: #e3f0e6;
+  --pf-deep-rgb: 6 53 42;
+  --pf-lime-rgb: 185 227 106;
+  --pf-glow: #14745a;
+  --pf-warm: #3f8a4e;
+  --pf-mid: #0f6148;
+  --pf-pale: #dff0c0;
+  --pf-soft: #d5e5dd;
+  --pf-on: #10231b;
+  --pf-studio-a: #f4f6f1;
+  --pf-studio-b: #e2e8df;
+}
+
+.pf--orange {
+  --pf: #b43a0b;
+  --pf-deep: #2a160b;
+  --pf-line: rgb(255 255 255 / 18%);
+  --pf-lime: #ffe0c4;
+  --pf-ink: #a63409;
+  --pf-ink-rgb: 166 52 9;
+  --pf-lift: #ffb38a;
+  --pf-lift-rgb: 255 179 138;
+  --pf-tint: #fbe9de;
+  --pf-tint-dark: #33201a;
+  --pf-wash: #fdeee4;
+  --pf-deep-rgb: 42 22 11;
+  --pf-lime-rgb: 255 224 196;
+  --pf-glow: #c0400c;
+  --pf-warm: #d9601f;
+  --pf-mid: #9a300a;
+  --pf-pale: #fff1e6;
+  --pf-soft: #fff1e8;
+  --pf-on: #2a160b;
+  --pf-studio-a: #f8f5f1;
+  --pf-studio-b: #eae2da;
 }
 
 .yr-page main.pf {
@@ -27,18 +63,18 @@
   --accent-bright: var(--pf-lift);
   --accent-rgb: var(--pf-lift-rgb);
   --accent-bright-rgb: var(--pf-lift-rgb);
-  --pf-tint: #17302a;
+  --pf-tint: var(--pf-tint-dark);
 }
 
 .yr-page main.pf > .theme-band,
 .yr-page main.pf .pf-ask-say {
   --accent-bright: var(--pf-lime);
-  --accent-bright-rgb: 185 227 106;
+  --accent-bright-rgb: var(--pf-lime-rgb);
   --border: var(--pf-line);
   --border-strong: rgb(255 255 255 / 34%);
   --surface: rgb(255 255 255 / 8%);
   --text: #ffffff;
-  --text-secondary: #d5e5dd;
+  --text-secondary: var(--pf-soft);
 }
 
 .yr-page main.pf > .pf-deep {
@@ -51,7 +87,7 @@
   padding-block: 132px 0;
   background:
     radial-gradient(rgb(255 255 255 / 9%) 1px, transparent 1.4px) 0 0 / 16px 16px,
-    radial-gradient(60% 50% at 50% 62%, #14745a, transparent),
+    radial-gradient(60% 50% at 50% 62%, var(--pf-glow), transparent),
     var(--pf);
   color: var(--text);
 }
@@ -155,6 +191,15 @@
   color: var(--pf-lime);
 }
 
+/* Crimson does not show on orange, so the main button there is white. */
+.pf--orange .pf-hero .pf-acts > :first-child :is(a, button),
+.pf--orange .pf-hero .pf-acts > :is(a, button):first-child {
+  border-color: #ffffff;
+  background: #ffffff;
+  box-shadow: none;
+  color: var(--pf-ink);
+}
+
 /* ── Tabs, as words over a line ─────────────────────────────── */
 .mh-tabs[data-look='line'] {
   display: flex;
@@ -171,7 +216,7 @@
   border-bottom: 3px solid rgb(255 255 255 / 26%);
   border-radius: 0;
   background: none;
-  color: #d5e5dd;
+  color: var(--pf-soft);
   font-size: 16px;
 }
 
@@ -188,7 +233,7 @@
 .yr-page main .ss .ss-says {
   text-align: center;
   margin: 14px 0 0;
-  color: #d5e5dd;
+  color: var(--pf-soft);
   font-size: 15px;
 }
 
@@ -199,7 +244,7 @@
 .ss-stage {
   --paper: #f6f3ec;
   --line: #dcd7cb;
-  --leaf: #0a4d3a;
+  --leaf: var(--pf);
 
   position: relative;
   max-width: 1280px;
@@ -500,7 +545,7 @@
 
 .ss-pay svg {
   flex: none;
-  color: #0b6a4d;
+  color: var(--pf-ink);
 }
 
 .ss-order {
@@ -626,7 +671,7 @@
   border-radius: 28px;
   background:
     radial-gradient(rgb(255 255 255 / 12%) 1px, transparent 1.4px) 0 0 / 14px 14px,
-    linear-gradient(150deg, #3f8a4e, #0f6148);
+    linear-gradient(150deg, var(--pf-warm), var(--pf-mid));
 }
 
 .pf .mh-tabs[data-look='pills'] {
@@ -709,8 +754,8 @@
 .pf-chips li {
   padding: 7px 14px;
   border-radius: 999px;
-  background: #e3f0e6;
-  color: #0a4d3a;
+  background: var(--pf-wash);
+  color: var(--pf);
   font-size: 15px;
   font-weight: 600;
 }
@@ -721,7 +766,7 @@
   align-items: center;
   gap: 10px;
   margin-top: 22px;
-  color: #0b6a4d;
+  color: var(--pf-ink);
   font-size: 17px;
   font-weight: 600;
 }
@@ -784,7 +829,7 @@
   max-width: 1160px;
   margin-inline: auto;
   border-radius: 26px;
-  box-shadow: 0 30px 60px -34px rgb(6 53 42 / 45%);
+  box-shadow: 0 30px 60px -34px rgb(var(--pf-deep-rgb) / 45%);
 }
 
 .pf-answer > div {
@@ -793,7 +838,7 @@
 
 .pf-answer > div:first-child {
   background: var(--pf-lime);
-  color: #10231b;
+  color: var(--pf-on);
 }
 
 .pf-answer > div:last-child {
@@ -803,7 +848,7 @@
 
 .yr-page main .pf-answer h3 {
   margin: 0;
-  color: #10231b;
+  color: var(--pf-on);
   font-size: clamp(26px, 2.5vw, 38px);
   font-weight: 600;
   line-height: 1.12;
@@ -828,7 +873,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--pf-lime);
-  color: #10231b;
+  color: var(--pf-on);
 }
 
 /* ── What changes ───────────────────────────────────────────── */
@@ -855,11 +900,11 @@
   align-items: center;
   padding: 18px;
   border-radius: 16px;
-  background: linear-gradient(160deg, #0f6148, #0a4d3a);
+  background: linear-gradient(160deg, var(--pf-mid), var(--pf));
 }
 
 .pf-out > li:nth-child(even) > div {
-  background: linear-gradient(160deg, #dff0c0, #b9e36a);
+  background: linear-gradient(160deg, var(--pf-pale), var(--pf-lime));
 }
 
 .yr-page main .pf-out > li > :is(h3, p) {
@@ -876,6 +921,11 @@
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
+}
+
+.yr-page main .pf-out > li > p + p {
+  padding-top: 12px;
+  border-top: 1px solid var(--pf-line);
 }
 
 .pf-ui {
@@ -904,12 +954,12 @@
 
 .pf-ui svg {
   flex: none;
-  color: #0b6a4d;
+  color: var(--pf-ink);
 }
 
 .yr-page main .pf-ui p[data-on='true'] {
-  outline: 2px solid #0b6a4d;
-  background: #e3f0e6;
+  outline: 2px solid var(--pf-ink);
+  background: var(--pf-wash);
 }
 
 .yr-page main .pf-ui p[data-off='true'] {
@@ -938,7 +988,7 @@
 .pf-ui em {
   padding: 12px;
   border-radius: 10px;
-  background: #0a4d3a;
+  background: var(--pf);
   color: #ffffff;
   font-size: 15px;
   font-style: normal;
@@ -960,7 +1010,7 @@
 }
 
 .pf .bd-hub {
-  background: radial-gradient(50% 60% at 50% 50%, #17805f, transparent), var(--pf-deep);
+  background: radial-gradient(50% 60% at 50% 50%, var(--pf-glow), transparent), var(--pf-deep);
 }
 
 .pf .bd-hub path {
@@ -969,8 +1019,8 @@
 
 .pf .bd-hub b {
   background: var(--pf-lime);
-  box-shadow: 0 0 0 8px rgb(185 227 106 / 22%);
-  color: #10231b;
+  box-shadow: 0 0 0 8px rgb(var(--pf-lime-rgb) / 22%);
+  color: var(--pf-on);
 }
 
 .pf .bd-fit > .bd-dark {
@@ -978,7 +1028,7 @@
 }
 
 .pf .bd-fit .bd-dark li {
-  color: #e6f1eb;
+  color: var(--pf-soft);
 }
 
 .pf .bd-fit .bd-dark .bd-checks svg {
@@ -991,11 +1041,11 @@
 
 .pf .bd-plates span:nth-child(3n + 1) {
   background: var(--pf-lime);
-  color: #10231b;
+  color: var(--pf-on);
 }
 
 .pf .bd-plates span:nth-child(3n) {
-  background: #17805f;
+  background: var(--pf-glow);
 }
 
 /* ── The process ────────────────────────────────────────────── */
@@ -1039,7 +1089,7 @@
   flex-direction: column;
   padding: clamp(24px, 2.8vw, 42px);
   background: var(--pf);
-  color: #e6f1eb;
+  color: var(--pf-soft);
 }
 
 .yr-page main .pf-step h3 {
@@ -1122,7 +1172,7 @@
 
 .yr-page main .pf-step-photo p[data-state='now'] {
   background: var(--pf-lime);
-  color: #10231b;
+  color: var(--pf-on);
   font-weight: 600;
 }
 
@@ -1167,7 +1217,7 @@
 }
 
 .pf-hire .yr-studio {
-  background: linear-gradient(160deg, #dcefc3, #b5d8b9 70%);
+  background: linear-gradient(160deg, var(--pf-studio-a), var(--pf-studio-b) 70%);
 }
 
 .yr-page main .pf-hire > div > p {
@@ -1188,14 +1238,14 @@
   overflow: hidden;
   border-radius: 30px;
   background: var(--surface-elevated);
-  box-shadow: 0 40px 80px -44px rgb(6 53 42 / 55%);
+  box-shadow: 0 40px 80px -44px rgb(var(--pf-deep-rgb) / 55%);
 }
 
 .yr-page main.pf .pf-ask-say {
   display: flex;
   flex-direction: column;
   padding: clamp(28px, 3.4vw, 52px) clamp(24px, 3.4vw, 52px) 0;
-  background: radial-gradient(70% 50% at 50% 92%, #17805f, transparent), var(--pf);
+  background: radial-gradient(70% 50% at 50% 92%, var(--pf-glow), transparent), var(--pf);
   color: #ffffff;
 }
 

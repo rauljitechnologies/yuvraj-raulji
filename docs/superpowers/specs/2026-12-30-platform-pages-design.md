@@ -10,12 +10,14 @@ loses the feel of a page with its own colour.
 
 **The page**
 
-- Headline on the platform's own colour beside Yuvraj's photograph, with store screens and a phone
-  below it on tabs.
+- Headline on the platform's own colour beside one clear photograph of Yuvraj,
+  with nothing on top of the photograph. Example store screens sit in the
+  section below, on tabs.
 - Projects on tabs, problems as a picker, four drawn interface cards, the
   process on tabs over photographs, and the enquiry form on the page itself
   beside Yuvraj's portrait.
-- Each platform has a colour: green for Shopify. Buttons, header and footer stay
+- Each platform has a colour: green for Shopify, orange for Magento.
+  On orange the hero's main button is white, because crimson does not show there. Other buttons, header and footer stay
   crimson.
 
 **Limits**

@@ -3,79 +3,90 @@ import type { ReactNode } from 'react';
 import { PhotoTabs } from '../homepage-sections/photo-tabs';
 
 /**
- * The screens under a platform page's headline: one example store, four pages
- * of it, on a desktop and a phone.
+ * An example store on a platform page: four pages of it, on a desktop and a
+ * phone. The Magento one is in trade-shop.tsx.
  *
- * The store is drawn for this page and is not a client's. The line under the
+ * The stores are drawn for these pages and are not a client's. The line under the
  * tabs says so, and the screens are hidden from assistive technology.
  */
 
-const PRODUCTS = [
+export type Product = { key: string; name: string; note?: string; price?: string };
+
+export type Shop = {
+  menu: readonly string[];
+  /** The two screens that stand behind, on every tab. */
+  left: { title: string; body: ReactNode };
+  right: { title: string; body: ReactNode };
+  scenes: readonly { key: string; tab: string; says: string; main: ReactNode; phone: ReactNode }[];
+};
+
+const PRODUCTS: readonly Product[] = [
   { key: 'monstera', name: 'Monstera', note: 'Bright, indirect light', price: '$48' },
   { key: 'snake', name: 'Snake plant', note: 'Low light, little water', price: '$36' },
   { key: 'fern', name: 'Trailing pothos', note: 'For a high shelf', price: '$22' },
   { key: 'shelf', name: 'Jade in terracotta', note: 'For a sunny desk', price: '$18' },
-] as const;
+];
 
 const photo = (key: string) => `/assets/platform/store-${key}-360.webp`;
 
-function Pic({ name, eager }: { name: string; eager?: boolean }) {
+export function Pic({ name }: { name: string }) {
   return (
     <img
       src={photo(name)}
       alt=""
       width={360}
       height={450}
-      loading={eager ? undefined : 'lazy'}
+      loading="lazy"
       decoding="async"
     />
   );
 }
 
-function Room({ eager }: { eager?: boolean }) {
+export function Room({ name }: { name: string }) {
   return (
     <img
       className="ss-room"
-      src="/assets/platform/store-room-1280.webp"
-      srcSet="/assets/platform/store-room-640.webp 640w, /assets/platform/store-room-1280.webp 1280w"
+      src={`/assets/platform/store-${name}-1280.webp`}
+      srcSet={`/assets/platform/store-${name}-640.webp 640w, /assets/platform/store-${name}-1280.webp 1280w`}
       sizes="(max-width: 767px) 92vw, 820px"
       alt=""
       width={1280}
       height={920}
-      loading={eager ? undefined : 'lazy'}
+      loading="lazy"
       decoding="async"
     />
   );
 }
 
-function Bar({ small }: { small?: boolean }) {
+/** The top of a page. Without a menu it is the phone's. */
+export function Bar({ menu }: { menu?: readonly string[] }) {
   return (
     <div className="ss-bar">
-      {small ? null : (
+      {menu ? (
         <span>
-          <i>Plants</i>
-          <i>Pots</i>
-          <i>Care</i>
+          {menu.map((m) => (
+            <i key={m}>{m}</i>
+          ))}
         </span>
-      )}
+      ) : null}
       <b>Your Store</b>
       <span>
-        {small ? null : <Search size={15} />}
+        {menu ? <Search size={15} /> : null}
         <ShoppingBag size={15} />
       </span>
     </div>
   );
 }
 
-function Grid({ eager }: { eager?: boolean }) {
+export function Grid({ products }: { products: readonly Product[] }) {
   return (
     <div className="ss-grid">
-      {PRODUCTS.map((p) => (
+      {products.map((p) => (
         <div key={p.key}>
-          <Pic name={p.key} eager={eager} />
+          <Pic name={p.key} />
           <p>
             <b>{p.name}</b>
-            <span>{p.price}</span>
+            {p.price ? <span>{p.price}</span> : null}
           </p>
         </div>
       ))}
@@ -83,32 +94,35 @@ function Grid({ eager }: { eager?: boolean }) {
   );
 }
 
-function CheckoutRows() {
+export function Rows({ rows, action }: { rows: readonly string[]; action: string }) {
   return (
     <div className="ss-pay">
-      {['Contact', 'Delivery', 'Payment'].map((row) => (
+      {rows.map((row) => (
         <p key={row}>
           <Check size={14} strokeWidth={3} />
           {row}
         </p>
       ))}
-      <em>Pay $84</em>
+      <em>{action}</em>
     </div>
   );
 }
 
-function Stage({ main, phone, eager }: { main: ReactNode; phone: ReactNode; eager?: boolean }) {
+const MENU = ['Plants', 'Pots', 'Care'];
+const checkout = <Rows rows={['Contact', 'Delivery', 'Payment']} action="Pay $84" />;
+
+function Stage({ shop, main, phone }: { shop: Shop; main: ReactNode; phone: ReactNode }) {
   return (
     <div className="ss-stage" aria-hidden="true">
       <div className="ss-side ss-side--l">
-        <Bar />
-        <p className="ss-h">All plants</p>
-        <Grid eager={eager} />
+        <Bar menu={shop.menu} />
+        <p className="ss-h">{shop.left.title}</p>
+        {shop.left.body}
       </div>
       <div className="ss-side ss-side--r">
-        <Bar small />
-        <p className="ss-h">Checkout</p>
-        <CheckoutRows />
+        <Bar />
+        <p className="ss-h">{shop.right.title}</p>
+        {shop.right.body}
       </div>
       <div className="ss-main">{main}</div>
       <div className="ss-phone">{phone}</div>
@@ -116,15 +130,19 @@ function Stage({ main, phone, eager }: { main: ReactNode; phone: ReactNode; eage
   );
 }
 
-const SCENES = [
+export const PLANT_SHOP: Shop = {
+  menu: MENU,
+  left: { title: 'All plants', body: <Grid products={PRODUCTS} /> },
+  right: { title: 'Checkout', body: checkout },
+  scenes: [
   {
     key: 'home',
     tab: 'Home page',
     says: 'Sections your team can move and edit without a developer.',
     main: (
       <div className="ss-home">
-        <Room eager />
-        <Bar />
+        <Room name="room" />
+        <Bar menu={MENU} />
         <div>
           <p className="ss-big">Rooms that grow</p>
           <p>Plants chosen for the light you have.</p>
@@ -134,8 +152,8 @@ const SCENES = [
     ),
     phone: (
       <>
-        <Bar small />
-        <Pic name="monstera" eager />
+        <Bar />
+        <Pic name="monstera" />
         <p className="ss-h">Rooms that grow</p>
         <em>Shop plants</em>
       </>
@@ -147,7 +165,7 @@ const SCENES = [
     says: 'Filters and search built on clean product data.',
     main: (
       <div className="ss-page">
-        <Bar />
+        <Bar menu={MENU} />
         <div className="ss-top">
           <p className="ss-h">All plants</p>
           <p className="ss-chips">
@@ -156,14 +174,14 @@ const SCENES = [
             <i>Easy care</i>
           </p>
         </div>
-        <Grid />
+        <Grid products={PRODUCTS} />
       </div>
     ),
     phone: (
       <>
-        <Bar small />
+        <Bar />
         <p className="ss-h">All plants</p>
-        <Grid />
+        <Grid products={PRODUCTS} />
       </>
     ),
   },
@@ -173,7 +191,7 @@ const SCENES = [
     says: 'The page where people decide, so most of the custom work goes here.',
     main: (
       <div className="ss-page">
-        <Bar />
+        <Bar menu={MENU} />
         <div className="ss-product">
           <Pic name="snake" />
           <div>
@@ -192,7 +210,7 @@ const SCENES = [
     ),
     phone: (
       <>
-        <Bar small />
+        <Bar />
         <Pic name="snake" />
         <p className="ss-h">Snake plant</p>
         <p className="ss-price">$36</p>
@@ -206,11 +224,11 @@ const SCENES = [
     says: 'Fewer fields, guest checkout and the right payment order.',
     main: (
       <div className="ss-page">
-        <Bar />
+        <Bar menu={MENU} />
         <div className="ss-checkout">
           <div>
             <p className="ss-h">Checkout</p>
-            <CheckoutRows />
+            {checkout}
           </div>
           <div className="ss-order">
             {PRODUCTS.slice(0, 2).map((p) => (
@@ -238,16 +256,17 @@ const SCENES = [
       </div>
     ),
   },
-] as const;
+  ],
+};
 
-export function StoreStage() {
+export function StoreStage({ shop }: { shop: Shop }) {
   return (
     <div className="ss">
       <PhotoTabs
         id="store"
         label="Pages of an example store"
         look="line"
-        tabs={SCENES.map((s, i) => ({
+        tabs={shop.scenes.map((s) => ({
           key: s.key,
           tab: s.tab,
           panel: (
@@ -255,7 +274,7 @@ export function StoreStage() {
               <p className="ss-says">
                 {s.says} <span>Example store.</span>
               </p>
-              <Stage main={s.main} phone={s.phone} eager={i === 0} />
+              <Stage shop={shop} main={s.main} phone={s.phone} />
             </>
           ),
         }))}

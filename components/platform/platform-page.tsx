@@ -23,7 +23,8 @@ import { ContactButton } from '../homepage/contact-button';
 import { Lines } from '../homepage/motion';
 import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
 import { AskForm, OutcomeCards, ProblemPicker, ProcessTabs, ProjectShowcase } from './platform-bands';
-import { StoreStage } from './store-stage';
+import { PLANT_SHOP, StoreStage } from './store-stage';
+import { TRADE_SHOP } from './trade-shop';
 
 /**
  * A platform landing page in its platform's own colour.
@@ -60,7 +61,23 @@ function Head({
   );
 }
 
-export function PlatformPage({ tech, tone }: { tech: Technology; tone: 'green' }) {
+/** What differs between platforms besides the words in lib/technology.ts. */
+const LOOKS = {
+  green: {
+    photo: { name: 'office', large: 928, height: 1000 },
+    work: ['Stores I have', 'built on Shopify.'],
+    shop: PLANT_SHOP,
+  },
+  orange: {
+    photo: { name: 'evening', large: 864, height: 1070 },
+    work: ['Projects I have', 'worked on.'],
+    shop: TRADE_SHOP,
+  },
+} as const;
+
+export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typeof LOOKS }) {
+  const { photo, work, shop } = LOOKS[tone];
+  const src = (w: number) => `/assets/home/me/${photo.name}-${w}.webp`;
   const crumbs: Crumb[] = [
     { name: 'Home', href: '/' },
     { name: tech.label, href: techHref(tech.slug) },
@@ -93,12 +110,12 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: 'green' }
             </div>
             <figure className="pf-me">
               <img
-                src="/assets/home/me/office-928.webp"
-                srcSet="/assets/home/me/office-560.webp 560w, /assets/home/me/office-928.webp 928w"
+                src={src(photo.large)}
+                srcSet={`${src(560)} 560w, ${src(photo.large)} ${photo.large}w`}
                 sizes="(max-width: 899px) 92vw, 560px"
                 alt={`${NAME}, ${ROLE_TITLE}`}
-                width={928}
-                height={1000}
+                width={photo.large}
+                height={photo.height}
                 fetchPriority="high"
                 decoding="async"
               />
@@ -124,13 +141,13 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: 'green' }
               </ul>
             </div>
           </div>
-          <StoreStage />
+          <StoreStage shop={shop} />
         </Shell>
       </Section>
 
       <Section id="work" labelledBy="work-title">
         <Shell>
-          <Head id="work-title" lines={['Stores I have', `built on ${tech.name}.`]} lede={tech.casesNote}>
+          <Head id="work-title" lines={work} lede={tech.casesNote}>
             <Btn href="/work/" variant="ghost">
               All case studies
             </Btn>
@@ -156,7 +173,7 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: 'green' }
           <Head id="outcomes-title" lines={['What better technology', 'can change.']}>
             <ContactButton>{tech.cta}</ContactButton>
           </Head>
-          <OutcomeCards outcomes={tech.outcomes} />
+          <OutcomeCards outcomes={tech.outcomes} tone={tone} />
           <p className="pf-note">{tech.outcomesNote}</p>
         </Shell>
       </Section>
