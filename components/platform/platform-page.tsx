@@ -21,16 +21,16 @@ import { Eager } from '../homepage-sections/rv';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines } from '../homepage/motion';
 import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
+import { LOOKS } from './looks';
 import { AskForm, OutcomeCards, ProblemPicker, ProcessTabs, ProjectShowcase } from './platform-bands';
-import { PLANT_SHOP, StoreStage } from './store-stage';
-import { TRADE_SHOP } from './trade-shop';
+import { StoreStage } from './store-stage';
 
 /**
  * A platform landing page in its platform's own colour.
  *
- * It shows the same record from lib/technology.ts as `TechnologyPage`, which
- * the other platforms still use. `tone` picks a palette in app/platform.css;
- * buttons, header and footer stay in the site's crimson on every tone.
+ * The words come from lib/technology.ts. The colour, portraits, example screens
+ * and drawings come from looks.ts. Buttons, header and footer stay in the
+ * site's crimson on every colour.
  */
 
 const accentLast = (lines: readonly string[]) =>
@@ -60,22 +60,9 @@ function Head({
   );
 }
 
-/** What differs between platforms besides the words in lib/technology.ts. */
-const LOOKS = {
-  green: {
-    photo: 'olive',
-    work: ['Stores I have', 'built on Shopify.'],
-    shop: PLANT_SHOP,
-  },
-  orange: {
-    photo: 'dusk',
-    work: ['Projects I have', 'worked on.'],
-    shop: TRADE_SHOP,
-  },
-} as const;
-
-export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typeof LOOKS }) {
-  const { photo, work, shop } = LOOKS[tone];
+export function PlatformPage({ tech }: { tech: Technology }) {
+  const look = LOOKS[tech.slug];
+  const hasCases = tech.cases.length > 0;
   const crumbs: Crumb[] = [
     { name: 'Home', href: '/' },
     { name: tech.label, href: techHref(tech.slug) },
@@ -88,7 +75,7 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typ
       crumbs={crumbs}
       schema={technologySchema(tech, crumbs)}
       active="Expertise"
-      scope={`yr-paper pf pf--${tone}`}
+      scope={`yr-paper pf pf--${look.tone}`}
       footerAsk={false}
     >
       <section aria-labelledby="page-title" className="yr-section pf-hero theme-band">
@@ -101,13 +88,13 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typ
               </Eager>
               <Eager delay={0.3} className="pf-acts">
                 <ContactButton>{tech.cta}</ContactButton>
-                <Btn href="#work" variant="ghost">
-                  View relevant work
+                <Btn href={hasCases ? '#work' : '/work/'} variant="ghost">
+                  {hasCases ? 'View relevant work' : 'See the case studies'}
                 </Btn>
               </Eager>
             </div>
             <figure className="pf-me">
-              <Portrait of={photo} sizes="(max-width: 899px) 92vw, 620px" eager />
+              <Portrait of={look.photo} sizes="(max-width: 899px) 92vw, 620px" eager />
             </figure>
           </div>
         </Shell>
@@ -130,20 +117,22 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typ
               </ul>
             </div>
           </div>
-          <StoreStage shop={shop} />
+          <StoreStage shop={look.shop} />
         </Shell>
       </Section>
 
-      <Section id="work" labelledBy="work-title">
-        <Shell>
-          <Head id="work-title" lines={work} lede={tech.casesNote}>
-            <Btn href="/work/" variant="ghost">
-              All case studies
-            </Btn>
-          </Head>
-          <ProjectShowcase ids={tech.cases} />
-        </Shell>
-      </Section>
+      {hasCases ? (
+        <Section id="work" labelledBy="work-title">
+          <Shell>
+            <Head id="work-title" lines={look.work} lede={tech.casesNote}>
+              <Btn href="/work/" variant="ghost">
+                All case studies
+              </Btn>
+            </Head>
+            <ProjectShowcase ids={tech.cases} />
+          </Shell>
+        </Section>
+      ) : null}
 
       <Section id="problems" labelledBy="problems-title">
         <Shell>
@@ -151,7 +140,7 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typ
             id="problems-title"
             centre
             lines={['What is going', 'wrong?']}
-            lede="Pick the one that sounds like your store."
+            lede={`Pick the one that sounds like your ${look.yours}.`}
           />
           <ProblemPicker problems={tech.problems} />
         </Shell>
@@ -162,7 +151,7 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typ
           <Head id="outcomes-title" lines={['What better technology', 'can change.']}>
             <ContactButton>{tech.cta}</ContactButton>
           </Head>
-          <OutcomeCards outcomes={tech.outcomes} tone={tone} />
+          <OutcomeCards outcomes={tech.outcomes} drawings={look.drawings} />
           <p className="pf-note">{tech.outcomesNote}</p>
         </Shell>
       </Section>
@@ -254,7 +243,11 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typ
 
       <AccordionBand
         id="ai"
-        lines={['Using AI with', `${tech.name}.`]}
+        lines={
+          tech.slug.startsWith('ai-')
+            ? ['Practical ways', 'to use it.']
+            : ['Using AI with', `${tech.name}.`]
+        }
         lede="Open one to see how it works, where a person checks it, and what it will not do."
         items={tech.ai.map((a) => ({
           title: a.title,
@@ -281,7 +274,7 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typ
         <Section id="hire" labelledBy="hire-title">
           <Shell>
             <div className="pf-hire">
-              <StudioPortrait pose="suit" />
+              <StudioPortrait pose={look.hire} />
               <div>
                 <Lines as="h2" id="hire-title" lines={accentLast(hire.headline)} />
                 <p>{hire.body}</p>

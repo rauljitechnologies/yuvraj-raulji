@@ -4,7 +4,8 @@ import { PhotoTabs } from '../homepage-sections/photo-tabs';
 
 /**
  * An example store on a platform page: four pages of it, on a desktop and a
- * phone. The Magento one is in trade-shop.tsx.
+ * phone. The other pages' are in trade-shop.tsx
+ * and looks.ts.
  *
  * The stores are drawn for these pages and are not a client's. The line under the
  * tabs says so, and the screens are hidden from assistive technology.
@@ -13,6 +14,9 @@ import { PhotoTabs } from '../homepage-sections/photo-tabs';
 export type Product = { key: string; name: string; note?: string; price?: string };
 
 export type Shop = {
+  /** Defaults to "Your Store", an "Example store." */
+  name?: string;
+  note?: string;
   menu: readonly string[];
   /** The two screens that stand behind, on every tab. */
   left: { title: string; body: ReactNode };
@@ -59,7 +63,7 @@ export function Room({ name }: { name: string }) {
 }
 
 /** The top of a page. Without a menu it is the phone's. */
-export function Bar({ menu }: { menu?: readonly string[] }) {
+export function Bar({ menu, name = 'Your Store' }: { menu?: readonly string[]; name?: string }) {
   return (
     <div className="ss-bar">
       {menu ? (
@@ -69,10 +73,10 @@ export function Bar({ menu }: { menu?: readonly string[] }) {
           ))}
         </span>
       ) : null}
-      <b>Your Store</b>
+      <b>{name}</b>
       <span>
         {menu ? <Search size={15} /> : null}
-        <ShoppingBag size={15} />
+        {name.startsWith('Your Store') ? <ShoppingBag size={15} /> : null}
       </span>
     </div>
   );
@@ -115,12 +119,12 @@ function Stage({ shop, main, phone }: { shop: Shop; main: ReactNode; phone: Reac
   return (
     <div className="ss-stage" aria-hidden="true">
       <div className="ss-side ss-side--l">
-        <Bar menu={shop.menu} />
+        <Bar menu={shop.menu} name={shop.name} />
         <p className="ss-h">{shop.left.title}</p>
         {shop.left.body}
       </div>
       <div className="ss-side ss-side--r">
-        <Bar />
+        <Bar name={shop.name} />
         <p className="ss-h">{shop.right.title}</p>
         {shop.right.body}
       </div>
@@ -264,7 +268,7 @@ export function StoreStage({ shop }: { shop: Shop }) {
     <div className="ss">
       <PhotoTabs
         id="store"
-        label="Pages of an example store"
+        label="Example screens"
         look="line"
         tabs={shop.scenes.map((s) => ({
           key: s.key,
@@ -272,7 +276,7 @@ export function StoreStage({ shop }: { shop: Shop }) {
           panel: (
             <>
               <p className="ss-says">
-                {s.says} <span>Example store.</span>
+                {s.says} <span>{shop.note ?? 'Example store.'}</span>
               </p>
               <Stage shop={shop} main={s.main} phone={s.phone} />
             </>

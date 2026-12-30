@@ -45,5 +45,5 @@ export const metadata: Metadata = {
 };
 
 export default function Shopify() {
-  return <PlatformPage tech={tech} tone="green" />;
+  return <PlatformPage tech={tech} />;
 }

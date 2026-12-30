@@ -49,6 +49,204 @@
   --pf-on: #2a160b;
 }
 
+.pf--purple {
+  --pf: #5b3a8c;
+  --pf-deep: #24153d;
+  --pf-line: rgb(255 255 255 / 17%);
+  --pf-lime: #e3cffb;
+  --pf-ink: #5b3a8c;
+  --pf-ink-rgb: 91 58 140;
+  --pf-lift: #e3cffb;
+  --pf-lift-rgb: 227 207 251;
+  --pf-tint: #f4ecfd;
+  --pf-tint-dark: #211831;
+  --pf-wash: #f5eefe;
+  --pf-deep-rgb: 36 21 61;
+  --pf-lime-rgb: 227 207 251;
+  --pf-glow: #684a95;
+  --pf-warm: #7f65a5;
+  --pf-mid: #4d3178;
+  --pf-pale: #f4ecfd;
+  --pf-soft: #f4ecfd;
+  --pf-on: #24153d;
+}
+
+.pf--blue {
+  --pf: #1f5f8b;
+  --pf-deep: #0c2a40;
+  --pf-line: rgb(255 255 255 / 17%);
+  --pf-lime: #bfe3ff;
+  --pf-ink: #1f5f8b;
+  --pf-ink-rgb: 31 95 139;
+  --pf-lift: #bfe3ff;
+  --pf-lift-rgb: 191 227 255;
+  --pf-tint: #e5f4ff;
+  --pf-tint-dark: #122533;
+  --pf-wash: #e9f5ff;
+  --pf-deep-rgb: 12 42 64;
+  --pf-lime-rgb: 191 227 255;
+  --pf-glow: #316c94;
+  --pf-warm: #5082a5;
+  --pf-mid: #1a5278;
+  --pf-pale: #e5f4ff;
+  --pf-soft: #e5f4ff;
+  --pf-on: #0c2a40;
+}
+
+.pf--teal {
+  --pf: #0b5563;
+  --pf-deep: #062c34;
+  --pf-line: rgb(255 255 255 / 17%);
+  --pf-lime: #9fe8ee;
+  --pf-ink: #0b5563;
+  --pf-ink-rgb: 11 85 99;
+  --pf-lift: #9fe8ee;
+  --pf-lift-rgb: 159 232 238;
+  --pf-tint: #d9f6f8;
+  --pf-tint-dark: #0f262c;
+  --pf-wash: #ddf7f9;
+  --pf-deep-rgb: 6 44 52;
+  --pf-lime-rgb: 159 232 238;
+  --pf-glow: #1f636f;
+  --pf-warm: #417a85;
+  --pf-mid: #0a4b57;
+  --pf-pale: #d9f6f8;
+  --pf-soft: #d9f6f8;
+  --pf-on: #062c34;
+}
+
+.pf--graphite {
+  --pf: #34383f;
+  --pf-deep: #15171a;
+  --pf-line: rgb(255 255 255 / 17%);
+  --pf-lime: #ffd08a;
+  --pf-ink: #34383f;
+  --pf-ink-rgb: 52 56 63;
+  --pf-lift: #ffd08a;
+  --pf-lift-rgb: 255 208 138;
+  --pf-tint: #ffecd0;
+  --pf-tint-dark: #18191c;
+  --pf-wash: #ffefd6;
+  --pf-deep-rgb: 21 23 26;
+  --pf-lime-rgb: 255 208 138;
+  --pf-glow: #44484e;
+  --pf-warm: #616469;
+  --pf-mid: #2c3036;
+  --pf-pale: #ffecd0;
+  --pf-soft: #ffecd0;
+  --pf-on: #15171a;
+}
+
+.pf--indigo {
+  --pf: #4338a8;
+  --pf-deep: #1b1650;
+  --pf-line: rgb(255 255 255 / 17%);
+  --pf-lime: #cfcaff;
+  --pf-ink: #4338a8;
+  --pf-ink-rgb: 67 56 168;
+  --pf-lift: #cfcaff;
+  --pf-lift-rgb: 207 202 255;
+  --pf-tint: #eceaff;
+  --pf-tint-dark: #1b193d;
+  --pf-wash: #eeecff;
+  --pf-deep-rgb: 27 22 80;
+  --pf-lime-rgb: 207 202 255;
+  --pf-glow: #5248af;
+  --pf-warm: #6c64bb;
+  --pf-mid: #393092;
+  --pf-pale: #eceaff;
+  --pf-soft: #eceaff;
+  --pf-on: #1b1650;
+}
+
+.pf--royal {
+  --pf: #2346a8;
+  --pf-deep: #0f1f52;
+  --pf-line: rgb(255 255 255 / 17%);
+  --pf-lime: #c5d6ff;
+  --pf-ink: #2346a8;
+  --pf-ink-rgb: 35 70 168;
+  --pf-lift: #c5d6ff;
+  --pf-lift-rgb: 197 214 255;
+  --pf-tint: #e8efff;
+  --pf-tint-dark: #141e3e;
+  --pf-wash: #ebf1ff;
+  --pf-deep-rgb: 15 31 82;
+  --pf-lime-rgb: 197 214 255;
+  --pf-glow: #3555af;
+  --pf-warm: #536fbb;
+  --pf-mid: #1e3c92;
+  --pf-pale: #e8efff;
+  --pf-soft: #e8efff;
+  --pf-on: #0f1f52;
+}
+
+.pf--bronze {
+  --pf: #574409;
+  --pf-deep: #231b05;
+  --pf-line: rgb(255 255 255 / 17%);
+  --pf-lime: #ffe08a;
+  --pf-ink: #574409;
+  --pf-ink-rgb: 87 68 9;
+  --pf-lift: #ffe08a;
+  --pf-lift-rgb: 255 224 138;
+  --pf-tint: #fff3d0;
+  --pf-tint-dark: #201c10;
+  --pf-wash: #fff4d6;
+  --pf-deep-rgb: 35 27 5;
+  --pf-lime-rgb: 255 224 138;
+  --pf-glow: #63511a;
+  --pf-warm: #79693a;
+  --pf-mid: #4a3a08;
+  --pf-pale: #fff3d0;
+  --pf-soft: #fff3d0;
+  --pf-on: #231b05;
+}
+
+.pf--steel {
+  --pf: #38506b;
+  --pf-deep: #152331;
+  --pf-line: rgb(255 255 255 / 17%);
+  --pf-lime: #c2defa;
+  --pf-ink: #38506b;
+  --pf-ink-rgb: 56 80 107;
+  --pf-lift: #c2defa;
+  --pf-lift-rgb: 194 222 250;
+  --pf-tint: #e7f2fd;
+  --pf-tint-dark: #18212a;
+  --pf-wash: #eaf3fd;
+  --pf-deep-rgb: 21 35 49;
+  --pf-lime-rgb: 194 222 250;
+  --pf-glow: #485e77;
+  --pf-warm: #64768c;
+  --pf-mid: #2f455c;
+  --pf-pale: #e7f2fd;
+  --pf-soft: #e7f2fd;
+  --pf-on: #152331;
+}
+
+.pf--cocoa {
+  --pf: #5f4334;
+  --pf-deep: #271a13;
+  --pf-line: rgb(255 255 255 / 17%);
+  --pf-lime: #ffd9b8;
+  --pf-ink: #5f4334;
+  --pf-ink-rgb: 95 67 52;
+  --pf-lift: #ffd9b8;
+  --pf-lift-rgb: 255 217 184;
+  --pf-tint: #fff0e3;
+  --pf-tint-dark: #231b18;
+  --pf-wash: #fff2e6;
+  --pf-deep-rgb: 39 26 19;
+  --pf-lime-rgb: 255 217 184;
+  --pf-glow: #6c5244;
+  --pf-warm: #826c61;
+  --pf-mid: #51392c;
+  --pf-pale: #fff0e3;
+  --pf-soft: #fff0e3;
+  --pf-on: #271a13;
+}
+
 .yr-page main.pf {
   --accent-bright: var(--pf-ink);
   --accent-rgb: var(--pf-ink-rgb);
@@ -452,6 +650,7 @@
 
 .ss-chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -570,6 +769,7 @@
 
 .ss-order span {
   margin-left: auto;
+  text-align: right;
 }
 
 .ss-done {
@@ -588,6 +788,21 @@
   place-items: center;
   border-radius: 50%;
   background: var(--pf-lime);
+}
+
+/* The phone stands over the right edge of the main screen. */
+@media (width >= 900px) {
+  .ss-main :is(.ss-checkout, .ss-product) {
+    padding-right: 168px;
+  }
+}
+
+.ss-side--r .ss-bar span {
+  min-width: 0;
+}
+
+.ss-side--r .ss-bar b {
+  white-space: nowrap;
 }
 
 /* ── Section headings ───────────────────────────────────────── */
@@ -1335,6 +1550,14 @@
 @media (width >= 1200px) {
   .pf-out {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pf-out[data-n='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pf-out[data-n='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

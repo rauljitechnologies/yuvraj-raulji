@@ -112,130 +112,64 @@ export function ProblemPicker({ problems }: { problems: Technology['problems'] }
   );
 }
 
-/* Four drawings for each platform, in the order of the outcomes in lib/technology.ts. */
-const SHOPIFY: readonly ReactNode[] = [
-  <div key="checkout" className="pf-ui">
-    {['Guest checkout', 'Address found', 'Payment chosen'].map((t) => (
-      <p key={t}>
-        <Check size={16} strokeWidth={3} />
-        {t}
-      </p>
-    ))}
-    <em>Place order</em>
-  </div>,
-  <div key="sections" className="pf-ui">
-    {['Image banner', 'Featured collection', 'Customer questions'].map((t, i) => (
-      <p key={t} data-on={i === 1}>
-        <GripVertical size={16} />
-        {t}
-      </p>
-    ))}
-    <em>Save</em>
-  </div>,
-  <div key="scripts" className="pf-ui">
-    {[
-      ['Theme', true],
-      ['Reviews app', true],
-      ['Old popup app', false],
-      ['Unused tracking', false],
-    ].map(([t, keep]) => (
-      <p key={String(t)} data-off={!keep}>
-        {keep ? <Check size={16} strokeWidth={3} /> : <X size={16} strokeWidth={3} />}
-        {t}
-      </p>
-    ))}
-  </div>,
-  <div key="search" className="pf-ui">
-    <p data-field="true">
-      <Search size={16} />
-      plant for a dark corner
-    </p>
-    {['snake', 'fern'].map((k) => (
-      <p key={k}>
-        <img
-          src={`/assets/platform/store-${k}-360.webp`}
-          alt=""
-          width={360}
-          height={450}
-          loading="lazy"
-          decoding="async"
-        />
-        {k === 'snake' ? 'Snake plant' : 'Trailing pothos'}
-      </p>
-    ))}
-  </div>,
-];
+type RowState = 'done' | 'off' | 'wait' | 'move' | 'move-on' | 'pic';
 
-const MAGENTO: readonly ReactNode[] = [
-  <div key="speed" className="pf-ui">
-    {['Full-page cache on', 'Images from the CDN', 'Slow queries fixed'].map((t) => (
-      <p key={t}>
-        <Check size={16} strokeWidth={3} />
-        {t}
-      </p>
-    ))}
-  </div>,
-  <div key="approval" className="pf-ui">
-    {['Request sent', 'Manager approved', 'Finance to approve'].map((t, i) => (
-      <p key={t} data-on={i === 2}>
-        {i < 2 ? <Check size={16} strokeWidth={3} /> : <Clock size={16} />}
-        {t}
-      </p>
-    ))}
-    <em>Approve</em>
-  </div>,
-  <div key="catalogue" className="pf-ui">
-    <p data-field="true">
-      <Search size={16} />
-      torx bit, 25 mm
-    </p>
-    {[
-      ['bits', 'Bit sets'],
-      ['racks', 'Racking'],
-    ].map(([k, name]) => (
-      <p key={k}>
-        <img
-          src={`/assets/platform/store-${k}-360.webp`}
-          alt=""
-          width={360}
-          height={450}
-          loading="lazy"
-          decoding="async"
-        />
-        {name}
-      </p>
-    ))}
-  </div>,
-  <div key="cost" className="pf-ui">
-    {[
-      ['Company accounts', true],
-      ['Several stores', true],
-      ['Unused extensions', false],
-      ['Oversized server', false],
-    ].map(([t, keep]) => (
-      <p key={String(t)} data-off={!keep}>
-        {keep ? <Check size={16} strokeWidth={3} /> : <X size={16} strokeWidth={3} />}
-        {t}
-      </p>
-    ))}
-  </div>,
-];
+/** A small interface: rows, with an optional search field and button. */
+export type Drawing = {
+  search?: string;
+  /** Text, state (done when left out) and, for `pic`, the photograph's key. */
+  rows: readonly (readonly [string, RowState?, string?])[];
+  action?: string;
+};
 
-const DRAWINGS = { green: SHOPIFY, orange: MAGENTO } as const;
+function RowIcon({ state, pic }: { state: RowState; pic?: string }) {
+  if (state === 'pic') {
+    return (
+      <img
+        src={`/assets/platform/store-${pic}-360.webp`}
+        alt=""
+        width={360}
+        height={450}
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  }
+  if (state === 'off') return <X size={16} strokeWidth={3} />;
+  if (state === 'wait') return <Clock size={16} />;
+  if (state === 'done') return <Check size={16} strokeWidth={3} />;
+  return <GripVertical size={16} />;
+}
 
 /** What changes, each beside a drawing of the screen it changes on. */
 export function OutcomeCards({
   outcomes,
-  tone,
+  drawings,
 }: {
   outcomes: Technology['outcomes'];
-  tone: keyof typeof DRAWINGS;
+  drawings: readonly Drawing[];
 }) {
   return (
-    <ul className="pf-out">
+    <ul className="pf-out" data-n={outcomes.length}>
       {outcomes.map((o, i) => (
         <li key={o.label}>
-          <div aria-hidden="true">{DRAWINGS[tone][i]}</div>
+          <div aria-hidden="true">
+            <div className="pf-ui">
+              {drawings[i].search ? (
+                <p data-field="true">
+                  <Search size={16} />
+                  {drawings[i].search}
+                </p>
+              ) : null}
+              {drawings[i].rows.map(([text, state = 'done', pic]) => (
+                <p key={text} data-on={state === 'move-on' || state === 'wait'} data-off={state === 'off'}>
+                  <RowIcon state={state} pic={pic} />
+                  {text}
+                </p>
+              ))}
+              {drawings[i].action ? <em>{drawings[i].action}</em> : null}
+            </div>
+          </div>
           <h3>{o.label}</h3>
           <p>{o.body}</p>
           {o.context ? <p>{o.context}</p> : null}

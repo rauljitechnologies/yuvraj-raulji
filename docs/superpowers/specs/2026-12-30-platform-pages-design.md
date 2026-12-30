@@ -27,3 +27,11 @@ loses the feel of a page with its own colour.
 - No invented figures, reviews or client logos. The store screens are examples
   and the page says so.
 - Other platforms keep `TechnologyPage` until Yuvraj has approved this page.
+
+**All platforms (2026-12-30)**
+
+The other nine pages use the same design: WooCommerce purple, WordPress blue,
+headless teal, Next.js graphite, Mixpanel indigo, AI commerce royal blue, AI
+search bronze, AI automation steel, digital transformation cocoa. A page's
+colour, portraits, example screens and drawings are one entry in
+`components/platform/looks.ts`; its palette is one block in `app/platform.css`.

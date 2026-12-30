@@ -45,5 +45,5 @@ export const metadata: Metadata = {
 };
 
 export default function Magento() {
-  return <PlatformPage tech={tech} tone="orange" />;
+  return <PlatformPage tech={tech} />;
 }

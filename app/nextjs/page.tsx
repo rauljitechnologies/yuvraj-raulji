@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { TechnologyPage } from '../../components/technology/technology-page';
+import { PlatformPage } from '../../components/platform/platform-page';
 import { OG_EXPERTISE, SITE_URL } from '../../lib/site';
 import { TECHNOLOGIES_BY_SLUG } from '../../lib/technology';
+import '../platform.css';
 
 /**
  * /nextjs/
@@ -47,5 +48,5 @@ export const metadata: Metadata = {
 };
 
 export default function NextJs() {
-  return <TechnologyPage tech={tech} />;
+  return <PlatformPage tech={tech} />;
 }
