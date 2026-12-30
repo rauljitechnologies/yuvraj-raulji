@@ -344,7 +344,7 @@ export function Teaches() {
         <h2 id="lecture-title" className="ay-h">
           I teach it <em>as well</em>
         </h2>
-        <p>I gave an online lecture on eCommerce for Parul University in Vadodara. On a call with you, I explain things the same way: in plain words.</p>
+        <p>I gave a live online session on eCommerce for Parul University in Vadodara. On a call with you, I explain things the same way: in plain words.</p>
       </div>
     </section>
   );
