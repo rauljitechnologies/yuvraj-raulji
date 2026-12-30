@@ -29,6 +29,23 @@ const METRIC_ICONS = [
 export function Hero() {
   return (
     <section id="top" className="mh-night hx" aria-labelledby="hero-title">
+      <picture className="hx-photo">
+        <source
+          media="(max-width: 1023px)"
+          srcSet="/assets/home/me/night-tall-640.webp 640w, /assets/home/me/night-tall-1154.webp 1154w"
+          sizes="100vw"
+        />
+        <img
+          src="/assets/home/me/night-2304.webp"
+          srcSet="/assets/home/me/night-1440.webp 1440w, /assets/home/me/night-2304.webp 2304w"
+          sizes="100vw"
+          alt={`${NAME}, ${ROLE_TITLE}`}
+          width={2304}
+          height={1545}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
       <div className="hx-in">
         <div className="hx-say">
           <h1 id="hero-title" className="hx-title">
@@ -50,17 +67,6 @@ export function Hero() {
             </Link>
           </div>
         </div>
-        <img
-          className="hx-photo"
-          src="/assets/home/me/evening-864.webp"
-          srcSet="/assets/home/me/evening-560.webp 560w, /assets/home/me/evening-864.webp 864w"
-          sizes="(max-width: 1023px) 100vw, 50vw"
-          alt={`${NAME}, ${ROLE_TITLE}`}
-          width={864}
-          height={1070}
-          fetchPriority="high"
-          decoding="async"
-        />
       </div>
       <div className="mh-hero-strip">
         <ul className="mh-hero-figs">

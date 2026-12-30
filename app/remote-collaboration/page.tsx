@@ -113,7 +113,7 @@ export default function RemoteWork() {
         <Shell>
           <div className="ps-split">
             <div className="ps-stay">
-              <StudioPortrait pose="yr-studio-hands" />
+              <StudioPortrait pose="laptop" />
             </div>
             <div>
               <Lines as="h2" id="how-title" lines={['How remote work', { text: 'runs with me.', accent: true }]} />

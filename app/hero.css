@@ -17,13 +17,16 @@
 /* ── The first screen: words on the left, one photograph ────── */
 .hx {
   position: relative;
+  display: flex;
   overflow: hidden;
-  background: #101113;
+  flex-direction: column;
+  background: #0f161c;
 }
 
 .hx-in {
   position: relative;
   box-sizing: border-box;
+  width: 100%;
   max-width: calc(var(--mh-shell) + 2 * var(--mh-gutter));
   margin: 0 auto;
   padding: 128px var(--mh-gutter) 0;
@@ -60,24 +63,36 @@
   color: #ffffff;
 }
 
-/* The photograph is dark at its edges; the mask takes them into the page. */
-.hx-photo {
+/* The photograph's left half is empty and dark, so the words sit on it. The
+   mask takes its top and bottom edges into the page. */
+.hx-photo img {
   display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 0;
 }
 
 @media (width < 1024px) {
   .hx-photo {
-    width: calc(100% + 2 * var(--mh-gutter));
-    max-width: none;
-    height: min(112vw, 640px);
-    margin: 16px calc(-1 * var(--mh-gutter)) 0;
-    mask-image: linear-gradient(transparent, #000000 9%, #000000 84%, transparent);
+    height: min(118vw, 700px);
+    order: 1;
+    margin-top: 12px;
+    mask-image: linear-gradient(transparent, #000000 8%, #000000 88%, transparent);
+  }
+
+  .hx .mh-hero-strip {
+    order: 2;
   }
 }
 
 @media (width >= 1024px) {
+  .hx-photo {
+    position: absolute;
+    inset: 44px 0 0;
+    mask-image: linear-gradient(transparent, #000000 7%, #000000 78%, transparent 96%);
+  }
+
   .hx-in {
     display: flex;
     min-height: clamp(620px, calc(100svh - 104px), 940px);
@@ -86,25 +101,12 @@
   }
 
   .hx-say {
-    position: relative;
-    z-index: 1;
     width: 54%;
-  }
-
-  .hx-photo {
-    position: absolute;
-    top: 76px;
-    right: 0;
-    width: 52%;
-    height: calc(100% - 76px);
-    mask-image:
-      linear-gradient(to right, transparent, #000000 26%, #000000 84%, transparent),
-      linear-gradient(transparent, #000000 8%, #000000 82%, transparent);
-    mask-composite: intersect;
   }
 }
 
 .hx .mh-hero-strip {
+  position: relative;
   margin-inline: 0;
   border-top: 1px solid rgb(255 255 255 / 14%);
 }

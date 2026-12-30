@@ -139,7 +139,7 @@ export default function ExperiencePage() {
                 Six points where the work changed shape, most recent first, back to a diploma in
                 information technology.
               </p>
-              <StudioPortrait pose="yr-studio-hands" />
+              <StudioPortrait pose="mono" />
             </div>
             <YearList
               items={TIMELINE.toReversed().map((t, i) => ({

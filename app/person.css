@@ -401,7 +401,6 @@
   display: block;
   width: 100%;
   height: 100%;
-  mix-blend-mode: multiply;
   object-fit: cover;
   object-position: 50% 0;
 }
@@ -550,14 +549,6 @@
   color: var(--accent-bright);
   font-size: 15px;
   font-weight: 600;
-}
-
-/* A wide, short frame shows the whole portrait rather than a close crop. */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .yr-studio img {
-    object-fit: contain;
-    object-position: 50% 100%;
-  }
 }
 
 @media (max-width: 480px) {

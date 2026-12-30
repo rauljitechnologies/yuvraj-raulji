@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { LOCATION, NAME, ROLE_TITLE } from '../../lib/identity';
 import { SubjectIcon } from './bands';
+import { Portrait } from './portrait-frame';
 import type { HeroPhotoName } from './hero-photo';
 
 /**
@@ -158,20 +159,11 @@ export function SubjectTiles({
   );
 }
 
-/** Yuvraj in the studio, for a panel that is too small for a caption. */
+/** Yuvraj, for a panel that is too small for a caption. */
 export function PersonPhoto({ sizes }: { sizes: string }) {
   return (
     <span className="ps-person">
-      <img
-        src="/assets/home/yr-studio-480.webp"
-        srcSet="/assets/home/yr-studio-480.webp 480w, /assets/home/yr-studio-720.webp 720w"
-        sizes={sizes}
-        alt={`${NAME}, ${ROLE_TITLE}, ${LOCATION}`}
-        width={480}
-        height={672}
-        loading="lazy"
-        decoding="async"
-      />
+      <Portrait of="suit" sizes={sizes} />
     </span>
   );
 }

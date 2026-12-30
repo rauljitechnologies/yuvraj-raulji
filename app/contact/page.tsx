@@ -167,7 +167,7 @@ export default function ContactPage() {
               <ProjectForm tone="dark" id="project-form" source="contact-page" />
             </div>
             <div className="ps-contact-me">
-              <StudioPortrait pose="yr-studio-hands" />
+              <StudioPortrait pose="polo" />
               <p>
                 Name the platform, the problem and anything you have already tried. Only three fields
                 are required.

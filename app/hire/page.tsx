@@ -154,7 +154,7 @@ export default function Hire() {
         <Shell>
           <div className="ps-split">
             <div className="ps-stay">
-              <StudioPortrait />
+              <StudioPortrait pose="glass" />
             </div>
             <div>
               <Head id="what-title" lines={[HIRE.quickAnswer.question]} />

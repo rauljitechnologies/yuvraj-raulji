@@ -25,8 +25,6 @@
   --pf-pale: #dff0c0;
   --pf-soft: #d5e5dd;
   --pf-on: #10231b;
-  --pf-studio-a: #f4f6f1;
-  --pf-studio-b: #e2e8df;
 }
 
 .pf--orange {
@@ -49,8 +47,6 @@
   --pf-pale: #fff1e6;
   --pf-soft: #fff1e8;
   --pf-on: #2a160b;
-  --pf-studio-a: #f8f5f1;
-  --pf-studio-b: #eae2da;
 }
 
 .yr-page main.pf {
@@ -1214,10 +1210,6 @@
   display: grid;
   gap: 40px;
   align-items: center;
-}
-
-.pf-hire .yr-studio {
-  background: linear-gradient(160deg, var(--pf-studio-a), var(--pf-studio-b) 70%);
 }
 
 .yr-page main .pf-hire > div > p {

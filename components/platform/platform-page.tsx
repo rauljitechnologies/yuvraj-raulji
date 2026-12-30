@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { technologySchema, type Crumb } from '../../lib/schema';
 import { serviceHref, servicesFor } from '../../lib/platform-services';
 import { hireFor } from '../../lib/hire';
-import { NAME, ROLE_TITLE } from '../../lib/identity';
 import { techHref, type Technology } from '../../lib/technology';
 import { TECH_PHOTOS } from '../chrome/hero-photo';
 import {
@@ -17,7 +16,7 @@ import { HeroStrip } from '../chrome/hero-brief';
 import { AccordionBand, FaqBand, ReadNext } from '../chrome/home-sections';
 import { MarketsNote } from '../chrome/markets-note';
 import { Page } from '../chrome/page';
-import { StudioPortrait } from '../chrome/portrait-frame';
+import { Portrait, StudioPortrait } from '../chrome/portrait-frame';
 import { Eager } from '../homepage-sections/rv';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines } from '../homepage/motion';
@@ -64,12 +63,12 @@ function Head({
 /** What differs between platforms besides the words in lib/technology.ts. */
 const LOOKS = {
   green: {
-    photo: { name: 'office', large: 928, height: 1000 },
+    photo: 'olive',
     work: ['Stores I have', 'built on Shopify.'],
     shop: PLANT_SHOP,
   },
   orange: {
-    photo: { name: 'evening', large: 864, height: 1070 },
+    photo: 'dusk',
     work: ['Projects I have', 'worked on.'],
     shop: TRADE_SHOP,
   },
@@ -77,7 +76,6 @@ const LOOKS = {
 
 export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typeof LOOKS }) {
   const { photo, work, shop } = LOOKS[tone];
-  const src = (w: number) => `/assets/home/me/${photo.name}-${w}.webp`;
   const crumbs: Crumb[] = [
     { name: 'Home', href: '/' },
     { name: tech.label, href: techHref(tech.slug) },
@@ -109,16 +107,7 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typ
               </Eager>
             </div>
             <figure className="pf-me">
-              <img
-                src={src(photo.large)}
-                srcSet={`${src(560)} 560w, ${src(photo.large)} ${photo.large}w`}
-                sizes="(max-width: 899px) 92vw, 560px"
-                alt={`${NAME}, ${ROLE_TITLE}`}
-                width={photo.large}
-                height={photo.height}
-                fetchPriority="high"
-                decoding="async"
-              />
+              <Portrait of={photo} sizes="(max-width: 899px) 92vw, 620px" eager />
             </figure>
           </div>
         </Shell>
@@ -292,7 +281,7 @@ export function PlatformPage({ tech, tone }: { tech: Technology; tone: keyof typ
         <Section id="hire" labelledBy="hire-title">
           <Shell>
             <div className="pf-hire">
-              <StudioPortrait pose="yr-studio-hands" />
+              <StudioPortrait pose="suit" />
               <div>
                 <Lines as="h2" id="hire-title" lines={accentLast(hire.headline)} />
                 <p>{hire.body}</p>

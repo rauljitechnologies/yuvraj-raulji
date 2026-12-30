@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { CONTACT } from '../../lib/homepage';
 import { NAME, ROLE_TITLE } from '../../lib/identity';
 import { Photo, type PhotoName } from '../chrome/person';
+import { Portrait } from '../chrome/portrait-frame';
 
 /**
  * The homepage sections that are about Yuvraj rather than about stores: who he
@@ -44,16 +45,7 @@ export function Story() {
       <div className="mh-in">
         <div className="hp-me">
           <figure className="hp-me-photo">
-            <img
-              src="/assets/home/me/office-928.webp"
-              srcSet="/assets/home/me/office-560.webp 560w, /assets/home/me/office-928.webp 928w"
-              sizes="(max-width: 900px) 92vw, 640px"
-              alt={`${NAME}, ${ROLE_TITLE}`}
-              width={928}
-              height={1000}
-              loading="lazy"
-              decoding="async"
-            />
+            <Portrait of="laptop" sizes="(max-width: 900px) 92vw, 640px" />
           </figure>
           <div className="hp-me-say">
             <h2 id="ab-h" className="mh-h2">
@@ -243,15 +235,17 @@ export function Answers() {
   );
 }
 
-/** Yuvraj at his desk, with a button that opens WhatsApp. */
+/** Yuvraj, with a button that opens WhatsApp. */
 export function AskMe({ line }: { line: string }) {
   return (
     <div className="hp-ask">
       <img
-        src="/assets/home/me/desk-630.webp"
+        src="/assets/home/me/polo-wide-960.webp"
+        srcSet="/assets/home/me/polo-wide-480.webp 480w, /assets/home/me/polo-wide-960.webp 960w"
+        sizes="(max-width: 900px) 92vw, 560px"
         alt={NAME}
-        width={630}
-        height={445}
+        width={960}
+        height={677}
         loading="lazy"
         decoding="async"
       />

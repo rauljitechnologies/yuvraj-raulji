@@ -380,7 +380,7 @@ export function RemoteCollaboration() {
       <Container>
         <div className="ps-split">
           <div className="ps-stay">
-            <StudioPortrait pose="yr-studio-hands" />
+            <StudioPortrait pose="laptop" />
           </div>
           <div>
             <SectionHeading id="remote-title" emphasis="is the default." intro={REMOTE.lede}>
