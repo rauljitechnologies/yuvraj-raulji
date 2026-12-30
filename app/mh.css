@@ -701,8 +701,8 @@
    browser into a picture of a chest. */
 .mh-logo-cut {
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   border: 1px solid var(--mh-line-2);
   border-radius: 50%;
   object-fit: cover;
@@ -898,35 +898,10 @@
   background: var(--mh-chip);
 }
 
-.mh-theme {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-left: 2px;
-  padding: 0;
-  border: 1px solid var(--mh-line-2);
-  border-radius: 50%;
-  background: none;
-  color: var(--mh-fg);
-  cursor: pointer;
-  transition: transform 0.5s var(--mh-ease);
-}
-
-.mh-theme:hover {
-  transform: rotate(-18deg);
-}
-
-.mh-theme:focus-visible {
-  outline: 2px solid var(--mh-accent);
-  outline-offset: 2px;
-}
-
 /* The burger, and the sheet it opens. Below 1100px the pill keeps the
-   wordmark, the theme toggle and this button; everything else moves
+   wordmark and this button; everything else moves
    into the sheet. 1100 rather than 768: measured, the five links, the
-   More trigger, the toggle and the CTA need about 900px of the pill,
+   More trigger and the CTA need about 900px of the pill,
    and the pill is 24px narrower than the viewport. */
 .mh-burger {
   display: none;
@@ -1048,22 +1023,12 @@
   margin-top: 20px;
 }
 
-/* The toggle is in the bar at both sizes and in two different places: inside
-   the nav pill above 1100px, and beside the hamburger below it. One of the
-   two is always hidden, and the rule lives here rather than as a Tailwind
-   `nav:hidden` because app/mh.css is imported after the utilities and
-   `.mh-theme`'s own `display: grid` would win. */
-.mh-theme--sm {
-  display: none;
-}
-
 @media (width <= 1100px) {
   .mh-nav,
   .mh-bar > .mh-btn {
     display: none;
   }
 
-  .mh-theme--sm,
   .mh-burger {
     display: grid;
   }

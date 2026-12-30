@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MORE_NAV, PRIMARY_NAV } from '../../lib/brand';
-import { ThemeToggle } from './theme-toggle';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
@@ -51,7 +50,7 @@ import { ThemeToggle } from './theme-toggle';
  *
  * 3. THE SHEET, below 1100px. The nav pill and the CTA leave the bar and the
  *    hamburger appears. 1100 and not 768: measured, the five links, the More
- *    trigger, the toggle and the 46px button need about 900px of a pill that
+ *    trigger and the 46px button need about 900px of a pill that
  *    is itself 24px narrower than the viewport, so 768 overflows by ~130px.
  *    `nav:` is the named 1100px breakpoint in tailwind.config.ts and the
  *    media query in app/mh.css is the same number.
@@ -86,12 +85,10 @@ import { ThemeToggle } from './theme-toggle';
  * the owner's choice and does not need to be load-bearing.
  *
  * The crop is its own asset rather than an `object-position` on a full
- * frame. public/assets/home/yr-mark-v2-72.webp is a square taken around the
- * head of the owner's 2048px studio headshot and composited onto #24262B,
- * the chip colour, so it sits in the translucent pill as a dark disc rather
- * than as the white studio sweep punched through it. 1.6 KB, 3.9 KB at 2x.
+ * frame: a square of the head and shoulders from the office portrait, so the
+ * whole face sits inside the circle.
  *
- * `-v2-` in the filename is not decoration. Vercel serves public/ as
+ * `-v3-` in the filename is not decoration. Vercel serves public/ as
  * `immutable` for a year, so replacing an asset under its old name ships a
  * deploy nobody sees — which is exactly what happened to the client logos.
  * A changed image gets a changed URL.
@@ -232,12 +229,12 @@ export function SiteNav({ active }: { active?: string }) {
                 for the same link is noise. */}
             <img
               className="mh-logo-cut"
-              src="/assets/home/yr-mark-v2-72.webp"
-              srcSet="/assets/home/yr-mark-v2-72.webp 1x, /assets/home/yr-mark-v2-144.webp 2x"
+              src="/assets/home/yr-mark-v3-84.webp"
+              srcSet="/assets/home/yr-mark-v3-84.webp 1x, /assets/home/yr-mark-v3-168.webp 2x"
               alt=""
               aria-hidden="true"
-              width={36}
-              height={36}
+              width={42}
+              height={42}
               decoding="async"
             />
             <span className="mh-logo-text">Yuvraj Raulji</span>
@@ -315,8 +312,6 @@ export function SiteNav({ active }: { active?: string }) {
                 ))}
               </div>
             </div>
-
-            <ThemeToggle className="mh-theme" />
           </nav>
 
           {/* The one filled thing in the bar, and the gradient dot is the
@@ -329,11 +324,6 @@ export function SiteNav({ active }: { active?: string }) {
               </span>
             </span>
           </Link>
-
-          {/* Below 1100px: the toggle stays in the bar and everything else
-              moves into the sheet. The toggle is deliberately outside it —
-              a reader changing theme should not have to open a menu. */}
-          <ThemeToggle className="mh-theme mh-theme--sm" />
 
           <button
             type="button"

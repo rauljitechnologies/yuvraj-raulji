@@ -78,7 +78,7 @@ export function HeroStrip({
       <div>
         <p className="ph-me">
           <img
-            src="/assets/home/yr-mark-v2-144.webp"
+            src="/assets/home/yr-mark-v3-168.webp"
             alt=""
             width={48}
             height={48}

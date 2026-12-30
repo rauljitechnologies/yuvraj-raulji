@@ -19,7 +19,7 @@ export function PhotoTabs({
   id: string;
   label: string;
   tabs: readonly PhotoTab[];
-  look?: 'cards' | 'pills';
+  look?: 'cards' | 'pills' | 'line';
 }) {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLDivElement>(null);

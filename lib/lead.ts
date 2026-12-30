@@ -105,7 +105,7 @@ export interface LeadFields {
    * Deliberately not sent to the lead endpoint: the sheet has a fixed set of
    * columns and this is a reporting dimension, not a field of the enquiry.
    */
-  formLocation?: 'contact-page' | 'homepage' | 'modal';
+  formLocation?: 'contact-page' | 'homepage' | 'platform-page' | 'modal';
   /** Honeypot. Filled means a bot; a person never sees the field. */
   hp?: string;
 }

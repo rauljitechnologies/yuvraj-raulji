@@ -751,26 +751,6 @@
     }
   }
 
-  /* ── Theme toggle icon ────────────────────────────────────────────────
-     Which of the three glyphs is drawn, keyed off the same attribute the
-     theme itself is keyed off. This is here rather than in React state so
-     the right icon is painted on the first frame; see the note in
-     components/chrome/theme-toggle.tsx. */
-  .yr-theme-icon-light,
-  .yr-theme-icon-dark {
-    display: none;
-  }
-  :root[data-theme='light'] .yr-theme-icon-system,
-  :root[data-theme='dark'] .yr-theme-icon-system {
-    display: none;
-  }
-  :root[data-theme='light'] .yr-theme-icon-light {
-    display: inline;
-  }
-  :root[data-theme='dark'] .yr-theme-icon-dark {
-    display: inline;
-  }
-
   /* ══════════════════════════════════════════════════════════════════════
      TECH-STACK MARQUEE
      ══════════════════════════════════════════════════════════════════════

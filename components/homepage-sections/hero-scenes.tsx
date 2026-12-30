@@ -1,6 +1,5 @@
 'use client';
 
-import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 export type HeroScene = {
@@ -16,8 +15,8 @@ const SECONDS_PER_SCENE = 8;
 /**
  * The homepage's first screen: one photograph per tab, full width.
  *
- * The scenes change by themselves until the reader picks one, points at the
- * screen or presses pause, and never for someone who asked for less motion.
+ * The scenes change by themselves until the reader picks one or points at the
+ * screen, and never for someone who asked for less motion.
  * Every panel is in the exported HTML.
  */
 export function HeroScenes({ scenes }: { scenes: readonly HeroScene[] }) {
@@ -111,14 +110,6 @@ export function HeroScenes({ scenes }: { scenes: readonly HeroScene[] }) {
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            className="hx-pause"
-            aria-label={playing ? 'Pause the changing scenes' : 'Play the scenes'}
-            onClick={() => setPlaying((p) => !p)}
-          >
-            {playing ? <Pause size={16} /> : <Play size={16} />}
-          </button>
         </div>
         <div className="hx-panels">
           {scenes.map((s, i) => (
