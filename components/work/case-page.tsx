@@ -114,6 +114,12 @@ export function CasePage({ study }: { study: CaseStudy }) {
               </div>
             ) : null}
           </div>
+          {/* A project with no published measurement says so. */}
+          {study.outcome ? null : (
+            <p className="pf-note">
+              There is no published figure for this project, so this page describes what was built.
+            </p>
+          )}
         </Shell>
       </Section>
 
@@ -126,21 +132,18 @@ export function CasePage({ study }: { study: CaseStudy }) {
         </Section>
       ) : null}
 
-      {/* A project with no published measurement says so. */}
-      <Section id="outcome" labelledBy="outcome-title" className="theme-band pf-deep">
-        <Shell>
-          <Head
-            id="outcome-title"
-            lines={['What', 'changed.']}
-            lede={
-              study.outcome
-                ? 'This is the result on this project.'
-                : 'There is no published figure for this project, so this page describes what was built.'
-            }
-          />
-          {study.outcome ? <p className="pf-said">{study.outcome}</p> : null}
-        </Shell>
-      </Section>
+      {study.outcome ? (
+        <Section id="outcome" labelledBy="outcome-title" className="theme-band pf-deep">
+          <Shell>
+            <Head
+              id="outcome-title"
+              lines={['What', 'changed.']}
+              lede="This is the result on this project."
+            />
+            <p className="pf-said">{study.outcome}</p>
+          </Shell>
+        </Section>
+      ) : null}
 
       {study.implementation?.length ? (
         <Section id="implementation" labelledBy="implementation-title">
@@ -192,7 +195,7 @@ export function CasePage({ study }: { study: CaseStudy }) {
       <Section id="related" labelledBy="reading-title">
         <Shell>
           <Head id="reading-title" lines={['Related', 'reading.']} />
-          <ReadNext links={study.related} />
+          <ReadNext under="reading-title" links={study.related} />
           <PostCards slugs={study.posts} />
         </Shell>
       </Section>

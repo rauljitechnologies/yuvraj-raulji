@@ -205,7 +205,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
             lines={['More on', 'this subject.']}
             lede="These topics often come up together."
           />
-          <ReadNext links={pillar.related} />
+          <ReadNext under="more-title" links={pillar.related} />
           <PostCards slugs={pillar.posts} />
         </Shell>
       </Section>

@@ -18,6 +18,8 @@ export const accentLast = (lines: readonly DisplayLine[]): readonly DisplayLine[
 
 /** A sentence as two lines of about the same length. */
 export function halves(text: string): readonly string[] {
+  const colon = text.indexOf(': ');
+  if (colon > 0) return [text.slice(0, colon + 1), text.slice(colon + 2)];
   const words = text.split(' ');
   let best = 1;
   for (let i = 1; i < words.length; i++) {

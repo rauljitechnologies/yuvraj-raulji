@@ -81,17 +81,22 @@ export function FaqBand({
 /** Related pages, as a list beside the closing call to action. */
 export function ReadNext({
   links,
+  under,
 }: {
+  /** The id of a heading already above the list, which then names it. */
+  under?: string;
   links: readonly { href: string; label: string; note?: string }[];
 }) {
   return (
-    <nav aria-labelledby="related-title">
-      <h3
-        id="related-title"
-        className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted"
-      >
-        Read next
-      </h3>
+    <nav aria-labelledby={under ?? 'related-title'}>
+      {under ? null : (
+        <h3
+          id="related-title"
+          className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-muted"
+        >
+          Read next
+        </h3>
+      )}
       <ul className="bd-next">
         {links.map((r) => (
           <li key={r.href}>

@@ -1511,7 +1511,20 @@
   --accent-bright-rgb: var(--pf-lime-rgb);
 }
 
+.yr-page main.pf .mh-night.st {
+  background: var(--pf-deep);
+}
+
+.pf .st-head h2 b {
+  color: var(--pf-lime);
+}
+
+.pf .ps-contact > .ps-contact-me {
+  background: var(--pf-deep);
+}
+
 .pf .yr-cred {
+  --surface: rgb(255 255 255 / 7%);
   --accent-bright: var(--pf-lime);
   --accent-bright-rgb: var(--pf-lime-rgb);
   background: var(--pf-deep);
@@ -1822,6 +1835,10 @@
 
   .pf-lines {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-lines li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .pf-more {

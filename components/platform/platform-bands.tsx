@@ -201,7 +201,11 @@ export function OutcomeCards({
 
 const STEP_PHOTOS: readonly HeroPhotoName[] = ['meeting', 'plan', 'code', 'desk', 'warehouse'];
 
-const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+const NAMES = new Set(['I', 'Magento', 'Shopify', 'Mixpanel', 'Google', 'Adobe', 'Varnish', 'Redis']);
+
+/** Title Case to sentence case. Names and abbreviations keep their capitals. */
+const sentence = (s: string) =>
+  s.replace(/ [A-Z][a-z]*(?=[ ,-]|$)/g, (w) => (NAMES.has(w.slice(1)) ? w : w.toLowerCase()));
 
 /** The process on tabs: the step, a photograph, and the whole plan on a card. */
 export function ProcessTabs({

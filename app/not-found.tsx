@@ -77,7 +77,7 @@ export default function NotFound() {
       <Section id="exits" labelledBy="exits-title">
         <Shell>
           <Head id="exits-title" lines={['Start from', 'one of these.']} />
-          <ReadNext links={EXITS} />
+          <ReadNext under="exits-title" links={EXITS} />
         </Shell>
       </Section>
     </Page>
