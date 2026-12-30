@@ -712,6 +712,42 @@
   }
 }
 
+/* ── On a stage ─────────────────────────────────────────────── */
+.yr-page main#main > section.ay-stage {
+  overflow: hidden;
+  padding: 0;
+  background: #1a100c;
+}
+
+.ay-stage > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ay-stage .ay-say {
+  padding: 32px clamp(20px, 4.5vw, 64px) 64px;
+}
+
+@media (width >= 900px) {
+  .ay-stage {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+  }
+
+  .ay-stage > img {
+    height: clamp(520px, 46vw, 760px);
+    object-fit: cover;
+    object-position: 40% 0;
+    mask-image: linear-gradient(to right, #000000 68%, transparent);
+  }
+
+  .ay-stage .ay-say {
+    padding-left: 0;
+  }
+}
+
 /* ── What I believe ─────────────────────────────────────────── */
 .ay-beliefs {
   background: var(--surface);

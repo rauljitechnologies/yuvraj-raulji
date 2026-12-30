@@ -327,6 +327,29 @@ export function Knows() {
   );
 }
 
+export function Speaks() {
+  return (
+    <section className="ay-stage theme-band" aria-labelledby="stage-title">
+      <img
+        src="/assets/home/me/stage-1600.webp"
+        srcSet="/assets/home/me/stage-800.webp 800w, /assets/home/me/stage-1600.webp 1600w"
+        sizes="(max-width: 899px) 100vw, 64vw"
+        alt={`${NAME} on a stage, speaking to an audience`}
+        width={1600}
+        height={1194}
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="ay-say">
+        <h2 id="stage-title" className="ay-h">
+          I talk about it <em>on stage too</em>
+        </h2>
+        <p>On a stage or on a call with you, I explain technical work in plain words.</p>
+      </div>
+    </section>
+  );
+}
+
 const BELIEF_PHOTOS: readonly PhotoName[] = [
   'home:growth',
   'meeting',
