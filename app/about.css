@@ -712,38 +712,38 @@
   }
 }
 
-/* ── On a stage ─────────────────────────────────────────────── */
-.yr-page main#main > section.ay-stage {
+/* ── The lecture ────────────────────────────────────────────── */
+.yr-page main#main > section.ay-lecture {
   overflow: hidden;
   padding: 0;
-  background: #1a100c;
+  background: #14181c;
 }
 
-.ay-stage > img {
+.ay-lecture > img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.ay-stage .ay-say {
+.ay-lecture .ay-say {
   padding: 32px clamp(20px, 4.5vw, 64px) 64px;
 }
 
 @media (width >= 900px) {
-  .ay-stage {
+  .ay-lecture {
     display: grid;
     align-items: center;
     grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
   }
 
-  .ay-stage > img {
+  .ay-lecture > img {
     height: clamp(520px, 46vw, 760px);
     object-fit: cover;
-    object-position: 40% 0;
+    object-position: 50% 0;
     mask-image: linear-gradient(to right, #000000 68%, transparent);
   }
 
-  .ay-stage .ay-say {
+  .ay-lecture .ay-say {
     padding-left: 0;
   }
 }

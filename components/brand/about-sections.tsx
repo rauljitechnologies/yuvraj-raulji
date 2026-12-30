@@ -327,24 +327,24 @@ export function Knows() {
   );
 }
 
-export function Speaks() {
+export function Teaches() {
   return (
-    <section className="ay-stage theme-band" aria-labelledby="stage-title">
+    <section className="ay-lecture theme-band" aria-labelledby="lecture-title">
       <img
-        src="/assets/home/me/stage-1600.webp"
-        srcSet="/assets/home/me/stage-800.webp 800w, /assets/home/me/stage-1600.webp 1600w"
+        src="/assets/home/me/lecture-1600.webp"
+        srcSet="/assets/home/me/lecture-800.webp 800w, /assets/home/me/lecture-1600.webp 1600w"
         sizes="(max-width: 899px) 100vw, 64vw"
-        alt={`${NAME} on a stage, speaking to an audience`}
+        alt={`${NAME} at a desk with a laptop`}
         width={1600}
         height={1194}
         loading="lazy"
         decoding="async"
       />
       <div className="ay-say">
-        <h2 id="stage-title" className="ay-h">
-          I talk about it <em>on stage too</em>
+        <h2 id="lecture-title" className="ay-h">
+          I teach it <em>as well</em>
         </h2>
-        <p>On a stage or on a call with you, I explain technical work in plain words.</p>
+        <p>I gave an online lecture on eCommerce for Parul University. On a call with you, I explain things the same way: in plain words.</p>
       </div>
     </section>
   );

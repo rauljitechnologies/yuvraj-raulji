@@ -8,7 +8,7 @@ import {
   Knows,
   Lead,
   Now,
-  Speaks,
+  Teaches,
   Studies,
 } from '../../components/brand/about-sections';
 import { ClosingPerson } from '../../components/chrome/closing-person';
@@ -84,7 +84,7 @@ export default function About() {
       <Lead />
       <Now />
       <Knows />
-      <Speaks />
+      <Teaches />
       <Beliefs />
       <ClosingPerson
         id="contact"
