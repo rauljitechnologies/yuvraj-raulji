@@ -41,6 +41,7 @@
  */
 
 import type { Anchor } from './expertise';
+import { PRICING } from './pricing';
 
 /* ═══════════════════════════════════════════════════════════════
    TYPES
@@ -73,6 +74,8 @@ export interface TechProblem {
   body: string;
   /** What the technology can actually do about it. */
   opportunity: string;
+  /** A button to the form, with this problem already filled in. */
+  ask?: { label: string; service: string; message: string };
 }
 
 /**
@@ -167,6 +170,17 @@ export interface Outcome {
   context?: string;
 }
 
+/** One finished build, in words. No figure unless one is in the record. */
+export interface Proof {
+  title: string;
+  platform: string;
+  body: string;
+  /** A case in lib/brand.ts, for its picture and its page. */
+  caseId?: string;
+  /** Where to read more when there is no case page. */
+  link?: Anchor;
+}
+
 export interface TechFaq {
   q: string;
   a: string;
@@ -212,6 +226,22 @@ export interface Technology {
   related: readonly Anchor[];
   /** Section 15. The closing question, held as lines like the H1. */
   finalHeadline: readonly string[];
+
+  /* The rest is optional: only a page written to be hired from has it. */
+
+  /** Price and risk, beside the first button. */
+  heroNote?: string;
+  /** Replaces the project tabs, and moves the work above "What is". */
+  proof?: { items: readonly Proof[]; note: string };
+  /** The Service node, when the label alone says too little. */
+  service?: {
+    name: string;
+    type: string;
+    description: string;
+    audience: string;
+    countries: readonly string[];
+    places: readonly string[];
+  };
 }
 
 /** Every technology page lives at the root. */
@@ -240,10 +270,11 @@ const SHOPIFY: Technology = {
   h1: ['Shopify commerce', 'built for growth.'],
   lede:
     'Shopify looks after payments security, uptime and platform upgrades for you. That leaves the parts that affect your sales: the theme, the checkout, the apps you run and how easily people find your products. I can help with all of those.',
-  cta: 'Discuss your Shopify project',
-  title: 'Shopify and Shopify Plus Consultant | Yuvraj Raulji',
+  cta: 'Start a project',
+  heroNote: `From ${PRICING.hourly.tiers[0].display} an hour for international clients. The first 30-minute call is free.`,
+  title: 'Shopify Plus Consultant India | Yuvraj Raulji',
   description:
-    'Shopify and Shopify Plus work where it moves the number: theme architecture, checkout, app consolidation, integrations. Including when the platform is wrong.',
+    'Shopify and Shopify Plus consultant in Vadodara, India. Theme, checkout, apps, speed and integrations, done by me directly. The first conversation is free.',
 
   quickAnswer: {
     answer:
@@ -263,6 +294,11 @@ const SHOPIFY: Technology = {
         'Most people leave at the checkout. Extra fields, a forced login or an unclear step is often enough to lose them.',
       opportunity:
         'We shorten the form, improve guest checkout and address entry, and check the order of payment options. Shopify Plus allows more changes, such as checkout extensions.',
+      ask: {
+        label: 'Fix my checkout',
+        service: 'SEO, speed or conversion',
+        message: 'Traffic is fine on my Shopify store, but conversion is not.',
+      },
     },
     {
       symptom: 'Nobody can change the theme safely',
@@ -270,6 +306,11 @@ const SHOPIFY: Technology = {
         'Years of edits sit on top of a purchased theme, so every small request goes to a developer.',
       opportunity:
         'With proper sections and blocks, your team can make everyday changes without a developer.',
+      ask: {
+        label: 'Fix my theme',
+        service: 'Improve or move my store',
+        message: 'Nobody can change my Shopify theme safely.',
+      },
     },
     {
       symptom: 'The app bill is bigger than the development budget',
@@ -277,6 +318,11 @@ const SHOPIFY: Technology = {
         'Several apps do the same job and some load scripts on every page. You pay in fees and in speed.',
       opportunity:
         'I check what each app costs in money, page weight and lock-in. Some can be replaced with a little Liquid code.',
+      ask: {
+        label: 'Fix my app bill',
+        service: 'Improve or move my store',
+        message: 'My Shopify app bill is too high.',
+      },
     },
     {
       symptom: 'Search finds nothing for products you stock',
@@ -284,6 +330,11 @@ const SHOPIFY: Technology = {
         'Customers use their own words, which may not match your product titles. They see an empty page and leave.',
       opportunity:
         'AI search matches meaning as well as words. We measure it by how many searches return nothing.',
+      ask: {
+        label: 'Fix my search',
+        service: 'AI and automation',
+        message: 'Search on my Shopify store finds nothing for products I stock.',
+      },
     },
     {
       symptom: 'The brand has outgrown the store',
@@ -291,6 +342,11 @@ const SHOPIFY: Technology = {
         'You want to sell abroad, sell wholesale or offer a configurator, and the theme cannot do it.',
       opportunity:
         'The answer may be Shopify Plus, a headless storefront or another platform. The costs are very different, so we compare them first.',
+      ask: {
+        label: 'Plan the next step',
+        service: 'Improve or move my store',
+        message: 'My brand has outgrown its Shopify store.',
+      },
     },
   ],
 
@@ -441,7 +497,43 @@ const SHOPIFY: Technology = {
   cases: ['plant-store', 'sports-nutrition'],
   posts: ['shopify-plus-vs-magento2-2026', 'shopify-headless-nextjs-guide', 'cro-double-conversion'],
   casesNote:
-    'Two D2C stores where the product page and checkout mattered most.',
+    'Two D2C stores, and the Magento B2B work behind my advice on when Shopify is not enough.',
+  proof: {
+    items: [
+      {
+        title: 'Online plant store',
+        platform: 'Shopify',
+        caseId: 'plant-store',
+        body:
+          'Customers buy on their phones, so I built custom product pages and joined OTP login and GoKwik’s one-page checkout into one store. Product page features live in the theme, which avoids extra app scripts.',
+      },
+      {
+        title: 'Sports nutrition store',
+        platform: 'Magento 2 and Shopify',
+        caseId: 'sports-nutrition',
+        body:
+          'I built the catalogue structure, filters and checkout. Most of the checkout work was removing fields and steps.',
+      },
+      {
+        title: 'B2B platform',
+        platform: 'Magento 2',
+        link: { href: '/magento/#outcomes', label: 'See the Magento results' },
+        body:
+          'Page load times came down after work on Varnish, Redis, full-page cache, a CDN and the database. B2B orders and quotes were automated, with approval steps built in.',
+      },
+    ],
+    note:
+      'On your store, we record speed, checkout completion and failed searches before I start, then compare them after launch.',
+  },
+  service: {
+    name: 'Shopify and Shopify Plus consulting and development',
+    type: 'Shopify consulting and development',
+    description:
+      'Shopify and Shopify Plus theme architecture, checkout, app consolidation, speed optimization, integrations and migration, done directly by Yuvraj Raulji.',
+    audience: 'D2C brands, retailers and multi-channel sellers',
+    countries: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
+    places: ['Europe'],
+  },
 
   outcomes: [
     {
@@ -466,9 +558,21 @@ const SHOPIFY: Technology = {
     },
   ],
   outcomesNote:
-    'I do not have a Shopify project with a published measurement. What changes in your store depends on where it starts, so we measure it before and after.',
+    'What changes in your store depends on where it starts, so we measure it before and after.',
 
   faqs: [
+    {
+      q: 'How much does a Shopify Plus consultant cost?',
+      a: `The cost depends on scope and experience. My Shopify and Shopify Plus work starts at ${PRICING.hourly.tiers[0].display} an hour for international clients. In India, monthly work starts at ${PRICING.monthly.tiers[0].display}, with a six-month minimum. Shopify’s own platform fee is separate. Larger projects are quoted after a free first call.`,
+    },
+    {
+      q: 'When should I migrate from Magento to Shopify?',
+      a: 'Migrate when running Magento costs more than its flexibility earns you: hosting, upgrades, security patches and developer time. Stay on Magento if you depend on negotiated pricing, quotes, multi-level approvals or complex catalogues. First plan URLs, redirects, order history and integrations, where most of the risk sits.',
+    },
+    {
+      q: 'Why is my Shopify store slow?',
+      a: 'Usually because of apps. Many load scripts on every page, and some leave code behind after removal. Next come large images and heavy theme code. Test on an ordinary phone, remove unused apps, then compress images. Aim for LCP under 2.5 seconds, INP under 200 milliseconds and CLS under 0.1.',
+    },
     {
       q: 'What is Shopify?',
       a: 'Shopify is a hosted eCommerce platform. It runs your storefront, products, cart and checkout, and looks after servers, security and updates. In return you pay platform fees and accept some limits on customization.',
@@ -498,16 +602,8 @@ const SHOPIFY: Technology = {
       a: 'Start with the checkout, then the product page, then search. Fewer fields and a good guest checkout usually do more than a new design.',
     },
     {
-      q: 'When should a business migrate to Shopify?',
-      a: 'When your current platform costs more to run than its flexibility is worth to you. The main risk is the switch itself: URLs, redirects, order history and integrations.',
-    },
-    {
       q: 'Shopify or Magento: which is better?',
       a: 'It depends on your business. Shopify is quicker to launch and cheaper to run. Magento handles complicated catalogues, quotes, multiple stores and B2B better. Check whether your pricing and approval rules work in a hosted checkout.',
-    },
-    {
-      q: 'How should Shopify performance be optimized?',
-      a: 'Start with the apps, because their scripts are often the heaviest part. Then look at images and theme code. Test on an ordinary phone with a normal connection.',
     },
     {
       q: 'Do you work on Shopify Plus?',

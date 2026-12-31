@@ -27,7 +27,7 @@ export const LOOKS: Record<string, Look> = {
     tone: 'green',
     photo: 'olive',
     hire: 'suit',
-    work: ['Stores I have', 'built on Shopify.'],
+    work: ['Proof from stores', 'I have built.'],
     yours: 'store',
     shop: PLANT_SHOP,
     drawings: [

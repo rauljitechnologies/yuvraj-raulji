@@ -18,9 +18,10 @@ import { StudioPortrait } from '../chrome/portrait-frame';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines } from '../homepage/motion';
 import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
+import { AskLink } from './ask-link';
 import { LOOKS } from './looks';
 import { Head, ToneHero, accentLast } from './parts';
-import { AskForm, OutcomeCards, ProblemPicker, ProcessTabs, ProjectShowcase } from './platform-bands';
+import { AskForm, OutcomeCards, ProblemPicker, ProcessTabs, ProjectShowcase, ProofCards } from './platform-bands';
 import { StoreStage } from './store-stage';
 
 /**
@@ -41,6 +42,19 @@ export function PlatformPage({ tech }: { tech: Technology }) {
   const services = servicesFor(tech.slug);
   const hire = hireFor(tech.slug);
 
+  const work = hasCases ? (
+    <Section id="work" labelledBy="work-title">
+      <Shell>
+        <Head id="work-title" lines={look.work} lede={tech.casesNote}>
+          <Btn href="/work/" variant="ghost">
+            All case studies
+          </Btn>
+        </Head>
+        {tech.proof ? <ProofCards proof={tech.proof} /> : <ProjectShowcase ids={tech.cases} />}
+      </Shell>
+    </Section>
+  ) : null;
+
   return (
     <Page
       crumbs={crumbs}
@@ -49,12 +63,14 @@ export function PlatformPage({ tech }: { tech: Technology }) {
       scope={`yr-paper pf pf--${look.tone}`}
       footerAsk={false}
     >
-      <ToneHero lines={tech.h1} lede={tech.lede} photo={look.photo}>
-        <ContactButton>{tech.cta}</ContactButton>
+      <ToneHero lines={tech.h1} lede={tech.lede} photo={look.photo} note={tech.heroNote}>
+        {tech.proof ? <AskLink from="hero">{tech.cta}</AskLink> : <ContactButton>{tech.cta}</ContactButton>}
         <Btn href={hasCases ? '#work' : '/work/'} variant="ghost">
           {hasCases ? 'View relevant work' : 'See the case studies'}
         </Btn>
       </ToneHero>
+
+      {tech.proof ? work : null}
 
       <Section id="what" labelledBy="what-title" className="theme-band pf-deep">
         <Shell>
@@ -76,18 +92,7 @@ export function PlatformPage({ tech }: { tech: Technology }) {
         </Shell>
       </Section>
 
-      {hasCases ? (
-        <Section id="work" labelledBy="work-title">
-          <Shell>
-            <Head id="work-title" lines={look.work} lede={tech.casesNote}>
-              <Btn href="/work/" variant="ghost">
-                All case studies
-              </Btn>
-            </Head>
-            <ProjectShowcase ids={tech.cases} />
-          </Shell>
-        </Section>
-      ) : null}
+      {tech.proof ? null : work}
 
       <Section id="problems" labelledBy="problems-title">
         <Shell>
@@ -104,7 +109,11 @@ export function PlatformPage({ tech }: { tech: Technology }) {
       <Section id="outcomes" labelledBy="outcomes-title" className="theme-band pf-deep">
         <Shell>
           <Head id="outcomes-title" lines={['What better technology', 'can change.']}>
-            <ContactButton>{tech.cta}</ContactButton>
+            {tech.proof ? (
+              <AskLink from="outcomes">{tech.cta}</AskLink>
+            ) : (
+              <ContactButton>{tech.cta}</ContactButton>
+            )}
           </Head>
           <OutcomeCards outcomes={tech.outcomes} drawings={look.drawings} />
           <p className="pf-note">{tech.outcomesNote}</p>
@@ -155,6 +164,17 @@ export function PlatformPage({ tech }: { tech: Technology }) {
         <Shell>
           <Head id="fit-title" lines={[`Is ${tech.name} right`, 'for your business?']} />
           <FitCards good={tech.fit.goodFit} twice={tech.fit.thinkTwice} />
+          {tech.proof ? (
+            <div className="pf-decide">
+              <p>A good fit? Tell me about your store. Not sure yet? Start with a written audit.</p>
+              <div>
+                <AskLink from="fit">{tech.cta}</AskLink>
+                <Btn href="/ecommerce-audit/" variant="ghost">
+                  Get a technical audit
+                </Btn>
+              </div>
+            </div>
+          ) : null}
         </Shell>
       </Section>
 

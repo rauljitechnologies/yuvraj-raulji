@@ -7,6 +7,7 @@ import { NAME, ROLE_TITLE } from '../../lib/identity';
 import type { Technology } from '../../lib/technology';
 import type { HeroPhotoName } from '../chrome/hero-photo';
 import { ProjectForm } from '../forms/project-form';
+import { AskLink } from './ask-link';
 import { PhotoTabs } from '../homepage-sections/photo-tabs';
 
 /**
@@ -82,12 +83,55 @@ export function ProjectShowcase({ ids }: { ids: readonly string[] }) {
   );
 }
 
+/** Finished builds side by side: the picture, what I did, where to read more. */
+export function ProofCards({ proof }: { proof: NonNullable<Technology['proof']> }) {
+  return (
+    <>
+      <ul className="pf-proof">
+        {proof.items.map((p) => {
+          const c = CASES.find((x) => x.id === p.caseId);
+          const link = p.link ?? { href: `/work/${p.caseId}/`, label: 'Read the case study' };
+          return (
+            <li key={p.title}>
+              <img
+                src={c ? c.img : '/assets/hero/warehouse-800.webp'}
+                srcSet={c ? coverSrcSet(c.img) : undefined}
+                sizes="(max-width: 899px) 92vw, 420px"
+                alt={c ? c.alt : ''}
+                width={c ? c.imgW : 800}
+                height={c ? c.imgH : 450}
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>{p.title}</h3>
+                <b>{p.platform}</b>
+                <p>{p.body}</p>
+                <Link href={link.href} className="pf-go">
+                  {link.label}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="pf-proof-note">{proof.note}</p>
+    </>
+  );
+}
+
 /** Pick the problem you have, read what can be done about it. */
 export function ProblemPicker({
   problems,
   photo,
 }: {
-  problems: readonly { symptom: string; body: string; opportunity?: string }[];
+  problems: readonly {
+    symptom: string;
+    body: string;
+    opportunity?: string;
+    ask?: { label: string; service: string; message: string };
+  }[];
   /** Stands beside a problem that has no answer of its own. */
   photo?: HeroPhotoName;
 }) {
@@ -111,6 +155,11 @@ export function ProblemPicker({
                     <Check size={20} strokeWidth={3} />
                   </span>
                   <p>{p.opportunity}</p>
+                  {p.ask ? (
+                    <AskLink from="problem" ask={{ service: p.ask.service, message: p.ask.message }}>
+                      {p.ask.label}
+                    </AskLink>
+                  ) : null}
                 </div>
               ) : photo ? (
                 <img

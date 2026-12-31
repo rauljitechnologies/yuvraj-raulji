@@ -61,6 +61,7 @@ export function ToneHero({
   photo = 'suit',
   media,
   long = false,
+  note,
   foot = <HeroStrip />,
   children,
 }: {
@@ -71,6 +72,8 @@ export function ToneHero({
   media?: ReactNode;
   /** A headline as long as a sentence, set smaller. */
   long?: boolean;
+  /** One line under the buttons, such as the price. */
+  note?: string;
   /** The bar under the hero. Null on a page that sells nothing. */
   foot?: ReactNode;
   children?: ReactNode;
@@ -91,6 +94,11 @@ export function ToneHero({
             {children ? (
               <Eager delay={0.3} className="pf-acts">
                 {children}
+              </Eager>
+            ) : null}
+            {note ? (
+              <Eager delay={0.35}>
+                <p className="pf-hero-note">{note}</p>
               </Eager>
             ) : null}
           </div>

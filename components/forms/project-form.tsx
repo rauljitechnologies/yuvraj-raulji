@@ -15,6 +15,7 @@ import {
 } from '../../lib/forms';
 import { submitLead, type LeadFields, type LeadResult } from '../../lib/lead';
 import { CONTACT } from '../../lib/contact';
+import { ASK_EVENT, type Ask } from '../platform/ask-link';
 import {
   FormResult,
   Honeypot,
@@ -107,6 +108,8 @@ export function ProjectForm({
   const [result, setResult] = useState<LeadResult | null>(null);
   /** 1 = what you need help with. 2 = your details. */
   const [step, setStep] = useState<Step>(1);
+  /** The message a button filled in, so a second button may change it. */
+  const filled = useRef('');
   /** `form_start` fires once per mount, on the first keystroke or choice. */
   const started = useRef(false);
   /*
@@ -195,6 +198,25 @@ export function ProjectForm({
     focused.current = step;
     stepRef.current?.focus();
   }, [step]);
+
+  /* A button higher up a platform page can choose the answer it was pressed
+     for. What the reader has typed themselves is never replaced. */
+  useEffect(() => {
+    if (source !== 'platform-page') return;
+    const fill = (e: Event) => {
+      const { service, message } = (e as CustomEvent<Ask>).detail;
+      setF((v) => ({
+        ...v,
+        service: service ?? v.service,
+        message: !v.message || v.message === filled.current ? (message ?? v.message) : v.message,
+      }));
+      filled.current = message ?? filled.current;
+      setErrors({});
+      setStep(1);
+    };
+    window.addEventListener(ASK_EVENT, fill);
+    return () => window.removeEventListener(ASK_EVENT, fill);
+  }, [source]);
 
   /**
    * Leave the current step for the next one, if the current one validates.

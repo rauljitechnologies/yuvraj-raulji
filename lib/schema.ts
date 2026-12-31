@@ -38,7 +38,7 @@ import { DESCRIPTION, PERSON_JOB_TITLE, ROLES_ADDITIONAL, ROLE_TITLE } from './i
 import { PILLARS, pillarHref, type Pillar } from './expertise';
 import { TECHNOLOGIES, techHref, type Technology } from './technology';
 import { POSTS, postDateISO } from './posts';
-import { serviceHref, type PlatformService } from './platform-services';
+import { serviceHref, servicesFor, type PlatformService } from './platform-services';
 import { HIRE } from './hire';
 import { AGENCIES } from './agencies';
 import { AUDIT } from './audit-offer';
@@ -521,12 +521,34 @@ export function technologySchema(tech: Technology, crumbs: Crumb[]) {
     {
       '@type': 'Service',
       '@id': `${SITE_URL}${path}#service`,
-      name: tech.label,
-      serviceType: tech.label,
-      description: tech.description,
+      name: tech.service?.name ?? tech.label,
+      serviceType: tech.service?.type ?? tech.label,
+      description: tech.service?.description ?? tech.description,
       url: `${SITE_URL}${path}`,
       provider: personRef,
-      areaServed: 'Worldwide',
+      areaServed: tech.service
+        ? [
+            ...tech.service.countries.map((name) => ({ '@type': 'Country', name })),
+            ...tech.service.places.map((name) => ({ '@type': 'Place', name })),
+          ]
+        : 'Worldwide',
+      ...(tech.service
+        ? {
+            audience: { '@type': 'BusinessAudience', audienceType: tech.service.audience },
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: `${tech.name} services`,
+              itemListElement: servicesFor(tech.slug).map((s) => ({
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: s.label,
+                  url: `${SITE_URL}${serviceHref(s.platform, s.slug)}`,
+                },
+              })),
+            },
+          }
+        : {}),
     },
     faqNode(path, tech.faqs),
   ]);

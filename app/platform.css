@@ -1113,6 +1113,126 @@
   color: var(--pf-on);
 }
 
+.pf-answer .yr-btn {
+  margin-top: 26px;
+}
+
+.yr-page main .pf-answer .yr-btn span {
+  display: inline;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
+/* ── Proof: finished builds side by side ────────────────────── */
+.pf-proof {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-proof > li {
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  border-radius: 24px;
+  background: var(--surface-elevated);
+}
+
+.pf-proof img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.pf-proof > li > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 26px 28px;
+}
+
+.yr-page main .pf-proof h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.pf-proof b {
+  margin-top: 6px;
+  color: var(--accent-bright);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.yr-page main .pf-proof p {
+  margin: 14px 0 22px;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.pf-proof .pf-go {
+  margin-top: auto;
+  color: var(--accent-bright);
+}
+
+.yr-page main .pf-proof-note {
+  max-width: 62ch;
+  margin: 32px 0 0;
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.yr-page main .pf-hero-note {
+  max-width: 48ch;
+  margin: 18px 0 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* The two next steps under the fit test. */
+.pf-decide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: 32px;
+}
+
+.yr-page main .pf-decide p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.pf-decide > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (width >= 900px) {
+  .pf-proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* ── What changes ───────────────────────────────────────────── */
 .pf-out {
   display: grid;
