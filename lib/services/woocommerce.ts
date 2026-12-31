@@ -173,8 +173,8 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
 
     faqs: [
       {
-        q: 'When should a business move off WooCommerce?',
-        a: 'When your pricing, approvals, number of stores or catalogue has outgrown what plugins can do. A slow store is not enough reason, because that is usually hosting, one plugin or a slow query.',
+        q: 'Is a slow store a reason to leave WooCommerce?',
+        a: 'Not by itself. A slow store is usually hosting, one plugin or a slow query. Move when your pricing, approvals, number of stores or catalogue has outgrown what plugins can do.',
       },
       {
         q: 'How many plugins is too many?',

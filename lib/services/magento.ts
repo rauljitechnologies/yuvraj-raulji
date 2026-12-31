@@ -1362,8 +1362,8 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     faqs: [
       {
-        q: 'How do you decide which system owns a field?',
-        a: 'I ask where the information is created and who is responsible for it. The warehouse creates stock figures, so stock usually belongs to the ERP. If two systems disagree, whose number would you act on?',
+        q: 'Should Magento or the ERP own stock figures?',
+        a: 'Usually the ERP, because the warehouse creates those figures. For any other field, ask where the information is created and who is responsible for it. If two systems disagree, whose number would you act on?',
       },
       {
         q: 'Should Magento integrations be real time?',

@@ -523,8 +523,8 @@ export const FAQS: readonly QaBlock[] = [
   },
   {
     no: '08',
-    q: 'What is AI search?',
-    a: 'AI search looks at what a person means, as well as the words they use. A full sentence, such as a gift request under a budget for a specific occasion, can return products, categories or guidance, because the search understands what the person is looking for.',
+    q: 'Does my store need AI search?',
+    a: 'It is worth testing if customers describe what they want in full sentences, or find nothing for products you stock. If your product data is poor, fix that first, because AI search cannot make up for it.',
   },
   {
     no: '09',
@@ -538,13 +538,13 @@ export const FAQS: readonly QaBlock[] = [
   },
   {
     no: '11',
-    q: 'What is AI commerce?',
-    a: 'AI commerce uses artificial intelligence across product discovery, search, recommendations, catalogue enrichment, customer support and purchasing workflows to create more relevant digital shopping experiences.',
+    q: 'Where should an online store start with AI?',
+    a: 'Start with one repeated task you can measure, such as filling in missing product data or improving the search on your store. A person checks the output, and you compare the numbers before and after.',
   },
   {
     no: '12',
-    q: 'What is headless commerce?',
-    a: 'Headless commerce separates the customer-facing frontend from the commerce backend through APIs, so a business can build a custom experience while keeping the underlying commerce platform.',
+    q: 'Does my business need a headless store?',
+    a: 'Usually only if your storefront has to change faster than your eCommerce platform allows. If you mainly want a faster store, a better theme often costs less.',
   },
   {
     no: '13',
