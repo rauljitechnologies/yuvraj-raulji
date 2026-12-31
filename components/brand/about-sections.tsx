@@ -5,6 +5,7 @@ import { CAREER } from '../../lib/career';
 import { EDUCATION } from '../../lib/site';
 import { NAME, ROLE_TITLE } from '../../lib/identity';
 import { PhotoCards, type PhotoName } from '../chrome/person';
+import { Portrait } from '../chrome/portrait-frame';
 import { ContactButton } from '../homepage/contact-button';
 import { Btn, InlineLink, Shell } from '../homepage/primitives';
 
@@ -180,14 +181,7 @@ export function FourJobs() {
         </div>
         <div className="ay-desks">
           <figure>
-            <img
-              src={`${ME}/stand-523.webp`}
-              alt={`${NAME} standing in a blue velvet jacket`}
-              width={523}
-              height={1213}
-              loading="lazy"
-              decoding="async"
-            />
+            <Portrait of="olive" sizes="(min-width: 640px) and (max-width: 999px) 92vw, 700px" />
           </figure>
           <article data-tone="white">
             <div className="ay-doc" aria-hidden="true">
@@ -248,16 +242,7 @@ export function Lead() {
         </p>
         <p>I still write code every day. It keeps my advice honest.</p>
       </div>
-      <img
-        src="/assets/home/yr-cut-seated-900.webp"
-        srcSet="/assets/home/yr-cut-seated-480.webp 458w, /assets/home/yr-cut-seated-900.webp 858w"
-        sizes="(max-width: 899px) 80vw, 500px"
-        alt={`${NAME}, seated, in a dark suit`}
-        width={858}
-        height={1239}
-        loading="lazy"
-        decoding="async"
-      />
+      <Portrait of="dusk" sizes="(max-width: 899px) 100vw, 58vw" />
     </section>
   );
 }

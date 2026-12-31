@@ -88,6 +88,7 @@ export default function About() {
       <Beliefs />
       <ClosingPerson
         id="contact"
+        pose="polo"
         heading={
           <Lines as="h2" id="contact-title" lines={['That is me.', { text: 'What about you?', accent: true }]} />
         }

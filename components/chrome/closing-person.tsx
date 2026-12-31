@@ -15,6 +15,13 @@ const POSES = {
     h: 1289,
   },
   stand: { src: '/assets/home/me/stand-523.webp', srcSet: undefined, w: 523, h: 1213 },
+  /* Not a cut-out: a photograph on its own wall, filling the end of the card. */
+  polo: {
+    src: '/assets/home/me/polo-1200.webp',
+    srcSet: '/assets/home/me/polo-640.webp 640w, /assets/home/me/polo-1200.webp 1200w',
+    w: 1200,
+    h: 1220,
+  },
 } as const;
 
 /**
@@ -47,7 +54,7 @@ export function ClosingPerson({
           data-pose={pose}
           src={p.src}
           srcSet={p.srcSet}
-          sizes="(max-width: 899px) 70vw, 460px"
+          sizes={pose === 'polo' ? '(max-width: 899px) 92vw, 600px' : '(max-width: 899px) 70vw, 460px'}
           alt={`${NAME}, ${ROLE_TITLE}`}
           width={p.w}
           height={p.h}

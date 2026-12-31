@@ -535,6 +535,93 @@
   }
 }
 
+.cp-card > img[data-pose='polo'] {
+  width: 100%;
+  max-width: none;
+}
+
+@media (width >= 900px) {
+  .cp-card > img[data-pose='polo'] {
+    right: 0;
+    width: 42%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
+
+/* The partner band on /how-we-work/. Its heading is one sentence in two halves, so
+   the type is sized to keep each half on one line beside the portrait. */
+.yr-page main #partner .cp-card {
+  background:
+    radial-gradient(48% 78% at 80% 62%, rgb(255 255 255 / 20%), transparent),
+    linear-gradient(120deg, var(--pf-deep), var(--pf));
+}
+
+.yr-page main #partner h2 {
+  font-size: clamp(30px, 4vw, 54px);
+  text-wrap: balance;
+}
+
+#partner .cp-say {
+  position: relative;
+  z-index: 1;
+}
+
+#partner .cp-say p {
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+@media (width < 640px) {
+  #partner .cp-say {
+    padding-bottom: 20px;
+  }
+
+  #partner .cp-card > img {
+    width: 82%;
+    height: 330px;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
+
+@media (width >= 640px) {
+  #partner .cp-card {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    min-height: 420px;
+    align-items: center;
+  }
+
+  #partner .cp-say {
+    padding-right: 0;
+  }
+
+  #partner .cp-card > img {
+    position: absolute;
+    right: 3%;
+    bottom: 0;
+    width: 34%;
+    max-width: 390px;
+    height: 92%;
+    margin: 0;
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+}
+
+@media (width >= 1200px) {
+  #partner .cp-card {
+    min-height: 540px;
+  }
+
+  #partner .cp-card > img {
+    right: 5%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
+
 /* ── Seven photo cards: four, then three ────────────────────── */
 .ps-cards[data-n='7'] > li {
   min-height: 320px;

@@ -1,4 +1,5 @@
 import { Lines } from './homepage/motion';
+import { Btn } from './homepage/primitives';
 import { ClosingPerson } from './chrome/closing-person';
 import { AccordionBand } from './chrome/home-sections';
 import { PhotoCards, Points, type PhotoName } from './chrome/person';
@@ -463,6 +464,7 @@ export function TechnologyPartner() {
       </Section>
       <ClosingPerson
         id="partner"
+        pose="arms"
         heading={
           <Lines
             as="h2"
@@ -476,7 +478,10 @@ export function TechnologyPartner() {
           who can understand the problem and make the technology decision.
         </p>
         <div className="cp-acts">
-          <Button href="/hire/">Hire me for your project</Button>
+          <Btn href="/hire/">Hire me for your project</Btn>
+          <Btn href="/technology-partner/" variant="ghost" arrow={false}>
+            What a technology partner does
+          </Btn>
         </div>
       </ClosingPerson>
     </>

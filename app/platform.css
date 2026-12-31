@@ -1773,6 +1773,13 @@
   color: #ffffff;
 }
 
+/* /hire/ asks in two long lines. Sized so each one fits this column. */
+.yr-page main.pf .pf-ask-say > #next-title {
+  font-size: clamp(30px, 2.3vw, 33px);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
 .yr-page main .pf-ask-say > p {
   margin: 20px 0 0;
   color: var(--text-secondary);
