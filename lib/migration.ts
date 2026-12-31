@@ -57,7 +57,7 @@ export const MIGRATION = {
   cta: 'Discuss a replatforming decision',
   title: 'Magento to Shopify Migration | Yuvraj Raulji',
   description:
-    'When moving between Magento 2 and Shopify Plus is the right call, when it is not, what actually transfers, and how a cutover runs without losing rankings.',
+    'Magento to Shopify migration: when to move, when to stay, what transfers, and how to switch without losing your search rankings.',
 
   primaryKeyword: 'magento to shopify migration',
   secondaryKeywords: [

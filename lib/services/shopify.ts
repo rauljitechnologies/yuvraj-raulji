@@ -147,7 +147,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'There is no percentage on this page. I do not have a Shopify project with a published measurement.',
+      'What you save depends on the apps and theme you have today, so we list both before anything is changed.',
 
     faqs: [
       {
@@ -436,15 +436,15 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     eyebrow: 'Yuvraj Raulji | Shopify optimization',
     h1: ['Shopify is fast until', 'you make it slow.'],
     lede:
-      'Shopify itself is fast. Stores slow down because of apps that load scripts on every page, old theme sections and oversized images. All three can be fixed without leaving the platform.',
+      'Shopify itself is fast. Stores slow down because of apps that load scripts on every page, old theme sections and oversized images. Shopify speed optimization means fixing those three, without leaving the platform.',
     cta: 'Discuss Shopify optimization',
-    title: 'Shopify Store Optimization | Yuvraj Raulji',
+    title: 'Shopify Speed Optimization | Yuvraj Raulji',
     description:
-      'Shopify speed and conversion work: app and script consolidation, theme and Liquid performance, Core Web Vitals, product page and checkout conversion.',
+      'Shopify speed optimization: fewer apps and scripts, lighter theme code, better Core Web Vitals, then product page and checkout conversion work.',
 
-    primaryKeyword: 'shopify store optimization',
+    primaryKeyword: 'shopify speed optimization',
     secondaryKeywords: [
-      'shopify speed optimization',
+      'shopify store optimization',
       'shopify conversion rate optimization',
       'shopify core web vitals',
       'shopify theme performance',
@@ -565,8 +565,8 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
 
     faqs: [
       {
-        q: 'Why is my Shopify store slow?',
-        a: 'Usually apps, a heavy theme and large images, in that order. Shopify looks after the servers, so the delay normally comes from what has been added to the store.',
+        q: 'What should I fix first on a slow Shopify store?',
+        a: 'Start with the apps, then the theme, then large images. Shopify looks after the servers, so the delay normally comes from what has been added to the store.',
       },
       {
         q: 'Do Shopify apps really slow the store down?',
@@ -756,7 +756,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The order and quote automation on this site comes from a Magento B2B platform. I do not have a Shopify integration with a published measurement.',
+      'The order and quote automation on this site comes from a Magento B2B platform, not from a Shopify store.',
 
     faqs: [
       {

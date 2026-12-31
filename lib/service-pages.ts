@@ -58,6 +58,7 @@
  */
 
 import type { ServiceAnchor } from './platform-services';
+import { PRICING } from './pricing';
 import { GROWTH_SERVICE_PAGES } from './service-pages-growth';
 
 export interface ServiceChallenge {
@@ -424,11 +425,12 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     lede:
       'Custom Shopify themes, private apps, checkout work and app clean-up. This is for stores that are selling well but have become slow or hard to change.',
     cta: 'Discuss Your Shopify Project',
-    title: 'Shopify Development Services | Yuvraj Raulji',
+    title: 'Hire a Shopify Developer | Shopify Development Services',
     description:
-      'Shopify and Shopify Plus development: custom themes, private apps, checkout extensions and app consolidation. Senior engineering, not a theme install.',
+      'Hire a senior Shopify developer for custom themes, private apps, checkout extensions and app clean-up. A written price first, and you work with me directly.',
     primaryKeyword: 'shopify development services',
     secondaryKeywords: [
+      'hire shopify developer',
       'custom shopify theme development',
       'shopify liquid development',
       'shopify theme development',
@@ -530,6 +532,10 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     cases: ['plant-store', 'sports-nutrition', 'fashion-d2c'],
     faqs: [
+      {
+        q: 'How do I hire you as a Shopify developer?',
+        a: `Send me your store address and what you need. We have a free 30-minute call, then you get a written scope and a price before you commit. Hourly work starts at ${PRICING.hourly.tiers[0].display} for international clients, and you work with me directly.`,
+      },
       {
         q: 'Do I need Shopify Plus for custom development?',
         a: 'For most work, no. Themes, custom apps and integrations run on standard Shopify. You need Plus for deeper checkout changes, custom Functions and extra stores under one account.',
