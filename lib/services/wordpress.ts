@@ -163,7 +163,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'There is no figure here because none of the six case studies on this site is published as a WordPress result. My WordPress experience includes custom builds, themes, plugins and hosting on AWS.',
+      'My WordPress experience includes custom builds, themes, plugins and hosting on AWS. The six case studies on this site are from other platforms, so ask me about this work on the call.',
 
     faqs: [
       {
@@ -365,7 +365,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'I do not publish traffic figures here. None of the six case studies on this site is published as a WordPress result, and past migration results belong to the organizations involved.',
+      'We record your rankings and traffic before the move, so you can check the same pages afterwards. None of the case studies on this site is a WordPress project.',
 
     faqs: [
       {
@@ -567,7 +567,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'I do not have a WordPress project with a published measurement, so I do not claim a figure here.',
+      'How much faster your site can get depends on its theme, plugins and hosting. We measure it first, then compare the same pages after the work.',
 
     faqs: [
       {
@@ -769,7 +769,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'There is no measured figure here. The automation results on this site come from a Magento B2B platform, and I do not have a WordPress integration with a published measurement.',
+      'The automation results on this site come from a Magento B2B platform, not from a WordPress site.',
 
     faqs: [
       {

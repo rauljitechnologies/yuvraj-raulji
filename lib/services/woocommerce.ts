@@ -169,7 +169,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'There is no figure on this page because none of the six case studies on this site is a WooCommerce store. My WooCommerce experience includes custom builds, themes, plugins, and checkout and catalogue changes.',
+      'My WooCommerce experience includes custom builds, themes, plugins, and checkout and catalogue changes. The six case studies on this site are from other platforms, so ask me about this work on the call.',
 
     faqs: [
       {
@@ -370,7 +370,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'I do not publish traffic figures here. None of the six case studies on this site is a WooCommerce store, and past migration results belong to the businesses involved.',
+      'We record your rankings and traffic before the move, so you can compare the same pages afterwards. The case studies on this site are from other platforms.',
 
     faqs: [
       {
@@ -571,7 +571,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'I do not have a WooCommerce project with a published measurement, so I do not claim a figure here.',
+      'How much faster your store can get depends on its plugins, hosting and database. We measure all three first, then compare the same pages after the work.',
 
     faqs: [
       {
@@ -772,7 +772,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'The order and quote automation on this site comes from a Magento B2B platform. I do not have a WooCommerce integration with a published measurement.',
+      'The order and quote automation on this site comes from a Magento B2B platform, not from a WooCommerce store.',
 
     faqs: [
       {

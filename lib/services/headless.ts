@@ -153,7 +153,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'There is no percentage on this page. I do not have a headless project with a published measurement, and results depend heavily on how each storefront is built.',
+      'Results depend on how each storefront is built, so we measure your current theme before recommending a move.',
 
     faqs: [
       {
@@ -567,7 +567,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'I do not publish a traffic or speed figure here. Results depend on how each storefront is built, so another project’s number would not apply to yours.',
+      'Every storefront is built differently, so we measure each page type before and after it moves.',
 
     faqs: [
       {
@@ -769,7 +769,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'I do not publish a score or percentage here. What you can gain depends on how your storefront is built today.',
+      'What you can gain depends on how your storefront is built today, so the work starts with a measurement.',
 
     faqs: [
       {

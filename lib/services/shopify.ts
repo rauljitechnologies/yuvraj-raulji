@@ -561,7 +561,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       },
     ],
     outcomesNote:
-      'There is no percentage here. What a Shopify store can gain depends on how many apps and scripts it carries today.',
+      'What your store can gain depends on how many apps and scripts it carries today, so we count and measure those first.',
 
     faqs: [
       {

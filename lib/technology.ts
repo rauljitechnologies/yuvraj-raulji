@@ -1517,7 +1517,7 @@ const WOOCOMMERCE: Technology = {
     },
   ],
   outcomesNote:
-    'There is no figure on this page because none of the six case studies on this site is a WooCommerce store. My WooCommerce experience includes custom builds, themes, plugins, checkout and catalogue changes, security and speed work.',
+    'My WooCommerce experience includes custom builds, themes, plugins, checkout and catalogue changes, security and speed work. The six case studies on this site are from other platforms.',
 
   faqs: [
     {
@@ -1817,7 +1817,7 @@ const WORDPRESS: Technology = {
     },
   ],
   outcomesNote:
-    'There is no figure here because none of the six case studies on this site is published as a WordPress result. My experience includes custom builds, themes, plugins, and hosting WordPress and WooCommerce on AWS with EC2, RDS, S3 and Nginx.',
+    'My WordPress experience includes custom builds, themes, plugins, and hosting WordPress and WooCommerce on AWS with EC2, RDS, S3 and Nginx. None of the six case studies on this site is a WordPress project.',
 
   faqs: [
     {
@@ -2109,7 +2109,7 @@ const HEADLESS: Technology = {
     },
   ],
   outcomesNote:
-    'There is no percentage on this page. I have built headless storefronts, but none of them has a published measurement.',
+    'I have built headless storefronts. What you gain depends on your current theme and hosting, so we measure those before you decide.',
 
   faqs: [
     {
@@ -3335,7 +3335,7 @@ const MIXPANEL: Technology = {
     },
   ],
   outcomesNote:
-    'There is no percentage here. The measurement work on this site uses GA4, Google Tag Manager and the dataLayer, and I do not have a Mixpanel project with a published figure.',
+    'The measurement work on this site uses GA4, Google Tag Manager and the dataLayer, not Mixpanel. The same planning applies: agree the names and rules first, then add the tracking.',
 
   faqs: [
     {
@@ -3607,7 +3607,7 @@ const NEXTJS: Technology = {
     },
   ],
   outcomesNote:
-    'There is no percentage for a client project here. Results depend on how each storefront is rendered and cached, so another project’s figure would not tell you what yours can gain.',
+    'On a client project, results depend on how the storefront is rendered and cached. We measure yours first, then agree what to aim for.',
 
   faqs: [
     {
