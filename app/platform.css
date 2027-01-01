@@ -1316,6 +1316,14 @@
   line-height: 1.12;
 }
 
+/* Crimson does not show on this orange, so the button is white here too. */
+.pf--orange :is(.pf-answer, .pf-jobs) .yr-btn--primary,
+.pf--orange :is(.pf-answer, .pf-jobs) .yr-btn--primary:is(:hover, :focus-visible) {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #7e2706;
+}
+
 /* One product through the draft and the check. */
 .pf-draft {
   margin-top: 20px;

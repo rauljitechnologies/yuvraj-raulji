@@ -1051,9 +1051,10 @@ const MAGENTO: Technology = {
   lede:
     'Magento is worth its cost when your catalogue, pricing or approval process is complicated and has to stay that way. I have worked on it for nine years, mostly on large and difficult stores. I also tell plenty of people they do not need it.',
   cta: 'Discuss your Magento architecture',
-  title: 'Magento 2 and Adobe Commerce Consultant | Yuvraj Raulji',
+  heroNote: `From ${PRICING.hourly.tiers[0].display} an hour for international clients. The first 30-minute call is free.`,
+  title: 'Magento 2 & Adobe Commerce Consultant | AI Automation',
   description:
-    'Magento 2 and Adobe Commerce: large multi-store catalogues, B2B approval workflows, performance engineering and migrations run without going offline.',
+    'Magento 2 and Adobe Commerce consultant in India. Large catalogues, B2B approvals and speed, plus AI for product data and quotes. The first call is free.',
 
   quickAnswer: {
     answer:
@@ -1073,6 +1074,11 @@ const MAGENTO: Technology = {
         'Pages take longer to start loading, and real visitors have a slow time even when tests look fine. The cause is usually the cache or the database.',
       opportunity:
         'On a busy B2B platform I used Varnish, Redis, full-page cache, a CDN and database work, with no theme changes.',
+      ask: {
+        label: 'Fix my store speed',
+        service: 'SEO, speed or conversion',
+        message: 'My Magento store is slow and nobody can say why.',
+      },
     },
     {
       symptom: 'B2B orders need too many people',
@@ -1080,6 +1086,11 @@ const MAGENTO: Technology = {
         'Quotes, special prices and approvals go through email and spreadsheets, and everyone waits.',
       opportunity:
         'I built five-level approvals into Magento for development, B2B orders, quotes and vendor management. Orders and quotes then moved through the system and not through email.',
+      ask: {
+        label: 'Fix my approvals',
+        service: 'Improve or move my store',
+        message: 'B2B orders on my Magento store need too many people.',
+      },
     },
     {
       symptom: 'Each new store is another copy',
@@ -1087,6 +1098,11 @@ const MAGENTO: Technology = {
         'The stores have drifted apart, so one change has to be made four times.',
       opportunity:
         'Good website, store and attribute settings let stores share what they have in common. It costs less to do this early.',
+      ask: {
+        label: 'Plan my stores',
+        service: 'Improve or move my store',
+        message: 'Each new Magento store we open is another copy.',
+      },
     },
     {
       symptom: 'Search engines struggle with your catalogue',
@@ -1094,6 +1110,11 @@ const MAGENTO: Technology = {
         'Filter pages use up crawling, category pages are thin and product data is hard to read.',
       opportunity:
         'We set rules for filter pages and canonicals, and organize product data so that search engines, filters and AI tools can use it.',
+      ask: {
+        label: 'Fix my catalogue SEO',
+        service: 'SEO, speed or conversion',
+        message: 'Search engines struggle with my Magento catalogue.',
+      },
     },
     {
       symptom: 'The ERP connection takes all your time',
@@ -1101,6 +1122,11 @@ const MAGENTO: Technology = {
         'Separate scripts sync stock, prices and orders, and a change on either side breaks them.',
       opportunity:
         'We agree which system owns each field and build one clear connection through the Magento API.',
+      ask: {
+        label: 'Fix my ERP connection',
+        service: 'Connect my systems',
+        message: 'The connection between Magento and my ERP takes too much time.',
+      },
     },
   ],
 
@@ -1165,40 +1191,76 @@ const MAGENTO: Technology = {
     },
   ],
 
-  ai: [
-    {
-      title: 'Product data at scale',
-      what: 'Drafts attributes, descriptions and structured data for a catalogue too large to write by hand.',
-      how: 'It reads your product data, supplier files and images, and prepares the missing fields in batches through the Magento API.',
-      value: 'More complete attributes, which filters, search and category pages all depend on.',
-      human: 'A person approves each batch and checks samples afterwards. At 500,000 products, even 98% accuracy leaves ten thousand wrong pages.',
-      limit: 'It cannot fix a wrong supplier file. The mistake is copied to more places.',
+  /* The cards in `aiWork` say this instead. */
+  ai: [],
+
+  aiWork: {
+    lines: ['Generative AI and AI automation', 'for Magento.'],
+    lede: 'Large catalogues and B2B orders create a lot of repeated work. These are the five jobs I would look at first.',
+    items: [
+      {
+        title: 'Product data at scale',
+        problem: 'Thousands of products have missing attributes, so filters, search and category pages suffer.',
+        solution: 'AI drafts the missing fields from supplier files. Rules check them against the attribute set, and a person approves each batch.',
+        stack: ['LLM API', 'Magento REST API', 'message queues', 'n8n'],
+        kpi: 'Attributes filled in, and drafts approved without edits.',
+        more: { href: '/services/generative-ai/', label: 'Generative AI services' },
+        ask: { label: 'Fix my product data', message: 'I want AI to help with product data on my Magento store.' },
+      },
+      {
+        title: 'Quote and order automation',
+        problem: 'Quote requests arrive by email and PDF, and someone types them in again.',
+        solution: 'AI reads the document and prepares a draft. Fixed rules send it to the right person, who approves price and credit.',
+        stack: ['n8n', 'LLM API', 'Magento REST API', 'approval rules'],
+        kpi: 'Time from request to quote, and drafts a person had to correct.',
+        more: { href: '/services/workflow-automation/', label: 'Workflow automation' },
+        ask: { label: 'Automate my quotes', message: 'I want to automate quotes or orders on my Magento store.' },
+      },
+      {
+        title: 'Assistant for B2B buyers',
+        problem: 'Buyers call your sales team for specifications, delivery terms and order status.',
+        solution: 'Answers come from your own documents. Prices and orders come from a live lookup after sign-in, so each company sees only its own.',
+        stack: ['RAG', 'vector database', 'Magento GraphQL'],
+        kpi: 'Questions solved without a person, and wrong answers in a weekly sample.',
+        more: { href: '/services/rag-llm-applications/', label: 'RAG and LLM applications' },
+        ask: { label: 'Plan my assistant', message: 'I want an assistant that answers buyer questions on my Magento store.' },
+      },
+      {
+        title: 'Search that understands meaning',
+        problem: 'Customers describe what they need, and search only knows your product titles.',
+        solution: 'Search by meaning runs next to your current search, so SKUs and part numbers still match exactly.',
+        stack: ['Embeddings', 'OpenSearch', 'Magento GraphQL'],
+        kpi: 'Searches with no results, and searches that lead to the cart.',
+        more: { href: '/ai-search/', label: 'AI search' },
+        ask: { label: 'Improve my search', message: 'I want search on my Magento store to understand what customers mean.' },
+      },
+      {
+        title: 'MCP and AI agents',
+        problem: 'AI assistants cannot reach your catalogue, prices or ERP safely.',
+        solution: 'Use Adobe’s own MCP server where your Adobe Commerce plan supports it. Build a custom one only for the gaps, starting read-only.',
+        stack: ['MCP', 'Magento GraphQL', 'Next.js or PWA Studio', 'Node.js'],
+        kpi: 'Tool calls that succeed, and actions stopped for approval.',
+        more: { href: '/services/ai-agents/', label: 'AI agents' },
+        ask: { label: 'Connect my store', message: 'I want to connect my Magento store to AI agents or MCP.' },
+      },
+    ],
+    offer: {
+      title: 'Bring one task your team repeats every week.',
+      body: 'On the call I tell you if it needs AI, a simple workflow or nothing.',
+      price: `Generative AI work from ${PRICING.hourly.tiers[2].display} an hour. The first 30-minute call is free.`,
+      ask: { label: 'Talk about one task', message: 'One task my team repeats every week is: ' },
     },
-    {
-      title: 'Search that understands meaning',
-      what: 'Finds products even when the customer’s words do not match your titles.',
-      how: 'Product text and attributes are compared by meaning, next to your current search, so SKUs and part numbers still match exactly.',
-      value: 'Fewer searches with no results and more sales from search.',
-      human: 'Someone reviews failed searches every month. Some of them show products you may want to stock.',
-      limit: 'It cannot make up for poor product data.',
+    example: {
+      title: 'One product, from facts to approved text',
+      note: 'An example with a made-up product.',
+      facts: ['Torx bit', 'T25', '25 mm long', 'S2 steel', 'pack of 10'],
+      draft: 'T25 Torx bit, 25 mm long, in a pack of 10.',
+      wrong: 'Fits every impact driver.',
+      final: 'T25 Torx bit, 25 mm long, in a pack of 10. Made from S2 steel.',
+      why: 'The product facts never said which tools it fits, so a person took that line out.',
     },
-    {
-      title: 'Less manual work',
-      what: 'Takes repeated steps out of quotes, approvals and product checks.',
-      how: 'Workflows connect to the Magento API and your approval steps. AI is used only where a step has to read a document.',
-      value: 'On a B2B platform, I automated order and quote approvals with fixed rules and no AI.',
-      human: 'A named person still approves prices, credit and promises to customers.',
-      limit: 'It cannot fix a step you do not need. Remove that step first.',
-    },
-    {
-      title: 'Finding differences between systems',
-      what: 'Shows where Magento, the ERP and the PIM disagree, before a customer notices.',
-      how: 'A scheduled check compares them and sorts the differences by type.',
-      value: 'Fewer oversells and price disputes, and problems found while they are small.',
-      human: 'A person decides which value is right.',
-      limit: 'It reports differences and does not correct them.',
-    },
-  ],
+    note: 'I have automated B2B orders and quotes on Magento with fixed rules and no AI. AI is the newest part of my work, and I do not have a published AI result yet. We start with one small job and measure it.',
+  },
 
   architecture: [
     { name: 'Customer', detail: 'Web and mobile, plus the B2B buyer working inside an approval chain.', tech: ['Browser', 'PWA'] },
@@ -1249,7 +1311,7 @@ const MAGENTO: Technology = {
     ],
   },
 
-  cases: ['marketplace', 'b2b-procurement'],
+  cases: ['b2b-procurement', 'marketplace', 'sports-nutrition'],
   posts: [
     'magento2-seo-technical-audit',
     'magento2-checkout-optimization',
@@ -1258,7 +1320,44 @@ const MAGENTO: Technology = {
     'shopify-plus-vs-magento2-2026',
   ],
   casesNote:
-    'Two builds that needed what Magento does well: a large catalogue and B2B approvals.',
+    'B2B approvals, a large catalogue and a simpler checkout, each on Magento 2.',
+
+  proof: {
+    items: [
+      {
+        title: 'Procurement and approvals platform',
+        platform: 'Magento 2',
+        caseId: 'b2b-procurement',
+        body:
+          'A request goes through quotes, several approvals and the final order in one system. I designed the approval steps, roles and permissions, and connected the ERP and CRM.',
+      },
+      {
+        title: 'Multi-category marketplace',
+        platform: 'Magento 2',
+        caseId: 'marketplace',
+        body:
+          'One installation runs several storefronts from a single large catalogue. I led the project and decided the store setup, the catalogue structure and the custom modules.',
+      },
+      {
+        title: 'Sports nutrition store',
+        platform: 'Magento 2 and Shopify',
+        caseId: 'sports-nutrition',
+        body:
+          'The catalogue structure, filters and checkout are my work. The checkout got simpler by removing fields and steps.',
+      },
+    ],
+    note:
+      'On your store, we record speed, failed searches and the time an approval takes before I start, then compare them after launch.',
+  },
+  service: {
+    name: 'Magento 2 and Adobe Commerce consulting, AI automation and generative AI',
+    type: 'Magento consulting and AI automation',
+    description:
+      'Magento 2 and Adobe Commerce development, with generative AI for product data, quote and order automation, RAG assistants and MCP integrations, done directly by Yuvraj Raulji.',
+    audience: 'B2B companies, multi-store retailers and businesses with large catalogues',
+    countries: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
+    places: ['Europe'],
+  },
 
   outcomes: [
     {
@@ -1292,6 +1391,22 @@ const MAGENTO: Technology = {
     'This all comes from Magento work, and results depend on where each platform starts. We measure your store first, so you can see what changed.',
 
   faqs: [
+    {
+      q: 'How do you use generative AI on a large Magento catalogue?',
+      a: 'Start with the attributes, because filters, search and category pages depend on them. The AI drafts missing values and descriptions from supplier files, in batches. Rules reject values that do not fit the attribute set. A person approves each batch, and you check samples after it goes live.',
+    },
+    {
+      q: 'Can n8n automate Magento orders and quotes?',
+      a: 'Yes. n8n can connect the Magento REST API to your ERP, email and spreadsheets, with retries and alerts when a step fails. Keep pricing rules and approvals inside Magento, so there is one place to check them. Use AI only where a step must read a document.',
+    },
+    {
+      q: 'Can a RAG assistant show B2B buyers their own prices?',
+      a: 'Yes, but the price should not come from RAG. RAG answers from documents such as specifications, manuals and delivery terms. Prices, stock and orders come from a live Magento call after the buyer signs in, so each company sees only its own terms. Anything negotiated goes to a person.',
+    },
+    {
+      q: 'Does Magento have an MCP server?',
+      a: 'Adobe Commerce has a Shopper MCP Server for searching products, reading product details and managing carts where supported. What you get depends on your deployment. Magento Open Source usually needs an extension or a custom MCP server on top of its APIs. Start read-only, and require approval before any change.',
+    },
     {
       q: 'What is Magento?',
       a: 'Magento is an eCommerce platform that you host yourself. Adobe sells a commercial version called Adobe Commerce. It gives you a lot of control over products, pricing and workflows, which suits B2B and multi-store businesses, and it costs more to run than a hosted platform.',

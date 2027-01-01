@@ -205,10 +205,12 @@ export function ProjectForm({
     if (source !== 'platform-page') return;
     const fill = (e: Event) => {
       const { service, message } = (e as CustomEvent<Ask>).detail;
+      /* Read now: React may run the update below after the ref has moved on. */
+      const last = filled.current;
       setF((v) => ({
         ...v,
         service: service ?? v.service,
-        message: !v.message || v.message === filled.current ? (message ?? v.message) : v.message,
+        message: !v.message || v.message === last ? (message ?? v.message) : v.message,
       }));
       filled.current = message ?? filled.current;
       setErrors({});
