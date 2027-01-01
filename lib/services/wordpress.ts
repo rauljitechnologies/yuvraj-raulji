@@ -238,7 +238,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     slug: 'migration',
     label: 'WordPress migration',
     eyebrow: 'Yuvraj Raulji | WordPress migration',
-    h1: ['Move the site,', 'keep the archive.'],
+    h1: ['WordPress migration', 'that keeps the archive.'],
     lede:
       'Copying a WordPress site to a new host is quick. The risks are in the URLs, the existing redirects, the images inside your posts, and content that arrives in a form you cannot edit properly. I plan for those first.',
     cta: 'Discuss a WordPress migration',
@@ -440,7 +440,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     slug: 'optimization',
     label: 'WordPress optimization',
     eyebrow: 'Yuvraj Raulji | WordPress optimization',
-    h1: ['Caching hides the problem.', 'It does not fix it.'],
+    h1: ['WordPress speed work that', 'goes deeper than caching.'],
     lede:
       'If your site has a caching plugin and still feels slow, the cause is usually underneath: a crowded database, a heavy theme, or plugins that load on every page. I fix those, so the site is fast for your editors as well as your visitors.',
     cta: 'Discuss WordPress performance',
@@ -642,7 +642,7 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
     slug: 'integrations',
     label: 'WordPress integrations',
     eyebrow: 'Yuvraj Raulji | WordPress integrations',
-    h1: ['The enquiry that never', 'reached the CRM.'],
+    h1: ['WordPress integrations that', 'do not lose the enquiry.'],
     lede:
       'A contact form can show “thank you” to the visitor while the enquiry never reaches your CRM. I build WordPress integrations that save every enquiry first, try again after a failure, and alert someone when it still does not go through.',
     cta: 'Discuss a WordPress integration',

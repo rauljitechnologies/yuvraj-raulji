@@ -72,15 +72,15 @@
     "date": "2027-01-01"
   },
   "/headless-commerce/architecture/": {
-    "hash": "363e50810a55d3e0",
-    "date": null
+    "hash": "7e56d5a15716f02f",
+    "date": "2027-01-01"
   },
   "/headless-commerce/consulting/": {
     "hash": "16a016ed710be1bd",
     "date": "2027-01-01"
   },
   "/headless-commerce/migration/": {
-    "hash": "258cd274fe974b29",
+    "hash": "2370e7336b354a02",
     "date": "2027-01-01"
   },
   "/headless-commerce/optimization/": {
@@ -152,11 +152,11 @@
     "date": "2027-01-01"
   },
   "/magento/integrations/": {
-    "hash": "0b26fe91fe6f22cb",
+    "hash": "e159901a1886ce1b",
     "date": "2027-01-01"
   },
   "/magento/maintenance/": {
-    "hash": "54ace1dac599702d",
+    "hash": "bb97f7d207f502e9",
     "date": "2027-01-01"
   },
   "/magento/migration/": {
@@ -180,7 +180,7 @@
     "date": "2027-01-01"
   },
   "/nextjs/": {
-    "hash": "cc6b87e2b846ca45",
+    "hash": "423bdafa9a9fbdc9",
     "date": "2027-01-01"
   },
   "/pricing/": {
@@ -212,8 +212,8 @@
     "date": "2027-01-01"
   },
   "/services/ai-ecommerce-development/": {
-    "hash": "f9db210e3299afc1",
-    "date": null
+    "hash": "36b859cfdcf82a4c",
+    "date": "2027-01-01"
   },
   "/services/analytics-tracking/": {
     "hash": "3207091d2329f370",
@@ -224,8 +224,8 @@
     "date": null
   },
   "/services/conversion-rate-optimization/": {
-    "hash": "8abeff39527522e2",
-    "date": null
+    "hash": "8d7881a77fa59896",
+    "date": "2027-01-01"
   },
   "/services/custom-module-development/": {
     "hash": "63c9174c71b1fd42",
@@ -240,23 +240,23 @@
     "date": "2027-01-01"
   },
   "/services/ecommerce-development/": {
-    "hash": "74b64f5acb5c29f9",
-    "date": null
+    "hash": "2056777413db4dfd",
+    "date": "2027-01-01"
   },
   "/services/ecommerce-maintenance/": {
-    "hash": "0c45c36be7eb77b1",
-    "date": null
+    "hash": "f81940f90f0c42d8",
+    "date": "2027-01-01"
   },
   "/services/ecommerce-migration/": {
-    "hash": "1e5a75f5b91fa644",
-    "date": null
+    "hash": "3968b3e2a00b2fbb",
+    "date": "2027-01-01"
   },
   "/services/ecommerce-seo/": {
     "hash": "60355f450bd4974b",
     "date": null
   },
   "/services/erp-crm-integration/": {
-    "hash": "6257404501480a34",
+    "hash": "1071ad33d493ad8a",
     "date": "2027-01-01"
   },
   "/services/full-stack-development/": {
@@ -268,8 +268,8 @@
     "date": "2027-01-01"
   },
   "/services/geo-aeo-optimization/": {
-    "hash": "8469ef419adf41bf",
-    "date": null
+    "hash": "b40f09ce1ba946b3",
+    "date": "2027-01-01"
   },
   "/services/headless-commerce/": {
     "hash": "14d67b35c6e87932",
@@ -292,12 +292,12 @@
     "date": null
   },
   "/services/performance-optimization/": {
-    "hash": "584027b97290d808",
-    "date": null
+    "hash": "217985407d771f34",
+    "date": "2027-01-01"
   },
   "/services/rag-llm-applications/": {
-    "hash": "697f7fb463406281",
-    "date": null
+    "hash": "044c1615c5c8fa63",
+    "date": "2027-01-01"
   },
   "/services/search-experience-optimization/": {
     "hash": "3bdaaf9e8d5c3edb",
@@ -316,7 +316,7 @@
     "date": null
   },
   "/services/workflow-automation/": {
-    "hash": "c6f42d55944e0772",
+    "hash": "404c10afad7156f9",
     "date": "2027-01-01"
   },
   "/shopify/": {
@@ -356,15 +356,15 @@
     "date": "2027-01-01"
   },
   "/woocommerce/integrations/": {
-    "hash": "fcd067f8b01fd52a",
+    "hash": "e34996003ec75eb0",
     "date": "2027-01-01"
   },
   "/woocommerce/maintenance/": {
-    "hash": "ee43412b4c99b231",
+    "hash": "b939763eb8fbd615",
     "date": "2027-01-01"
   },
   "/woocommerce/migration/": {
-    "hash": "60e10e87fa7440cd",
+    "hash": "db6e41a50a375254",
     "date": "2027-01-01"
   },
   "/woocommerce/optimization/": {
@@ -380,7 +380,7 @@
     "date": "2027-01-01"
   },
   "/wordpress/integrations/": {
-    "hash": "5d791e162b317514",
+    "hash": "7f8dcf879a851aff",
     "date": "2027-01-01"
   },
   "/wordpress/maintenance/": {
@@ -388,11 +388,11 @@
     "date": null
   },
   "/wordpress/migration/": {
-    "hash": "70234fa238c62a7b",
+    "hash": "98ed6ec76cf5d4bd",
     "date": "2027-01-01"
   },
   "/wordpress/optimization/": {
-    "hash": "2648a4b6535871e2",
+    "hash": "3bb6b79a53b9a642",
     "date": "2027-01-01"
   },
   "/work/": {

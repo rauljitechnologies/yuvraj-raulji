@@ -243,7 +243,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     slug: 'migration',
     label: 'WooCommerce migration',
     eyebrow: 'Yuvraj Raulji | WooCommerce migration',
-    h1: ['Move the store', 'without losing the content.'],
+    h1: ['WooCommerce migration', 'without losing the content.'],
     lede:
       'A WooCommerce store usually sits on years of articles and pages that bring in search traffic. A migration has to protect that content as carefully as the products and orders, whichever direction you are moving.',
     cta: 'Discuss a WooCommerce migration',
@@ -645,7 +645,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     slug: 'integrations',
     label: 'WooCommerce integrations',
     eyebrow: 'Yuvraj Raulji | WooCommerce integrations',
-    h1: ['One integration you own,', 'not four plugins you rent.'],
+    h1: ['WooCommerce integrations', 'you own, not rent.'],
     lede:
       'WooCommerce stores often end up with several sync plugins that overlap and disagree. I replace them with one connection you control, with clear rules about which system owns what.',
     cta: 'Discuss a WooCommerce integration',
@@ -846,7 +846,7 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
     slug: 'maintenance',
     label: 'WooCommerce maintenance',
     eyebrow: 'Yuvraj Raulji | WooCommerce maintenance',
-    h1: ['Updates are the risk,', 'and skipping them is worse.'],
+    h1: ['WooCommerce updates are the risk,', 'and skipping them is worse.'],
     lede:
       'Teams put off WooCommerce updates because one might break the checkout. I run updates on a copy of the store first and place a test order every time, so updating becomes routine.',
     cta: 'Discuss ongoing WooCommerce support',

@@ -847,7 +847,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     slug: 'maintenance',
     label: 'Magento maintenance',
     eyebrow: 'Yuvraj Raulji | Magento maintenance',
-    h1: ['Keep the platform boring,', 'on purpose.'],
+    h1: ['Magento maintenance', 'that keeps updates small.'],
     lede:
       'Good Magento maintenance keeps small problems small. Patches go in on time, more than one person can deploy, and monitoring picks up a failure before your customers do.',
     cta: 'Discuss ongoing Magento support',
@@ -1239,7 +1239,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     slug: 'integrations',
     label: 'Magento integrations',
     eyebrow: 'Yuvraj Raulji | Magento integrations',
-    h1: ['Name the system of record,', 'then build the boundary.'],
+    h1: ['Magento integrations start', 'with one system of record.'],
     lede:
       'Many integration problems come down to one question: when two systems disagree, which one is right? We answer that for every field first. After that, the connection can be tested and trusted.',
     cta: 'Discuss a Magento integration',

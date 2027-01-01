@@ -6,6 +6,7 @@ import { ArrowRight, Check, Link2 } from 'lucide-react';
 import type { Heading } from '../../lib/articles';
 import { CONTACT } from '../../lib/contact';
 import { ROLE } from '../../lib/identity';
+import { SocialIcon } from '../ui/icons';
 
 /** Scroll-spy over the server-generated heading ids. */
 function useTocActive(toc: readonly Heading[]) {
@@ -125,12 +126,15 @@ export function ArticleAside({
       <div className="ar-share">
         <b>Share</b>
         <button type="button" onClick={() => share('li')}>
+          <SocialIcon name="linkedin" />
           LinkedIn
         </button>
         <button type="button" onClick={() => share('wa')}>
+          <SocialIcon name="whatsapp" />
           WhatsApp
         </button>
         <button type="button" onClick={() => share('x')}>
+          <SocialIcon name="x" />
           X
         </button>
         <button type="button" onClick={copyLink}>

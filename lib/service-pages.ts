@@ -1520,7 +1520,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'eCommerce Website Development',
     navLabel: 'eCommerce Development',
     eyebrow: 'Platform-agnostic | End to end',
-    h1: ['An online store built', 'for the business behind it,', { text: 'not the demo.', accent: true }],
+    h1: ['eCommerce development', { text: 'for the way you sell.', accent: true }],
     lede:
       'A complete store build, from choosing the platform to handing it over. This is for a business launching its first store or replacing one it has outgrown.',
     cta: 'Discuss your store',
@@ -1704,7 +1704,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Website Maintenance & Support',
     navLabel: 'Maintenance & Support',
     eyebrow: 'Retainer | Ongoing',
-    h1: ['Someone who owns', 'the platform', { text: 'between projects.', accent: true }],
+    h1: ['eCommerce maintenance', { text: 'by one person.', accent: true }],
     lede:
       'Security patches, upgrades, monitoring and quick help when something breaks. This is for stores that work well and do not have a developer on the team.',
     cta: 'Get Technical Support',
@@ -1883,7 +1883,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Performance Optimization',
     navLabel: 'Performance Optimization',
     eyebrow: 'Core Web Vitals | Speed',
-    h1: ['Finding out where', { text: 'the time actually goes.', accent: true }],
+    h1: ['eCommerce performance:', { text: 'measure first, then fix.', accent: true }],
     lede:
       'I make online stores faster and improve Core Web Vitals. I measure first, so we fix what is slowing the store down and skip what is not.',
     cta: 'Discuss a performance audit',
@@ -2770,7 +2770,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'ERP & CRM Integration',
     navLabel: 'ERP & CRM Integration',
     eyebrow: 'ERP | CRM | Middleware',
-    h1: ['Making the store', 'and the back office', { text: 'agree.', accent: true }],
+    h1: ['ERP and CRM integration', { text: 'for online stores.', accent: true }],
     lede:
       'I keep stock, prices, orders and customers in sync between your store and your ERP or CRM, with alerts and retries for when something fails.',
     cta: 'Discuss an integration',
@@ -2950,7 +2950,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'Workflow Automation',
     navLabel: 'Workflow Automation',
     eyebrow: 'n8n | Integrations | AI',
-    h1: ['Automating the work', 'that is eating', { text: 'your people.', accent: true }],
+    h1: ['Workflow automation', { text: 'for repeated work.', accent: true }],
     lede:
       'I automate the repetitive work between your systems, and keep a person in charge wherever a mistake would be costly.',
     cta: 'Discuss an automation',
@@ -3135,7 +3135,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     label: 'AI eCommerce Development',
     navLabel: 'AI eCommerce Development',
     eyebrow: 'Commerce build | AI in the architecture',
-    h1: ['A store built so', 'the AI parts can', { text: 'actually work.', accent: true }],
+    h1: ['AI eCommerce development', 'where the AI parts', { text: 'actually work.', accent: true }],
     lede:
       'I build online stores with the product data, search and tracking that AI features depend on, so you can add them when they are useful. I bring nine years of commerce engineering to it.',
     cta: 'Discuss an AI-ready build',

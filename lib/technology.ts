@@ -3801,7 +3801,7 @@ const NEXTJS: Technology = {
   label: 'Next.js',
   name: 'Next.js',
   eyebrow: 'Yuvraj Raulji | Next.js',
-  h1: ['The framework is the easy part.', 'The rendering model is not.'],
+  h1: ['Next.js is the easy part.', 'The rendering model is not.'],
   lede:
     'Next.js is a popular way to build a separate storefront in React. How fast it turns out depends on how each page is rendered, when the cache is refreshed and how much data each page asks for. I plan those three things before the build starts.',
   cta: 'Discuss a Next.js storefront',

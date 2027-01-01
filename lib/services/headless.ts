@@ -233,7 +233,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     slug: 'architecture',
     label: 'Headless architecture',
     eyebrow: 'Yuvraj Raulji | Headless architecture',
-    h1: ['The rendering decision', 'is the architecture.'],
+    h1: ['Headless architecture starts', 'with the rendering decision.'],
     lede:
       'Once you decide to go headless, the most important question is how each page gets built and cached. I settle that first, because speed, hosting cost, previews and reliability all follow from it.',
     cta: 'Discuss a headless architecture',
@@ -440,7 +440,7 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
     slug: 'migration',
     label: 'Headless migration',
     eyebrow: 'Yuvraj Raulji | Headless migration',
-    h1: ['Decouple one template', 'at a time.'],
+    h1: ['Headless migration,', 'one template at a time.'],
     lede:
       'You do not have to switch to headless in one night. I move one type of page at a time behind the same domain, so each step is small, can be measured, and can be reversed if something is wrong.',
     cta: 'Discuss a headless migration',
