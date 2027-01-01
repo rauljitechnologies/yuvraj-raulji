@@ -140,15 +140,16 @@ export const POSTS: Record<string, Post> = {
     "excerpt": "Four steps for Magento and Shopify stores: get your data right, improve the product page and checkout, and test your changes."
   },
   "magento2-pwa-studio-headless": {
+    "seoTitle": "Magento PWA Studio: Demo, Setup and Alternatives",
     "cat": "Magento 2",
     "filter": "magento-2",
     "date": "20 May 2026",
     "updated": "01 Jan 2027",
-    "readTime": "3 min read",
+    "readTime": "5 min read",
     "img": "/assets/blog/magento2-pwa-studio-headless.webp",
     "ogImg": "/assets/blog/magento2-pwa-studio-headless.jpg",
     "title": "Magento 2 PWA Studio: Should You Still Build on It?",
-    "excerpt": "A developer’s guide to Magento 2 PWA Studio: whether to start on it now, the Venia storefront, GraphQL, setup, speed and hosting."
+    "excerpt": "Magento PWA Studio explained: the Venia demo, setup steps, matching versions, and how it compares with Next.js, Hyvä and Adobe’s newer storefront."
   }
 };
 

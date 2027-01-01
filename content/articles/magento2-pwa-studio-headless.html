@@ -2,12 +2,28 @@
       <p>PWA Studio is Adobe’s set of tools for building a <a href="/headless-commerce/">headless storefront</a> on Magento 2. <a href="/magento/">Magento 2</a> keeps the catalogue, cart and checkout, and the storefront reads them through GraphQL. Pages change quickly and some of them can work offline.</p>
       <p>This guide covers the structure, the local setup, speed and hosting.</p>
       <h3>Should you start a new project on it?</h3>
-      <p>For most new stores I would look at other options first. Adobe still releases fixes, and <a href="https://github.com/magento/pwa-studio/releases" rel="noopener">version 14.5.2</a> is a bug-fix release. But it is built on <a href="https://github.com/magento/pwa-studio/blob/develop/packages/venia-ui/package.json" rel="noopener">React 17 and Webpack 4</a>, which are old versions, and every library you add has to work with them. Adobe also has <a href="https://experienceleague.adobe.com/en/tools/commerce-storefront/" rel="noopener">a newer storefront</a>, built on Edge Delivery Services.</p>
+      <p>For most new stores I would look at other options first. Adobe still releases fixes, and <a href="https://github.com/magento/pwa-studio/releases" rel="noopener">version 14.5.2</a> is a bug-fix release. But it is built on <a href="https://github.com/magento/pwa-studio/blob/develop/packages/venia-ui/package.json" rel="noopener">React 17 and Webpack 4</a>, which are old versions, and every library you add has to work with them. Adobe’s newer storefront, built on Edge Delivery Services, <a href="https://experienceleague.adobe.com/en/tools/commerce-storefront/get-started/backends/" rel="noopener">does not support Magento Open Source</a>, so many stores cannot use it.</p>
       <ul>
         <li><strong>You already run PWA Studio:</strong> keep it updated, and plan a move only when it blocks something you need</li>
-        <li><strong>You want a new headless store:</strong> compare a <a href="/nextjs/">Next.js storefront</a> and Adobe’s newer one before you choose. The <a href="/insights/shopify-headless-nextjs-guide/">Shopify and Next.js guide</a> shows the same approach on another platform.</li>
-        <li><strong>You only want a faster store:</strong> a lighter Magento theme usually costs less than going headless</li>
+        <li><strong>You want a new headless store:</strong> compare the options in the table below before you choose. The <a href="/insights/shopify-headless-nextjs-guide/">Shopify and Next.js guide</a> shows how a Next.js storefront is put together.</li>
+        <li><strong>You only want a faster store:</strong> a lighter Magento theme, such as Hyvä, usually costs less than going headless</li>
       </ul>
+      <h2>Is there a PWA Studio demo?</h2>
+      <p>Yes. Adobe’s sample store, called Venia, is at <a href="https://venia.magento.com/" rel="noopener">venia.magento.com</a>. Open it on your phone and go from a category to a product and into the cart. Notice how the page changes without a full reload, and how long the first page takes.</p>
+      <p>It is a sample with a small catalogue. Your store will have more products, more scripts and more extensions, so do not expect the same speed without work.</p>
+      <h2>PWA Studio and the other choices</h2>
+      <p>A PWA is a website that can behave like an app. Headless means that the storefront is separate from Magento. PWA Studio is both, and it is not the only way to get either.</p>
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">What it is</th><th scope="col">Magento Open Source</th><th scope="col">Choose it if</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PWA Studio</th><td data-label="What it is">Adobe’s React storefront tools</td><td data-label="Magento Open Source">Yes</td><td data-label="Choose it if">You already run it, or your team knows it well</td></tr>
+          <tr><th scope="row"><a href="/nextjs/">Next.js</a></th><td data-label="What it is">Your own storefront, using Magento’s GraphQL</td><td data-label="Magento Open Source">Yes</td><td data-label="Choose it if">You want full control and have React developers for the long term</td></tr>
+          <tr><th scope="row"><a href="https://www.hyva.io/hyva-theme-license.html" rel="noopener">Hyvä</a></th><td data-label="What it is">A light Magento theme, free and open source. It is not headless.</td><td data-label="Magento Open Source">Yes</td><td data-label="Choose it if">Speed is the goal, and one system is enough</td></tr>
+          <tr><th scope="row"><a href="https://experienceleague.adobe.com/en/tools/commerce-storefront/get-started/backends/" rel="noopener">Adobe Commerce Storefront</a></th><td data-label="What it is">Adobe’s newer storefront, on Edge Delivery Services</td><td data-label="Magento Open Source">No</td><td data-label="Choose it if">You have Adobe Commerce and a licence that includes it</td></tr>
+          <tr><th scope="row"><a href="https://docs.alokai.com/integrations/magento" rel="noopener">Alokai</a>, formerly Vue Storefront</th><td data-label="What it is">A paid frontend platform</td><td data-label="Magento Open Source">Ask them. The Magento connection is part of their Enterprise plan.</td><td data-label="Choose it if">You want a supplier to support the frontend</td></tr>
+        </tbody>
+      </table>
+      <p>Extensions decide this more often than speed does. An extension that adds something to the storefront will not appear in a headless one until somebody builds it there. Make a list of yours first.</p>
       <h2>Architecture Overview</h2>
       <p>PWA Studio consists of three core packages:</p>
       <ul>
@@ -19,16 +35,32 @@
       <h2>Local Development Setup</h2>
       <h3>Prerequisites</h3>
       <ul>
-        <li>Node.js 18+ (LTS), Yarn 1.22+</li>
-        <li>A Magento version that Adobe still supports, such as 2.4.8. Check that your PWA Studio <a href="https://developer.adobe.com/commerce/pwa-studio/integrations/adobe-commerce/version-compatibility/" rel="noopener">version matches it</a>, because the build tests its queries against your store.</li>
+        <li>Node.js 18 or newer, and Yarn 1</li>
+        <li>A Magento version that Adobe still supports, and the PWA Studio version that matches it</li>
         <li>HTTPS for local dev (required for service worker)</li>
       </ul>
+      <p>The build tests its queries against your store, so a wrong pair stops it. These are the pairs in <a href="https://github.com/magento/pwa-studio/blob/develop/magento-compatibility.js" rel="noopener">Adobe’s compatibility file</a>:</p>
+      <table>
+        <thead><tr><th scope="col">Magento</th><th scope="col">PWA Studio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2.4.9</th><td data-label="PWA Studio">14.5.1 or 14.4.0</td></tr>
+          <tr><th scope="row">2.4.8</th><td data-label="PWA Studio">14.3.1 or 14.3.0</td></tr>
+          <tr><th scope="row">2.4.7</th><td data-label="PWA Studio">14.2.0 for patch 4, or 14.1.0 for patch 2</td></tr>
+        </tbody>
+      </table>
       <h3>Quick Start</h3>
+      <p>These are the steps from <a href="https://developer.adobe.com/commerce/pwa-studio/tutorials/setup-storefront/" rel="noopener">Adobe’s setup tutorial</a>. The first command asks a few questions, including the address of your Magento store:</p>
       <pre><code>yarn create @magento/pwa
-cd my-store
-# Set your Magento backend URL in .env:
-# MAGENTO_BACKEND_URL=https://your-magento-store.com/
-yarn watch</code></pre>
+cd my-store                                  # the folder name you chose
+yarn buildpack create-custom-origin ./       # local HTTPS address
+yarn watch                                   # start the storefront</code></pre>
+      <p>To change the store later, edit <code>MAGENTO_BACKEND_URL</code> in the <code>.env</code> file.</p>
+      <h3>If the setup fails</h3>
+      <ul>
+        <li><strong>An SSL or OpenSSL error on Node 18:</strong> Adobe’s fix is <code>export NODE_OPTIONS=--openssl-legacy-provider</code>, then run the command again</li>
+        <li><strong>A GraphQL validation error:</strong> usually the PWA Studio and Magento versions do not match. Check the table above.</li>
+        <li><strong>A password request:</strong> this is normal. Creating the local address needs administrator rights once.</li>
+      </ul>
       <h2>GraphQL Performance Optimization</h2>
       <p>PWA Studio is often slow because pages ask GraphQL for more data than they show. The same applies to your other <a href="/magento/integrations/">Magento integrations</a>. These steps help:</p>
       <ul>

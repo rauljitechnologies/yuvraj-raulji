@@ -144,7 +144,7 @@ export const ARTICLE_EXTRAS: Record<string, ArticleExtras> = {
     short: [
       'For most new stores, compare newer storefront options before you choose PWA Studio.',
       'If you already run it, keep it updated and move only when it blocks something you need.',
-      'It is built on React 17 and Webpack 4, so check every library against those versions.',
+      'Adobe’s newer storefront does not support Magento Open Source. Next.js and Hyvä do.',
     ],
     services: [
       { href: '/services/headless-commerce/', label: 'Headless commerce' },
