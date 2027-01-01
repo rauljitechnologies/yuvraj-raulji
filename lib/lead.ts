@@ -110,8 +110,14 @@ export interface LeadFields {
   hp?: string;
 }
 
-/** How long to wait before deciding the endpoint is not going to answer. */
-const TIMEOUT_MS = 12_000;
+/**
+ * How long to wait before deciding the endpoint is not going to answer.
+ *
+ * The script saves the row and sends two emails before it replies. At 12
+ * seconds a slow connection was told that sending had failed, when it may have
+ * worked, and a second try would save the same thing twice.
+ */
+const TIMEOUT_MS = 30_000;
 
 /**
  * Opens the visitor's mail client with the enquiry already written.
