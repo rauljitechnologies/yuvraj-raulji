@@ -265,6 +265,25 @@ export default async function ServiceDetail({ params }: Props) {
         </Section>
       ) : null}
 
+      {service.methods ? (
+        <Section id="methods" labelledBy="methods-title">
+          <Shell>
+            <Head
+              id="methods-title"
+              centre
+              lines={service.methods.headline}
+              lede={service.methods.intro}
+            />
+            <CompareTable
+              caption={service.methods.headline.join(' ')}
+              first={service.methods.columns[0]}
+              columns={service.methods.columns.slice(1)}
+              rows={service.methods.rows.map(([head, ...cells]) => ({ head, cells }))}
+            />
+          </Shell>
+        </Section>
+      ) : null}
+
       <Section id="approach" labelledBy="approach-title">
         <Shell>
           <Head

@@ -146,6 +146,34 @@ export default function Hire() {
         </Shell>
       </Section>
 
+      <Section id="skills" labelledBy="skills-title">
+        <Shell>
+          <Head
+            id="skills-title"
+            lines={['Magento, Shopify', 'or Next.js?']}
+            lede="Hourly rates for international clients. Monthly and project prices are on the pricing page."
+          />
+          <PhotoCards
+            items={HIRE.skills.map((s) => ({
+              title: s.name,
+              photo: s.photo as PhotoName,
+              body: s.body,
+              link: s.link,
+              more: (
+                <>
+                  <p>
+                    <b>From {PRICING.hourly.tiers[s.tier].display} an hour</b>
+                  </p>
+                  <p>
+                    <InlineLink href={s.project.href}>{s.project.label}</InlineLink>
+                  </p>
+                </>
+              ),
+            }))}
+          />
+        </Shell>
+      </Section>
+
       {/* ── 03 What this is not ─────────────────────────────────────
           Third, not last. The wrong-fit reader should leave here rather than
           after a call, and the right-fit reader is being told the thing they

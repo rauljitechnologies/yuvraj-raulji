@@ -1,4 +1,4 @@
-// Auto-generated from blog data. Eight posts, which is what POSTS below holds
+// Auto-generated from blog data. Nine posts, which is what POSTS below holds
 // and what /insights/ and the sitemap render. The count previously read 22, a
 // figure left over from an earlier data set and true of nothing in this repo.
 
@@ -58,6 +58,17 @@ export const POSTS: Record<string, Post> = {
     "ogImg": "/assets/blog/magento2-checkout-optimization.jpg",
     "title": "Magento 2 Checkout Optimization: A Practical Guide",
     "excerpt": "Six steps to a simpler Magento 2 checkout: layout, guest checkout, address, payment, reassurance and forms for phones."
+  },
+  "magento-to-shopify-migration-cost": {
+    "seoTitle": "Magento to Shopify Migration Cost in 2027",
+    "cat": "Shopify",
+    "filter": "shopify",
+    "date": "01 Jan 2027",
+    "readTime": "4 min read",
+    "img": "/assets/blog/magento-to-shopify-migration-cost.webp",
+    "ogImg": "/assets/blog/magento-to-shopify-migration-cost.jpg",
+    "title": "Magento to Shopify Migration Cost: What You Pay For",
+    "excerpt": "What a move from Magento to Shopify costs in 2027: published price ranges, the work behind them, the fees people miss, and when staying is cheaper."
   },
   "shopify-plus-vs-magento2-2026": {
     "seoTitle": "Shopify Plus vs Magento 2 in 2027: Enterprise Comparison",

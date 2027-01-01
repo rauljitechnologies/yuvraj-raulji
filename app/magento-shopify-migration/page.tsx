@@ -182,6 +182,11 @@ export default function MagentoShopifyMigration() {
           />
           <ul className="pf-links">
             <li>
+              <InlineLink href="/insights/magento-to-shopify-migration-cost/" lead>
+                What a move to Shopify costs
+              </InlineLink>
+            </li>
+            <li>
               <InlineLink href="/shopify/migration/" lead>
                 Moving on to Shopify, in detail
               </InlineLink>

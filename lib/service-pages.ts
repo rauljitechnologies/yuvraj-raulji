@@ -175,6 +175,14 @@ export interface ServicePage {
     rows: readonly (readonly [string, string, string])[];
   };
 
+  /** A second table, for the ways one tool can be installed. */
+  methods?: {
+    headline: readonly string[];
+    intro: string;
+    columns: readonly [string, string, string];
+    rows: readonly (readonly [string, string, string])[];
+  };
+
   challenges: readonly ServiceChallenge[];
   solutions: readonly ServiceSolution[];
   technologies: readonly ServiceTechGroup[];

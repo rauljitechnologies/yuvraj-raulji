@@ -252,6 +252,10 @@ export const MIGRATION = {
       a: 'It depends mostly on your integrations and product data. I can give you an estimate after listing them in step two.',
     },
     {
+      q: 'How much does a Magento to Shopify migration cost?',
+      a: 'Agencies publish ranges from about $5,000 for a small store to more than $100,000 for a large B2B one. Integrations and custom features decide most of it. I charge from US$15 an hour for international clients, and you get a written scope and price before any work starts.',
+    },
+    {
       q: 'Is Shopify Plus cheaper than Adobe Commerce?',
       a: 'Hosting and developers usually cost less. Licence, app and transaction fees can make up the difference, especially if you need to rebuild Magento features on Shopify. Compare the totals.',
     },

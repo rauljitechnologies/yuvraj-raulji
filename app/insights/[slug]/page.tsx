@@ -25,6 +25,7 @@ const TONES: Record<string, string> = {
   'magento2-pwa-studio-headless': 'teal',
   'magento2-seo-technical-audit': 'bronze',
   'shopify-headless-nextjs-guide': 'green',
+  'magento-to-shopify-migration-cost': 'blue',
   'shopify-plus-vs-magento2-2026': 'cocoa',
 };
 

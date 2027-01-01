@@ -49,6 +49,19 @@ export const ARTICLE_EXTRAS: Record<string, ArticleExtras> = {
     ],
     next: ['cro-double-conversion', 'aws-magento2-server-setup', 'magento2-seo-technical-audit'],
   },
+  'magento-to-shopify-migration-cost': {
+    short: [
+      'Published ranges start at about $5,000 for a small store. Large B2B stores can pass $100,000.',
+      'Integrations and custom features change the price more than the number of products.',
+      'Add the Shopify plan, apps and payment fees, then compare with staying on Magento for three years.',
+    ],
+    services: [
+      { href: '/magento-shopify-migration/', label: 'Magento to Shopify migration' },
+      { href: '/services/ecommerce-migration/', label: 'eCommerce migration' },
+      { href: '/pricing/', label: 'My prices' },
+    ],
+    next: ['shopify-plus-vs-magento2-2026', 'shopify-headless-nextjs-guide', 'magento2-seo-technical-audit'],
+  },
   'shopify-plus-vs-magento2-2026': {
     short: [
       'Choose Shopify Plus for a fairly standard catalogue, a quick launch and no server work.',
@@ -60,7 +73,7 @@ export const ARTICLE_EXTRAS: Record<string, ArticleExtras> = {
       { href: '/services/adobe-commerce-development/', label: 'Adobe Commerce development' },
       { href: '/magento-shopify-migration/', label: 'Magento to Shopify migration' },
     ],
-    next: ['shopify-headless-nextjs-guide', 'aws-magento2-server-setup', 'magento2-pwa-studio-headless'],
+    next: ['magento-to-shopify-migration-cost', 'shopify-headless-nextjs-guide', 'aws-magento2-server-setup'],
   },
   'aws-magento2-server-setup': {
     short: [

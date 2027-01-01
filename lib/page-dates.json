@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "c186ccbe1bd550f3",
+    "hash": "a5dae11ecbc2bb69",
     "date": "2027-01-01"
   },
   "/about/": {
@@ -88,7 +88,7 @@
     "date": "2027-01-01"
   },
   "/hire/": {
-    "hash": "9fee89426b48b10a",
+    "hash": "694de8613ea6a16c",
     "date": "2027-01-01"
   },
   "/how-we-work/": {
@@ -96,7 +96,7 @@
     "date": null
   },
   "/insights/": {
-    "hash": "47eeefc5ea3986c0",
+    "hash": "c698edb0163ea81f",
     "date": "2027-01-01"
   },
   "/insights/ai-ecommerce-revenue-2026/": {
@@ -109,6 +109,10 @@
   },
   "/insights/cro-double-conversion/": {
     "hash": "749ba3381ee0246d",
+    "date": "2027-01-01"
+  },
+  "/insights/magento-to-shopify-migration-cost/": {
+    "hash": "c631a2c23962f191",
     "date": "2027-01-01"
   },
   "/insights/magento2-checkout-optimization/": {
@@ -128,11 +132,11 @@
     "date": "2027-01-01"
   },
   "/insights/shopify-plus-vs-magento2-2026/": {
-    "hash": "b2ce9e9043be86ac",
+    "hash": "a8478c23946bc926",
     "date": "2027-01-01"
   },
   "/magento-shopify-migration/": {
-    "hash": "9d4a53610fbbea6f",
+    "hash": "61f92faa7792029a",
     "date": "2027-01-01"
   },
   "/magento/": {
@@ -272,7 +276,7 @@
     "date": "2027-01-01"
   },
   "/services/moengage-webengage-integration/": {
-    "hash": "f8a3ccc9c6816f66",
+    "hash": "f6d119014a675440",
     "date": "2027-01-01"
   },
   "/services/nextjs-development/": {

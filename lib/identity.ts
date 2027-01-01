@@ -181,23 +181,17 @@ export const EXPERTISE_LINE = [
  * this whole file exists to prevent, so the hero reads this now and the
  * divergence cannot come back.
  *
- * The line itself is the owner's, specified in the homepage brief. It is also
- * the better of the two for the one job an H1 has to do besides reading well:
- * "Turning Ideas Into Digital Growth" contains no term a business types.
- * "Digital Commerce" is a category with search behind it, "Growth" is the
- * outcome, and the sentence still carries the claim rather than a keyword run.
- *
- * The accent falls on the whole second line, not on the last word. "That
- * Drives Growth." is one phrase and colouring half of it splits it into a grey
- * half and a red half; that reasoning is the hero's own and it is kept.
+ * The line names the work and the two platforms people search for. It replaced
+ * "Building Digital Commerce That Drives Growth." in January 2027, which did
+ * not say what Yuvraj does. The accent falls on the whole second line.
  */
 export const HEADLINE = [
-  'Building Digital Commerce',
-  { text: 'That Drives Growth.', accent: true },
+  'I build and fix',
+  { text: 'Magento and Shopify stores.', accent: true },
 ] as const;
 
 /** The same headline as one string, for a <title>, an OG card or a meta tag. */
-export const HEADLINE_FLAT = 'Building Digital Commerce That Drives Growth.';
+export const HEADLINE_FLAT = 'I build and fix Magento and Shopify stores.';
 
 /**
  * The role, as a buyer searches for it, for the homepage <title> only.

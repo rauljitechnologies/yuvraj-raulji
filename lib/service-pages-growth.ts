@@ -978,6 +978,16 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
         ['Asks for a return', 'The engagement tool, from the server', 'Offers pause for that customer until the return is finished.'],
       ],
     },
+    methods: {
+      headline: ['How MoEngage is added', 'to your store.'],
+      intro: 'The right way depends on your platform. This follows MoEngage’s own guides, and WebEngage needs the same decision.',
+      columns: ['Your store', 'How it is added', 'What a developer still does'],
+      rows: [
+        ['Shopify with a theme', 'MoEngage’s own Shopify app. It sends product views, cart, checkout, orders and refunds itself. In October 2026 its guide said the app was not available for new installs, so ask MoEngage first.', 'Custom events, which need changes in the theme code, and a test of every event.'],
+        ['Magento 2.2 or newer', 'Google Tag Manager, or the script added in the Magento admin. Choose the script if you want web push, because the Tag Manager route does not support it.', 'The events themselves. Each one is added in the theme templates.'],
+        ['Next.js, React or headless', 'The web SDK in the storefront code, with orders sent from the server.', 'All events, page views and customer identity.'],
+      ],
+    },
     challenges: [
       { symptom: 'Customers get a cart reminder after they have paid.', impact: 'The order event came late or never came, so the tool still thinks the cart is open.' },
       { symptom: 'One customer shows up as three people.', impact: 'The phone, the laptop and the order each made a profile, so nobody gets the right message.' },
@@ -1011,6 +1021,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
       { q: 'Do I need custom events if MoEngage already connects to Shopify?', a: 'For basic cart and order messages, often not. The Shopify integration sends those itself. You need custom events when a message depends on something only your store knows, such as a sold-out size, a pincode that failed or a product added to a wishlist.' },
       { q: 'How do custom events work in a Next.js or React store?', a: 'The tracking script loads once in the browser, and each event is sent when the action happens. Page views need care, because the page changes without a full reload. Orders go from the server. I keep all of this in one small file, so events are not spread over the code.' },
       { q: 'Can I hire you directly for MoEngage or WebEngage work?', a: 'Yes. I offer it as an independent service, so you talk to the person who writes the code. I can set up the events from the start, fix the ones you have, or work beside your marketing team or agency from their event list. You get a written scope and price first.' },
+      { q: 'How much does MoEngage or WebEngage integration cost?', a: 'For international clients my hourly rate starts at US$15 for Shopify and Magento, and US$20 for Next.js and React. The total depends on how many custom events you need and how many tools receive them. You get a written price after I see your event list. The tool’s own subscription is separate.' },
       { q: 'What happens to tracking in a Magento to Shopify migration?', a: 'It breaks unless it is planned, because the theme and the checkout are both new. I list the events Magento sends, keep the same names and customer IDs on Shopify, and test them before launch. Old reports stay comparable, and running campaigns do not need to be built again.' },
     ],
     related: [

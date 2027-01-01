@@ -33,6 +33,12 @@ export const TAGS: Record<string, string[]> = {
     "GraphQL",
     "Performance"
   ],
+  "magento-to-shopify-migration-cost": [
+    "Magento 2",
+    "Shopify",
+    "Migration",
+    "Cost"
+  ],
   "shopify-plus-vs-magento2-2026": [
     "Shopify Plus",
     "Magento 2",

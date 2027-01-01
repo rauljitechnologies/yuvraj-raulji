@@ -155,6 +155,34 @@ export const HIRE = {
     ],
   },
 
+  /** The three skills people hire for most. Rates come from lib/pricing.ts. */
+  skills: [
+    {
+      name: 'Magento developer',
+      tier: 0,
+      photo: 'warehouse',
+      body: 'Custom modules, upgrades, checkout, speed and integrations on Magento 2 and Adobe Commerce.',
+      project: { href: '/work/b2b-procurement/', label: 'See the procurement platform' },
+      link: { href: '/magento/', label: 'Magento work in detail' },
+    },
+    {
+      name: 'Shopify developer',
+      tier: 0,
+      photo: 'bags',
+      body: 'Theme changes, apps, migrations and automation on Shopify and Shopify Plus.',
+      project: { href: '/work/plant-store/', label: 'See the online plant store' },
+      link: { href: '/shopify/', label: 'Shopify work in detail' },
+    },
+    {
+      name: 'Next.js developer',
+      tier: 1,
+      photo: 'code',
+      body: 'Fast storefronts and web apps in Next.js and React, with Node.js and APIs behind them.',
+      project: { href: '/work/fashion-d2c/', label: 'See the headless fashion store' },
+      link: { href: '/nextjs/', label: 'Next.js work in detail' },
+    },
+  ],
+
   models: [
     {
       num: '01',

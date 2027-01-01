@@ -102,6 +102,51 @@
   margin: 48px 0 32px;
 }
 
+.ar .prose th {
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  vertical-align: top;
+}
+
+.ar .prose td {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Each row becomes a block, so nothing is cut off at the side. */
+@media (width < 600px) {
+  .ar .prose :is(table, tbody, tr, th[scope='row'], td) {
+    display: block;
+    width: auto;
+  }
+
+  .ar .prose thead {
+    display: none;
+  }
+
+  .ar .prose tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ar .prose tbody :is(th, td) {
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .ar .prose td::before {
+    display: block;
+    color: var(--text-secondary);
+    content: attr(data-label);
+    font-size: 15px;
+  }
+}
+
 /* Contents on a phone. */
 .ar-fold {
   margin-bottom: 36px;
