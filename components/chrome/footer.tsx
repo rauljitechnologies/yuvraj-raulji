@@ -54,6 +54,7 @@ import { FooterLit } from './footer-lit';
 const EXPLORE = [
   { href: '/about/', label: 'About' },
   { href: '/work/', label: 'Work' },
+  { href: '/3d-store/', label: '3D store demo', file: true },
   { href: '/services/', label: 'Services' },
   { href: '/expertise/', label: 'Expertise' },
   { href: '/experience/', label: 'Experience' },
@@ -164,7 +165,9 @@ const ARROW = (
   </svg>
 );
 
-type Item = { href: string; label: string };
+/* `file` marks a page served straight from public/. Next's router does not know
+   it, so it gets a plain anchor and a full page load. */
+type Item = { href: string; label: string; file?: boolean };
 
 /**
  * A labelled column of links.
@@ -211,10 +214,17 @@ function Column({
             className="mh-ft-fade"
             style={{ '--mh-ft-d': `${base + 25 * (k + 1)}ms` } as React.CSSProperties}
           >
-            <Link href={item.href} className="mh-ft-link">
-              <span className="mh-ft-link-t">{item.label}</span>
-              {ARROW}
-            </Link>
+            {item.file ? (
+              <a href={item.href} className="mh-ft-link">
+                <span className="mh-ft-link-t">{item.label}</span>
+                {ARROW}
+              </a>
+            ) : (
+              <Link href={item.href} className="mh-ft-link">
+                <span className="mh-ft-link-t">{item.label}</span>
+                {ARROW}
+              </Link>
+            )}
           </li>
         ))}
       </ul>
