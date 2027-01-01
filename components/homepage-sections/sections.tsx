@@ -11,7 +11,7 @@ import { coverSrcSet } from '../../lib/images';
 import { CLIENTS, CLIENTS_NOTE, clientLogo, type Client } from '../../lib/clients';
 import { STACK_GROUPS, stackIcon } from '../../lib/stack';
 import { TESTIMONIALS } from '../../lib/testimonials';
-import { WRITING } from '../../lib/brand';
+import { CASES, WRITING } from '../../lib/brand';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Photo as StepPhoto, type PhotoName } from '../chrome/person';
@@ -465,12 +465,12 @@ export function SelectedWork() {
                       </div>
                     </dl>
                     <div className="mh-ctas">
-                      <ButtonLink href={`/work/${p.id}/`}>Read the case study</ButtonLink>
+                      <ButtonLink href={`/work/${p.id}/`}>{`See the ${p.name.charAt(0).toLowerCase()}${p.name.slice(1)}`}</ButtonLink>
                     </div>
                   </div>
                   <div className="mh-split-photo">
                     {p.cover ? (
-                      <img src={p.cover} srcSet={coverSrcSet(p.cover)} sizes={SPLIT_SIZES} alt="" width={1280} height={960} loading="lazy" decoding="async" />
+                      <img src={p.cover} srcSet={coverSrcSet(p.cover)} sizes={SPLIT_SIZES} alt={CASES.find((c) => c.id === p.id)?.alt ?? ''} width={1280} height={960} loading="lazy" decoding="async" />
                     ) : null}
                   </div>
                 </div>

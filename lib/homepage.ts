@@ -499,22 +499,22 @@ export const FAQS: readonly QaBlock[] = [
   {
     no: '03',
     q: 'Does Yuvraj Raulji build Next.js and React applications?',
-    a: 'Yes. Next.js and React are the storefront layer on the headless builds here, sitting over Magento 2, Adobe Commerce or Shopify through their REST and GraphQL APIs, and they are also used for standalone web applications on a Node.js backend. The work covers rendering strategy, Core Web Vitals on real devices and the API layer underneath, not the component library alone.',
+    a: 'Yes. I build fast storefronts in Next.js and React on top of Magento 2, Adobe Commerce or Shopify, and separate web applications with Node.js. I do the pages, the speed on real phones and the API connections behind them.',
   },
   {
     no: '04',
     q: 'What generative AI applications does Yuvraj Raulji build?',
-    a: 'LLM applications, agents with a deliberate tool boundary, retrieval augmented generation, MCP-based integrations, AI search, catalogue enrichment and process automation, with evaluation and human review around anything consequential.',
+    a: 'AI search, assistants that answer from your own data, agents that do repeated tasks, product text written with AI, and connections between AI and your systems. A person checks anything important before it goes out.',
   },
   {
     no: '05',
     q: 'Does Yuvraj Raulji take on remote projects and long-term contracts?',
-    a: 'Yes. The work is remote by default, from Vadodara in India, for clients in the US, the UK, the EU, the UAE and India. Engagements run from a single audit or a fixed-scope build through to ongoing development over months, and support after launch can continue on a retained basis.',
+    a: 'Yes. I work remotely from Vadodara, India, for clients in the US, the UK, the EU, the UAE and India. You can start with one audit or a fixed project, or have me work on your store every month. I can also support it after launch.',
   },
   {
     no: '06',
     q: 'How does a business start a project with Yuvraj Raulji?',
-    a: 'Send a short note through the form at the foot of this page, or by email to toyuvrajraulji@gmail.com, naming the platform you are on and the problem you are hitting. The platform read and the first estimate of what the work would take cost nothing.',
+    a: 'Use the form on this page, or email toyuvrajraulji@gmail.com. Tell me which platform you use and what is going wrong. My first advice and a first estimate are free.',
   },
   {
     no: '07',

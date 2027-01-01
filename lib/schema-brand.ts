@@ -36,7 +36,7 @@ import { NAME, ROLE } from './identity';
 const graph = (nodes: unknown[]) => ({ '@context': 'https://schema.org', '@graph': nodes });
 
 /** Points at a file that exists in public/. Verified, not assumed. */
-const PERSON_IMAGE = `${SITE_URL}/assets/yuvraj-raulji.jpg`;
+const PERSON_IMAGE = `${SITE_URL}/assets/yuvraj-raulji-portrait.jpg`;
 
 /**
  * One description, carried by <meta name="description">, og:description,
@@ -128,8 +128,8 @@ export function brandHomeSchema() {
       '@type': 'ImageObject',
       '@id': `${PERSON_IMAGE}#primaryimage`,
       url: PERSON_IMAGE,
-      width: 400,
-      height: 400,
+      width: 1200,
+      height: 1200,
       caption: 'Yuvraj Raulji',
     },
     /*
@@ -231,15 +231,12 @@ export function brandWorkSchema(crumbs: Crumb[]) {
 
 /**
  * The article previews the homepage renders. Emitted as a separate ItemList so
- * the six visible cards are machine-readable as pointers to real, indexed
+ * the visible cards are machine-readable as pointers to real, indexed
  * URLs, which is the internal-linking signal the section exists to send.
  */
 export function homeWritingList() {
-  /* Three, matching what the Insights section renders. It was six, which was
-     also what the section showed; the section shows three cards now and an
-     ItemList claiming six items on a page displaying three is markup
-     describing a page that is not there. */
-  const shown = WRITING.slice(0, 3);
+  /* Five, the same number the Insights section shows. Change both together. */
+  const shown = WRITING.slice(0, 5);
 
   return {
     '@type': 'ItemList',

@@ -145,8 +145,7 @@ export function Stores() {
                 />
               </div>
               <h3>
-                {s.name}
-                <span>{s.sells}</span>
+                {s.name} <span>{s.sells}</span>
               </h3>
             </li>
           ))}
@@ -226,9 +225,13 @@ export function Answers() {
               </Link>
             </div>
           </li>
-          {ANSWERS.map((x) => (
+          {ANSWERS.map((x, i) => (
             <li key={x.q}>
-              <Photo name={x.photo} sizes="(max-width: 700px) 92vw, 640px" />
+              <Photo
+                name={x.photo}
+                /* The last card fills the whole row, so it needs the large file. */
+                sizes={i === ANSWERS.length - 1 ? '(max-width: 700px) 92vw, 1312px' : '(max-width: 700px) 92vw, 640px'}
+              />
               <div>
                 <h3>{x.q}</h3>
                 <p>{x.a}</p>

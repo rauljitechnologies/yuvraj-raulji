@@ -104,7 +104,7 @@ export const PERSON_DESCRIPTION = DESCRIPTION;
 export { PERSON_JOB_TITLE };
 
 /** Points at a file that exists in public/. Verified, not assumed. */
-const PERSON_IMAGE = `${SITE_URL}/assets/yuvraj-raulji.jpg`;
+const PERSON_IMAGE = `${SITE_URL}/assets/yuvraj-raulji-portrait.jpg`;
 
 /* ═══════════════════════════════════════════════════════════════
    CORE NODES
