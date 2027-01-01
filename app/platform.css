@@ -2093,6 +2093,18 @@
   object-position: 50% 0;
 }
 
+/* This portrait has more room above the head, so it starts lower. */
+.pf-ask-say img[src*='/glass-'] {
+  object-position: 50% 20%;
+}
+
+/* The panel is widest just before the form moves beside it. */
+@media (width >= 600px) and (width < 900px) {
+  .pf-ask-say img {
+    min-height: 420px;
+  }
+}
+
 .pf-ask-form {
   padding: clamp(24px, 3.4vw, 52px);
 }
