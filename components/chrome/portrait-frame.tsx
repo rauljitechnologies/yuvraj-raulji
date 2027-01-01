@@ -1,6 +1,6 @@
 import { LOCATION, NAME, ROLE_TITLE } from '../../lib/identity';
 
-/** Yuvraj's portraits in public/assets/home/me/, each 1200 and 640 wide. */
+/** Yuvraj's portraits in public/assets/home/me/, each 1200, 828 and 640 wide. */
 export const PORTRAITS = {
   suit: { height: 1220, alt: 'in a navy suit and tie' },
   olive: { height: 1296, alt: 'in an olive jacket, in an office with plants' },
@@ -33,7 +33,7 @@ export function Portrait({
   return (
     <img
       src={src(1200)}
-      srcSet={`${src(640)} 640w, ${src(1200)} 1200w`}
+      srcSet={`${src(640)} 640w, ${src(828)} 828w, ${src(1200)} 1200w`}
       sizes={sizes}
       alt={`${NAME}, ${ROLE_TITLE}, ${alt}`}
       width={1200}

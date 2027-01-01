@@ -1,3 +1,4 @@
+import { Portrait } from '../components/chrome/portrait-frame';
 import type { Metadata } from 'next';
 import { Page } from '../components/chrome/page';
 import { Btn, Section, Shell } from '../components/homepage/primitives';
@@ -67,7 +68,9 @@ export default function NotFound() {
       <ToneHero
         lines={['That page does not exist.', 'These do.']}
         lede="The address may have changed, or it may never have been one. Nothing is lost: the four places below cover everything on this site, and the footer carries every platform page."
-        photo="polo"
+        /* Lazy on purpose. Next.js puts this page in the payload of every other
+           page, so an eager photo here was downloaded first on all of them. */
+        media={<Portrait of="polo" sizes="(max-width: 899px) 92vw, 620px" />}
       >
         <Btn href="/">Go to the homepage</Btn>
         <Btn href="/contact/" variant="ghost">

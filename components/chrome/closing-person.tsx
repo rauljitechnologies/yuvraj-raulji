@@ -18,7 +18,7 @@ const POSES = {
   /* Not a cut-out: a photograph on its own wall, filling the end of the card. */
   polo: {
     src: '/assets/home/me/polo-1200.webp',
-    srcSet: '/assets/home/me/polo-640.webp 640w, /assets/home/me/polo-1200.webp 1200w',
+    srcSet: '/assets/home/me/polo-640.webp 640w, /assets/home/me/polo-828.webp 828w, /assets/home/me/polo-1200.webp 1200w',
     w: 1200,
     h: 1220,
   },

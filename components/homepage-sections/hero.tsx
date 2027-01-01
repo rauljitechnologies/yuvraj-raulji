@@ -20,6 +20,11 @@ const METRIC_ICONS = [
   ['M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z', 'm8.5 14-1 7.5L12 19l4.5 2.5-1-7.5'],
 ] as const;
 
+const PHOTO_TALL =
+  '/assets/home/me/night-tall-640.webp 640w, /assets/home/me/night-tall-828.webp 828w, /assets/home/me/night-tall-1154.webp 1154w';
+const PHOTO_WIDE =
+  '/assets/home/me/night-1440.webp 1440w, /assets/home/me/night-2304.webp 2304w';
+
 /**
  * The homepage's first screen: one photograph, one headline, two links.
  *
@@ -29,15 +34,34 @@ const METRIC_ICONS = [
 export function Hero() {
   return (
     <section id="top" className="mh-night hx" aria-labelledby="hero-title">
+      {/* React does not preload an image inside a <picture>, so these two do. */}
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/home/me/night-tall-828.webp"
+        imageSrcSet={PHOTO_TALL}
+        imageSizes="100vw"
+        media="(max-width: 1023px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/home/me/night-2304.webp"
+        imageSrcSet={PHOTO_WIDE}
+        imageSizes="100vw"
+        media="(min-width: 1024px)"
+        fetchPriority="high"
+      />
       <picture className="hx-photo">
         <source
           media="(max-width: 1023px)"
-          srcSet="/assets/home/me/night-tall-640.webp 640w, /assets/home/me/night-tall-1154.webp 1154w"
+          srcSet={PHOTO_TALL}
           sizes="100vw"
         />
         <img
           src="/assets/home/me/night-2304.webp"
-          srcSet="/assets/home/me/night-1440.webp 1440w, /assets/home/me/night-2304.webp 2304w"
+          srcSet={PHOTO_WIDE}
           sizes="100vw"
           alt={`${NAME}, ${ROLE_TITLE}`}
           width={2304}
