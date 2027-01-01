@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/sitemap-dates.mjs out && ./scripts/check-prohibited-titles.sh out && node scripts/check-routes.mjs out && node scripts/check-redirects.mjs out && node scripts/check-links.mjs out && node scripts/check-keywords.mjs out && node scripts/check-contrast.mjs && node scripts/check-type-scale.mjs && node scripts/check-design-system.mjs && node scripts/check-overflow.mjs out",
-    "build:only": "next build && node scripts/sitemap-dates.mjs out",
+    "build": "next build && node scripts/sitemap-dates.mjs out && node scripts/llms-pages.mjs out && ./scripts/check-prohibited-titles.sh out && node scripts/check-routes.mjs out && node scripts/check-redirects.mjs out && node scripts/check-links.mjs out && node scripts/check-keywords.mjs out && node scripts/check-contrast.mjs && node scripts/check-type-scale.mjs && node scripts/check-design-system.mjs && node scripts/check-overflow.mjs out",
+    "build:only": "next build && node scripts/sitemap-dates.mjs out && node scripts/llms-pages.mjs out",
     "cv": "python3 scripts/make-cv.py",
     "typecheck": "tsc --noEmit",
     "check:names": "./scripts/check-prohibited-titles.sh out",

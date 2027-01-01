@@ -1226,10 +1226,13 @@ export function articleSchema({
   slug,
   crumbs,
   keywords,
+  citation,
   faqs = [],
 }: {
   slug: string;
   crumbs: Crumb[];
+  /** The pages on other sites that the article links to. */
+  citation?: readonly string[];
   /** The article's tags. Left off the node entirely when there are none,
       rather than emitted as an empty string. */
   keywords?: string[];
@@ -1258,6 +1261,7 @@ export function articleSchema({
       ...(keywords?.length ? { keywords: keywords.join(', ') } : {}),
       ...(timeRequired ? { timeRequired } : {}),
       inLanguage: 'en-US',
+      ...(citation?.length ? { citation } : {}),
       author: personRef,
       publisher: personRef,
       isPartOf: { '@id': `${SITE_URL}/insights/#blog` },

@@ -136,7 +136,14 @@ export default async function Article({ params }: Props) {
     `publisher` at it by reference, which is what ties eight articles to the
     one entity the rest of the site defines.
   */
-  const ld = articleSchema({ slug, crumbs: articleCrumbs(p.title, url), keywords: tags, faqs });
+  const sources = [...new Set([...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]))];
+  const ld = articleSchema({
+    slug,
+    crumbs: articleCrumbs(p.title, url),
+    keywords: tags,
+    citation: sources,
+    faqs,
+  });
 
   return (
     <Page crumbs={articleCrumbs(p.title, url)} schema={ld} active="Insights"

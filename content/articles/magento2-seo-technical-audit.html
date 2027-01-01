@@ -7,9 +7,9 @@
       <ul>
         <li>Look for <code>?___store=</code> parameters in the sitemap, because they create duplicate URLs</li>
         <li>Decide what to do with out-of-stock products. Keep them if they are coming back, and leave them out if they are gone for good.</li>
-        <li>A sitemap can have up to 50,000 URLs or 50MB. Magento can split larger ones for you.</li>
+        <li>A sitemap can have up to <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" rel="noopener">50,000 URLs or 50MB</a>. Magento can split larger ones for you.</li>
         <li>Turn on automatic generation in <code>Stores → Configuration → Catalog → XML Sitemap</code>, so the file stays up to date</li>
-        <li>In the same settings, turn on <strong>Enable Submission to Robots.txt</strong>, so search engines find the sitemap</li>
+        <li>In <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/seo/sitemap-xml" rel="noopener">the same settings</a>, turn on <strong>Enable Submission to Robots.txt</strong>, so search engines find the sitemap</li>
       </ul>
       <h3>1.2 Robots.txt</h3>
       <p>You can edit robots.txt under <code>Content → Design → Configuration</code>, in the Search Engine Robots section. These pages do not usually need to be crawled:</p>
@@ -18,13 +18,13 @@ Disallow: /checkout/
 Disallow: /customer/
 Disallow: /catalogsearch/</code></pre>
       <h3>1.3 Canonical Tags</h3>
-      <p>The same product can appear under several category URLs, such as <code>/category-1/product.html</code> and <code>/category-2/product.html</code>. Each one should point to a single main URL. Turn this on in <code>Stores → Configuration → Catalog → Catalog → Search Engine Optimization → Use Canonical Link Meta Tag for Products</code>.</p>
+      <p>The same product can appear under several category URLs, such as <code>/category-1/product.html</code> and <code>/category-2/product.html</code>. Each one should point to <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" rel="noopener">a single main URL</a>. Turn this on in <code>Stores → Configuration → Catalog → Catalog → Search Engine Optimization → Use Canonical Link Meta Tag for Products</code>.</p>
       <blockquote><p>Check canonical tags with a crawler such as Screaming Frog, especially after <a href="/magento/upgrade/">a version upgrade</a> or custom development.</p></blockquote>
       <h2>Phase 2: On-Page SEO Signals</h2>
       <h3>2.1 Title Tags & Meta Descriptions</h3>
       <p>Many stores leave every title on the default format. Write your own titles for your most important categories and products, with the main search term near the start and your store name at the end.</p>
       <h3>2.2 Structured Data (Schema)</h3>
-      <p>Add JSON-LD to product pages with these types. It also helps <a href="/services/geo-aeo-optimization/">AI search tools</a> read your products.</p>
+      <p>Add <a href="https://developers.google.com/search/docs/appearance/structured-data/product" rel="noopener">product JSON-LD</a> to product pages with these types. It also helps <a href="/services/geo-aeo-optimization/">AI search tools</a> read your products.</p>
       <ul>
         <li><strong>Product</strong>: name, description, image, sku, brand</li>
         <li><strong>Offer</strong>: price, priceCurrency, availability, url</li>
@@ -37,8 +37,8 @@ Disallow: /catalogsearch/</code></pre>
       <h3>3.2 CLS (Cumulative Layout Shift)</h3>
       <p>Images and banners that load late can push the page around. Set a <code>width</code> and <code>height</code> on every image and reserve space for banners at the top.</p>
       <h3>3.3 INP (Interaction to Next Paint)</h3>
-      <p>INP measures how quickly the page reacts when someone taps or types. A good result is 200 milliseconds or less. In Magento, the usual causes are too much JavaScript, chat and tracking scripts, and filters that reload a long product list. Remove what you do not use before you tune the rest.</p>
+      <p>INP measures how quickly the page reacts when someone taps or types. A good result is <a href="https://web.dev/articles/inp" rel="noopener">200 milliseconds or less</a>. In Magento, the usual causes are too much JavaScript, chat and tracking scripts, and filters that reload a long product list. Remove what you do not use before you tune the rest.</p>
       <h2>Phase 4: International & Multi-Store SEO</h2>
-      <p>If you have several countries or languages, use hreflang to tell Google which store view is for whom. Every version should list all the others and itself. Magento does not do this for you, so you need an extension or a <a href="/services/custom-module-development/">custom module</a>.</p>
+      <p>If you have several countries or languages, use hreflang to tell Google which store view is for whom. Every version should list <a href="https://developers.google.com/search/docs/specialty/international/localized-versions" rel="noopener">all the others and itself</a>. Magento does not do this for you, so you need an extension or a <a href="/services/custom-module-development/">custom module</a>.</p>
       <hr>
       <p>Crawling and site structure are one of the six areas in an <a href="/ecommerce-audit/">eCommerce technical audit</a>, where you get a written list of problems in order of importance. If you already know what to fix, see <a href="/magento/consulting/">Magento consulting</a>. You can also <a href="/hire/">work with Yuvraj Raulji directly</a> for both.</p>
