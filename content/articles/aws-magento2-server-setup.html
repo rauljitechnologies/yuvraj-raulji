@@ -4,33 +4,36 @@
       <h3>Recommended AWS Services</h3>
       <ul>
         <li><strong>EC2</strong>: Application server. Start with <code>c6i.2xlarge</code> for mid-traffic stores (8 vCPU, 16GB RAM). Use <code>c6i.4xlarge</code> for high-traffic.</li>
-        <li><strong>RDS MySQL 8.0</strong>: Managed database. Use <code>db.r6g.large</code> minimum. Enable Multi-AZ for production. Separate read replica for heavy catalog queries.</li>
-        <li><strong>ElastiCache Redis</strong>: Sessions + full-page cache backend. <code>cache.r6g.large</code> with cluster mode disabled for Magento 2 compatibility.</li>
+        <li><strong>RDS MySQL 8.4</strong>: Managed database. Amazon ended standard support for MySQL 8.0 on 31 July 2026, so an older 8.0 database now costs extra for extended support. Use <code>db.r6g.large</code> minimum. Enable Multi-AZ for production. Separate read replica for heavy catalog queries.</li>
+        <li><strong>ElastiCache (Valkey or Redis)</strong>: Sessions and cache. From Magento 2.4.9, Valkey replaces Redis in Adobe’s setup commands. <code>cache.r6g.large</code> with cluster mode disabled for Magento 2 compatibility.</li>
+        <li><strong>OpenSearch Service</strong>: Catalogue search, which Magento 2 needs to run. Adobe lists OpenSearch 3 for 2.4.8 and 2.4.9.</li>
         <li><strong>S3 + CloudFront</strong>: Media storage and CDN. Use S3 for <code>pub/media</code> and CloudFront distribution for global edge caching.</li>
         <li><strong>Elastic Load Balancer</strong>: Required for multi-node setups and SSL termination. SSL here protects the connection only. For patches and admin access, see <a href="/magento/security/">Magento security</a>.</li>
       </ul>
+      <p>Check every version against Adobe’s <a href="https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements" rel="noopener">system requirements</a> before you build. They change with each Magento release.</p>
       <h2>Phase 2: Web Server Configuration</h2>
       <p>Much of this also applies to <a href="/wordpress/optimization/">WordPress and WooCommerce hosting</a>, which use the same Nginx and PHP-FPM.</p>
       <h3>Nginx + PHP-FPM Setup</h3>
       <p>Start with the Nginx configuration that comes with Magento 2, then adjust it for your server:</p>
-      <pre><code># PHP-FPM pool config (/etc/php/8.2/fpm/pool.d/magento.conf)
+      <pre><code># PHP-FPM pool config. PHP 8.4 for Magento 2.4.8, 8.5 for 2.4.9
+# (/etc/php/8.4/fpm/pool.d/magento.conf)
 pm = dynamic
 pm.max_children = 50
 pm.start_servers = 10
 pm.min_spare_servers = 5
 pm.max_spare_servers = 20
 pm.max_requests = 500</code></pre>
-      <h3>Varnish 7.x Configuration</h3>
+      <h3>Varnish configuration</h3>
       <p>Varnish stores full pages and serves them without starting Magento. The main settings are:</p>
       <ul>
-        <li>Use Magento's built-in VCL export from <code>System → Cache Management → Varnish Configuration</code></li>
+        <li>Use Magento's built-in VCL export from <code>Stores → Configuration → Advanced → System → Full Page Cache</code></li>
         <li>Configure <code>BACKEND_HOST</code> to point to Nginx (not public), listening on port 8080</li>
         <li>Set <code>BACKEND_PORT</code> to 8080, Varnish listens on 80/443 via ELB</li>
         <li>TTL for full-page cache: 86400s (24h): Magento handles cache invalidation via ban</li>
       </ul>
-      <h2>Phase 3: Redis Configuration</h2>
-      <h3>Separate Redis Instances for Sessions & Cache</h3>
-      <p>If sessions and cache share one Redis instance, clearing the cache can log customers out. Use two separate instances, or at least two databases. It is a simple change and part of basic <a href="/magento/performance/">Magento performance work</a>:</p>
+      <h2>Phase 3: Cache and sessions</h2>
+      <h3>Keep sessions apart from the cache</h3>
+      <p>If sessions and cache share one database, clearing the cache can log customers out. Use two separate instances, or at least separate databases. Adobe suggests 0 for the default cache, 1 for the page cache and 2 for sessions. It is a simple change and part of basic <a href="/magento/performance/">Magento performance work</a>:</p>
       <pre><code># app/etc/env.php
 'session' => [
     'save' => 'redis',
@@ -44,10 +47,18 @@ pm.max_requests = 500</code></pre>
 'cache' => [
     'frontend' => [
         'default' => [
-            'backend' => 'Cm_Cache_Backend_Redis',
+            'backend' => '\\Magento\\Framework\\Cache\\Backend\\Redis',
             'backend_options' => [
                 'server' => 'cache-redis.xxx.cache.amazonaws.com',
                 'database' => '0',
+                'port' => '6379',
+            ],
+        ],
+        'page_cache' => [
+            'backend' => '\\Magento\\Framework\\Cache\\Backend\\Redis',
+            'backend_options' => [
+                'server' => 'cache-redis.xxx.cache.amazonaws.com',
+                'database' => '1',
                 'port' => '6379',
             ],
         ],
@@ -57,10 +68,10 @@ pm.max_requests = 500</code></pre>
       <p>Your team should be able to release changes without depending on one person. That is a big part of <a href="/magento/maintenance/">Magento maintenance</a>. A good pipeline includes:</p>
       <ul>
         <li>GitHub Actions or CodePipeline triggering on merge to <code>main</code></li>
-        <li>Composer install in the CI environment (not on the server)</li>
+        <li>Composer install, code compilation and static files in the build environment, not on the live server</li>
         <li>Zero-downtime deployment via rsync to a staging directory + atomic symlink swap</li>
         <li><code>bin/magento setup:upgrade --keep-generated</code> for production deploys</li>
         <li>Automated Varnish flush post-deploy via Magento CLI or AWS Lambda</li>
       </ul>
       <hr>
-      <p>If your store is slow, check the caching and the application before you pay for bigger servers. <a href="/magento/performance/">Magento performance work</a> covers that part. If nobody knows the cause, an <a href="/ecommerce-audit/">eCommerce technical audit</a> will find it. If you need someone to set up the servers, you can <a href="/hire/">hire Yuvraj Raulji</a>.</p>
+      <p>If your store is slow, check the caching and the application before you pay for bigger servers. Slow pages also hurt <a href="/insights/magento2-seo-technical-audit/">SEO</a> and <a href="/insights/magento2-checkout-optimization/">the checkout</a>. <a href="/magento/performance/">Magento performance work</a> covers that part. If nobody knows the cause, an <a href="/ecommerce-audit/">eCommerce technical audit</a> will find it. If you need someone to set up the servers, you can <a href="/hire/">hire Yuvraj Raulji</a>.</p>

@@ -1,6 +1,6 @@
       <h2>Why Go Headless with Shopify?</h2>
       <p>Shopify themes are a good choice for most stores. Some brands need more: their own design system, content from several sources, or a storefront that can be released separately. With <a href="/headless-commerce/">headless commerce</a>, <a href="/shopify/">Shopify</a> looks after products, orders and payments, and Next.js shows the storefront.</p>
-      <p>You get full control of the frontend, and you also have to maintain it. If you only want a faster store, improve the theme first.</p>
+      <p>You get full control of the frontend, and you also have to maintain it. If you only want a faster store, <a href="/shopify/optimization/">improve the theme</a> first. If you have not chosen a platform yet, compare <a href="/insights/shopify-plus-vs-magento2-2026/">Shopify Plus and Magento 2</a>.</p>
       <h2>Architecture Decision: Hydrogen or your own Next.js setup</h2>
       <p>Think about who will look after the storefront in two years. You can read more about <a href="/nextjs/">Next.js for eCommerce</a> and what it costs to run. Whichever you choose, caching has the biggest effect on speed, so plan it as part of your <a href="/headless-commerce/architecture/">headless architecture</a>.</p>
       <h3>Hydrogen</h3>
@@ -58,7 +58,7 @@ export default async function ProductPage({ params }) {
       </ul>
       <h2>Checkout Redirect</h2>
       <p>The customer pays on Shopify’s own checkout. Your cart has a <code>checkoutUrl</code> that takes them there, and Shopify handles card security, payments and fraud checks.</p>
-      <p>Apps that change the information, shipping and payment steps need Shopify Plus. Stores on Basic and higher plans get the standard checkout settings.</p>
+      <p>Apps that change the information, shipping and payment steps need <a href="/services/shopify-plus-development/">Shopify Plus</a>. Stores on Basic and higher plans get the standard checkout settings.</p>
       <h2>SEO Best Practices</h2>
       <ul>
         <li>Use Next.js <code>generateMetadata()</code>: fetch product title, description, and OG image server-side</li>
@@ -71,7 +71,7 @@ export default async function ProductPage({ params }) {
       <ul>
         <li><strong>LCP &lt; 2.5s</strong>: preload hero image, serve from Shopify CDN with width params</li>
         <li><strong>CLS = 0</strong>: reserve image dimensions with aspect-ratio CSS, avoid layout shifts from font loading</li>
-        <li><strong>INP &lt; 200ms</strong>: keep client-side JS lean; defer analytics scripts</li>
+        <li><strong>INP &lt; 200ms</strong>: keep client-side JS lean; defer <a href="/services/analytics-tracking/">analytics scripts</a></li>
       </ul>
       <h2>Deployment: Vercel</h2>
       <p>Vercel is the simplest place to host a Next.js storefront. The main settings are:</p>

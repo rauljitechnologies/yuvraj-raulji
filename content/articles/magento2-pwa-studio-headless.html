@@ -5,7 +5,7 @@
       <p>For most new stores I would look at other options first. Adobe still releases fixes, and version 14.5.2 is a bug-fix release. But it is built on React 17 and Webpack 4, which are old versions, and every library you add has to work with them. Adobe also has a newer storefront, built on Edge Delivery Services.</p>
       <ul>
         <li><strong>You already run PWA Studio:</strong> keep it updated, and plan a move only when it blocks something you need</li>
-        <li><strong>You want a new headless store:</strong> compare a <a href="/nextjs/">Next.js storefront</a> and Adobe’s newer one before you choose</li>
+        <li><strong>You want a new headless store:</strong> compare a <a href="/nextjs/">Next.js storefront</a> and Adobe’s newer one before you choose. The <a href="/insights/shopify-headless-nextjs-guide/">Shopify and Next.js guide</a> shows the same approach on another platform.</li>
         <li><strong>You only want a faster store:</strong> a lighter Magento theme usually costs less than going headless</li>
       </ul>
       <h2>Architecture Overview</h2>
@@ -46,7 +46,7 @@ yarn watch</code></pre>
         <li><strong>LCP optimization</strong>: preload the hero image, ensure it's served from CDN with correct cache-control headers</li>
       </ul>
       <h2>Production Deployment on AWS CloudFront</h2>
-      <p>The recommended production stack for PWA Studio:</p>
+      <p>One way to host it on AWS. The <a href="/insights/aws-magento2-server-setup/">AWS guide for Magento 2</a> covers the backend.</p>
       <ul>
         <li><strong>S3 + CloudFront</strong>: serve the React bundle as a static site via S3 origin</li>
         <li><strong>Lambda@Edge</strong>: handle server-side redirects, URL rewrites, A/B testing at the edge</li>

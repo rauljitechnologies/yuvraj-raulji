@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArticleAside, ReadingProgress, TocList } from '../../../components/insights/article-aside';
+import { Check } from 'lucide-react';
+import { ArticleAside, ReadingProgress, TocFold } from '../../../components/insights/article-aside';
 import { Page } from '../../../components/chrome/page';
 import { Btn, InlineLink, Section, Shell } from '../../../components/homepage/primitives';
 import { getArticle } from '../../../lib/articles';
+import { ARTICLE_EXTRAS } from '../../../lib/article-extras';
 import { ARTICLE_FAQS } from '../../../lib/article-faqs';
 import { ROLE } from '../../../lib/identity';
 import { articleSchema, type Crumb } from '../../../lib/schema';
@@ -13,6 +15,7 @@ import { TAGS } from '../../../lib/tags';
 import { articleSrcSet } from '../../../lib/images';
 import { AskBand, Head, Questions, ToneHero, halves } from '../../../components/platform/parts';
 import '../../platform.css';
+import '../../article.css';
 
 const TONES: Record<string, string> = {
   'ai-ecommerce-revenue-2026': 'royal',
@@ -76,13 +79,9 @@ function articleCrumbs(title: string, url: string): Crumb[] {
   ];
 }
 
-/** Same rule as the original: same-category first, topped up with any others. */
+/** Chosen by hand in lib/article-extras.ts, by what a reader needs after this one. */
 function relatedFor(slug: string) {
-  const p = POSTS[slug];
-  const entries = Object.entries(POSTS).filter(([s]) => s !== slug);
-  const same = entries.filter(([, q]) => q.filter === p.filter).slice(0, 3);
-  const extra = entries.filter(([s]) => !same.find(([t]) => t === s)).slice(0, 3 - same.length);
-  return [...same, ...extra].map(([s, q]) => ({ ...q, slug: s }));
+  return ARTICLE_EXTRAS[slug].next.map((s) => ({ ...POSTS[s], slug: s }));
 }
 
 /**
@@ -117,6 +116,7 @@ export default async function Article({ params }: Props) {
   const url = `${SITE_URL}/insights/${slug}/`;
   const { html, toc } = getArticle(slug);
   const tags = TAGS[slug] ?? [p.cat];
+  const extras = ARTICLE_EXTRAS[slug];
   const related = relatedFor(slug);
   const faqs = ARTICLE_FAQS[slug] ?? [];
 
@@ -213,10 +213,21 @@ export default async function Article({ params }: Props) {
           The cover carries `alt=""`: it is a decorative lead image directly
           under an H1 that already names the subject, and describing it would
           make a screen reader hear the title twice before the first paragraph. */}
-      <div className="yr-shell my-[clamp(56px,7vw,96px)]">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-16">
-          <div className="min-w-0">
-            <TocList toc={toc} mobile />
+      <div className="yr-shell">
+        <div className="ar">
+          <div className="ar-main">
+            <section className="ar-short" aria-labelledby="short-title">
+              <h2 id="short-title">The short answer</h2>
+              <ul>
+                {extras.short.map((t) => (
+                  <li key={t}>
+                    <Check size={20} strokeWidth={2.4} aria-hidden="true" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <TocFold toc={toc} />
             {/* Authored HTML from content/articles/, rendered at build time. */}
             {/* A code block scrolls sideways, so it has to be reachable by keyboard. */}
             <article
@@ -224,7 +235,7 @@ export default async function Article({ params }: Props) {
               dangerouslySetInnerHTML={{ __html: html.replaceAll('<pre>', '<pre tabindex="0">') }}
             />
           </div>
-          <ArticleAside toc={toc} tags={tags} title={p.title} />
+          <ArticleAside toc={toc} title={p.title} services={extras.services} />
         </div>
       </div>
 

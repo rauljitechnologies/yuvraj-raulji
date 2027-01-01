@@ -11,7 +11,7 @@ export const TAGS: Record<string, string[]> = {
   "aws-magento2-server-setup": [
     "AWS",
     "Nginx",
-    "Redis",
+    "Valkey",
     "Varnish",
     "Magento 2"
   ],

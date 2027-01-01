@@ -1,27 +1,14 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { ArrowRight, Check, Link2 } from 'lucide-react';
 import type { Heading } from '../../lib/articles';
 import { CONTACT } from '../../lib/contact';
 import { ROLE } from '../../lib/identity';
 
-const panelCls = 'p-7 rounded-xl border border-line bg-surface';
-const spine = <span style={{ width: 2, height: 14, background: 'linear-gradient(180deg,var(--accent-bright),rgb(var(--accent-rgb) / .15))', borderRadius: 2, flexShrink: 0 }} />;
-const shareBtnCls =
-  'w-10 h-10 grid place-items-center rounded-full cursor-pointer bg-transparent transition-all duration-300 hover:-translate-y-[2px] hover:!border-rv hover:!text-accent-bright hover:shadow-[0_8px_28px_rgb(var(--accent-rgb) / .28)]';
-const shareBtnStyle: React.CSSProperties = { border: '1px solid var(--rule)', color: 'var(--text-secondary)', fontSize: '.74rem', fontWeight: 700 };
-
-function PanelHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex items-center gap-3 mb-5">
-      {spine}
-      <p className="text-small font-bold tracking-[.26em] uppercase text-ink-faint">{children}</p>
-    </div>
-  );
-}
-
 /** Scroll-spy over the server-generated heading ids. */
-function useTocActive(toc: Heading[]) {
+function useTocActive(toc: readonly Heading[]) {
   const [active, setActive] = useState('');
   useEffect(() => {
     if (toc.length < 2) return;
@@ -36,44 +23,49 @@ function useTocActive(toc: Heading[]) {
   return active;
 }
 
-export function TocList({ toc, mobile = false }: { toc: Heading[]; mobile?: boolean }) {
-  const active = useTocActive(toc);
-  if (toc.length < 2) return null;
-
+/* Plain anchors: the address keeps the section, so a reader can share it. */
+function TocLinks({ toc, active }: { toc: readonly Heading[]; active?: string }) {
   return (
-    <div className={mobile ? `lg:hidden p-6 rounded-xl border border-line bg-surface mb-block` : `hidden lg:block ${panelCls}`}>
-      <div className={`flex items-center gap-3 ${mobile ? 'mb-4' : 'mb-5'}`}>
-        {spine}
-        <p className="text-small font-bold tracking-[.26em] uppercase text-ink-faint">On This Page</p>
-      </div>
-      <nav className={`flex flex-col ${mobile ? 'gap-[10px]' : 'gap-[12px]'}`}>
-        {toc.map((h) => {
-          const on = !mobile && active === h.id;
-          return (
-            <a
-              key={h.id}
-              href={`#${h.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              // `py-1.5` for the touch target. These rows were 20px tall, and
-              // in the mobile sheet they are the only way to move around a long
-              // article.
-              className={`flex items-start gap-[10px] py-1.5 text-small leading-[1.5] transition-colors duration-200 ${
-                mobile ? 'text-ink-faint hover:text-accent-bright' : on ? 'text-accent-bright' : 'text-ink-faint hover:text-ink'
-              }`}
-            >
-              <span>{h.t}</span>
-            </a>
-          );
-        })}
-      </nav>
-    </div>
+    <ol>
+      {toc.map((h) => (
+        <li key={h.id}>
+          <a href={`#${h.id}`} aria-current={active === h.id ? 'location' : undefined}>
+            {h.t}
+          </a>
+        </li>
+      ))}
+    </ol>
   );
 }
 
-export function ArticleAside({ toc, tags, title }: { toc: Heading[]; tags: string[]; title: string }) {
+/** On a phone the contents stay folded, so the article starts on the first screen. */
+export function TocFold({ toc }: { toc: readonly Heading[] }) {
+  if (toc.length < 2) return null;
+  return (
+    <details className="ar-fold">
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+        <TocLinks toc={toc} />
+      </nav>
+    </details>
+  );
+}
+
+export interface ArticleService {
+  href: string;
+  label: string;
+}
+
+export function ArticleAside({
+  toc,
+  title,
+  services,
+}: {
+  toc: readonly Heading[];
+  title: string;
+  services: readonly ArticleService[];
+}) {
+  const active = useTocActive(toc);
   const [copied, setCopied] = useState(false);
 
   const share = (net: 'li' | 'x' | 'wa') => {
@@ -93,125 +85,71 @@ export function ArticleAside({ toc, tags, title }: { toc: Heading[]; tags: strin
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      /* clipboard unavailable — no-op, matching the original */
+      /* Clipboard unavailable: nothing to report. */
     }
   };
 
-  /* No `.reveal` on the <aside>. That class sets opacity:0 and waited on an
-     IntersectionObserver living in the effects layer these pages no longer
-     render, so keeping it would have left the whole sidebar invisible. */
   return (
-    <aside className="lg:sticky lg:top-[104px] flex flex-col gap-6">
-      <TocList toc={toc} />
-
-      {/* Author */}
-      <div className={panelCls}>
-        <PanelHeading>Written By</PanelHeading>
-        <div className="flex items-center gap-4 mb-4">
-          <div
-            className="w-14 h-14 rounded-full grid place-items-center font-heading text-accent-bright text-h3 flex-shrink-0"
-            style={{ border: '1px solid rgb(var(--accent-rgb) / .35)', background: 'rgb(var(--accent-rgb) / .08)', boxShadow: '0 0 28px rgb(var(--accent-rgb) / .14)' }}
-          >
-            YR
-          </div>
-          <div>
-            <p className="font-bold text-[.92rem]">Yuvraj Raulji</p>
-            {/* ROLE from lib/identity.ts, not a fourth wording of it. This panel said
-                "Full Stack E-commerce & AI Consultant · 9+ Years" directly
-                beneath a byline that says "eCommerce, AI & Technology
-                Consultant" and a Person node that says the same, which is the
-                drift the schema comment on the article page complains about,
-                reproduced in the visible copy. */}
-            <p className="text-small text-ink-faint leading-snug">
-              {ROLE}
-            </p>
-          </div>
+    <aside className="ar-side" aria-label="About this article">
+      <div className="ar-card">
+        <div className="ar-who">
+          <img
+            src="/assets/home/yr-mark-v3-168.webp"
+            alt=""
+            width={168}
+            height={168}
+            loading="lazy"
+            decoding="async"
+          />
+          <p>
+            <Link href="/about/">Yuvraj Raulji</Link>
+            <span>{ROLE}</span>
+          </p>
         </div>
-        <p className="text-small text-ink-faint leading-[1.7] mb-5">
-          Nine years across Magento, Shopify, headless commerce and AI, on B2B, D2C and marketplace models. Based in Vadodara, India.
-        </p>
-        <div className="flex flex-col gap-[10px]">
-          <a
-            href="/hire/"
-            className="flex items-center justify-center gap-2 h-11 rounded bg-red text-white text-small font-bold tracking-[.12em] uppercase transition-all hover:bg-rv hover:shadow-[0_12px_36px_rgb(var(--accent-rgb) / .30)] hover:-translate-y-px active:scale-[.97] touch-manipulation"
-          >
-            Work with Yuvraj
-          </a>
-          <a
-            href={CONTACT.linkedin}
-            target="_blank"
-            rel="noopener"
-            className="flex items-center justify-center gap-2 h-11 rounded border border-line text-small font-semibold tracking-[.12em] uppercase text-ink-faint transition-all hover:border-accent hover:text-accent-bright touch-manipulation"
-          >
-            Connect on LinkedIn
-          </a>
-        </div>
-      </div>
-
-      {/* Share */}
-      <div className={panelCls}>
-        <PanelHeading>Share Article</PanelHeading>
-        <div className="flex items-center gap-[10px]">
-          <button onClick={() => share('li')} aria-label="Share on LinkedIn" className={shareBtnCls} style={shareBtnStyle}>
-            in
-          </button>
-          <button onClick={() => share('x')} aria-label="Share on X" className={shareBtnCls} style={shareBtnStyle}>
-            X
-          </button>
-          <button onClick={() => share('wa')} aria-label="Share on WhatsApp" className={shareBtnCls} style={{ ...shareBtnStyle, fontSize: '.70rem' }}>
-            wa
-          </button>
-          <button
-            onClick={copyLink}
-            aria-label="Copy link"
-            className={shareBtnCls}
-            style={
-              copied
-                ? { border: '1px solid var(--accent-bright)', color: 'var(--accent-bright)', fontSize: '.80rem', fontWeight: 700 }
-                : { ...shareBtnStyle, fontSize: '.80rem' }
-            }
-          >
-            {copied ? '✓' : '⧉'}
-          </button>
-        </div>
-        {copied && <p className="text-small tracking-[.10em] uppercase text-accent-bright font-bold mt-3">Link copied!</p>}
-      </div>
-
-      {/* Contact CTA */}
-      <div className="relative p-7 rounded-xl overflow-hidden" style={{ border: '1px solid rgb(var(--accent-rgb) / .26)', background: 'linear-gradient(160deg,rgb(var(--accent-rgb) / .10),rgb(var(--accent-rgb) / .03))' }}>
-        <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: 'linear-gradient(90deg,transparent,rgb(var(--accent-bright-rgb) / .65),transparent)' }} />
-        <p className="text-small font-bold tracking-[.26em] uppercase text-accent-bright mb-3">Free Consultation</p>
-        <p className="font-display text-[1.55rem] uppercase tracking-[.03em] leading-[.98] mb-3">
-          Need Help With
-          <br />
-          Your Project?
-        </p>
-        <p className="text-small text-ink-faint leading-[1.65] mb-5">Magento 2 · Shopify · SEO/CRO · AWS · WordPress · AI Automation</p>
-        <a
-          href={`mailto:${CONTACT.email}?subject=Consultation+Request`}
-          className="flex items-center justify-center gap-2 h-11 rounded bg-red text-white text-small font-bold tracking-[.12em] uppercase transition-all hover:bg-rv hover:shadow-[0_12px_36px_rgb(var(--accent-rgb) / .34)] hover:-translate-y-px active:scale-[.97] touch-manipulation"
-        >
-          Book Now →
+        <p>I do this work for online stores. These pages explain what it covers:</p>
+        <ul>
+          {services.map((s) => (
+            <li key={s.href}>
+              <Link href={s.href}>
+                {s.label}
+                <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <a className="ar-ask" href={CONTACT.whatsapp} target="_blank" rel="noopener">
+          Ask me on WhatsApp
         </a>
       </div>
 
-      {/* Tags */}
-      {tags.length > 0 && (
-        <div className={panelCls}>
-          <PanelHeading>Tags</PanelHeading>
-          <div className="flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="inline-flex items-center h-[26px] px-3 rounded-full text-small font-bold tracking-[.10em] uppercase"
-                style={{ border: '1px solid rgb(var(--accent-rgb) / .20)', background: 'rgb(var(--accent-rgb) / .05)', color: 'var(--text-secondary)' }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
+      <div className="ar-share">
+        <b>Share</b>
+        <button type="button" onClick={() => share('li')}>
+          LinkedIn
+        </button>
+        <button type="button" onClick={() => share('wa')}>
+          WhatsApp
+        </button>
+        <button type="button" onClick={() => share('x')}>
+          X
+        </button>
+        <button type="button" onClick={copyLink}>
+          {copied ? (
+            <Check size={16} strokeWidth={2.4} aria-hidden="true" />
+          ) : (
+            <Link2 size={16} strokeWidth={2.2} aria-hidden="true" />
+          )}
+          <span aria-live="polite">{copied ? 'Copied' : 'Copy link'}</span>
+        </button>
+      </div>
+
+      {/* Last, so it can stay in view while the article scrolls. */}
+      {toc.length > 1 ? (
+        <nav className="ar-toc" aria-label="On this page">
+          <b>On this page</b>
+          <TocLinks toc={toc} active={active} />
+        </nav>
+      ) : null}
     </aside>
   );
 }
@@ -231,8 +169,8 @@ export function ReadingProgress() {
   }, []);
 
   return (
-    <div className="fixed top-[74px] left-0 right-0 z-[810] h-[2px] bg-transparent" aria-hidden="true">
-      <div style={{ height: '100%', width: `${pct}%`, background: 'linear-gradient(90deg,var(--accent),var(--accent-bright))', transition: 'width .1s linear' }} />
+    <div className="ar-progress" aria-hidden="true">
+      <div style={{ width: `${pct}%` }} />
     </div>
   );
 }

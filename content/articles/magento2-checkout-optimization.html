@@ -5,7 +5,7 @@
 <p>Magento 2 has a two-step checkout: shipping, then review and payment. It works, but many stores can make it shorter.</p>
 <ul>
   <li>Consider a one-page checkout, where customers see everything at once. Several extensions offer this.</li>
-  <li>Before you install one, check that it supports your payment methods and your Magento version</li>
+  <li>Before you install one, check that it supports your payment methods and your Magento version. If none fits, a <a href="/services/custom-module-development/">small custom module</a> may be simpler.</li>
   <li>Keep the order summary visible on desktop</li>
   <li>Use clear headings, so that customers know what is left to do</li>
 </ul>
@@ -50,7 +50,7 @@
   <li>Remove every field you do not need</li>
 </ul>
 <h2>Measure the result</h2>
-<p>Record your numbers before you change anything. In GA4, follow these steps:</p>
+<p>Record your numbers before you change anything. The <a href="/insights/cro-double-conversion/">CRO guide</a> explains how to test a change fairly. In <a href="/services/analytics-tracking/">GA4</a>, follow these steps:</p>
 <ul>
   <li><code>begin_checkout</code> → <code>add_shipping_info</code> → <code>add_payment_info</code> → <code>purchase</code></li>
   <li>Compare phones with desktop</li>
