@@ -249,3 +249,41 @@ export async function submitLead(f: LeadFields): Promise<LeadResult> {
     clearTimeout(timer);
   }
 }
+
+/** What /review/ sends. See `handleReview_` in google-apps-script/Code.gs. */
+export interface ReviewFields {
+  name: string;
+  email: string;
+  role: string;
+  company: string;
+  topics: string;
+  work: string;
+  result: string;
+  showAs: string;
+  hp: string;
+}
+
+/**
+ * Sends a review. True only when the script says it has saved it.
+ *
+ * Apart from `submitLead` on purpose: a review is not a lead, so it must not
+ * count as `generate_lead` in Analytics.
+ */
+export async function submitReview(f: ReviewFields): Promise<boolean> {
+  if (f.hp) return true;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      body: new URLSearchParams({ ...f, funnel: 'review', agreed: 'yes', page: location.href }),
+      signal: controller.signal,
+      redirect: 'follow',
+    });
+    return res.ok && ((await res.json()) as { ok?: boolean }).ok === true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}

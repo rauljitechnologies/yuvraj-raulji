@@ -38,6 +38,7 @@ const OUT = process.argv[2] ?? 'out';
 const NOT_ROUTES = new Set([
   '/404/', // Next's error page.
   '/_not-found/', // The App Router's not-found boundary, from app/not-found.tsx.
+  '/review/', // Sent to past clients by link only. It asks search engines not to list it.
 ]);
 
 function htmlFiles(dir) {

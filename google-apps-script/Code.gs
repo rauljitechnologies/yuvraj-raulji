@@ -24,6 +24,7 @@ const CONFIG = {
   OWNER_PHONE:      '+91 98983 34731',
   OWNER_WHATSAPP:   '919898334731',            // digits only, for wa.me links
   BRAND_NAME:       'Yuvraj Raulji',
+  LINKEDIN:         'https://www.linkedin.com/in/yuvraj-raulji/',
   /* This string is not decoration: it is printed twice in the confirmation
      email every new lead receives, so it is the first positioning statement a
      prospect reads. It has to match `ROLE` in lib/identity.ts, which is the
@@ -36,18 +37,16 @@ const CONFIG = {
      and `ROLE` changed; this did not, so every confirmation email since has
      opened by describing the recipient's new contact as a consultant while the
      page they just left called him a freelance developer. */
-  BRAND_TAGLINE:    'Freelance eCommerce Developer & Technology Professional',
+  BRAND_TAGLINE:    'Senior Software Developer & Technology Partner',
   /* www, not the apex. The apex 308s to www, so every link in every
      confirmation email was costing a redirect. */
   SITE_URL:         'https://www.yuvrajraulji.com',
   /* No em dash. This name is user-visible on the Drive file. */
   SPREADSHEET_NAME: 'Yuvraj Raulji Website Leads',
   SHEET_TAB:        'Leads',
-  /* Taken from --accent-rgb / --accent-bright-rgb in app/globals.css. These
-     were #c8102e and #e8192c, neither of which is a colour on the site, so
-     every email was branded in a red the visitor had not just been looking at. */
-  BRAND_RED:        '#D71920',
-  BRAND_RED_HOVER:  '#EE2A34'
+  REVIEW_TAB:       'Reviews',
+  /* --accent in app/globals.css, the red of the site's own buttons. */
+  BRAND_RED:        '#D92D3A'
 };
 
 /* The columns the sheet carries. Order matters: appendLead_ writes positionally
@@ -58,6 +57,9 @@ const COLUMNS = [
   'Country', 'Role', 'Platform', 'Timeline', 'Budget', 'Service', 'Message', 'Page', 'Status'
 ];
 
+const REVIEW_COLUMNS = ['Date', 'Name', 'Email', 'Role', 'Company', 'Helped with',
+  'Working with me', 'What changed', 'Show as', 'Agreed to publish', 'Page', 'Status'];
+
 /* ── Web app entry points ─────────────────────────────────── */
 
 function doPost(e) {
@@ -66,6 +68,9 @@ function doPost(e) {
 
     // Honeypot: bots fill hidden fields; humans never see them
     if (p.hp) return jsonOut_({ ok: true });
+
+    // The review form on /review/. It is not a lead, so it is not scored.
+    if (p.funnel === 'review') return handleReview_(p);
 
     const lead = {
       date:     new Date(),
@@ -121,6 +126,47 @@ function doPost(e) {
   }
 }
 
+/** Saves a review in its own tab, then emails you and the client. */
+function handleReview_(p) {
+  const r = {
+    date:    new Date(),
+    name:    clean_(p.name, 120),
+    email:   clean_(p.email, 160),
+    role:    clean_(p.role, 120),
+    company: clean_(p.company, 120),
+    topics:  clean_(p.topics, 300),
+    work:    clean_(p.work, 2000),
+    result:  clean_(p.result, 2000),
+    showAs:  clean_(p.showAs, 60),
+    page:    clean_(p.page, 300)
+  };
+
+  if (!r.name || !isEmail_(r.email) || !r.work || !r.showAs) {
+    return jsonOut_({ ok: false, error: 'Missing required fields' });
+  }
+  /* The tick on the form is the written permission. Without it, keep nothing. */
+  if (p.agreed !== 'yes') return jsonOut_({ ok: false, error: 'Permission not given' });
+
+  const ss = getOrCreateSpreadsheet_();
+  let sheet = ss.getSheetByName(CONFIG.REVIEW_TAB);
+  if (!sheet) {
+    sheet = ss.insertSheet(CONFIG.REVIEW_TAB, ss.getNumSheets());
+    sheet.getRange(1, 1, 1, REVIEW_COLUMNS.length).setValues([REVIEW_COLUMNS])
+      .setBackground(CONFIG.BRAND_RED).setFontColor('#ffffff').setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    sheet.setColumnWidth(7, 420);
+    sheet.setColumnWidth(8, 320);
+  }
+  sheet.appendRow([when_(r.date), r.name, r.email, r.role, r.company, r.topics,
+    r.work, r.result, r.showAs, 'Yes', r.page, 'New'].map(cell_));
+
+  // Emails must never block the review from being saved
+  try { sendReviewOwnerEmail_(r);  } catch (err) { logError_('reviewOwnerEmail', err); }
+  try { sendReviewClientEmail_(r); } catch (err) { logError_('reviewClientEmail', err); }
+
+  return jsonOut_({ ok: true });
+}
+
 /**
  * GET is the health check the monitoring depends on.
  *
@@ -135,7 +181,7 @@ function doGet(e) {
   return jsonOut_({
     ok: true,
     service: 'YR Lead API',
-    version: 3,
+    version: 4,
     time: new Date().toISOString()
   });
 }
@@ -545,68 +591,28 @@ function appendLead_(lead) {
     lead.funnel, lead.band, lead.score, lead.name, lead.email, lead.phone,
     lead.company, lead.website, lead.country, lead.role, lead.platform, lead.timeline,
     lead.budget, lead.service, lead.message, lead.page, 'New'
-  ]);
+  ].map(cell_));
 }
 
 /* ── Email to YOU ─────────────────────────────────────────── */
 
 /**
- * The rows the five-field form can fill, always shown, plus the rows only an
- * older submission has, shown only when they have something in them.
- *
- * The table listed all fourteen unconditionally, so every email from the
- * current form carried "Role: Not given", "Platform: Not given", "Timeline:
- * Not given", "Website: Not given" and "Phone: Not given" every time. Five
- * rows of nothing, on every lead, for fields the site stopped asking for:
- * that is not a record of what is missing, it is noise between you and the
- * message.
- *
- * Company and Budget stay unconditional even when empty, because those two
- * ARE on the current form and their absence is a fact about the enquiry worth
- * seeing at a glance.
+ * A new enquiry. Company and budget are always listed, because the form asks
+ * for both and a blank is worth seeing. The rest appear only when filled in.
  */
 function sendOwnerEmail_(lead) {
   const rows = [
-    ['Funnel',   lead.funnel ? esc_(lead.funnel) : 'general'],
-    ['Band',     esc_(lead.band) + ' (' + lead.score + ') ' +
-                 '<span style="color:#999">' + esc_(lead.why) + '</span>'],
-    ['Name',     esc_(lead.name)],
-    ['Email',    link_('mailto:' + esc_(lead.email), esc_(lead.email))],
-    ['Company',  lead.company ? esc_(lead.company) : 'Not given'],
-    ['Budget',   lead.budget   ? esc_(lead.budget)   : 'Not given']
+    ['Email',   link_('mailto:' + esc_(lead.email), esc_(lead.email))],
+    ['Company', lead.company ? esc_(lead.company) : 'Not given']
   ];
-
-  /* Only if present. These are the fields the nine-field forms collected. */
+  if (lead.country)  rows.push(['Country',  esc_(lead.country)]);
   if (lead.website)  rows.push(['Website',  link_(esc_(href_(lead.website)), esc_(lead.website))]);
   if (lead.phone)    rows.push(['Phone',    link_('tel:' + esc_(lead.phone), esc_(lead.phone))]);
   if (lead.role)     rows.push(['Role',     esc_(lead.role)]);
   if (lead.platform) rows.push(['Platform', esc_(lead.platform)]);
-  if (lead.country) rows.push(['Country', esc_(lead.country)]);
-  if (lead.timeline) rows.push(['Timeline', esc_(lead.timeline)]);
-
-  rows.push(['About', esc_(lead.service)]);
-  rows.push(['Page',  lead.page ? esc_(lead.page) : 'Not given']);
-  rows.push(['Date',  Utilities.formatDate(lead.date, Session.getScriptTimeZone(), 'dd MMM yyyy, HH:mm')]);
-
-  const html = emailShell_(
-    'New lead: ' + esc_(lead.name),
-    '<p style="margin:0 0 18px;font-size:14px;color:#444;line-height:1.6">' +
-      'Scored <b>' + esc_(lead.band) + '</b>. The band sets reply order, not whether there is a reply.' +
-    '</p>' +
-    detailsTable_(rows) +
-    '<p style="margin:22px 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#999;font-weight:bold">Message</p>' +
-    '<div style="background:#faf7f7;border-left:3px solid ' + CONFIG.BRAND_RED + ';padding:14px 18px;border-radius:0 8px 8px 0;font-size:14px;color:#333;line-height:1.7;white-space:pre-wrap">' +
-      esc_(lead.message) +
-    '</div>' +
-    '<table cellpadding="0" cellspacing="0" style="margin:26px 0 4px"><tr>' +
-      '<td>' + btn_('mailto:' + esc_(lead.email) + '?subject=' +
-        encodeURIComponent('Re: your enquiry, ' + CONFIG.BRAND_NAME),
-        'Reply', CONFIG.BRAND_RED) + '</td>' +
-      (lead.phone
-        ? '<td style="padding-left:10px">' + btn_(waLink_(lead.phone), 'WhatsApp', '#1ebe57') + '</td>'
-        : '') +
-    '</tr></table>'
-  );
+  if (lead.why)      rows.push(['Why this priority', esc_(lead.why)]);
+  rows.push(['Sent from', lead.page ? esc_(lead.page) : 'Not given']);
+  rows.push(['Date', when_(lead.date)]);
 
   MailApp.sendEmail({
     to: CONFIG.OWNER_EMAIL,
@@ -614,97 +620,291 @@ function sendOwnerEmail_(lead) {
     /* Band first: the subject line is the triage surface in a phone inbox. */
     subject: '[' + lead.band + '] New lead: ' + lead.name +
              (lead.service !== 'Not specified' ? ', ' + lead.service : ''),
-    htmlBody: html
+    htmlBody: emailShell_({
+      preview: lead.message.slice(0, 110),
+      heading: 'New enquiry from ' + esc_(lead.name),
+      lede: 'Reply soon, while the project is fresh in their mind.',
+      body:
+        tiles_([
+          ['Needs', esc_(lead.service)],
+          ['Budget', lead.budget ? esc_(lead.budget) : 'Not given'],
+          [lead.timeline ? 'Timeline' : 'Priority', lead.timeline ? esc_(lead.timeline) : esc_(lead.band) + ' (' + lead.score + ')']
+        ]) +
+        label_('The message') +
+        quote_(lead.message) +
+        buttons_([
+          btn_('mailto:' + esc_(lead.email) + '?subject=' +
+            encodeURIComponent('Re: your enquiry, ' + CONFIG.BRAND_NAME), 'Reply by email', true),
+          lead.phone ? btn_(waLink_(lead.phone), 'Open WhatsApp', false) : '',
+          btn_(sheetUrl_(), 'Open the sheet', false)
+        ]) +
+        detailsTable_(rows)
+    })
   });
 }
 
-/* ── Confirmation to the SENDER ───────────────────────────────
-   In the site's voice. It read "Thank You, Name!" over "I personally
-   review every inquiry", which is the generic agency register the
-   rest of the site deliberately avoids, and it was the first
-   one-to-one contact a prospect had. CONTENT-PRINCIPLES rules that
-   copy out everywhere else; it should not survive here because it
-   happens to live in a different repository folder. */
+/**
+ * A new review. Nothing is published by this script: the site shows a review
+ * only after its words are added to lib/testimonials.ts.
+ */
+function sendReviewOwnerEmail_(r) {
+  MailApp.sendEmail({
+    to: CONFIG.OWNER_EMAIL,
+    replyTo: r.email,
+    subject: 'New review from ' + r.name + (r.company ? ', ' + r.company : ''),
+    htmlBody: emailShell_({
+      preview: r.work.slice(0, 110),
+      heading: 'New review from ' + esc_(r.name),
+      lede: 'It is not on your site yet. Read it first, then decide if you want to publish it.',
+      body:
+        label_('How it would look on the site') +
+        reviewCard_(r) +
+        buttons_([
+          btn_('mailto:' + esc_(r.email) + '?subject=' +
+            encodeURIComponent('Thank you for your review'), 'Say thank you', true),
+          btn_(sheetUrl_(), 'Open the sheet', false)
+        ]) +
+        detailsTable_([
+          ['Show as',     '<b>' + esc_(r.showAs) + '</b>'],
+          ['Permission',  'Yes, agreed on ' + when_(r.date)],
+          ['Helped with', r.topics ? esc_(r.topics) : 'Not given'],
+          ['Name',        esc_(r.name)],
+          ['Role',        r.role ? esc_(r.role) : 'Not given'],
+          ['Company',     r.company ? esc_(r.company) : 'Not given'],
+          ['Email',       link_('mailto:' + esc_(r.email), esc_(r.email)) + '<br>Keep this private.']
+        ])
+    })
+  });
+}
+
+/* ── Email to the sender ──────────────────────────────────── */
 
 function sendClientEmail_(lead) {
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return;
-
-  const html = emailShell_(
-    'Your message reached me, ' + esc_(firstName_(lead.name)),
-    '<p style="margin:0 0 16px;font-size:14px;color:#444;line-height:1.75">' +
-      'It is in my inbox rather than a queue. I read every enquiry myself and reply ' +
-      'by email. If it turns out to be a bad fit, ' +
-      'I will tell you that rather than quote for it.' +
-    '</p>' +
-    '<p style="margin:0 0 22px;font-size:14px;color:#444;line-height:1.75">' +
-      'A copy of what you sent, so you have it:' +
-    '</p>' +
-    detailsTable_([
-      ['About',   esc_(lead.service)],
-      ['Message', '<span style="white-space:pre-wrap">' +
-                  esc_(lead.message.slice(0, 600)) +
-                  (lead.message.length > 600 ? '...' : '') + '</span>']
-    ]) +
-    '<p style="margin:24px 0 10px;font-size:14px;color:#444;line-height:1.75">' +
-      'Thought of the detail you left out after hitting send? Reply to this email and it comes ' +
-      'straight to me. If it is quicker to talk:' +
-    '</p>' +
-    '<table cellpadding="0" cellspacing="0" style="margin:0 0 8px"><tr>' +
-      '<td>' + btn_('tel:+919898334731', CONFIG.OWNER_PHONE, CONFIG.BRAND_RED) + '</td>' +
-      '<td style="padding-left:10px">' +
-        btn_('https://wa.me/' + CONFIG.OWNER_WHATSAPP, 'WhatsApp', '#1ebe57') + '</td>' +
-    '</tr></table>'
-  );
+  if (!isEmail_(lead.email)) return;
 
   MailApp.sendEmail({
     to: lead.email,
     replyTo: CONFIG.OWNER_EMAIL,
-    subject: 'Your enquiry reached ' + CONFIG.BRAND_NAME ,
-    htmlBody: html,
-    name: CONFIG.BRAND_NAME
+    name: CONFIG.BRAND_NAME,
+    subject: 'Your enquiry reached ' + CONFIG.BRAND_NAME,
+    htmlBody: emailShell_({
+      photo: true,
+      preview: 'Thank you. I have your message and will reply by email.',
+      heading: 'Thank you, ' + esc_(firstName_(lead.name)) + '.',
+      lede: 'I have your message. I read every enquiry myself and will reply by email.',
+      body:
+        label_('What happens next') +
+        steps_([
+          ['&#9993;', 'I read your message', 'I reply with my questions. If I am not the right person, I will tell you.'],
+          ['&#9742;', 'We have a short call', 'Only if you want one. It is free.'],
+          ['&#10003;', 'You get a written scope', 'With a price, before anything starts.']
+        ]) +
+        label_('What you sent') +
+        quote_(lead.message.slice(0, 600) + (lead.message.length > 600 ? '...' : '')) +
+        p_('Did you forget something? Reply to this email and it comes straight to me.') +
+        buttons_([
+          btn_('https://wa.me/' + CONFIG.OWNER_WHATSAPP, 'Message me on WhatsApp', true),
+          btn_(CONFIG.SITE_URL + '/work/', 'See my work', false)
+        ]) +
+        label_('Useful while you wait') +
+        reads_([
+          ['/insights/magento-2-4-7-end-of-support/', 'upgrade', 'Magento 2.4.7 support ends on 31 May 2027'],
+          ['/insights/magento-to-shopify-migration-cost/', 'cost', 'What a move from Magento to Shopify costs']
+        ])
+    })
   });
 }
 
-/* ── Shared branded email shell ───────────────────────────── */
+function sendReviewClientEmail_(r) {
+  MailApp.sendEmail({
+    to: r.email,
+    replyTo: CONFIG.OWNER_EMAIL,
+    name: CONFIG.BRAND_NAME,
+    subject: 'Thank you for your review',
+    htmlBody: emailShell_({
+      photo: true,
+      preview: 'Your review reached me. Here is a copy for you.',
+      heading: 'Thank you, ' + esc_(firstName_(r.name)) + '.',
+      lede: 'Your review reached me. It helps other store owners decide, and it helps me do better work.',
+      body:
+        label_('How it would look on the site') +
+        reviewCard_(r) +
+        label_('You stay in control') +
+        steps_([
+          ['&#10003;', 'I read it first', 'Nothing goes on the site by itself.'],
+          ['&#9998;', 'Your meaning stays the same', 'I may fix spelling or shorten the text, as you agreed.'],
+          ['&#9993;', 'You can change or remove it', 'Reply to this email at any time. Your email address is never shown.']
+        ]) +
+        buttons_([
+          btn_(CONFIG.LINKEDIN, 'Connect on LinkedIn', true),
+          btn_(CONFIG.SITE_URL, 'Visit my site', false)
+        ]) +
+        p_('If you did not write this review, please reply and tell me. I will delete it.')
+    })
+  });
+}
 
-function emailShell_(heading, bodyHtml) {
-  return '' +
-  '<div style="margin:0;padding:28px 14px;background:#f1f1f1;font-family:Arial,Helvetica,sans-serif">' +
-    '<table cellpadding="0" cellspacing="0" align="center" style="max-width:600px;width:100%;margin:0 auto">' +
-      '<tr><td style="background:#0a0a0a;border-radius:12px 12px 0 0;padding:26px 32px;border-bottom:3px solid ' + CONFIG.BRAND_RED + '">' +
-        '<table cellpadding="0" cellspacing="0"><tr>' +
-          '<td style="width:44px;height:44px;border:1px solid ' + CONFIG.BRAND_RED + ';border-radius:50%;text-align:center;vertical-align:middle;color:' + CONFIG.BRAND_RED_HOVER + ';font-weight:bold;font-size:15px">YR</td>' +
+/* ── Shared email design ──────────────────────────────────────
+   One layout for all four emails, in the colours of the site's contact and
+   review pages. Tables and inline styles, because Gmail and Outlook ignore most
+   other CSS. Pictures are JPG or PNG from the site, because Outlook cannot show
+   WebP, and every email still makes sense when pictures are blocked. */
+
+const FONT = "'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif";
+const STEEL = '#38506b';
+const SKY = '#c2defa';
+
+function emailShell_(o) {
+  const say =
+    '<h1 style="margin:0 0 12px;color:#ffffff;font-size:30px;line-height:1.2;font-weight:bold;letter-spacing:-.6px">' + o.heading + '</h1>' +
+    '<p style="margin:0;color:#e7f2fd;font-size:16px;line-height:1.6">' + o.lede + '</p>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+  '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+  '<meta name="color-scheme" content="light"></head>' +
+  '<body style="margin:0;padding:0;background:#e7f2fd">' +
+  /* The grey line an inbox shows after the subject. */
+  '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + esc_(o.preview) + '</div>' +
+  '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e7f2fd;font-family:' + FONT + '"><tr><td align="center" style="padding:28px 10px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px">' +
+      '<tr><td style="background:#101113;border-radius:24px 24px 0 0;padding:16px 26px">' +
+        '<table role="presentation" cellpadding="0" cellspacing="0"><tr>' +
+          '<td style="width:44px"><img src="' + CONFIG.SITE_URL + '/apple-icon.png" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border-radius:50%"></td>' +
           '<td style="padding-left:14px">' +
-            '<div style="color:#ffffff;font-size:16px;font-weight:bold;letter-spacing:1px">' + CONFIG.BRAND_NAME.toUpperCase() + '</div>' +
-            '<div style="color:#888;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding-top:3px">' + CONFIG.BRAND_TAGLINE + '</div>' +
+            '<div style="color:#ffffff;font-size:17px;line-height:1.3;font-weight:bold">' + CONFIG.BRAND_NAME + '</div>' +
+            '<div style="color:#c4c5c9;font-size:14px;line-height:1.4">' + esc_(CONFIG.BRAND_TAGLINE) + '</div>' +
           '</td>' +
         '</tr></table>' +
       '</td></tr>' +
-      '<tr><td style="background:#ffffff;padding:32px">' +
-        '<h1 style="margin:0 0 18px;font-size:22px;color:#111;letter-spacing:.5px">' + heading + '</h1>' +
-        bodyHtml +
+      '<tr><td bgcolor="' + STEEL + '" style="background:' + STEEL + ';padding:' + (o.photo ? '0 0 0 26px' : '32px 26px') + '">' +
+        (o.photo
+          ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
+              '<td style="padding:30px 16px 30px 0;vertical-align:middle">' + say + '</td>' +
+              '<td width="38%" style="width:38%;vertical-align:bottom;padding:22px 22px 0 0">' +
+                '<img src="' + CONFIG.SITE_URL + '/assets/email/yuvraj.jpg" width="210" alt="' + CONFIG.BRAND_NAME + '" style="display:block;width:100%;max-width:210px;height:auto;margin-left:auto;border-radius:20px 20px 0 0"></td>' +
+            '</tr></table>'
+          : say) +
       '</td></tr>' +
-      '<tr><td style="background:#0a0a0a;border-radius:0 0 12px 12px;padding:20px 32px;text-align:center">' +
-        '<div style="color:#777;font-size:11px;line-height:1.9">' +
-          CONFIG.BRAND_NAME + ' &middot; ' + CONFIG.BRAND_TAGLINE + '<br>' +
-          '<a href="mailto:' + CONFIG.OWNER_EMAIL + '" style="color:' + CONFIG.BRAND_RED_HOVER + ';text-decoration:none">' + CONFIG.OWNER_EMAIL + '</a>' +
-          ' &nbsp;&middot;&nbsp; <a href="tel:+919898334731" style="color:' + CONFIG.BRAND_RED_HOVER + ';text-decoration:none">' + CONFIG.OWNER_PHONE + '</a><br>' +
-          '<a href="' + CONFIG.SITE_URL + '" style="color:#999;text-decoration:none">' + CONFIG.SITE_URL.replace('https://', '') + '</a> &middot; Vadodara, Gujarat, India' +
-        '</div>' +
+      '<tr><td style="background:#ffffff;padding:32px 26px 18px">' + o.body + '</td></tr>' +
+      '<tr><td style="background:#101113;border-radius:0 0 24px 24px;padding:24px 26px;color:#c4c5c9;font-size:14px;line-height:1.9">' +
+        '<b style="color:#ffffff;font-size:16px">I build and fix Magento and Shopify stores.</b><br>' +
+        footLink_(CONFIG.SITE_URL, CONFIG.SITE_URL.replace('https://www.', '')) + ' &nbsp;&middot;&nbsp; ' +
+        footLink_('tel:+' + CONFIG.OWNER_WHATSAPP, CONFIG.OWNER_PHONE.replace(/ /g, '&nbsp;')) + ' &nbsp;&middot;&nbsp; ' +
+        footLink_(CONFIG.LINKEDIN, 'LinkedIn') +
+        '<br>' + footLink_('mailto:' + CONFIG.OWNER_EMAIL, CONFIG.OWNER_EMAIL) + ' &nbsp;&middot;&nbsp; Vadodara, India' +
       '</td></tr>' +
     '</table>' +
-  '</div>';
+  '</td></tr></table></body></html>';
+}
+
+function footLink_(href, text) {
+  return '<a href="' + href + '" style="color:' + SKY + ';text-decoration:none">' + text + '</a>';
+}
+
+/** Two or three short facts side by side. */
+function tiles_(items) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px;background:#e7f2fd;border-radius:18px"><tr>' +
+    items.map(function (t) {
+      return '<td width="' + Math.floor(100 / items.length) + '%" style="padding:16px 8px 16px 16px;vertical-align:top;word-break:break-word">' +
+        '<div style="color:#4a5b6d;font-size:14px;line-height:1.5">' + t[0] + '</div>' +
+        '<div style="color:#152331;font-size:16px;line-height:1.4;font-weight:bold">' + t[1] + '</div></td>';
+    }).join('') + '</tr></table>';
+}
+
+/** A short list with a round mark, a bold line and a line under it. */
+function steps_(items) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px">' +
+    items.map(function (t) {
+      return '<tr><td style="width:44px;padding:8px 14px 8px 0;vertical-align:top">' +
+          '<div style="width:44px;height:44px;border-radius:14px;background:' + SKY + ';color:#152331;font-size:20px;line-height:44px;text-align:center">' + t[0] + '&#xFE0E;</div></td>' +
+        '<td style="padding:8px 0;vertical-align:middle;color:#3c3e44;font-size:15px;line-height:1.5">' +
+          '<b style="display:block;color:#101113;font-size:16px">' + t[1] + '</b>' + t[2] + '</td></tr>';
+    }).join('') + '</table>';
+}
+
+/** Two articles, each with its picture. */
+function reads_(items) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px"><tr>' +
+    items.map(function (t, i) {
+      return '<td width="50%" style="width:50%;vertical-align:top;padding-' + (i ? 'left' : 'right') + ':8px">' +
+        '<a href="' + CONFIG.SITE_URL + t[0] + '" style="color:#101113;font-size:15px;line-height:1.45;font-weight:bold;text-decoration:none">' +
+          '<img src="' + CONFIG.SITE_URL + '/assets/email/' + t[1] + '.jpg" width="276" alt="" style="display:block;width:100%;height:auto;margin:0 0 10px;border-radius:16px">' +
+          t[2] + '</a></td>';
+    }).join('') + '</tr></table>';
+}
+
+/** The review as the site's own card shows it, with the name the client chose. */
+function reviewCard_(r) {
+  const roleOnly = /^My role only/.test(r.showAs);
+  const who = roleOnly ? (r.role || 'Client') : r.name;
+  const under = roleOnly ? '' : [r.role, /company/.test(r.showAs) ? r.company : ''].filter(Boolean).join(', ');
+  const initials = who.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px"><tr><td bgcolor="' + STEEL + '" style="background:' + STEEL + ';border-radius:22px;padding:24px 26px">' +
+    '<div style="color:' + SKY + ';font-family:Georgia,serif;font-size:60px;line-height:44px;height:34px">&#8220;</div>' +
+    '<div style="color:#ffffff;font-size:18px;line-height:1.6;word-break:break-word">' +
+      esc_([r.work, r.result].filter(Boolean).join('\n\n')).replace(/\r?\n/g, '<br>') + '</div>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:20px"><tr>' +
+      '<td style="width:46px"><div style="width:46px;height:46px;border-radius:50%;background:' + SKY + ';color:#152331;font-size:16px;line-height:46px;font-weight:bold;text-align:center">' + esc_(initials) + '</div></td>' +
+      '<td style="padding-left:14px;color:#e7f2fd;font-size:15px;line-height:1.5"><b style="display:block;color:#ffffff;font-size:16px">' + esc_(who) + '</b>' + esc_(under) + '</td>' +
+    '</tr></table></td></tr></table>';
+}
+
+function sheetUrl_() {
+  return getOrCreateSpreadsheet_().getUrl();
+}
+
+function p_(html) {
+  return '<p style="margin:0 0 20px;color:#3c3e44;font-size:16px;line-height:1.7">' + html + '</p>';
+}
+
+function label_(text) {
+  return '<h2 style="margin:0 0 10px;color:#101113;font-size:19px;line-height:1.4;font-weight:bold;letter-spacing:-.2px">' + text + '</h2>';
+}
+
+/** Somebody's own words, as plain text. Always escaped here. */
+function quote_(text) {
+  return '<div style="margin:0 0 24px;padding:20px 22px;background:#f3f6f9;border-radius:18px;color:#101113;font-size:16px;line-height:1.7;word-break:break-word">' +
+    esc_(text).replace(/\r?\n/g, '<br>') + '</div>';
 }
 
 function detailsTable_(rows) {
-  return '<table cellpadding="0" cellspacing="0" style="width:100%;border:1px solid #eee;border-radius:8px;border-collapse:separate;overflow:hidden">' +
-    rows.map(function (r, i) {
-      return '<tr style="background:' + (i % 2 ? '#fff' : '#fafafa') + '">' +
-        '<td style="padding:11px 16px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#999;font-weight:bold;width:110px;vertical-align:top;border-bottom:1px solid #f0f0f0">' + r[0] + '</td>' +
-        '<td style="padding:11px 16px;font-size:14px;color:#222;line-height:1.6;border-bottom:1px solid #f0f0f0">' + r[1] + '</td>' +
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;border-top:1px solid #dfe6ed">' +
+    rows.map(function (r) {
+      return '<tr>' +
+        '<td style="width:96px;padding:12px 14px 12px 0;border-bottom:1px solid #dfe6ed;vertical-align:top;color:#62656c;font-size:15px;line-height:1.6">' + r[0] + '</td>' +
+        '<td style="padding:12px 0;border-bottom:1px solid #dfe6ed;color:#101113;font-size:15px;line-height:1.6;word-break:break-word">' + r[1] + '</td>' +
       '</tr>';
     }).join('') +
   '</table>';
+}
+
+function buttons_(list) {
+  return '<div style="margin:0 0 18px">' + list.filter(Boolean).join('') + '</div>';
+}
+
+function btn_(href, label, main) {
+  return '<a href="' + href + '" style="display:inline-block;margin:0 10px 10px 0;padding:14px 24px;border-radius:14px;border:1px solid ' +
+    (main ? CONFIG.BRAND_RED : '#b9c5d1') + ';background:' + (main ? CONFIG.BRAND_RED : '#ffffff') + ';color:' + (main ? '#ffffff' : '#101113') +
+    ';font-size:16px;line-height:1.3;font-weight:bold;text-decoration:none">' + label + '</a>';
+}
+
+function link_(href, text) {
+  return '<a href="' + href + '" style="color:#b91f2d">' + text + '</a>';
+}
+
+function when_(date) {
+  return Utilities.formatDate(date, Session.getScriptTimeZone(), 'dd MMM yyyy, HH:mm');
+}
+
+function isEmail_(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+
+/**
+ * Text for a sheet cell. A value that starts like a formula would run as one,
+ * and everything here was typed by a stranger, so it is stored as plain text.
+ */
+function cell_(v) {
+  return typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
 }
 
 /* ── Helpers ──────────────────────────────────────────────── */
@@ -721,16 +921,6 @@ function clean_(v, max) {
 function esc_(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function link_(href, text) {
-  return '<a href="' + href + '" style="color:' + CONFIG.BRAND_RED + '">' + text + '</a>';
-}
-
-function btn_(href, label, bg) {
-  return '<a href="' + href + '" style="display:inline-block;background:' + bg +
-    ';color:#fff;text-decoration:none;font-size:12px;font-weight:bold;letter-spacing:1px;' +
-    'text-transform:uppercase;padding:12px 22px;border-radius:6px">' + label + '</a>';
 }
 
 /** Adds a scheme so a pasted "example.com" is a working link, not a relative one. */

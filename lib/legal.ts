@@ -67,7 +67,7 @@ export const PRIVACY = {
    * The date the statement was last true. Printed on the page, because a
    * policy with no date tells a reader nothing about whether it is current.
    */
-  updated: '17 November 2026',
+  updated: '1 January 2027',
 
   clauses: [
     {
@@ -81,6 +81,7 @@ export const PRIVACY = {
       body: [
         'The site has one enquiry form. It appears on the contact page, at the foot of the homepage and in the enquiry panel that opens from a call to action, and it is the same five fields in all three places. Three are required and two are optional.',
         'What you type is sent to a Google Workspace endpoint I control, which records it in a private spreadsheet and emails it to me. It is used to reply to you and to keep a record of the conversation. It is not added to a mailing list, it is not used for marketing, and it is never sold or shared with a third party.',
+        'If you are a client and I send you the review page, what you write there goes to the same endpoint. It is saved in a separate private sheet, emailed to me, and a copy is emailed to you. Your email address is never published. I publish your words only because you ticked the box that allows it, shown the way you chose, and I remove them when you ask.',
       ],
       items: [
         'Required: your name, your email address and a description of what you need.',

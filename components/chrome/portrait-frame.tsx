@@ -7,6 +7,8 @@ export const PORTRAITS = {
   glass: { height: 1281, alt: 'in a grey suit, in a bright office' },
   laptop: { height: 1251, alt: 'at a desk with a laptop' },
   polo: { height: 1220, alt: 'in a black polo shirt' },
+  /* The same photo with the name added to the shirt, at the owner's request. */
+  'polo-name': { height: 1220, alt: 'in a black polo shirt with the name on it' },
   dusk: { height: 1242, alt: 'in a navy jacket, by an office window at dusk' },
   mono: { height: 1242, alt: 'seated, in black and white' },
 } as const;
