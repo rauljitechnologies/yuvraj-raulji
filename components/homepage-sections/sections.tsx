@@ -7,6 +7,7 @@ import {
   PROJECTS,
   SERVICE_AREAS,
 } from '../../lib/homepage';
+import { coverSrcSet } from '../../lib/images';
 import { CLIENTS, CLIENTS_NOTE, clientLogo, type Client } from '../../lib/clients';
 import { STACK_GROUPS, stackIcon } from '../../lib/stack';
 import { TESTIMONIALS } from '../../lib/testimonials';
@@ -439,7 +440,7 @@ export function SelectedWork() {
               tab: (
                 <>
                   {p.cover ? (
-                    <Image src={p.cover} alt="" width={640} height={480} sizes="180px" loading="lazy" />
+                    <img src={p.cover} srcSet={coverSrcSet(p.cover)} sizes="180px" alt="" width={640} height={480} loading="lazy" decoding="async" />
                   ) : null}
                   {p.industry}
                 </>
@@ -469,7 +470,7 @@ export function SelectedWork() {
                   </div>
                   <div className="mh-split-photo">
                     {p.cover ? (
-                      <Image src={p.cover} alt="" width={1280} height={960} sizes={SPLIT_SIZES} loading="lazy" />
+                      <img src={p.cover} srcSet={coverSrcSet(p.cover)} sizes={SPLIT_SIZES} alt="" width={1280} height={960} loading="lazy" decoding="async" />
                     ) : null}
                   </div>
                 </div>

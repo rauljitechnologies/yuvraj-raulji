@@ -274,7 +274,7 @@ export function CompareTable({
   lead?: boolean;
 }) {
   return (
-    <div className="bd-table" data-lead={lead} role="region" aria-label={caption} tabIndex={0}>
+    <div className="bd-table" data-lead={lead} role="region" aria-label={`Table: ${caption}`} tabIndex={0}>
       <table role="table">
         <caption className="sr-only">{caption}</caption>
         <thead role="rowgroup">

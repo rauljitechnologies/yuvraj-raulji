@@ -372,22 +372,6 @@
   }
 }
 
-/* ── A statement over a photograph ──────────────────────────── */
-.yr-page main > .ps-statement {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding-block: clamp(88px, 10vw, 152px);
-  background: #101113;
-}
-
-.ps-statement > .ps-photo {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  opacity: 0.22;
-}
-
 /* ── Yuvraj, small ──────────────────────────────────────────── */
 .ps-person {
   display: block;

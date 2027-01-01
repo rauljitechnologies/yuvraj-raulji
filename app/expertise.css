@@ -112,32 +112,6 @@
   color: color-mix(in srgb, var(--x-live) 62%, var(--text));
 }
 
-/* No glyph and no colour: a neutral key for the half of a pair that is a
-   description rather than a verdict. The crimson rule down the right-hand
-   column is what pairs the two; a green tick on "what it is" would be
-   claiming the technology is the right one, which is the opposite of what
-   this page is for. */
-.yr-xk--plain {
-  color: var(--text-faint);
-}
-
-/* A named technology. Square-ish rather than a pill: a chip on this page is
-   a label, and the homepage reserves the full round for things you press. */
-.yr-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: rgb(var(--text-rgb) / 4%);
-  color: var(--text-secondary);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
 /* A tinted block. One shape, three meanings, so it is one rule and two
    modifiers: neutral for the record, green for the fit, crimson for the
    limit. */
@@ -153,78 +127,6 @@
   color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.55;
-}
-
-.yr-note--no {
-  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   THE HERO
-   ═══════════════════════════════════════════════════════════════
-
-   Two columns from 1024: the claim on the left, the instrument on the
-   right, because the instrument IS the claim demonstrated and a reader who
-   scrolls past it has only read the assertion. Below 1024 it goes under
-   rather than beside: at 900px the panel would be 340px wide and its two
-   outputs are paragraphs. */
-.yr-xhero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(32px, 4vw, 56px);
-  align-items: start;
-}
-
-@media (width >= 1024px) {
-  .yr-xhero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-    gap: clamp(40px, 4.5vw, 72px);
-  }
-
-  /* The H1 sits in half a row here, not across the shell, so it takes a
-     size of its own rather than the site's full-width display step.
-
-     54px and not the design's 58, and the four pixels are measured rather
-     than taste. The longest authored line, "each one is wrong for.", sets
-     at 10.05em in this face; the left column stops growing at 558px once
-     the shell hits its max width, while a `vw` ceiling does not, so at 58
-     that line wrapped and the headline rendered as four lines from 1440
-     up. Every break in `EXPERTISE_HUB.h1` is authored and doing
-     typographic work, and a fourth one the viewport invented is the thing
-     this file is supposed to prevent. 54 x 10.05 is 543px, which clears
-     the narrowest the column gets. */
-  .yr-xhero .yr-display--1 {
-    font-size: clamp(40px, 4vw, 54px);
-  }
-}
-
-/* The pill over the H1, in the accent rather than the live green the
-   availability pill elsewhere on the site uses: this is a claim about the
-   page, not a status. */
-.yr-xhero-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 20px;
-  padding: 7px 14px;
-  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
-  color: color-mix(in srgb, var(--accent) 70%, var(--text));
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.yr-xhero-pill i {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 /* The jump row. Four anchors to the bands below, which is the design's own
@@ -484,6 +386,8 @@
 }
 
 .yr-sim-foot a {
+  padding-block: 6px;
+  margin-block: -6px;
   color: var(--accent-bright);
   font-weight: 600;
   text-decoration: none;
@@ -492,81 +396,4 @@
 .yr-sim-foot a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   THE NEXT STEP
-   ═══════════════════════════════════════════════════════════════
-
-   The closing ask, inverted onto the ink ground. `.theme-ink` rides along
-   on the panel for the same reason it does on the capability card above:
-   the buttons inside it are the site's own `.yr-btn`, which reads `--text`
-   and `--border`, and a panel that repainted only its own background and
-   colour left the ghost button drawing a dark outline with dark text on
-   the dark ground. Swapping the token roles fixes the panel and everything
-   that ever gets put inside it. */
-.yr-xnext {
-  padding: clamp(26px, 3.2vw, 52px);
-  border-radius: var(--x-r-card);
-  background: var(--bg);
-  color: var(--text);
-}
-
-/* The heading takes the display voice's own numbers rather than a third
-   set: 800 over 0.98 and -0.04em is `.yr-display`'s weight, leading and
-   tracking, which is where the rest of the site's headings now sit. */
-.yr-xnext h2 {
-  max-width: 20ch;
-  margin: 14px 0;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: var(--fs-h2);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-}
-
-.yr-xnext > p {
-  max-width: 62ch;
-  margin: 0 0 30px;
-  color: var(--text-secondary);
-  font-size: 17px;
-  line-height: 1.6;
-}
-
-.yr-xsteps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: clamp(12px, 1.2vw, 18px);
-  margin: 0 0 30px;
-  padding: 0;
-  list-style: none;
-}
-
-.yr-xstep {
-  padding: 18px 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--x-r-tile);
-  background: var(--surface);
-}
-
-.yr-xstep b {
-  display: block;
-  margin: 10px 0 6px;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.yr-xstep p {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.yr-xnext-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
 }

@@ -14,13 +14,6 @@
   letter-spacing: inherit;
 }
 
-.mh-pull {
-  font-family: var(--font-heading);
-  font-style: normal;
-  font-weight: 500;
-  text-indent: 0;
-}
-
 :is(.yr-page main, .mh-home) :is(.font-mono, .yr-label, .yr-tag) {
   font-family: var(--font-heading);
   font-size: 14px;
@@ -53,88 +46,6 @@
   -webkit-text-fill-color: currentcolor;
 }
 
-/* ── The photo hero ─────────────────────────────────────────── */
-.yr-page main > .yr-photo-hero {
-  --rule: var(--border);
-  --rule-strong: var(--border-strong);
-
-  display: grid;
-  overflow: hidden;
-  align-items: center;
-  background: #101113;
-  color: var(--text);
-}
-
-.yr-photo-hero .yr-hero-photo {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* The words sit on the dark side of this in every crop of the photograph. */
-.yr-page main > .yr-photo-hero::before {
-  z-index: -1;
-  background:
-    linear-gradient(to right, rgb(16 17 19 / 92%) 0%, rgb(16 17 19 / 74%) 45%, rgb(16 17 19 / 12%) 100%),
-    linear-gradient(to top, rgb(16 17 19 / 70%), transparent 45%);
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
-.yr-photo-hero :is(.yr-display--1, .yr-display--2) {
-  max-width: 18em;
-  color: var(--text);
-  font-size: clamp(36px, 4.4vw, 62px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-}
-
-.yr-photo-hero .yr-display--2 {
-  max-width: 20em;
-  font-size: clamp(32px, 3.6vw, 52px);
-}
-
-.yr-photo-hero .yr-display--1 :is(.yr-display__soft, .yr-display__strong) {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.yr-photo-hero .yr-display--1 .yr-display__accent {
-  background: none;
-  color: var(--accent-bright);
-  -webkit-text-fill-color: currentcolor;
-}
-
-.yr-photo-hero .yr-display--1 .yr-display__accent::after {
-  display: none;
-}
-
-.yr-photo-hero .mt-head {
-  margin-top: 24px;
-}
-
-.yr-photo-hero .yr-lede {
-  color: #dcdce2;
-  font-size: clamp(17px, 1.3vw, 19px);
-}
-
-.yr-photo-hero .yr-panel {
-  border-color: rgb(243 240 235 / 16%);
-  background: rgb(16 17 19 / 78%);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-
-@media (min-width: 1024px) {
-  .yr-photo-hero .yr-hero-grid {
-    align-items: center;
-  }
-}
-
 
 /* ── Bands ──────────────────────────────────────────────────────
    White and ivory in turn, so a long page has a rhythm. Cards take whichever
@@ -152,18 +63,6 @@
   --mh-card: var(--off-white);
 
   background: var(--bg);
-}
-
-.yr-page main > .yr-night {
-  --rule: var(--border);
-  --rule-strong: var(--border-strong);
-
-  background: #101113;
-  color: var(--text);
-}
-
-:root[data-theme='dark'] .yr-page main > .yr-night {
-  background: #17191d;
 }
 
 /* A band has its own ground now, so every one keeps its full top padding. */
@@ -189,10 +88,6 @@
 
 .yr-page .mh-sg-story p {
   color: var(--text-secondary);
-}
-
-.yr-page main .mh-sg-intro .mh-h2 {
-  font-size: var(--fs-h2);
 }
 
 /* ── The studio portrait ────────────────────────────────────── */

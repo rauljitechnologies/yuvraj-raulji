@@ -49,7 +49,6 @@
    nothing else; `.yr-page` adds the ground and the ink on top, which is the
    part the header must not inherit or it can never be transparent. */
 
-.yr-scope,
 .yr-page {
   /* ── The display scale, now derived ──────────────────────────
      Nine clamps stood here, hand-tuned first for Bebas Neue, then retuned
@@ -514,12 +513,6 @@
   color: var(--text-muted);
 }
 
-/* Eyebrow variant that carries the red. --accent-bright, never --accent:
-   this is small text and the primary red is 3.93:1. */
-.yr-label--accent {
-  color: var(--accent-bright);
-}
-
 /* ── Line-mask reveal ────────────────────────────────────────────
    A display line rises out of a clipped box. The clip lives on the
    wrapper so the glyph descenders are never cut once the animation has
@@ -793,56 +786,6 @@
    card does not lift or scale, because a grid of tiles that jump on
    hover reads as a widget, not as a page. */
 
-.yr-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: var(--sp-card);
-  background: transparent;
-  border: 1px solid var(--rule);
-  transition:
-    background-color 0.32s var(--ease-out),
-    border-color 0.32s var(--ease-out);
-}
-
-.yr-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px auto auto -1px;
-  width: 100%;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.44s var(--ease-out);
-}
-
-.yr-card:hover,
-.yr-card:focus-within {
-  background: var(--wash);
-  border-color: var(--rule-strong);
-}
-
-.yr-card:hover::before,
-.yr-card:focus-within::before {
-  transform: scaleX(1);
-}
-
-.yr-card__num {
-  font-family: var(--font-mono);
-  font-size: var(--fs-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--text-faint);
-  font-variant-numeric: tabular-nums;
-  transition: color 0.32s var(--ease-out);
-}
-
-.yr-card:hover .yr-card__num,
-.yr-card:focus-within .yr-card__num {
-  color: var(--accent-bright);
-}
-
 .yr-tag {
   display: inline-flex;
   align-items: center;
@@ -868,42 +811,6 @@
    a touch drag, Shift+wheel and the keyboard all work without any
    JavaScript at all. */
 
-.yr-rail {
-  display: flex;
-  gap: var(--sp-item);
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-padding-left: var(--gut);
-  padding-inline: var(--gut);
-  padding-bottom: 6px;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-
-.yr-rail::-webkit-scrollbar {
-  display: none;
-}
-
-/* Same scrollbar suppression for a scroller that is not a full rail: the
-   learning-lab track list becomes horizontal below `lg`, and a default
-   scrollbar under four tabs reads as a broken widget rather than as an
-   affordance. The partially visible next tab is the affordance. */
-.yr-scroll-x {
-  overflow-x: auto;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-
-.yr-scroll-x::-webkit-scrollbar {
-  display: none;
-}
-
-.yr-rail > * {
-  scroll-snap-align: start;
-  flex: 0 0 auto;
-}
-
 /* ── Media frames ────────────────────────────────────────────────
    Monochrome at rest, colour on hover, over a two-layer grade: a low red
    wash from the top left and a near-black floor, so a bright cover sits
@@ -915,70 +822,6 @@
    composited, so the cost lands on hover rather than on the scroll
    critical path. */
 
-.yr-frame {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-}
-
-.yr-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.04);
-  transition:
-    filter 0.6s var(--ease-out),
-    transform 0.9s var(--ease-out);
-}
-
-/* The hero portrait keeps its colour and a lighter grade. It is a face,
-   and it is the one image on the page that has to read as a person
-   rather than as atmosphere. */
-.yr-frame--live img {
-  filter: none;
-}
-
-a:hover .yr-frame img,
-a:focus-visible .yr-frame img {
-  filter: grayscale(0) contrast(1);
-}
-
-/* A frame that resolves to colour on its own hover rather than on an
-   ancestor anchor's. The Work page case images are figures, not links: the
-   whole record is already on the page, so there is nowhere for a click to
-   usefully go. */
-.yr-frame--hover:hover img {
-  filter: grayscale(0) contrast(1);
-  transform: scale(1.02);
-}
-
-.yr-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(200deg, rgb(var(--accent-rgb) / 0.16) 0%, rgb(var(--accent-rgb) / 0) 44%),
-    linear-gradient(
-      180deg,
-      rgb(var(--bg-rgb) / var(--veil-top)) 0%,
-      rgb(var(--bg-rgb) / var(--veil-mid)) 38%,
-      rgb(var(--bg-rgb) / var(--veil-foot)) 100%
-    );
-  transition: opacity 0.6s var(--ease-out);
-}
-
-.yr-frame--live::after {
-  opacity: 0.5;
-}
-
-a:hover .yr-frame::after,
-a:focus-visible .yr-frame::after {
-  opacity: 0.4;
-}
-
 /* ── Diagram strokes ─────────────────────────────────────────────
    The six commerce diagrams draw themselves once, when the module
    enters the viewport. `--dash` is set per path in the component so a
@@ -989,113 +832,14 @@ a:focus-visible .yr-frame::after {
    would leave them looking wiry at that size; letting the stroke scale with the
    art is what keeps the weight consistent with the type around it. */
 
-.yr-dia--draw [data-draw] {
-  stroke-dasharray: var(--dash, 200);
-  stroke-dashoffset: var(--dash, 200);
-  animation: yr-draw 1.15s var(--ease-out) forwards;
-  animation-delay: var(--delay, 0s);
-}
-
-@keyframes yr-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.yr-dia [data-pulse] {
-  transform-origin: center;
-  animation: yr-pulse 2.6s var(--ease-inout) infinite;
-}
-
-@keyframes yr-pulse {
-  0%,
-  100% {
-    opacity: 0.28;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 /* ── Status dot ──────────────────────────────────────────────── */
 
-.yr-dot {
-  position: relative;
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-bright);
-}
-
-.yr-dot::after {
-  content: '';
-  position: absolute;
-  inset: -5px;
-  border-radius: 50%;
-  border: 1px solid var(--accent);
-  opacity: 0;
-  animation: yr-ping 2.8s var(--ease-out) infinite;
-}
-
-@keyframes yr-ping {
-  0% {
-    transform: scale(0.65);
-    opacity: 0.75;
-  }
-  70%,
-  100% {
-    transform: scale(1.5);
-    opacity: 0;
-  }
-}
-
 /* ── Scroll cue ──────────────────────────────────────────────── */
-
-.yr-cue__line {
-  width: 1px;
-  height: 46px;
-  background: linear-gradient(var(--accent), transparent);
-  transform-origin: top;
-  animation: yr-cue 2.4s var(--ease-inout) infinite;
-}
-
-@keyframes yr-cue {
-  0% {
-    transform: scaleY(0);
-    opacity: 0;
-  }
-  35% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(1) translateY(46px);
-    opacity: 0;
-  }
-}
 
 /* ── Reduced motion ──────────────────────────────────────────────
    The global rule in globals.css already collapses durations. These
    three are looping decorations rather than transitions, so they are
    switched off outright and left in their resting state. */
-
-@media (prefers-reduced-motion: reduce) {
-  .yr-cue__line,
-  .yr-dot::after,
-  .yr-dia [data-pulse] {
-    animation: none;
-  }
-
-  .yr-dia--draw [data-draw] {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-
-  .yr-dot::after {
-    opacity: 0;
-  }
-}
 
 /* ═══════════════════════════════════════════════════════════════
    PHASE 1 — PERSONAL BRAND SYSTEM
@@ -1163,23 +907,6 @@ a:focus-visible .yr-frame::after {
    every consumer hides it from assistive technology; the label beside
    it is the part worth announcing. */
 
-.yr-num {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: var(--fs-h2);
-  font-weight: 500;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-faint);
-  transition: color 0.4s var(--ease-out);
-}
-
-.yr-thought:hover .yr-num,
-.yr-thought:focus-within .yr-num {
-  color: var(--accent);
-}
-
 /* ── Thought area ────────────────────────────────────────────────
    Section 03 and the About focus list. Deliberately not a card: no
    border box, no fill, no shadow. A rule on top, generous air, and the
@@ -1187,177 +914,32 @@ a:focus-visible .yr-frame::after {
    that these are areas of thought rather than service tiles, and the
    difference between the two is entirely whether they are boxed. */
 
-.yr-thought {
-  position: relative;
-  padding-top: var(--sp-item);
-  border-top: 1px solid var(--rule);
-}
-
-.yr-thought::before {
-  content: '';
-  position: absolute;
-  inset: -1px auto auto 0;
-  width: 100%;
-  height: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.55s var(--ease-out);
-}
-
-.yr-thought:hover::before,
-.yr-thought:focus-within::before {
-  transform: scaleX(1);
-}
-
 /* ── Point of view ───────────────────────────────────────────────
    A statement set large enough to be read as an argument rather than as
    a caption. Mixed case, not uppercase: these are sentences with
    punctuation, and uppercase strips the ascenders a reader uses to take
    a long line in at a glance. */
 
-.yr-pov {
-  font-family: var(--font-heading);
-  font-size: var(--fs-h3);
-  font-weight: 500;
-  line-height: 1.16;
-  letter-spacing: -0.025em;
-  color: var(--text);
-  text-wrap: balance;
-}
-
-/* The second sentence of a two-sentence position: the turn, dropped to
-   the muted tone so the pair reads as claim then correction. */
-.yr-pov__turn {
-  color: var(--text-muted);
-}
-
 /* ── Accent rule ─────────────────────────────────────────────────
    A short red line under an eyebrow. Fades to the deep red rather than
    to transparent, so it reads as drawn rather than as a gradient
    artefact on a near-black ground. */
-
-.yr-rule-accent {
-  display: block;
-  width: 56px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-deep));
-}
 
 /* ── Hero portrait plate ─────────────────────────────────────────
    A very slow drift, 14s, 1.5% of travel. At that rate it is not read
    as an animation; it is read as the image being alive. Transform only,
    and it stops completely under reduced motion. */
 
-.yr-portrait {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-}
-
-.yr-portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: yr-drift 14s var(--ease-inout) infinite alternate;
-}
-
-@keyframes yr-drift {
-  from {
-    transform: scale(1.015) translate3d(-0.6%, 0.4%, 0);
-  }
-  to {
-    transform: scale(1.045) translate3d(0.6%, -0.4%, 0);
-  }
-}
-
-/* The grade. A low red wash from the top left and a near-black floor, so
-   a lit portrait sits in the page instead of punching a hole in it. */
-.yr-portrait::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(205deg, rgb(var(--accent-rgb) / 0.14) 0%, rgb(var(--accent-rgb) / 0) 46%),
-    linear-gradient(
-      180deg,
-      rgb(var(--bg-rgb) / 0.28) 0%,
-      rgb(var(--bg-rgb) / 0.02) 40%,
-      rgb(var(--bg-rgb) / 0.7) 100%
-    );
-}
-
 /* ── Filter control ──────────────────────────────────────────────
    Work page. A real <button> in a real toolbar, so the pressed state is
    carried by aria-pressed and not only by colour. */
-
-.yr-filter {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding-inline: 18px;
-  /* Same 3:1 rule as `.yr-btn--ghost` above, and the same expression at the
-     same weight, for the same reason: `--rule` is the hairline that divides
-     content, and it measured 1.25:1 around a control whose only boundary is
-     that line. A filter whose edge cannot be seen is a word, not a button.
-     Anything lighter than 0.5 fails on the paper scope — 0.45 lands at
-     2.8:1 on white — so the two controls carry the one value. */
-  border: 1px solid rgb(var(--text-rgb) / 0.5);
-  background: transparent;
-  font-family: var(--font-mono);
-  font-size: var(--fs-eyebrow);
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgb(var(--text-rgb) / 0.6);
-  cursor: pointer;
-  transition:
-    color 0.22s var(--ease-out),
-    border-color 0.22s var(--ease-out),
-    background-color 0.22s var(--ease-out);
-}
-
-.yr-filter:hover {
-  color: var(--text);
-  border-color: var(--rule-strong);
-}
-
-.yr-filter[aria-pressed='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
 
 /* ── Process flow ────────────────────────────────────────────────
    The About page's five steps. An ordered list, because it is one, with
    the connector drawn as a pseudo-element so no empty <div> exists only
    to hold a line. The last step drops its connector. */
 
-.yr-flow-step {
-  position: relative;
-  padding-bottom: var(--sp-block);
-}
-
-.yr-flow-step:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 2.6em;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(180deg, var(--accent-deep), var(--rule));
-}
-
 /* ── Reduced motion ──────────────────────────────────────────── */
-
-@media (prefers-reduced-motion: reduce) {
-  .yr-portrait img {
-    animation: none;
-  }
-}
 
 /* ═══════════════════════════════════════════════════════════════
    THE HERO PORTRAIT PLATE
@@ -1559,16 +1141,6 @@ a:focus-visible .yr-frame::after {
   box-shadow: var(--shadow);
 }
 
-/* ── The filter control ──────────────────────────────────────────────────
-   /work/ and /insights/. Every control on the homepage is a pill — the nav,
-   the theme switch, the buttons, the tech chips — and these were the one
-   square-cornered control left on the site. The shape is the only thing
-   changing: the 3:1 border and the mono label are both load-bearing and
-   documented above `.yr-filter`. */
-.yr-filter {
-  border-radius: 999px;
-}
-
 /* ══════════════════════════════════════════════════════════════════════════
    THE INTERIOR PANEL, AND THE ACCORDION CARD
    ══════════════════════════════════════════════════════════════════════════
@@ -1606,34 +1178,6 @@ a:focus-visible .yr-frame::after {
   border-radius: var(--r-card);
   background: var(--surface);
   box-shadow: var(--shadow);
-}
-
-/* ── The accordion card ──────────────────────────────────────────────────
-   `.mh-fq-r details`, with this scope's tokens in place of the homepage's.
-   The open row takes the page's GROUND rather than the card's, one step
-   away from the ones still shut around it: the accent border alone was
-   doing that job on the homepage and the note there says a hairline is not
-   much of a signal at arm's length. The shadow goes with it, because a card
-   that is open is no longer one of the stack. */
-.yr-page .yr-ac {
-  border: 1px solid var(--border);
-  border-radius: var(--r-card);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  transition:
-    border-color 0.24s var(--ease-out),
-    background-color 0.24s var(--ease-out),
-    box-shadow 0.24s var(--ease-out);
-}
-
-.yr-page .yr-ac:hover {
-  border-color: rgb(var(--accent-rgb) / 0.34);
-}
-
-.yr-page .yr-ac[open] {
-  border-color: rgb(var(--accent-rgb) / 0.34);
-  background: var(--bg);
-  box-shadow: none;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -1695,68 +1239,6 @@ a:focus-visible .yr-frame::after {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23D92D3A'/%3E%3Cstop offset='.55' stop-color='%23F0523F'/%3E%3Cstop offset='1' stop-color='%23F97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 16C72 5 208 5 295 12' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M30 23C96 15 204 14 266 19' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round' opacity='.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   content: '';
   pointer-events: none;
-}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   THE HERO'S SECOND COLUMN
-   ══════════════════════════════════════════════════════════════════════════
-
-   `PageHero` was one column inside a two-column shell, so the right 40% of
-   the first screen was empty ivory on all twenty templates that use it. The
-   homepage has never done that — its hero fills that half with the portrait
-   panel and three credential cards — and the design the owner supplied for
-   /hire/, /pricing/, /how-we-work/, /resume/ and /certifications/ puts a
-   card there on all five.
-
-   Two columns only from 1024 up. Below that the aside stacks under the
-   calls to action, which is the order it should be read in anyway: the
-   headline, the lede, the ask, then the supporting detail.
-
-   `align-items: start` so a short card does not stretch to the height of a
-   three-line headline, and `0.82fr` rather than `1fr` because the left
-   column carries an 80px headline and the right carries 15px body copy —
-   equal columns would make the card the loudest thing in the hero. */
-.yr-hero-grid {
-  display: grid;
-  gap: clamp(32px, 4vw, 56px);
-}
-
-@media (min-width: 1024px) {
-  .yr-hero-grid {
-    /* 60/40, which is the supplied design's split measured off its own
-       markup. It was 55/45, and the headline paid for the difference: at
-       1440 "Hire Yuvraj Raulji. Your Technology Partner." went from two
-       lines to four. */
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.74fr);
-    align-items: start;
-  }
-}
-
-/* ── The headline takes the design's size, where the design's layout is ──
-
-   The supplied design sets its H1 at 62px. This site's `--fs-h1` ceilings
-   at 80, which is the right size for a headline with the full shell to
-   itself and the wrong one beside a card: 80px over a 790px column wraps
-   a four-word line into three.
-
-   62px, then, and only inside `.yr-hero-grid`. The other 86 pages have no
-   aside and keep the 80 they were drawn at, so this is the design's size
-   in the design's layout rather than a new global scale.
-
-   The floor stays at the token's: under 1024 there is no second column,
-   the headline has the whole shell again, and the clamp below 40px was
-   never the problem. */
-.yr-hero-grid .yr-display--1 {
-  font-size: clamp(var(--fs-h1-floor, 40px), 5.4vw, 62px);
-}
-
-/* The card itself is `.yr-panel`, passed in by the page. This only handles
-   the one thing the slot owns: on the wide layout it lifts to sit level
-   with the headline rather than with the breadcrumb above it. */
-@media (min-width: 1024px) {
-  .yr-hero-aside {
-    margin-top: clamp(8px, 1.4vw, 22px);
-  }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
