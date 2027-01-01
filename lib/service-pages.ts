@@ -671,7 +671,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     technologies: [
       { group: 'Frontend', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
-      { group: 'Backend', items: ['Node.js', 'PHP', 'GraphQL', 'REST APIs'] },
+      { group: 'Backend', items: ['Node.js', 'PHP', 'Laravel', 'GraphQL', 'REST APIs'] },
       { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Elasticsearch'] },
       { group: 'Infrastructure', items: ['AWS', 'Vercel', 'Docker', 'GitLab CI', 'Jenkins'] },
     ],

@@ -44,7 +44,7 @@ const ICONS: readonly (readonly [RegExp, LucideIcon])[] = [
   [/security|patch|compliance/i, ShieldCheck],
   [/perform|speed|vitals|cach/i, Gauge],
   [/\bseo\b|search|geo|aeo/i, Search],
-  [/analytics|tracking|conversion|growth|measure|data/i, ChartLine],
+  [/analytics|tracking|conversion|growth|measure|data|dashboard/i, ChartLine],
   [/\b(ai|agents?|rag|llms?|generative)\b/i, Bot],
   [/checkout|payment/i, CreditCard],
   [/integrat|api|erp|crm|plug/i, Plug],

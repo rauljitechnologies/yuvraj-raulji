@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { AGENCIES } from '../../lib/agencies';
+import { MORE_AREAS } from '../../lib/hire';
 import { agenciesSchema, type Crumb } from '../../lib/schema';
 import { OG_EXPERTISE, SITE_URL } from '../../lib/site';
 import '../home.css';
 import { Page } from '../../components/chrome/page';
+import { ServicePanel } from '../../components/chrome/bands';
 import { ContactButton } from '../../components/homepage/contact-button';
-import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
+import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import {
   AnswerBand,
   AskBand,
@@ -73,13 +75,48 @@ export const metadata: Metadata = {
 };
 
 const PLATFORMS = [
-  { href: '/magento/', label: 'Magento 2 and Adobe Commerce' },
-  { href: '/shopify/', label: 'Shopify and Shopify Plus' },
-  { href: '/headless-commerce/', label: 'Headless commerce' },
-  { href: '/woocommerce/', label: 'WooCommerce' },
-  { href: '/wordpress/', label: 'WordPress' },
-  { href: '/nextjs/', label: 'Next.js' },
-] as const;
+  {
+    href: '/magento/',
+    label: 'Magento 2 and Adobe Commerce',
+    body: 'Large catalogues, several stores, B2B approvals, speed and upgrades.',
+  },
+  {
+    href: '/shopify/',
+    label: 'Shopify and Shopify Plus',
+    body: 'Themes, checkout, speed and integrations, with fewer apps.',
+  },
+  {
+    href: '/woocommerce/',
+    label: 'WooCommerce',
+    body: 'Custom themes and plugins, checkout changes and speed.',
+  },
+  {
+    href: '/wordpress/',
+    label: 'WordPress',
+    body: 'Themes, plugins, security and hosting on AWS.',
+  },
+  {
+    href: '/headless-commerce/',
+    label: 'Headless commerce',
+    body: 'A separate storefront on Magento or Shopify, when your client needs one.',
+  },
+  {
+    href: '/nextjs/',
+    label: 'Next.js',
+    body: 'Fast storefronts and web applications with React.',
+  },
+  {
+    href: '/ai-automation/',
+    label: 'AI automation',
+    body: 'Repeated work moved to n8n and connected tools, with AI only where it helps.',
+  },
+  {
+    href: '/ai-search/',
+    label: 'AI search',
+    body: 'Product search that understands meaning, and content AI tools can quote.',
+  },
+  ...MORE_AREAS.map((a) => ({ href: a.href, label: a.name, body: a.body })),
+];
 
 export default function Agencies() {
   return (
@@ -134,16 +171,12 @@ export default function Agencies() {
 
       <Section id="platforms" labelledBy="platforms-title">
         <Shell>
-          <Head id="platforms-title" lines={['Platforms I', 'work with.']} />
-          <ul className="pf-links">
-            {PLATFORMS.map((p) => (
-              <li key={p.href}>
-                <InlineLink href={p.href} lead>
-                  {p.label}
-                </InlineLink>
-              </li>
-            ))}
-          </ul>
+          <Head
+            id="platforms-title"
+            lines={['Platforms I', 'work with.']}
+            lede="Use me for one of these or for several on the same project."
+          />
+          <ServicePanel title="Where I can help your team" photo="toolkit" items={PLATFORMS} />
         </Shell>
       </Section>
 

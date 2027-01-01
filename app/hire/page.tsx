@@ -4,7 +4,7 @@ import { Page } from '../../components/chrome/page';
 import { ContactButton } from '../../components/homepage/contact-button';
 import { Lines } from '../../components/homepage/motion';
 import { Btn, InlineLink, Section, Shell } from '../../components/homepage/primitives';
-import { HIRE, TECH_HIRE } from '../../lib/hire';
+import { HIRE, MORE_AREAS, TECH_HIRE } from '../../lib/hire';
 import { NumberWord } from '../../lib/numbers';
 import { hireSchema, type Crumb } from '../../lib/schema';
 import { OG_HIRE, SITE_URL } from '../../lib/site';
@@ -223,16 +223,19 @@ export default function Hire() {
           <Head
             id="platforms-title"
             lines={['Platforms I', 'work with.']}
-            lede={`${NumberWord(platforms.length)} areas I work in. If you need something else, I will tell you on the first call.`}
+            lede={`${NumberWord(platforms.length + MORE_AREAS.length)} areas I work in. If you need something else, I will tell you on the first call.`}
           />
           <ServicePanel
             title="Where I can help"
             photo="toolkit"
-            items={platforms.map(({ hire, tech }) => ({
-              href: `${techHref(hire.slug)}#hire`,
-              label: `Hire ${tech.name} expertise`,
-              body: hire.usuallyMeans,
-            }))}
+            items={[
+              ...platforms.map(({ hire, tech }) => ({
+                href: `${techHref(hire.slug)}#hire`,
+                label: `Hire ${tech.name} expertise`,
+                body: hire.usuallyMeans,
+              })),
+              ...MORE_AREAS.map((a) => ({ href: a.href, label: a.name, body: a.body })),
+            ]}
           />
         </Shell>
       </Section>

@@ -299,6 +299,43 @@ export const HIRE = {
    section reads as written for that page rather than templated.
    ═══════════════════════════════════════════════════════════════ */
 
+/**
+ * Work with no technology page of its own. /hire/ and /agencies/ list it after
+ * the platforms. Each links to the service page that covers it.
+ */
+export const MORE_AREAS = [
+  {
+    href: '/services/generative-ai/',
+    name: 'Generative AI',
+    body: 'Product text, document reading and content tasks, with a person checking the result.',
+  },
+  {
+    href: '/services/ai-agents/',
+    name: 'AI agents',
+    body: 'Agents that read emails, check orders and prepare the next step for approval.',
+  },
+  {
+    href: '/services/rag-llm-applications/',
+    name: 'RAG assistants',
+    body: 'Assistants that answer from your own documents and link to the source.',
+  },
+  {
+    href: '/services/full-stack-development/#what',
+    name: 'Laravel and PHP',
+    body: 'Backends, APIs and custom applications that connect to the store you already run.',
+  },
+  {
+    href: '/services/full-stack-development/#solutions',
+    name: 'Admin dashboards and portals',
+    body: 'Internal tools, reports and customer portals, with the right access for each person.',
+  },
+  {
+    href: '/services/nodejs-development/',
+    name: 'Node.js and databases',
+    body: 'APIs and background jobs with MySQL, PostgreSQL, MongoDB and Redis, hosted on AWS with Docker.',
+  },
+] as const;
+
 export const TECH_HIRE: Record<string, TechHire> = {
   magento: {
     slug: 'magento',

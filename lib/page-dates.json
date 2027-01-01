@@ -8,8 +8,8 @@
     "date": null
   },
   "/agencies/": {
-    "hash": "cfd5e5b76548c6fc",
-    "date": null
+    "hash": "ee20392e9906c53b",
+    "date": "2027-01-01"
   },
   "/ai-automation/": {
     "hash": "f8e564df863dbe3c",
@@ -88,8 +88,8 @@
     "date": "2027-01-01"
   },
   "/hire/": {
-    "hash": "990bccce86a93f5b",
-    "date": null
+    "hash": "47ff22bb32c5bd98",
+    "date": "2027-01-01"
   },
   "/how-we-work/": {
     "hash": "f4d2ff8b3316ec1c",
@@ -248,8 +248,8 @@
     "date": null
   },
   "/services/full-stack-development/": {
-    "hash": "b41ab854f3f3a3a4",
-    "date": null
+    "hash": "b4747ec6d9e482e0",
+    "date": "2027-01-01"
   },
   "/services/generative-ai/": {
     "hash": "43036dd95e2a78e4",
