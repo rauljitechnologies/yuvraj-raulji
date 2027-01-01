@@ -193,18 +193,18 @@ build.mangal = (g, m, s) => {
   many(g, ball, m, [-.17, .17].flatMap(x => halo(16, .175, .06, .05, V(x, -.66, 0))));
 };
 const ITEMS = [
-  ['ring', 'Solitaire ring', 'Rings', 84500, '#0f4a3c', [0, 0], 'One round stone held high, with small diamonds down both shoulders.', -.45, .5],
-  ['jhumka', 'Pearl jhumka', 'Earrings', 68900, '#1d3c7d', [0, 1], 'Domed bells with a stone band, finished with a row of hanging pearls.', -.3, .06],
-  ['necklace', 'Halo necklace', 'Necklaces', 126000, '#6b1730', [0, 2], 'A fine linked chain with a round centre stone inside a ring of diamonds.', .25, .05],
-  ['kada', 'Stone kada', 'Bangles', 158000, '#8a3a22', [0, 1], 'A solid round bangle with large stones all the way round and beaded edges.', -.2, .5],
-  ['tikka', 'Maang tikka', 'Hair', 42500, '#55286a', [1, 2], 'A round centre on a short chain, edged with beads and seven pearl drops.', -.3, .04],
-  ['halo', 'Halo ring', 'Rings', 72000, '#8a3a22', [2, 3], 'A round stone inside a close ring of sixteen small diamonds.', .5, .6],
-  ['studs', 'Halo studs', 'Earrings', 54000, '#0f4a3c', [2, 0], 'Round everyday studs, each stone framed by small diamonds.', -.35, .08],
-  ['slim', 'Slim bangle pair', 'Bangles', 96000, '#1d3c7d', [0, 0], 'Two thin bangles worn together, one with colour and one with diamonds.', .2, .5],
-  ['mangal', 'Twin mangalsutra', 'Necklaces', 58500, '#8a3a22', [0, 0], 'Black beads spaced with gold, and two small domes set with a stone each.', .2, .05, 'New'],
-  ['band', 'Eternity band', 'Rings', 61500, '#55286a', [2, 0], 'Small stones and diamonds in turn, all the way round the finger.', .7, .3],
-  ['drops', 'Oval drop earrings', 'Earrings', 87500, '#6b1730', [1, 1], 'An oval stone framed in diamonds, hanging on a short moving chain.', -.3, .05, 'New'],
-  ['strand', 'Pearl strand', 'Necklaces', 74000, '#0f4a3c', [0, 2], 'Round pearls that grow towards the front, with a small jewelled pendant.', .2, .05],
+  ['ring', 'Solitaire ring', 'Rings', 84500, '#5c0f26', [0, 0], 'One round stone held high, with small diamonds down both shoulders.', -.45, .5],
+  ['jhumka', 'Pearl jhumka', 'Earrings', 68900, '#efc4b8', [0, 1], 'Domed bells with a stone band, finished with a row of hanging pearls.', -.3, .06],
+  ['necklace', 'Halo necklace', 'Necklaces', 126000, '#f3d3c9', [0, 2], 'A fine linked chain with a round centre stone inside a ring of diamonds.', .25, .05],
+  ['kada', 'Stone kada', 'Bangles', 158000, '#43142f', [0, 1], 'A solid round bangle with large stones all the way round and beaded edges.', -.2, .5],
+  ['tikka', 'Maang tikka', 'Hair', 42500, '#d99c90', [1, 2], 'A round centre on a short chain, edged with beads and seven pearl drops.', -.3, .04],
+  ['halo', 'Halo ring', 'Rings', 72000, '#43142f', [2, 3], 'A round stone inside a close ring of sixteen small diamonds.', .5, .6],
+  ['studs', 'Halo studs', 'Earrings', 54000, '#5c0f26', [2, 0], 'Round everyday studs, each stone framed by small diamonds.', -.35, .08],
+  ['slim', 'Slim bangle pair', 'Bangles', 96000, '#efc4b8', [0, 0], 'Two thin bangles worn together, one with colour and one with diamonds.', .2, .5],
+  ['mangal', 'Twin mangalsutra', 'Necklaces', 58500, '#43142f', [0, 0], 'Black beads spaced with gold, and two small domes set with a stone each.', .2, .05, 'New'],
+  ['band', 'Eternity band', 'Rings', 61500, '#d99c90', [2, 0], 'Small stones and diamonds in turn, all the way round the finger.', .7, .3],
+  ['drops', 'Oval drop earrings', 'Earrings', 87500, '#f3d3c9', [1, 1], 'An oval stone framed in diamonds, hanging on a short moving chain.', -.3, .05, 'New'],
+  ['strand', 'Pearl strand', 'Necklaces', 74000, '#5c0f26', [0, 2], 'Round pearls that grow towards the front, with a small jewelled pendant.', .2, .05],
 ].map(([id, name, cat, price, bg, pick, text, turn, tilt, tag], n) => ({ id, tag: tag || (n < 2 ? 'Bestseller' : ''), sku: 'JH-' + cat.slice(0, 2).toUpperCase() + '-' + (1042 + n * 37), grams: Math.round(price * .0005) / 10, name, cat, price, bg, pick, text, turn, tilt, slug: name.toLowerCase().replace(/ /g, '-') }));
 const money = n => '₹' + n.toLocaleString('en-IN');
 const cost = (i, [a, b]) => ITEMS[i].price + METALS[a][2] + STONES[b][2];
@@ -215,6 +215,7 @@ function split(i, pick) { // the parts always add up to the price shown
 const rowsOf = list => list.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
 const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); };
 const NO_PHOTO = ['tikka'], photo = t => NO_PHOTO.includes(t.id) ? '' : `<img src="/3d-store/img/${t.id}.webp" width="720" height="900" loading="lazy" alt="" draggable="false">`;
+const N = ITEMS.length;
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 11.500 19 15 12 20Z"/></svg>';
 
 /* ---------- one canvas over the whole page: 1 unit is 100px at the page's surface, so a piece can sit on any element ---------- */
@@ -253,10 +254,11 @@ function filter(c = cat) {
   cat = c; const q = $('q').value.trim().toLowerCase(); let n = 0;
   [...$('cats').children].forEach((x, j) => { x.setAttribute('aria-pressed', cats[j] === cat); if (cats[j] === 'Saved') x.textContent = `Saved (${saved.length})`; });
   lis.forEach((li, i) => { const t = ITEMS[i], words = `${t.name} ${t.cat} ${t.text} ${METALS[t.pick[0]][0]} ${STONES[t.pick[1]][0]}`.toLowerCase(); li.hidden = !((cat === 'All' || t.cat === cat || cat === 'Saved' && saved.includes(t.id)) && q.split(/\s+/).every(w => words.includes(w))); n += !li.hidden; li.querySelector('.heart').setAttribute('aria-pressed', saved.includes(t.id)); });
-  $('none').hidden = n > 0;
+  $('none').hidden = n > 0; $('grid').classList.toggle('mosaic', n === N);
 }
 $('cats').innerHTML = cats.map(c => `<button>${c}</button>`).join(''); [...$('cats').children].forEach((b, k) => b.onclick = () => filter(cats[k]));
 $('fcats').innerHTML = cats.slice(1, 5).map(c => `<button>${c}</button>`).join(''); [...$('fcats').children].forEach((b, k) => b.onclick = () => { if (big) shut(); filter(cats[k + 1]); $('shop').scrollIntoView(); });
+document.querySelectorAll('#cat4 button').forEach(b => b.onclick = () => { filter(b.dataset.cat); $('shop').scrollIntoView(); });
 $('q').oninput = () => { if (big) shut(); filter('All'); $('shop').scrollIntoView({ behavior: 'instant' }); };
 $('sort').onchange = e => { const d = +e.target.value; [...lis].sort((a, b) => d ? d * (cost(+a.dataset.i, ITEMS[a.dataset.i].pick) - cost(+b.dataset.i, ITEMS[b.dataset.i].pick)) : a.dataset.i - b.dataset.i).forEach(li => $('grid').append(li)); };
 $('grid').onclick = e => { const w = e.target.closest('[data-heart]'); if (w) { const id = ITEMS[w.dataset.heart].id; saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; filter(); return; } const b = e.target.closest('[data-add]'); if (b) { const i = +b.dataset.add; add(i, ITEMS[i].pick, '', b); cards[i].v += 4; } };
@@ -271,7 +273,7 @@ const band = piece($('mk'), 2, .86); band.to = 1; options($('mkopt'), band, p =>
 $('mkadd').onclick = e => add(2, band.pick, '', e.target);
 
 /* ---------- hero: an endless loop, every piece passes the arch and steps out as it gets there ---------- */
-const heroes = ITEMS.map((_, i) => { const v = piece($('arch'), i, .74); v.orb = true; return v; }), N = ITEMS.length;
+const heroes = ITEMS.map((_, i) => { const v = piece($('arch'), i, .74); v.orb = true; return v; });
 let cur = 0, goal = 0, phase = 0, playing = !still, clock = 0;
 const icon = () => { $('play').innerHTML = playing ? '<svg viewBox="0 0 16 16"><path d="M3 1h4v14H3zM10 1h4v14h-4z"/></svg>' : '<svg viewBox="0 0 16 16"><path d="M4 1l10 7-10 7z"/></svg>'; $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play'); };
 function hero(k) { goal = k; cur = ((k % N) + N) % N; clock = 0; $('hn').textContent = ITEMS[cur].name; $('hp').textContent = money(cost(cur, ITEMS[cur].pick)); $('hl').href = '#' + ITEMS[cur].slug; }
