@@ -34,7 +34,7 @@ export const ARTICLE_EXTRAS: Record<string, ArticleExtras> = {
       { href: '/services/ecommerce-seo/', label: 'eCommerce SEO' },
       { href: '/magento/performance/', label: 'Magento performance' },
     ],
-    next: ['aws-magento2-server-setup', 'magento2-checkout-optimization', 'shopify-plus-vs-magento2-2026'],
+    next: ['aws-magento2-server-setup', 'magento2-checkout-optimization', 'magento-website-audit-checklist'],
   },
   'ai-ecommerce-revenue-2026': {
     short: [
@@ -60,7 +60,7 @@ export const ARTICLE_EXTRAS: Record<string, ArticleExtras> = {
       { href: '/services/custom-module-development/', label: 'Custom Magento modules' },
       { href: '/services/analytics-tracking/', label: 'GA4 and tracking' },
     ],
-    next: ['cro-double-conversion', 'aws-magento2-server-setup', 'magento2-seo-technical-audit'],
+    next: ['cro-double-conversion', 'aws-magento2-server-setup', 'magento-website-audit-checklist'],
   },
   'magento-2-4-7-end-of-support': {
     short: [
@@ -73,7 +73,7 @@ export const ARTICLE_EXTRAS: Record<string, ArticleExtras> = {
       { href: '/magento/security/', label: 'Magento security' },
       { href: '/magento/maintenance/', label: 'Magento maintenance' },
     ],
-    next: ['aws-magento2-server-setup', 'magento-to-shopify-migration-cost', 'magento2-checkout-optimization'],
+    next: ['aws-magento2-server-setup', 'magento-to-shopify-migration-cost', 'magento-website-audit-checklist'],
   },
   'magento-to-shopify-migration-cost': {
     short: [
@@ -112,7 +112,7 @@ export const ARTICLE_EXTRAS: Record<string, ArticleExtras> = {
       { href: '/magento/maintenance/', label: 'Magento maintenance' },
       { href: '/magento/security/', label: 'Magento security' },
     ],
-    next: ['magento2-seo-technical-audit', 'magento2-checkout-optimization', 'magento2-pwa-studio-headless'],
+    next: ['magento2-seo-technical-audit', 'magento2-checkout-optimization', 'magento-website-audit-checklist'],
   },
   'shopify-headless-nextjs-guide': {
     short: [

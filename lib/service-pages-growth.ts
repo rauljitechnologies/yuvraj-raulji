@@ -97,6 +97,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
     related: [
       { href: '/services/performance-optimization/', label: 'Core Web Vitals and performance work', note: 'The speed half of a technical audit, measured on real devices.' },
       { href: '/services/geo-aeo-optimization/', label: 'GEO and AEO, for AI answers', note: 'What changes once an AI system reads the page instead of a person.' },
+      { href: '/insights/magento-website-audit-checklist/', label: 'Magento website audit checklist', note: 'Six parts of a store you can check yourself.' },
       { href: '/insights/magento2-seo-technical-audit/', label: 'The Magento 2 SEO audit, step by step', note: 'The same order of diagnosis applied to one platform.' },
       { href: '/work/manufacturing/', label: 'An engineering manufacturer’s site, rebuilt for discovery', note: 'A build where technical SEO was part of the brief.' },
       { href: '/ecommerce-audit/', label: 'The eCommerce technical audit', note: 'A fixed piece of work if you want the diagnosis first.' },

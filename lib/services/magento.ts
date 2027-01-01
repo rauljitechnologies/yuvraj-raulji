@@ -379,7 +379,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     cases: ['marketplace', 'b2b-procurement'],
     casesNote: 'Two multi-store Magento 2 platforms with large, complex catalogues.',
-    posts: ['shopify-plus-vs-magento2-2026', 'magento2-seo-technical-audit'],
+    posts: ['magento-website-audit-checklist', 'shopify-plus-vs-magento2-2026', 'magento2-seo-technical-audit'],
 
     related: [
       {
@@ -602,7 +602,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     cases: ['marketplace'],
     casesNote: 'A multi-store Magento 2 catalogue, where extensions have a big effect on the cost of an upgrade.',
-    posts: ['magento-2-4-7-end-of-support', 'aws-magento2-server-setup'],
+    posts: ['magento-2-4-7-end-of-support', 'magento-website-audit-checklist', 'aws-magento2-server-setup'],
 
     related: [
       {
@@ -799,7 +799,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     cases: ['marketplace', 'b2b-procurement'],
     casesNote: 'Two platforms with catalogues large enough for indexing and database queries to decide the speed.',
-    posts: ['magento2-seo-technical-audit', 'magento2-checkout-optimization', 'aws-magento2-server-setup'],
+    posts: ['magento2-checkout-optimization', 'magento-website-audit-checklist', 'aws-magento2-server-setup'],
 
     related: [
       {
