@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PlatformPage } from '../../components/platform/platform-page';
-import { OG_EXPERTISE, SITE_URL } from '../../lib/site';
+import { OG_AI, SITE_URL } from '../../lib/site';
 import { TECHNOLOGIES_BY_SLUG } from '../../lib/technology';
 import '../platform.css';
 
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
     siteName: 'Yuvraj Raulji',
     type: 'article',
     locale: 'en_US',
-    images: [OG_EXPERTISE],
+    images: [OG_AI],
   },
   twitter: {
     card: 'summary_large_image',
     title: tech.title,
     description: tech.description,
-    images: [OG_EXPERTISE],
+    images: [OG_AI],
   },
 };
 

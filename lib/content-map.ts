@@ -10,7 +10,6 @@ import { PRICING } from './pricing';
 import { SERVICE_PAGES, servicePageHref } from './service-pages';
 import { SERVICES } from './services-hub';
 import { REMOTE } from './remote';
-import { RESUME } from './resume';
 import { PARTNER } from './technology-partner';
 import { MIGRATION } from './migration';
 import { POSTS } from './posts';
@@ -447,16 +446,6 @@ const CORE: ContentMapRow[] = [
     entities: REMOTE.entities,
   },
   {
-    url: RESUME.path,
-    pageType: 'Employment',
-    primaryKeyword: RESUME.primaryKeyword,
-    secondaryKeywords: RESUME.secondaryKeywords,
-    searchIntent: RESUME.searchIntent,
-    audience: RESUME.audience,
-    purpose: RESUME.purpose,
-    entities: RESUME.entities,
-  },
-  {
     url: SERVICES.path,
     pageType: 'Hub',
     primaryKeyword: SERVICES.primaryKeyword,
@@ -602,7 +591,6 @@ export const INDEXABLE_ROUTES: readonly string[] = [
   PRIVACY.path,
   PARTNER.path,
   REMOTE.path,
-  RESUME.path,
   SERVICES.path,
   PRICING.path,
   CERTS.path,

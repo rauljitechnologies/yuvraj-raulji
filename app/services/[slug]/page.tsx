@@ -31,7 +31,7 @@ import { servicePageSchema, type Crumb } from '../../../lib/schema';
 import { SERVICE_HEADINGS } from '../../../lib/service-headings';
 import { SERVICE_PAGES, SERVICE_PAGES_BY_SLUG, servicePageHref } from '../../../lib/service-pages';
 import { SERVICES } from '../../../lib/services-hub';
-import { OG_IMAGE, SITE_URL } from '../../../lib/site';
+import { OG_SERVICES, SITE_URL } from '../../../lib/site';
 import '../../platform.css';
 
 /**
@@ -82,13 +82,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'Yuvraj Raulji',
       type: 'website',
       locale: 'en_US',
-      images: [OG_IMAGE],
+      images: [OG_SERVICES],
     },
     twitter: {
       card: 'summary_large_image',
       title: service.title,
       description: service.description,
-      images: [OG_IMAGE],
+      images: [OG_SERVICES],
     },
   };
 }

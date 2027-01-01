@@ -106,15 +106,34 @@ function card(file: string, alt: string) {
 
 /** Platform hubs and their service pages. */
 export const OG_EXPERTISE = card(
-  'og-expertise.jpg',
+  'og-expertise.jpg?v=20270102',
   `${numberWord(GUIDE_COUNT)} technologies, and where each one is the wrong choice`,
 );
+
+/** One card for each platform and section. scripts/og-cards.mjs renders them. */
+export const OG_MAGENTO = card('og-magento.jpg', 'Magento and Adobe Commerce development by Yuvraj Raulji');
+export const OG_SHOPIFY = card('og-shopify.jpg', 'Shopify and Shopify Plus development by Yuvraj Raulji');
+export const OG_WOOCOMMERCE = card('og-woocommerce.jpg', 'WooCommerce development and support by Yuvraj Raulji');
+export const OG_WORDPRESS = card('og-wordpress.jpg', 'WordPress development and support by Yuvraj Raulji');
+export const OG_HEADLESS = card('og-headless.jpg', 'Headless storefronts with Next.js by Yuvraj Raulji');
+export const OG_AI = card('og-ai.jpg', 'AI and automation for online stores by Yuvraj Raulji');
+export const OG_SERVICES = card('og-services.jpg', 'eCommerce development services by Yuvraj Raulji');
+export const OG_WORK = card('og-work.jpg', 'Selected eCommerce work by Yuvraj Raulji');
+
+/** The card for a platform's service pages, by platform slug. */
+export const OG_BY_PLATFORM: Record<string, ReturnType<typeof card>> = {
+  magento: OG_MAGENTO,
+  shopify: OG_SHOPIFY,
+  woocommerce: OG_WOOCOMMERCE,
+  wordpress: OG_WORDPRESS,
+  'headless-commerce': OG_HEADLESS,
+};
 
 /** /hire/ */
 export const OG_HIRE = card('og-hire.jpg?v=20261223b', 'Hire Yuvraj Raulji, Senior Software Developer');
 
 /** /insights/ */
-export const OG_INSIGHTS = card('og-insights.jpg', 'Insights written for the people making the decision');
+export const OG_INSIGHTS = card('og-insights.jpg?v=20270102', 'Insights written for the people making the decision');
 
 /* With CONTACT, in lib/contact.ts, and re-exported for the same reason. */
 export { LEAD_ENDPOINT } from './contact';

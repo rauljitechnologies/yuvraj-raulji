@@ -5,7 +5,7 @@ import { Btn } from '../../components/homepage/primitives';
 import { AiTracks, OperationsProblems } from '../../components/relocated';
 import { AI_DESCRIPTION, brandAiSchema } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
-import { OG_IMAGE, SITE_URL } from '../../lib/site';
+import { OG_AI, SITE_URL } from '../../lib/site';
 import { AskBand, ToneHero } from '../../components/platform/parts';
 import '../platform.css';
 
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
     siteName: 'Yuvraj Raulji',
     type: 'website',
     locale: 'en_US',
-    images: [OG_IMAGE],
+    images: [OG_AI],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description: AI_DESCRIPTION,
-    images: [OG_IMAGE],
+    images: [OG_AI],
   },
 };
 

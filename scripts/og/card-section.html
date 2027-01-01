@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_card.css">
+<style>
+  .col { flex: none; width: 640px; max-height: none; padding-bottom: 40px; }
+  h1 { font-size: 68px; line-height: 1; }
+  .photo {
+    position: absolute; right: 0; top: 6px; width: 440px; height: 624px; object-fit: cover; object-position: 50% 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 34%);
+    mask-image: linear-gradient(to right, transparent, #000 34%);
+  }
+</style></head>
+<body>
+  <!-- One template for every section. scripts/og-cards.mjs passes the words and the photo. -->
+  <div class="glow glow--left"></div>
+  <img class="photo" alt="">
+  <div class="rule"></div>
+  <div class="col"><h1></h1><div class="chips"></div></div>
+  <p class="foot">Yuvraj Raulji &nbsp;<b>/</b>&nbsp; yuvrajraulji.com</p>
+  <script>
+    const q = new URLSearchParams(location.search);
+    document.querySelector('h1').textContent = q.get('title');
+    document.querySelector('.photo').src = `../../public/assets/home/me/${q.get('photo')}-1200.webp`;
+    for (const c of q.get('chips').split(',')) {
+      const s = document.createElement('span');
+      s.className = 'chip';
+      s.textContent = c;
+      document.querySelector('.chips').append(s);
+    }
+  </script>
+</body></html>

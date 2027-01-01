@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { CasePage } from '../../../components/work/case-page';
 import { CASES } from '../../../lib/brand';
-import { OG_IMAGE, SITE_URL } from '../../../lib/site';
+import { OG_WORK, SITE_URL } from '../../../lib/site';
 
 /**
  * /work/{slug}/
@@ -65,13 +65,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'Yuvraj Raulji',
       type: 'article',
       locale: 'en_US',
-      images: [OG_IMAGE],
+      images: [OG_WORK],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [OG_IMAGE],
+      images: [OG_WORK],
     },
   };
 }

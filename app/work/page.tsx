@@ -6,7 +6,7 @@ import { Btn, Section, Shell } from '../../components/homepage/primitives';
 import { WORK_NOTE } from '../../lib/brand';
 import { brandWorkSchema, WORK_DESCRIPTION } from '../../lib/schema-brand';
 import type { Crumb } from '../../lib/schema';
-import { OG_IMAGE, SITE_URL } from '../../lib/site';
+import { OG_WORK, SITE_URL } from '../../lib/site';
 import { HeroStrip } from '../../components/chrome/hero-brief';
 import { AskBand, ToneHero } from '../../components/platform/parts';
 import '../platform.css';
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     siteName: 'Yuvraj Raulji',
     type: 'website',
     locale: 'en_US',
-    images: [OG_IMAGE],
+    images: [OG_WORK],
   },
-  twitter: { card: 'summary_large_image', title, description: WORK_DESCRIPTION, images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', title, description: WORK_DESCRIPTION, images: [OG_WORK] },
 };
 
 const STORES = [

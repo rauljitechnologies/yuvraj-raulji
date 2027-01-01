@@ -34,6 +34,7 @@ const config = [
       'out/**',
       '.next/**',
       '.next-*/**',
+      '.quarantine-root-owned/**',
       'node_modules/**',
       'node_modules.nosync/**',
       'google-apps-script/**',

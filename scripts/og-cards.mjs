@@ -19,6 +19,7 @@
  *   card-expertise.html  -> og-expertise.jpg
  *   card-hire.html       -> og-hire.jpg
  *   card-insights.html   -> og-insights.jpg
+ *   card-section.html    -> one card for each platform and section
  *
  * 1200x630 at deviceScaleFactor 1, NOT 2. The note at the top of
  * scripts/og/_card.css explains it: the only photograph on the record is
@@ -51,11 +52,22 @@ import { chromium } from 'playwright';
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
 
+/** A section card: the words and the photo go into card-section.html. */
+const section = (title, chips, photo) => `?${new URLSearchParams({ title, chips, photo })}`;
+
 const CARDS = [
   ['card-default.html', 'og-card.jpg'],
   ['card-expertise.html', 'og-expertise.jpg'],
   ['card-hire.html', 'og-hire.jpg'],
   ['card-insights.html', 'og-insights.jpg'],
+  ['card-section.html', 'og-magento.jpg', section('Magento and Adobe Commerce development.', 'Build,Upgrade,Speed,Integrations', 'suit')],
+  ['card-section.html', 'og-shopify.jpg', section('Shopify and Shopify Plus development.', 'Themes,Apps,Checkout,Migration', 'laptop')],
+  ['card-section.html', 'og-woocommerce.jpg', section('WooCommerce stores, built and looked after.', 'Build,Speed,Integrations,Support', 'polo')],
+  ['card-section.html', 'og-wordpress.jpg', section('WordPress sites, built and looked after.', 'Build,Speed,Migration,Support', 'olive')],
+  ['card-section.html', 'og-headless.jpg', section('Headless storefronts with Next.js.', 'Next.js,React,GraphQL,APIs', 'glass')],
+  ['card-section.html', 'og-ai.jpg', section('AI and automation for online stores.', 'Search,Assistants,Agents,Workflows', 'dusk')],
+  ['card-section.html', 'og-services.jpg', section('eCommerce development services.', 'Build,Integrate,Improve,Support', 'laptop')],
+  ['card-section.html', 'og-work.jpg', section('Selected eCommerce work.', 'D2C,B2B,Marketplace,Headless', 'suit')],
 ];
 
 const browser = await chromium.launch();
@@ -68,7 +80,7 @@ const page = await ctx.newPage();
 let changed = 0;
 let failed = 0;
 
-for (const [tpl, out] of CARDS) {
+for (const [tpl, out, query = ''] of CARDS) {
   const src = resolve(ROOT, 'scripts/og', tpl);
   if (!existsSync(src)) {
     console.error(`og-cards: FAILED. ${tpl} does not exist.`);
@@ -76,7 +88,7 @@ for (const [tpl, out] of CARDS) {
     continue;
   }
 
-  await page.goto(pathToFileURL(src).href, { waitUntil: 'networkidle' });
+  await page.goto(pathToFileURL(src).href + query, { waitUntil: 'networkidle' });
 
   /* The silent-failure guard. If Google Fonts did not answer, every card
      renders in the local serif and looks plausible at a glance in a terminal

@@ -16,7 +16,6 @@ import { PARTNER } from '../lib/technology-partner';
 import { SERVICE_PAGES, servicePageHref } from '../lib/service-pages';
 import { SERVICES } from '../lib/services-hub';
 import { REMOTE } from '../lib/remote';
-import { RESUME } from '../lib/resume';
 import { SITE_URL } from '../lib/site';
 
 export const dynamic = 'force-static';
@@ -89,12 +88,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: BASE + PRICING.path, changeFrequency: 'monthly', priority: 0.8 },
     /* Credentials. A verification page rather than an entry point. */
     { url: BASE + CERTS.path, changeFrequency: 'yearly', priority: 0.6 },
-    /* The employment funnel. Priority with the core pages: /remote-collaboration/ is
-       the page the repositioned site is pointed at, and /resume/ is what a
-       recruiter opens next. */
+    /* The employment funnel. Priority with the core pages. /resume/ is left out
+       because it is not indexed: it repeats /experience/. */
     { url: BASE + PARTNER.path, changeFrequency: 'monthly', priority: 0.9 },
     { url: BASE + REMOTE.path, changeFrequency: 'monthly', priority: 0.9 },
-    { url: BASE + RESUME.path, changeFrequency: 'monthly', priority: 0.8 },
     /* The policy. Lowest priority on the site and `yearly`: it is listed
        because it is a real indexable page and the content-map gate requires
        every route to be here, not because it competes for anything. */

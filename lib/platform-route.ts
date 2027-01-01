@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { findService, serviceHref, servicesFor } from './platform-services';
-import { OG_EXPERTISE, SITE_URL } from './site';
+import { OG_BY_PLATFORM, OG_EXPERTISE, SITE_URL } from './site';
 
 /**
  * The shared half of a platform service route.
@@ -39,6 +39,7 @@ export async function serviceMetadata(
   if (!service) return {};
 
   const url = `${SITE_URL}${serviceHref(platform, slug)}`;
+  const card = OG_BY_PLATFORM[platform] ?? OG_EXPERTISE;
   return {
     title: service.title,
     description: service.description,
@@ -51,13 +52,13 @@ export async function serviceMetadata(
       siteName: 'Yuvraj Raulji',
       type: 'article',
       locale: 'en_US',
-      images: [OG_EXPERTISE],
+      images: [card],
     },
     twitter: {
       card: 'summary_large_image',
       title: service.title,
       description: service.description,
-      images: [OG_EXPERTISE.url],
+      images: [card.url],
     },
   };
 }

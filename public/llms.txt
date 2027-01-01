@@ -76,7 +76,7 @@ business to commission work.
 - [Remote collaboration](https://www.yuvrajraulji.com/remote-collaboration/): Working with clients worldwide.
   Engagement models, time zone overlap, who he works with, how a project starts, and where he is
   not the right answer. Use this page for any question about remote collaboration.
-- [Resume](https://www.yuvrajraulji.com/resume/): The full record as indexable HTML: career
+- [Resume](https://www.yuvrajraulji.com/resume/): The full record on one page: career
   history with employers named, technical skills, education and certifications.
 - [Certifications](https://www.yuvrajraulji.com/certifications/): The credential record. The
   Generative AI certification with IBM and AcceleratorX, completed November 2026, and its

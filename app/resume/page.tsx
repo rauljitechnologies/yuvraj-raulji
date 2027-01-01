@@ -23,7 +23,7 @@ import '../platform.css';
  *
  * A PDF is close to invisible to search and useless to an answer engine
  * summarising a candidate. This page carries the same record as semantic HTML,
- * which is the version that gets indexed and cited; the file is for the
+ * which people and tools can read; the file is for the
  * applicant tracking system a recruiter has to paste it into. They are two
  * formats of one record, and lib/career.ts is the single source for both, so
  * they cannot disagree.
@@ -47,6 +47,9 @@ export const metadata: Metadata = {
   description: RESUME.description,
   keywords: [RESUME.primaryKeyword, ...RESUME.secondaryKeywords],
   alternates: { canonical: `${SITE_URL}${RESUME.path}` },
+  /* Not indexed since 2 January 2027: 72% of it repeats /experience/, which is
+     the page search should show. Links on it still count. */
+  robots: { index: false, follow: true },
   openGraph: {
     title: RESUME.title,
     description: RESUME.description,

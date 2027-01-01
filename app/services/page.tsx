@@ -14,7 +14,7 @@ import { AskForm } from '../../components/platform/platform-bands';
 import { servicesHubSchema, type Crumb } from '../../lib/schema';
 import { SERVICE_COUNT_WORD_CAP, SERVICE_PAGE_GROUPS, servicePageHref } from '../../lib/service-pages';
 import { ALL_TECH_LINKS, SERVICES } from '../../lib/services-hub';
-import { OG_IMAGE, SITE_URL } from '../../lib/site';
+import { OG_SERVICES, SITE_URL } from '../../lib/site';
 import { TECHNOLOGIES_BY_SLUG } from '../../lib/technology';
 import '../home.css';
 import '../platform.css';
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
     siteName: 'Yuvraj Raulji',
     type: 'website',
     locale: 'en_US',
-    images: [OG_IMAGE],
+    images: [OG_SERVICES],
   },
   twitter: {
     card: 'summary_large_image',
     title: SERVICES.title,
     description: SERVICES.description,
-    images: [OG_IMAGE],
+    images: [OG_SERVICES],
   },
 };
 
