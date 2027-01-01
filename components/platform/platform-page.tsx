@@ -11,6 +11,7 @@ import {
   PostCards,
   ServicePanel,
 } from '../chrome/bands';
+import { AiBand, aiOfferFor } from './ai-band';
 import { AccordionBand, FaqBand, ReadNext } from '../chrome/home-sections';
 import { MarketsNote } from '../chrome/markets-note';
 import { Page } from '../chrome/page';
@@ -34,6 +35,7 @@ import { StoreStage } from './store-stage';
 
 export function PlatformPage({ tech }: { tech: Technology }) {
   const look = LOOKS[tech.slug];
+  const aiOffer = aiOfferFor(tech.slug);
   const hasCases = tech.cases.length > 0;
   /* Buttons that go to the form on this page, filled in. */
   const asks = Boolean(tech.aiWork);
@@ -286,6 +288,8 @@ export function PlatformPage({ tech }: { tech: Technology }) {
       ) : null}
 
       <FaqBand about={tech.name} faqs={tech.faqs} />
+
+      {aiOffer ? <AiBand offer={aiOffer} /> : null}
 
       <Section id="start" labelledBy="start-title">
         <Shell>

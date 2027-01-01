@@ -4,6 +4,7 @@ import { TECHNOLOGIES_BY_SLUG, techHref } from '../../lib/technology';
 import { askPose } from '../chrome/portrait-frame';
 import { TECH_PHOTOS, heroPhotoFor } from '../chrome/hero-photo';
 import { CapabilityTabs, PostCards } from '../chrome/bands';
+import { AiBand, aiOfferFor } from './ai-band';
 import { FaqBand, ReadNext } from '../chrome/home-sections';
 import { MarketsNote } from '../chrome/markets-note';
 import { Page } from '../chrome/page';
@@ -24,6 +25,7 @@ import { platformServiceLook } from './service-looks';
  */
 export function ServicePage({ service }: { service: PlatformService }) {
   const platform = TECHNOLOGIES_BY_SLUG[service.platform];
+  const aiOffer = aiOfferFor(service.platform);
   const path = serviceHref(service.platform, service.slug);
   const look = platformServiceLook(
     service.platform,
@@ -129,6 +131,8 @@ export function ServicePage({ service }: { service: PlatformService }) {
       ) : null}
 
       <FaqBand about={name} faqs={service.faqs} />
+
+      {aiOffer ? <AiBand offer={aiOffer} /> : null}
 
       <Section id="start" labelledBy="start-title">
         <Shell>

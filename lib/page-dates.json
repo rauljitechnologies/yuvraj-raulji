@@ -1,14 +1,14 @@
 {
   "/": {
-    "hash": "ad88d6f97e70b60f",
-    "date": null
+    "hash": "af6aa2b48ac07a29",
+    "date": "2027-01-01"
   },
   "/about/": {
     "hash": "5e7b9bacdb77811c",
     "date": null
   },
   "/agencies/": {
-    "hash": "ee20392e9906c53b",
+    "hash": "4d40b2ac8391185d",
     "date": "2027-01-01"
   },
   "/ai-automation/": {
@@ -88,7 +88,7 @@
     "date": "2027-01-01"
   },
   "/hire/": {
-    "hash": "47ff22bb32c5bd98",
+    "hash": "802d4305eb9420b8",
     "date": "2027-01-01"
   },
   "/how-we-work/": {
@@ -136,36 +136,36 @@
     "date": "2027-01-01"
   },
   "/magento/": {
-    "hash": "7a58a54ad64d05d2",
+    "hash": "6bc03aee1c1fd8de",
     "date": "2027-01-01"
   },
   "/magento/consulting/": {
-    "hash": "a091a4838ffb3c79",
-    "date": null
+    "hash": "4a3f960d49401ea5",
+    "date": "2027-01-01"
   },
   "/magento/integrations/": {
-    "hash": "a0c9cefbe75868bd",
+    "hash": "00ed54021d4f0eb4",
     "date": "2027-01-01"
   },
   "/magento/maintenance/": {
-    "hash": "081ef86d5e91ff96",
-    "date": null
+    "hash": "1d18b35f7cd18dc5",
+    "date": "2027-01-01"
   },
   "/magento/migration/": {
-    "hash": "4896fece541f7d9d",
-    "date": null
+    "hash": "8e7187c4ef6fdd0a",
+    "date": "2027-01-01"
   },
   "/magento/performance/": {
-    "hash": "1148b8936caee54c",
-    "date": null
+    "hash": "97220d850f492617",
+    "date": "2027-01-01"
   },
   "/magento/security/": {
-    "hash": "899fae0d0d93afe3",
-    "date": null
+    "hash": "c38d8c26fbfb6f21",
+    "date": "2027-01-01"
   },
   "/magento/upgrade/": {
-    "hash": "903d7600c0076acb",
-    "date": null
+    "hash": "a2678386931508aa",
+    "date": "2027-01-01"
   },
   "/mixpanel/": {
     "hash": "9784ea565468675c",
@@ -192,12 +192,12 @@
     "date": null
   },
   "/services/": {
-    "hash": "467f0082269b50ba",
-    "date": null
+    "hash": "a98e1fb735c86c81",
+    "date": "2027-01-01"
   },
   "/services/adobe-commerce-development/": {
-    "hash": "1ecc13d1ebcc1d79",
-    "date": null
+    "hash": "7a86b64b1ecaadab",
+    "date": "2027-01-01"
   },
   "/services/ai-agents/": {
     "hash": "03609c86878f69f5",
@@ -208,8 +208,8 @@
     "date": null
   },
   "/services/analytics-tracking/": {
-    "hash": "a6b0533dd6601c33",
-    "date": null
+    "hash": "5e6b5ba2ef130203",
+    "date": "2027-01-01"
   },
   "/services/api-integration/": {
     "hash": "846bce730ed2e17f",
@@ -226,6 +226,10 @@
   "/services/ecommerce-architecture/": {
     "hash": "b86a9c3bcabbfd5f",
     "date": null
+  },
+  "/services/ecommerce-dashboard/": {
+    "hash": "45cacf723fec4f7d",
+    "date": "2027-01-01"
   },
   "/services/ecommerce-development/": {
     "hash": "9eeed3b8e062fc55",
@@ -244,11 +248,11 @@
     "date": null
   },
   "/services/erp-crm-integration/": {
-    "hash": "1b252d0171512329",
-    "date": null
+    "hash": "de838bad97a6b6fb",
+    "date": "2027-01-01"
   },
   "/services/full-stack-development/": {
-    "hash": "b4747ec6d9e482e0",
+    "hash": "a6a0d8048065e7ed",
     "date": "2027-01-01"
   },
   "/services/generative-ai/": {
@@ -264,8 +268,8 @@
     "date": null
   },
   "/services/magento-development/": {
-    "hash": "99ed2ab6aade238f",
-    "date": null
+    "hash": "d28cfba3fdbbd2d5",
+    "date": "2027-01-01"
   },
   "/services/nextjs-development/": {
     "hash": "6248dae3d21cfcf3",
@@ -288,43 +292,43 @@
     "date": null
   },
   "/services/shopify-development/": {
-    "hash": "1b082bbdc23e3ad5",
+    "hash": "ef54720f38a3cd46",
     "date": "2027-01-01"
   },
   "/services/shopify-plus-development/": {
-    "hash": "a8603f98c72d85db",
-    "date": null
+    "hash": "cad4ad6aaa146ee0",
+    "date": "2027-01-01"
   },
   "/services/technical-seo/": {
     "hash": "d069522552961d39",
     "date": null
   },
   "/services/workflow-automation/": {
-    "hash": "3dfbfec30b0f9deb",
-    "date": null
+    "hash": "3af6d1d28a31e70a",
+    "date": "2027-01-01"
   },
   "/shopify/": {
-    "hash": "6479412486727b98",
+    "hash": "6c1bc91fd87e6f37",
     "date": "2027-01-01"
   },
   "/shopify/consulting/": {
-    "hash": "f90e4d202fbde542",
+    "hash": "df050de1855ebae3",
     "date": "2027-01-01"
   },
   "/shopify/integrations/": {
-    "hash": "746fbdc8fe211980",
+    "hash": "6b674f945b809d03",
     "date": "2027-01-01"
   },
   "/shopify/maintenance/": {
-    "hash": "5ca2086e391bc428",
-    "date": null
+    "hash": "317198a0fc91f463",
+    "date": "2027-01-01"
   },
   "/shopify/migration/": {
-    "hash": "ff70a092a2ef06c4",
-    "date": null
+    "hash": "3ac73db603c8649f",
+    "date": "2027-01-01"
   },
   "/shopify/optimization/": {
-    "hash": "a79a2ce11f09da72",
+    "hash": "e5a799d846ec8c8e",
     "date": "2027-01-01"
   },
   "/technology-partner/": {
@@ -332,27 +336,27 @@
     "date": null
   },
   "/woocommerce/": {
-    "hash": "cfe95888eb647411",
+    "hash": "c0a5b6ea1ab6bfe8",
     "date": "2027-01-01"
   },
   "/woocommerce/consulting/": {
-    "hash": "91f8c3ebdb122c52",
+    "hash": "5e1789bc64b9073b",
     "date": "2027-01-01"
   },
   "/woocommerce/integrations/": {
-    "hash": "f686e078e3081255",
+    "hash": "b49417e0856593a1",
     "date": "2027-01-01"
   },
   "/woocommerce/maintenance/": {
-    "hash": "7fa58b3a770341bd",
-    "date": null
+    "hash": "98e9fb90aee6104a",
+    "date": "2027-01-01"
   },
   "/woocommerce/migration/": {
-    "hash": "acecc98ed8d1afa9",
+    "hash": "9a4376de9b16c7a4",
     "date": "2027-01-01"
   },
   "/woocommerce/optimization/": {
-    "hash": "9db9d91b98c8f6c9",
+    "hash": "e21b6fda66e1d0e3",
     "date": "2027-01-01"
   },
   "/wordpress/": {

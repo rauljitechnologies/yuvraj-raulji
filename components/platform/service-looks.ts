@@ -33,6 +33,7 @@ export const SERVICE_LOOKS: Record<string, ServiceLook> = {
   'ecommerce-architecture': { tone: 'cocoa', photo: 'suit' },
   'ecommerce-migration': { tone: 'cocoa', photo: 'dusk' },
   'ecommerce-maintenance': { tone: 'steel', photo: 'polo' },
+  'ecommerce-dashboard': { tone: 'blue', photo: 'dusk' },
   'erp-crm-integration': { tone: 'steel', photo: 'suit' },
   'workflow-automation': { tone: 'steel', photo: 'glass' },
   'ai-ecommerce-development': { tone: 'royal', photo: 'laptop' },

@@ -2291,3 +2291,563 @@
     padding-inline: 20px;
   }
 }
+
+/* ── Three systems on one screen ────────────────────────────────
+   /services/ecommerce-dashboard/, components/platform/one-dashboard.tsx. */
+.od {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface-elevated);
+  color: var(--text);
+}
+
+.od-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 18px 20px;
+  background: var(--pf-deep);
+  color: #ffffff;
+}
+
+.yr-page main .od-bar p {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.od-bar p span {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--pf-lime);
+  color: var(--pf-deep);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.od-bar div,
+.od-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.od button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.od .od-bar button {
+  border-color: rgb(255 255 255 / 40%);
+  color: #ffffff;
+}
+
+.od .od-bar button[aria-pressed='true'] {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: var(--pf-deep);
+}
+
+.od .od-views button[aria-pressed='true'] {
+  border-color: var(--pf);
+  background: var(--pf);
+  color: #ffffff;
+}
+
+.od .od-bar button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.od-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.od-data {
+  min-width: 0;
+  padding: clamp(18px, 2.2vw, 32px);
+}
+
+.od-facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.od-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--pf-tint);
+}
+
+.od-facts dt {
+  font-size: 15px;
+}
+
+.od-facts dd {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.od table {
+  width: 100%;
+  margin-top: 26px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.od caption {
+  padding-bottom: 8px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.od :is(td, th) {
+  padding: 10px 8px 10px 0;
+  border-top: 1px solid var(--border);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.od tbody th {
+  font-weight: 600;
+}
+
+.od-orders th span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.od-orders i {
+  font-style: normal;
+}
+
+.od-views {
+  margin-top: 24px;
+}
+
+.od .od-orders {
+  margin-top: 8px;
+}
+
+.od-orders thead th {
+  border-top: 0;
+  color: var(--text-secondary);
+}
+
+.yr-page main .od-none {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.od-orders i[data-check='true'],
+.od-stock td[data-off='true'] {
+  color: var(--accent-bright);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.od-ai {
+  padding: clamp(18px, 2.2vw, 32px);
+  background: var(--pf-tint);
+}
+
+.yr-page main .od-ai h3 {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.od-answer {
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--surface-elevated);
+}
+
+.yr-page main .od-answer p {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.yr-page main .od-answer p:nth-of-type(2) {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.od-answer ul {
+  margin: 0 0 18px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  list-style: none;
+}
+
+.od .od-go {
+  border-color: var(--accent-bright);
+  color: var(--accent-bright);
+}
+
+.yr-page main .od-answer .od-done {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+}
+
+.od-done svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent-bright);
+}
+
+.yr-page main .od-note {
+  max-width: 70ch;
+  margin: 18px 0 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+@media (width >= 600px) {
+  .od-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .od-facts > div {
+    display: block;
+  }
+
+  .od-facts dd {
+    margin-top: 4px;
+  }
+}
+
+@media (width >= 1024px) {
+  .od-body {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+}
+
+.od .od-stock :is(td, th) {
+  border-color: var(--border-strong);
+}
+
+.od :is(td, th):last-child {
+  padding-right: 0;
+}
+
+@media (width < 480px) {
+  .od-data,
+  .od-ai {
+    padding: 18px 14px;
+  }
+
+  .od table {
+    font-size: 14px;
+  }
+
+  .od :is(td, th) {
+    padding-right: 6px;
+  }
+}
+
+@media (width < 360px) {
+  .od-data,
+  .od-ai {
+    padding-inline: 8px;
+  }
+
+  .od :is(td, th) {
+    padding-right: 3px;
+  }
+}
+
+.od-scroll {
+  overflow-x: auto;
+}
+
+.od-brief {
+  padding: 4px clamp(14px, 1.6vw, 20px) 20px;
+  background: var(--pf-deep);
+}
+
+.yr-page main .od-brief > p {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.od-brief svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--pf-lime);
+}
+
+.od-asks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.od .od-asks button {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px;
+  border-color: rgb(255 255 255 / 22%);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 9%);
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.od .od-asks button span {
+  color: var(--pf-soft);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.od .od-asks button:hover {
+  background: rgb(255 255 255 / 16%);
+}
+
+.od .od-asks button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.od .od-asks button[aria-pressed='true'] {
+  border-color: var(--pf-lime);
+  background: var(--pf-lime);
+  color: var(--pf-deep);
+}
+
+.od .od-asks button[aria-pressed='true'] span {
+  color: var(--pf-deep);
+}
+
+.yr-page main .od-sales p {
+  margin: 26px 0 10px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.od-sales ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  list-style: none;
+}
+
+.od-sales li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 60px;
+  gap: 10px;
+  align-items: center;
+}
+
+.od-sales li b {
+  font-weight: 600;
+  text-align: right;
+}
+
+.od-sales li > i,
+.od-sales li > i > i {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.od-sales li > i {
+  background: rgb(var(--accent-rgb) / 14%);
+}
+
+.od-sales li > i > i {
+  background: var(--accent-bright);
+}
+
+@media (width >= 768px) {
+  .od-asks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ── Every system into the one dashboard ─────────────────────── */
+.ei-in {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ei-in > li {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface-elevated);
+}
+
+.yr-page main .ei-in h3 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ei-in svg {
+  flex: none;
+  color: var(--accent-bright);
+}
+
+.yr-page main .ei-in p {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.ei-one {
+  position: relative;
+  margin-top: 34px;
+  padding: clamp(24px, 3.4vw, 48px);
+  border-radius: 24px;
+  background: radial-gradient(60% 90% at 50% 0%, var(--pf-glow), transparent), var(--pf);
+  color: #ffffff;
+}
+
+.ei-one::before {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: 34px;
+  background: var(--accent-bright);
+  content: '';
+}
+
+.yr-page main .ei-name {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.ei-one ul {
+  display: grid;
+  gap: 20px 32px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ei-one li {
+  display: flex;
+  gap: 12px;
+  color: var(--pf-soft);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.ei-one li svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--pf-lime);
+}
+
+.ei-one li b {
+  display: block;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (width >= 600px) {
+  .ei-in {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .ei-one ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1100px) {
+  .ei-in {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .ei-one::before {
+    display: none;
+  }
+
+  .ei-in > li::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 2px;
+    height: 36px;
+    background: var(--accent-bright);
+    content: '';
+  }
+}
+
+/* On one column the answer follows the card that was pressed. */
+@media (width < 1024px) {
+  .od-ai {
+    order: -1;
+  }
+}

@@ -180,6 +180,9 @@ export interface ServicePage {
   technologies: readonly ServiceTechGroup[];
   process: readonly ServiceStep[];
 
+  /** A working example drawn under the short answer. Sample data only. */
+  demo?: 'one-dashboard';
+
   /** WORK_ITEMS ids. Empty where no build on the record fits. */
   cases: readonly string[];
 
@@ -722,6 +725,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
     ],
     related: [
+      {
+        href: '/services/ecommerce-dashboard/',
+        label: 'eCommerce dashboard development',
+        note: 'Orders and stock from several stores on one screen, with a demo to try.',
+      },
       {
         href: '/services/nodejs-development/',
         label: 'Node.js development, for the backend alone',
@@ -2875,6 +2883,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     related: [
       {
+        href: '/services/ecommerce-dashboard/',
+        label: 'eCommerce dashboard development',
+        note: 'One view of the systems once they are connected.',
+      },
+      {
         href: '/magento/integrations/',
         label: 'Magento ERP integration, platform-specific',
         note: 'The same boundaries drawn inside the Magento model.',
@@ -3049,6 +3062,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
     ],
     related: [
+      {
+        href: '/services/ecommerce-dashboard/',
+        label: 'eCommerce dashboard development',
+        note: 'Instead of building the same report every week.',
+      },
       {
         href: '/services/ai-agents/',
         label: 'AI agents, for steps that vary',
@@ -3367,7 +3385,7 @@ const GROUPS: readonly { name: string; slugs: readonly string[] }[] = [
   },
   {
     name: 'Engineering and integration',
-    slugs: ['nextjs-development', 'nodejs-development', 'full-stack-development', 'api-integration', 'erp-crm-integration'],
+    slugs: ['nextjs-development', 'nodejs-development', 'full-stack-development', 'ecommerce-dashboard', 'api-integration', 'erp-crm-integration'],
   },
   {
     name: 'Search, speed and conversion',

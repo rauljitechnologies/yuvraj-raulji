@@ -809,3 +809,120 @@
 .yr-page main .bd-cap p + p {
   margin-top: 24px;
 }
+
+/* ── The custom AI offer ────────────────────────────────────────
+   components/platform/ai-band.tsx, on store pages and the homepage. */
+.aib {
+  padding: clamp(40px, 6vw, 88px) clamp(16px, 4.5vw, 64px);
+}
+
+.aib-card {
+  --text: #ffffff;
+  --text-secondary: rgb(255 255 255 / 84%);
+  --border-strong: rgb(255 255 255 / 40%);
+
+  display: grid;
+  gap: 32px 56px;
+  align-items: center;
+  max-width: 1312px;
+  margin-inline: auto;
+  padding: clamp(24px, 4.4vw, 64px);
+  border-radius: 30px;
+  background: var(--pf-deep, #17191d);
+  color: #ffffff;
+}
+
+.aib-card h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.aib-card > div > p {
+  max-width: 52ch;
+  margin: 20px 0 0;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.aib-card .aib-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.aib-card figure {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  margin: 0;
+}
+
+.aib-card .aib-q {
+  justify-self: end;
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 18px 18px 4px;
+  background: var(--pf-lime, #ffd9dc);
+  color: var(--pf-deep, #17191d);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.aib-a {
+  padding: 20px;
+  border-radius: 18px 18px 18px 4px;
+  background: #ffffff;
+  color: #17191d;
+}
+
+.aib-card .aib-a p {
+  margin: 0;
+  color: #17191d;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.aib-a ul {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgb(0 0 0 / 14%);
+  font-size: 15px;
+  list-style: none;
+}
+
+.aib-a li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.aib-card figcaption {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+@media (width >= 900px) {
+  .aib-card {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+
+/* The homepage has no scroll reveal, so the heading never waits for one. */
+.aib-card h2 .yr-rv {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.yr-page main .aib-card h2 .yr-display__accent.yr-display__accent,
+.aib-card h2 .yr-display__accent.yr-display__accent {
+  color: var(--pf-lime, #ffb3ba);
+}

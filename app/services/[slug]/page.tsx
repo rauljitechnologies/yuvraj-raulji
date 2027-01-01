@@ -22,6 +22,9 @@ import {
   ProcessTabs,
   ProjectShowcase,
 } from '../../../components/platform/platform-bands';
+import { AiBand, aiOfferFor } from '../../../components/platform/ai-band';
+import { EverythingIn } from '../../../components/platform/everything-in';
+import { OneDashboard } from '../../../components/platform/one-dashboard';
 import { SERVICE_LOOKS } from '../../../components/platform/service-looks';
 import { servicePageSchema, type Crumb } from '../../../lib/schema';
 import { SERVICE_HEADINGS } from '../../../lib/service-headings';
@@ -94,6 +97,8 @@ export default async function ServiceDetail({ params }: Props) {
   /* Non-null: `dynamicParams = false` means only the slugs above ever render. */
   const service = SERVICE_PAGES_BY_SLUG[slug]!;
 
+  const aiOffer = aiOfferFor(slug);
+
   const crumbs: Crumb[] = [
     { name: 'Home', href: '/' },
     { name: 'Services', href: SERVICES.path },
@@ -134,6 +139,38 @@ export default async function ServiceDetail({ params }: Props) {
           </li>
         ))}
       </AnswerBand>
+
+      {service.demo ? (
+        <Section id="everything" labelledBy="everything-title">
+          <Shell>
+            <Head
+              id="everything-title"
+              centre
+              lines={['Everything you run,', 'in one place.']}
+              lede="Keep the tools you have. The dashboard reads them all, so nobody has to open ten tabs."
+            />
+            <EverythingIn />
+          </Shell>
+        </Section>
+      ) : null}
+
+      {service.demo ? (
+        <Section id="demo" labelledBy="demo-title">
+          <Shell>
+            <Head
+              id="demo-title"
+              lines={['Try the', 'AI-powered dashboard.']}
+              lede="Press a card to see what AI found, where it looked and what it suggests."
+            />
+            <OneDashboard />
+            <p className="od-note">
+              This is an example with made-up orders, not a client’s store. The answers are written
+              from the rows you see, and no AI model runs on this page. On your project they come
+              from your own data.
+            </p>
+          </Shell>
+        </Section>
+      ) : null}
 
       <Section id="problems" labelledBy="problems-title">
         <Shell>
@@ -218,6 +255,8 @@ export default async function ServiceDetail({ params }: Props) {
       ) : null}
 
       <FaqBand about={service.navLabel} faqs={service.faqs} />
+
+      {aiOffer ? <AiBand offer={aiOffer} /> : null}
 
       <Section id="start" labelledBy="start-title">
         <Shell>

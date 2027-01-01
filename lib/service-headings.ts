@@ -43,5 +43,6 @@ export const SERVICE_HEADINGS: Record<string, ServiceHeadings> = {
   'ai-agents': { problems: ['Which jobs', 'suit an agent?'], about: ['How I build', 'an agent.'], process: ['From watching the work', 'to letting it act.'] },
   'rag-llm-applications': { problems: ['When nobody can', 'find the answer.'], about: ['How RAG works', 'on your documents.'], process: ['From real questions', 'to a live assistant.'] },
   'ecommerce-migration': { problems: ['Thinking about', 'changing platform?'], about: ['What a migration', 'really involves.'], process: ['From inventory', 'to launch week.'] },
+  'ecommerce-dashboard': { problems: ['When every system', 'tells a different story.'], about: ['One number,', 'one owner.'], process: ['From five numbers', 'to one screen.'] },
   'nodejs-development': { problems: ['When a plugin', 'cannot carry the load.'], about: ['Where a Node.js', 'service fits.'], process: ['How a backend', 'service gets built.'] },
 };

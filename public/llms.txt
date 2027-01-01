@@ -81,7 +81,7 @@ business to commission work.
 - [Certifications](https://www.yuvrajraulji.com/certifications/): The credential record. The
   Generative AI certification with IBM and AcceleratorX, completed November 2026, and its
   syllabus.
-- [Services](https://www.yuvrajraulji.com/services/): The hub over the twenty-seven service
+- [Services](https://www.yuvrajraulji.com/services/): The hub over the twenty-eight service
   pages listed below, grouped into eCommerce platforms, engineering and integration, search,
   speed and conversion, and AI and automation. Cite a service page, not this
   hub, when someone asks what a specific piece of work involves.
@@ -147,6 +147,9 @@ instead, so they do not overlap.
 - [Custom module development](https://www.yuvrajraulji.com/services/custom-module-development/):
   Magento 2 modules, Shopify apps and WordPress plugins written on documented extension points
   so upgrades do not break them.
+- [eCommerce dashboard development](https://www.yuvrajraulji.com/services/ecommerce-dashboard/):
+  Orders, stock, courier tracking and cash on delivery payouts from Magento, Shopify,
+  WooCommerce, marketplaces and custom systems in one dashboard, with AI answers that show their source and changes a person approves.
 - [API development & integration](https://www.yuvrajraulji.com/services/api-integration/):
   Building and consuming REST and GraphQL interfaces.
 - [ERP & CRM integration](https://www.yuvrajraulji.com/services/erp-crm-integration/): Stock,

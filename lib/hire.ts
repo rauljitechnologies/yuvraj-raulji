@@ -325,9 +325,9 @@ export const MORE_AREAS = [
     body: 'Backends, APIs and custom applications that connect to the store you already run.',
   },
   {
-    href: '/services/full-stack-development/#solutions',
-    name: 'Admin dashboards and portals',
-    body: 'Internal tools, reports and customer portals, with the right access for each person.',
+    href: '/services/ecommerce-dashboard/',
+    name: 'AI-powered dashboards',
+    body: 'Stores, marketplaces, couriers and payments on one admin screen, checked by AI.',
   },
   {
     href: '/services/nodejs-development/',

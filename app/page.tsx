@@ -1,3 +1,4 @@
+import { AiBand } from '../components/platform/ai-band';
 import type { Metadata } from 'next';
 import { SiteFooter } from '../components/chrome/footer';
 import { WhatsAppFloat } from '../components/chrome/whatsapp-float';
@@ -204,6 +205,7 @@ export default function Home() {
           <Process />
           <Answers />
           <Technology />
+          <AiBand offer="home" />
           {/* Renders nothing until a client approves a quote in writing. */}
           <Reviews />
           <Faq />
