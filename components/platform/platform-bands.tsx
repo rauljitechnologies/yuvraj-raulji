@@ -1,9 +1,9 @@
+import { Portrait, type PortraitName } from '../chrome/portrait-frame';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight, Check, Clock, GripVertical, Search, X } from 'lucide-react';
 import { CASES, coverSrcSet } from '../../lib/brand';
 import { CONTACT } from '../../lib/contact';
-import { NAME, ROLE_TITLE } from '../../lib/identity';
 import type { Technology } from '../../lib/technology';
 import type { HeroPhotoName } from '../chrome/hero-photo';
 import { ProjectForm } from '../forms/project-form';
@@ -389,7 +389,16 @@ export function ProcessTabs({
 }
 
 /** The ask: Yuvraj on the page's colour, and the site's one form beside them. */
-export function AskForm({ heading, children }: { heading: ReactNode; children: ReactNode }) {
+export function AskForm({
+  heading,
+  children,
+  pose = 'laptop',
+}: {
+  heading: ReactNode;
+  children: ReactNode;
+  /** Change it on a page that already shows this portrait. */
+  pose?: PortraitName;
+}) {
   return (
     <div className="pf-ask">
       <div className="pf-ask-say theme-band">
@@ -401,16 +410,7 @@ export function AskForm({ heading, children }: { heading: ReactNode; children: R
           </a>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
         </p>
-        <img
-          src="/assets/home/me/arms-900.webp"
-          srcSet="/assets/home/me/arms-480.webp 480w, /assets/home/me/arms-900.webp 900w"
-          sizes="(max-width: 899px) 60vw, 380px"
-          alt={`${NAME}, ${ROLE_TITLE}`}
-          width={900}
-          height={1289}
-          loading="lazy"
-          decoding="async"
-        />
+        <Portrait of={pose} sizes="(max-width: 899px) 92vw, 560px" />
       </div>
       <div className="pf-ask-form">
         <ProjectForm tone="dark" id="platform-project-form" source="platform-page" />

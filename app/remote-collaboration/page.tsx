@@ -275,7 +275,7 @@ export default function RemoteWork() {
       <FaqBand about="remote work" faqs={REMOTE.faqs} />
 
       {/* ── 09 CTA ───────────────────────────────────────────────── */}
-      <AskBand id="contact" lines={REMOTE.finalHeadline}>
+      <AskBand id="contact" pose="glass" lines={REMOTE.finalHeadline}>
         <p>
           Tell me what you want to build or fix. You get a written scope and a price, usually within a
           few days of a short call. You can also ring{' '}

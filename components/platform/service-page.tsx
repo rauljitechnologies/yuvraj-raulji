@@ -1,6 +1,7 @@
 import { platformServiceSchema, type Crumb } from '../../lib/schema';
 import { serviceHref, servicesFor, type PlatformService } from '../../lib/platform-services';
 import { TECHNOLOGIES_BY_SLUG, techHref } from '../../lib/technology';
+import { askPose } from '../chrome/portrait-frame';
 import { TECH_PHOTOS, heroPhotoFor } from '../chrome/hero-photo';
 import { CapabilityTabs, PostCards } from '../chrome/bands';
 import { FaqBand, ReadNext } from '../chrome/home-sections';
@@ -132,6 +133,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
       <Section id="start" labelledBy="start-title">
         <Shell>
           <AskForm
+            pose={askPose(look.photo)}
             heading={<Lines as="h2" id="start-title" lines={accentLast(service.finalHeadline)} />}
           >
             <p>

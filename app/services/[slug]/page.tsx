@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CompareTable } from '../../../components/chrome/bands';
+import { askPose } from '../../../components/chrome/portrait-frame';
 import { heroPhotoFor } from '../../../components/chrome/hero-photo';
 import { FaqBand, ReadNext } from '../../../components/chrome/home-sections';
 import { Page } from '../../../components/chrome/page';
@@ -221,6 +222,7 @@ export default async function ServiceDetail({ params }: Props) {
       <Section id="start" labelledBy="start-title">
         <Shell>
           <AskForm
+            pose={askPose(look.photo)}
             heading={<Lines as="h2" id="start-title" lines={accentLast(service.finalHeadline)} />}
           >
             <p>

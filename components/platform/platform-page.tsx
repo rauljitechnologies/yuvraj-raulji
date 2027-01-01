@@ -14,7 +14,7 @@ import {
 import { AccordionBand, FaqBand, ReadNext } from '../chrome/home-sections';
 import { MarketsNote } from '../chrome/markets-note';
 import { Page } from '../chrome/page';
-import { StudioPortrait } from '../chrome/portrait-frame';
+import { askPose, StudioPortrait } from '../chrome/portrait-frame';
 import { ContactButton } from '../homepage/contact-button';
 import { Lines } from '../homepage/motion';
 import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
@@ -289,7 +289,10 @@ export function PlatformPage({ tech }: { tech: Technology }) {
 
       <Section id="start" labelledBy="start-title">
         <Shell>
-          <AskForm heading={<Lines as="h2" id="start-title" lines={accentLast(tech.finalHeadline)} />}>
+          <AskForm
+            pose={askPose(look.photo, look.hire)}
+            heading={<Lines as="h2" id="start-title" lines={accentLast(tech.finalHeadline)} />}
+          >
             <p>
               Tell me what is happening and what you already run. We work out together whether this
               is the right piece of work, and if you do not need the project I will say so.

@@ -13,6 +13,11 @@ export const PORTRAITS = {
 
 export type PortraitName = keyof typeof PORTRAITS;
 
+/** The portrait beside the form: the first of these the page does not show already. */
+export function askPose(...shown: readonly string[]): PortraitName {
+  return (['laptop', 'olive', 'glass'] as const).find((p) => !shown.includes(p)) ?? 'laptop';
+}
+
 /** One portrait as an image. The frame around it belongs to the caller. */
 export function Portrait({
   of,

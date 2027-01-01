@@ -112,7 +112,7 @@ export default function Insights() {
       {/* ── Closing ───────────────────────────────────────────────
           The interior pages end by naming the next step. This one used to end
           on a newsletter signup, and there is no newsletter. */}
-      <AskBand lines={['Reading about it is', 'not the same as knowing.']}>
+      <AskBand pose="olive" lines={['Reading about it is', 'not the same as knowing.']}>
         <p>
           These articles cover common problems. An audit looks at your own store and tells you which
           of them apply to it. <InlineLink href="/ecommerce-audit/">See what an audit covers</InlineLink>.

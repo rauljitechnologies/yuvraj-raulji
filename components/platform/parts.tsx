@@ -235,15 +235,17 @@ export function AskBand({
   id = 'next',
   lines,
   children,
+  pose,
 }: {
   id?: string;
   lines: readonly DisplayLine[];
   children: ReactNode;
+  pose?: PortraitName;
 }) {
   return (
     <Section id={id} labelledBy={`${id}-title`}>
       <Shell>
-        <AskForm heading={<Lines as="h2" id={`${id}-title`} lines={accentLast(lines)} />}>
+        <AskForm pose={pose} heading={<Lines as="h2" id={`${id}-title`} lines={accentLast(lines)} />}>
           {children}
         </AskForm>
       </Shell>

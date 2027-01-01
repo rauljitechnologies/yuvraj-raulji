@@ -11,6 +11,7 @@ import { Page } from '../../../components/chrome/page';
 import type { PortraitName } from '../../../components/chrome/portrait-frame';
 import { ContactButton } from '../../../components/homepage/contact-button';
 import { Btn, InlineLink, Section, Shell } from '../../../components/homepage/primitives';
+import { askPose } from '../../../components/chrome/portrait-frame';
 import { AnswerBand, AskBand, Head, ToneHero } from '../../../components/platform/parts';
 import {
   ProblemPicker,
@@ -191,7 +192,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       {/* FAQPage markup is built from this array, so all of it is in the HTML. */}
       <FaqBand about="this work" faqs={pillar.faqs} />
 
-      <AskBand lines={['Start with', 'the problem.']}>
+      <AskBand pose={askPose(look.photo)} lines={['Start with', 'the problem.']}>
         <p>
           Tell me what is happening and what you already run. We work out together whether this is
           the right piece of work, and if you do not need the project I will say so.
