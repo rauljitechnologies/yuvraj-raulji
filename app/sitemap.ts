@@ -24,9 +24,10 @@ export const dynamic = 'force-static';
 const BASE = SITE_URL;
 
 /**
- * Only articles carry `lastModified`, because only they have a real date. Every
- * other page used the build date, so each deployment told Google that all of
- * them had changed. No date is better than a wrong one.
+ * Only articles carry `lastModified` here, because only they have a written
+ * date. Every other page gets one after the build, from
+ * scripts/sitemap-dates.mjs, on the day its words change. The build date would
+ * tell Google that every page changed on every deployment.
  *
  * Six routes were missing entirely and are now listed: /work/, /experience/,
  * /expertise/ and the six pillar pages under it. They were real, rendered,

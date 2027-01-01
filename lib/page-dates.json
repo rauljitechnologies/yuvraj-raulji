@@ -1,0 +1,410 @@
+{
+  "/": {
+    "hash": "cff6c8506331b143",
+    "date": null
+  },
+  "/about/": {
+    "hash": "5e7b9bacdb77811c",
+    "date": null
+  },
+  "/agencies/": {
+    "hash": "cfd5e5b76548c6fc",
+    "date": null
+  },
+  "/ai-automation/": {
+    "hash": "ed90ecd3549d9250",
+    "date": null
+  },
+  "/ai-commerce/": {
+    "hash": "c76d5a1851ce92b7",
+    "date": null
+  },
+  "/ai-search/": {
+    "hash": "fdcd62ef84eb50bb",
+    "date": null
+  },
+  "/ai/": {
+    "hash": "2642d337bfc74c73",
+    "date": null
+  },
+  "/certifications/": {
+    "hash": "b517002145a96bbc",
+    "date": null
+  },
+  "/contact/": {
+    "hash": "a34396c99a717830",
+    "date": null
+  },
+  "/digital-transformation/": {
+    "hash": "ae8c5d586a2f3d5c",
+    "date": null
+  },
+  "/ecommerce-audit/": {
+    "hash": "9211fb38fb489c69",
+    "date": null
+  },
+  "/experience/": {
+    "hash": "cafd37da64d4fed0",
+    "date": null
+  },
+  "/expertise/": {
+    "hash": "4fa87d37dae868a2",
+    "date": null
+  },
+  "/expertise/ecommerce-consulting/": {
+    "hash": "8f47d1701a77d9de",
+    "date": null
+  },
+  "/expertise/ecommerce-management/": {
+    "hash": "6e388e64e5b30e21",
+    "date": null
+  },
+  "/expertise/website-management/": {
+    "hash": "73719df952d1dfcc",
+    "date": null
+  },
+  "/faq/": {
+    "hash": "91c1c469fac3bd5c",
+    "date": "2027-01-01"
+  },
+  "/headless-commerce/": {
+    "hash": "b3da9078fde6c40a",
+    "date": "2027-01-01"
+  },
+  "/headless-commerce/architecture/": {
+    "hash": "85d078b2d7058b2d",
+    "date": null
+  },
+  "/headless-commerce/consulting/": {
+    "hash": "7909304fcdce22a2",
+    "date": "2027-01-01"
+  },
+  "/headless-commerce/migration/": {
+    "hash": "05c8dad6a85e1da2",
+    "date": "2027-01-01"
+  },
+  "/headless-commerce/optimization/": {
+    "hash": "78628b0c7047984f",
+    "date": "2027-01-01"
+  },
+  "/hire/": {
+    "hash": "990bccce86a93f5b",
+    "date": null
+  },
+  "/how-we-work/": {
+    "hash": "f4d2ff8b3316ec1c",
+    "date": null
+  },
+  "/insights/": {
+    "hash": "2cdb1f6442349ae5",
+    "date": null
+  },
+  "/insights/ai-ecommerce-revenue-2026/": {
+    "hash": "0dc0184d8aea544a",
+    "date": null
+  },
+  "/insights/aws-magento2-server-setup/": {
+    "hash": "863ad3fd90630751",
+    "date": null
+  },
+  "/insights/cro-double-conversion/": {
+    "hash": "bcf0b33a33c06465",
+    "date": null
+  },
+  "/insights/magento2-checkout-optimization/": {
+    "hash": "7ee7851a3f6d5871",
+    "date": null
+  },
+  "/insights/magento2-pwa-studio-headless/": {
+    "hash": "fa0f700f916b9909",
+    "date": null
+  },
+  "/insights/magento2-seo-technical-audit/": {
+    "hash": "8f19eb47d9fcceba",
+    "date": null
+  },
+  "/insights/shopify-headless-nextjs-guide/": {
+    "hash": "81e9cdb62f7175e8",
+    "date": null
+  },
+  "/insights/shopify-plus-vs-magento2-2026/": {
+    "hash": "e8548e1c629b1262",
+    "date": null
+  },
+  "/magento-shopify-migration/": {
+    "hash": "9d4a53610fbbea6f",
+    "date": "2027-01-01"
+  },
+  "/magento/": {
+    "hash": "8a90282a99370220",
+    "date": "2027-01-01"
+  },
+  "/magento/consulting/": {
+    "hash": "64de5722f4aa7a38",
+    "date": null
+  },
+  "/magento/integrations/": {
+    "hash": "bc4a4688bff0246e",
+    "date": "2027-01-01"
+  },
+  "/magento/maintenance/": {
+    "hash": "b4197bc7cb431490",
+    "date": null
+  },
+  "/magento/migration/": {
+    "hash": "baaaa3ab67714f8e",
+    "date": null
+  },
+  "/magento/performance/": {
+    "hash": "0da5fe1ae644223e",
+    "date": null
+  },
+  "/magento/security/": {
+    "hash": "e1862a8219b483d0",
+    "date": null
+  },
+  "/magento/upgrade/": {
+    "hash": "bf6b095c400fdada",
+    "date": null
+  },
+  "/mixpanel/": {
+    "hash": "957a5629a2c5975b",
+    "date": "2027-01-01"
+  },
+  "/nextjs/": {
+    "hash": "ee5b360d9765d8a4",
+    "date": "2027-01-01"
+  },
+  "/pricing/": {
+    "hash": "048c4223addb3f67",
+    "date": null
+  },
+  "/privacy-policy/": {
+    "hash": "25406968761ade3f",
+    "date": null
+  },
+  "/remote-collaboration/": {
+    "hash": "277aa15b47c6ad3e",
+    "date": null
+  },
+  "/resume/": {
+    "hash": "178fe429e74c7abd",
+    "date": null
+  },
+  "/services/": {
+    "hash": "467f0082269b50ba",
+    "date": null
+  },
+  "/services/adobe-commerce-development/": {
+    "hash": "1ecc13d1ebcc1d79",
+    "date": null
+  },
+  "/services/ai-agents/": {
+    "hash": "03609c86878f69f5",
+    "date": null
+  },
+  "/services/ai-ecommerce-development/": {
+    "hash": "d195c528c823d0f9",
+    "date": null
+  },
+  "/services/analytics-tracking/": {
+    "hash": "a6b0533dd6601c33",
+    "date": null
+  },
+  "/services/api-integration/": {
+    "hash": "846bce730ed2e17f",
+    "date": null
+  },
+  "/services/conversion-rate-optimization/": {
+    "hash": "d3e2e2ed4005e9df",
+    "date": null
+  },
+  "/services/custom-module-development/": {
+    "hash": "ffe50c9405deedf9",
+    "date": null
+  },
+  "/services/ecommerce-architecture/": {
+    "hash": "b86a9c3bcabbfd5f",
+    "date": null
+  },
+  "/services/ecommerce-development/": {
+    "hash": "9eeed3b8e062fc55",
+    "date": null
+  },
+  "/services/ecommerce-maintenance/": {
+    "hash": "931870f796074fcd",
+    "date": null
+  },
+  "/services/ecommerce-migration/": {
+    "hash": "80f52e66bef46d12",
+    "date": null
+  },
+  "/services/ecommerce-seo/": {
+    "hash": "e05fe4b33b9c8d1f",
+    "date": null
+  },
+  "/services/erp-crm-integration/": {
+    "hash": "1b252d0171512329",
+    "date": null
+  },
+  "/services/full-stack-development/": {
+    "hash": "b41ab854f3f3a3a4",
+    "date": null
+  },
+  "/services/generative-ai/": {
+    "hash": "43036dd95e2a78e4",
+    "date": null
+  },
+  "/services/geo-aeo-optimization/": {
+    "hash": "f5f4e86ef91428a4",
+    "date": null
+  },
+  "/services/headless-commerce/": {
+    "hash": "e25d5b6d9402c005",
+    "date": null
+  },
+  "/services/magento-development/": {
+    "hash": "99ed2ab6aade238f",
+    "date": null
+  },
+  "/services/nextjs-development/": {
+    "hash": "6248dae3d21cfcf3",
+    "date": null
+  },
+  "/services/nodejs-development/": {
+    "hash": "147a628ef4421d38",
+    "date": null
+  },
+  "/services/performance-optimization/": {
+    "hash": "81a2be0361f90ef6",
+    "date": null
+  },
+  "/services/rag-llm-applications/": {
+    "hash": "814fc6619a1a3c79",
+    "date": null
+  },
+  "/services/search-experience-optimization/": {
+    "hash": "277afecd047f9ab0",
+    "date": null
+  },
+  "/services/shopify-development/": {
+    "hash": "1b082bbdc23e3ad5",
+    "date": "2027-01-01"
+  },
+  "/services/shopify-plus-development/": {
+    "hash": "a8603f98c72d85db",
+    "date": null
+  },
+  "/services/technical-seo/": {
+    "hash": "d069522552961d39",
+    "date": null
+  },
+  "/services/workflow-automation/": {
+    "hash": "3dfbfec30b0f9deb",
+    "date": null
+  },
+  "/shopify/": {
+    "hash": "d4456533b54219a2",
+    "date": "2027-01-01"
+  },
+  "/shopify/consulting/": {
+    "hash": "4617b39b51bc8c80",
+    "date": "2027-01-01"
+  },
+  "/shopify/integrations/": {
+    "hash": "c5ecacdfb21acfe8",
+    "date": "2027-01-01"
+  },
+  "/shopify/maintenance/": {
+    "hash": "27cba8f7899b36ed",
+    "date": null
+  },
+  "/shopify/migration/": {
+    "hash": "e8adbfc1434a5d2d",
+    "date": null
+  },
+  "/shopify/optimization/": {
+    "hash": "d71dc06fb25ff88f",
+    "date": "2027-01-01"
+  },
+  "/technology-partner/": {
+    "hash": "bfd2f9e7aa725f7e",
+    "date": null
+  },
+  "/woocommerce/": {
+    "hash": "aeae3192f85de7fc",
+    "date": "2027-01-01"
+  },
+  "/woocommerce/consulting/": {
+    "hash": "281e2e0ff881567f",
+    "date": "2027-01-01"
+  },
+  "/woocommerce/integrations/": {
+    "hash": "03aef397ea4e1e22",
+    "date": "2027-01-01"
+  },
+  "/woocommerce/maintenance/": {
+    "hash": "ce2131129698107b",
+    "date": null
+  },
+  "/woocommerce/migration/": {
+    "hash": "29d33fb98ad18ba4",
+    "date": "2027-01-01"
+  },
+  "/woocommerce/optimization/": {
+    "hash": "7c66dc5473cd1769",
+    "date": "2027-01-01"
+  },
+  "/wordpress/": {
+    "hash": "de36c8eaf259e2a4",
+    "date": "2027-01-01"
+  },
+  "/wordpress/consulting/": {
+    "hash": "37439e986d04c5b7",
+    "date": "2027-01-01"
+  },
+  "/wordpress/integrations/": {
+    "hash": "db76f3ea367a898e",
+    "date": "2027-01-01"
+  },
+  "/wordpress/maintenance/": {
+    "hash": "677317160432458d",
+    "date": null
+  },
+  "/wordpress/migration/": {
+    "hash": "9cde1a72bd993d5d",
+    "date": "2027-01-01"
+  },
+  "/wordpress/optimization/": {
+    "hash": "375ed7df0d237101",
+    "date": "2027-01-01"
+  },
+  "/work/": {
+    "hash": "03307cbcb9e2bc29",
+    "date": null
+  },
+  "/work/b2b-procurement/": {
+    "hash": "8d79b9ef522aacd5",
+    "date": null
+  },
+  "/work/fashion-d2c/": {
+    "hash": "55c9fc186e58f062",
+    "date": null
+  },
+  "/work/manufacturing/": {
+    "hash": "8e7d1ddbe0b7661a",
+    "date": null
+  },
+  "/work/marketplace/": {
+    "hash": "d86cbd67fb3178f7",
+    "date": null
+  },
+  "/work/plant-store/": {
+    "hash": "119178930f7176e3",
+    "date": null
+  },
+  "/work/sports-nutrition/": {
+    "hash": "ffdfa3859cd8b695",
+    "date": null
+  }
+}
