@@ -434,6 +434,11 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
         label: 'Architecture and platform selection, written down first',
         note: 'The options, what each costs to build and to run, and a recommendation that can be argued with.',
       },
+      {
+        href: '/woocommerce/maintenance/',
+        label: 'WooCommerce maintenance',
+        note: 'Looking after the store once the move is done.',
+      },
     ],
     finalHeadline: ['Which half of the site', 'is actually moving?'],
   },
@@ -835,6 +840,11 @@ export const WOOCOMMERCE_SERVICES: readonly PlatformService[] = [
         href: '/services/api-integration/',
         label: 'API development and integration, as its own engagement',
         note: 'What happens when the other system is down, which is the part that takes the time.',
+      },
+      {
+        href: '/woocommerce/maintenance/',
+        label: 'WooCommerce maintenance',
+        note: 'Keeping a connection working after plugin updates.',
       },
     ],
     finalHeadline: ['How many plugins', 'are syncing your data?'],

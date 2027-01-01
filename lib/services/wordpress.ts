@@ -228,6 +228,11 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
         label: 'Plugins built against the documented extension points',
         note: 'Regular updates that stay small.',
       },
+      {
+        href: '/wordpress/migration/',
+        label: 'WordPress migration',
+        note: 'If the answer is to move the site and keep its content.',
+      },
     ],
     finalHeadline: ['Rebuild, or fix', 'what is already there?'],
   },
@@ -1035,6 +1040,11 @@ export const WORDPRESS_SERVICES: readonly PlatformService[] = [
         href: '/services/ecommerce-maintenance/',
         label: 'Maintenance and support across platforms',
         note: 'The same ownership written platform-neutral, with the boundary of the retainer stated.',
+      },
+      {
+        href: '/wordpress/migration/',
+        label: 'WordPress migration',
+        note: 'When the host is the problem and the site has to move.',
       },
     ],
     finalHeadline: ['When did you last', 'restore a backup?'],

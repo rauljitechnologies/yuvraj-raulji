@@ -430,6 +430,7 @@ const graph = (nodes: unknown[]) => ({ '@context': 'https://schema.org', '@graph
 export function expertiseHubSchema(crumbs: Crumb[]) {
   return graph([
     personNode(),
+    websiteNode(),
     webPageNode({
       path: '/expertise/',
       name: 'Expertise',
@@ -474,6 +475,7 @@ export function pillarSchema(pillar: Pillar, crumbs: Crumb[]) {
   const path = pillarHref(pillar.slug);
   return graph([
     personNode(),
+    websiteNode(),
     webPageNode({
       path,
       name: pillar.label,
@@ -527,6 +529,7 @@ export function technologySchema(tech: Technology, crumbs: Crumb[]) {
   );
   return graph([
     personNode(),
+    websiteNode(),
     webPageNode({
       path,
       name: tech.label,
@@ -593,6 +596,7 @@ export function platformServiceSchema(service: PlatformService, crumbs: Crumb[])
   const parent = techHref(service.platform);
   return graph([
     personNode(),
+    websiteNode(),
     webPageNode({
       path,
       name: service.label,
@@ -746,6 +750,7 @@ export function auditSchema(
 export function hireSchema(crumbs: Crumb[]) {
   return graph([
     personNode({ full: true }),
+    websiteNode(),
     webPageNode({
       path: HIRE.path,
       name: 'Hire Yuvraj Raulji',
@@ -809,6 +814,7 @@ export function caseStudySchema(study: CaseStudy, crumbs: Crumb[]) {
   const path = `/work/${study.id}/`;
   return graph([
     personNode(),
+    websiteNode(),
     webPageNode({
       path,
       name: study.name,
@@ -845,6 +851,7 @@ export function caseStudySchema(study: CaseStudy, crumbs: Crumb[]) {
 export function experienceSchema(crumbs: Crumb[]) {
   return graph([
     personNode({ full: true }),
+    websiteNode(),
     webPageNode({
       path: '/experience/',
       name: 'Experience',
@@ -1210,6 +1217,7 @@ export function servicePageSchema(service: ServicePage, crumbs: Crumb[]) {
 export function contactSchema(crumbs: Crumb[]) {
   return graph([
     personNode(),
+    websiteNode(),
     serviceNode(),
     webPageNode({
       path: '/contact/',
@@ -1254,6 +1262,7 @@ export function articleSchema({
 
   return graph([
     personNode(),
+    websiteNode(),
     breadcrumbNode(crumbs),
     {
       '@type': 'BlogPosting',
@@ -1283,6 +1292,7 @@ export function blogHubSchema(crumbs: Crumb[]) {
   const posts = Object.entries(POSTS);
   return graph([
     personNode(),
+    websiteNode(),
     webPageNode({
       path: '/insights/',
       name: 'Insights',

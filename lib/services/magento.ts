@@ -422,6 +422,11 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
         label: 'Magento 2 development, for the build that follows the move',
         note: 'The work that starts the day after the catalogue lands.',
       },
+      {
+        href: '/services/ecommerce-migration/',
+        label: 'eCommerce migration, on any platform',
+        note: 'The same work when Magento is not the only option.',
+      },
     ],
     finalHeadline: ['Planning a move', 'onto Magento?'],
   },

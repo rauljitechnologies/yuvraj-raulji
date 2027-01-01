@@ -18,7 +18,7 @@ const crumbs: Crumb[] = [
   { name: 'How we work', href: '/how-we-work/' },
 ];
 
-const title = 'How We Work | Yuvraj Raulji';
+const title = 'How We Work: Engagement Models | Yuvraj Raulji';
 
 export const metadata: Metadata = {
   title,

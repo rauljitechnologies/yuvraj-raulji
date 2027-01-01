@@ -429,6 +429,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         label: 'How a build like this is scoped and priced',
         note: 'Fixed scope, retainer or hourly, and which one fits work with a defined end.',
       },
+      {
+        href: '/services/ecommerce-development/',
+        label: 'eCommerce development, if the platform is not chosen yet',
+        note: 'How to choose the platform before the build starts.',
+      },
     ],
 
     finalHeadline: ['Magento project', 'that needs doing properly?'],
@@ -603,6 +608,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         href: '/pricing/',
         label: 'How a build like this is scoped and priced',
         note: 'A written scope and a figure before anything is committed to.',
+      },
+      {
+        href: '/services/ecommerce-development/',
+        label: 'eCommerce development, if the platform is not chosen yet',
+        note: 'How to choose the platform before the build starts.',
       },
     ],
 
@@ -952,6 +962,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         href: '/insights/magento2-pwa-studio-headless/',
         label: 'The Magento and PWA Studio route, written out',
         note: 'What Venia gives you, and what you end up replacing anyway.',
+      },
+      {
+        href: '/headless-commerce/migration/',
+        label: 'Headless migration, one template at a time',
+        note: 'When a live store moves to a new storefront.',
       },
     ],
 
@@ -1872,6 +1887,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         label: 'Website management for several sites',
         note: 'The pillar above this page: owning the estate instead of patching it.',
       },
+      {
+        href: '/woocommerce/maintenance/',
+        label: 'WooCommerce maintenance',
+        note: 'Plugin updates, tested on a copy first.',
+      },
     ],
 
     finalHeadline: ['Platform nobody', 'is looking after?'],
@@ -2584,6 +2604,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         href: '/services/api-integration/',
         label: 'The APIs the application renders from',
         note: 'What happens when something fails.',
+      },
+      {
+        href: '/headless-commerce/migration/',
+        label: 'Moving a live store to a headless storefront',
+        note: 'How the change is made in parts, with a way back.',
       },
     ],
 

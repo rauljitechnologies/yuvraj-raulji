@@ -223,6 +223,11 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
         label: 'Headless commerce development, once the case is made',
         note: 'The build itself, including the four conditions that justify one.',
       },
+      {
+        href: '/headless-commerce/migration/',
+        label: 'Headless migration',
+        note: 'What the move looks like once the decision is made.',
+      },
     ],
     finalHeadline: ['Is headless solving', 'your bottleneck?'],
   },
@@ -429,6 +434,11 @@ export const HEADLESS_SERVICES: readonly PlatformService[] = [
         href: '/services/ecommerce-architecture/',
         label: 'Architecture as its own engagement, deliverable included',
         note: 'A written plan: options, running costs and what can fail.',
+      },
+      {
+        href: '/headless-commerce/migration/',
+        label: 'Headless migration',
+        note: 'How a live store reaches this architecture.',
       },
     ],
     finalHeadline: ['What renders where,', 'and when?'],

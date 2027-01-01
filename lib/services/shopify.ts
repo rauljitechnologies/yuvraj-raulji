@@ -217,6 +217,11 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
         label: 'Shopify Plus, if the question is whether the tier is worth it',
         note: 'What Plus actually unlocks: checkout extensibility, Functions and advanced B2B.',
       },
+      {
+        href: '/insights/magento-to-shopify-migration-cost/',
+        label: 'What a Magento to Shopify move costs',
+        note: 'The parts you pay for, and what changes the price.',
+      },
     ],
     finalHeadline: ['What is Shopify actually', 'costing you?'],
   },
@@ -423,6 +428,16 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
         href: '/services/shopify-development/',
         label: 'Shopify development, for what gets built after the move',
         note: 'The theme, the apps and the integrations the migrated store has to run on.',
+      },
+      {
+        href: '/services/ecommerce-migration/',
+        label: 'eCommerce migration, on any platform',
+        note: 'The same work when Shopify is not the only option.',
+      },
+      {
+        href: '/insights/magento-to-shopify-migration-cost/',
+        label: 'What a Magento to Shopify move costs',
+        note: 'The parts you pay for, and what changes the price.',
       },
     ],
     finalHeadline: ['Planning a move', 'onto Shopify?'],

@@ -75,6 +75,8 @@ function ClientWall() {
               className="mh-wall-photo"
               src={`/assets/home/wall/${c.slug}.webp`}
               alt=""
+              width={c.wide ? 680 : 400}
+              height={c.wide ? 333 : 362}
               loading="lazy"
               decoding="async"
             />

@@ -14,7 +14,7 @@ const crumbs: Crumb[] = [
   { name: 'AI & automation', href: '/ai/' },
 ];
 
-const title = 'AI & Automation | Yuvraj Raulji';
+const title = 'Practical AI and Automation Services | Yuvraj Raulji';
 
 export const metadata: Metadata = {
   title,
