@@ -4,8 +4,8 @@
  * The owner asked for the photograph in January 2027, in place of a "YR"
  * monogram. Three portraits were compared at 16, 32 and 48 pixels on a light
  * and a dark tab. The black polo on a cream wall was the clearest: the whole
- * face fits, and the pale ground separates it from either tab colour. At 16
- * pixels no photograph shows much detail, so the crop is close to the face.
+ * head fits, and the pale ground separates it from either tab colour. The
+ * owner found a close crop of the face too big, so the collar shows too.
  *
  *   app/favicon.ico              16, 32 and 48, round
  *   app/icon.png                 192, round
@@ -32,7 +32,7 @@ def crop(x, y, size, px):
     return photo.crop((x, y, x + size, y + size)).resize((px, px), Image.LANCZOS)
 
 def round_icon(px):
-    big = crop(374, 62, 452, px * 4).convert('RGBA')
+    big = crop(300, 20, 600, px * 4).convert('RGBA')
     mask = Image.new('L', big.size, 0)
     ImageDraw.Draw(mask).ellipse((0, 0, px * 4 - 1, px * 4 - 1), fill=255)
     big.putalpha(mask)
@@ -43,7 +43,7 @@ def small(image, path):
 
 round_icon(48).save('app/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)], append_images=[round_icon(16), round_icon(32)])
 small(round_icon(192), 'app/icon.png')
-small(crop(340, 40, 520, 180), 'app/apple-icon.png')
+small(crop(290, 10, 620, 180), 'app/apple-icon.png')
 small(crop(250, 10, 700, 512), 'public/assets/icon-512.png')
 `;
 
