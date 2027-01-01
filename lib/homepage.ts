@@ -493,7 +493,7 @@ export const FAQS: readonly QaBlock[] = [
   {
     no: '02',
     q: 'How much does a project cost?',
-    a: 'For international clients, hourly work starts at US$15 for Magento and Shopify, US$20 for Next.js, React and Node.js, and US$30 for generative AI. In India, monthly work starts at ₹1.70 lakh a month, for at least six months. A basic online store starts at ₹1.70 lakh. You get a written quote before anything starts.',
+    a: 'Hourly work starts at US$15 for Magento and Shopify, US$20 for Next.js, React and Node.js, and US$30 for generative AI. Monthly work starts at US$1,850 (₹1.70 lakh in India), for at least six months. A basic online store starts at the same price. You get a written quote before anything starts.',
     link: { href: '/pricing/', text: 'See all prices' },
   },
   {

@@ -1054,12 +1054,19 @@ export function pricingSchema(crumbs: Crumb[]) {
           ...PRICING.hourly.tiers,
           ...PRICING.monthly.tiers,
           ...PRICING.projects.tiers,
-        ].map((t) => ({
+        ]
+          /* One offer in dollars, and a second in rupees for India. */
+          .flatMap((t) => [
+            { ...t, region: null as string | null, currency: 'USD' as 'USD' | 'INR' },
+            ...(t.india
+              ? [{ ...t, amount: t.india.amount, region: 'India', currency: 'INR' as const }]
+              : []),
+          ])
+          .map((t) => ({
           '@type': 'Offer',
           priceCurrency: t.currency,
-          /* Rupee prices are for clients in India only, as the page says. */
-          ...(t.currency === 'INR'
-            ? { eligibleRegion: { '@type': 'Country', name: 'India' } }
+          ...(t.region
+            ? { eligibleRegion: { '@type': 'Country', name: t.region } }
             : {}),
           priceSpecification: t.from
             ? {

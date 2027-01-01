@@ -135,6 +135,12 @@ function TierCard({ tier, photo }: { tier: Tier; photo?: PhotoName }) {
         )}
       </p>
 
+      {tier.india ? (
+        <p className="m-0 mt-tight font-manrope text-[16px] leading-[1.5] text-ink-secondary">
+          In India: {tier.india.display}
+        </p>
+      ) : null}
+
       {tier.note ? (
         <p className="m-0 mt-tight font-mono text-eyebrow uppercase tracking-[0.12em] text-ink-faint">
           {tier.note}
@@ -213,8 +219,8 @@ export default function Pricing() {
       <FactRow
         rows={[
           ['Hourly from', `${PRICING.hourly.tiers[0].display} / hr`],
-          ['Monthly, India', PRICING.monthly.tiers[0].display],
-          ['Project, India', `From ${PRICING.projects.tiers[0].display}`],
+          ['Monthly from', PRICING.monthly.tiers[0].display],
+          ['Online store', `From ${PRICING.projects.tiers[0].display}`],
           ['Monthly minimum', '6 months'],
           ['First conversation', 'Free'],
         ]}

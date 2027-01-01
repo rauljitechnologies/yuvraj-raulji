@@ -26,21 +26,13 @@
  * generative AI) ARE a ladder, and that is honest, because they price
  * different skills rather than different service levels.
  *
- * ── One currency, converted once ──────────────────────────────────────────
+ * ── One price, in two currencies ──────────────────────────────────────────
  *
- * Every figure is USD. The hourly rates were supplied that way; the monthly
- * and project figures were supplied in INR and converted at ₹92.4 to the
- * dollar, the mid-market rate in mid-December 2026, then rounded up to the
- * nearest fifty. The brief for the rounding was to keep the rupee value
- * rather than to land on clean dollar figures, so ₹1,70,000 is $1,850 and
- * not $2,000: what he earns per engagement is unchanged, and the price does
- * not quietly rise in translation.
- *
- * `amount` and `currency` are what the schema emits, so a crawler is never
- * left to infer the currency from a glyph. The `'INR'` arm of the union
- * stays: the rupee figures are what these were agreed in, and a rate that
- * moves far enough is a reason to restate them, not to re-derive which
- * currency this file is allowed to express.
+ * In January 2027 Yuvraj asked for clients outside India to pay the same as
+ * clients in India. The monthly and project figures were agreed in rupees.
+ * The dollar figures are those amounts at ₹92.4 to the dollar, the rate in
+ * mid-December 2026, rounded to about fifty dollars. Dollars lead, because
+ * most clients are outside India, and the rupee price stands below.
  *
  * ── The rate will move, and these numbers will not ────────────────────────
  *
@@ -67,7 +59,9 @@ export interface Tier {
   display: string;
   unit: string;
   amount: number;
-  currency: 'USD' | 'INR';
+  currency: 'USD';
+  /** The same price in rupees, for clients in India. */
+  india?: { display: string; amount: number };
   period: 'HOUR' | 'MONTH' | 'PROJECT';
   from?: boolean;
   /** The sentence under the price, where the tier needs one. */
@@ -89,7 +83,7 @@ export const PRICING = {
 
   title: 'Pricing & Engagement Models | Yuvraj Raulji',
   description:
-    'Hourly development from US$15. In India, monthly work and complete online stores start at ₹1.70 lakh. Magento, Shopify, Next.js and AI.',
+    'Hourly work from US$15. Monthly work and complete online stores from US$1,850, or ₹1.70 lakh in India. Magento, Shopify, Next.js and AI.',
 
   primaryKeyword: 'ecommerce development engagement models',
   secondaryKeywords: [
@@ -177,24 +171,26 @@ export const PRICING = {
     label: 'Dedicated monthly development',
     heading: ['Work with me', 'every month.'],
     body:
-      'For steady development over a longer period, with a plan for each week. These prices are for clients in India. If you are outside India, or need monthly AI work, ask me for a quote.',
+      'For steady development over a longer period, with a plan for each week. The price is the same in every country. For monthly AI work, ask me for a quote.',
     tiers: [
       {
         name: 'Magento & Shopify Development',
-        display: '₹1.70 lakh',
+        display: 'US$1,850',
         unit: 'per month',
-        amount: 170000,
-        currency: 'INR',
+        amount: 1850,
+        currency: 'USD',
+        india: { display: '₹1.70 lakh', amount: 170000 },
         period: 'MONTH',
         note: 'Minimum commitment: 6 months',
         stack: ['Magento 2', 'Adobe Commerce', 'Shopify', 'Shopify Plus', 'WooCommerce'],
       },
       {
         name: 'Modern Web Development',
-        display: '₹2 lakh',
+        display: 'US$2,150',
         unit: 'per month',
-        amount: 200000,
-        currency: 'INR',
+        amount: 2150,
+        currency: 'USD',
+        india: { display: '₹2 lakh', amount: 200000 },
         period: 'MONTH',
         note: 'Minimum commitment: 6 months',
         stack: ['Next.js', 'React.js', 'Node.js', 'Custom web applications'],
@@ -226,14 +222,15 @@ export const PRICING = {
     label: 'Complete eCommerce website development',
     heading: ['A complete', 'online store.'],
     body:
-      'Four starting points, from a first store to a large custom platform. These are starting prices for clients in India. If you are outside India, ask me for a quote.',
+      'Four starting points, from a first store to a large custom platform. These are starting prices, and they are the same in every country.',
     tiers: [
       {
         name: 'Basic eCommerce Website',
-        display: '₹1.70 lakh',
+        display: 'US$1,850',
         unit: 'starting at',
-        amount: 170000,
-        currency: 'INR',
+        amount: 1850,
+        currency: 'USD',
+        india: { display: '₹1.70 lakh', amount: 170000 },
         period: 'PROJECT',
         from: true,
         blurb:
@@ -242,10 +239,11 @@ export const PRICING = {
       },
       {
         name: 'Mid-Level eCommerce Website',
-        display: '₹3 lakh',
+        display: 'US$3,250',
         unit: 'starting at',
-        amount: 300000,
-        currency: 'INR',
+        amount: 3250,
+        currency: 'USD',
+        india: { display: '₹3 lakh', amount: 300000 },
         period: 'PROJECT',
         from: true,
         blurb:
@@ -254,10 +252,11 @@ export const PRICING = {
       },
       {
         name: 'Advanced eCommerce Website',
-        display: '₹7 lakh',
+        display: 'US$7,600',
         unit: 'starting at',
-        amount: 700000,
-        currency: 'INR',
+        amount: 7600,
+        currency: 'USD',
+        india: { display: '₹7 lakh', amount: 700000 },
         period: 'PROJECT',
         from: true,
         blurb:
@@ -266,10 +265,11 @@ export const PRICING = {
       },
       {
         name: 'Enterprise & Fully Customized Development',
-        display: '₹15 lakh',
+        display: 'US$16,250',
         unit: 'starting at',
-        amount: 1500000,
-        currency: 'INR',
+        amount: 16250,
+        currency: 'USD',
+        india: { display: '₹15 lakh', amount: 1500000 },
         period: 'PROJECT',
         from: true,
         blurb:
@@ -319,7 +319,7 @@ export const PRICING = {
     },
     {
       q: 'Do you offer long-term development contracts?',
-      a: 'Yes. In India, Magento, Shopify and WooCommerce work is ₹1.70 lakh per month, and Next.js, React and Node.js work is ₹2 lakh per month. The minimum is six months. For clients outside India, I send a quote.',
+      a: 'Yes. Magento, Shopify and WooCommerce work is US$1,850 per month (₹1.70 lakh in India). Next.js, React and Node.js work is US$2,150 per month (₹2 lakh in India). The minimum is six months.',
     },
     {
       q: 'Do you work with international clients?',

@@ -632,7 +632,7 @@ const SHOPIFY: Technology = {
   faqs: [
     {
       q: 'How much does a Shopify Plus consultant cost?',
-      a: `The cost depends on scope and experience. My Shopify and Shopify Plus work starts at ${PRICING.hourly.tiers[0].display} an hour for international clients. In India, monthly work starts at ${PRICING.monthly.tiers[0].display}, with a six-month minimum. Shopify’s own platform fee is separate. Larger projects are quoted after a free first call.`,
+      a: `The cost depends on scope and experience. My Shopify and Shopify Plus work starts at ${PRICING.hourly.tiers[0].display} an hour. Monthly work starts at ${PRICING.monthly.tiers[0].display}, with a six-month minimum. Shopify’s own platform fee is separate. Larger projects are quoted after a free first call.`,
     },
     {
       q: 'When should I migrate from Magento to Shopify?',
