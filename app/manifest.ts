@@ -57,12 +57,11 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: '#101113',
     theme_color: '#101113',
     icons: [
-      /* `maskable` as well as `any`: Android crops an icon to whatever
-         shape the launcher uses, and an icon not declared maskable gets
-         shrunk inside a white circle instead. The monogram sits well
-         inside the safe area, so one file serves both purposes. */
-      { src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-      { src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      /* Made by scripts/icons.mjs. Android cuts the maskable one to its own
+         shape, so that file has more room round the head. */
+      { src: '/icon.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       { src: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
     ],
   };
