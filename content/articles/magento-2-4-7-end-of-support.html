@@ -1,0 +1,58 @@
+<h2>What happens on 31 May 2027?</h2>
+<p>Adobe ends standard support for Magento 2.4.7 on that day. Your store will not stop working. It will stop getting the regular fixes, so each new security problem stays open for longer, or for good.</p>
+<p>These are the dates in <a href="https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy" rel="noopener">Adobe’s support policy</a>:</p>
+<table>
+  <thead><tr><th scope="col">Version</th><th scope="col">Standard support ends</th><th scope="col">What to do</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">2.4.6</th><td data-label="Standard support ends">11 August 2026, already over</td><td data-label="What to do">Start now</td></tr>
+    <tr><th scope="row">2.4.7</th><td data-label="Standard support ends">31 May 2027</td><td data-label="What to do">Plan now, and finish by April</td></tr>
+    <tr><th scope="row">2.4.8</th><td data-label="Standard support ends">31 May 2028</td><td data-label="What to do">Install patches, plan for next year</td></tr>
+    <tr><th scope="row">2.4.9</th><td data-label="Standard support ends">31 May 2029</td><td data-label="What to do">Install patches</td></tr>
+  </tbody>
+</table>
+<h3>Adobe Commerce customers</h3>
+<p>Adobe lists extended support for 2.4.7 until 31 May 2028. Ask Adobe what your contract includes. Stores on Adobe’s cloud also have <a href="https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/security-enforcement-policy" rel="noopener">separate deadlines</a>, and Adobe says it can suspend a store that misses them.</p>
+<h3>Magento Open Source stores</h3>
+<p>Do not count on extra time. Adobe says its separate security patches are only for Adobe Commerce customers. For you, a newer version is the safe answer.</p>
+<h2>Should you go to 2.4.8 or 2.4.9?</h2>
+<p>Go to 2.4.9 if your extensions support it, because it gives you one more year before the next upgrade. Choose 2.4.8 if an extension you depend on is not ready.</p>
+<p>Agencies disagree on whether you can move from 2.4.7 to 2.4.9 in one step. <a href="https://experienceleague.adobe.com/en/docs/commerce-operations/upgrade-guide/implementation/perform-upgrade" rel="noopener">Adobe’s upgrade steps</a> do not ask for a stop at 2.4.8. Try it on a copy of your store, and the copy will tell you.</p>
+<h2>Check your server first</h2>
+<p>The new version may need newer software than your host runs today. These are the versions Adobe lists for the latest patches:</p>
+<table>
+  <thead><tr><th scope="col">Software</th><th scope="col">2.4.7</th><th scope="col">2.4.8</th><th scope="col">2.4.9</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">PHP</th><td data-label="2.4.7">8.2 or 8.3</td><td data-label="2.4.8">8.3 or 8.4</td><td data-label="2.4.9">8.5</td></tr>
+    <tr><th scope="row">MariaDB</th><td data-label="2.4.7">10.11 or 11.8</td><td data-label="2.4.8">11.4 or 11.8</td><td data-label="2.4.9">12.3</td></tr>
+    <tr><th scope="row">Valkey (cache)</th><td data-label="2.4.7">8.1</td><td data-label="2.4.8">8.1</td><td data-label="2.4.9">9</td></tr>
+  </tbody>
+</table>
+<p>If you use MySQL, both newer versions need 8.4, and both need OpenSearch 3. Check Adobe’s <a href="https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements" rel="noopener">system requirements</a> again before you start, because they change with each patch. For hosting on Amazon, see the <a href="/insights/aws-magento2-server-setup/">AWS guide for Magento 2</a>.</p>
+<h2>What usually breaks</h2>
+<ul>
+  <li><strong>Extensions:</strong> some will have no version for 2.4.9. Find a replacement, or remove them.</li>
+  <li><strong>Custom modules:</strong> 2.4.9 uses a newer version of Symfony, one of the libraries Magento is built on. Code that extends it needs changes.</li>
+  <li><strong>Apps and headless storefronts:</strong> some GraphQL requests for orders and addresses changed, so test them against the new version.</li>
+  <li><strong>Checkout:</strong> payment and delivery extensions meet here. Test it more than anything else. The <a href="/insights/magento2-checkout-optimization/">checkout guide</a> lists what to look at.</li>
+</ul>
+<h2>A plan from January to May</h2>
+<h3>January: make the list</h3>
+<p>Write down every extension, custom module and manual patch. Ask each extension company for its 2.4.9 version. Remove what nobody uses.</p>
+<h3>February: upgrade a copy</h3>
+<p>Run the whole upgrade on a full copy of your store, with real products and orders. Fix what breaks, and write down each step.</p>
+<h3>March: test</h3>
+<p>Place real test orders with every payment method. Check prices, tax, delivery, refunds, emails and the connections to your other systems. Check the <a href="/insights/magento2-seo-technical-audit/">SEO basics</a> too, such as page addresses and sitemaps.</p>
+<h3>April: go live</h3>
+<p>Choose a quiet day. Back up the database and files, and write down how to go back before you begin. This leaves May free for anything you missed.</p>
+<h2>If you cannot finish by May</h2>
+<ul>
+  <li>Install the latest 2.4.7 patch now, and each new one until the end</li>
+  <li>Turn on two-factor sign-in for every admin user, and remove old accounts</li>
+  <li>Limit who can reach the admin page</li>
+  <li>Use a web application firewall in front of the store</li>
+  <li>Set a new date, and keep it</li>
+</ul>
+<p>These steps lower the risk. They do not replace an upgrade. The page on <a href="/magento/security/">Magento security</a> explains each of them.</p>
+<h2>Is this the time to leave Magento?</h2>
+<p>It can be. If the upgrade costs close to what a move would cost, and you no longer use what makes Magento special, compare both. See <a href="/insights/magento-to-shopify-migration-cost/">what a move to Shopify costs</a>. Do not start a move in April to avoid an upgrade in May, because a move takes longer.</p>
+<p>If you want help, I do <a href="/magento/upgrade/">Magento upgrades</a> myself. I list your extensions and custom code first, and then you get a written scope and price.</p>

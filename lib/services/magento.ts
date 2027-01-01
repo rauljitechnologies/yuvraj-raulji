@@ -461,6 +461,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
       answer:
         'A Magento 2 upgrade moves a store to a newer version. Changing the core version is usually straightforward. The time goes into extensions, custom code that changed core behaviour, and testing checkout and pricing. The whole upgrade should be rehearsed on a copy first. Moving from Magento 1 to Magento 2 is also called an upgrade, but in practice it is a rebuild.',
       bestFor: [
+        'Magento 2.4.7 stores, before support ends on 31 May 2027',
         'A platform two or more minor versions behind',
         'Security patches that cannot be applied cleanly',
         'A PHP version approaching end of life',
@@ -581,6 +582,10 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
         a: 'Often, yes. Testing is the expensive part, and skipping versions means doing it once. It depends on whether your extensions and PHP version are compatible, which we check first.',
       },
       {
+        q: 'When does support for Magento 2.4.7 end?',
+        a: 'Adobe ends standard support for 2.4.7 on 31 May 2027. For 2.4.8 the date is 31 May 2028, and for 2.4.9 it is 31 May 2029. Start early in the year, because most of the time goes into extensions and testing.',
+      },
+      {
         q: 'How often should Magento be upgraded?',
         a: 'Apply security patches when they are released, and plan version upgrades on a regular schedule. Stores that upgrade regularly find each one small.',
       },
@@ -592,7 +597,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     cases: ['marketplace'],
     casesNote: 'A multi-store Magento 2 catalogue, where extensions have a big effect on the cost of an upgrade.',
-    posts: ['aws-magento2-server-setup', 'magento2-pwa-studio-headless'],
+    posts: ['magento-2-4-7-end-of-support', 'aws-magento2-server-setup'],
 
     related: [
       {

@@ -85,7 +85,8 @@ export function Story() {
           </div>
         </div>
 
-        <ul className="hp-years">
+        {/* It scrolls sideways on a phone, so a keyboard has to reach it. */}
+        <ul className="hp-years" tabIndex={0} aria-label="My career, year by year">
           {YEARS.map((y) => (
             <li key={y.year}>
               <Photo name={y.photo} sizes="(max-width: 700px) 78vw, 340px" />

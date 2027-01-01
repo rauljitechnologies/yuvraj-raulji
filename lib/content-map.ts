@@ -297,6 +297,7 @@ const POST_KEYWORDS: Record<string, string[]> = {
   'magento2-seo-technical-audit': ['magento 2 seo audit', 'magento technical seo', 'magento crawl budget'],
   'ai-ecommerce-revenue-2026': ['ai ecommerce use cases', 'ai product recommendations', 'ai catalogue content'],
   'magento2-checkout-optimization': ['magento 2 checkout optimization', 'magento cart abandonment', 'one page checkout'],
+  'magento-2-4-7-end-of-support': ['magento 2.4.7 end of support', 'magento 2.4.9 upgrade', 'magento support dates'],
   'magento-to-shopify-migration-cost': ['magento to shopify migration cost', 'shopify migration cost', 'cost to migrate magento to shopify'],
   'shopify-plus-vs-magento2-2026': ['shopify plus vs magento 2', 'magento or shopify', 'enterprise platform comparison'],
   'aws-magento2-server-setup': ['magento 2 aws hosting', 'magento server setup', 'magento varnish redis'],

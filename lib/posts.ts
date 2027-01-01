@@ -1,4 +1,4 @@
-// Auto-generated from blog data. Nine posts, which is what POSTS below holds
+// Auto-generated from blog data. Ten posts, which is what POSTS below holds
 // and what /insights/ and the sitemap render. The count previously read 22, a
 // figure left over from an earlier data set and true of nothing in this repo.
 
@@ -58,6 +58,17 @@ export const POSTS: Record<string, Post> = {
     "ogImg": "/assets/blog/magento2-checkout-optimization.jpg",
     "title": "Magento 2 Checkout Optimization: A Practical Guide",
     "excerpt": "Six steps to a simpler Magento 2 checkout: layout, guest checkout, address, payment, reassurance and forms for phones."
+  },
+  "magento-2-4-7-end-of-support": {
+    "seoTitle": "Magento 2.4.7 End of Support: 31 May 2027",
+    "cat": "Magento 2",
+    "filter": "magento-2",
+    "date": "01 Jan 2027",
+    "readTime": "3 min read",
+    "img": "/assets/blog/magento-2-4-7-end-of-support.webp",
+    "ogImg": "/assets/blog/magento-2-4-7-end-of-support.jpg",
+    "title": "Magento 2.4.7 End of Support: What to Do Before 31 May 2027",
+    "excerpt": "Standard support for Magento 2.4.7 ends on 31 May 2027. Which version to choose, what your server needs, what breaks, and a plan from January to May."
   },
   "magento-to-shopify-migration-cost": {
     "seoTitle": "Magento to Shopify Migration Cost in 2027",

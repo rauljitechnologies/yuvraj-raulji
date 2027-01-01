@@ -49,6 +49,19 @@ export const ARTICLE_EXTRAS: Record<string, ArticleExtras> = {
     ],
     next: ['cro-double-conversion', 'aws-magento2-server-setup', 'magento2-seo-technical-audit'],
   },
+  'magento-2-4-7-end-of-support': {
+    short: [
+      'Standard support for 2.4.7 ends on 31 May 2027. The store keeps working, but regular fixes stop.',
+      'Move to 2.4.9 if your extensions support it. It has standard support until 31 May 2029.',
+      'Upgrade a copy first, and go live in April so that May is free for problems.',
+    ],
+    services: [
+      { href: '/magento/upgrade/', label: 'Magento upgrade' },
+      { href: '/magento/security/', label: 'Magento security' },
+      { href: '/magento/maintenance/', label: 'Magento maintenance' },
+    ],
+    next: ['aws-magento2-server-setup', 'magento-to-shopify-migration-cost', 'magento2-checkout-optimization'],
+  },
   'magento-to-shopify-migration-cost': {
     short: [
       'Published ranges start at about $5,000 for a small store. Large B2B stores can pass $100,000.',

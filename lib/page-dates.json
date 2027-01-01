@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "abfde0795167878a",
+    "hash": "5ffa5e123cdf77bf",
     "date": "2027-01-01"
   },
   "/about/": {
@@ -96,7 +96,7 @@
     "date": null
   },
   "/insights/": {
-    "hash": "c698edb0163ea81f",
+    "hash": "2c5cc3b6b1b00dd1",
     "date": "2027-01-01"
   },
   "/insights/ai-ecommerce-revenue-2026/": {
@@ -104,11 +104,15 @@
     "date": "2027-01-01"
   },
   "/insights/aws-magento2-server-setup/": {
-    "hash": "42249bf56d81e3ca",
+    "hash": "75d1ea4209fbcd2c",
     "date": "2027-01-01"
   },
   "/insights/cro-double-conversion/": {
     "hash": "749ba3381ee0246d",
+    "date": "2027-01-01"
+  },
+  "/insights/magento-2-4-7-end-of-support/": {
+    "hash": "b6df683ce8871515",
     "date": "2027-01-01"
   },
   "/insights/magento-to-shopify-migration-cost/": {
@@ -132,7 +136,7 @@
     "date": "2027-01-01"
   },
   "/insights/shopify-plus-vs-magento2-2026/": {
-    "hash": "a8478c23946bc926",
+    "hash": "0f6df5cb5378e494",
     "date": "2027-01-01"
   },
   "/magento-shopify-migration/": {
@@ -140,7 +144,7 @@
     "date": "2027-01-01"
   },
   "/magento/": {
-    "hash": "58ae6445e521dc4e",
+    "hash": "12839bdb143c0464",
     "date": "2027-01-01"
   },
   "/magento/consulting/": {
@@ -168,7 +172,7 @@
     "date": "2027-01-01"
   },
   "/magento/upgrade/": {
-    "hash": "b6ce8860d5808337",
+    "hash": "e430d01d93bf0665",
     "date": "2027-01-01"
   },
   "/mixpanel/": {

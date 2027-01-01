@@ -26,6 +26,7 @@ const TONES: Record<string, string> = {
   'magento2-seo-technical-audit': 'bronze',
   'shopify-headless-nextjs-guide': 'green',
   'magento-to-shopify-migration-cost': 'blue',
+  'magento-2-4-7-end-of-support': 'graphite',
   'shopify-plus-vs-magento2-2026': 'cocoa',
 };
 
