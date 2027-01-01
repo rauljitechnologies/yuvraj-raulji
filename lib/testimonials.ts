@@ -1,30 +1,31 @@
 /**
- * Testimonials and the booking link. Both are waiting on something real: the
- * testimonials on written client approval, the link on a booking account.
+ * Client reviews and the booking link. Both are waiting on something real: the
+ * reviews on clients, the link on a booking account.
  */
 
 export type Testimonial = {
   id: string;
-  /** Empty while `placeholder` is true. */
+  /** What the client wrote. Spelling may be fixed and text cut, never the meaning. */
   quote: string;
+  /** The client's answer to "What changed after the work?", when there is one. */
+  result?: string;
+  /** Exactly as the client chose to be shown: a name, or only a role. */
   name: string;
-  role: string;
-  /**
-   * True until a real, attributable quote replaces it. The section renders a
-   * visible TODO while any card is still a placeholder, so an unfinished
-   * testimonial wall cannot quietly read as a finished one.
-   */
-  placeholder: boolean;
+  /** Role and company, as far as the client agreed to show them. */
+  role?: string;
+  /** The date of the permission, from the Reviews tab of the lead sheet. Not shown. */
+  approvedOn: string;
 };
 
 /**
- * Empty until a client approves a quote in writing.
+ * Empty until a client sends a review through /review/ and agrees to it.
  *
  * Three quotes stood here without documented approval and were taken down on
- * the owner's instruction in December 2026. They are in the git history. Add
- * one back only when the client has approved the exact words and how they are
- * named, and never use "Technology Partner" as a client's role: it is the
- * owner's own title. The Reviews section renders nothing while this is empty.
+ * the owner's instruction in December 2026. They are in the git history. Never
+ * write a review for a client, and never use "Technology Partner" as a
+ * client's role: it is the owner's own title. Put the strongest one first,
+ * because it gets the large card. The homepage section shows nothing while
+ * this is empty.
  */
 export const TESTIMONIALS: readonly Testimonial[] = [];
 

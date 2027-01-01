@@ -258,6 +258,118 @@
   font-size: 28px;
 }
 
+/* ── Client reviews ─────────────────────────────────────────── */
+.hp-reviews {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-reviews figure {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding: clamp(26px, 3vw, 40px);
+  border-radius: 28px;
+  background: #f3f0eb;
+  color: #101113;
+}
+
+.hp-reviews svg {
+  flex: none;
+  color: #b81f2c;
+}
+
+.hp-reviews blockquote {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 14px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.hp-reviews blockquote p {
+  margin: 0;
+}
+
+.hp-reviews figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid rgb(16 17 19 / 14%);
+  color: #55565c;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.hp-reviews i {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #d92d3a;
+  color: #ffffff;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.hp-reviews b {
+  display: block;
+  color: #101113;
+  font-weight: 600;
+}
+
+/* The first review, large and dark. With only two, both stay the same size. */
+.hp-reviews:not([data-pair]) > li:first-child figure {
+  gap: 28px;
+  padding: clamp(28px, 5vw, 72px);
+  background: radial-gradient(70% 120% at 100% 0%, #5a1620, transparent 70%), #101113;
+  color: #f3f0eb;
+}
+
+.hp-reviews:not([data-pair]) > li:first-child svg {
+  color: #ff6b76;
+}
+
+.hp-reviews:not([data-pair]) > li:first-child b {
+  color: #ffffff;
+}
+
+.hp-reviews:not([data-pair]) > li:first-child blockquote {
+  max-width: 34em;
+  font-size: clamp(21px, 2.3vw, 32px);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+.hp-reviews:not([data-pair]) > li:first-child figcaption {
+  border-color: rgb(243 240 235 / 18%);
+  color: #c9c9d1;
+}
+
+@media (width >= 768px) {
+  .hp-reviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hp-reviews:not([data-pair]) > li:first-child,
+  /* An even total leaves one card alone in the last row, so it takes the row. */
+  .hp-reviews:not([data-pair]) > li:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ── Four photo tabs over the services ──────────────────────── */
 .hp-services .mh-tabs {
   grid-template-columns: repeat(4, minmax(0, 1fr));

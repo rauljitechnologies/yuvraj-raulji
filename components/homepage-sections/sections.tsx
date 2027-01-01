@@ -1,3 +1,4 @@
+import { Quote } from 'lucide-react';
 import {
   APPROACH,
   APPROACH_DELIVERABLE,
@@ -535,126 +536,49 @@ export function Process() {
    ═══════════════════════════════════════════════════════════════ */
 
 /**
- * The testimonial wall, and the one section on this page that is
- * deliberately unfinished.
- *
- * `TESTIMONIALS` in lib/testimonials.ts holds three slots with
- * `placeholder: true` and no quotes, and the note there says why: a
- * fabricated quote attributed to a named person at a named company is a
- * false statement about a real third party, and CONTENT-PRINCIPLES.md §1
- * rules it out. The reference design has eight real five-star reviews here
- * with names, roles and sources; inventing the equivalent is not a design
- * decision, it is a lie with a star rating on it.
- *
- * So the cards render the SHAPE of a testimonial with the slots visibly
- * empty, and the section says out loud that it is waiting on real ones. The
- * day a quote arrives: write it into lib/testimonials.ts and set
- * `placeholder: false`. The card fills in and the notice disappears, because
- * both read the same flag.
+ * Reviews that clients sent through /review/, in their own words. The first one
+ * gets the large card. No stars and no score: nobody gave one. Renders nothing
+ * while lib/testimonials.ts is empty.
  */
 export function Reviews() {
-  const real = TESTIMONIALS.filter((t) => !t.placeholder);
-  const anyReal = real.length > 0;
-
-  /* No approved quotes, no section. See lib/testimonials.ts. */
-  if (!anyReal) return null;
+  if (!TESTIMONIALS.length) return null;
 
   return (
-    <section id="reviews" className="mh-sec mh-rv yr-rv" aria-labelledby="rv-h">
+    <section id="reviews" className="mh-sec mh-white yr-rv" aria-labelledby="rv-h">
       <div className="mh-in">
         <div className="mh-head">
-          <div className="mh-head-stack">
-            <h2 id="rv-h" className="mh-h2">
-              In clients&rsquo;
-              <br />
-              own words.
-            </h2>
-          </div>
-
-          {anyReal ? (
-            <p className="mh-rv-score">
-              <b>{real.length}</b>
-              <span className="mh-rv-by">
-                <b>published reviews</b>
-                {/* "attributed by role" and not "attributed, and
-                    checkable": these are real client feedback given
-                    without names, so the page should say what it can
-                    stand behind rather than imply a verifiable byline
-                    it does not have. See lib/testimonials.ts. */}
-                <span>attributed by role, at the clients&rsquo; request</span>
-              </span>
-            </p>
-          ) : (
-            <p className="mh-rv-score">
-              <span className="mh-rv-by">
-                <b>No published reviews yet</b>
-                <span>
-                  The slots below are empty on purpose. A quote nobody said is not a review.
-                </span>
-              </span>
-            </p>
-          )}
+          <h2 id="rv-h" className="mh-h2">
+            What clients say <span className="mh-em">about my work</span>
+          </h2>
+          <p className="mh-lead">Written by the clients, and published with their permission.</p>
         </div>
-
-        <div className="mh-rv-grid">
+        <ul className="hp-reviews" data-pair={TESTIMONIALS.length === 2 || undefined}>
           {TESTIMONIALS.map((t) => (
-            <figure
-              key={t.id}
-              className="mh-rv-card mh-spot"
-              data-empty={t.placeholder ? 'true' : undefined}
-            >
-              {t.placeholder ? (
-                <div className="mh-rv-slot" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-              ) : (
-                <div>
-                  <div className="mh-rv-top">
-                    <span className="mh-rv-src">Client</span>
-                  </div>
-                  <blockquote>“{t.quote}”</blockquote>
-                </div>
-              )}
-
-              {/* ── The attribution ──────────────────────────────────
-                  An initials disc beside the name, which is the card
-                  treatment in the owner's mockup. The initials come
-                  from whatever `name` holds, so a real company name
-                  dropped into lib/testimonials.ts later produces the
-                  right disc with no change here.
-
-                  What the mockup also puts on these cards is a row of
-                  five stars on every one and a "5.0 track record"
-                  badge above them. There is no rating behind either:
-                  none of these clients scored anything, the brief
-                  rules out fabricated ratings by name, and lib/schema
-                  deliberately emits no `aggregateRating`. The disc is
-                  the part of that card that is true. */}
-              <figcaption className="mh-rv-by">
-                {t.placeholder ? (
-                  <span>Awaiting a real, attributable quote</span>
-                ) : (
-                  <>
-                    <span aria-hidden="true" className="mh-rv-pic">
-                      {t.name
-                        .split(/\s+/)
-                        .slice(0, 2)
-                        .map((w) => w[0])
-                        .join('')
-                        .toUpperCase()}
-                    </span>
-                    <span className="mh-rv-who">
-                      <b>{t.name}</b>
-                      <span>{t.role}</span>
-                    </span>
-                  </>
-                )}
-              </figcaption>
-            </figure>
+            <li key={t.id}>
+              <figure>
+                <Quote size={36} strokeWidth={1.5} aria-hidden="true" />
+                <blockquote>
+                  <p>{t.quote}</p>
+                  {t.result && <p>{t.result}</p>}
+                </blockquote>
+                <figcaption>
+                  <i aria-hidden="true">
+                    {t.name
+                      .split(/\s+/)
+                      .slice(0, 2)
+                      .map((w) => w[0])
+                      .join('')
+                      .toUpperCase()}
+                  </i>
+                  <span>
+                    <b>{t.name}</b>
+                    {t.role}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

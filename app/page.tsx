@@ -207,7 +207,7 @@ export default function Home() {
           <Technology />
           <AiBand offer="home" />
           <Checks />
-          {/* Renders nothing until a client approves a quote in writing. */}
+          {/* Renders nothing until lib/testimonials.ts has a review. */}
           <Reviews />
           <Faq />
           <Notes />
