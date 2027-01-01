@@ -255,6 +255,8 @@ export interface Technology {
     example: {
       title: string;
       note: string;
+      /** Names the source when it is not a product. */
+      from?: string;
       facts: readonly string[];
       draft: string;
       /** The line a person takes out of the draft. */
@@ -1506,9 +1508,10 @@ const WOOCOMMERCE: Technology = {
   lede:
     'WooCommerce adds a store to a WordPress site. It suits businesses that sell through articles, guides and search traffic. It gets harder to manage once the catalogue or the ordering process becomes complex, and I will tell you if you are near that point.',
   cta: 'Discuss your WooCommerce project',
-  title: 'WooCommerce Consultant and Support | Yuvraj Raulji',
+  heroNote: `From ${PRICING.hourly.tiers[0].display} an hour for international clients. The first 30-minute call is free.`,
+  title: 'WooCommerce Consultant & AI Automation | Yuvraj Raulji',
   description:
-    'WooCommerce builds and performance work: bespoke themes, plugin development, checkout and catalogue customization, and the hardening these stacks lack.',
+    'WooCommerce consultant in India. Custom themes, plugins, checkout and speed, plus AI for product data, orders and search. The first 30-minute call is free.',
 
   quickAnswer: {
     answer:
@@ -1528,6 +1531,11 @@ const WOOCOMMERCE: Technology = {
         'Each plugin loads its own files on every page and some do the same job. The site slows down a little with each one.',
       opportunity:
         'We remove the plugins you do not need, then set up caching that works with the cart, and fix the images.',
+      ask: {
+        label: 'Fix my store speed',
+        service: 'SEO, speed or conversion',
+        message: 'My WooCommerce store is slow and the plugin list is long.',
+      },
     },
     {
       symptom: 'Nobody has looked at the checkout',
@@ -1535,6 +1543,11 @@ const WOOCOMMERCE: Technology = {
         'It is the standard form with a few plugins added, more fields than you need and no record of where people leave.',
       opportunity:
         'We cut fields, improve guest checkout and payment order, and track each step.',
+      ask: {
+        label: 'Fix my checkout',
+        service: 'SEO, speed or conversion',
+        message: 'Nobody has looked at the checkout on my WooCommerce store.',
+      },
     },
     {
       symptom: 'A plugin runs part of your business',
@@ -1542,6 +1555,11 @@ const WOOCOMMERCE: Technology = {
         'Pricing, subscriptions or shipping rules depend on a plugin that is no longer supported.',
       opportunity:
         'A custom plugin puts those rules in code that you own and can change.',
+      ask: {
+        label: 'Replace my plugin',
+        service: 'Improve or move my store',
+        message: 'My WooCommerce store depends on a plugin that is no longer supported.',
+      },
     },
     {
       symptom: 'The store has outgrown WordPress',
@@ -1549,6 +1567,11 @@ const WOOCOMMERCE: Technology = {
         'You have many variations, several currencies or B2B prices, and each new need means another plugin.',
       opportunity:
         'This is a good time to compare Shopify and Magento, while you can still plan the move calmly.',
+      ask: {
+        label: 'Plan the next step',
+        service: 'Improve or move my store',
+        message: 'My store has outgrown WooCommerce.',
+      },
     },
   ],
 
@@ -1613,32 +1636,76 @@ const WOOCOMMERCE: Technology = {
     },
   ],
 
-  ai: [
-    {
-      title: 'Product and content drafts',
-      what: 'Drafts descriptions, attributes and metadata for a growing catalogue.',
-      how: 'It reads your product data and articles, and prepares the missing fields in batches through the WooCommerce REST API.',
-      value: 'More complete and consistent products, which helps search and filters.',
-      human: 'An editor approves everything before it goes live.',
-      limit: 'Without your brand voice and product knowledge, the text will be generic.',
+  /* The cards in `aiWork` say this instead. */
+  ai: [],
+
+  aiWork: {
+    lines: ['Generative AI and AI automation', 'for WooCommerce.'],
+    lede: 'A content-led store has two kinds of repeated work: products and articles. These are the five jobs I would look at first.',
+    items: [
+      {
+        title: 'Product and category text',
+        problem: 'New products go live with the supplier’s text, or with none.',
+        solution: 'AI drafts from your product data and your own articles, in your brand voice. An editor approves before anything goes live.',
+        stack: ['LLM API', 'WooCommerce REST API', 'n8n'],
+        kpi: 'Drafts approved without edits, and minutes per product.',
+        more: { href: '/services/generative-ai/', label: 'Generative AI services' },
+        ask: { label: 'Fix my product text', message: 'I want AI to help with product text on my WooCommerce store.' },
+      },
+      {
+        title: 'Order and stock automation',
+        problem: 'Someone copies orders into the courier, the accounts and a stock sheet.',
+        solution: 'A webhook starts the workflow when an order changes. Failed steps retry and alert someone. Most of this needs no AI.',
+        stack: ['n8n', 'webhooks', 'WooCommerce REST API'],
+        kpi: 'Manual touches per order, and failed runs caught.',
+        more: { href: '/services/workflow-automation/', label: 'Workflow automation' },
+        ask: { label: 'Automate my orders', message: 'I want to automate order or stock work on my WooCommerce store.' },
+      },
+      {
+        title: 'Assistant that knows your guides',
+        problem: 'The answer is in one of your articles, but customers email you to ask.',
+        solution: 'It answers from your guides and links to them. Price and stock come from a live lookup. Refunds go to a person.',
+        stack: ['RAG', 'vector database', 'WooCommerce REST API'],
+        kpi: 'Questions solved without a person, and wrong answers in a weekly sample.',
+        more: { href: '/services/rag-llm-applications/', label: 'RAG and LLM applications' },
+        ask: { label: 'Plan my assistant', message: 'I want an assistant that answers from the guides and products on my WooCommerce store.' },
+      },
+      {
+        title: 'Search across articles and products',
+        problem: 'A search finds products or articles, but not the two together.',
+        solution: 'Both are matched by meaning, next to normal keyword search. Small catalogues often need better menus first, and I will say so.',
+        stack: ['Embeddings', 'vector search', 'WordPress REST API'],
+        kpi: 'Searches with no results, and readers who go from an article to a product.',
+        more: { href: '/ai-search/', label: 'AI search' },
+        ask: { label: 'Improve my search', message: 'I want search on my WooCommerce store to cover articles and products.' },
+      },
+      {
+        title: 'MCP and AI agents',
+        problem: 'You want an AI assistant to read orders or update products, without giving it the whole site.',
+        solution: 'The official WordPress MCP Adapter connects it, with a separate user and limited access. WooCommerce support is still a developer preview.',
+        stack: ['MCP', 'WordPress MCP Adapter', 'custom plugin'],
+        kpi: 'Tasks that succeed, and actions stopped for approval.',
+        more: { href: '/services/ai-agents/', label: 'AI agents' },
+        ask: { label: 'Connect my store', message: 'I want to connect my WooCommerce store to AI agents or MCP.' },
+      },
+    ],
+    offer: {
+      title: 'Bring one task your team repeats every week.',
+      body: 'On the call I tell you if it needs AI, a simple workflow or nothing.',
+      price: `Generative AI work from ${PRICING.hourly.tiers[2].display} an hour. The first 30-minute call is free.`,
+      ask: { label: 'Talk about one task', message: 'One task my team repeats every week is: ' },
     },
-    {
-      title: 'On-site search',
-      what: 'Search that covers both products and articles.',
-      how: 'Both are compared by meaning, next to normal keyword search.',
-      value: 'Fewer searches with no results, and more readers who go from an article to a product.',
-      human: 'Someone reads the failed searches. Sometimes the answer is a product you should stock.',
-      limit: 'With fewer than a few hundred products, good menus and categories usually work better.',
+    example: {
+      title: 'One product, from facts to approved text',
+      note: 'An example with a made-up product.',
+      facts: ['Flat brush set', 'three brushes', 'synthetic hair', 'wooden handles'],
+      draft: 'A set of three flat brushes with wooden handles.',
+      wrong: 'Certified vegan.',
+      final: 'A set of three flat brushes with synthetic hair and wooden handles.',
+      why: 'The product facts say nothing about a certificate, so a person took that line out.',
     },
-    {
-      title: 'Publishing tasks',
-      what: 'Helps with metadata, structured data, internal links and finding missing topics.',
-      how: 'It looks at your articles and Search Console data and makes suggestions.',
-      value: 'Your writers spend more time writing.',
-      human: 'An editor decides on every suggestion.',
-      limit: 'It cannot replace your expertise, and that is why people read your site.',
-    },
-  ],
+    note: 'My automation work so far is on a Magento B2B platform, with fixed rules and no AI. AI is the newest part of my work, and I do not have a published AI result yet. We start with one small job and measure it.',
+  },
 
   architecture: [
     { name: 'Customer', detail: 'Many arrive on an article first.', tech: ['Browser', 'Organic search'] },
@@ -1692,6 +1759,16 @@ const WOOCOMMERCE: Technology = {
   posts: ['cro-double-conversion', 'magento2-seo-technical-audit', 'aws-magento2-server-setup'],
   casesNote: '',
 
+  service: {
+    name: 'WooCommerce consulting, AI automation and generative AI',
+    type: 'WooCommerce consulting and AI automation',
+    description:
+      'WooCommerce themes, plugins, checkout and speed work, with generative AI for product data, n8n order automation, RAG assistants and MCP integrations, done directly by Yuvraj Raulji.',
+    audience: 'Content-led brands, publishers and smaller online stores',
+    countries: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
+    places: ['Europe'],
+  },
+
   outcomes: [
     {
       label: 'Page weight and plugin count',
@@ -1718,6 +1795,22 @@ const WOOCOMMERCE: Technology = {
     'My WooCommerce experience includes custom builds, themes, plugins, checkout and catalogue changes, security and speed work. The six case studies on this site are from other platforms.',
 
   faqs: [
+    {
+      q: 'Can AI write WooCommerce product descriptions in bulk?',
+      a: 'Yes, as drafts. The AI works from your product data and articles, in batches, through the WooCommerce REST API. Rules catch missing or invented details, and an editor approves the text before it goes live. Give it examples of your brand voice, or every product will sound the same.',
+    },
+    {
+      q: 'How do I automate WooCommerce orders with n8n?',
+      a: 'Let WooCommerce send a webhook when an order changes. n8n then updates your courier, accounts, stock sheet or CRM, retries a failed step and alerts someone. Keep price, tax and stock rules in WooCommerce. Most order automation needs only fixed rules, without any AI.',
+    },
+    {
+      q: 'Can a RAG assistant answer from my WooCommerce articles and products?',
+      a: 'Yes, and it suits content-led stores. The assistant finds the right passage in your guides, answers from it and links to the page. Prices and stock come from a live WooCommerce lookup. Order details appear only after the customer signs in, and refunds go to a person.',
+    },
+    {
+      q: 'Does WooCommerce support MCP?',
+      a: 'Yes, as a developer preview that may still change. WooCommerce registers store tasks as WordPress abilities, and the WordPress MCP Adapter plugin lets AI assistants use them. Each assistant works with the permissions of a WordPress user, so give it a separate account with as little access as possible.',
+    },
     {
       q: 'What is WooCommerce?',
       a: 'WooCommerce is a free, open-source plugin that adds a shop to WordPress. You get products, a cart, checkout and orders inside your website. The real costs are hosting, plugins and the work to keep it fast and secure.',
@@ -1806,9 +1899,10 @@ const WORDPRESS: Technology = {
   lede:
     'WordPress is easy to start and easy to get wrong. With a proper content structure and good caching it is a fast, affordable way to run a marketing site or publication. Left to grow without a plan, it ends up with forty plugins and security problems.',
   cta: 'Discuss your WordPress project',
-  title: 'WordPress Consultant and Performance | Yuvraj Raulji',
+  heroNote: 'You work with me directly. The first 30-minute call is free.',
+  title: 'WordPress Consultant & AI Automation | Yuvraj Raulji',
   description:
-    'WordPress builds, performance and infrastructure: bespoke themes, custom plugins, a real content model, hardening, and production hosting on AWS.',
+    'WordPress consultant in India. Custom themes, plugins, speed and AWS hosting, plus AI for publishing tasks, forms and search. The first call is free.',
 
   quickAnswer: {
     answer:
@@ -1828,6 +1922,11 @@ const WORDPRESS: Technology = {
         'Some were installed for a feature nobody uses now. Each one needs updates and adds a security risk.',
       opportunity:
         'We keep what you need and replace a few with custom code. That helps speed and security together.',
+      ask: {
+        label: 'Reduce my plugins',
+        service: 'Improve or move my store',
+        message: 'My WordPress site has too many plugins.',
+      },
     },
     {
       symptom: 'Editors need a developer for every page',
@@ -1835,6 +1934,11 @@ const WORDPRESS: Technology = {
         'The theme is too strict, or a page builder has made every page different.',
       opportunity:
         'Post types, fields and block patterns let editors build pages from ready-made parts.',
+      ask: {
+        label: 'Free up my editors',
+        service: 'Improve or move my store',
+        message: 'My editors need a developer for every page on our WordPress site.',
+      },
     },
     {
       symptom: 'It is slow, even with a caching plugin',
@@ -1842,6 +1946,11 @@ const WORDPRESS: Technology = {
         'The first response takes seconds because the hosting does not match the site.',
       opportunity:
         'Caching on the server, object caching, image handling and a CDN, on hosting sized for your site. I use AWS with Nginx for this.',
+      ask: {
+        label: 'Fix my site speed',
+        service: 'SEO, speed or conversion',
+        message: 'My WordPress site is slow, even with a caching plugin.',
+      },
     },
     {
       symptom: 'The site is not secure',
@@ -1849,6 +1958,11 @@ const WORDPRESS: Technology = {
         'Plugins are out of date and nobody looks after updates.',
       opportunity:
         'We reduce the plugins, control updates, limit user permissions and make the server easy to rebuild.',
+      ask: {
+        label: 'Secure my site',
+        service: 'Improve or move my store',
+        message: 'I am worried about the security of my WordPress site.',
+      },
     },
   ],
 
@@ -1913,32 +2027,77 @@ const WORDPRESS: Technology = {
     },
   ],
 
-  ai: [
-    {
-      title: 'Publishing tasks',
-      what: 'Helps with metadata, structured data, internal links and finding missing topics.',
-      how: 'It looks at your articles and search data and makes suggestions for an editor.',
-      value: 'Your writers spend less time on the tasks around each article.',
-      human: 'An editor reviews every suggestion and decides what to publish.',
-      limit: 'It has no first-hand experience, so it cannot replace your writers.',
+  /* The cards in `aiWork` say this instead. */
+  ai: [],
+
+  aiWork: {
+    lines: ['Generative AI and AI automation', 'for WordPress.'],
+    lede: 'Most of the repeated work on a WordPress site sits around the writing. These are the five jobs I would look at first.',
+    items: [
+      {
+        title: 'Publishing tasks',
+        problem: 'Every article needs a description, links, image text and a summary, and someone does them last.',
+        solution: 'AI drafts them from the finished article, and an editor approves each one. The writing stays with your writers.',
+        stack: ['LLM API', 'WordPress REST API', 'block editor'],
+        kpi: 'Minutes per article, and suggestions an editor accepted.',
+        more: { href: '/services/generative-ai/', label: 'Generative AI services' },
+        ask: { label: 'Speed up publishing', message: 'I want AI to help with publishing tasks on my WordPress site.' },
+      },
+      {
+        title: 'Form and lead automation',
+        problem: 'Enquiries sit in an inbox, and some never reach the CRM.',
+        solution: 'Each entry is saved, sent to the right place and tried again if a step fails. AI can sort messages by subject, and a person replies.',
+        stack: ['n8n', 'webhooks', 'WordPress REST API'],
+        kpi: 'Time to first reply, and entries that failed to arrive.',
+        more: { href: '/services/workflow-automation/', label: 'Workflow automation' },
+        ask: { label: 'Automate my forms', message: 'I want to automate form entries or leads from my WordPress site.' },
+      },
+      {
+        title: 'Answers from your own content',
+        problem: 'You have hundreds of pages, and visitors still ask questions you have already answered.',
+        solution: 'An assistant answers from your published pages and links to them. If nothing fits, it says so and offers a contact form.',
+        stack: ['RAG', 'embeddings', 'vector database'],
+        kpi: 'Questions with no answer, and wrong answers in a weekly sample.',
+        more: { href: '/services/rag-llm-applications/', label: 'RAG and LLM applications' },
+        ask: { label: 'Plan my assistant', message: 'I want an assistant that answers from the content on my WordPress site.' },
+      },
+      {
+        title: 'Content that AI tools can quote',
+        problem: 'Ask an AI assistant about your business and the answer is wrong or missing.',
+        solution: 'Direct answers near the top, clear definitions, a named author and schema that matches the page. Nobody can guarantee a mention.',
+        stack: ['Structured data', 'technical SEO', 'content templates'],
+        kpi: 'How AI tools answer a fixed list of questions about you, each month.',
+        more: { href: '/services/geo-aeo-optimization/', label: 'GEO and AEO services' },
+        ask: { label: 'Fix my AI answers', message: 'I want AI tools to describe my business correctly.' },
+      },
+      {
+        title: 'MCP and AI agents',
+        problem: 'You want an AI assistant to work with your site, without giving it an admin login.',
+        solution: 'The official WordPress MCP Adapter connects it as a user with limited access. It starts read-only, and a person approves before anything is published.',
+        stack: ['MCP', 'WordPress MCP Adapter', 'Abilities API'],
+        kpi: 'Tasks that succeed, and actions stopped for approval.',
+        more: { href: '/services/ai-agents/', label: 'AI agents' },
+        ask: { label: 'Connect my site', message: 'I want to connect my WordPress site to AI agents or MCP.' },
+      },
+    ],
+    offer: {
+      title: 'Bring one task your team repeats every week.',
+      body: 'On the call I tell you if it needs AI, a simple workflow or nothing.',
+      price: `Generative AI work from ${PRICING.hourly.tiers[2].display} an hour. The first 30-minute call is free.`,
+      ask: { label: 'Talk about one task', message: 'One task my team repeats every week is: ' },
     },
-    {
-      title: 'Content that AI tools can read',
-      what: 'Makes your pages easier for AI assistants to understand and quote.',
-      how: 'Direct answers near the top, clear definitions, schema that matches the page, a named author and an llms.txt file.',
-      value: 'You are more likely to be described correctly when people ask an AI tool.',
-      human: 'Someone checks what AI tools say about you and corrects the content behind a wrong answer.',
-      limit: 'Nobody can guarantee that an AI tool will mention you.',
+    example: {
+      title: 'One description, from article to approved text',
+      note: 'An example with a made-up article.',
+      from: 'In the article',
+      facts: ['River walk', '6 km', 'flat path', 'parking at the bridge'],
+      draft: 'A flat 6 km river walk with parking at the bridge.',
+      wrong: 'Open all year.',
+      final: 'A flat 6 km river walk, with parking at the bridge.',
+      why: 'The article never said when the path is open, so a person took that line out.',
     },
-    {
-      title: 'On-site search',
-      what: 'Search for a large library that understands the question as well as the words.',
-      how: 'Articles are compared by meaning, next to keyword search for titles and exact terms.',
-      value: 'Readers can find older articles that are hard to reach today.',
-      human: 'Failed searches show you what to write next.',
-      limit: 'It finds only what you have already published.',
-    },
-  ],
+    note: 'My automation work so far is on a Magento B2B platform, with fixed rules and no AI. AI is the newest part of my work, and I do not have a published AI result yet. We start with one small job and measure it.',
+  },
 
   architecture: [
     { name: 'Reader', detail: 'Usually arriving from organic search onto a single page, not the homepage.', tech: ['Browser', 'Organic search', 'AI answer engines'] },
@@ -1992,6 +2151,16 @@ const WORDPRESS: Technology = {
   posts: ['magento2-seo-technical-audit', 'aws-magento2-server-setup', 'cro-double-conversion'],
   casesNote: '',
 
+  service: {
+    name: 'WordPress consulting, AI automation and generative AI',
+    type: 'WordPress consulting and AI automation',
+    description:
+      'WordPress themes, plugins, speed and AWS hosting, with generative AI for publishing tasks, n8n automation, RAG assistants and MCP integrations, done directly by Yuvraj Raulji.',
+    audience: 'Marketing teams, publishers and businesses that grow through content',
+    countries: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
+    places: ['Europe'],
+  },
+
   outcomes: [
     {
       label: 'Pages published without a developer',
@@ -2018,6 +2187,22 @@ const WORDPRESS: Technology = {
     'My WordPress experience includes custom builds, themes, plugins, and hosting WordPress and WooCommerce on AWS with EC2, RDS, S3 and Nginx. None of the six case studies on this site is a WordPress project.',
 
   faqs: [
+    {
+      q: 'How can an editorial team use generative AI on WordPress?',
+      a: 'Use it for the work around an article: titles, descriptions, internal links, image text and summaries. The AI drafts them from the finished article, and an editor approves each one. Keep opinions, experience and facts with your writers, because those are the reasons people read your site.',
+    },
+    {
+      q: 'What can n8n automate on a WordPress site?',
+      a: 'Form entries, newsletter drafts, social posts, content reports and approval reminders. n8n listens for a webhook or checks the WordPress REST API, then updates your CRM, email tool or spreadsheet. It retries a failed step and alerts someone, so an enquiry is not lost without anyone knowing.',
+    },
+    {
+      q: 'Can a RAG assistant answer questions from my WordPress content?',
+      a: 'Yes. It searches your published pages, answers from the passages it finds and links to the source. When nothing relevant exists, it should say so and offer a contact form. Update the index whenever a page changes, and keep drafts and private pages out of it.',
+    },
+    {
+      q: 'How does MCP work with WordPress?',
+      a: 'WordPress describes tasks as abilities, and the official MCP Adapter plugin offers them to AI assistants. Abilities are private until you make them public. An assistant acts as a WordPress user, so its role limits what it can do. Start with reading content, and require approval before publishing.',
+    },
     {
       q: 'What is WordPress used for?',
       a: 'Publishing. It runs marketing sites, blogs, documentation and brand sites where writers need to publish without a developer.',

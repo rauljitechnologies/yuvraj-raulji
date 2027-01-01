@@ -27,6 +27,7 @@ const changed = [];
 function wordsOf(html) {
   const pick = (re) => html.match(re)?.[1] ?? '';
   const main = pick(/<main[^>]*>([\s\S]*?)<\/main>/)
+    .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, ' ')
     .replace(/<[^>]+>/g, ' ');
   if (!main.trim()) return null;

@@ -35,6 +35,8 @@ import { StoreStage } from './store-stage';
 export function PlatformPage({ tech }: { tech: Technology }) {
   const look = LOOKS[tech.slug];
   const hasCases = tech.cases.length > 0;
+  /* Buttons that go to the form on this page, filled in. */
+  const asks = Boolean(tech.aiWork);
   const crumbs: Crumb[] = [
     { name: 'Home', href: '/' },
     { name: tech.label, href: techHref(tech.slug) },
@@ -64,7 +66,7 @@ export function PlatformPage({ tech }: { tech: Technology }) {
       footerAsk={false}
     >
       <ToneHero lines={tech.h1} lede={tech.lede} photo={look.photo} note={tech.heroNote}>
-        {tech.proof ? <AskLink from="hero">{tech.cta}</AskLink> : <ContactButton>{tech.cta}</ContactButton>}
+        {asks ? <AskLink from="hero">{tech.cta}</AskLink> : <ContactButton>{tech.cta}</ContactButton>}
         <Btn href={hasCases ? '#work' : '/work/'} variant="ghost">
           {hasCases ? 'View relevant work' : 'See the case studies'}
         </Btn>
@@ -109,7 +111,7 @@ export function PlatformPage({ tech }: { tech: Technology }) {
       <Section id="outcomes" labelledBy="outcomes-title" className="theme-band pf-deep">
         <Shell>
           <Head id="outcomes-title" lines={['What better technology', 'can change.']}>
-            {tech.proof ? (
+            {asks ? (
               <AskLink from="outcomes">{tech.cta}</AskLink>
             ) : (
               <ContactButton>{tech.cta}</ContactButton>
@@ -173,9 +175,9 @@ export function PlatformPage({ tech }: { tech: Technology }) {
         <Shell>
           <Head id="fit-title" lines={[`Is ${tech.name} right`, 'for your business?']} />
           <FitCards good={tech.fit.goodFit} twice={tech.fit.thinkTwice} />
-          {tech.proof ? (
+          {asks ? (
             <div className="pf-decide">
-              <p>A good fit? Tell me about your store. Not sure yet? Start with a written audit.</p>
+              <p>A good fit? Tell me about your {look.yours}. Not sure yet? Start with a written audit.</p>
               <div>
                 <AskLink from="fit">{tech.cta}</AskLink>
                 <Btn href="/ecommerce-audit/" variant="ghost">

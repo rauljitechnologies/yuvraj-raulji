@@ -170,7 +170,7 @@ export function AiJobs({ work }: { work: NonNullable<Technology['aiWork']> }) {
         </div>
         <ul>
           <li>
-            <h4>Product facts</h4>
+            <h4>{example.from ?? 'Product facts'}</h4>
             <p>{example.facts.join(', ')}.</p>
           </li>
           <li>
