@@ -15,7 +15,7 @@ import {
   Services,
   Technology,
 } from '../components/homepage-sections/sections';
-import { Answers, Stores, Story } from '../components/homepage-sections/personal';
+import { Answers, Checks, Stores, Story } from '../components/homepage-sections/personal';
 import { FinalCta } from '../components/homepage-sections/closing';
 import { JsonLd } from '../components/json-ld';
 import { brandHomeSchema, HOME_DESCRIPTION } from '../lib/schema-brand';
@@ -206,6 +206,7 @@ export default function Home() {
           <Answers />
           <Technology />
           <AiBand offer="home" />
+          <Checks />
           {/* Renders nothing until a client approves a quote in writing. */}
           <Reviews />
           <Faq />

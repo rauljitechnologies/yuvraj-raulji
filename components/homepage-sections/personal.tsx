@@ -1,5 +1,14 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  BriefcaseBusiness,
+  FileText,
+  Store,
+  Tag,
+  UserRound,
+  type LucideIcon,
+} from 'lucide-react';
 import { CONTACT } from '../../lib/homepage';
 import { NAME, ROLE_TITLE } from '../../lib/identity';
 import { Photo, type PhotoName } from '../chrome/person';
@@ -229,6 +238,87 @@ export function Answers() {
               </div>
             </li>
           ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* Only what a visitor can open and judge. No review, rating or figure goes here. */
+const CHECKS: readonly {
+  title: string;
+  body: string;
+  icon: LucideIcon;
+  link: { href: string; label: string };
+}[] = [
+  {
+    title: 'See three real stores',
+    body: 'Powerlook, Regal and Modern Fabrics. I worked on them with the teams behind them.',
+    icon: Store,
+    link: { href: '/#stores', label: 'See the stores' },
+  },
+  {
+    title: 'Read six projects',
+    body: 'The problem, what was built and which part was mine.',
+    icon: FileText,
+    link: { href: '/work/', label: 'Read the projects' },
+  },
+  {
+    title: 'See who I am',
+    body: 'My LinkedIn profile, where you can also send me a message.',
+    icon: UserRound,
+    link: { href: CONTACT.linkedin, label: 'Open LinkedIn' },
+  },
+  {
+    title: 'Follow my career',
+    body: 'Each role, with its dates and what I was responsible for.',
+    icon: BriefcaseBusiness,
+    link: { href: '/experience/', label: 'See my experience' },
+  },
+  {
+    title: 'Look at my certificates',
+    body: 'Who issued each one, and public links to verify the Coursera ones.',
+    icon: Award,
+    link: { href: '/certifications/', label: 'See certificates' },
+  },
+  {
+    title: 'Compare my prices',
+    body: 'My hourly, monthly and project rates are public, so you can compare before you write to me.',
+    icon: Tag,
+    link: { href: '/pricing/', label: 'See prices' },
+  },
+];
+
+/** Six things a buyer can check without asking. */
+export function Checks() {
+  return (
+    <section id="check" className="mh-sec" aria-labelledby="ck-h">
+      <div className="mh-in">
+        <div className="mh-head">
+          <h2 id="ck-h" className="mh-h2">
+            Check my work <span className="mh-em">yourself</span>
+          </h2>
+          <p className="mh-lead">You do not have to take my word for it. Open any of these now.</p>
+        </div>
+        <ul className="hp-checks">
+          {CHECKS.map((c) => {
+            const outside = c.link.href.startsWith('https');
+            return (
+              <li key={c.title}>
+                <c.icon size={26} strokeWidth={1.8} aria-hidden="true" />
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+                <Link
+                  href={c.link.href}
+                  target={outside ? '_blank' : undefined}
+                  rel={outside ? 'noopener' : undefined}
+                >
+                  {c.link.label}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

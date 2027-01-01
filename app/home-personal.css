@@ -723,3 +723,79 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ── Check my work ──────────────────────────────────────────── */
+.hp-checks {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-checks li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(22px, 2.2vw, 32px);
+  border-radius: 24px;
+  background: var(--mh-card);
+  transition: transform 0.25s ease;
+}
+
+.hp-checks svg {
+  color: var(--mh-accent);
+}
+
+.mh-home .hp-checks h3 {
+  margin: 22px 0 8px;
+  color: var(--mh-fg);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.hp-checks p {
+  margin: 0 0 20px;
+  color: var(--mh-dim);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.hp-checks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--mh-accent);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* The whole card opens the link. */
+.hp-checks a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  content: '';
+}
+
+@media (hover: hover) {
+  .hp-checks li:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (width >= 700px) {
+  .hp-checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1024px) {
+  .hp-checks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
