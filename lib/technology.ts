@@ -181,6 +181,19 @@ export interface Proof {
   link?: Anchor;
 }
 
+/** A job for AI on this platform, and how its result is checked. */
+export interface AiJob {
+  title: string;
+  problem: string;
+  solution: string;
+  stack: readonly string[];
+  /** What is measured. Never a figure: no AI result is in the record. */
+  kpi: string;
+  /** The page that owns the subject. */
+  more: Anchor;
+  ask: { label: string; message: string };
+}
+
 export interface TechFaq {
   q: string;
   a: string;
@@ -233,6 +246,24 @@ export interface Technology {
   heroNote?: string;
   /** Replaces the project tabs, and moves the work above "What is". */
   proof?: { items: readonly Proof[]; note: string };
+  /** Cards in place of the `ai` list. The jobs also go in the Service node. */
+  aiWork?: {
+    lines: readonly string[];
+    lede: string;
+    items: readonly AiJob[];
+    offer: { title: string; body: string; price: string; ask: { label: string; message: string } };
+    example: {
+      title: string;
+      note: string;
+      facts: readonly string[];
+      draft: string;
+      /** The line a person takes out of the draft. */
+      wrong: string;
+      final: string;
+      why: string;
+    };
+    note: string;
+  };
   /** The Service node, when the label alone says too little. */
   service?: {
     name: string;
@@ -272,9 +303,9 @@ const SHOPIFY: Technology = {
     'Shopify looks after payments security, uptime and platform upgrades for you. That leaves the parts that affect your sales: the theme, the checkout, the apps you run and how easily people find your products. I can help with all of those.',
   cta: 'Start a project',
   heroNote: `From ${PRICING.hourly.tiers[0].display} an hour for international clients. The first 30-minute call is free.`,
-  title: 'Shopify Plus Consultant India | Yuvraj Raulji',
+  title: 'Shopify Plus Consultant & AI Automation | Yuvraj Raulji',
   description:
-    'Shopify and Shopify Plus consultant in Vadodara, India. Theme, checkout, apps, speed and integrations, done by me directly. The first conversation is free.',
+    'Shopify and Shopify Plus consultant in India. Themes, checkout and speed, plus AI for product data, orders and support. The first 30-minute call is free.',
 
   quickAnswer: {
     answer:
@@ -411,40 +442,76 @@ const SHOPIFY: Technology = {
     },
   ],
 
-  ai: [
-    {
-      title: 'Semantic product search',
-      what: 'Search that understands what a customer means, even if the words do not match your product titles.',
-      how: 'Product text is compared by meaning. Normal keyword search stays in place for SKUs and brand names.',
-      value: 'You can measure searches with no results and sales from search, before and after.',
-      human: 'Someone checks the failed searches every month.',
-      limit: 'It cannot make up for poor product data.',
+  /* The cards in `aiWork` say this instead. */
+  ai: [],
+
+  aiWork: {
+    lines: ['Generative AI and AI automation', 'for Shopify.'],
+    lede: 'AI is useful when it removes a job someone repeats every week. These are the five I would look at first.',
+    items: [
+      {
+        title: 'Product data and descriptions',
+        problem: 'Hundreds of products have thin or copied descriptions, and nobody has time to rewrite them.',
+        solution: 'AI drafts from your real product facts. Rules catch gaps, and a person approves before anything goes live.',
+        stack: ['LLM API', 'Shopify Admin API', 'metafields', 'n8n'],
+        kpi: 'Drafts approved without edits, and minutes per product.',
+        more: { href: '/services/generative-ai/', label: 'Generative AI services' },
+        ask: { label: 'Fix my product data', message: 'I want AI to help with product data and descriptions on my Shopify store.' },
+      },
+      {
+        title: 'Order and report automation',
+        problem: 'Your team copies orders between Shopify, sheets and the courier. Mistakes show up late.',
+        solution: 'Shopify Flow handles steps inside Shopify, and n8n handles the rest. Failed steps retry and alert someone.',
+        stack: ['Shopify Flow', 'n8n', 'webhooks', 'Admin API'],
+        kpi: 'Manual touches per order, and failed runs caught.',
+        more: { href: '/services/workflow-automation/', label: 'Workflow automation' },
+        ask: { label: 'Automate my orders', message: 'I want to automate order work or reports on my Shopify store.' },
+      },
+      {
+        title: 'Support assistant',
+        problem: 'Customers keep asking “Where is my order?” and “Can I return this?”',
+        solution: 'Policy answers come from your own documents. Order status comes from a live lookup after sign-in. Refunds go to a person.',
+        stack: ['RAG', 'vector database', 'Customer Accounts MCP'],
+        kpi: 'Tickets solved without a person, and wrong answers in a weekly sample.',
+        more: { href: '/services/rag-llm-applications/', label: 'RAG and LLM applications' },
+        ask: { label: 'Plan my assistant', message: 'I want an assistant that answers order and policy questions on my Shopify store.' },
+      },
+      {
+        title: 'Search that understands meaning',
+        problem: 'Shoppers type “plant for a dark corner” and see no results.',
+        solution: 'Search matches meaning as well as words, then filters by stock and price.',
+        stack: ['Embeddings', 'vector search', 'Storefront API'],
+        kpi: 'Searches with no results, and searches that lead to the cart.',
+        more: { href: '/ai-search/', label: 'AI search' },
+        ask: { label: 'Improve my search', message: 'I want search on my Shopify store to understand what shoppers mean.' },
+      },
+      {
+        title: 'MCP and AI agents',
+        problem: 'AI assistants cannot reach your stock, prices or ERP safely.',
+        solution: 'Use Shopify’s own MCP servers where they fit. Build a custom one only for the gaps, starting read-only.',
+        stack: ['MCP', 'Shopify UCP endpoints', 'Next.js or Hydrogen', 'Node.js'],
+        kpi: 'Tool calls that succeed, and actions stopped for approval.',
+        more: { href: '/services/ai-agents/', label: 'AI agents' },
+        ask: { label: 'Connect my store', message: 'I want to connect my Shopify store to AI agents or MCP.' },
+      },
+    ],
+    offer: {
+      title: 'Bring one task your team repeats every week.',
+      body: 'On the call I tell you if it needs AI, a simple workflow or nothing.',
+      price: `Generative AI work from ${PRICING.hourly.tiers[2].display} an hour. The first 30-minute call is free.`,
+      ask: { label: 'Talk about one task', message: 'One task my team repeats every week is: ' },
     },
-    {
-      title: 'Better product data',
-      what: 'Drafts the descriptions and attributes that your team has no time to write.',
-      how: 'It reads your product data, supplier files and images, and prepares the missing fields in batches through the Admin API.',
-      value: 'More complete products, which helps filters, search and product pages.',
-      human: 'A person approves everything before it goes live.',
-      limit: 'It does not know your products. If the supplier file is wrong, the draft will be wrong too.',
+    example: {
+      title: 'One product, from facts to approved text',
+      note: 'An example with a made-up product.',
+      facts: ['Snake plant', 'low light', 'water every two weeks', '15 cm pot'],
+      draft: 'An upright plant for a dark corner. Water it every two weeks.',
+      wrong: 'Safe for pets.',
+      final: 'An upright plant for a dark corner. Water it every two weeks. Comes in a 15 cm pot.',
+      why: 'The product facts never said it was safe for pets, so a person took that line out.',
     },
-    {
-      title: 'Recommendations',
-      what: 'Product suggestions based on what people view and buy.',
-      how: 'It uses browsing, past orders and product links to choose what to show on product pages, in the cart and in emails.',
-      value: 'Average order value, and how many visitors look at more than one product.',
-      human: 'You stay in control of margin, stock and which products to promote.',
-      limit: 'It needs enough traffic and products. A small store will do as well with a list chosen by hand.',
-    },
-    {
-      title: 'Answering common questions',
-      what: 'Answers questions before and after a purchase, using your store content and order data.',
-      how: 'It looks up your policies, products and order status, and answers only from what it finds.',
-      value: 'Fewer messages about things like delivery and order status.',
-      human: 'Refunds, exceptions and promises go to a person.',
-      limit: 'It should not state a price, stock level or delivery date that it cannot check at that moment.',
-    },
-  ],
+    note: 'AI is the newest part of my work, and I do not have a published AI result yet. My nine years are in the eCommerce systems it has to connect to. We start with one small job and measure it.',
+  },
 
   architecture: [
     { name: 'Customer', detail: 'Web, mobile and social, arriving from search, paid and email.', tech: ['Browser', 'Shop app'] },
@@ -526,10 +593,10 @@ const SHOPIFY: Technology = {
       'On your store, we record speed, checkout completion and failed searches before I start, then compare them after launch.',
   },
   service: {
-    name: 'Shopify and Shopify Plus consulting and development',
-    type: 'Shopify consulting and development',
+    name: 'Shopify and Shopify Plus consulting, AI automation and generative AI',
+    type: 'Shopify consulting and AI automation',
     description:
-      'Shopify and Shopify Plus theme architecture, checkout, app consolidation, speed optimization, integrations and migration, done directly by Yuvraj Raulji.',
+      'Shopify and Shopify Plus development, with generative AI for product data, n8n and Shopify Flow automation, RAG assistants and MCP integrations, done directly by Yuvraj Raulji.',
     audience: 'D2C brands, retailers and multi-channel sellers',
     countries: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
     places: ['Europe'],
@@ -572,6 +639,22 @@ const SHOPIFY: Technology = {
     {
       q: 'Why is my Shopify store slow?',
       a: 'Usually because of apps. Many load scripts on every page, and some leave code behind after removal. Next come large images and heavy theme code. Test on an ordinary phone, remove unused apps, then compress images. Aim for LCP under 2.5 seconds, INP under 200 milliseconds and CLS under 0.1.',
+    },
+    {
+      q: 'How do you use generative AI on a large Shopify catalogue?',
+      a: 'Start with clean product data. The AI drafts descriptions, attributes and SEO text from your own product facts, in batches. Rules catch missing or invented details, and a person approves each batch before it goes live through the Shopify Admin API. Track the approval rate and the time per product.',
+    },
+    {
+      q: 'Should I use Shopify Flow or n8n for automation?',
+      a: 'Use Shopify Flow when the trigger and the action both sit inside Shopify, such as tagging orders or flagging low stock. Use n8n when the work crosses systems, such as an ERP, a courier, a spreadsheet or an AI model. You can use both, joined by webhooks.',
+    },
+    {
+      q: 'Can a RAG assistant answer order and policy questions on Shopify?',
+      a: 'Yes, in two separate ways. Policy answers come from RAG, which finds the right passage in your own documents and cites it. Order status comes from a live API call after the customer signs in, never from stored text. Anything unclear, and any refund, goes to a person.',
+    },
+    {
+      q: 'Which MCP server does a Shopify store need?',
+      a: 'It depends on the job. Shopify’s own MCP servers cover catalogue search, carts, checkout and signed-in customer orders. Build a custom MCP server only when an assistant must also reach your ERP, stock or pricing system. Start with read-only tools, and ask for approval before any change.',
     },
     {
       q: 'What is Shopify?',

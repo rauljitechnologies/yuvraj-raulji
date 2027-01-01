@@ -14,11 +14,21 @@ export const ASK_EVENT = 'yr:ask';
  * `#start`, so it works before hydration; with JavaScript it also fills in the
  * choice it was pressed for.
  */
-export function AskLink({ children, from, ask }: { children: ReactNode; from: string; ask?: Ask }) {
+export function AskLink({
+  children,
+  from,
+  ask,
+  variant = 'primary',
+}: {
+  children: ReactNode;
+  from: string;
+  ask?: Ask;
+  variant?: 'primary' | 'ghost';
+}) {
   return (
     <a
       href="#start"
-      className="yr-btn yr-btn--primary"
+      className={`yr-btn yr-btn--${variant}`}
       onClick={() => {
         track('start_project_click', { cta_location: from });
         if (ask) window.dispatchEvent(new CustomEvent<Ask>(ASK_EVENT, { detail: ask }));

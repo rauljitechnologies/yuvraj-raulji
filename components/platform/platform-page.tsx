@@ -21,7 +21,7 @@ import { Btn, InlineLink, Section, Shell } from '../homepage/primitives';
 import { AskLink } from './ask-link';
 import { LOOKS } from './looks';
 import { Head, ToneHero, accentLast } from './parts';
-import { AskForm, OutcomeCards, ProblemPicker, ProcessTabs, ProjectShowcase, ProofCards } from './platform-bands';
+import { AiJobs, AskForm, OutcomeCards, ProblemPicker, ProcessTabs, ProjectShowcase, ProofCards } from './platform-bands';
 import { StoreStage } from './store-stage';
 
 /**
@@ -141,6 +141,15 @@ export function PlatformPage({ tech }: { tech: Technology }) {
         </Section>
       ) : null}
 
+      {tech.aiWork ? (
+        <Section id="ai" labelledBy="ai-title">
+          <Shell>
+            <Head id="ai-title" lines={tech.aiWork.lines} lede={tech.aiWork.lede} />
+            <AiJobs work={tech.aiWork} />
+          </Shell>
+        </Section>
+      ) : null}
+
       <Section id="capabilities" labelledBy="capabilities-title">
         <Shell>
           <Head id="capabilities-title" centre lines={['What can be built', `with ${tech.name}?`]} />
@@ -216,34 +225,36 @@ export function PlatformPage({ tech }: { tech: Technology }) {
         </Shell>
       </Section>
 
-      <AccordionBand
-        id="ai"
-        lines={
-          tech.slug.startsWith('ai-')
-            ? ['Practical ways', 'to use it.']
-            : ['Using AI with', `${tech.name}.`]
-        }
-        lede="Open one to see how it works, where a person checks it, and what it will not do."
-        items={tech.ai.map((a) => ({
-          title: a.title,
-          body: (
-            <dl className="pf-ai">
-              {[
-                ['What it does', a.what],
-                ['How it works', a.how],
-                ['Where the value is', a.value],
-                ['Where a person checks it', a.human],
-                ['What it will not do', a.limit],
-              ].map(([term, def]) => (
-                <div key={term}>
-                  <dt>{term}</dt>
-                  <dd>{def}</dd>
-                </div>
-              ))}
-            </dl>
-          ),
-        }))}
-      />
+      {tech.aiWork ? null : (
+        <AccordionBand
+          id="ai"
+          lines={
+            tech.slug.startsWith('ai-')
+              ? ['Practical ways', 'to use it.']
+              : ['Using AI with', `${tech.name}.`]
+          }
+          lede="Open one to see how it works, where a person checks it, and what it will not do."
+          items={tech.ai.map((a) => ({
+            title: a.title,
+            body: (
+              <dl className="pf-ai">
+                {[
+                  ['What it does', a.what],
+                  ['How it works', a.how],
+                  ['Where the value is', a.value],
+                  ['Where a person checks it', a.human],
+                  ['What it will not do', a.limit],
+                ].map(([term, def]) => (
+                  <div key={term}>
+                    <dt>{term}</dt>
+                    <dd>{def}</dd>
+                  </div>
+                ))}
+              </dl>
+            ),
+          }))}
+        />
+      )}
 
       {hire ? (
         <Section id="hire" labelledBy="hire-title">

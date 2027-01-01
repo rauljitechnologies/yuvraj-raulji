@@ -179,6 +179,8 @@ export function personNode({ full = false }: { full?: boolean } = {}) {
       'Digital Transformation',
       'Large Language Models',
       'Retrieval-Augmented Generation',
+      'Model Context Protocol',
+      'n8n',
       'AI Agents',
       'AI Search',
       'Business Automation',
@@ -507,8 +509,22 @@ export function pillarSchema(pillar: Pillar, crumbs: Crumb[]) {
  * price, and an Offer without one is either empty or an invitation to invent
  * a number.
  */
+const offerOf = (name: string, href: string) => ({
+  '@type': 'Offer',
+  itemOffered: { '@type': 'Service', name, url: `${SITE_URL}${href}` },
+});
+
+const offerCatalog = (name: string, itemListElement: readonly object[]) => ({
+  '@type': 'OfferCatalog',
+  name,
+  itemListElement,
+});
+
 export function technologySchema(tech: Technology, crumbs: Crumb[]) {
   const path = techHref(tech.slug);
+  const platformOffers = servicesFor(tech.slug).map((s) =>
+    offerOf(s.label, serviceHref(s.platform, s.slug)),
+  );
   return graph([
     personNode(),
     webPageNode({
@@ -538,14 +554,15 @@ export function technologySchema(tech: Technology, crumbs: Crumb[]) {
             hasOfferCatalog: {
               '@type': 'OfferCatalog',
               name: `${tech.name} services`,
-              itemListElement: servicesFor(tech.slug).map((s) => ({
-                '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: s.label,
-                  url: `${SITE_URL}${serviceHref(s.platform, s.slug)}`,
-                },
-              })),
+              itemListElement: tech.aiWork
+                ? [
+                    offerCatalog(`${tech.name} development`, platformOffers),
+                    offerCatalog(
+                      `Generative AI and AI automation for ${tech.name}`,
+                      tech.aiWork.items.map((j) => offerOf(j.title, j.more.href)),
+                    ),
+                  ]
+                : platformOffers,
             },
           }
         : {}),

@@ -121,6 +121,76 @@ export function ProofCards({ proof }: { proof: NonNullable<Technology['proof']> 
   );
 }
 
+const AI_SERVICE = 'AI and automation';
+
+/** Jobs for AI, one card each, with the first call as the last card. */
+export function AiJobs({ work }: { work: NonNullable<Technology['aiWork']> }) {
+  const { offer, example } = work;
+  return (
+    <>
+      <ul className="pf-jobs">
+        {work.items.map((j) => (
+          <li key={j.title}>
+            <h3>{j.title}</h3>
+            <p>{j.problem}</p>
+            <p>{j.solution}</p>
+            <dl>
+              <div>
+                <dt>Tools</dt>
+                <dd>{j.stack.join(', ')}</dd>
+              </div>
+              <div>
+                <dt>What we measure</dt>
+                <dd>{j.kpi}</dd>
+              </div>
+            </dl>
+            <AskLink from="ai-card" variant="ghost" ask={{ service: AI_SERVICE, message: j.ask.message }}>
+              {j.ask.label}
+            </AskLink>
+            <Link href={j.more.href} className="pf-go">
+              {j.more.label}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+        <li data-offer="true">
+          <h3>{offer.title}</h3>
+          <p>{offer.body}</p>
+          <p>{offer.price}</p>
+          <AskLink from="ai-offer" ask={{ service: AI_SERVICE, message: offer.ask.message }}>
+            {offer.ask.label}
+          </AskLink>
+        </li>
+      </ul>
+
+      <div className="pf-draft">
+        <div>
+          <h3>{example.title}</h3>
+          <p>{example.note}</p>
+        </div>
+        <ul>
+          <li>
+            <h4>Product facts</h4>
+            <p>{example.facts.join(', ')}.</p>
+          </li>
+          <li>
+            <h4>AI draft</h4>
+            <p>
+              {example.draft} <del>{example.wrong}</del>
+            </p>
+          </li>
+          <li>
+            <h4>Approved by a person</h4>
+            <p>{example.final}</p>
+          </li>
+        </ul>
+        <p>{example.why}</p>
+      </div>
+      <p className="pf-proof-note">{work.note}</p>
+    </>
+  );
+}
+
 /** Pick the problem you have, read what can be done about it. */
 export function ProblemPicker({
   problems,
