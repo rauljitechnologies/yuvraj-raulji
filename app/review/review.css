@@ -88,7 +88,14 @@
   border-radius: 14px;
   color: var(--text);
   font-size: 16px;
+  text-align: center;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* Three in a row, so the longest label needs the room to stay on one line. */
+.rvw-show span {
+  padding: 0 12px;
+  white-space: nowrap;
 }
 
 .rvw-chips label:hover span,
