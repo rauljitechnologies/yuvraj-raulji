@@ -232,6 +232,7 @@ const KNOWN_ROUTES = new Set<string>([
   '/about/',
   '/work/',
   '/experience/',
+  '/ai/',
   '/insights/',
   '/contact/',
   '/expertise/',

@@ -307,7 +307,8 @@ export default function Pricing() {
             lede={
               <>
                 Small tasks and large projects follow the same steps. Smaller ones move through them
-                faster. <InlineLink href="/how-we-work/">Read more about how I work</InlineLink>.
+                faster. <InlineLink href="/how-we-work/">Read more about how I work</InlineLink>, or see the{' '}
+                <InlineLink href="/faq/">questions people ask before hiring</InlineLink>.
               </>
             }
             photo="meeting"

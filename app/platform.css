@@ -838,7 +838,7 @@
 
 .yr-page main .pf-head p {
   max-width: 620px;
-  margin: 16px 0 0;
+  margin: 24px 0 0;
   color: var(--text-secondary);
   font-size: 17px;
   line-height: 1.65;
@@ -846,6 +846,7 @@
 
 .pf-head[data-centre='true'] p {
   margin-inline: auto !important;
+  text-wrap: balance;
 }
 
 /* ── What it is ─────────────────────────────────────────────── */
@@ -856,7 +857,7 @@
 
 .yr-page main .pf-what p {
   max-width: 62ch;
-  margin: 20px 0 0;
+  margin: 24px 0 0;
   color: var(--text-secondary);
   font-size: 18px;
   line-height: 1.7;
@@ -1969,6 +1970,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   margin: 0;
   padding: 10px 12px;
   border-radius: 10px;
@@ -2867,7 +2869,7 @@
 }
 
 .yr-page main .pf-project p {
-  margin: 20px 0 0;
+  margin: 24px 0 0;
   color: var(--text-secondary);
   font-size: 18px;
   line-height: 1.6;
@@ -2900,4 +2902,9 @@
   .pf-project {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   }
+}
+
+/* A short last line reads as a mistake in a hero. */
+.yr-page main .pf-lede {
+  text-wrap: balance;
 }

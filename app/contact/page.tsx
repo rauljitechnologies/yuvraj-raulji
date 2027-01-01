@@ -19,7 +19,7 @@ const crumbs: Crumb[] = [
 
 const title = `Contact | Hire a ${ROLE_LINE}`;
 const description =
-  'Contact Yuvraj Raulji, Senior Software Developer. Describe what you need and get a written scope and a figure within a few days. WhatsApp, email or the form below.';
+  'Contact Yuvraj Raulji, Senior Software Developer. Describe what you need and get a written scope and price within a few days, by WhatsApp, email or form.';
 
 export const metadata: Metadata = {
   title,
@@ -105,6 +105,8 @@ const CHANNELS = [
 
 /* Phrased as the question the reader still has, not as a page name. */
 const NEXT_STEPS = [
+  { href: '/faq/', label: 'Read the common questions' },
+  { href: '/technology-partner/', label: 'See how a technology partner works' },
   { href: '/services/', label: 'Find the right service' },
   { href: '/pricing/', label: 'See pricing and engagement models' },
   { href: '/remote-collaboration/', label: 'How remote work runs' },
@@ -190,7 +192,8 @@ export default function ContactPage() {
                 you get a written quote.
               </p>
               <p>
-                Your details are never sold. Messages come to one inbox and I read them myself. If I am not the right person, I will tell you.
+                Your details are never sold. Messages come to one inbox and I read them myself. If I am not the right person, I will tell you. The{' '}
+                <InlineLink href="/privacy-policy/">privacy policy</InlineLink> has the details.
               </p>
               <p>
                 My hourly, monthly and starting project rates are on the{' '}

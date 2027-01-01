@@ -275,24 +275,26 @@ export function CompareTable({
 }) {
   return (
     <div className="bd-table" data-lead={lead} role="region" aria-label={caption} tabIndex={0}>
-      <table>
+      <table role="table">
         <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{first}</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">{first}</th>
             {columns.map((c) => (
-              <th key={c} scope="col">
+              <th key={c} scope="col" role="columnheader">
                 {c}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map((r) => (
-            <tr key={r.head}>
-              <th scope="row">{r.head}</th>
+            <tr key={r.head} role="row">
+              <th scope="row" role="rowheader">{r.head}</th>
               {r.cells.map((cell, i) => (
-                <td key={`${r.head}-${columns[i]}`}>{cell}</td>
+                <td key={`${r.head}-${columns[i]}`} role="cell" data-label={columns[i]}>
+                  {cell}
+                </td>
               ))}
             </tr>
           ))}

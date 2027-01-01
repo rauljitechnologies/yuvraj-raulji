@@ -1277,6 +1277,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     related: [
       {
+        href: '/ai/',
+        label: 'All AI and automation services',
+        note: 'Search, assistants, agents and automated tasks, side by side.',
+      },
+      {
         href: '/services/rag-llm-applications/',
         label: 'RAG and LLM applications, in depth',
         note: 'Retrieval, permissions and evaluation, when answers must cite your data.',

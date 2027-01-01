@@ -267,7 +267,9 @@ export default function Hire() {
               <InlineLink href="/ecommerce-audit/">Start with a technical audit</InlineLink>, which
               has a fixed scope and gives you a written report. Do you work at an agency?{' '}
               <InlineLink href="/agencies/">See the page for agencies</InlineLink>, which explains
-              how I work under your brand.
+              how I work under your brand. My{' '}
+              <InlineLink href="/resume/">resume</InlineLink> and{' '}
+              <InlineLink href="/experience/">work experience</InlineLink> are here too.
             </p>
             <Btn href="/work/" variant="ghost">
               See the work first

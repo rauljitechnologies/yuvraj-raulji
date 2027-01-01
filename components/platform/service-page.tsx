@@ -163,7 +163,7 @@ export function ServicePage({ service }: { service: PlatformService }) {
               </p>
               <MarketsNote />
             </div>
-            <ReadNext links={service.related} />
+            <ReadNext under="next-title" links={service.related} />
           </div>
           <PostCards slugs={service.posts} />
         </Shell>

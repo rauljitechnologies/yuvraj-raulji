@@ -44,7 +44,7 @@ export const POSTS: Record<string, Post> = {
     "img": "/assets/blog/ai-ecommerce-revenue-2026.webp",
     "ogImg": "/assets/blog/ai-ecommerce-revenue-2026.jpg",
     "title": "AI for eCommerce in 2026: Six Practical Use Cases",
-    "excerpt": "Six ways to use AI in an online store, what each one needs, what to measure and where it can go wrong."
+    "excerpt": "Six practical ways to use AI in an online store in 2026: what each one needs, what to measure and where it can go wrong."
   },
   "magento2-checkout-optimization": {
     "cat": "Magento 2",
@@ -65,7 +65,7 @@ export const POSTS: Record<string, Post> = {
     "img": "/assets/blog/shopify-plus-vs-magento2-2026.webp",
     "ogImg": "/assets/blog/shopify-plus-vs-magento2-2026.jpg",
     "title": "Shopify Plus vs Magento 2 in 2026: Which One Fits Your Business?",
-    "excerpt": "A plain comparison of cost, control, B2B features and speed, and which platform suits which business."
+    "excerpt": "Shopify Plus and Magento 2 compared in plain words: cost, control, B2B features and speed, and which one suits which business."
   },
   "aws-magento2-server-setup": {
     "cat": "AWS & Server",
@@ -106,7 +106,7 @@ export const POSTS: Record<string, Post> = {
     "img": "/assets/blog/magento2-pwa-studio-headless.webp",
     "ogImg": "/assets/blog/magento2-pwa-studio-headless.jpg",
     "title": "Magento 2 PWA Studio: Building a Headless Storefront in 2026",
-    "excerpt": "A guide to Magento 2 PWA Studio: the Venia storefront, GraphQL, local setup, speed and hosting."
+    "excerpt": "A developer’s guide to Magento 2 PWA Studio: the Venia storefront, GraphQL, local setup, page speed and hosting."
   }
 };
 

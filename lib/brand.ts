@@ -652,6 +652,8 @@ export interface CaseStudy {
    * something only a SERP sees.
    */
   seoName?: string;
+  /** For search results, where the challenge alone is too short to explain the page. */
+  seoDescription?: string;
   industry: string;
   /** One line on what was built, for the hero. The challenge has its own section. */
   summary: string;
@@ -735,6 +737,8 @@ export const CASES: CaseStudy[] = [
       'A separate storefront for a growing fashion brand, connected to its eCommerce platform through an API.',
     challenge:
       'A growing fashion brand needed a faster storefront while its catalogue and traffic kept increasing.',
+    seoDescription:
+      'Case study: a headless storefront for a growing fashion brand, connected to its eCommerce platform by API for better control of speed and releases.',
     approach:
       'I separated the storefront from the eCommerce platform and connected them through an API. The storefront can be released by itself, and its speed is easier to control.',
     technology: ['Headless', 'Storefront API', 'Performance'],
@@ -886,6 +890,8 @@ export const CASES: CaseStudy[] = [
       'One Magento 2 installation that runs several storefronts from a single large catalogue.',
     challenge:
       'The catalogue was so large and varied that its structure affected speed, search and daily work.',
+    seoDescription:
+      'Case study: one Magento 2 installation running several storefronts from a single large catalogue, and how structure, caching and search were planned.',
     approach:
       'Magento 2, because the category tree, the attributes and the size all needed it. For a small store with one catalogue, it would have been too much.',
     technology: ['Magento 2', 'Multi-category', 'Scale'],

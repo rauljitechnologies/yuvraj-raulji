@@ -578,6 +578,7 @@ export const GROWTH_SERVICE_PAGES: readonly ServicePage[] = [
       { q: 'Can an agent run without supervision?', a: 'For low-risk, reversible actions with a good track record, yes. For refunds, pricing and anything sent to a customer, I recommend keeping a person on the approval.' },
     ],
     related: [
+      { href: '/ai/', label: 'All AI and automation services', note: 'If you are not sure an agent is the right answer.' },
       { href: '/services/rag-llm-applications/', label: 'RAG and LLM applications', note: 'When the need is a trustworthy answer and not an action.' },
       { href: '/ai-automation/', label: 'AI automation, and where to begin', note: 'The wider picture, including the processes to leave alone.' },
       { href: '/services/api-integration/', label: 'API integration, the tools an agent calls', note: 'An agent is only as dependable as the systems beneath it.' },

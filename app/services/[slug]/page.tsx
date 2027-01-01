@@ -220,6 +220,8 @@ export default async function ServiceDetail({ params }: Props) {
                 srcSet={`${service.project.image.src}-640.webp 640w, ${service.project.image.src}-1200.webp 1200w`}
                 sizes="(max-width: 899px) 92vw, 640px"
                 alt={service.project.image.alt}
+                width={1200}
+                height={615}
                 loading="lazy"
                 decoding="async"
               />
@@ -313,7 +315,7 @@ export default async function ServiceDetail({ params }: Props) {
               All services
             </Btn>
           </Head>
-          <ReadNext links={service.related} />
+          <ReadNext under="next-title" links={service.related} />
         </Shell>
       </Section>
     </Page>

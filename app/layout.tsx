@@ -387,7 +387,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               strategy="lazyOnload"
             />
             <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
+              {`if (!/(^|\\.)yuvrajraulji\\.com$/.test(location.hostname)) window['ga-disable-${GA_MEASUREMENT_ID}'] = true;
+window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_MEASUREMENT_ID}');`}

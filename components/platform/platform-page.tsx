@@ -318,7 +318,7 @@ export function PlatformPage({ tech }: { tech: Technology }) {
               </p>
               <MarketsNote />
             </div>
-            <ReadNext links={tech.related} />
+            <ReadNext under="next-title" links={tech.related} />
           </div>
           <PostCards slugs={tech.posts} />
         </Shell>

@@ -13,7 +13,7 @@ const crumbs: Crumb[] = [
   { name: 'FAQ', href: '/faq/' },
 ];
 
-const title = 'FAQ | Yuvraj Raulji';
+const title = 'eCommerce Project FAQ: Before You Hire | Yuvraj Raulji';
 
 export const metadata: Metadata = {
   title,

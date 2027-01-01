@@ -493,6 +493,66 @@
   font-weight: 600;
 }
 
+/* On a phone each row is a block, so no column is cut off at the edge.
+   The markup carries table roles, because display: block removes them. */
+@media (width < 768px) {
+  .bd-table table {
+    min-width: 0;
+  }
+
+  .bd-table :is(table, tbody, tr, tbody th, td) {
+    display: block;
+  }
+
+  .bd-table thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .bd-table tbody tr {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bd-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .bd-table tbody :is(th, td) {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .bd-table tbody th {
+    font-size: 18px;
+  }
+
+  .bd-table tbody td {
+    margin-top: 12px;
+  }
+
+  .bd-table td::before {
+    display: block;
+    color: var(--text);
+    content: attr(data-label);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .bd-table[data-lead='true'] tbody td:nth-child(2) {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+
+  .bd-table[data-lead='true'] td:nth-child(2)::before {
+    color: #ffffff;
+  }
+}
+
 /* ── Layer stack ────────────────────────────────────────────── */
 .bd-stack {
   display: grid;
@@ -792,6 +852,11 @@
 @media (min-width: 640px) {
   .bd-next {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* An odd last card fills the line. */
+  .bd-next li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 

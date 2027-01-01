@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   /* Trimmed on a word boundary. `slice(0, 155)` alone cuts mid-word the first
      time a challenge runs past the limit; none does today, which is exactly
      why the bug would ship unnoticed. */
-  const description = truncate(study.challenge, 155);
+  const description = truncate(study.seoDescription ?? study.challenge, 155);
   return {
     title,
     description,
