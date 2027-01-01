@@ -1,8 +1,7 @@
 const $ = id => document.getElementById(id), err = $('err');
-let T, Room, Hull;
+let T, Hull;
 try {
   T = await import('three');
-  ({ RoomEnvironment: Room } = await import('three/addons/environments/RoomEnvironment.js'));
   ({ ConvexGeometry: Hull } = await import('three/addons/geometries/ConvexGeometry.js'));
 } catch (e) { err.textContent = 'The 3D library did not load. Check your connection and reload the page.'; throw e; }
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -18,30 +17,76 @@ const lathe = pts => new T.LatheGeometry(pts.map(p => new T.Vector2(...p)), 96);
 const H = Math.PI / 2;
 
 /* ---------- metals, stones and a brilliant cut ---------- */
-const METALS = [['Yellow gold', '#eeb33f', 0], ['Rose gold', '#eb9a7c', 1500], ['White gold', '#e4e7ec', 4000]];
-const STONES = [['Diamond', '#f5f9ff', 0], ['Ruby', '#e0062f', -9000], ['Emerald', '#00a15a', -6000], ['Sapphire', '#1646e0', -7500]];
+const METALS = [['Yellow gold', '#f6c566', 0], ['Rose gold', '#eda98c', 1500], ['White gold', '#dfdedb', 4000]];
+const STONES = [['Diamond', '#fdfeff', 0], ['Ruby', '#e3123c', -9000], ['Emerald', '#12b26b', -6000], ['Sapphire', '#2350e6', -7500]];
 const ringOf = (n, rad, y, off = 0) => Array.from({ length: n }, (_, i) => { const a = (i + off) / n * Math.PI * 2; return V(Math.cos(a) * rad, y, Math.sin(a) * rad); });
-// table up (+y), 1 wide
-const cut = new Hull([...ringOf(8, .28, .17), ...ringOf(8, .41, .11, .5), ...ringOf(16, .5, .015), ...ringOf(16, .5, -.015), ...ringOf(8, .27, -.22, .5), V(0, -.42, 0)]);
-const gemMat = c => {
-  const m = mat(c, .04, 1, { emissive: c, emissiveIntensity: .1 });
-  // light bouncing inside a stone breaks it into small triangles: tilt the surface a little differently in each one
-  m.onBeforeCompile = h => {
-    h.vertexShader = h.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGem;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGem = position;');
-    h.fragmentShader = h.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vGem;
-vec3 gemHash(vec2 c) { return fract(sin(vec3(dot(c, vec2(127.1, 311.7)), dot(c, vec2(269.5, 183.3)), dot(c, vec2(419.2, 371.9)))) * 43758.5453) - .5; }`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-{
-  float ga = atan(vGem.z, vGem.x) / 6.2831853 * 16., gr = length(vGem.xz) * 9., band = floor(gr);
-  float fa = ga + mod(band, 2.) * .5, tri = step(abs(fract(fa) - .5) * 2., fract(gr));
-  vec2 cell = vec2(mod(floor(fa + (1. - tri) * .5), 16.) + tri * 40., band + (vGem.y < 0. ? 20. : 0.));
-  normal = normalize(normal + gemHash(cell) * 1.15);
-}`);
-  };
-  return m;
+/* A round brilliant, 1 wide, table up (+y): 57 polished faces at the angles cutters use, and a thin girdle.
+   Each face is a plane (normal, distance), which is also what the stone's shader traces light against. */
+const RAD = Math.PI / 180, faces = [new T.Vector4(0, 1, 0, .165)], few = [new T.Vector4(0, 1, 0, .165)];
+const facet = (to, n, off, angle, up, rad, y) => { for (let i = 0; i < n; i++) { const a = (i + off) / n * Math.PI * 2, v = V(Math.cos(a) * Math.sin(angle * RAD), up * Math.cos(angle * RAD), Math.sin(a) * Math.sin(angle * RAD)); to.push(new T.Vector4(v.x, v.y, v.z, v.x * Math.cos(a) * rad + v.z * Math.sin(a) * rad + v.y * y)); } };
+facet(faces, 8, 0, 34.5, 1, .492, .012); facet(faces, 8, .5, 21, 1, .282, .165); facet(faces, 16, .5, 41, 1, .5, .012);
+facet(faces, 8, 0, 40.8, -1, .492, -.012); facet(faces, 16, .5, 42.3, -1, .5, -.012);
+facet(few, 8, 0, 36, 1, .485, .012); facet(few, 8, 0, 41, -1, .485, -.012); // the single cut: 17 faces, what cutters give very small stones
+const sides = []; for (let i = 0; i < 32; i++) { const a = (i + .5) / 32 * Math.PI * 2; sides.push(new T.Vector4(Math.cos(a), 0, Math.sin(a), .497)); }
+const carve = faces => { // corners are where three planes meet and no other plane cuts them off
+  const all = [...faces, ...sides], pts = [], seen = new Set(), c = V(), x = V(), t = V();
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { c.crossVectors(all[i], all[j]); if (c.lengthSq() < 1e-6) continue;
+    for (let k = j + 1; k < all.length; k++) { const d = c.dot(all[k]); if (Math.abs(d) < 1e-5) continue;
+      x.copy(c).multiplyScalar(all[k].w).add(t.crossVectors(all[j], all[k]).multiplyScalar(all[i].w)).add(t.crossVectors(all[k], all[i]).multiplyScalar(all[j].w)).divideScalar(d);
+      if (x.lengthSq() > .3 || all.some(p => p.x * x.x + p.y * x.y + p.z * x.z > p.w + 1e-5)) continue;
+      const id = x.toArray().map(n => Math.round(n * 2e3)).join(); if (!seen.has(id)) { seen.add(id); pts.push(x.clone()); } } }
+  return new Hull(pts);
 };
-const white = gemMat('#f5f9ff'), pearl = mat('#fbf1e4', .22, 0, { clearcoat: 1, iridescence: .5, sheen: 1 });
+const cut = carve(faces), tiny = carve(few);
+
+/* Light goes into a stone, bounces between its faces and leaves, a little differently for red, green and blue. This follows it. */
+const room = { value: null }, cutFaces = faces;
+const gemMat = (c, bounces = 4, faces, tint = { value: new T.Color(c) }, lift = 1) => {
+  if (!faces) { const m = gemMat(c, bounces, cutFaces, tint); m.small = gemMat(c, 3, few, tint, 1.6); return m; } // the small stones share the big one's colour
+  const m = new T.ShaderMaterial({
+    defines: { FACES: faces.length, BOUNCES: bounces },
+    uniforms: { P: { value: faces }, room, tint, lift: { value: lift } },
+    vertexShader: `
+      varying vec3 vP, vE; varying vec3 vN; varying vec3 vA, vB, vC;
+      void main() {
+        mat4 M = modelMatrix;
+        #ifdef USE_INSTANCING
+          M = M * instanceMatrix;
+        #endif
+        vP = position; vN = normal; vE = (inverse(M) * vec4(cameraPosition, 1.)).xyz;
+        vA = M[0].xyz; vB = M[1].xyz; vC = M[2].xyz;
+        gl_Position = projectionMatrix * viewMatrix * M * vec4(position, 1.);
+      }`,
+    fragmentShader: `
+      uniform vec4 P[FACES]; uniform samplerCube room; uniform vec3 tint; uniform float lift;
+      varying vec3 vP, vE, vN, vA, vB, vC;
+      vec3 look(vec3 d) { return textureCube(room, normalize(mat3(vA, vB, vC) * d)).rgb; }
+      float mirror(float c) { return .172 + .828 * pow(1. - clamp(c, 0., 1.), 5.); }
+      void main() {
+        vec3 n = normalize(vN), v = normalize(vP - vE), soak = -log(clamp(tint, .01, .998)) * .62;
+        float f = mirror(-dot(v, n)), far = 0., left = 1. - f;
+        vec3 sum = look(reflect(v, n)) * f, o = vP, d = refract(v, n, 1. / 2.42);
+        for (int b = 0; b < BOUNCES; b++) {
+          float t = 9.; vec3 h = vec3(0., 1., 0.);
+          for (int i = 0; i < FACES; i++) { float a = dot(P[i].xyz, d); if (a > 1e-4) { float s = (P[i].w - dot(P[i].xyz, o)) / a; if (s < t) { t = s; h = P[i].xyz; } } }
+          t = max(t, 0.); o += d * t; far += t;
+          vec3 g = refract(d, -h, 2.42);
+          if (dot(g, g) > 0.) {
+            float k = mirror(dot(g, h)); vec3 rr = refract(d, -h, 2.36), bb = refract(d, -h, 2.49); if (dot(bb, bb) == 0.) bb = g;
+            sum += left * (1. - k) * exp(-soak * far) * vec3(look(rr).r, look(g).g, look(bb).b); left *= k;
+          }
+          d = reflect(d, h);
+        }
+        gl_FragColor = vec4((sum + left * exp(-soak * far) * look(d) * .7) * lift + tint * (lift - 1.) * .16, 1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  m.color = tint.value; return m;
+};
+const white = gemMat('#fdfeff'), pearl = mat('#f6e9dc', .2, 0, { clearcoat: .6, clearcoatRoughness: .1, iridescence: .35, iridescenceIOR: 1.6, sheen: 1, sheenColor: '#ffe3dc', sheenRoughness: .4 });
 const many = (g, geo, m, list) => { // list: [position, direction the top faces, size]
+  if (geo === cut && list[0][2] < .2) { geo = tiny; m = m.small; }
   const o = new T.InstancedMesh(geo, m, list.length), d = new T.Object3D();
   list.forEach(([p, n, k], i) => { d.position.copy(p); d.quaternion.setFromUnitVectors(V(0, 1, 0), n.clone().normalize()); d.scale.setScalar(k); d.updateMatrix(); o.setMatrixAt(i, d.matrix); });
   o.castShadow = o.receiveShadow = true; g.add(o); return o;
@@ -174,25 +219,27 @@ const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20C5 15 3 11.500 3 8.500A4.
 /* ---------- one canvas over the whole page: 1 unit is 100px at the page's surface, so a piece can sit on any element ---------- */
 let R; try { R = new T.WebGLRenderer({ canvas: $('c'), antialias: true, alpha: true }); }
 catch (e) { err.textContent = 'This browser cannot show 3D. Try a recent Chrome, Edge, Safari or Firefox.'; throw e; }
-R.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 1.75 : 2)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.NeutralToneMapping;
+let sharp = Math.min(devicePixelRatio, innerWidth < 760 ? 1.75 : 1.5); R.setPixelRatio(sharp); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .95;
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .5, 200);
-scene.environment = new T.PMREMGenerator(R).fromScene(new Room(), .04).texture; scene.environmentIntensity = .7;
-const sun = new T.DirectionalLight('#fff', 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 9; sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; sun.position.set(-3.2, 5.5, 20); scene.add(sun, sun.target);
+/* the photo studio: a dark room, soft boxes above and at the sides, thin strips for the long highlights on metal */
+const studio = new T.Scene(), glow = (w, h, x, y, z, k, c = '#fff') => { const o = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); o.position.set(x, y, z); o.lookAt(0, 0, 0); studio.add(o); };
+const walls = new T.SphereGeometry(30, 48, 32), wc = [], wp = walls.attributes.position; for (let i = 0; i < wp.count; i++) { const y = wp.getY(i) / 30, k = .07 + .3 * Math.max(0, y) ** 1.5 + .12 * Math.max(0, -y) ** 2; wc.push(k, k * .96, k * .92); }
+walls.setAttribute('color', new T.Float32BufferAttribute(wc, 3)); studio.add(new T.Mesh(walls, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+glow(13, 9, -3, 14, 5, 5.5); glow(5, 15, -15, 3, 6, 6.5, '#fff6ea'); glow(4, 14, 15, 2, 4, 4.5, '#eef4ff'); glow(16, 2, 0, -12, 8, 1.6, '#ffe9cf');
+glow(1.4, 12, -6, 5, 15, 7); glow(1.4, 9, 8, 7, 13, 6); glow(9, 3, 2, 9, 15, 3.2); glow(3, 12, -10, 2, -12, 5); glow(3, 12, 11, 4, -11, 5);
+for (let i = 0; i < 16; i++) { const a = i * 2.4, y = 3 + (i * 37 % 11); glow(.9, .9, Math.cos(a) * 12, y, Math.sin(a) * 12, 16); }
+const cube = new T.WebGLCubeRenderTarget(512, { type: T.HalfFloatType }); { const q = R.toneMapping; R.toneMapping = T.NoToneMapping; new T.CubeCamera(.1, 60, cube).update(R, studio); R.toneMapping = q; } room.value = cube.texture;
+scene.environment = new T.PMREMGenerator(R).fromScene(studio, .01).texture; scene.environmentIntensity = .95;
+const sun = new T.DirectionalLight('#fff3e0', 1.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 9; sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; sun.position.set(-3.2, 5.5, 20); scene.add(sun, sun.target);
 const wall = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({ opacity: .24, depthWrite: false })); wall.position.z = -2; wall.receiveShadow = true; scene.add(wall);
-// stones get their own room: dark, with many small lamps, so each facet is either dark or bright
-const lamps = new T.Scene(); lamps.add(new T.Mesh(new T.SphereGeometry(20, 32, 16), new T.MeshBasicMaterial({ color: '#8f9bb0', side: T.BackSide })));
-for (let i = 0; i < 46; i++) { const y = 1 - 2 * (i + .5) / 46, a = i * 2.4, q = Math.sqrt(1 - y * y), b = new T.Mesh(new T.SphereGeometry(i % 3 ? 1.1 : 2.3, 12, 8), new T.MeshBasicMaterial({ color: new T.Color(['#ffffff', '#ffe9c8', '#cfe4ff'][i % 3]).multiplyScalar(i % 3 ? 6 : 3.5) })); b.position.set(Math.cos(a) * q * 13, y * 13, Math.sin(a) * q * 13); lamps.add(b); }
-const sparkle = new T.PMREMGenerator(R).fromScene(lamps, 0).texture;
-white.envMap = sparkle; white.envMapIntensity = 1;
-
 const views = []; // every piece on the page: the element it belongs to, and how far out it is
 function piece(el, i, fit, pick = ITEMS[i].pick) {
-  const g = new T.Group(), m = mat(METALS[0][1], .2, 1), s = gemMat(STONES[0][1]); m.envMap = scene.environment; m.envMapIntensity = 1.25; s.envMap = sparkle; s.envMapIntensity = 1.15;
+  const g = new T.Group(), m = mat(METALS[0][1], .13, 1), s = gemMat(STONES[0][1]);
   build[ITEMS[i].id](g, m, s); scene.add(g);
   const v = { el, i, g, m, s, fit, o: 0, v: 0, to: 0, inside: 1, ry: ITEMS[i].turn, rx: 0, held: 0, pick: [...pick] }; paint(v); views.push(v); return v;
 }
-const paint = v => { v.m.color.set(METALS[v.pick[0]][1]); v.s.color.set(STONES[v.pick[1]][1]); v.s.emissive.set(STONES[v.pick[1]][1]); };
-const drop = v => { scene.remove(v.g); v.g.traverse(o => o.isInstancedMesh && o.dispose()); v.m.dispose(); v.s.dispose(); views.splice(views.indexOf(v), 1); };
+const paint = v => { v.m.color.set(METALS[v.pick[0]][1]); v.s.color.set(STONES[v.pick[1]][1]); };
+const drop = v => { scene.remove(v.g); v.g.traverse(o => o.isInstancedMesh && o.dispose()); v.m.dispose(); v.s.dispose(); v.s.small.dispose(); views.splice(views.indexOf(v), 1); };
 
 /* ---------- shop ---------- */
 $('grid').innerHTML = ITEMS.map((t, i) => `<li data-i="${i}"><a href="#${t.slug}" draggable="false"><span class="tile" data-stage style="background:${t.bg}">${t.tag ? `<span class="tag">${t.tag}</span>` : ''}</span><h3>${t.name}</h3></a><button class="heart" data-heart="${i}" aria-pressed="false" aria-label="Save ${t.name}">${HEART}</button><div class="meta">18K, ${t.grams} g, ${STONES[t.pick[1]][0].toLowerCase()}</div><div class="row"><b>${money(cost(i, t.pick))}</b><button data-add="${i}" aria-label="Add ${t.name} to bag">Add</button></div></li>`).join('');
@@ -291,9 +338,10 @@ function size() {
   Object.assign(sun.shadow.camera, { left: -w / 200 - 2, right: w / 200 + 2, top: ch / 200 + 1, bottom: -ch / 200 - 1, near: 1, far: 50 }); sun.shadow.camera.updateProjectionMatrix();
 }
 addEventListener('resize', size);
-let last = performance.now();
+let last = performance.now(), slow = 0, tick = false; // a device that cannot keep up gets fewer pixels, never fewer frames
 function frame(now) {
   const dt = Math.max(0, Math.min((now - last) / 1000, .05)); last = now;
+  slow = Math.max(0, slow + (dt > .022 ? 1 : -1)); if (slow > 14 && sharp > .9) { slow = 0; sharp = Math.max(.9, sharp * .78); R.setPixelRatio(sharp); }
   if (playing && !drag && !big && scrollY < innerHeight) { clock += dt; if (clock > 3) hero(goal + 1); }
   phase = still ? goal : phase + (goal - phase) * Math.min(1, dt * 3.2);
   document.body.style.setProperty('--top', $('bag').closest('header').getBoundingClientRect().bottom + 'px');
@@ -324,6 +372,7 @@ function frame(now) {
       v.ry += flat ? Math.atan2(Math.sin(rest - v.ry), Math.cos(rest - v.ry)) * Math.min(1, dt * 3) : deep && k < .9 ? (t.turn - v.ry) * Math.min(1, dt * 3) : dt * (.25 + .5 * k); }
     v.g.rotation.set(t.tilt + .1 + v.rx, v.ry, 0);
   }
+  sun.shadow.autoUpdate = false; if ((tick = !tick)) sun.shadow.needsUpdate = true; // shadows are soft, so every second frame is enough
   R.render(scene, cam);
 }
 const start = d => { bag = d?.bag || {}; saved = d?.saved || []; $('q').value = d?.q || ''; filter(); size(); hero(0); icon(); drawBag(); route(); err.remove(); R.setAnimationLoop(frame); };
