@@ -180,6 +180,15 @@ export interface ServicePage {
   technologies: readonly ServiceTechGroup[];
   process: readonly ServiceStep[];
 
+  /** One named store and what was done there. Only what Yuvraj has confirmed; no results. */
+  project?: {
+    name: string;
+    /** `src` without the width, for the -640 and -1200 files. */
+    image: { src: string; alt: string };
+    body: string;
+    did: readonly string[];
+  };
+
   /** A working example drawn under the short answer. Sample data only. */
   demo?: 'one-dashboard';
 
@@ -3391,7 +3400,7 @@ const GROUPS: readonly { name: string; slugs: readonly string[] }[] = [
     name: 'Search, speed and conversion',
     slugs: [
       'technical-seo', 'ecommerce-seo', 'performance-optimization', 'conversion-rate-optimization',
-      'analytics-tracking', 'search-experience-optimization', 'geo-aeo-optimization',
+      'analytics-tracking', 'moengage-webengage-integration', 'search-experience-optimization', 'geo-aeo-optimization',
     ],
   },
   {

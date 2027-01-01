@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Check } from 'lucide-react';
 import { CompareTable } from '../../../components/chrome/bands';
 import { askPose } from '../../../components/chrome/portrait-frame';
 import { heroPhotoFor } from '../../../components/chrome/hero-photo';
@@ -209,6 +210,39 @@ export default async function ServiceDetail({ params }: Props) {
           <Boundary body={service.boundary.body} {...service.boundary.link} />
         </Shell>
       </Section>
+
+      {service.project ? (
+        <Section id="project" labelledBy="project-title">
+          <Shell>
+            <div className="pf-project">
+              <img
+                src={`${service.project.image.src}-1200.webp`}
+                srcSet={`${service.project.image.src}-640.webp 640w, ${service.project.image.src}-1200.webp 1200w`}
+                sizes="(max-width: 899px) 92vw, 640px"
+                alt={service.project.image.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <Lines
+                  as="h2"
+                  id="project-title"
+                  lines={accentLast(['My part in', `the ${service.project.name} project.`])}
+                />
+                <p>{service.project.body}</p>
+                <ul>
+                  {service.project.did.map((d) => (
+                    <li key={d}>
+                      <Check size={20} strokeWidth={2.4} aria-hidden="true" />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Shell>
+        </Section>
+      ) : null}
 
       {service.feature ? (
         <Section id="guide" labelledBy="guide-title">

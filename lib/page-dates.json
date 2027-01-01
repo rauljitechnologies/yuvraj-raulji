@@ -8,7 +8,7 @@
     "date": null
   },
   "/agencies/": {
-    "hash": "4d40b2ac8391185d",
+    "hash": "46fb7cbba76238db",
     "date": "2027-01-01"
   },
   "/ai-automation/": {
@@ -88,7 +88,7 @@
     "date": "2027-01-01"
   },
   "/hire/": {
-    "hash": "802d4305eb9420b8",
+    "hash": "5d0d0e5d107bdb64",
     "date": "2027-01-01"
   },
   "/how-we-work/": {
@@ -168,7 +168,7 @@
     "date": "2027-01-01"
   },
   "/mixpanel/": {
-    "hash": "9784ea565468675c",
+    "hash": "e6691cba9b22708f",
     "date": "2027-01-01"
   },
   "/nextjs/": {
@@ -192,7 +192,7 @@
     "date": null
   },
   "/services/": {
-    "hash": "a98e1fb735c86c81",
+    "hash": "d8993dbda36b3061",
     "date": "2027-01-01"
   },
   "/services/adobe-commerce-development/": {
@@ -208,7 +208,7 @@
     "date": null
   },
   "/services/analytics-tracking/": {
-    "hash": "5e6b5ba2ef130203",
+    "hash": "81f8e683ee470b70",
     "date": "2027-01-01"
   },
   "/services/api-integration/": {
@@ -269,6 +269,10 @@
   },
   "/services/magento-development/": {
     "hash": "d28cfba3fdbbd2d5",
+    "date": "2027-01-01"
+  },
+  "/services/moengage-webengage-integration/": {
+    "hash": "491fd2c1d7932003",
     "date": "2027-01-01"
   },
   "/services/nextjs-development/": {

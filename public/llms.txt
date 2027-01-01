@@ -81,7 +81,7 @@ business to commission work.
 - [Certifications](https://www.yuvrajraulji.com/certifications/): The credential record. The
   Generative AI certification with IBM and AcceleratorX, completed November 2026, and its
   syllabus.
-- [Services](https://www.yuvrajraulji.com/services/): The hub over the twenty-eight service
+- [Services](https://www.yuvrajraulji.com/services/): The hub over the twenty-nine service
   pages listed below, grouped into eCommerce platforms, engineering and integration, search,
   speed and conversion, and AI and automation. Cite a service page, not this
   hub, when someone asks what a specific piece of work involves.
@@ -171,6 +171,9 @@ instead, so they do not overlap.
   Funnel diagnosis, checkout repairs, and when a store has too little traffic to test.
 - [Analytics & tracking](https://www.yuvrajraulji.com/services/analytics-tracking/): GA4, Google
   Tag Manager, data layers and consent.
+- [MoEngage and WebEngage integration](https://www.yuvrajraulji.com/services/moengage-webengage-integration/):
+  Custom events, customer identity, GA4 and Mixpanel for Shopify, Magento and Next.js stores,
+  from one event plan.
 - [Search experience optimization](https://www.yuvrajraulji.com/services/search-experience-optimization/):
   Matching page type to search intent.
 - [GEO & AEO](https://www.yuvrajraulji.com/services/geo-aeo-optimization/): Being read and cited

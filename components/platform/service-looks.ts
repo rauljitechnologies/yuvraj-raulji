@@ -41,6 +41,7 @@ export const SERVICE_LOOKS: Record<string, ServiceLook> = {
   'ai-agents': { tone: 'indigo', photo: 'dusk' },
   'rag-llm-applications': { tone: 'indigo', photo: 'olive' },
   'analytics-tracking': { tone: 'indigo', photo: 'laptop' },
+  'moengage-webengage-integration': { tone: 'purple', photo: 'olive' },
   'technical-seo': { tone: 'bronze', photo: 'polo' },
   'ecommerce-seo': { tone: 'bronze', photo: 'laptop' },
   'geo-aeo-optimization': { tone: 'bronze', photo: 'glass' },

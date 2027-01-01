@@ -2851,3 +2851,53 @@
     order: -1;
   }
 }
+
+/* ── One named store on a service page ───────────────────────── */
+.pf-project {
+  display: grid;
+  gap: 32px 64px;
+  align-items: center;
+}
+
+.pf-project img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.yr-page main .pf-project p {
+  margin: 20px 0 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.pf-project ul {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0 0;
+  padding: 0;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.pf-project li {
+  display: flex;
+  gap: 12px;
+  line-height: 1.4;
+}
+
+.pf-project li svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-bright);
+}
+
+@media (width >= 900px) {
+  .pf-project {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}

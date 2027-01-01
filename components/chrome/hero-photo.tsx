@@ -86,6 +86,7 @@ const PAGE_PHOTOS: Record<string, HeroPhotoName> = {
   'erp-crm-integration': 'handshake',
   'workflow-automation': 'maker',
   'ecommerce-dashboard': 'plan',
+  'moengage-webengage-integration': 'telephone',
   'ai-ecommerce-development': 'arcade',
   // the services under each platform
   architecture: 'bridge',

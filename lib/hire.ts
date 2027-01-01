@@ -330,6 +330,11 @@ export const MORE_AREAS = [
     body: 'Stores, marketplaces, couriers and payments on one admin screen, checked by AI.',
   },
   {
+    href: '/services/moengage-webengage-integration/',
+    name: 'MoEngage, WebEngage and GA4',
+    body: 'Custom events and customer identity, so messages and reports use the same facts.',
+  },
+  {
     href: '/services/nodejs-development/',
     name: 'Node.js and databases',
     body: 'APIs and background jobs with MySQL, PostgreSQL, MongoDB and Redis, hosted on AWS with Docker.',

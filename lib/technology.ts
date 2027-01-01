@@ -3688,12 +3688,8 @@ const MIXPANEL: Technology = {
     ],
     note:
       'These tools do different jobs and many businesses use more than one. Before you buy another, check whether one you already have can answer the question.',
-    /* WebEngage and MoEngage are the natural third column here and neither page
-       exists yet, so they are named in the table and not linked. A link to an
-       unbuilt page is the mistake the platform-service model already guards
-       against; the technology registry has no such guard, so it is caught by
-       hand. Add both hrefs when those pages ship. */
     links: [
+      { href: '/services/moengage-webengage-integration/', label: 'MoEngage and WebEngage integration, when events should send messages' },
       { href: '/ai-commerce/', label: 'AI commerce, where behavioural data becomes personalization' },
       { href: '/ai-automation/', label: 'AI automation, when the reporting turns into a process' },
       { href: '/expertise/ecommerce-consulting/', label: 'eCommerce consulting, for which decisions need data at all' },
@@ -3718,7 +3714,7 @@ const MIXPANEL: Technology = {
     },
   ],
   outcomesNote:
-    'The measurement work on this site uses GA4, Google Tag Manager and the dataLayer, not Mixpanel. The same planning applies: agree the names and rules first, then add the tracking.',
+    'I have set up Mixpanel on online stores beside GA4, MoEngage and WebEngage. I have no result figures to publish from that work, so none are shown here.',
 
   faqs: [
     {
