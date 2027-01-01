@@ -38,20 +38,20 @@ export const SITE_URL = 'https://www.yuvrajraulji.com';
  * handle on one platform from a handle on another is the exact failure mode,
  * and it is tempting here because three of these already share `iamyuvrajraulji`.
  *
- * Confirmed and live, 4 Sep 2026:
+ * The first three were confirmed and live on 4 Sep 2026:
  */
 export const PROFILES: readonly string[] = [
   CONTACT.linkedin,
   CONTACT.instagram,
   CONTACT.facebook,
+  /* Opened on 1 Jan 2027. It names him and links back to this site. It has no
+     public repositories yet, so no page shows a visitor a link to it. */
+  'https://github.com/toyuvrajraulji',
   /*
-   * Awaiting URLs. Yuvraj has confirmed a GitHub, an X account and a
-   * publishing profile exist; the URLs are not on the record yet, and a
-   * plausible-looking guess in structured data is worse than an absence.
-   *
-   * Add each one here once opened and checked. GitHub is the highest value of
-   * the three for a technology consultant, and X additionally unlocks the
-   * `twitter:site` and `twitter:creator` tags the site does not currently set.
+   * Waiting: Upwork and Fiverr. Yuvraj gave both links, but both sites refuse
+   * automated visits, so nobody has confirmed yet that a signed-out visitor can
+   * open them. An X account and a publishing profile also exist, without URLs.
+   * X would also allow the `twitter:site` and `twitter:creator` tags.
    */
 ];
 
