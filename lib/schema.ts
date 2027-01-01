@@ -1253,7 +1253,7 @@ export function articleSchema({
       url: `${SITE_URL}${path}`,
       image: `${SITE_URL}${post.ogImg}`,
       datePublished: published,
-      dateModified: published,
+      dateModified: post.updated ? postDateISO(post.updated) : published,
       articleSection: post.cat,
       ...(keywords?.length ? { keywords: keywords.join(', ') } : {}),
       ...(timeRequired ? { timeRequired } : {}),

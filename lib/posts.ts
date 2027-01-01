@@ -9,6 +9,8 @@ export interface Post {
   seoTitle?: string;
   filter: string;
   date: string;
+  /** Set only when the facts in the article were checked and changed. */
+  updated?: string;
   readTime: string;
   /** On-page cover, self-hosted WebP. */
   img: string;
@@ -25,26 +27,27 @@ export interface Post {
 
 export const POSTS: Record<string, Post> = {
   "magento2-seo-technical-audit": {
-    "seoTitle": "Magento 2 SEO Audit: The Complete Technical Guide (2026)",
+    "seoTitle": "Magento 2 SEO Audit: The Complete Technical Guide",
     "cat": "Magento 2",
     "filter": "magento-2",
     "date": "12 Jun 2026",
+    "updated": "01 Jan 2027",
     "readTime": "8 min read",
     "img": "/assets/blog/magento2-seo-technical-audit.webp",
     "ogImg": "/assets/blog/magento2-seo-technical-audit.jpg",
-    "title": "Magento 2 SEO: The Complete Technical Audit Guide 2026",
+    "title": "Magento 2 SEO: The Complete Technical Audit Guide",
     "excerpt": "How to check a Magento 2 store step by step: sitemaps, canonical tags, hreflang, structured data and Core Web Vitals."
   },
   "ai-ecommerce-revenue-2026": {
-    "seoTitle": "AI for eCommerce in 2026: Six Practical Use Cases",
+    "seoTitle": "AI for eCommerce: Six Practical Use Cases",
     "cat": "AI & Automation",
     "filter": "ai-automation",
     "date": "08 Jun 2026",
     "readTime": "11 min read",
     "img": "/assets/blog/ai-ecommerce-revenue-2026.webp",
     "ogImg": "/assets/blog/ai-ecommerce-revenue-2026.jpg",
-    "title": "AI for eCommerce in 2026: Six Practical Use Cases",
-    "excerpt": "Six practical ways to use AI in an online store in 2026: what each one needs, what to measure and where it can go wrong."
+    "title": "AI for eCommerce: Six Practical Use Cases",
+    "excerpt": "Six practical ways to use AI in an online store: what each one needs, what to measure and where it can go wrong."
   },
   "magento2-checkout-optimization": {
     "cat": "Magento 2",
@@ -57,14 +60,15 @@ export const POSTS: Record<string, Post> = {
     "excerpt": "Six steps to a simpler Magento 2 checkout: layout, guest checkout, address, payment, reassurance and forms for phones."
   },
   "shopify-plus-vs-magento2-2026": {
-    "seoTitle": "Shopify Plus vs Magento 2 in 2026: Enterprise Comparison",
+    "seoTitle": "Shopify Plus vs Magento 2 in 2027: Enterprise Comparison",
     "cat": "Shopify",
     "filter": "shopify",
     "date": "10 May 2026",
+    "updated": "01 Jan 2027",
     "readTime": "12 min read",
     "img": "/assets/blog/shopify-plus-vs-magento2-2026.webp",
     "ogImg": "/assets/blog/shopify-plus-vs-magento2-2026.jpg",
-    "title": "Shopify Plus vs Magento 2 in 2026: Which One Fits Your Business?",
+    "title": "Shopify Plus vs Magento 2 in 2027: Which One Fits Your Business?",
     "excerpt": "Shopify Plus and Magento 2 compared in plain words: cost, control, B2B features and speed, and which one suits which business."
   },
   "aws-magento2-server-setup": {
@@ -78,15 +82,16 @@ export const POSTS: Record<string, Post> = {
     "excerpt": "Complete walkthrough: EC2 instance selection, RDS config, S3 media, Nginx + PHP-FPM tuning, Varnish, Redis, SSL, and CI/CD deployment pipeline on AWS."
   },
   "shopify-headless-nextjs-guide": {
-    "seoTitle": "Shopify Headless with Next.js: Implementation Guide 2026",
+    "seoTitle": "Shopify Headless with Next.js: Implementation Guide",
     "cat": "Shopify",
     "filter": "shopify",
     "date": "25 Apr 2026",
+    "updated": "01 Jan 2027",
     "readTime": "14 min read",
     "img": "/assets/blog/shopify-headless-nextjs-guide.webp",
     "ogImg": "/assets/blog/shopify-headless-nextjs-guide.jpg",
-    "title": "Shopify Headless with Next.js: Complete Implementation Guide 2026",
-    "excerpt": "Step-by-step headless Shopify build using Next.js 14, Hydrogen 2.0, and Storefront API: cart, checkout, ISR, SEO best practices, and Vercel deployment."
+    "title": "Shopify Headless with Next.js: Complete Implementation Guide",
+    "excerpt": "Build a headless Shopify store with Next.js 16 and the Storefront API: setup, product pages, cart, checkout, SEO and hosting."
   },
   "cro-double-conversion": {
     "cat": "SEO & CRO",
@@ -102,11 +107,12 @@ export const POSTS: Record<string, Post> = {
     "cat": "Magento 2",
     "filter": "magento-2",
     "date": "20 May 2026",
+    "updated": "01 Jan 2027",
     "readTime": "13 min read",
     "img": "/assets/blog/magento2-pwa-studio-headless.webp",
     "ogImg": "/assets/blog/magento2-pwa-studio-headless.jpg",
-    "title": "Magento 2 PWA Studio: Building a Headless Storefront in 2026",
-    "excerpt": "A developer’s guide to Magento 2 PWA Studio: the Venia storefront, GraphQL, local setup, page speed and hosting."
+    "title": "Magento 2 PWA Studio: Should You Still Build on It?",
+    "excerpt": "A developer’s guide to Magento 2 PWA Studio: whether to start on it now, the Venia storefront, GraphQL, setup, speed and hosting."
   }
 };
 

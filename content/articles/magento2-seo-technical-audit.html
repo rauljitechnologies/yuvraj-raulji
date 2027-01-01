@@ -9,6 +9,7 @@
         <li>Decide what to do with out-of-stock products. Keep them if they are coming back, and leave them out if they are gone for good.</li>
         <li>A sitemap can have up to 50,000 URLs or 50MB. Magento can split larger ones for you.</li>
         <li>Turn on automatic generation in <code>Stores → Configuration → Catalog → XML Sitemap</code>, so the file stays up to date</li>
+        <li>In the same settings, turn on <strong>Enable Submission to Robots.txt</strong>, so search engines find the sitemap</li>
       </ul>
       <h3>1.2 Robots.txt</h3>
       <p>You can edit robots.txt under <code>Content → Design → Configuration</code>, in the Search Engine Robots section. These pages do not usually need to be crawled:</p>
@@ -35,6 +36,8 @@ Disallow: /catalogsearch/</code></pre>
       <p>On product pages, the main image is often the largest element. On a large catalogue, the server response can matter more, which is why <a href="/magento/performance/">Magento speed work starts with caching</a>. Common fixes are preloading the main image, serving WebP images from a CDN and removing third-party scripts that block the page.</p>
       <h3>3.2 CLS (Cumulative Layout Shift)</h3>
       <p>Images and banners that load late can push the page around. Set a <code>width</code> and <code>height</code> on every image and reserve space for banners at the top.</p>
+      <h3>3.3 INP (Interaction to Next Paint)</h3>
+      <p>INP measures how quickly the page reacts when someone taps or types. A good result is 200 milliseconds or less. In Magento, the usual causes are too much JavaScript, chat and tracking scripts, and filters that reload a long product list. Remove what you do not use before you tune the rest.</p>
       <h2>Phase 4: International & Multi-Store SEO</h2>
       <p>If you have several countries or languages, use hreflang to tell Google which store view is for whom. Every version should list all the others and itself. Magento does not do this for you, so you need an extension or a custom module.</p>
       <hr>

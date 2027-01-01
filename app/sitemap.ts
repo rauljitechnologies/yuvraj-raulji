@@ -130,7 +130,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...Object.entries(POSTS).map(([slug, p]) => ({
       url: `${BASE}/insights/${slug}/`,
-      lastModified: postDate(p.date),
+      lastModified: postDate(p.updated ?? p.date),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),

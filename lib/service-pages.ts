@@ -2256,7 +2256,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     quickAnswer: {
       question: 'What can you build on Shopify Plus that you cannot build on Shopify?',
       answer:
-        'Mainly the checkout. On Plus you can add content and fields to the checkout, and use Shopify Functions for discount, delivery, payment and cart rules. Plus also includes B2B company accounts, up to nine expansion stores, Shopify Flow and higher API limits. Custom themes, private apps and most integrations work on standard Shopify, so you do not need to upgrade for those.',
+        'Mainly the checkout. On Plus you can add content and fields to the information, shipping and payment steps, and use your own Shopify Functions for discount, delivery, payment and cart rules. Plus also adds unlimited B2B catalogues, deposits, up to nine expansion stores and higher API limits. Basic B2B now works on standard plans too. Custom themes, private apps and most integrations work on standard Shopify, so you do not need to upgrade for those.',
     },
     overview: [
       'Before you upgrade, or if you are already paying for Plus, write down what your store cannot do today. Then we check which of those things Plus solves. Often the main one is the checkout.',

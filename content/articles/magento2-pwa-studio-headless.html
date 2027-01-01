@@ -1,6 +1,13 @@
       <h2>Why PWA Studio for Magento 2?</h2>
       <p>PWA Studio is Adobe’s set of tools for building a <a href="/headless-commerce/">headless storefront</a> on Magento 2. <a href="/magento/">Magento 2</a> keeps the catalogue, cart and checkout, and the storefront reads them through GraphQL. Pages change quickly and some of them can work offline.</p>
-      <p>This guide covers the structure, the local setup, speed and hosting. Before you start, check how actively Adobe is updating PWA Studio and compare it with a Next.js storefront.</p>
+      <p>This guide covers the structure, the local setup, speed and hosting.</p>
+      <h3>Should you start a new project on it?</h3>
+      <p>For most new stores I would look at other options first. Adobe still releases fixes, and version 14.5.2 is a bug-fix release. But it is built on React 17 and Webpack 4, which are old versions, and every library you add has to work with them. Adobe also has a newer storefront, built on Edge Delivery Services.</p>
+      <ul>
+        <li><strong>You already run PWA Studio:</strong> keep it updated, and plan a move only when it blocks something you need</li>
+        <li><strong>You want a new headless store:</strong> compare a <a href="/nextjs/">Next.js storefront</a> and Adobe’s newer one before you choose</li>
+        <li><strong>You only want a faster store:</strong> a lighter Magento theme usually costs less than going headless</li>
+      </ul>
       <h2>Architecture Overview</h2>
       <p>PWA Studio consists of three core packages:</p>
       <ul>
@@ -8,12 +15,12 @@
         <li><strong>Peregrine</strong>: React hooks and logic layer (stateless, reusable across UI frameworks)</li>
         <li><strong>Buildpack</strong>: Webpack configuration and extensibility layer</li>
       </ul>
-      <p>The stack: <strong>React 18 + GraphQL (Apollo Client) + Venia UI + Webpack 5 + Workbox (service worker)</strong>. The Magento 2 backend exposes all commerce data via the GraphQL API.</p>
+      <p>The stack: <strong>React 17 + GraphQL (Apollo Client) + Venia UI + Webpack 4 + Workbox (service worker)</strong>. The Magento 2 backend exposes all commerce data via the GraphQL API.</p>
       <h2>Local Development Setup</h2>
       <h3>Prerequisites</h3>
       <ul>
         <li>Node.js 18+ (LTS), Yarn 1.22+</li>
-        <li>Magento 2.4.6+ with GraphQL enabled</li>
+        <li>A Magento version that Adobe still supports, such as 2.4.8. Check that your PWA Studio version matches it, because the build tests its queries against your store.</li>
         <li>HTTPS for local dev (required for service worker)</li>
       </ul>
       <h3>Quick Start</h3>

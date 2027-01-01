@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       locale: 'en_US',
       publishedTime: postDateISO(p.date),
+      ...(p.updated ? { modifiedTime: postDateISO(p.updated) } : {}),
       authors: ['Yuvraj Raulji'],
       images: [{ url: p.ogImg, width: 1600, height: 900, alt: p.title }],
     },
@@ -186,6 +187,12 @@ export default async function Article({ params }: Props) {
               </p>
               <p className="m-0 font-mono text-eyebrow font-medium uppercase leading-none tracking-[0.2em] text-ink-faint">
                 <time dateTime={postDateISO(p.date)}>{p.date}</time>
+                {p.updated ? (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    Updated <time dateTime={postDateISO(p.updated)}>{p.updated}</time>
+                  </>
+                ) : null}
                 <span aria-hidden="true"> · </span>
                 {p.readTime}
               </p>

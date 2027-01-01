@@ -152,7 +152,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
     faqs: [
       {
         q: 'Is Shopify Plus worth the upgrade?',
-        a: 'It is, if you will use what it adds: checkout changes, Functions, Launchpad, higher API limits, extra stores and B2B. List what you cannot do today and count how many of those Plus solves.',
+        a: 'It is, if you will use what it adds: checkout changes, Functions, Launchpad, higher API limits, extra stores and advanced B2B. List what you cannot do today and count how many of those Plus solves.',
       },
       {
         q: 'How do I know if my Shopify theme should be rebuilt?',
@@ -215,7 +215,7 @@ export const SHOPIFY_SERVICES: readonly PlatformService[] = [
       {
         href: '/services/shopify-plus-development/',
         label: 'Shopify Plus, if the question is whether the tier is worth it',
-        note: 'What Plus actually unlocks: checkout extensibility, Functions and B2B.',
+        note: 'What Plus actually unlocks: checkout extensibility, Functions and advanced B2B.',
       },
     ],
     finalHeadline: ['What is Shopify actually', 'costing you?'],
