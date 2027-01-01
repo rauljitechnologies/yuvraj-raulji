@@ -135,6 +135,11 @@ export default function EcommerceAudit() {
                 If the question is specifically whether to replatform
               </InlineLink>
             </li>
+            <li>
+              <InlineLink href="/insights/magento-website-audit-checklist/" lead>
+                Check a Magento store yourself first
+              </InlineLink>
+            </li>
           </ul>
         </Shell>
       </Section>

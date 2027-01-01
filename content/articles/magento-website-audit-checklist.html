@@ -1,0 +1,76 @@
+<h2>What is a Magento website audit?</h2>
+<p>A Magento website audit is a full check of a store: version and security, speed, code and extensions, SEO, checkout and tracking. The result should be a short list of problems in the order you should fix them.</p>
+<p>You can do much of it yourself in a day. Some checks need only a browser. Others need access to the <a href="/magento/">Magento</a> admin or the server, so ask your developer for those.</p>
+<table>
+  <thead><tr><th scope="col">Part</th><th scope="col">What you need</th><th scope="col">Fix first if</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Version and security</th><td data-label="What you need">Admin and server</td><td data-label="Fix first if">Your version has no support, or a scan finds malware</td></tr>
+    <tr><th scope="row">Speed and server</th><td data-label="What you need">Browser and server</td><td data-label="Fix first if">The live store is not in production mode</td></tr>
+    <tr><th scope="row">Code and extensions</th><td data-label="What you need">Server</td><td data-label="Fix first if">Core files were edited</td></tr>
+    <tr><th scope="row">SEO</th><td data-label="What you need">Search Console and admin</td><td data-label="Fix first if">Important pages are not indexed</td></tr>
+    <tr><th scope="row">Checkout</th><td data-label="What you need">A phone and a test order</td><td data-label="Fix first if">A customer cannot pay</td></tr>
+    <tr><th scope="row">Tracking</th><td data-label="What you need">GA4 and order list</td><td data-label="Fix first if">Orders in GA4 and Magento are far apart</td></tr>
+  </tbody>
+</table>
+<h2>Version and security</h2>
+<ul>
+  <li><strong>Find your version.</strong> Run <code>bin/magento --version</code>, or look at the bottom of any admin page.</li>
+  <li><strong>Check how long it is supported.</strong> Adobe lists the <a href="https://experienceleague.adobe.com/en/docs/commerce-operations/release/versions" rel="noopener">end dates for every version</a>. If you are on 2.4.7, read <a href="/insights/magento-2-4-7-end-of-support/">what to do before May 2027</a>.</li>
+  <li><strong>Run Adobe’s scan.</strong> The <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/systems/security/security-scan" rel="noopener">Security Scan Tool</a> is free for Adobe Commerce and Magento Open Source. You can schedule it every week.</li>
+  <li><strong>Review the admin users.</strong> Remove people who have left, and check that two-factor login is on for everyone else.</li>
+  <li><strong>Test a backup.</strong> A backup that nobody has restored is only a hope.</li>
+</ul>
+<p>If the scan finds something serious, stop here and fix it. <a href="/magento/security/">Magento security</a> explains what to do first.</p>
+<h2>Speed and server</h2>
+<p>Test one category page, one product page and the cart in PageSpeed Insights. Use the phone result. Then ask your developer to run these three commands. They only read information and change nothing:</p>
+<pre><code>bin/magento deploy:mode:show
+bin/magento cache:status
+bin/magento indexer:status</code></pre>
+<ul>
+  <li><strong>Mode:</strong> a live store should say <code>production</code>. Adobe says the default mode is <a href="https://experienceleague.adobe.com/en/docs/commerce-operations/configuration-guide/setup/application-modes" rel="noopener">not optimized for production</a>.</li>
+  <li><strong>Cache:</strong> every line should end in 1. A cache that was turned off for testing is easy to forget.</li>
+  <li><strong>Indexers:</strong> look for <code>Ready</code>. A large backlog means prices, stock or categories may be out of date on the site.</li>
+</ul>
+<p>If all three are fine and pages are still slow, look at the full-page cache and the database next. <a href="/magento/performance/">Magento performance</a> covers that work.</p>
+<h2>Code and extensions</h2>
+<ul>
+  <li><strong>List every extension.</strong> <code>bin/magento module:status</code> shows what is on and off. Write down what each one does and who uses it.</li>
+  <li><strong>Remove what nobody uses.</strong> Each extension adds code to load and something to update.</li>
+  <li><strong>Look for edited core files.</strong> Changes inside <code>vendor/magento</code> disappear at the next update. They belong in a module.</li>
+  <li><strong>Check that the code is in Git.</strong> If the live server is the only copy, fix that before anything else in this part.</li>
+  <li><strong>Read the logs.</strong> An error that repeats in <code>var/log</code> every few minutes is worth more than any report.</li>
+</ul>
+<h2>SEO</h2>
+<p>Open the Pages report in Search Console. Compare the number of indexed pages with the number of products and categories you really sell.</p>
+<ul>
+  <li><strong>Far more pages indexed than you have:</strong> filters or store views are creating duplicates</li>
+  <li><strong>Far fewer:</strong> Google cannot reach your pages, or does not find them useful enough</li>
+  <li><strong>Sitemap:</strong> it should list only pages you want in Google</li>
+  <li><strong>Canonical tags:</strong> open one product through two categories. Both should name the same main address.</li>
+</ul>
+<p>This part has its own guide. The <a href="/insights/magento2-seo-technical-audit/">Magento 2 SEO audit</a> goes through each setting.</p>
+<h2>Checkout</h2>
+<p>Buy something from your own store, on your own phone, as a guest. Write down every moment you have to wait or think.</p>
+<ul>
+  <li>Can you see the delivery cost before the last step?</li>
+  <li>Does every payment method work, including the refund?</li>
+  <li>Does a wrong postcode or card number give a clear message?</li>
+  <li>Does the confirmation email arrive?</li>
+</ul>
+<p>The <a href="/insights/magento2-checkout-optimization/">checkout guide</a> explains how to fix what you find.</p>
+<h2>Tracking</h2>
+<p>Take one full week. Compare the orders in Magento with the purchases in GA4. A small gap is normal, because some visitors block tracking. A large gap, or more purchases in GA4 than real orders, means the setup is wrong.</p>
+<p>Fix this before you judge any advert or design change. <a href="/services/analytics-tracking/">GA4 and tracking</a> covers the common causes.</p>
+<h2>How to turn the audit into a plan</h2>
+<p>A list of 80 problems helps nobody. Put each one in a group:</p>
+<ol>
+  <li><strong>This week:</strong> anything that is unsafe, or that stops people from paying</li>
+  <li><strong>This month:</strong> anything that loses sales every day, such as slow pages or a confusing checkout</li>
+  <li><strong>Later:</strong> things that are untidy but work</li>
+  <li><strong>Never:</strong> things a tool complains about that no customer will notice</li>
+</ol>
+<p>Give every item one owner and one date. Then check the same six parts again after the work is done.</p>
+<h2>How often should you do it?</h2>
+<p>Once a year is enough for most stores. Do it as well before an upgrade, before you change developers, and about three months before your busiest season.</p>
+<hr>
+<p>If you would like someone else to do it, an <a href="/ecommerce-audit/">eCommerce technical audit</a> gives you one written list in order of importance. If you already know what is wrong and need advice, see <a href="/magento/consulting/">Magento consulting</a>.</p>

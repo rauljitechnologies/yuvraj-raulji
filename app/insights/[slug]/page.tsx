@@ -24,6 +24,7 @@ const TONES: Record<string, string> = {
   'magento2-checkout-optimization': 'orange',
   'magento2-pwa-studio-headless': 'teal',
   'magento2-seo-technical-audit': 'bronze',
+  'magento-website-audit-checklist': 'blue',
   'shopify-headless-nextjs-guide': 'green',
   'magento-to-shopify-migration-cost': 'blue',
   'magento-2-4-7-end-of-support': 'graphite',

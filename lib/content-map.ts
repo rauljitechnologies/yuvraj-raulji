@@ -294,6 +294,7 @@ const FROM_PILLARS: ContentMapRow[] = PILLARS.map((p) => {
 
 /** The eight articles. Informational, and the easiest intent to collide by accident. */
 const POST_KEYWORDS: Record<string, string[]> = {
+  'magento-website-audit-checklist': ['magento website audit', 'magento site audit', 'magento audit checklist'],
   'magento2-seo-technical-audit': ['magento 2 seo audit', 'magento technical seo', 'magento crawl budget'],
   'ai-ecommerce-revenue-2026': ['ai ecommerce use cases', 'ai product recommendations', 'ai catalogue content'],
   'magento2-checkout-optimization': ['magento 2 checkout optimization', 'magento cart abandonment', 'one page checkout'],

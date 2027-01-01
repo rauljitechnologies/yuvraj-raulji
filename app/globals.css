@@ -1565,11 +1565,9 @@
   align-items: center;
   gap: 9px;
   cursor: pointer;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 16px;
   list-style: none;
-  text-transform: uppercase;
 }
 
 .yr-more summary::-webkit-details-marker {
@@ -1606,8 +1604,6 @@
 
 .yr-more summary span {
   opacity: 0.75;
-  letter-spacing: 0.06em;
-  text-transform: none;
 }
 
 /* Under 560 the label and its parenthetical were two narrow columns
@@ -1670,10 +1666,8 @@
   color: #fff;
   cursor: pointer;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 600;
   transition:
     background-color 0.2s var(--ease-out, ease),
     transform 0.2s var(--ease-out, ease);
@@ -1715,12 +1709,12 @@
   padding: 0 20px;
   border: 1px solid currentColor;
   border-color: color-mix(in srgb, currentColor 22%, transparent);
-  border-radius: 8px;
+  border-radius: 14px;
   background: transparent;
   color: inherit;
   cursor: pointer;
   font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   transition: border-color 0.2s var(--ease-out, ease);
 }
 
@@ -1731,6 +1725,15 @@
 .yr-form-back:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* On a phone the main button fills the row that Back leaves. */
+@media (width < 640px) {
+  .yr-form-go {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 18px;
+  }
 }
 
 .yr-form-note {

@@ -49,6 +49,19 @@
   <li>Show an error next to the field it belongs to</li>
   <li>Remove every field you do not need</li>
 </ul>
+<h2>Cart and checkout settings worth knowing</h2>
+<h3>Persistent shopping cart</h3>
+<p>A persistent cart keeps a customer’s products after their login expires, so they can come back later and continue. It works <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/cart/cart-persistent" rel="noopener">only for registered customers</a> who have signed in on that device. Guests cannot use it.</p>
+<ul>
+  <li>Turn it on in <code>Stores → Configuration → Customers → Persistent Shopping Cart</code></li>
+  <li>Show the “Remember Me” box, and say what it does</li>
+  <li>The <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/config/customers/persistent-shopping-cart" rel="noopener">longest lifetime</a> is 34,560,000 seconds, which is 400 days</li>
+  <li>If people share computers, for example in a B2B office, set <strong>Clear Persistence on Log Out</strong> to Yes</li>
+</ul>
+<h3>Zero subtotal checkout</h3>
+<p>When a gift card or a full discount brings the total to zero, there is nothing to pay. Magento has a <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/payments/payments" rel="noopener">built-in method</a> for this, called Zero Subtotal Checkout. Look for it under <code>Stores → Configuration → Sales → Payment Methods</code>. Test it with a 100% coupon, because customers cannot finish the order if it is off.</p>
+<h3>The order success page</h3>
+<p>Analytics tools <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/checkout/checkout-process" rel="noopener">count a sale</a> on this page. Its usual address is <code>/checkout/onepage/success/</code>. Say what happens next, show the order number and offer an account. Keep adverts and pop-ups away from it.</p>
 <h2>Measure the result</h2>
 <p>Record your numbers before you change anything. The <a href="/insights/cro-double-conversion/">CRO guide</a> explains how to test a change fairly. In <a href="/services/analytics-tracking/">GA4</a>, follow these steps:</p>
 <ul>

@@ -1,4 +1,4 @@
-// Auto-generated from blog data. Ten posts, which is what POSTS below holds
+// Auto-generated from blog data. Eleven posts, which is what POSTS below holds
 // and what /insights/ and the sitemap render. The count previously read 22, a
 // figure left over from an earlier data set and true of nothing in this repo.
 
@@ -26,17 +26,28 @@ export interface Post {
 }
 
 export const POSTS: Record<string, Post> = {
+  "magento-website-audit-checklist": {
+    "seoTitle": "Magento Website Audit: A Checklist You Can Run",
+    "cat": "Magento 2",
+    "filter": "magento-2",
+    "date": "01 Jan 2027",
+    "readTime": "4 min read",
+    "img": "/assets/blog/magento-website-audit-checklist.webp",
+    "ogImg": "/assets/blog/magento-website-audit-checklist.jpg",
+    "title": "Magento Website Audit: A Checklist You Can Run Yourself",
+    "excerpt": "How to audit a Magento store in six parts: security, speed, code, SEO, checkout and tracking. Includes the commands to run and what to fix first."
+  },
   "magento2-seo-technical-audit": {
-    "seoTitle": "Magento 2 SEO Audit: The Complete Technical Guide",
+    "seoTitle": "Magento 2 SEO Audit: Technical Guide and Checklist",
     "cat": "Magento 2",
     "filter": "magento-2",
     "date": "12 Jun 2026",
     "updated": "01 Jan 2027",
-    "readTime": "3 min read",
+    "readTime": "6 min read",
     "img": "/assets/blog/magento2-seo-technical-audit.webp",
     "ogImg": "/assets/blog/magento2-seo-technical-audit.jpg",
     "title": "Magento 2 SEO: The Complete Technical Audit Guide",
-    "excerpt": "How to check a Magento 2 store step by step: sitemaps, canonical tags, hreflang, structured data and Core Web Vitals."
+    "excerpt": "How to run a Magento SEO audit step by step: the admin settings to check, filters, canonical tags, sitemaps, hreflang, speed and a short checklist."
   },
   "ai-ecommerce-revenue-2026": {
     "seoTitle": "AI for eCommerce: Six Practical Use Cases",
@@ -53,11 +64,12 @@ export const POSTS: Record<string, Post> = {
     "cat": "Magento 2",
     "filter": "magento-2",
     "date": "05 Jun 2026",
-    "readTime": "3 min read",
+    "updated": "01 Jan 2027",
+    "readTime": "4 min read",
     "img": "/assets/blog/magento2-checkout-optimization.webp",
     "ogImg": "/assets/blog/magento2-checkout-optimization.jpg",
     "title": "Magento 2 Checkout Optimization: A Practical Guide",
-    "excerpt": "Six steps to a simpler Magento 2 checkout: layout, guest checkout, address, payment, reassurance and forms for phones."
+    "excerpt": "Six steps to a simpler Magento 2 checkout, plus the settings for persistent carts, zero subtotal orders and the success page."
   },
   "magento-2-4-7-end-of-support": {
     "seoTitle": "Magento 2.4.7 End of Support: 31 May 2027",
@@ -94,11 +106,12 @@ export const POSTS: Record<string, Post> = {
     "excerpt": "Shopify Plus and Magento 2 compared in plain words: cost, control, B2B features and speed, and which one suits which business."
   },
   "aws-magento2-server-setup": {
+    "seoTitle": "Magento 2 Hosting on AWS: Server Setup Guide",
     "cat": "AWS & Server",
     "filter": "aws-server",
     "date": "15 May 2026",
     "updated": "01 Jan 2027",
-    "readTime": "3 min read",
+    "readTime": "4 min read",
     "img": "/assets/blog/aws-magento2-server-setup.webp",
     "ogImg": "/assets/blog/aws-magento2-server-setup.jpg",
     "title": "AWS Server Setup for Magento 2: Production-Ready Guide",

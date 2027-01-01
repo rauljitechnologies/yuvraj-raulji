@@ -170,7 +170,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
     cases: ['marketplace', 'b2b-procurement'],
     casesNote:
       'Two Magento 2 projects where store setup and approval steps were the important decisions.',
-    posts: ['shopify-plus-vs-magento2-2026', 'magento2-pwa-studio-headless'],
+    posts: ['magento-website-audit-checklist', 'shopify-plus-vs-magento2-2026'],
 
     related: [
       {
@@ -440,9 +440,9 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
        position 5.6 and takes no clicks. The title said what the page is and
        nothing about why to open it, and the thing a buyer deferring an
        upgrade is actually afraid of is the upgrade going wrong. */
-    title: 'Magento 2 Upgrade Services | Rehearsed and Reversible',
+    title: 'Magento 2 Upgrade Services: Move to 2.4.9 Safely',
     description:
-      'Magento 2 version upgrades run as a rehearsed piece of work: extension compatibility settled first, regression tested on a copy, with a written rollback.',
+      'Magento 2.4.7 loses standard support on 31 May 2027. I upgrade a copy first, check every extension, test the checkout and write a way back before going live.',
 
     primaryKeyword: 'magento 2 upgrade services',
     secondaryKeywords: [
@@ -996,7 +996,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     cases: ['b2b-procurement', 'marketplace'],
     casesNote: 'Two platforms where a stopped queue or scheduled job would hold up orders.',
-    posts: ['aws-magento2-server-setup', 'magento2-seo-technical-audit'],
+    posts: ['magento-website-audit-checklist', 'aws-magento2-server-setup'],
 
     related: [
       {
@@ -1191,7 +1191,7 @@ export const MAGENTO_SERVICES: readonly PlatformService[] = [
 
     cases: ['b2b-procurement'],
     casesNote: 'A platform with approvals and credit terms, where admin access has to be controlled carefully.',
-    posts: ['aws-magento2-server-setup'],
+    posts: ['magento-website-audit-checklist', 'magento-2-4-7-end-of-support'],
 
     related: [
       {

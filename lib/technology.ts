@@ -1756,7 +1756,7 @@ const WOOCOMMERCE: Technology = {
   },
 
   cases: [],
-  posts: ['cro-double-conversion', 'magento2-seo-technical-audit', 'aws-magento2-server-setup'],
+  posts: ['magento-website-audit-checklist', 'magento2-seo-technical-audit', 'aws-magento2-server-setup'],
   casesNote: '',
 
   service: {

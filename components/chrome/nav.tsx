@@ -358,7 +358,6 @@ export function SiteNav({ active }: { active?: string }) {
             ))}
           </ul>
 
-          <p className="mh-kick mt-6">More</p>
           <ul className="mh-sheet-more">
             {MORE_NAV.map((item) => (
               <li key={item.href}>

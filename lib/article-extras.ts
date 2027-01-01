@@ -10,6 +10,19 @@ export interface ArticleExtras {
 }
 
 export const ARTICLE_EXTRAS: Record<string, ArticleExtras> = {
+  'magento-website-audit-checklist': {
+    short: [
+      'Check six parts: version and security, speed, code and extensions, SEO, checkout, and tracking.',
+      'Fix security problems and broken payments first. Untidy things that work can wait.',
+      'Once a year is enough for most stores. Do it before an upgrade or your busy season as well.',
+    ],
+    services: [
+      { href: '/ecommerce-audit/', label: 'eCommerce technical audit' },
+      { href: '/magento/consulting/', label: 'Magento consulting' },
+      { href: '/magento/maintenance/', label: 'Magento maintenance' },
+    ],
+    next: ['magento2-seo-technical-audit', 'magento-2-4-7-end-of-support', 'magento2-checkout-optimization'],
+  },
   'magento2-seo-technical-audit': {
     short: [
       'Check crawling and indexing first. A good title does not help a page Google cannot index.',

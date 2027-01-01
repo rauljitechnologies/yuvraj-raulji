@@ -2,6 +2,12 @@
 // Article bodies live in content/articles/<slug>.html.
 
 export const TAGS: Record<string, string[]> = {
+  "magento-website-audit-checklist": [
+    "Magento 2",
+    "Audit",
+    "Security",
+    "Checklist"
+  ],
   "magento2-seo-technical-audit": [
     "Technical SEO",
     "Magento 2",

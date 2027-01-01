@@ -1,5 +1,12 @@
       <h2>An AWS setup for Magento 2</h2>
       <p>Magento 2 needs more from a server than most websites. This guide shows an AWS setup for a live <a href="/magento/">Magento 2 store</a>: servers, caching, database and deployment. Treat the sizes as starting points and adjust them after you measure your own traffic.</p>
+      <h3>Is AWS the right host for your store?</h3>
+      <ul>
+        <li><strong>Yes,</strong> if traffic changes a lot, you need full control, or your other systems are already there, and someone on your team looks after servers</li>
+        <li><strong>Probably not,</strong> if nobody will own updates, backups and alerts. Managed Magento hosting usually costs more per server and takes less of your time.</li>
+      </ul>
+      <h3>How a request travels</h3>
+      <p>A visitor reaches CloudFront first, then the load balancer, then Varnish. If Varnish has the page, it answers and Magento does no work. If not, Nginx and PHP build the page, using the cache, the database and the search service. Cart and checkout pages always take the long way, so they need a fast application server.</p>
       <h2>Phase 1: Infrastructure Stack</h2>
       <h3>Recommended AWS Services</h3>
       <ul>
@@ -14,7 +21,19 @@
       <h2>Phase 2: Web Server Configuration</h2>
       <p>Much of this also applies to <a href="/wordpress/optimization/">WordPress and WooCommerce hosting</a>, which use the same Nginx and PHP-FPM.</p>
       <h3>Nginx + PHP-FPM Setup</h3>
-      <p>Start with the Nginx configuration that comes with Magento 2, then adjust it for your server:</p>
+      <p>Adobe recommends starting from <a href="https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/prerequisites/web-server/nginx" rel="noopener">the <code>nginx.conf.sample</code> file</a> that comes with Magento 2, because it also holds security rules. Your own file only needs to point to it:</p>
+      <pre><code># /etc/nginx/sites-available/magento
+upstream fastcgi_backend {
+  server unix:/run/php/php8.4-fpm.sock;
+}
+
+server {
+  listen 8080;              # Varnish listens on 80
+  server_name example.com;
+  set $MAGE_ROOT /var/www/magento;
+  include /var/www/magento/nginx.conf.sample;
+}</code></pre>
+      <p>Then set the PHP-FPM pool. These numbers are a starting point for 16GB of memory:</p>
       <pre><code># PHP-FPM pool config. PHP 8.4 for Magento 2.4.8, 8.5 for 2.4.9
 # (/etc/php/8.4/fpm/pool.d/magento.conf)
 pm = dynamic
