@@ -90,6 +90,10 @@ details{border-top:1px solid #0003;max-width:440px}summary{min-height:48px;displ
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:28px;width:100%}footer .cols b{display:block;margin-bottom:6px}footer .cols a,footer .cols button{display:block;min-height:36px;line-height:36px;padding:0;text-decoration:none}footer .cols a:hover,footer .cols button:hover{text-decoration:underline}
 fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:700;padding:0 0 6px}fieldset label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #0002;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}fieldset label:has(:checked){border-color:var(--green);background:#0f4a3c0d}input[type=radio]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green);flex:none}
 #none{padding:20px 0}
+.tile{overflow:hidden}.tile img,#big>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s;pointer-events:none}.tile.out img{opacity:0}
+#big{position:relative;overflow:hidden}#big>img{opacity:0}#big.photo>img{opacity:1}
+#swap{position:absolute;left:14px;bottom:14px;display:flex;gap:4px;background:#fff;border-radius:99px;padding:4px;z-index:1}#swap button{border-radius:99px;padding:0 18px;color:#1c1613;font-weight:700;min-height:40px}#swap [aria-pressed=true]{background:var(--green);color:#fff}
+.heart{background:#1c161366}
 dialog{color:var(--ink);background:#fff;border:0;width:min(430px,100vw);height:100dvh;max-height:none;margin:0 0 0 auto;padding:24px}
 dialog::backdrop{background:#0008}
 dialog ul{list-style:none;margin:16px 0;padding:0}
@@ -144,7 +148,7 @@ dialog .btn{width:100%}#msg{margin-top:12px}
   <details><summary>How do I find my ring size?</summary><p>Wrap a strip of paper round the finger, mark where it meets and measure it. Up to 50 mm is small, 51 to 56 mm is medium, above that is large.</p></details>
   <details><summary>What makes up the price?</summary><p>Gold by weight, the stones, making charges and 3% GST. Every product page shows the split.</p></details></div></section>
 </main>
-<footer><div class="in"><div class="cols"><div><a class="logo" href="#top">Jhalak</a>Sample store, 12 Example Road, Ahmedabad<br>Open 11 am to 8 pm, closed Tuesday</div><div><b>Shop</b><span id="fcats"></span></div><div><b>Help</b><a href="#help">Delivery and returns</a><a href="#help">Ring sizes</a><a href="#care">Jewellery care</a></div><div><b>Talk to us</b>079 5550 0123<br>hello@jhalak.example</div></div><p>Demo store. The name, pieces, prices, policies and contact details are dummy data, and nothing here can be bought.</p></div></footer>
+<footer><div class="in"><div class="cols"><div><a class="logo" href="#top">Jhalak</a>Sample store, 12 Example Road, Ahmedabad<br>Open 11 am to 8 pm, closed Tuesday</div><div><b>Shop</b><span id="fcats"></span></div><div><b>Help</b><a href="#help">Delivery and returns</a><a href="#help">Ring sizes</a><a href="#care">Jewellery care</a></div><div><b>Talk to us</b>079 5550 0123<br>hello@jhalak.example</div></div><p>Demo store. The name, pieces, prices, policies and contact details are dummy data, and nothing here can be bought. Photos are stock pictures of similar pieces, from Unsplash.</p></div></footer>
 <section id="view" role="dialog" aria-modal="true" aria-labelledby="vn" hidden><div class="in" id="pv"><div id="big" data-stage></div><div>
   <button id="back">Back to the store</button><h2 id="vn"></h2><div class="price" id="vp"></div><p id="vt"></p><div id="vopt"></div>
   <div class="opt" id="sizerow"><label for="size" id="sizel">Size</label><select id="size"><option>Small</option><option selected>Medium</option><option>Large</option></select></div>

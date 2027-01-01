@@ -196,14 +196,14 @@ const ITEMS = [
   ['ring', 'Solitaire ring', 'Rings', 84500, '#0f4a3c', [0, 0], 'One round stone held high, with small diamonds down both shoulders.', -.45, .5],
   ['jhumka', 'Pearl jhumka', 'Earrings', 68900, '#1d3c7d', [0, 1], 'Domed bells with a stone band, finished with a row of hanging pearls.', -.3, .06],
   ['necklace', 'Halo necklace', 'Necklaces', 126000, '#6b1730', [0, 2], 'A fine linked chain with a round centre stone inside a ring of diamonds.', .25, .05],
-  ['kada', 'Stone kada', 'Bangles', 158000, '#8a3a22', [0, 3], 'A solid round bangle with large stones all the way round and beaded edges.', -.2, .5],
+  ['kada', 'Stone kada', 'Bangles', 158000, '#8a3a22', [0, 1], 'A solid round bangle with large stones all the way round and beaded edges.', -.2, .5],
   ['tikka', 'Maang tikka', 'Hair', 42500, '#55286a', [1, 2], 'A round centre on a short chain, edged with beads and seven pearl drops.', -.3, .04],
   ['halo', 'Halo ring', 'Rings', 72000, '#8a3a22', [2, 3], 'A round stone inside a close ring of sixteen small diamonds.', .5, .6],
-  ['studs', 'Halo studs', 'Earrings', 54000, '#0f4a3c', [1, 1], 'Round everyday studs, each stone framed by small diamonds.', -.35, .08],
-  ['slim', 'Slim bangle pair', 'Bangles', 96000, '#1d3c7d', [0, 2], 'Two thin bangles worn together, one with colour and one with diamonds.', .2, .5],
+  ['studs', 'Halo studs', 'Earrings', 54000, '#0f4a3c', [2, 0], 'Round everyday studs, each stone framed by small diamonds.', -.35, .08],
+  ['slim', 'Slim bangle pair', 'Bangles', 96000, '#1d3c7d', [0, 0], 'Two thin bangles worn together, one with colour and one with diamonds.', .2, .5],
   ['mangal', 'Twin mangalsutra', 'Necklaces', 58500, '#8a3a22', [0, 0], 'Black beads spaced with gold, and two small domes set with a stone each.', .2, .05, 'New'],
-  ['band', 'Eternity band', 'Rings', 61500, '#55286a', [2, 1], 'Small stones and diamonds in turn, all the way round the finger.', .7, .3],
-  ['drops', 'Oval drop earrings', 'Earrings', 87500, '#6b1730', [2, 3], 'An oval stone framed in diamonds, hanging on a short moving chain.', -.3, .05, 'New'],
+  ['band', 'Eternity band', 'Rings', 61500, '#55286a', [2, 0], 'Small stones and diamonds in turn, all the way round the finger.', .7, .3],
+  ['drops', 'Oval drop earrings', 'Earrings', 87500, '#6b1730', [1, 1], 'An oval stone framed in diamonds, hanging on a short moving chain.', -.3, .05, 'New'],
   ['strand', 'Pearl strand', 'Necklaces', 74000, '#0f4a3c', [0, 2], 'Round pearls that grow towards the front, with a small jewelled pendant.', .2, .05],
 ].map(([id, name, cat, price, bg, pick, text, turn, tilt, tag], n) => ({ id, tag: tag || (n < 2 ? 'Bestseller' : ''), sku: 'JH-' + cat.slice(0, 2).toUpperCase() + '-' + (1042 + n * 37), grams: Math.round(price * .0005) / 10, name, cat, price, bg, pick, text, turn, tilt, slug: name.toLowerCase().replace(/ /g, '-') }));
 const money = n => '₹' + n.toLocaleString('en-IN');
@@ -214,6 +214,7 @@ function split(i, pick) { // the parts always add up to the price shown
 }
 const rowsOf = list => list.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
 const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); };
+const NO_PHOTO = ['tikka'], photo = t => NO_PHOTO.includes(t.id) ? '' : `<img src="/3d-store/img/${t.id}.webp" width="720" height="900" loading="lazy" alt="" draggable="false">`;
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 11.500 19 15 12 20Z"/></svg>';
 
 /* ---------- one canvas over the whole page: 1 unit is 100px at the page's surface, so a piece can sit on any element ---------- */
@@ -238,12 +239,13 @@ function piece(el, i, fit, pick = ITEMS[i].pick) {
   build[ITEMS[i].id](g, m, s); scene.add(g);
   const v = { el, i, g, m, s, fit, o: 0, v: 0, to: 0, inside: 1, ry: ITEMS[i].turn, rx: 0, held: 0, pick: [...pick] }; paint(v); views.push(v); return v;
 }
+const framed = v => { if (v.el.querySelector('img')) { v.inside = .2; v.peak = 1.3; } return v; }; // starts inside the photo and steps out of it
 const paint = v => { v.m.color.set(METALS[v.pick[0]][1]); v.s.color.set(STONES[v.pick[1]][1]); };
 const drop = v => { scene.remove(v.g); v.g.traverse(o => o.isInstancedMesh && o.dispose()); v.m.dispose(); v.s.dispose(); v.s.small.dispose(); views.splice(views.indexOf(v), 1); };
 
 /* ---------- shop ---------- */
-$('grid').innerHTML = ITEMS.map((t, i) => `<li data-i="${i}"><a href="#${t.slug}" draggable="false"><span class="tile" data-stage style="background:${t.bg}">${t.tag ? `<span class="tag">${t.tag}</span>` : ''}</span><h3>${t.name}</h3></a><button class="heart" data-heart="${i}" aria-pressed="false" aria-label="Save ${t.name}">${HEART}</button><div class="meta">18K, ${t.grams} g, ${STONES[t.pick[1]][0].toLowerCase()}</div><div class="row"><b>${money(cost(i, t.pick))}</b><button data-add="${i}" aria-label="Add ${t.name} to bag">Add</button></div></li>`).join('');
-const lis = [...$('grid').children], cards = lis.map((li, i) => { const v = piece(li.querySelector('.tile'), i, .8); li.onpointerenter = e => { if (e.pointerType === 'mouse') hover = v; }; li.onpointerleave = () => { if (hover === v) hover = null; }; return v; });
+$('grid').innerHTML = ITEMS.map((t, i) => `<li data-i="${i}"><a href="#${t.slug}" draggable="false"><span class="tile" data-stage style="background:${t.bg}">${photo(t)}${t.tag ? `<span class="tag">${t.tag}</span>` : ''}</span><h3>${t.name}</h3></a><button class="heart" data-heart="${i}" aria-pressed="false" aria-label="Save ${t.name}">${HEART}</button><div class="meta">18K, ${t.grams} g, ${STONES[t.pick[1]][0].toLowerCase()}</div><div class="row"><b>${money(cost(i, t.pick))}</b><button data-add="${i}" aria-label="Add ${t.name} to bag">Add</button></div></li>`).join('');
+const lis = [...$('grid').children], cards = lis.map((li, i) => { const v = framed(piece(li.querySelector('.tile'), i, .8)); li.onpointerenter = e => { if (e.pointerType === 'mouse') hover = v; }; li.onpointerleave = () => { if (hover === v) hover = null; }; return v; });
 let hover = null, cat = 'All';
 let saved = [];
 const cats = ['All', ...new Set(ITEMS.map(t => t.cat)), 'Saved'];
@@ -285,15 +287,16 @@ function route() {
   const on = i >= 0; $('view').hidden = !on; $('main').inert = on; document.body.classList.toggle('open', on);
   if (!on) { from?.focus?.({ preventScroll: true }); from = null; return; }
   const t = ITEMS[i]; from ??= document.activeElement;
-  $('vn').textContent = t.name; $('vt').textContent = t.text; $('big').style.background = t.bg; $('view').scrollTop = 0;
+  $('vn').textContent = t.name; $('vt').textContent = t.text; $('big').style.background = t.bg; $('big').innerHTML = photo(t) && photo(t) + '<div id="swap"><button aria-pressed="true">3D view</button><button aria-pressed="false">Photo</button></div>'; $('big').classList.remove('photo');
+  [...$('big').querySelectorAll('#swap button')].forEach((b, n, all) => b.onclick = () => { big.to = n ? 0 : 1; $('big').classList.toggle('photo', !!n); all.forEach(x => x.setAttribute('aria-pressed', x === b)); }); $('view').scrollTop = 0;
   const sized = t.cat === 'Rings' || t.cat === 'Bangles'; $('sizerow').hidden = !sized; $('sizerow').style.display = sized ? '' : 'none';
   big = piece($('big'), i, .92); big.to = 1; big.inside = .2; if (!still) big.ry -= 3;
   options($('vopt'), big, p => { $('vp').textContent = p; $('split').innerHTML = rowsOf(split(i, big.pick).map(([a, n]) => [a, money(n)])); });
   $('eta').textContent = `Arrives by ${day(7)}. Drag the piece to turn it.`;
   $('spec').innerHTML = rowsOf([['Product code', t.sku], ['Gold weight', t.grams + ' g'], ['Purity', '18K (750)'], ['Certificate', 'Sample, with the box'], ['Stock', i % 3 ? 'Ready to ship' : 'Only 2 left']]);
   const near = [1, 4, 7, 10].map(d => (i + d) % N);
-  $('rel').innerHTML = near.map(k => `<li><a href="#${ITEMS[k].slug}" draggable="false"><span class="tile" data-stage style="background:${ITEMS[k].bg}"></span><h3>${ITEMS[k].name}</h3></a>${money(cost(k, ITEMS[k].pick))}</li>`).join('');
-  kin = near.map((k, n) => { const v = piece($('rel').children[n].querySelector('.tile'), k, .85); v.view = true; return v; }); $('back').focus({ preventScroll: true });
+  $('rel').innerHTML = near.map(k => `<li><a href="#${ITEMS[k].slug}" draggable="false"><span class="tile" data-stage style="background:${ITEMS[k].bg}">${photo(ITEMS[k])}</span><h3>${ITEMS[k].name}</h3></a>${money(cost(k, ITEMS[k].pick))}</li>`).join('');
+  kin = near.map((k, n) => { const v = piece($('rel').children[n].querySelector('.tile'), k, .85); framed(v).view = true; return v; }); $('back').focus({ preventScroll: true });
 }
 const shut = () => { try { history.replaceState(null, '', location.pathname + location.search); } catch { location.hash = 'shop'; } route(); };
 $('back').onclick = shut; addEventListener('hashchange', route);
@@ -355,6 +358,7 @@ function frame(now) {
   for (const c of kin) c.to = +(!still && c === kin[Math.floor(now / 2200) % kin.length]);
   for (const c of cards) c.to = +(hover ? c === hover : c === turn);
   for (const v of views) {
+    if (v.peak) v.el.classList.toggle('out', v.to > 0 || v.o > .3);
     if (still) v.o = v.to; else { v.v += ((v.to - v.o) * 30 - v.v * 7) * dt; v.o += v.v * dt; }
     const k = Math.max(0, v.o), deep = v.inside < 1; v.g.visible = v.on && !(deep && k < .03); if (!v.g.visible) continue;
     if (v.orb) { // place on the loop: 0 is in front of the arch, the rest wait at the sides
@@ -364,7 +368,7 @@ function frame(now) {
       v.g.scale.setScalar(s); v.held = Math.max(0, v.held - dt); if (!still && v.held <= 0) { v.rx *= 1 - dt * 2; const to = t.turn + Math.sin(now / 1500 + v.i) * .5 - u * 1.5; v.ry += Math.atan2(Math.sin(to - v.ry), Math.cos(to - v.ry)) * Math.min(1, dt * 4); }
       v.g.rotation.set(t.tilt + .1 + v.rx, v.ry, 0); continue;
     }
-    const b = v.b, t = ITEMS[v.i], s = Math.min(b.width, b.height * .92) * v.fit / 240, grow = deep ? v.inside + (1 - v.inside) * k : 1 + .38 * k;
+    const b = v.b, t = ITEMS[v.i], s = Math.min(b.width, b.height * .92) * v.fit / 240, grow = deep ? (v.inside + (1 - v.inside) * k) * (v.peak || 1) : 1 + .38 * k;
     v.g.position.set((b.left + b.width / 2 - W / 2) / 100, (VH / 2 - b.top - b.height * (v.el.id === 'arch' ? .56 : .5)) / 100 + (still ? 0 : Math.sin(now / 900 + v.i) * .04 * s * k), k * s * 1.3);
     v.g.scale.setScalar(s * grow); v.held = Math.max(0, v.held - dt);
     if (!still && v.held <= 0) { v.rx *= 1 - dt * 2; 
